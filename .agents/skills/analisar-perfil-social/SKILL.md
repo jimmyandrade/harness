@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.10.4"
   related:
     - definir-perfil-social
     - reconhecer-imagem
@@ -19,7 +19,7 @@ metadata:
 
 Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
 ```yaml
-# `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade pergunta uma vez onde ele está e para.
+# `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
 # `Posts recentes a olhar` é quantos posts a habilidade lê além da bio, dos destaques e dos fixados.
 "Posts recentes a olhar": 12
@@ -50,7 +50,7 @@ Leia cada valor nas instruções do projeto: primeiro na entrada com o nome dest
 
 ### Passo 1
 
-Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, pergunte uma vez onde está e pare: sem a base de comparação, a nota não diz nada.
+Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, procure antes de perguntar: busque no workspace a página de posicionamento da marca e os playbooks com critérios para perfis e oportunidades, e use o que achar, com o link. Pergunte só se não achar.
 
 Peça o canal e o perfil, se a pessoa não os trouxe, e o gatilho: por que esse perfil entrou na lista.
 
@@ -254,7 +254,6 @@ Li o posicionamento da marca, abri a bio, os destaques e os 12 posts recentes e 
 - O canal não é o Instagram: leia o equivalente de bio, destaques, fixados e posts recentes, e diga o que o canal não oferece.
 - O canal abre com aviso de login: peça à pessoa que entre na conta antes de ler, e ofereça o gerenciador de senhas quando a sessão tem a ferramenta. Se ela não quiser, siga com o que está visível e diga o que ficou de fora.
 - Mais de um perfil da mesma feira ou pessoa: analise cada um e junte no veredito.
-- A pessoa pede a nota sem o posicionamento da marca: pergunte onde está e pare.
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
 - `Publicar a análise no perfil social` está em `não`: entregue só na resposta.
