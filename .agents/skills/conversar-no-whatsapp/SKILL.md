@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.46.0"
+  version: "0.47.0"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -55,8 +55,6 @@ Leia os valores nas instruções do projeto, na entrada desta habilidade. Na aus
 "Canais em ordem de preferência": ["conector", "WhatsApp Web"]
 # `Não lidas antes de enviar` é `ler e mostrar`, que abre a conversa, lê as não lidas e mostra o que pede ação da pessoa antes de enviar, ou `perguntar antes de abrir`, que avisa que abrir marca como lidas e espera o sim.
 "Não lidas antes de enviar": "ler e mostrar"
-# `Posicionamento da marca` é o texto, ou a referência, que descreve o que a marca é, como o tipo de negócio, a estética e o público. Vazio quer dizer que a habilidade pergunta uma vez onde ele está e não corrige a descrição do contato.
-"Posicionamento da marca": ""
 ```
 ## Instruções
 
@@ -88,7 +86,7 @@ Para cada pendência, diga de qual lado ela está e há quanto tempo espera, da 
 
 Pedido ou prazo dirigido à marca, lido numa conversa, num grupo, num e-mail ou num áudio, como enviar material, pagar ou confirmar presença, é conferido antes do resumo na tarefa, no cronograma da oportunidade e na agenda. O que não consta, quem leu registra na hora, sem esperar a cobrança: a tarefa por `definir-tarefa` ou a etapa por `definir-cronograma`, com o prazo e a fonte (quem disse, onde e quando), e a data na agenda por `definir-agenda` quando o prazo tem data. Pedido sem prazo também entra, com o prazo vazio.
 
-O mesmo resumo diz o que pediram, até quando e se o prazo já passou. Em grupo, liste pelo nome as marcas ou pessoas cobradas e diga se a marca está entre elas. A oferta de vaga sem o sim da pessoa segue o Passo 4.
+O mesmo resumo diz o que pediram, até quando e se o prazo já passou. Em grupo, liste pelo nome as marcas ou pessoas cobradas e diga se a marca está entre elas. A oferta de vaga segue o Passo 4.
 
 A data vem do separador do dia na conversa. "Hoje" e "Ontem" contam a partir de hoje. Separador com dia da semana, como "sexta-feira", é o último dia com esse nome antes de hoje. Separador com data fica como está. Escreva a data no `Formato da data com dia da semana`, com o dia calculado como a regra do dia da semana manda.
 
@@ -97,12 +95,6 @@ Separe o que o contato afirmou do que a mensagem dele não diz. O que quem fala 
 Quando o contato pergunta como foi uma participação, como a experiência numa feira, num festival ou num evento, leia o retorno da empresa na página da edição, quase sempre a retrospectiva no bloco de notas de reunião, como `prospectar-oportunidades` manda. Esse retorno entra no que vai para `rascunhar-mensagem`, e a resposta já sai completa: a pessoa só é perguntada sobre o que o registro não diz. Sem retorno registrado, diga isso antes de perguntar.
 
 Antes de repassar o resumo de outra sessão ou de um subagente, compare cada "não confirmado" e "não achei" com a mensagem que ele citou. Se a mensagem afirma o fato, corrija o resumo antes de mostrá-lo à pessoa.
-
-Quando o contato descreve a marca de um jeito que o `Posicionamento da marca` não confirma, como o tipo de negócio, o resumo traz isso como ponto de ação, antes de qualquer outro. A resposta diz o que a marca é, com as palavras do posicionamento, sem negar o negócio do contato, porque ele pode ter justamente esse negócio.
-
-A etapa da oportunidade decide o resto. Quando a marca abordou e o contato ainda não convidou, a resposta pergunta se isso faz sentido para a curadoria dele. Quando o contato já convidou ou já cobra o pagamento, a oportunidade passou dessa etapa: a resposta não pergunta pelo encaixe, posiciona e avança a reserva. Na dúvida sobre a etapa, siga `diagnosticar-funil`.
-
-Sem `Posicionamento da marca`, pergunte uma vez onde está e não escreva a correção de memória.
 
 Cada mensagem tem um remetente: o nome ou o número que o canal mostra naquela mensagem. Não atribua a mensagem a quem assinou outra, nem a quem o grupo cita. Número sem nome fica como número até a pessoa confirmar quem é.
 
@@ -122,20 +114,12 @@ flowchart LR
   Q -->|texto no tom de voz| V[redigir-com-tom-de-voz]
   Q -->|responder ou enviar| E[rascunhar-mensagem]
   Q -->|convidar para call ou evento| A[convidar-para-evento]
-  Q -->|oferta de vaga numa feira ou evento| O[Pontos de ação da oferta]
+  Q -->|oferta de vaga numa feira| F[Skill de prospecção de feira do projeto]
 ```
 
 Para registrar a demanda, leve a data e o horário da primeira mensagem do pedido como data da demanda.
 
-Uma conversa que oferece uma vaga numa feira ou num evento termina o resumo com os pontos de ação da oferta, cada um com a habilidade que o cumpre:
-- O pagamento que o contato pede, com valor e prazo, é despesa da empresa, lançada por `lancar-despesa-da-empresa` quando a pessoa mandar pagar.
-- Cada prazo de pagamento, como o sinal e o restante, vai ao cronograma por `definir-cronograma` e à agenda por `definir-agenda`.
-- Os horários de montagem, de desmontagem e do próprio evento são cadastrados do mesmo modo. Um horário que a conversa não traz, como o da desmontagem, entra na pergunta ao contato.
-- O contrato, quando a conversa não o trouxe, é pedido ao contato para a pessoa assinar, por `rascunhar-mensagem`.
-
-- A descrição errada da marca, quando o contato a trouxe, entra na mesma mensagem, como o Passo 3 manda.
-
-Sem o sim da pessoa à participação, só liste os pontos: nada é lançado nem gravado, e a mensagem segue `rascunhar-mensagem`.
+Uma conversa que oferece uma vaga numa feira segue a skill de prospecção de feira do projeto, quando ele a tem. Ela lê o convite, procura a feira na web, avalia o encaixe e lista os pontos de ação. Sem essa skill, termine o resumo no que o contato afirmou e no que falta.
 
 ### Passo 5
 
@@ -208,22 +192,6 @@ Se você ler ou enviar sem rotular, a conversa some do filtro de estado.
 2. Rótulo que falta: crie, sem esperar o sim.
 3. No fim da rodada, rotule as que ficaram sem, inclusive as anteriores.
 
-### Descrição errada da marca deixada passar
-
-Se você resumir o elogio do contato sem notar que ele descreve a marca como outro tipo de negócio, a resposta o confirma sem querer, e a organização decide a vaga pelo negócio errado.
-
-1. Compare a descrição dele com o `Posicionamento da marca`.
-2. Ponha a correção entre os pontos de ação, antes de qualquer outro.
-3. A resposta diz o que a marca é, sem negar o negócio do contato.
-4. Só pergunte se faz sentido para a curadoria dele quando ele ainda não convidou a marca.
-
-### Oferta lida sem pontos de ação
-
-Se você resumir a oferta de uma vaga e parar no que o contato disse, a pessoa decide sem ver o que a aceitação cria: um pagamento a lançar, prazos e horários a gravar e um contrato a pedir.
-
-1. Termine o resumo com os pontos de ação do Passo 4, cada um com a habilidade que o cumpre.
-2. Sem o sim à participação, não lance nem grave: só liste.
-
 ### Prazo dito só na conversa
 
 Se você resumir a cobrança do grupo e deixar o prazo na conversa, nenhum registro o mostra e a marca perde a entrega, como as imagens de um card de divulgação cobradas "até hoje" pela primeira vez na manhã do prazo.
@@ -244,14 +212,6 @@ Usei a aba aberta. O pedido está na conversa da Ana, na sexta-feira, 16/10/2026
 
 Disse que a organização confirmou a feira para sexta, sábado e domingo, com a mensagem e o horário. Deduzi sexta, 20/11/2026, a domingo, 22/11/2026, pelo calendário, e avisei que a mensagem não traz as datas. Listei como pendências o mapa, os valores e a vaga na baia. Não escrevi "não confirmado".
 
-### A Vera ofereceu duas araras de 1,5 m por R$ 500, com 50% hoje até as 13h e o restante na sexta-feira, 27/11/2026
-
-Resumi o que ela afirmou e o que falta. Fechei com os pontos de ação, sem gravar nada: lançar R$ 250 como despesa da empresa quando a pessoa mandar pagar, pôr os dois pagamentos no cronograma e na agenda, cadastrar montagem e feira, e perguntar a desmontagem e pedir o contrato na resposta.
-
-### a organizadora que já convidou e cobra o sinal elogiou "seu brechó" e a marca produz as próprias peças
-
-Pus a correção como primeiro ponto de ação: a marca não é um brechó, é uma marca de moda autoral que produz as próprias peças, nas palavras do posicionamento. Como ela já tinha convidado e cobrava o sinal, a resposta não negou o brechó dela nem perguntou pelo encaixe na curadoria: disse o que a marca é e avançou a reserva, com contrato, desmontagem e dados de público.
-
 ### a Ana e o Caio, da mesma gráfica, atendem no mesmo chat, e o Caio responde "ilhós é a melhor opção" e "precisamos do arquivo até as 15h45"
 
 Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atribuí as duas mensagens ao Caio pelo nome antes delas. Tratei os dois como a gráfica, sem perguntar se a Ana conhece o Caio e sem apresentá-lo no rascunho. Cadastrei o Caio por `definir-pessoa`, ligado à empresa.
@@ -264,9 +224,6 @@ Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atr
 - Um nome novo aparece no chat de uma empresa: é uma colega dela, não da equipe de quem usa a habilidade. Registre-a e siga.
 
 ## Pegadinhas
-
-- A pergunta se a marca faz sentido para a curadoria parece cortesia. Com o convite feito e o pagamento em pauta, ela volta a uma etapa que já passou e põe em dúvida o que o contato decidiu.
-- Um elogio do contato parece só simpatia. Se ele descreve a marca como outro tipo de negócio, responder só "obrigada" o confirma.
 
 - Uma mensagem num grupo parece ser da pessoa que costuma falar pela organização. O remetente é o que o canal mostra naquela mensagem: confira o nome ou o número antes de atribuí-la.
 - O texto que a leitura devolve parece dizer quem falou. Ele só traz as frases. Antes de atribuir uma fala ou um dado, como onde alguém trabalhou, confira o lado da bolha na captura: a verde, à direita, é nossa, e a cinza, à esquerda, é do contato.
