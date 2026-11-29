@@ -2392,6 +2392,22 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses answering the person chatting with the AI, locking spelling, changing a content format, and assuming a customer, a piece, an opportunity, or commercial history
 
+### registrar-aporte-ou-retirada
+- **Stability**: experimental
+- **Description**: Record the money a person tied to the company puts into it or takes out of it, such as a contribution, a loan, a repayment, or a withdrawal, after the opinion of the accounting agent
+- **Properties**:
+  - Lives at `.agents/skills/registrar-aporte-ou-retirada/SKILL.md`
+  - Reads the movements list from the data source the person gives or from the project instructions, and stops when it is not in the connected workspace
+  - Checks that the destination account belongs to the company by the tax number of the Pix key on the receipt
+  - Calls the accounting agent with the facts and shows its opinion before saving, and keeps the nature as to be confirmed until the person decides
+  - Looks the movement up by transaction ID before creating it, and creates one page per movement
+  - Records a repayment in cash as a movement in the opposite direction linked to the loan, and reads the balance to repay from the list instead of rebuilding it from the conversation
+  - Sends a repayment in products to the sale skill, and never turns the person's money into an expense
+  - Does not create the list or a property, and records the data as a dated comment on the account page when the list has no place for it
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses sales, expenses, durable assets, and debts with charges
+
 ### registrar-ciclo-do-ativo
 - **Stability**: experimental
 - **Description**: Record what happens to a durable asset after it exists
