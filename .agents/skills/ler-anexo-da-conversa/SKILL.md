@@ -3,7 +3,7 @@ name: ler-anexo-da-conversa
 description: Abre cada anexo de uma conversa, como áudio, vídeo com fala, PDF e foto, e o entrega a quem sabe lê-lo, gravando o resultado no registro e no cadastro do assunto. Usada ao ler uma conversa que tem anexo, mesmo só para registrar. Não serve para achar a conversa, transcrever um arquivo local nem ler o texto de uma imagem solta.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - conversar-no-whatsapp
     - definir-tecido
@@ -43,7 +43,7 @@ flowchart LR
 
 Mostre o texto de um áudio inteiro, sem resumir, com a palavra que pode estar errada marcada como incerta. A transcrição entra no registro da conversa, como o comentário datado, e no que você conclui dela. Nunca escreva que o áudio "não foi transcrito" quando a transcrição roda local e sem custo: só a falha dela, dita com o que falhou, ou o programa ou o modelo por instalar, que pede o sim, deixam o áudio sem texto.
 
-Com `Reação ao áudio transcrito` preenchida, reaja ao áudio, sem perguntar.
+Com `Reação ao áudio transcrito` preenchida, reaja ao áudio, sem perguntar. Não reaja quando a skill que chamou vai apagar o áudio depois de salvo o texto, como `triar-conversas` com `Apagar áudio transcrito` em `sim`: a reação ficaria no grupo e a mensagem sumiria para a pessoa.
 
 ### Passo 3
 

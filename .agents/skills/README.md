@@ -1242,6 +1242,7 @@ flowchart LR
   triar_conversas --> definir_tarefa
   triar_conversas --> enviar_mensagem_no_slack
   triar_conversas --> identificar_duplicata
+  triar_conversas --> ler_anexo_da_conversa
   triar_conversas --> manter_contato_no_whatsapp
   triar_conversas --> organizar_emails
   triar_conversas --> organizar_ponto_de_contato
