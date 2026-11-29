@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search
 compatibility: Precisa de internet. A busca no e-mail conectado usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.9.2"
   related:
     - procurar-inscricao
     - definir-inscricao
@@ -44,6 +44,8 @@ Quando o e-mail traz um contrato ou outro documento para assinar ou conferir, a 
 Não copie o corpo inteiro, código, número do pedido nem link com token, a menos que a pessoa peça. Não crie tarefa. Não responda, encaminhe nem apague a mensagem.
 
 Aplique rótulos sempre usando a habilidade `rotular-item` em cada conversa de e-mail que você leu, com quem age agora e o contexto entre `Etiquetas de contexto`. Sem uma ferramenta que rotule e-mail na sessão, diga quais conversas ficaram sem rótulo.
+
+A conversa que a busca devolveu sem rótulo de estado ou de contexto, lida ou só listada, também recebe os rótulos na mesma rodada, sem avisar antes e sem perguntar. A resposta diz depois os rótulos aplicados, não pergunta se pode aplicá-los.
 
 Quando o e-mail que você leu traz o resultado de uma seleção, como aprovada, não selecionada ou lista de espera, grave o resultado no mesmo turno, seguindo `definir-inscricao`, na inscrição da edição de que o e-mail fala. Não pergunte se a pessoa quer gravar: o e-mail é a prova, e ela já espera a lista atualizada. Se a inscrição não existe na lista, diga isso e não crie uma só por esse e-mail. Se casam várias, nomeie e pergunte, como `definir-inscricao` manda. A resposta diz o que foi gravado, com o link da página.
 
@@ -198,6 +200,14 @@ A mensagem da organizadora diz o horário da montagem e não pede resposta. Apli
 ### a CASE respondeu sobre a seleção?
 
 Sim: o e-mail de 22/11/2026 da VeeCee diz que a startup não foi selecionada para as Rodadas de Negócios do CASE 2026. Gravei o status de não selecionada na inscrição dessa edição, por `definir-inscricao`, e deixei o link da página. Não perguntei antes de gravar.
+
+### Conversa achada sem rótulo e deixada assim
+
+Se você achar na busca uma conversa sem rótulo e só avisar a pessoa, ela precisa pedir o que a regra já manda.
+
+1. Passe cada conversa devolvida sem rótulo por `rotular-item`, com estado e contexto, na mesma rodada.
+2. Não pergunte antes. Diga na resposta o rótulo que ficou em cada uma.
+3. Em dúvida entre dois contextos, aplique o que o assunto da conversa indica e diga a escolha.
 
 ## Casos-limite
 
