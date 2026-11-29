@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - cadastrar-foto-de-moda
     - escrever-link
@@ -60,6 +60,8 @@ Um tipo com pessoa modelo exige a foto de uma pessoa real fornecida. Nunca gere 
 ### Passo 4
 
 Na imagem de produto isolado, troque o fundo por branco puro `#FFFFFF` ou por transparência real, e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
+
+A troca de fundo e a limpeza saem da geração, nunca de uma máscara de cor ou de um recorte feito no computador, que deixam borda dura, o manequim e a luz amadora à vista e não reconstroem a apresentação.
 
 Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o menos visíveis possível sem confundi-los com a transparência real da peça: a trama, os vazados e a profundidade continuam legíveis, e a área vazada não vira preto sólido.
 
@@ -125,10 +127,11 @@ Todo registro de foto que a resposta citar leva o link da página, como `escreve
 
 ### Recorte vendido como foto profissional
 
-Se você só remover o fundo e colar sobre branco, a peça segue torta e amadora.
+Se você só remover o fundo e colar sobre branco, no computador ou na ferramenta, a peça segue torta e amadora, e a pessoa reprova a imagem.
 
-1. Reconstrua a apresentação sem mudar a modelagem.
-2. Se a ferramenta só recorta, mantenha `Precisa gerar`.
+1. Reconstrua a apresentação sem mudar a modelagem, com a ferramenta de geração.
+2. Se só houver recorte, mantenha `Precisa gerar` e não o mostre como candidata a foto principal, capa ou ícone.
+3. Use o recorte só como referência de fidelidade da geração.
 
 ### Correção que apaga outro detalhe
 
@@ -179,7 +182,7 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - A foto vem sem anexo, só descrita: peça o anexo antes de gerar.
 - A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o branco.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
-- Não há ferramenta de imagem na sessão: diga o que fazer à mão e não simule o resultado.
+- Não há ferramenta de imagem na sessão: procure antes nos conectores e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte.
 - O plano da ferramenta barra a geração depois de algumas peças: siga para a próxima ferramenta da lista, e só quando a lista acabar diga quais peças ficaram sem foto, sem gerar só por texto.
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.
 - Duas ferramentas geram a mesma peça: mostre as duas lado a lado, com a ferramenta de cada uma, e só a escolhida avança.
@@ -191,6 +194,7 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - A foto amadora parece motivo para pedir nova foto. Só um trecho que impede a leitura fiel pede foto complementar.
 - A assimetria da peça parece erro de montagem. Confirme antes de corrigir.
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
+- Um recorte limpo sobre branco parece tratamento. Ele é matéria-prima da geração, e a imagem final sai da ferramenta.
 - A foto da peça aberta parece boa forma para a versão vestida. Ela dá cor, acabamento e gola, e a forma vem do manequim.
 - Uma ferramenta que falha parece fim da tarefa. A lista de ferramentas tem alternativas, e a pessoa escolhe entre os resultados.
 - Um resultado fiel à primeira vista parece aprovado. Contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
