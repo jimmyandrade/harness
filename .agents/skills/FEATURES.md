@@ -969,7 +969,7 @@ How these skills relate is in `README.md`, in this folder.
 
 ### definir-grafia
 - **Stability**: experimental
-- **Description**: Settle the spelling of a person or a company and keep a newly seen wrong form
+- **Description**: Settle the spelling of a person, a company, or a product named by the team, and keep a newly seen wrong form
 - **Properties**:
   - Lives at `.agents/skills/definir-grafia/SKILL.md`
   - Says which name goes in each use: the civil name for a form that asks for the official document, the social name for a registration that accepts it and for every message, and stops to ask when the civil name is empty
@@ -982,6 +982,7 @@ How these skills relate is in `README.md`, in this folder.
   - Resolves names in dictated commands accompanying images, including expense requests, before the caller writes them
   - Returns the canonical name, record link, and search variants to the caller without altering the original evidence or executing the operation
   - Treats phonetic similarity as a candidate, not identity confirmation; an explicit correction pointing at a record confirms the match
+  - Resolves a product nickname from a team phrase, searching the product pages, the variants, and the stock units, before a text to a third party, writes the canonical product name, proposes adding the nickname to the product name variations without writing until the person agrees, and asks when a nickname points to more than one product
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses creating the company, renaming the record, and executing the destination operation
@@ -1896,6 +1897,21 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] Divergent sources produce a per-field diff before any change
   - [ ] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
 
+### ler-anexo-da-conversa
+- **Stability**: experimental
+- **Description**: Open each attachment of a conversation, such as audio, video with speech, PDF, and photo, and hand it to the skill that can read it, recording the result in the conversation record and in the subject's registry
+- **Properties**:
+  - Lives at `.agents/skills/ler-anexo-da-conversa/SKILL.md`
+  - Opens every attachment in the same reading, in any task and without waiting for a request, instead of listing only its name and size
+  - Sends audio and speech video to transcrever-audio-e-video and images to reconhecer-imagem, and reads the text of a document and the images inside it
+  - Shows the whole transcription with the doubtful word marked as uncertain, and records it as the dated comment of the conversation
+  - Reacts to a transcribed audio only when the reaction parameter is filled
+  - Saves the document's data in the registry the subject's skill names, with the file in its file field, and says what changed and what does not match
+  - Asks for the order status when a price list cites an item the person ordered
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] Three cases validated with the person
+
 ### limpar-copias-de-trabalho
 - **Stability**: experimental
 - **Description**: Remove the git worktrees and the local branches already merged into the base, including those of other sessions, after checking that nothing is lost
@@ -2375,6 +2391,22 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses answering the person chatting with the AI, locking spelling, changing a content format, and assuming a customer, a piece, an opportunity, or commercial history
+
+### registrar-aporte-ou-retirada
+- **Stability**: experimental
+- **Description**: Record the money a person tied to the company puts into it or takes out of it, such as a contribution, a loan, a repayment, or a withdrawal, after the opinion of the accounting agent
+- **Properties**:
+  - Lives at `.agents/skills/registrar-aporte-ou-retirada/SKILL.md`
+  - Reads the movements list from the data source the person gives or from the project instructions, and stops when it is not in the connected workspace
+  - Checks that the destination account belongs to the company by the tax number of the Pix key on the receipt
+  - Calls the accounting agent with the facts and shows its opinion before saving, and keeps the nature as to be confirmed until the person decides
+  - Looks the movement up by transaction ID before creating it, and creates one page per movement
+  - Records a repayment in cash as a movement in the opposite direction linked to the loan, and reads the balance to repay from the list instead of rebuilding it from the conversation
+  - Sends a repayment in products to the sale skill, and never turns the person's money into an expense
+  - Does not create the list or a property, and records the data as a dated comment on the account page when the list has no place for it
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses sales, expenses, durable assets, and debts with charges
 
 ### registrar-ciclo-do-ativo
 - **Stability**: experimental

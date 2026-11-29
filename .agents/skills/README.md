@@ -143,6 +143,7 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     lancar_venda["lancar-venda"]
+    ler_anexo_da_conversa["ler-anexo-da-conversa"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -186,6 +187,7 @@ flowchart LR
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
+    registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
@@ -373,6 +375,7 @@ flowchart LR
   conversar_no_whatsapp --> enviar_email
   conversar_no_whatsapp --> escrever_link
   conversar_no_whatsapp --> lancar_despesa_da_empresa
+  conversar_no_whatsapp --> ler_anexo_da_conversa
   conversar_no_whatsapp --> manter_contato_no_whatsapp
   conversar_no_whatsapp --> procurar_agenda
   conversar_no_whatsapp --> procurar_tarefa
@@ -381,6 +384,7 @@ flowchart LR
   conversar_no_whatsapp --> reconhecer_imagem
   conversar_no_whatsapp --> redigir_com_tom_de_voz
   conversar_no_whatsapp --> rotular_item
+  conversar_no_whatsapp --> transcrever_audio_e_video
   conversar_no_whatsapp --> triar_conversas
   conversar_no_whatsapp --> usar_whatsapp_web
   convidar_para_evento --> acompanhar_resposta_no_whatsapp
@@ -602,6 +606,7 @@ flowchart LR
   definir_lancamento_financeiro --> lancar_despesa_da_empresa
   definir_lancamento_financeiro --> lancar_despesa_pessoal
   definir_lancamento_financeiro --> lancar_venda
+  definir_lancamento_financeiro --> registrar_aporte_ou_retirada
   definir_lancamento_financeiro --> revisar_financas
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
@@ -920,6 +925,12 @@ flowchart LR
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> rotular_item
+  ler_anexo_da_conversa --> conversar_no_whatsapp
+  ler_anexo_da_conversa --> definir_tecido
+  ler_anexo_da_conversa --> reconhecer_imagem
+  ler_anexo_da_conversa --> transcrever_audio_e_video
+  ler_anexo_da_conversa --> triar_conversas
+  ler_anexo_da_conversa --> usar_whatsapp_web
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
@@ -1154,6 +1165,12 @@ flowchart LR
   redigir_com_tom_de_voz --> definir_vocabulario
   redigir_com_tom_de_voz --> perfilar_tom_de_voz
   redigir_com_tom_de_voz --> rascunhar_mensagem
+  registrar_aporte_ou_retirada --> definir_ativo_imobilizado
+  registrar_aporte_ou_retirada --> definir_conta_bancaria
+  registrar_aporte_ou_retirada --> definir_lancamento_financeiro
+  registrar_aporte_ou_retirada --> definir_obrigacao_financeira
+  registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
+  registrar_aporte_ou_retirada --> lancar_venda
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
@@ -1235,6 +1252,7 @@ flowchart LR
   triar_conversas --> definir_tarefa
   triar_conversas --> enviar_mensagem_no_slack
   triar_conversas --> identificar_duplicata
+  triar_conversas --> ler_anexo_da_conversa
   triar_conversas --> manter_contato_no_whatsapp
   triar_conversas --> organizar_emails
   triar_conversas --> organizar_ponto_de_contato
