@@ -187,6 +187,7 @@ flowchart LR
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
+    registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
@@ -603,6 +604,7 @@ flowchart LR
   definir_lancamento_financeiro --> lancar_despesa_da_empresa
   definir_lancamento_financeiro --> lancar_despesa_pessoal
   definir_lancamento_financeiro --> lancar_venda
+  definir_lancamento_financeiro --> registrar_aporte_ou_retirada
   definir_lancamento_financeiro --> revisar_financas
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
@@ -1161,6 +1163,12 @@ flowchart LR
   redigir_com_tom_de_voz --> definir_vocabulario
   redigir_com_tom_de_voz --> perfilar_tom_de_voz
   redigir_com_tom_de_voz --> rascunhar_mensagem
+  registrar_aporte_ou_retirada --> definir_ativo_imobilizado
+  registrar_aporte_ou_retirada --> definir_conta_bancaria
+  registrar_aporte_ou_retirada --> definir_lancamento_financeiro
+  registrar_aporte_ou_retirada --> definir_obrigacao_financeira
+  registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
+  registrar_aporte_ou_retirada --> lancar_venda
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
