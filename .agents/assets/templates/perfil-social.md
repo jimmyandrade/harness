@@ -2,7 +2,7 @@
 name: perfil-social
 description: Formato da análise de um perfil social, com identidade, estética, público, risco de marca e o veredito com a nota por eixo, os sinais verdes e vermelhos e o próximo passo.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 ## Contexto
@@ -71,6 +71,13 @@ Só para o perfil de pessoa.
 - Gancho de abordagem: <um post ou assunto específico>
 - Proposta mais natural: <envio de peça, colaboração com narrativa, look para evento, cupom ou afiliado, editorial>
 - O que a marca ganha: <autoridade, alcance numa cena, conversão, conteúdo de usuário, conexão com um nicho>
+
+### Vocabulário e tom de voz do perfil
+
+- Palavras e expressões que se repetem: <termos que o perfil usa para falar de si, do produto e do público, com o post ou o destaque e a data>
+- Registro: <formal ou informal, tratamento, gênero gramatical, pontuação, emoji e humor>
+- O que o perfil procura: <pedido, vaga, tipo de marca ou produto que ele diz buscar, com o post ou o destaque e a data>
+- O que a marca tem que atende: <produto, processo ou história da marca que responde ao que o perfil procura, para a apresentação mostrar isso>
 
 ### Veredito
 
