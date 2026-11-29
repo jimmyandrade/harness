@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.5.2"
   aliases:
     - definir-lancamento
   related:
@@ -75,6 +75,7 @@ flowchart LR
   T{O que chegou?} -->|gasto da empresa| D[lancar-despesa-da-empresa]
   T -->|venda| V[Habilidade de venda]
   T -->|pessoal| P[lancar-despesa-pessoal]
+  T -->|aporte, retirada ou outra entrada que não é venda| A[Agente contabilidade]
   T -->|falta dado| Q[Pergunte e não grave]
   T -->|estoque| E[gerenciar-estoque]
   T -->|DRE, fluxo ou preço| R[revisar-financas]
@@ -90,6 +91,8 @@ Sem dizer se é da empresa ou pessoal, se é venda ou gasto, ou a forma de receb
 ### Passo 3
 
 Pessoal fica fora da fonte da empresa e segue `lancar-despesa-pessoal`. Gasto da empresa segue `lancar-despesa-da-empresa`. Não crie uma segunda página. Venda segue a `Habilidade de venda`, quando as instruções do projeto a indicarem. Sem ela, diga que a venda fica fora desta habilidade e não grave. Não use a lista de despesas e investimentos para venda. Não invente a fonte.
+
+Aporte de sócio ou de terceiro, retirada, distribuição de lucro, empréstimo de pessoa e qualquer outra entrada ou saída que não é venda nem gasto é tratado pelo agente `contabilidade`, que define a natureza e o lançamento. O parecer dele vai à pessoa antes de qualquer gravação. A fonte sem lugar para esse movimento não ganha estrutura nova: diga a limitação e não grave.
 
 ### Passo 4
 
@@ -113,6 +116,7 @@ flowchart LR
   L -->|tarifa ou taxa do meio de pagamento| T[Gasto da empresa, em despesas comerciais ou financeiras]
   L -->|transferência entre contas do titular| N[Não é receita nem gasto: não grave]
   L -->|transação não aprovada| X[Fica fora: rejeitada, cancelada ou devolvida]
+  L -->|aporte, retirada ou entrada de pessoa que não é venda| A[Agente contabilidade]
   L -->|empréstimo, entrada ou parcela| E[Pergunta: da empresa ou pessoal]
   L -->|entrada e saída parecida logo depois| S[Pergunta: pode ser saque no cartão de crédito]
   L -->|liberação sem venda, estorno, rendimento ou dúvida| Q[Pergunta]
@@ -133,6 +137,14 @@ As linhas que pedem pergunta vão juntas numa só, com a linha, o valor, a data 
 A resposta começa pela tabela do Passo 5 e traz a contagem por destino: lançadas, já existentes, fora dos registros e à espera de resposta.
 
 ## Problemas comuns
+
+### Aporte respondido de memória
+
+Se você responder a natureza do aporte ou da retirada de memória, ou mandar a pessoa perguntar ao contador, o parecer sai sem a conferência do agente e a pessoa faz o trabalho dele.
+
+1. Acione o agente `contabilidade` antes de responder.
+2. Leve o parecer dele à pessoa, com o que ele não conseguiu confirmar.
+3. Não grave antes da decisão da pessoa.
 
 ### Lista tratada como uma frase
 
@@ -191,6 +203,10 @@ Era pessoal. Ficou fora da fonte da empresa e seguiu `lancar-despesa-pessoal`.
 
 Três tentativas rejeitadas do mesmo Pix ficaram de fora. Cada linha aprovada foi classificada. As vendas seguiram a habilidade de venda, os gastos da empresa seguiram `lancar-despesa-da-empresa`, e uma transferência entre contas do titular ficou de fora. Uma entrada de R$ 1.000,00 seguida de uma saída de R$ 950,00 dois minutos depois, os empréstimos e os gastos sem dono claro entraram na pergunta única. A resposta trouxe a tabela e a contagem por destino.
 
+### Pix de R$ 191,43 de uma conta pessoal para a conta da empresa
+
+Não era venda nem gasto, e a fonte não tinha lugar para aporte. Acionei o agente `contabilidade`, levei o parecer dele à pessoa e não gravei nem criei campo.
+
 ### Assinatura cobrada em dólar
 
 O valor em dólar, o câmbio, a data e a fonte do câmbio vieram da fatura. O valor convertido ficou na `Moeda`. Segui `lancar-despesa-da-empresa`.
@@ -204,6 +220,7 @@ O valor em dólar, o câmbio, a data e a fonte do câmbio vieram da fatura. O va
 - A lista não traz o período ou de onde ler: pergunte. Não grave.
 - A lista traz uma transação rejeitada, cancelada ou devolvida: não grave e não some o valor.
 - A lista traz um empréstimo, na entrada ou na parcela: pergunte se é da empresa ou pessoal antes de gravar.
+- Aporte, retirada ou entrada de pessoa que não é venda: acione o agente `contabilidade` e leve o parecer à pessoa antes de gravar.
 - A mesma lista chega de novo: cada habilidade dona busca antes de criar. Não duplique.
 - A classe não existe na fonte: pergunte. Não crie a categoria.
 - A lista de estoque segue `gerenciar-estoque`. DRE, fluxo, diagnóstico, auditoria e preço seguem `revisar-financas`. O mês à frente segue `definir-planejamento-financeiro`.
@@ -214,6 +231,7 @@ O valor em dólar, o câmbio, a data e a fonte do câmbio vieram da fatura. O va
 - Venda recebida na hora parece gasto. A lista de despesas e investimentos não recebe venda.
 - Aluguel parece sempre da empresa. Aluguel de casa é pessoal e fica fora da fonte da empresa.
 - Empréstimo e financiamento parecem custo. Na chave `Classes do gasto`, ficam em despesas financeiras.
+- Aporte parece transferência entre contas do titular. Quando a pessoa que envia não é o titular da conta que recebe, é movimento de patrimônio, e o agente `contabilidade` define a natureza.
 - Uma transferência entre contas do titular parece saída e entrada. Não é gasto nem receita, e fica fora dos registros.
 - A tarifa do meio de pagamento parece ruído do extrato. É gasto da empresa.
 - A conversa parece o histórico. O saldo sai da fonte. Lançamento anterior permanece.
