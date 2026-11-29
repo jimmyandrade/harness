@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -122,6 +122,8 @@ Quando a oportunidade é uma visita, como a de uma semana de moda, o caminho par
 Leva ainda quem a empresa já conhece, achado no Notion: pessoas, negociações e edições anteriores do mesmo grupo ou de eventos parecidos em que alguém da empresa atuou, como apresentadora ou expositora. Isso serve de abertura na mensagem.
 
 Pergunte se a pessoa topa e se escreve à organização. Com o sim ao contato, o rascunho segue `consultar-responsavel-pela-oportunidade`, e nada é enviado antes do sim ao texto.
+
+A primeira mensagem à organização se apresenta e mostra o que a marca tem que responde ao que a organização diz procurar. Pergunta a disponibilidade, de quem é a iniciativa e quem cuida da curadoria e das inscrições, e não pergunta valor, data específica nem dados de público: o lugar da marca no funil ainda está em aberto. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
 
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
 
