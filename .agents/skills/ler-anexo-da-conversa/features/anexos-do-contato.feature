@@ -41,3 +41,8 @@ Funcionalidade: Ler os anexos da conversa
       Dado que a exportação veio sem os arquivos de mídia
       Quando a conversa é lida
       Então a resposta diz que o áudio não veio e pede o arquivo
+
+    Exemplo: Áudio que outra skill vai apagar
+      Dado que a skill que chamou vai apagar o áudio depois de salvo o texto
+      Quando o áudio é transcrito
+      Então nenhuma reação é posta nele, mesmo com `Reação ao áudio transcrito` preenchida
