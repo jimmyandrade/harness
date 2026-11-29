@@ -3,7 +3,7 @@ name: mesclar-pull-request
 description: Mescla um pull request aberto na branch base e faz o que vem depois do merge, inclusive quando a pessoa avisa que mesclou. Usada quando a pessoa pede para mesclar, colocar na main ou diz que um PR foi mesclado, mesmo sem dizer merge. Não serve para fechar sem merge, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
@@ -175,7 +175,7 @@ O PR mudava a mensagem de erro do CI para uma branch com o prefixo de um agente 
 - O PR está em rascunho: diga isso e pergunte se tira do rascunho antes. O merge não tira sozinho.
 - Um PR da pilha está em rascunho: o merge da pilha só aceita PR aberto e fora do rascunho, então pergunte se tira antes.
 - A pessoa pede para mesclar a base na branch: isso é `atualizar-branch-do-pull-request`, que usa rebase.
-- O PR é de release, como o do Release Please: depois do merge, a tag sai pelo CI. Atualize o plugin instalado quando as instruções do projeto mandarem.
+- O PR é de release, como o do Release Please: depois do merge, a tag sai pelo CI. Com a tag publicada, atualize o plugin instalado sem esperar pedido: atualize o marketplace, atualize o plugin e diga que a sessão precisa reiniciar para valer. Vale também para o plugin de um harness de negócio.
 - Vários PRs ligados numa pilha do GitHub, como `fatiar-pull-request` monta: mescle a pilha com `gh stack merge`, que a funde de baixo para cima, tudo ou nada.
 - Vários PRs sem pilha: mescle na ordem de dependência.
 - Em vários PRs, o Passo 2 vale para cada PR até o escolhido, e o Passo 3, para cada PR que entrou.
