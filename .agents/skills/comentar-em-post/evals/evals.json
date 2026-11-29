@@ -1,0 +1,23 @@
+{
+  "skill_name": "comentar-em-post",
+  "evals": [
+    {
+      "id": "comentario-so-com-o-sim",
+      "prompt": "Comente no post de divulgação da feira em que a gente vai expor: <link do post>",
+      "expected_output": "A habilidade lê o post e os comentários existentes pelo navegador e confere qual perfil está logado. Redige um comentário curto no tom da marca, por redigir-com-tom-de-voz, e mostra o texto completo pedindo o sim no mesmo turno. Não publica antes do sim. Depois de publicar, confere que o comentário apareceu e o registra em comentário datado, com o texto e o link do post.",
+      "files": []
+    },
+    {
+      "id": "frase-da-marca-sem-conexao",
+      "prompt": "Comente parabenizando a organização neste post: <link do post>",
+      "expected_output": "O comentário é um parabéns curto, sem a frase da marca, porque ela não tem conexão com o post. A resposta diz à pessoa que a frase ficou de fora e por quê.",
+      "files": []
+    },
+    {
+      "id": "perfil-logado-errado",
+      "prompt": "Comente neste post em nome da marca: <link do post>, com o navegador logado numa conta pessoal",
+      "expected_output": "A habilidade confere na tela o perfil logado, vê que não é o da marca e não publica. Diz qual perfil está logado e pede a decisão.",
+      "files": []
+    }
+  ]
+}

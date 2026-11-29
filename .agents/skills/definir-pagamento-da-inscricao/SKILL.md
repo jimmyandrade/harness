@@ -1,11 +1,11 @@
 ---
 name: definir-pagamento-da-inscricao
-description: Use essa habilidade sempre que for tratar o prazo, o valor, o sinal ou a chave Pix para pagar uma inscrição ou a vaga numa feira ou evento, ou antes de pagar a um terceiro, mesmo sem dizer pagamento. NÃO use para gravar o status da inscrição, lançar a despesa depois de paga, preencher o formulário nem pagar pela pessoa.
+description: Use essa habilidade sempre que for tratar o prazo, o valor, o sinal ou a chave Pix para pagar uma inscrição ou a vaga numa feira ou evento, ou antes de pagar a um terceiro, mesmo sem dizer pagamento. Cobre também o post de divulgação da organização, depois do pagamento. NÃO use para gravar o status da inscrição, lançar a despesa depois de paga, preencher o formulário nem pagar pela pessoa.
 allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   related:
     - definir-inscricao
     - definir-negociacao
@@ -14,6 +14,8 @@ metadata:
     - lancar-despesa-da-empresa
     - procurar-email
     - rascunhar-mensagem
+    - comentar-em-post
+    - definir-agenda
 ---
 
 # Definir pagamento da inscrição
@@ -59,6 +61,14 @@ Envie o comprovante à organização pelos dois canais. Pelo WhatsApp, o arquivo
 
 Registre o resultado como comentário datado na discussão da página da pessoa ou da empresa, por `definir-negociacao`. O pagamento feito vai por `lancar-despesa-da-empresa`, com o comprovante.
 
+### Passo 5
+
+Depois do pagamento e do evento na agenda, procure o post de divulgação da organização no Instagram: a pessoa passa o link, ou você o acha pelo perfil da organização. Com o post, proponha um comentário do perfil da marca nele, para dar visibilidade à marca. Sem post, não proponha nada.
+
+Leia o post pelo navegador: o texto, a data, o horário, o local e os comentários que já existem, em tom e tamanho. Use esses dados para completar o evento na agenda, por `definir-agenda`, e o registro do evento, conferindo contra o que já está lá. Dado que diverge do que já está registrado vai à pessoa, não se grava sozinho.
+
+Com o post lido e o evento completo, o comentário da marca nele segue `comentar-em-post`, com o link do post e o motivo, a visibilidade da marca. Quem redige, pede o sim, publica e registra o comentário é essa habilidade.
+
 ## Problemas comuns
 
 ### Pedido à organização antes do pagamento
@@ -85,6 +95,13 @@ Se você entregar a chave Pix sem o titular e o banco, a pessoa paga a um nome q
 2. Compare com o nome da organização e diga o resultado.
 3. Sem batida, peça à organização a confirmação do nome e do banco antes do pagamento.
 
+### Post da organização sem comentário da marca
+
+Se você registrar a taxa e o evento e deixar o post de divulgação da organização passar, a marca perde a visibilidade que a participação dá.
+
+1. Com o post, leia-o pelo navegador e complete o evento na agenda e no registro do evento.
+2. Passe o comentário da marca a `comentar-em-post`.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -93,18 +110,24 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Consultei a chave na tela de conferência do app de pagamento, sem pagar. O titular era uma pessoa física com um nome diferente do da organização, e o banco não tinha sido informado. Disse isso à pessoa, registrei a consulta na discussão da página da organização e propus pedir à organização o nome do titular e o banco antes do pagamento.
 
+### A taxa da feira foi paga, o evento está na agenda e a pessoa passou o link do post de divulgação da organização.
+
+Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data e o horário contra o evento e completei o local que faltava. Passei o comentário da marca a `comentar-em-post`, com o link do post.
+
 ## Casos-limite
 
 - O prazo de pagamento está dentro de `Prazo curto para pagar`: peça só o que falta para pagar, sem perguntar de desconto.
 - A organização já informou titular e banco por escrito e a tela mostra os mesmos: diga que batem e devolva a decisão à pessoa.
 - A tela de conferência não abre ou pede senha: não digite nada. Diga o que falhou e peça a confirmação à organização.
 - A chave é de um CNPJ e o nome da tela é um MEI com o número no nome: é o formato normal desse cadastro. Compare o documento e o banco com o que a organização disse.
+- Não há post de divulgação da organização, ou a pessoa não passou o link e o perfil da organização não o mostra: não proponha comentário.
 
 ## Pegadinhas
 
 - Perguntar da reserva ou do desconto parece prudência antes de pagar. A reserva vem do pagamento, e com o prazo curto o desconto já oferecido por escrito vale como foi dito.
 - Consultar a chave parece o primeiro passo de pagar. A tela de conferência só mostra o titular: pagar começa em "Continuar", e quem continua é a pessoa.
 - A busca na internet pelo titular costuma voltar vazia para MEI. A tela de conferência do app de pagamento é a fonte.
+- O post da organização parece só divulgação. Ele também traz data, horário e local que completam o evento e o registro.
 
 ## Scripts disponíveis
 

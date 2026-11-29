@@ -34,6 +34,7 @@ flowchart LR
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
+    comentar_em_post["comentar-em-post"]
     completar_despesa_de_compra["completar-despesa-de-compra"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conciliar_recebimento["conciliar-recebimento"]
@@ -325,6 +326,9 @@ flowchart LR
   classificar_estado_do_termo --> gravar_termos_no_vocabulario
   classificar_estado_do_termo --> validar_plano_de_vocabulario
   classificar_melhoria_tecnica --> priorizar_itens
+  comentar_em_post --> definir_negociacao
+  comentar_em_post --> escrever_legenda_do_post
+  comentar_em_post --> redigir_com_tom_de_voz
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
@@ -653,6 +657,8 @@ flowchart LR
   definir_orcamento_de_fornecedor --> reconhecer_imagem
   definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
   definir_orcamento_de_fornecedor --> usar_whatsapp_web
+  definir_pagamento_da_inscricao --> comentar_em_post
+  definir_pagamento_da_inscricao --> definir_agenda
   definir_pagamento_da_inscricao --> definir_inscricao
   definir_pagamento_da_inscricao --> definir_negociacao
   definir_pagamento_da_inscricao --> definir_tarefa
