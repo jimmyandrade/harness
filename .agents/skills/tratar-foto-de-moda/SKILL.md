@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - cadastrar-foto-de-moda
     - escrever-link
@@ -43,13 +43,15 @@ Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não 
 
 Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido.
 
+Leia também o feedback das gerações anteriores da mesma ferramenta e do mesmo tipo de peça, registrado nos comentários, e leve ao pedido o que a pessoa responsável pela criação já corrigiu, para a mesma falha não voltar.
+
 A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem subir arquivo à parte. Um link temporário de arquivo, como o que o Notion devolve e que vale 1 hora, serve se a geração rodar logo. Mostre à pessoa o custo em créditos de cada geração e rode só com o sim dela. Resolução e raciocínio alto podem custar mais que a estimativa inicial, e um plano gratuito pode barrar a segunda ou a terceira geração.
 
 Quando a ferramenta principal de `Ferramentas de geração de imagem` falhar por limite do plano, crédito ou indisponibilidade, siga para a próxima da lista, sempre com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando ela cobrar.
 
 Ferramenta de conversa no navegador, sem API, vem por último, e a foto de referência sobe por arquivo, nunca por um link da conta de quem pediu.
 
-Quando mais de uma ferramenta gerar a mesma peça, entregue todas lado a lado, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando as candidatas lado a lado. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida avança no registro, e as outras ficam como tentativas nas observações de fidelidade.
+Quando mais de uma ferramenta gerar a mesma peça, entregue todas lado a lado, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando as candidatas lado a lado. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida avança no registro. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
 
 Pare só quando a lista acabar: diga quais peças ficaram sem foto e não troque por uma geração só de texto, que não preserva a peça.
 
@@ -122,6 +124,10 @@ O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma
 A foto fica `Precisa revisar` até a aprovação explícita da pessoa.
 
 Depois da avaliação humana, registre a avaliação como comentário datado na página do produto, na página de cada foto e nas mídias brutas de referência, e as características da peça como comentário do produto.
+
+A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o resumo do pedido, o feedback da pessoa e o motivo da escolha ou da recusa. Uma geração não escolhida não vira foto da lista e vive só nesse comentário, e as observações de fidelidade guardam só o estado atual da foto escolhida.
+
+O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que esta habilidade não edita sozinha.
 
 Nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
