@@ -1,0 +1,17 @@
+{
+  "skill_name": "conferir-login-salvo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Será que já salvamos no 1Password a senha do site do fornecedor exemplo.com.br?",
+      "expected_output": "Responder só `tem` ou `não tem`, dizer o meio usado, sem mostrar usuário nem senha. Sem a linha de comando, pedir o login pelo Claude in Chrome, sem entrar no site nem usar `autofill_credential`, e liberar a autorização no fim. Dizer que um item aprovado não prova a data em que a senha foi salva.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Confira se o login do portal está no cofre, mas sem abrir o portal.",
+      "expected_output": "Pedir o endereço raiz do portal se faltar. Conferir só a existência do item, sem navegar nem preencher, e responder `tem` ou `não tem`.",
+      "files": []
+    }
+  ]
+}
