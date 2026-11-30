@@ -1,5 +1,55 @@
 # Changelog
 
+## [1.120.0](https://github.com/jimmyandrade/harness/compare/v1.119.0...v1.120.0) (2026-11-30)
+
+
+### Features
+
+* **comentar-em-post:** comment on another account's post for the brand, delegated by the payment skill ([#1613](https://github.com/jimmyandrade/harness/issues/1613)) ([2778192](https://github.com/jimmyandrade/harness/commit/2778192038e56261a9cf9772ffcbc60b5780f697))
+* **conversar-no-whatsapp:** read the contact's technical attachments and record them without being asked ([#1593](https://github.com/jimmyandrade/harness/issues/1593)) ([326012b](https://github.com/jimmyandrade/harness/commit/326012bda77c9a9688a131305ea381a035a5c6d8))
+* **escrever-copywriting:** write persuasive text from real brand hooks and add the copywriter agent ([#1614](https://github.com/jimmyandrade/harness/issues/1614)) ([6e834a6](https://github.com/jimmyandrade/harness/commit/6e834a6095eb026d2f6bff8d9f2f025483fef8fd))
+* **lancar-despesa-da-empresa:** send reversals and third-party aid to the accounting agent ([#1577](https://github.com/jimmyandrade/harness/issues/1577)) ([fcd7fb1](https://github.com/jimmyandrade/harness/commit/fcd7fb10bedc5bfc7b97c25acc75a66739e2413b))
+* **ler-anexo-da-conversa:** open each conversation attachment and hand it to the skill that reads it ([#1604](https://github.com/jimmyandrade/harness/issues/1604)) ([318dc1a](https://github.com/jimmyandrade/harness/commit/318dc1a2386a34ed47efa11782734e1cfb20b93a))
+* **rascunhar-pedido-de-suporte:** add skill to draft a support request about a screen ([#1578](https://github.com/jimmyandrade/harness/issues/1578)) ([28601a7](https://github.com/jimmyandrade/harness/commit/28601a781133a136226c8cb631a9f4ae3ee75287))
+* **registrar-aporte-ou-retirada:** add skill to record owner contributions and withdrawals through the accounting agent ([#1622](https://github.com/jimmyandrade/harness/issues/1622)) ([bc19f05](https://github.com/jimmyandrade/harness/commit/bc19f055595ed888f5850b32e38bdf2983b1c8a5))
+* **skills:** answer in-trip questions from the active trip and the navigation app forecast ([#1572](https://github.com/jimmyandrade/harness/issues/1572)) ([29bdcf2](https://github.com/jimmyandrade/harness/commit/29bdcf2b4649d2ad56138a8c43db879e7db9e279))
+* **tratar-foto-de-moda:** choose the presentation before generating and record the human evaluation as dated comments ([#1612](https://github.com/jimmyandrade/harness/issues/1612)) ([c74736c](https://github.com/jimmyandrade/harness/commit/c74736c9f9bf2972c943d4a44f42255d647d1c8c))
+* **tratar-foto-de-moda:** record feedback on every generation and feed it back ([#1621](https://github.com/jimmyandrade/harness/issues/1621)) ([7e0621c](https://github.com/jimmyandrade/harness/commit/7e0621c77b1684ca99d12d45bf66728452fff867))
+
+
+### Bug Fixes
+
+* **acompanhar-resposta-no-whatsapp:** read the conversation when the contact wrote and name every new chat ([#1580](https://github.com/jimmyandrade/harness/issues/1580)) ([e86126b](https://github.com/jimmyandrade/harness/commit/e86126b1d11aa4e993d3ac4cae767c8ef2cafded))
+* **acompanhar-resposta-no-whatsapp:** read the reply after sending without asking and bring the next step ready ([#1584](https://github.com/jimmyandrade/harness/issues/1584)) ([f6fd637](https://github.com/jimmyandrade/harness/commit/f6fd63703c99d3ac07e005ac290d73d8401ea8f9))
+* **agents:** show a period as separate start and end date columns ([#1586](https://github.com/jimmyandrade/harness/issues/1586)) ([eee08d3](https://github.com/jimmyandrade/harness/commit/eee08d3e7642f2f4d5b5274f32fd600b17368096))
+* **anexar-arquivo-no-whatsapp:** never send internal receipts or unchecked images to a third party ([#1598](https://github.com/jimmyandrade/harness/issues/1598)) ([11de1bd](https://github.com/jimmyandrade/harness/commit/11de1bd84a71771f895a861ea1ab3a7fad462f3c))
+* **cadastrar-foto-de-moda:** check a product photo album against the raw media records and report what is missing ([#1609](https://github.com/jimmyandrade/harness/issues/1609)) ([00319ac](https://github.com/jimmyandrade/harness/commit/00319ac1a366fc2f11c6c678fd112a58f030bfe2))
+* **cadastrar-foto-de-moda:** check the product photo fields first and ask for the source when they are empty ([#1607](https://github.com/jimmyandrade/harness/issues/1607)) ([0e7aace](https://github.com/jimmyandrade/harness/commit/0e7aacef36e3552a3a796409a99e402525129700))
+* **cadastrar-foto-de-moda:** fill type, angle and alt text of album raw media in the same run and read photos with a tested script ([#1610](https://github.com/jimmyandrade/harness/issues/1610)) ([3865a9f](https://github.com/jimmyandrade/harness/commit/3865a9fbd59c522bbc2197673163aacf4f75d494))
+* **conversar-no-whatsapp:** register requests and deadlines read in a conversation right away ([#1601](https://github.com/jimmyandrade/harness/issues/1601)) ([a2ac928](https://github.com/jimmyandrade/harness/commit/a2ac9282b09c262e826d8edf27e386b99d7ff56b))
+* **conversar-no-whatsapp:** transcribe every chat audio in the same round, in any task ([#1589](https://github.com/jimmyandrade/harness/issues/1589)) ([6346006](https://github.com/jimmyandrade/harness/commit/634600654c38dccf05d439c78d1fd7f526afc9c0))
+* **conversar-no-whatsapp:** treat every person of a company chat as the same counterpart ([#1592](https://github.com/jimmyandrade/harness/issues/1592)) ([f8676cc](https://github.com/jimmyandrade/harness/commit/f8676cc3cf72df02d00f620a23970450c85f0b96))
+* **definir-agenda:** search every calendar before saying an event does not exist ([#1579](https://github.com/jimmyandrade/harness/issues/1579)) ([460193e](https://github.com/jimmyandrade/harness/commit/460193edbdde03ab82a4f05d8ef29a6b168b2bde))
+* **definir-artigo-da-base-de-conhecimento:** open the tool and read it before listing what is missing for the article ([#1597](https://github.com/jimmyandrade/harness/issues/1597)) ([86dda31](https://github.com/jimmyandrade/harness/commit/86dda31246a0c17f3242dd67b7fba0f40c7552be))
+* **definir-grafia:** ask which product name is canonical when the team name differs from the registry title ([#1608](https://github.com/jimmyandrade/harness/issues/1608)) ([6d00015](https://github.com/jimmyandrade/harness/commit/6d000152f029e7ef798d2d94273df5132df8dc70))
+* **definir-grafia:** resolve a product nickname to the canonical name before writing to a third party ([#1606](https://github.com/jimmyandrade/harness/issues/1606)) ([a85e7cd](https://github.com/jimmyandrade/harness/commit/a85e7cd4837f7fe14b31a30c1d327905f512938e))
+* **definir-hospedagem:** never choose or confirm the payment method on a booking ([#1575](https://github.com/jimmyandrade/harness/issues/1575)) ([ac67e47](https://github.com/jimmyandrade/harness/commit/ac67e47d16cc654cac32458a172b1490544430bc))
+* **definir-inscricao:** ensure the calendar event exists when a registration is confirmed ([#1600](https://github.com/jimmyandrade/harness/issues/1600)) ([9543363](https://github.com/jimmyandrade/harness/commit/9543363d2e12a744c176b1c02f68eab0c57217d1))
+* **definir-perfil-social:** upload the screenshot file instead of saying it only exists in the chat ([#1574](https://github.com/jimmyandrade/harness/issues/1574)) ([72cb8bd](https://github.com/jimmyandrade/harness/commit/72cb8bdf9d8fdac1e200db2f342e47337f8c857b))
+* **evoluir-habilidade:** look for the old name in open pull request branches when renaming a skill ([#1582](https://github.com/jimmyandrade/harness/issues/1582)) ([27a5250](https://github.com/jimmyandrade/harness/commit/27a52501d920f0b845f1cf4e3fd2c2aa5491dbc3))
+* explain technical terms before asking the person to decide ([#1591](https://github.com/jimmyandrade/harness/issues/1591)) ([63e0fa4](https://github.com/jimmyandrade/harness/commit/63e0fa480167ef4df09e87f8477b05aa86b7f7f7))
+* **identificar-pagamento:** check the recipient CNPJ in the public registry before warning about a mismatch ([#1602](https://github.com/jimmyandrade/harness/issues/1602)) ([6eef22d](https://github.com/jimmyandrade/harness/commit/6eef22dbc9d99feec6fe3b30220424beea85f79b))
+* **investigar-problema:** compare rate and releases for any monitor alert and read the owning team's word before blaming a business-rule error ([#1587](https://github.com/jimmyandrade/harness/issues/1587)) ([ee0c78d](https://github.com/jimmyandrade/harness/commit/ee0c78da1507f7aae6744e4322b4300764971500))
+* **investigar-problema:** search tracked files and widen to other repositories before saying code was not found ([#1594](https://github.com/jimmyandrade/harness/issues/1594)) ([b1e9132](https://github.com/jimmyandrade/harness/commit/b1e9132f31261e147896ee2d78e94bb4021fa284))
+* **manter-contato-no-whatsapp:** save the contact as soon as the number enters the conversation, without asking or waiting for the draft approval ([#1590](https://github.com/jimmyandrade/harness/issues/1590)) ([59ab06d](https://github.com/jimmyandrade/harness/commit/59ab06dc8542291ae326e35098e26bacfad05c29))
+* **perfilar-tom-de-voz:** treat a delivered conversation history as a request to profile the tone and persist the history ([#1588](https://github.com/jimmyandrade/harness/issues/1588)) ([e9dc20e](https://github.com/jimmyandrade/harness/commit/e9dc20ee7f1475b3297b68076168f04f2eda0789))
+* **preparar-tarefa-do-pull-request:** skip the validation criterion on retroactive cards without the record ([#1570](https://github.com/jimmyandrade/harness/issues/1570)) ([430ce9a](https://github.com/jimmyandrade/harness/commit/430ce9af8a6969a62339e9ddad8d8183965f0677))
+* **procurar-email:** label unlabeled threads that a search returns ([#1615](https://github.com/jimmyandrade/harness/issues/1615)) ([c6e1ee1](https://github.com/jimmyandrade/harness/commit/c6e1ee1ddeee97f2673d986a315d80edf798f158))
+* read the parameters, search before asking and read small profiles in full ([#1623](https://github.com/jimmyandrade/harness/issues/1623)) ([0013d83](https://github.com/jimmyandrade/harness/commit/0013d830e031c0780610111b7946c1c21086a8a5))
+* **tratar-foto-de-moda:** choose the treatment level by photo and never ship a crop that fails the review ([#1620](https://github.com/jimmyandrade/harness/issues/1620)) ([5b10450](https://github.com/jimmyandrade/harness/commit/5b10450a09cef03a1e5f936f0b17aaf6c338f043))
+* **tratar-foto-de-moda:** recreate a product from an open-piece and a mannequin photo, fall back to other generation tools and compare details at full size ([#1611](https://github.com/jimmyandrade/harness/issues/1611)) ([e4e2954](https://github.com/jimmyandrade/harness/commit/e4e2954fcfde04e17db89fc377d4d57fd0eb4e3e))
+* **vocabulary:** leave out of the audit a term that a tagged row allows ([#1573](https://github.com/jimmyandrade/harness/issues/1573)) ([e167ee4](https://github.com/jimmyandrade/harness/commit/e167ee42b6a2fc14ef74c1411100c6c8cc3ac4bf))
+
 ## [1.119.0](https://github.com/jimmyandrade/harness/compare/v1.118.1...v1.119.0) (2026-11-27)
 
 
