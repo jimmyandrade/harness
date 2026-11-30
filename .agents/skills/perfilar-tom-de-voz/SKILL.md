@@ -3,7 +3,7 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - definir-negociacao
     - definir-vocabulario
@@ -60,6 +60,8 @@ O resumo fica onde `Onde guardar o resumo do tom` manda, como as notas do contat
 Perfil em andamento: leia cada mensagem nova da pessoa na conversa e acrescente só o padrão novo e recorrente ao termo e ao resumo. O perfil só é final quando a pessoa disser que finalizou: nesse momento, tire o rótulo por `rotular-item` e diga que o resumo é o definitivo.
 
 Anote a origem do perfil: quantas mensagens, de que período, que as de quem pediu foram excluídas e o que ficou de fora, como um áudio não transcrito. Mostre à pessoa o que foi derivado, para ela corrigir se não bateu.
+
+Perfilar com um rascunho esperando o sim não tira o rascunho da vista. Na mesma resposta que mostra o perfil, volte ao rascunho por `rascunhar-mensagem`: o texto inteiro num bloco, conferido contra o perfil, com o pedido do sim. Mostre-o também quando o perfil não o mudou.
 
 ### Passo 6
 
@@ -149,6 +151,7 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 
 ## Pegadinhas
 
+- Perguntar "envio?" logo depois de mostrar o perfil parece bastar, porque a pessoa já viu o rascunho antes. O rascunho pendente volta inteiro a cada resposta que o cita, e perfilar não é exceção.
 - Um texto correto e sem erro parece pronto. Para quem escreve com carinho, ele soa seco: compare o tom do rascunho com o das mensagens dela.
 - Usar o perfil de uma pessoa parece ser só aplicar os termos dele. O perfil não guarda o calor de agora: leia as últimas mensagens dela, e o perfil nunca vira o nome com que a chamamos.
 - O perfil de uma pessoa não vale para outra, nem o de um canal para uma pessoa.
