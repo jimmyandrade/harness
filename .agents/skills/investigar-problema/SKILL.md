@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.4.7"
+  version: "0.4.8"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -83,9 +83,9 @@ Corte os eventos por navegador, dispositivo e versão e conte quantos eventos da
 Liste as hipóteses, da que a evidência mais apoia para a que menos apoia.
 Confira cada uma na fonte: a tela da ferramenta, o registro, a configuração ou quem administra.
 Só leia nesse passo. Uma correção que muda algo, como uma permissão, um pagamento ou uma configuração, espera o sim da pessoa, com o que muda e o risco.
-Cada hipótese e cada ponto que você ainda não conferiu e que dá para conferir, você confere antes de responder, no código, nos dados e nas ferramentas ao seu alcance. O objetivo é achar a causa.
+Cada hipótese e cada ponto que você ainda não conferiu e que dá para conferir, você confere antes de responder, no código, nos dados e nas ferramentas ao seu alcance, o console da ferramenta aberto nos dois navegadores, o interno e o da pessoa. O objetivo é achar a causa.
+A resposta dá o veredito de cada hipótese: confirmada, descartada ou sem acesso. "Provavelmente", com a fonte ao alcance, volta para a investigação.
 Só fica como "não verificado" o que depende de um acesso que nenhum caminho ao seu alcance dá: diga qual fonte falta e quem tem.
-Antes de responder, releia o que ficou sem conferir: o item que uma consulta ao seu alcance resolve volta para a investigação, e a resposta só sai quando a lista restante é de acesso que falta.
 Quando o que se procura é onde algo está no código, como um texto, uma constante ou um código de cupom visto no site, busque nos arquivos versionados (`git grep`), não na árvore inteira: as pastas de build, como `.next` e `dist`, enchem a lista e escondem o resultado.
 Leia a saída inteira, ou tire as pastas de build, antes de dizer que não achou: uma lista cortada não prova ausência.
 Sem resultado no repositório aberto, amplie sem perguntar: os outros repositórios locais da pessoa e a busca de código da organização no GitHub (`gh search code`).
@@ -178,7 +178,7 @@ Se você entregar uma lista do que não conferiu, como se um erro é esperado ou
 7. Quando o próximo passo é um teste ou uma consulta ao seu alcance, rode-o no mesmo turno em vez de propô-lo. Proponha à pessoa só o que depende de acesso ou de decisão dela.
 8. Um limite que fala do ambiente de execução, como o sistema, a arquitetura ou a versão, confere-se nos registros das execuções reais, como o job de integração contínua e o log do build, antes de aparecer como pendência.
 9. Uma reprodução num exemplo mínimo cobre o mecanismo. Diga isso, e rode no ambiente real o que estiver ao seu alcance. O que exige subir uma branch ou um pull request, diga qual é e pergunte.
-10. Antes de responder, releia o que ficou sem conferir. O que uma consulta ao seu alcance resolve volta para a investigação.
+10. Antes de responder, releia o que ficou sem conferir. O que uma consulta ao seu alcance resolve volta para a investigação, e a resposta só sai quando a lista restante é de acesso que falta.
 
 ### Código procurado só até onde a lista cabe
 
