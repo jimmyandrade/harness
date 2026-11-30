@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.120.2](https://github.com/jimmyandrade/harness/compare/v1.120.1...v1.120.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **escrever-texto-da-revisao:** let the review say the PR description was read ([#1634](https://github.com/jimmyandrade/harness/issues/1634)) ([a60523b](https://github.com/jimmyandrade/harness/commit/a60523b9e8e48f2a4c852cfaabd86d38de60da90))
+* **levantar-gravacoes-de-reunioes:** note that a meeting link id may not be a UUID ([#1631](https://github.com/jimmyandrade/harness/issues/1631)) ([1550f71](https://github.com/jimmyandrade/harness/commit/1550f71f3dbff9cca69145bd8dae95743fa4649c))
+
 ## [1.120.1](https://github.com/jimmyandrade/harness/compare/v1.120.0...v1.120.1) (2026-11-30)
 
 
