@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.121.0](https://github.com/jimmyandrade/harness/compare/v1.120.4...v1.121.0) (2026-11-30)
+
+
+### Features
+
+* **skills:** add the skill that checks a login in the password manager ([#1647](https://github.com/jimmyandrade/harness/issues/1647)) ([049e9f2](https://github.com/jimmyandrade/harness/commit/049e9f204d53c6e77742c24e27bcb08c3172cb9c)), closes [#1646](https://github.com/jimmyandrade/harness/issues/1646)
+
+
+### Bug Fixes
+
+* **definir-empresa:** look up the address in the announcement and on the web before asking ([#1648](https://github.com/jimmyandrade/harness/issues/1648)) ([d176ddd](https://github.com/jimmyandrade/harness/commit/d176ddd37b05e907df11f36bba8b8a0cf6406121))
+* **evoluir-habilidade:** keep the old name as an alias even when the renamed skill is not merged yet ([#1650](https://github.com/jimmyandrade/harness/issues/1650)) ([f5e38a3](https://github.com/jimmyandrade/harness/commit/f5e38a3e73ea7f0343fce61a8d0da517e88c04c7))
+* **manter-contato-no-whatsapp:** open and read the conversation in the other channels and turn what is unanswered into an action plan ([#1641](https://github.com/jimmyandrade/harness/issues/1641)) ([4e1aa8e](https://github.com/jimmyandrade/harness/commit/4e1aa8e07559d246ee87f23d905c7ef2be65614d))
+* **manter-contato-no-whatsapp:** verify what the contact asked in the channel before drafting ([#1644](https://github.com/jimmyandrade/harness/issues/1644)) ([1bd74eb](https://github.com/jimmyandrade/harness/commit/1bd74eb8c002b7b53c4fcf14848cfffbc762d971))
+* **perfilar-tom-de-voz:** show the pending draft and thank first for what the person did ([#1643](https://github.com/jimmyandrade/harness/issues/1643)) ([ab7534b](https://github.com/jimmyandrade/harness/commit/ab7534bf8b7963ebfafc131fc8fca29d7baf2911))
+* **rascunhar-mensagem:** do not list back what the contact told about themselves ([#1645](https://github.com/jimmyandrade/harness/issues/1645)) ([76641bf](https://github.com/jimmyandrade/harness/commit/76641bf4ea09191dc3011b6f287271bfdf1f393d))
+* **redigir-com-tom-de-voz:** do not introduce the company to a contact who already knows it ([#1640](https://github.com/jimmyandrade/harness/issues/1640)) ([4f74f75](https://github.com/jimmyandrade/harness/commit/4f74f750485f0433e789d6634fd0a85f63de823f))
+
 ## [1.120.4](https://github.com/jimmyandrade/harness/compare/v1.120.3...v1.120.4) (2026-11-30)
 
 
