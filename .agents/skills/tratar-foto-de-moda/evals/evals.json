@@ -28,7 +28,7 @@
     {
       "id": "plano-barra-a-ferramenta-principal",
       "prompt": "Recrie o produto isolado destas duas peças. A ferramenta principal acabou de barrar a geração pelo limite do plano: <anexos>",
-      "expected_output": "A habilidade lê a lista de ferramentas de geração, segue para a próxima com as mesmas fotos e o mesmo pedido e pede a aprovação do custo se ela cobrar. Se duas ferramentas geram a mesma peça, entrega lado a lado com a ferramenta de cada uma e deixa a pessoa escolher, registrando as outras como tentativas nas observações. Só para quando a lista acaba, sem gerar só por texto.",
+      "expected_output": "A habilidade lê a lista de ferramentas de geração, segue para a próxima com as mesmas fotos e o mesmo pedido e pede a aprovação do custo se ela cobrar. Se duas ferramentas geram a mesma peça, entrega lado a lado com a ferramenta de cada uma e deixa a pessoa escolher, pede a explicação da escolha e o feedback de cada geração e registra todas, as não escolhidas também, num comentário datado, sem virar foto da lista. Só para quando a lista acaba, sem gerar só por texto.",
       "files": []
     },
     {
