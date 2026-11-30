@@ -3,10 +3,11 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
+    - levantar-contexto-do-pull-request
     - publicar-resposta-de-revisao
     - publicar-revisao-de-codigo
     - redigir-com-tom-de-voz
@@ -21,6 +22,8 @@ Leia cada valor nas instruções do projeto: primeiro na entrada com o nome dest
 # `Postura dos comentários` é `pergunta` ou `veredito`: com `pergunta`, nenhum achado vira "isto é um erro", e sim o que você viu e uma pergunta.
 "Postura dos comentários": "pergunta"
 "Revelar que a revisão foi automática": "sim"
+# `Dizer que a descrição foi lida` é `sim` ou `não`: com `sim`, o corpo da revisão diz, numa frase, que a descrição do PR foi lida antes de revisar. A frase só entra quando a ficha de `levantar-contexto-do-pull-request` registra a descrição lida.
+"Dizer que a descrição foi lida": "não"
 "Idioma da revisão sem preferência conhecida": "o idioma do projeto"
 "Tradução recolhível": "não"
 "Idioma pelo histórico": "o idioma que predomina"
@@ -55,6 +58,7 @@ Conte os comentários inline publicados, nenhum, um ou mais, e use a frase do vo
 - Com `Postura dos comentários` em `pergunta`, não declare erro confirmado e não dê ordem: separe o fato da decisão e termine em pergunta.
 - Todo ponto sobre uma linha de código vai inline, ancorado na linha do diff mais próxima. O corpo geral não cita arquivo, função nem chamada. Só fica no corpo o que não é sobre linha.
 - Escreva em palavras, não pelo rótulo: com `Rótulo de prioridade no texto` em `não`, o nome da categoria nunca aparece.
+- Com `Dizer que a descrição foi lida` em `sim` e a descrição registrada como lida na ficha, o corpo diz isso numa frase, com a redação do vocabulário buscada por `lookup_terms`, nunca de memória. Sem a leitura registrada, não diga. Vale também quando a revisão usou IA: a frase só afirma a leitura e não mexe em `Revelar que a revisão foi automática`.
 - Com `Revelar que a revisão foi automática` em `não`, não mencione automação, ferramenta nem nome de habilidade, e não deixe rodapé de ferramenta.
 - Siga `Abertura da revisão`. O par só entra com `versão curta e versão longa`, também na tradução.
 - Cada comentário que fala com uma pessoa abre com o `@login` do GitHub dela. Quem mais entra no ponto também leva `@login`. O primeiro nome sozinho não marca a pessoa.
@@ -121,6 +125,7 @@ O texto usou "nós" e nenhuma `@menção`, porque `Voz em PR aberto por bot` est
 - Não achou o registro da pessoa: use o histórico dela, e depois o idioma padrão.
 - Sem frase no vocabulário para a quantidade de comentários: não invente a frase.
 - PR aberto por bot sem `Voz em PR aberto por bot`: o texto fala com o autor e não leva `@`.
+- A ficha não registra a descrição como lida, ou ela estava vazia: não diga que a descrição foi lida.
 
 ## Pegadinhas
 

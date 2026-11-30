@@ -824,6 +824,7 @@ flowchart LR
   escrever_teste --> escrever_codigo
   escrever_teste --> levantar_ambiente_do_repositorio
   escrever_texto_da_revisao --> definir_idioma_da_conversa
+  escrever_texto_da_revisao --> levantar_contexto_do_pull_request
   escrever_texto_da_revisao --> publicar_resposta_de_revisao
   escrever_texto_da_revisao --> publicar_revisao_de_codigo
   escrever_texto_da_revisao --> redigir_com_tom_de_voz
