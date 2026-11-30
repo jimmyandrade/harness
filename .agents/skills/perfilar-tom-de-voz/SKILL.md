@@ -8,6 +8,7 @@ metadata:
     - definir-negociacao
     - definir-vocabulario
     - evoluir-habilidade
+    - rascunhar-mensagem
     - redigir-com-tom-de-voz
     - rotular-item
 ---
