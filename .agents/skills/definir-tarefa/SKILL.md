@@ -3,7 +3,7 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
   aliases:
     - criar-tarefa
     - revisar-tarefa
@@ -56,13 +56,15 @@ O título diz o resultado, não o meio. Reunião, ligação e visita são meios:
 
 A frase é curta, fácil de ler na lista, sem contexto a mais. Diz o objeto ou o escopo. Quando fizer sentido, diz o artefato que resulta, como a lista pronta, o orçamento ou o comparativo.
 
-Não use no título nem nas observações: "hoje", "amanhã", "até amanhã", "fim do dia", "até EOD", "essa semana", "semana que vem", "segunda", "terça", "com previsão de…", "até DD/MM", "até dia…". Se houver data alvo, grave no prazo. "Levar os itens para finalizar a montagem hoje" perde o "hoje". A data fica no prazo.
+Não use no título nem nas observações: "hoje", "amanhã", "até amanhã", "fim do dia", "até EOD", "essa semana", "semana que vem", "segunda", "terça", "com previsão de…", "até DD/MM", "até dia…". Se houver data alvo, grave no prazo.
 
 Não use termo vago: "o que der"; "avaliar opções" sem dizer opções de quê e para quê; "passar a relação" sem dizer relação de quê e para quem; "1x1" sem dizer 1 por 1 de quê.
 
 Não ponha no título comentário de bloqueio, como "sem travar produção". Se isso importar, vá para as observações.
 
-Orientação do tipo "faça sempre", "não faça" ou "siga esta regra", sem entrega clara, não é tarefa. "Enviar mensagem apenas em texto" não é tarefa. Crie só a entrega concreta, como "Enviar comprovante" ou "Confirmar data". A regra, se importar, fica nas observações de uma tarefa que tem entrega, ou como nota.
+Orientação do tipo "faça sempre", "não faça" ou "siga esta regra", sem entrega clara, não é tarefa. Crie só a entrega concreta, como "Enviar comprovante" ou "Confirmar data". A regra, se importar, fica nas observações de uma tarefa que tem entrega, ou como nota.
+
+Tarefa é para a ação humana que a IA não faz, como ir, ligar, pagar ou decidir, ou para o que a pessoa quer deixar para depois. O que a IA faz agora, como pesquisar, ler, conferir ou registrar, ela faz e entrega o resultado, sem tarefa nem oferta de tarefa.
 
 A definição de concluído é um checklist objetivo e curto. Cada item é evidência verificável: o que existe, foi enviado ou foi registrado. Não é intenção. Cada item está feito ou não está. "Comprovante enviado", "data informada" e "vaga confirmada" são itens. Se o texto vier embolado, separe entrega e boa prática. A entrega vira item da definição de concluído. A boa prática vai para as observações. Numa troca, a definição de concluído tem o novo no lugar e o destino do antigo; sem esse destino dito, pergunte.
 
@@ -299,8 +301,7 @@ não criei. Perguntei em quais serviços, por que trocar, quem responde, quem é
 ## Pegadinhas
 
 - "Amanhã", "segunda" e "fim do dia" parecem parte do trabalho. São prazo. Saem do título e vão para o prazo.
-- "Ir às gráficas e avaliar opções" parece o título que sobra na mescla. Não permanece. A data de criação de uma tarefa não vai para a outra.
-- "Sair para ir nas gráficas" começa com verbo. O verbo não é o trabalho. É o mesmo trabalho da outra tarefa de gráficas. Mesclar não autoriza o título "Ir às gráficas".
+- "Ir às gráficas e avaliar opções" e "Sair para ir nas gráficas" parecem o título da mescla. Nenhum permanece, e mesclar não autoriza "Ir às gráficas". A data de criação de uma tarefa não vai para a outra.
 - A lista não vir na conversa parece pedir que se pergunte. O mapeamento e `procurar-banco-de-dados` respondem antes da pessoa.
 - Os links já apontam as tarefas. Uma busca na lista traz tarefa que ninguém pediu.
 - "Hoje" nas observações parece contexto. É tempo. Sai. A data permanece no prazo.

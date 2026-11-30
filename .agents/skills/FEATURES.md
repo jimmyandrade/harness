@@ -1493,6 +1493,7 @@ How these skills relate is in `README.md`, in this folder.
   - Takes the request day as the start when the deadline is that same day, without asking
   - Does not change the title, status, deadline, definition of done, or owner until the person asks to apply that correction
   - Does not only check existence, mark a task complete, or turn a rule without a deliverable into a task
+  - Does the work the AI can do now, such as searching, reading, checking or recording, and delivers the result instead of creating or offering a task, keeping the task for a human action or for what the person chose to leave for later
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses checking existence, reviewing tasks on a trigger, scanning the list, marking a task complete, and turning a rule without a deliverable into a task
