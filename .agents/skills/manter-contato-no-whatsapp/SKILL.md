@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.4.3"
+  version: "0.4.5"
   related:
     - conversar-no-whatsapp
     - definir-empresa
@@ -64,7 +64,8 @@ Ao abrir uma conversa, antes de redigir a primeira mensagem nossa, confira a lis
 - [ ] o rótulo de estado e o de contexto, por `rotular-item`;
 - [ ] o nome do contato;
 - [ ] a nota com o link da página;
-- [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, procure antes a conversa da pessoa nos outros canais, como a DM do Instagram, pelo perfil social dela e pelo nome, abra a conversa e leia-a inteira, não só a busca, e diga onde procurou. O que ficou sem resposta nossa vira plano de ação. Só então diga que falta, e que ainda não há conversa;
+- [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, abra e leia inteira a conversa da pessoa nos outros canais, como a DM do Instagram, e diga onde procurou. O que ficou sem resposta vira plano de ação. Com a conversa lida, perfile por `perfilar-tom-de-voz` antes de rascunhar. Só sem conversa, diga que falta;
+- [ ] o que a pessoa perguntou e o canal responde, como se o convite de colaboração de um post deu certo: abra o post, confira o estado e grave o link e a data em comentário da página dela. O texto afirma o que viu, nunca promete conferir;
 - [ ] o registro no data source, por `definir-negociacao`;
 - [ ] a reação ao áudio.
 
