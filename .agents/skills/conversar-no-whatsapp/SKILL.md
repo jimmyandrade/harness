@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.0"
+  version: "0.47.1"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -97,6 +97,8 @@ Quando o contato pergunta como foi uma participação, como a experiência numa 
 Antes de repassar o resumo de outra sessão ou de um subagente, compare cada "não confirmado" e "não achei" com a mensagem que ele citou. Se a mensagem afirma o fato, corrija o resumo antes de mostrá-lo à pessoa.
 
 Cada mensagem tem um remetente: o nome ou o número que o canal mostra naquela mensagem. Não atribua a mensagem a quem assinou outra, nem a quem o grupo cita. Número sem nome fica como número até a pessoa confirmar quem é.
+
+O nome salvo do contato que junta duas pessoas, como "Ana/Beto (Empresa)", não diz quem escreveu. Antes de citar ou chamar alguém, confira o número no cadastro das pessoas e use o nome da pessoa dona dele, o mesmo com que ela se assina. Duas pessoas da mesma organização são duas pessoas, cada uma com o próprio número. Corrija o nome do contato por `manter-contato-no-whatsapp`.
 
 Numa conversa com uma empresa, mais de uma pessoa dela costuma atender no mesmo chat, e cada uma conhece as colegas. Ao ler, registre cada pessoa que escreveu, com o nome e o papel. Atribua cada mensagem pela marca do remetente: o nome mostrado antes da mensagem e, sem nome, o lado da bolha. A mensagem sem remetente, à direita, é nossa; a com remetente, à esquerda, é do contato. Nunca atribua pelo que o texto da pessoa que usa a habilidade sugere.
 
