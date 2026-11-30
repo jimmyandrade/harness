@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.120.4](https://github.com/jimmyandrade/harness/compare/v1.120.3...v1.120.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **conversar-no-whatsapp:** name the sender by the number, not by a saved name that joins two people ([#1639](https://github.com/jimmyandrade/harness/issues/1639)) ([665b991](https://github.com/jimmyandrade/harness/commit/665b991a61904077f2b32df2a2f3bedbb1dee1e4))
+* **investigar-problema:** give a verdict per hypothesis and open the tool console in both browsers ([#1637](https://github.com/jimmyandrade/harness/issues/1637)) ([d293534](https://github.com/jimmyandrade/harness/commit/d29353456fd045fbb1039363bb9e7fb05a2323a7))
+
 ## [1.120.3](https://github.com/jimmyandrade/harness/compare/v1.120.2...v1.120.3) (2026-11-30)
 
 
