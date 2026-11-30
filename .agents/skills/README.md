@@ -38,6 +38,7 @@ flowchart LR
     completar_despesa_de_compra["completar-despesa-de-compra"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conciliar_recebimento["conciliar-recebimento"]
+    conferir_login_salvo["conferir-login-salvo"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
@@ -1030,6 +1031,7 @@ flowchart LR
   pedir_revisao_de_pr_no_slack --> registrar_resultados_da_validacao_na_tarefa
   perfilar_tom_de_voz --> definir_negociacao
   perfilar_tom_de_voz --> definir_vocabulario
+  perfilar_tom_de_voz --> rascunhar_mensagem
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
   perfilar_tom_de_voz --> rotular_item
   pesquisar_compra --> conversar_no_whatsapp

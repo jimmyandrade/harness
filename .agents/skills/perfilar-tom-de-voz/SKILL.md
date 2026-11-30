@@ -3,11 +3,12 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.2"
   related:
     - definir-negociacao
     - definir-vocabulario
     - evoluir-habilidade
+    - rascunhar-mensagem
     - redigir-com-tom-de-voz
     - rotular-item
 ---
@@ -35,7 +36,9 @@ Leia cada valor nas instruções do projeto: primeiro na entrada com o nome dest
 
 Perfile a pedido explícito da pessoa, para uma pessoa ou um canal que ela nomear, ou quando ela entrega o histórico de uma conversa, como uma exportação, um zip, um print ou um texto colado. A entrega é um pedido implícito de duas coisas na mesma rodada, sem perguntar: o perfil do tom de quem fala com a pessoa e o registro do histórico, que segue `definir-negociacao`. Entregar só para ajustar um rascunho não tira nenhuma das duas. Nunca perfile por conta própria sem pedido nem entrega. Se a pessoa pediu o perfil de si mesma, trate como cadastro de termo com `definir-vocabulario`.
 
-Rascunhar uma mensagem para quem já escreveu na conversa não é perfilar, tenha ela perfil ou não. Leia as últimas mensagens dela e acompanhe a saudação, o calor e o emoji, devolvendo o mesmo tratamento carinhoso que ela usa conosco, como "queridos" ou um apelido afetuoso, sem perguntar à pessoa se pode. Um texto seco para quem escreve com carinho soa distante. O fim também acompanha o calor: com quem acolheu a marca, feche com um agradecimento carinhoso, e não com o próximo passo ou a disponibilidade.
+Rascunhar uma mensagem para quem já escreveu na conversa não é perfilar, tenha ela perfil ou não. Leia as últimas mensagens dela e acompanhe a saudação, o calor e o emoji, devolvendo o mesmo tratamento carinhoso que ela usa conosco, como "queridos" ou um apelido afetuoso, sem perguntar à pessoa se pode. Um texto seco para quem escreve com carinho soa distante.
+
+Quem faz algo por nós, como uma colaboração, um post, uma compra ou um elogio, é cliente e recebe o agradecimento por esse ato logo na abertura, citando-o. O fim também acompanha o calor: feche com outro agradecimento carinhoso, e não com o próximo passo ou a disponibilidade. Responda primeiro ao que a pessoa viveu e disse, e só depois à logística, como atraso ou proposta de encontro.
 
 Quando ela já tem perfil, usar o perfil dela é aplicar os termos que ele registra, como "te", e também o calor das últimas mensagens da conversa de agora, que o perfil não guarda. Os termos do perfil sozinhos não bastam, e citar o perfil no pedido não é chamar a pessoa pelo nome. Sem perfil e sem histórico entregue, diga que ele falta e proponha perfilar. O registro nasce a pedido ou com a entrega do histórico.
 
@@ -60,6 +63,8 @@ O resumo fica onde `Onde guardar o resumo do tom` manda, como as notas do contat
 Perfil em andamento: leia cada mensagem nova da pessoa na conversa e acrescente só o padrão novo e recorrente ao termo e ao resumo. O perfil só é final quando a pessoa disser que finalizou: nesse momento, tire o rótulo por `rotular-item` e diga que o resumo é o definitivo.
 
 Anote a origem do perfil: quantas mensagens, de que período, que as de quem pediu foram excluídas e o que ficou de fora, como um áudio não transcrito. Mostre à pessoa o que foi derivado, para ela corrigir se não bateu.
+
+Perfilar com um rascunho esperando o sim não tira o rascunho da vista. Na mesma resposta que mostra o perfil, volte ao rascunho por `rascunhar-mensagem`: o texto inteiro num bloco, conferido contra o perfil, com o pedido do sim. Mostre-o também quando o perfil não o mudou.
 
 ### Passo 6
 
@@ -96,7 +101,7 @@ Se você cadastrar uma frase completa como termo, o vocabulário vira um catálo
 Se você rascunhar para quem já escreveu na conversa sem ler como ela escreve, o texto sai correto e frio, e a pessoa percebe o contraste com a conversa. Ter o perfil dela não muda isso: aplicar só os termos do perfil, como "te", deixa o texto frio.
 
 1. Leia as últimas mensagens dela antes de rascunhar, com ou sem perfil.
-2. Acompanhe a saudação, o calor e o emoji, e devolva o tratamento carinhoso que ela usa conosco, dentro do vocabulário. Feche com um agradecimento carinhoso.
+2. Acompanhe a saudação, o calor e o emoji, e devolva o tratamento carinhoso que ela usa conosco, dentro do vocabulário. Abra e feche com agradecimento carinhoso pelo que ela fez por nós.
 3. Com perfil, some a isso os termos dele. Sem perfil, diga que o perfil falta e proponha perfilar, sem registrar nada por conta própria.
 
 ### Histórico entregue só lido
@@ -149,6 +154,7 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 
 ## Pegadinhas
 
+- Perguntar "envio?" logo depois de mostrar o perfil parece bastar, porque a pessoa já viu o rascunho antes. O rascunho pendente volta inteiro a cada resposta que o cita, e perfilar não é exceção.
 - Um texto correto e sem erro parece pronto. Para quem escreve com carinho, ele soa seco: compare o tom do rascunho com o das mensagens dela.
 - Usar o perfil de uma pessoa parece ser só aplicar os termos dele. O perfil não guarda o calor de agora: leia as últimas mensagens dela, e o perfil nunca vira o nome com que a chamamos.
 - O perfil de uma pessoa não vale para outra, nem o de um canal para uma pessoa.

@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.36.1"
+  version: "0.36.2"
   related:
     - criar-commit
     - criar-habilidade
@@ -57,7 +57,7 @@ flowchart LR
   B -->|não| D["0.x sobe o 2º"]
 ```
 
-Renomear uma skill não quebra, porque cada nome anterior entra em `metadata.aliases`, sem tirar os que já existiam. A versão sobe como mudança nova, e o assunto do commit não leva `!`. Tirar um alias ou renomear sem manter o nome antigo quebra: siga o fluxo de breaking, com `!` e `BREAKING CHANGE:` com o nome antigo e o novo.
+Renomear uma skill não quebra, porque cada nome anterior entra em `metadata.aliases`, sem tirar os que já existiam, mesmo numa skill ainda não mesclada: o alias guarda o histórico, e a branch não é reescrita para esconder o nome antigo. A versão sobe como mudança nova, e o assunto do commit não leva `!`. Tirar um alias ou renomear sem manter o nome antigo quebra: siga o fluxo de breaking, com `!` e `BREAKING CHANGE:` com o nome antigo e o novo.
 
 Antes de commitar o rename, procure o nome antigo em `FEATURES.md`, em `README.md` e nas `related` de toda skill, na branch da mudança e em cada branch de PR aberto que a carrega, como as camadas de uma pilha de PRs. O PR aberto que ainda o cita vai na resposta com o link, para a pessoa decidir como atualizá-lo.
 
