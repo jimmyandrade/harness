@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.10.5"
   related:
     - definir-perfil-social
     - reconhecer-imagem
@@ -19,7 +19,7 @@ metadata:
 
 Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
 ```yaml
-# `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade pergunta uma vez onde ele está e para.
+# `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
 # `Posts recentes a olhar` é quantos posts a habilidade lê além da bio, dos destaques e dos fixados.
 "Posts recentes a olhar": 12
@@ -50,7 +50,7 @@ Leia cada valor nas instruções do projeto: primeiro na entrada com o nome dest
 
 ### Passo 1
 
-Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, pergunte uma vez onde está e pare: sem a base de comparação, a nota não diz nada.
+Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, procure antes de perguntar: busque no workspace a página de posicionamento da marca e os playbooks com critérios para perfis e oportunidades, e use o que achar, com o link. Pergunte só se não achar.
 
 Peça o canal e o perfil, se a pessoa não os trouxe, e o gatilho: por que esse perfil entrou na lista.
 
@@ -78,7 +78,7 @@ Com a ferramenta de credencial do gerenciador de senhas na sessão, ofereça o l
 
 Leia o perfil inteiro, não só o último post: a bio inteira, também o trecho depois do "mais", e o link da bio, o grid, os destaques, os posts fixados e os `Posts recentes a olhar`, com legendas e comentários. Destaque e post fixado contam como identidade do perfil, porque ficam ali mesmo depois de anos.
 
-Conte os destaques do perfil. Antes de abrir, siga `Destaques com a conta logada`. Com `nunca`, ou com a pessoa dizendo não, nenhum destaque abre e todos ficam em `Limites da análise`, sem dedução pelo título.
+Conte os destaques do perfil. Antes de abrir, siga `Destaques com a conta logada`: com `perguntar`, a pergunta sai antes da leitura e nenhum destaque fica sem ser aberto ou perguntado. Perfil sem destaques que cita o perfil do local abre os destaques desse perfil. Com `nunca`, ou com a pessoa dizendo não, nenhum destaque abre e todos ficam em `Limites da análise`, sem dedução pelo título.
 
 Abra a `Amostra de destaques`: o mais recente, o mais antigo e os do meio, e leia os `Quadros por destaque` de cada um. O título do destaque não diz o conteúdo, e o destaque fica no perfil por anos.
 
@@ -86,11 +86,11 @@ Decida pela amostra se lê os demais. Leia todos quando a amostra mostra conteú
 
 Diga em `Limites da análise` quantos destaques o perfil tem, quantos abriu, quantos quadros leu de cada um e quais abriram pretos.
 
-O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. O destaque não substitui o post, nem o post o destaque: os dois entram.
+O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`. O destaque não substitui o post, nem o post o destaque: os dois entram.
 
 No modo `automático`, a leitura é suficiente quando cada nota e cada sinal do veredito cita um post ou um destaque com data. Ela não basta quando o que você viu aponta para um tema que pesa na marca, como política, religião ou discurso, e ficou ambíguo, ou quando a miniatura traz texto na imagem, bandeira, slogan ou um post sem legenda que a plataforma descreve como imagem de texto.
 
-Um tema que só aparece dentro de uma imagem não aparece na legenda. Antes do veredito, releia o que reuniu. Se não basta, amplie o que o parâmetro deixar automático: varra o feed, leia os reposts ou abra os posts que faltam. A varredura automática para no `Limite de posts por varredura`, e a análise diz o quanto do total cobriu.
+Um tema que só aparece dentro de uma imagem não aparece na legenda. Antes do veredito, releia o que reuniu. Se não basta, amplie o que o parâmetro deixar automático: varra o feed, leia os reposts ou abra os posts que faltam.
 
 Com `Abertura dos posts` em `automático um por um`, abra o post que a miniatura ou a legenda mostrar que pesa. Em `automático em conjunto`, decida pelo conjunto: abra todos se a leitura não basta, nenhum se basta.
 
@@ -192,7 +192,6 @@ Se você ler os destaques e alguns posts, e concluir que o perfil não tem um te
 2. Tente de novo o que não carregou e liste o que continuar fechado.
 3. Diga em `Limites da análise` o que cada parâmetro fez, quantos posts abriu, quantos só viu na miniatura e o total do perfil.
 4. Com alcance `nunca` ou `nenhum`, não afirme que um tema não aparece.
-5. Perfil com mais posts que o `Limite de posts por varredura`: varra até o limite e diga o quanto cobriu do total.
 
 ### Conclusão sem evidência
 
@@ -245,7 +244,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Antes de fechar a Feira Exemplo, analise o Instagram dela
 
-Li o posicionamento da marca, abri a bio, os destaques e os 12 posts recentes e usei as seções que valem para feira. O feed mistura vários estilos sem curadoria, e um destaque de 2024 tem conteúdo político que destoa dos valores da marca, citado com a data como hipótese de posicionamento. Estética 3/10 e valores 4/10, três sinais vermelhos e um verde, próximo passo descartar pelo eixo da estética. Avisei que o perfil não mostra a presença no local. Publiquei a análise na página do perfil `feiraexemplo`, na lista de perfis sociais, e dei o link.
+Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e usei as seções que valem para feira. Um destaque de 2024 tem conteúdo político que destoa dos valores da marca, citado com a data como hipótese. Estética 3/10 e valores 4/10, próximo passo descartar pelo eixo da estética. Avisei que o perfil não mostra a presença no local. Publiquei a análise na página do perfil `feiraexemplo` e dei o link.
 
 ## Casos-limite
 
@@ -254,7 +253,6 @@ Li o posicionamento da marca, abri a bio, os destaques e os 12 posts recentes e 
 - O canal não é o Instagram: leia o equivalente de bio, destaques, fixados e posts recentes, e diga o que o canal não oferece.
 - O canal abre com aviso de login: peça à pessoa que entre na conta antes de ler, e ofereça o gerenciador de senhas quando a sessão tem a ferramenta. Se ela não quiser, siga com o que está visível e diga o que ficou de fora.
 - Mais de um perfil da mesma feira ou pessoa: analise cada um e junte no veredito.
-- A pessoa pede a nota sem o posicionamento da marca: pergunte onde está e pare.
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
 - `Publicar a análise no perfil social` está em `não`: entregue só na resposta.
