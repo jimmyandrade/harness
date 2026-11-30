@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.8"
+  version: "0.9.9"
   related:
     - definir-grafia
     - definir-rotina
@@ -99,7 +99,7 @@ Não escolha a sede só por ser a mais citada. Nome parecido de outra empresa, c
 
 Empresa com mais de um endereço, como matriz, filial, ponto de coleta ou galpão: com `Praça prioritária do endereço`, o endereço canônico é o dessa praça sempre que a empresa tiver ali unidade, atendimento ou operação confirmada. Os outros endereços relevantes ficam em comentário datado, ou na propriedade própria quando existir. Não troque o canônico pelo de outra cidade só porque ele apareceu primeiro na busca, no site, no comprovante ou na nota de reunião.
 
-Se o endereço da praça prioritária for hipótese, estiver incompleto, conflitar com uma fonte mais forte ou puder ser de uma empresa homônima, confirme com a pessoa antes de gravar. Escolhido o canônico, relacione a localidade dessa praça na empresa.
+Se o endereço da praça prioritária for hipótese, estiver incompleto, conflitar com uma fonte mais forte ou puder ser de uma empresa homônima, resolva antes pela divulgação, pela conversa e pela página oficial achada na web, e confirme com a pessoa só o que sobrar. Escolhido o canônico, relacione a localidade dessa praça na empresa.
 
 A cidade onde a operação de uma cotação acontece vai nas propriedades da negociação, como origem e destino, e não no endereço da empresa.
 
@@ -183,7 +183,7 @@ Se você gravar o primeiro endereço que a busca mostrou, a empresa fica com o d
 
 1. Veja `Praça prioritária do endereço` e procure a unidade, a filial ou o atendimento da empresa nela.
 2. Confirmada, grave esse endereço como canônico e relacione a localidade. Os outros vão em comentário datado.
-3. Hipótese, endereço incompleto ou possível homônima: confirme com a pessoa antes de gravar.
+3. Hipótese, endereço incompleto ou possível homônima: procure antes e confirme só o que sobrar.
 
 ### Pessoa só na nota
 
@@ -246,9 +246,6 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 - A exigência de contato segue o flowchart do Passo 2. Não invente o nome nem confunda contato operacional com dono.
 - Cadastro mínimo de recebedora: registre como pendência o que faltar, salvo o contato numa compra pontual, e devolva a página para vincular o pagamento. Não dê a validação comercial por concluída.
 - A pessoa já existe: aponte o registro. Não crie outra.
-- O tipo de público já tem outros valores: acrescente a opção de fornecedor quando fizer sentido. Não apague os outros.
-- As empresas relacionadas já mostram a empresa: não relacione de novo.
-- A empresa não apareceu nas empresas relacionadas: relacione.
 - A inscrição estadual gravada é recusada pelo formulário: consulte a fonte da UF antes de reenviar. Se a fonte diverge, corrija o registro. Se confirma, mantenha o registro e leve a recusa à pessoa.
 - Donos preenchidos não autorizam presumir quem é o contato operacional. Preserve as relações existentes.
 
