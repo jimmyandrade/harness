@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.120.1](https://github.com/jimmyandrade/harness/compare/v1.120.0...v1.120.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **definir-tarefa:** do the work the AI can do now instead of creating or offering a task for it ([#1626](https://github.com/jimmyandrade/harness/issues/1626)) ([7fafb51](https://github.com/jimmyandrade/harness/commit/7fafb519e7f76c91e368b620257a162ce2e34c51))
+* **deps:** update dependency @notionhq/client to v5.32.0 ([#1628](https://github.com/jimmyandrade/harness/issues/1628)) ([8e50f72](https://github.com/jimmyandrade/harness/commit/8e50f722afe137b435586e9222136c8503856dfe))
+* **levantar-gravacoes-de-reunioes:** open rejected meeting links in the browser and read the whole transcript ([#1630](https://github.com/jimmyandrade/harness/issues/1630)) ([3edf329](https://github.com/jimmyandrade/harness/commit/3edf329a1b2893dec8e4c79faffd15389ba1e5e7))
+
 ## [1.120.0](https://github.com/jimmyandrade/harness/compare/v1.119.0...v1.120.0) (2026-11-30)
 
 
