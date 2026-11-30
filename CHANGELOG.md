@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.120.3](https://github.com/jimmyandrade/harness/compare/v1.120.2...v1.120.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **usar-whatsapp-web:** trigger when the session opens WhatsApp Web without another skill ([#1635](https://github.com/jimmyandrade/harness/issues/1635)) ([15b7302](https://github.com/jimmyandrade/harness/commit/15b730279742db6ac029b05a4548e3b2273ad2d8))
+
 ## [1.120.2](https://github.com/jimmyandrade/harness/compare/v1.120.1...v1.120.2) (2026-11-30)
 
 
