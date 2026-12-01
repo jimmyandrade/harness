@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. It builds on ADR 0030 and on the cost ceiling per photo of `escolher-ferramentas-de-imagem`.
+Accepted. It builds on ADR 0032 and on the cost ceiling per photo of `escolher-ferramentas-de-imagem`.
 
 ## Context
 
@@ -18,7 +18,7 @@ Reading the plan pages did not settle the limit: the tables did not say which co
 
 When the tool shows its cost before generating, the agent reads that value before each generation, by the lightest means the project instructions allow, and sums it. If it differs from the bank, the agent says so and updates the cost per image of the combination, which is an input and not calculated by the bank. Without a means to read the screen, it uses the value of the bank and says it did not check.
 
-A limit that nobody knows is found by counting. Each generation is a photo or a rejected generation with a date, so the agent counts them per day or per billing cycle. When the tool says the limit is reached, the agent records a dated comment on the combination with the message and the count since the last reset.
+A limit that nobody knows is found by counting. Each generation is a photo with a date, so the agent counts them per day or per billing cycle. When the tool says the limit is reached, the agent records a dated comment on the combination with the message and the count since the last reset.
 
 ## Consequences
 

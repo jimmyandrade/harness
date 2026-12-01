@@ -3,7 +3,7 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - evoluir-habilidade
     - procurar-banco-de-dados
@@ -101,6 +101,13 @@ Se você somar o custo do banco sem olhar o que a ferramenta mostra antes de ger
 1. Leia o custo na tela da ferramenta antes de cada geração, quando ela o mostra.
 2. Se diferir do banco, diga a diferença e atualize o custo por imagem da combinação.
 3. Sem meio de ler a tela, use o valor do banco e diga que não conferiu.
+
+### Foto reprovada apagada
+
+Se você apagar a página de uma foto reprovada para liberar espaço, as avaliadas da combinação caem e a taxa de aprovação sobe sem a ferramenta ter melhorado.
+
+1. Apague só o arquivo da imagem e mantenha a linha com o status reprovada.
+2. Só a pessoa decide apagar o arquivo, e só quando o ranking deixar de ser usado.
 
 ### Crédito gasto sem aviso
 
