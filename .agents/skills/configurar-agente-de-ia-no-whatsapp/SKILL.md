@@ -59,6 +59,8 @@ Aceitar os termos da IA da Meta, informar o método de pagamento e ativar a IA p
 
 Os valores da cobrança ficam na página de cobrança da Meta. A habilidade não os cita nem os estima: peça à pessoa que os confira e registre o que ela decidiu.
 
+Conectar a loja virtual ao agente é uma autorização à parte, também da pessoa. A Meta pede instalar um app na loja com acesso a dados de clientes, da equipe e da loja, e o botão da página pode ficar parado até essa autorização. Quando o pop-up abrir, pare, copie os acessos que ele lista, diga que a IA só precisa do catálogo para começar e registre a decisão da pessoa.
+
 ### Passo 4
 
 Escolha o que a IA aprende nas `Fontes que a IA aprende`. Cada informação vem das políticas e do catálogo do projeto, com `definir-politica` e `consultar-vocabulario`, e nunca do conhecimento geral do modelo. Não coloque dado de cliente, de pessoa ou de conversa.
@@ -167,6 +169,7 @@ A habilidade pediu o sim para pausar a IA, pausou no menor alcance, confirmou na
 
 - A documentação oficial não traz log nem histórico das respostas da IA, e os valores da cobrança ficam em outra página. A auditoria e o custo são conferidos à parte.
 - No caminho por API, a configuração antes do onboarding do agente devolve que o agente não foi encontrado. O cabeçalho de versão dos endpoints do agente é a 2.0.0, e sem ele vale a antiga.
+- O clique em continuar na página de boas-vindas pode abrir um pop-up de outra janela, como a instalação do app na loja virtual, e o botão fica em "Configurando…" até a pessoa responder. Recarregar a página volta à tela inicial e não prova que o aceite falhou.
 - O público da IA não sobrepõe o roteamento por ponto de entrada nem o controle da conversa.
 - As respostas da IA podem já estar ligadas pelo Gerenciador de Anúncios, e a tela do celular pede para terminar a configuração no aplicativo.
 - O aceite dos termos no celular é Continuar e depois Aceitar, depois de ler o código QR.
