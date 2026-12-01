@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -48,6 +48,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-banco-de-dados`, dizendo que o banco guarda os produtos e seus preços.
+
+Produto que não aparece no banco não é, por isso, produto que não existe: um conjunto vendido junto, por exemplo, pode não ter registro. Diga que não achou e em quais fontes procurou, sem afirmar que ele não existe, e pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
+
+Um conjunto sem registro parte da soma dos preços dos produtos que o compõem, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
 
 ```mermaid
 flowchart LR
@@ -167,6 +171,14 @@ Se você perguntar o preço anterior sem ler a fonte do histórico, a pessoa rep
 3. Responda com o que achou e diga qual fonte consultou.
 4. Pergunte só o que nenhuma responde.
 
+### Produto dado como inexistente
+
+Se você disser que um produto não existe porque o banco não o achou, a pessoa que conhece o negócio precisa corrigir, e a pergunta a outra pessoa sai com a dúvida errada.
+
+1. Diga que não achou e em quais fontes procurou.
+2. Pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
+3. Conjunto sem registro: parta da soma dos preços dos produtos e peça a confirmação.
+
 ### Linha antiga editada
 
 Se você editar ou apagar uma linha do histórico, o registro deixa de provar o que mudou.
@@ -230,8 +242,13 @@ Perguntei o motivo e quem decidiu. Acrescentei uma linha com o canal, os preços
 
 Acrescentei a linha no histórico e mudei a variante da loja virtual de R$ 350 para R$ 220. A regata não estava no catálogo da maquininha: cadastrei como produto com variações, só com o tamanho produzido, a R$ 220, com a foto do produto isolado de frente, sem custo nem estoque. O canal trocou "beRá" por "Berá" e voltou a trocar depois da correção, então deixei o nome dele e avisei na resposta.
 
+### qual o preço do conjunto de bermuda e jaqueta?
+
+Não achei o conjunto no banco de produtos. Disse isso e em quais fontes procurei, sem afirmar que ele não existe, e perguntei à pessoa que opera a sessão. Ela confirmou que o conjunto existe e que o preço é a soma: R$ 300 mais R$ 350, R$ 650, com o valor a prazo ainda por definir.
+
 ## Casos-limite
 
+- Um conjunto vendido junto não tem registro: não diga que ele não existe. Pergunte à pessoa que opera a sessão e parta da soma dos preços dos produtos.
 - Nenhuma fonte chega até a mudança: diga qual consultou, até onde cada uma chega, e pergunte só o que ficou antes.
 - O produto não tem linha no histórico: acrescente a carga inicial antes da mudança.
 - Variantes que diferem só pelo tamanho com preços diferentes: é divergência de cadastro. Mostre e pergunte qual vale.
@@ -246,6 +263,7 @@ Acrescentei a linha no histórico e mudei a variante da loja virtual de R$ 350 p
 
 ## Pegadinhas
 
+- Um produto que a busca não acha parece um produto que não existe. A busca só diz que não achou: o conjunto e o produto novo podem ainda não ter registro.
 - O nome do produto parece o grupo inteiro. Quem define o grupo é o estoque do local.
 - O preço dito no local parece valer para todos os produtos daquele tipo. Vale só para os que estavam lá e ainda tinham estoque.
 - A sugestão de preço por IA da loja parece não deixar rastro. O histórico de publicações do app guarda produto, preços, data, hora e tipo, e só se vê no painel.
