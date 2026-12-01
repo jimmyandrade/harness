@@ -27,7 +27,7 @@ Funcionalidade: Recriar o produto a partir de duas fotos
     Quando as outras ferramentas geram a mesma peça com as mesmas fotos
     Então as imagens saem lado a lado, na ordem de escolher-ferramentas-de-imagem, com a ferramenta de cada uma
     E só a escolhida avança, e as outras ficam nas observações de fidelidade
-    E a escolha volta a escolher-ferramentas-de-imagem para atualizar os pesos
+    E a escolhida fica aprovada e as outras ficam reprovadas, como escolher-ferramentas-de-imagem manda
 
   Cenário: A apresentação é escolhida antes de gerar
     Dado que a peça vai ser mostrada vestida
