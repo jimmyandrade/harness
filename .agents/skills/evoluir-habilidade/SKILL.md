@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.37.0"
+  version: "0.37.1"
   related:
     - criar-commit
     - criar-habilidade
@@ -67,7 +67,7 @@ No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `
 
 Depois, proponha um caso real. Sem execução, a mudança não conta como validada.
 
-Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0025): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
+Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0029): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
 
 ### Passo 2
 
