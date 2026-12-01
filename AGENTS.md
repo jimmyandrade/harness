@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.5"
+  version: "1.77.6"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -94,10 +94,6 @@ stateDiagram-v2
 - Execute cada habilidade dessa ordem até o fim. Ler o arquivo começa a habilidade e não a encerra.
 - Um comando em segundo plano não encerra o turno. Quando o próximo passo depende do resultado dele, como uma instalação, uma suíte de testes, um build ou um check, leia antes o estado atual uma vez: o resultado pode já ter saído, ou o gatilho pode nem disparar. Para esperar, acompanhe em segundo plano, com intervalos que dobram a partir de 10 segundos, e dê o status à pessoa a cada mudança. Passado o tempo esperado, confira por outro caminho, como o navegador, ou pergunte à pessoa se já terminou. Siga com o resultado no mesmo turno. Encerre o turno só quando o trabalho terminar ou quando faltar uma decisão da pessoa.
 - Diante de uma tela de login no navegador, peça a credencial ao gerenciador de senhas conectado e preencha com ele antes de pedir que a pessoa entre. A pessoa entra só quando nenhum gerenciador está conectado, quando o preenchimento falha ou quando a tela pede um código ou um captcha que o gerenciador não resolve. A senha nunca passa pela conversa.
-
-## Git
-
-- Toda mudança entra por pull request. Não dê push no `main`.
 
 ## Configuração
 
