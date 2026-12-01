@@ -3,7 +3,7 @@ name: escrever-documento-do-repositorio
 description: Escreve e atualiza os documentos Markdown de um repositório, como o mapa da arquitetura, a lista de funcionalidades, o índice de instalação, os runbooks e as decisões de arquitetura. Usada quando um documento do repositório é criado ou muda, mesmo sem dizer documento. NÃO serve para o SKILL.md, as instruções do projeto, o pull request nem o changelog.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
 ---
@@ -27,7 +27,8 @@ Escolha o documento pelo que o texto conta. Um assunto fica num documento só, e
 
 ```mermaid
 flowchart LR
-  A{O texto conta} -->|arquivos, componentes e fronteiras| R[ARCHITECTURE.md]
+  A{O texto conta} -->|lista de arquivos e pastas| X[Nenhum documento: liste pela linha de comando]
+  A -->|componentes, fronteiras e como conversam| R[ARCHITECTURE.md]
   A -->|ferramenta que alguém usa diretamente| F[FEATURES.md]
   A -->|como instalar uma ferramenta| I[Runbook e INSTALL.md]
   A -->|decisão de arquitetura| D[Um arquivo em docs/adr]
@@ -35,7 +36,9 @@ flowchart LR
 
 ### Passo 2
 
-O `ARCHITECTURE.md` é o mapa de arquivos, componentes e fronteiras, no formato ARCHITECTURE.md. A organização não é descrita em outro documento, que aponta para ele. Atualize-o na mesma mudança em que uma pasta, um componente ou uma fronteira muda.
+Nenhum documento grava a lista de arquivos e pastas, nem como árvore, nem como tabela. Ela muda a cada mudança e envelhece no texto, e o agente que precisa dela lista pela linha de comando e lê o estado do momento, como `Scripts disponíveis` mostra. Uma árvore achada num documento sai na mesma mudança.
+
+O `ARCHITECTURE.md` descreve os componentes, as fronteiras e como as partes conversam, no formato ARCHITECTURE.md, sem a seção de estrutura de pastas. Os outros documentos apontam para ele. Atualize-o na mesma mudança em que um componente ou uma fronteira muda.
 
 O `FEATURES.md` lista as ferramentas que uma pessoa ou um repositório usa diretamente. Cada skill tem a própria entrada, escrita à mão, no `FEATURES.md` da pasta de skills. Quando uma skill vem de um harness de negócio para o core, a entrada dela vem junto.
 
@@ -65,12 +68,13 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Mapa repetido em outro documento
+### Árvore de pastas no documento
 
-Se você descrever as pastas também no README ou no guia de contribuição, as duas descrições divergem na próxima mudança.
+Se você gravar a lista de arquivos e pastas num documento, ela envelhece na próxima mudança, e o agente que a lê confia numa estrutura que não existe mais.
 
-1. Deixe a descrição só no `ARCHITECTURE.md`.
-2. No outro documento, aponte para ele com um link.
+1. Tire a árvore do documento.
+2. Para saber a estrutura, liste pela linha de comando.
+3. No documento, descreva só o componente e a fronteira.
 
 ### Versão escrita no texto
 
@@ -92,7 +96,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### acrescente uma pasta de scripts de importação
 
-Criei a pasta e, na mesma mudança, acrescentei a linha dela na árvore do `ARCHITECTURE.md`. O README só aponta para o mapa e não mudou.
+Criei a pasta e não mudei nenhum documento: ela não cria componente nem fronteira, e quem precisar dela a vê ao listar os arquivos.
 
 ### a decisão de guardar os parâmetros num arquivo troca só a parte do arquivo único da decisão anterior
 
@@ -101,18 +105,21 @@ Escrevi a decisão nova em inglês, num arquivo próprio, e tirei da anterior s�
 ## Casos-limite
 
 - O documento é o changelog: não edite à mão, o Release Please escreve.
-- O projeto não tem `ARCHITECTURE.md`: crie-o no formato ARCHITECTURE.md antes de descrever a organização em outro lugar.
+- O projeto não tem `ARCHITECTURE.md`: crie-o no formato ARCHITECTURE.md, só com os componentes e as fronteiras.
+- O formato ARCHITECTURE.md pede a estrutura de pastas: deixe a seção de fora e diga que a lista vem da linha de comando.
 - A seção citada é de um passo de runbook: o link usa a âncora do título, que não leva número.
 - Um exemplo precisa de uma versão: use `vX.Y.Z`.
 
 ## Pegadinhas
 
+- Uma árvore de pastas parece ajudar quem chega. O agente lista os arquivos pela linha de comando em segundos, e a árvore escrita mostra a estrutura de quando foi escrita.
 - O número de um passo parece um jeito curto de citá-lo. A âncora muda quando um passo entra ou sai, e o link quebra.
 - A versão do momento parece ajudar quem lê. O Renovate move só o arquivo que fixa a versão, e o texto fica velho na release seguinte.
 - Um arquivo que junta as decisões parece mais fácil de ler. Cada decisão num arquivo deixa apagar ou tirar a parte que perdeu valor sem mexer nas outras.
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `git ls-files`: os arquivos versionados, para o Passo 2.
+- `ls -R <pasta>`: a estrutura de uma pasta, versionada ou não, para o Passo 2.
 
-1. Não há script para executar.
+1. Não há script para executar: liste pela linha de comando quando precisar da estrutura.

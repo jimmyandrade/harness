@@ -1,15 +1,20 @@
 # language: pt
 
 Funcionalidade: Escrever documento do repositório
-  Cada assunto fica num documento só, o mapa da arquitetura acompanha a mudança, e nenhum documento cita uma release.
+  Cada assunto fica num documento só, nenhum documento grava a lista de arquivos e pastas, e nenhum cita uma release.
 
-  Regra: o mapa acompanha a mudança
+  Regra: nenhum documento grava a estrutura de pastas
 
     Exemplo: Pasta nova
-      Dado que a mudança cria uma pasta
+      Dado que a mudança cria uma pasta que não cria componente nem fronteira
       Quando a habilidade atualiza os documentos
-      Então a pasta entra no mapa da arquitetura na mesma mudança
-      Mas não é descrita em outro documento
+      Então nenhum documento muda
+      E quem precisar da estrutura a lista pela linha de comando
+
+    Exemplo: Árvore achada num documento
+      Dado que um documento traz uma árvore de arquivos e pastas
+      Quando a habilidade muda esse documento
+      Então a árvore sai na mesma mudança
 
   Regra: nenhuma release no texto
 
