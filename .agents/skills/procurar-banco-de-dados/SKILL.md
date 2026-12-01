@@ -1,11 +1,11 @@
 ---
 name: procurar-banco-de-dados
-description: Use essa habilidade sempre que outra habilidade precisar de um banco de dados, ou de um campo dele, e o parâmetro do projeto estiver vazio, antes de perguntar o nome à pessoa, mesmo sem dizer procurar. NÃO use para ler ou gravar registros do banco, procurar um registro dentro dele, nem criar o banco sem o sim.
+description: Use essa habilidade sempre que outra habilidade precisar de um banco de dados, de uma lista ou de um campo dele, e nem o parâmetro nem o mapeamento de dados do projeto o definirem, antes de perguntar o nome à pessoa, mesmo sem dizer procurar. NÃO use para ler ou gravar registros do banco, procurar um registro dentro dele, nem criar o banco sem o sim.
 allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet. A busca do banco usa notion-ai-search e notion-fetch no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
     - identificar-duplicata
@@ -25,7 +25,8 @@ Leia cada valor nas instruções do projeto: primeiro na entrada com o nome dest
 
 ### Passo 1
 
-Quem chamou diz o nome do parâmetro vazio, para que serve o banco e as propriedades que ele precisa ter. Sem isso, peça a quem chamou. Se as instruções do projeto já definem o banco, ele vale: não procure.
+Quem chamou diz o nome do parâmetro vazio, para que serve o banco e as propriedades que ele precisa ter. Sem isso, peça a quem chamou. Se o parâmetro nas instruções do projeto ou o mapeamento de dados do projeto já definem o banco, ele vale: não procure.
+Uma lista, como a de uma ferramenta que não chama de banco, segue o mesmo caminho.
 
 ### Passo 2
 
@@ -94,7 +95,7 @@ Se você criar o banco ou o campo quando nada serve, o workspace ganha uma estru
 
 Se você procurar mesmo com o banco definido nas instruções do projeto, a busca troca o banco que a pessoa fixou.
 
-1. Leia o parâmetro antes.
+1. Leia o parâmetro e o mapeamento de dados antes.
 2. Preenchido, use-o e não procure.
 
 ## Exemplos de entrada e saída
