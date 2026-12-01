@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -41,6 +41,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Canais que repetem o preço": []
 # O que pesa na justificativa do preço, como o programa de mentoria, a pirâmide de mix, a curva de preço e o posicionamento da marca. Vazio: justifique só com o que a pessoa e as fontes do projeto disseram, sem inventar critério.
 "Fontes da justificativa do preço": []
+# Onde estão as taxas de recebimento do meio de pagamento, por forma de pagamento e número de parcelas, com a taxa atual, a anterior, o máximo de parcelas e o valor mínimo da parcela. Vazio: pergunte onde estão e não use taxa que você não leu.
+"Fonte das taxas de recebimento": ""
 ```
 
 ## Instruções
@@ -102,6 +104,8 @@ Campos da linha, ligados às propriedades pelo mapeamento de dados do projeto:
 - o custo na data, copiado no dia e nunca recalculado;
 - o preço de comparação, que não passa do menor preço praticado nos 30 dias anteriores à redução.
 
+A justificativa da linha leva o racional do Passo 6, inclusive o cálculo das taxas quando o preço de etiqueta sai do à vista.
+
 Falta motivo ou quem decidiu: pergunte antes de acrescentar. Preço de comparação acima do menor preço provado dos 30 dias: mostre esse preço e não acrescente.
 
 Sem venda nem linha que prove o preço de comparação nesse prazo, grave o que a loja mostra e escreva na justificativa que ele não pôde ser provado.
@@ -127,6 +131,8 @@ Justifique todo preço que sugerir, conferir, validar ou registrar, na resposta 
 A justificativa explica por que o preço faz sentido para a peça, com os critérios que você de fato usou, como custo, markup, curva de preço, posição da peça na coleção, pirâmide de mix, complexidade produtiva, valor percebido, coerência comercial e posicionamento da marca. Leia o conhecimento de `Fontes da justificativa do preço`. Não cite como usado um critério que você não consultou, nem invente um que a fonte não traz.
 
 Diga quais critérios pesaram mais. Não valide um preço sem isso.
+
+Quando o preço de etiqueta sai do preço à vista, a justificativa traz o cálculo feito com `Fonte das taxas de recebimento`: o número de parcelas escolhido, com o máximo de parcelas e o valor mínimo da parcela que o limitam, a taxa aplicada, se atual ou anterior, o arredondamento e a conferência de que o líquido não fica abaixo do à vista.
 
 ### Passo 7
 
@@ -210,6 +216,14 @@ Se você devolver só o número, a pessoa não sabe o que pesou e não tem como 
 2. Diga os critérios que você usou e quais pesaram mais.
 3. Não valide o preço sem isso.
 
+### Preço de etiqueta sem o cálculo da taxa
+
+Se você derivar o preço de etiqueta do à vista e gravar só o número, a pessoa não vê como a taxa de parcelamento entrou, e o racional se perde do histórico.
+
+1. Leia as taxas em `Fonte das taxas de recebimento`.
+2. Escreva o número de parcelas, a taxa, o arredondamento e a conferência do líquido, na resposta e na justificativa da linha.
+3. Fonte vazia: pergunte onde estão as taxas.
+
 ### Preço novo só no registro
 
 Se você registrar o preço e não levar aos canais, a loja e a maquininha cobram o preço antigo, e a venda parece ter desconto.
@@ -248,6 +262,7 @@ Não achei o conjunto no banco de produtos. Disse isso e em quais fontes procure
 
 ## Casos-limite
 
+- O preço de etiqueta sai do à vista: a justificativa e a linha do histórico levam o cálculo da taxa. Sem `Fonte das taxas de recebimento`, pergunte onde estão.
 - Um conjunto vendido junto não tem registro: não diga que ele não existe. Pergunte à pessoa que opera a sessão e parta da soma dos preços dos produtos.
 - Nenhuma fonte chega até a mudança: diga qual consultou, até onde cada uma chega, e pergunte só o que ficou antes.
 - O produto não tem linha no histórico: acrescente a carga inicial antes da mudança.
