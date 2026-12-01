@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.7"
+  version: "1.77.8"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -110,7 +110,6 @@ stateDiagram-v2
 - Um campo legado leva `"deprecated": true` no schema, e a chave dele no mapeamento começa com `legacy_`. Quando outro campo o substitui, `"x-replaced-by"` traz a chave do campo novo, ou `<schema>.<chave>` quando ele fica em outra fonte. Quando ainda há dado a levar, `"x-migration"` diz `pending`, `blocked` ou `done`, e com `blocked` a descrição diz o motivo. Campo legado sem dado a levar não tem `x-migration`.
 - Uma skill não grava dado novo num campo `deprecated`: o dado vai para o campo de `x-replaced-by`. Apagar o campo legado na fonte, mesmo com `done`, espera o sim da pessoa.
 - Banco novo no Notion fica direto no espaço de equipe, sem página que o agrupe. Se a ferramenta só cria banco dentro de página, crie-o privado no workspace e peça à pessoa que o mova.
-- `Considerar grupos de oportunidades` diz se as skills de oportunidade usam grupos. Com `sim`, toda edição pertence a exatamente um grupo, e o verificador falha quando o mapeamento de oportunidades do negócio, `.agents/mappings/oportunidades.notion.json`, não liga `group`. Com `não`, a edição não tem grupo.
 
 ## Documentos
 

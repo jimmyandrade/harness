@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   aliases:
     - definir-grupo
   related:
@@ -21,7 +21,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Considerar grupos de oportunidades` é `sim` ou `não`.
+# `Considerar grupos de oportunidades` é `sim` ou `não`. Com `sim`, toda edição pertence a exatamente um grupo, e o verificador falha quando o mapeamento de oportunidades do negócio não liga `group`.
 "Considerar grupos de oportunidades": "sim"
 # `Pasta das etiquetas de oportunidades` é a pasta das etiquetas de e-mail dos grupos, sob uma das raízes da estrutura de `organizar-emails`. Cada grupo tem uma etiqueta dentro dela, e cada edição, uma dentro da do grupo.
 "Pasta das etiquetas de oportunidades": "Projetos/Oportunidades"
