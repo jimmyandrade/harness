@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.4"
+  version: "1.77.5"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -44,10 +44,6 @@ metadata:
 ---
 
 # Instruções do projeto
-
-## Camadas
-
-- Este repositório é o harness core. Ele é público. Nunca adicione a ele nome de empresa, regra de negócio, espaço de trabalho, banco, página, pessoa ou segredo.
 
 ## Instruções do projeto
 
