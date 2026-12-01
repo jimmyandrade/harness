@@ -127,6 +127,7 @@ flowchart LR
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
     escrever_copywriting["escrever-copywriting"]
+    escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
     escrever_link["escrever-link"]
     escrever_teste["escrever-teste"]
