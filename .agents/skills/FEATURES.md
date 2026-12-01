@@ -2188,10 +2188,10 @@ How these skills relate is in `README.md`, in this folder.
 
 ### procurar-banco-de-dados
 - **Stability**: experimental
-- **Description**: Find the database, or a field of it, that another skill needs when the project parameter is empty, before asking the person for its name
+- **Description**: Find the database, a list, or a field of it, that another skill needs when neither the project parameter nor the project data mapping defines it, before asking the person for its name
 - **Properties**:
   - Lives at `.agents/skills/procurar-banco-de-dados/SKILL.md`
-  - Does not search when the project instructions already define the database
+  - Does not search when the project instructions or the project data mapping already define the database
   - Searches only among databases by name and short synonyms, never the page contents or the whole workspace, never uses a database from another workspace, and when no active database fits looks in the trash and the archived ones, shows what it finds as possibly removed by mistake, and restores nothing without a yes; if the tool cannot reach them, asks the person whether the database was archived or deleted
   - Reads the structure of each candidate and discards one that lacks the properties the calling skill asked for, even with a similar name
   - Uses the only database that fits and says which, shows the candidates and asks when more than one fits, and asks for the database or suggests creating it when none does, never creating it without a yes
