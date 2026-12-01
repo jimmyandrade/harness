@@ -4,6 +4,10 @@ locale: en
 
 # Contributing
 
+## Public repository
+
+This repository is the core harness, and it is public. Never add to it a company name, a business rule, a workspace, a database, a page, a person, or a secret: they belong in a business harness, as the [README](README.md) explains.
+
 ## Commits
 
 Subjects follow [Conventional Commits](https://www.conventionalcommits.org/): `type: description`, in English (`locale.commit_subject`).
