@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.3"
+  version: "1.77.4"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -48,7 +48,6 @@ metadata:
 ## Camadas
 
 - Este repositório é o harness core. Ele é público. Nunca adicione a ele nome de empresa, regra de negócio, espaço de trabalho, banco, página, pessoa ou segredo.
-- Um harness de negócio é um repositório próprio. Ele guarda as skills do negócio, os schemas e os mapeamentos das fontes de dados, o glossário e os estilos de saída. Ele usa este repositório para o verificador, a sincronização com o Notion e as skills compartilhadas. A API, a linha de comando e o MCP do vocabulário ficam neste repositório, em `vocabulary/`, como decide a ADR 0018.
 
 ## Instruções do projeto
 
