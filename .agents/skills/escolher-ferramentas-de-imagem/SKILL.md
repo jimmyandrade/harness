@@ -3,7 +3,7 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
     - procurar-banco-de-dados
@@ -39,7 +39,11 @@ Ordene as combinações pela taxa de aprovação, da maior para a menor, e em em
 
 ### Passo 3
 
-Escolha quem gera. Gera toda combinação com menos fotos avaliadas que o `Mínimo de fotos avaliadas`, porque a taxa dela ainda não vale. Das que já têm o mínimo, geram as de taxa igual ou acima da `Taxa mínima de aprovação` e as que a pessoa pedir pelo nome, mesmo abaixo dela. Some o custo por imagem de cada uma. Se a soma passar do `Teto de crédito por foto`, diga isso antes de gerar, proponha tirar primeiro as de pior posição e peça à pessoa que escolha quais ficam. Não gaste crédito sem dizer o custo.
+Escolha quem gera. Gera toda combinação com menos fotos avaliadas que o `Mínimo de fotos avaliadas`, porque a taxa dela ainda não vale. Das que já têm o mínimo, geram as de taxa igual ou acima da `Taxa mínima de aprovação` e as que a pessoa pedir pelo nome, mesmo abaixo dela. Some o custo por imagem de cada uma.
+
+Quando a ferramenta mostra o custo na tela antes de gerar, leia esse valor antes de cada geração, pelo meio mais leve que as instruções do projeto mandam, e some o que a tela mostra. Se ele difere do custo por imagem do banco, diga a diferença e atualize essa propriedade, que é dado de entrada e não é calculada pelo banco.
+
+Se a soma passar do `Teto de crédito por foto`, diga isso antes de gerar, proponha tirar primeiro as de pior posição e peça à pessoa que escolha quais ficam. Não gaste crédito sem dizer o custo.
 
 ### Passo 4
 
@@ -89,6 +93,14 @@ Se você marcar como reprovada a foto que ainda espera revisão, a taxa cai sem 
 
 1. Só a foto aprovada ou reprovada conta como avaliada.
 2. A que espera revisão fica como está até a resposta da pessoa.
+
+### Custo do banco desatualizado
+
+Se você somar o custo do banco sem olhar o que a ferramenta mostra antes de gerar, a soma usa um valor velho e o aviso do teto sai errado.
+
+1. Leia o custo na tela da ferramenta antes de cada geração, quando ela o mostra.
+2. Se diferir do banco, diga a diferença e atualize o custo por imagem da combinação.
+3. Sem meio de ler a tela, use o valor do banco e diga que não conferiu.
 
 ### Crédito gasto sem aviso
 
