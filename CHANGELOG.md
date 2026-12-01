@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.123.0](https://github.com/jimmyandrade/harness/compare/v1.122.0...v1.123.0) (2026-12-01)
+
+
+### Features
+
+* **agents:** ask to connect an available connector before falling back to the browser ([#1656](https://github.com/jimmyandrade/harness/issues/1656)) ([a838660](https://github.com/jimmyandrade/harness/commit/a8386609f48f6862d028001911564c8b6ef3bbec))
+* **definir-fonte-de-dados:** take the data source rules from AGENTS.md ([#1683](https://github.com/jimmyandrade/harness/issues/1683)) ([fc7dcd4](https://github.com/jimmyandrade/harness/commit/fc7dcd4c8bccddd981854c0760f67b45baf3ee39))
+* **escolher-ferramentas-de-imagem:** rank image tools by approval rate instead of writing weights ([#1655](https://github.com/jimmyandrade/harness/issues/1655)) ([41d1f75](https://github.com/jimmyandrade/harness/commit/41d1f75715ae003be4e1083ceb0848308c95ca39)), closes [#1654](https://github.com/jimmyandrade/harness/issues/1654)
+* **escrever-documento-do-repositorio:** take the document rules from AGENTS.md ([#1678](https://github.com/jimmyandrade/harness/issues/1678)) ([b79c333](https://github.com/jimmyandrade/harness/commit/b79c3337ad48a1202d759a18a67d5705689e979a))
+
+
+### Bug Fixes
+
+* **criar-pull-request:** wait for the CI result before answering ([#1661](https://github.com/jimmyandrade/harness/issues/1661)) ([9e3dab4](https://github.com/jimmyandrade/harness/commit/9e3dab410e8a8b7e387cdf996fba752be1595dae))
+* **definir-grafia:** add the alternative spelling without asking when the person points it out ([#1686](https://github.com/jimmyandrade/harness/issues/1686)) ([4b556bd](https://github.com/jimmyandrade/harness/commit/4b556bd2aaaa3cd0fb5967c9a51361db7efa3f84)), closes [#1685](https://github.com/jimmyandrade/harness/issues/1685)
+* **enviar-email:** ask the deadline politely and read the real send time ([#1688](https://github.com/jimmyandrade/harness/issues/1688)) ([b1c392d](https://github.com/jimmyandrade/harness/commit/b1c392dd84aaad4d7d7dc91b165026c21a640452)), closes [#1687](https://github.com/jimmyandrade/harness/issues/1687)
+* **formalizar-decisao:** wait for the answer before rewriting the task and the pull request ([#1657](https://github.com/jimmyandrade/harness/issues/1657)) ([6ea3453](https://github.com/jimmyandrade/harness/commit/6ea3453750341c77eeb6cdd2fa99d302b15c35ad))
+* **mencionar-pessoa:** use the registered pronouns and article when speaking of a person ([#1665](https://github.com/jimmyandrade/harness/issues/1665)) ([e449dc4](https://github.com/jimmyandrade/harness/commit/e449dc420bfefef66b319afbc950fee6a2acbb9f)), closes [#1664](https://github.com/jimmyandrade/harness/issues/1664)
+* **mesclar-pull-request:** open the answer about a PR's state with one sentence ([#1668](https://github.com/jimmyandrade/harness/issues/1668)) ([3ce10d1](https://github.com/jimmyandrade/harness/commit/3ce10d12be642af4dd7d30bcbb3ad60713514654)), closes [#1667](https://github.com/jimmyandrade/harness/issues/1667)
+* **registrar-preco-de-produto-fisico:** do not say a product is missing because the bank did not find it ([#1680](https://github.com/jimmyandrade/harness/issues/1680)) ([9d5edca](https://github.com/jimmyandrade/harness/commit/9d5edcacfb67e108ad8c4c8ca391f7857c6af78e)), closes [#1679](https://github.com/jimmyandrade/harness/issues/1679)
+
 ## [1.122.0](https://github.com/jimmyandrade/harness/compare/v1.121.0...v1.122.0) (2026-12-01)
 
 
