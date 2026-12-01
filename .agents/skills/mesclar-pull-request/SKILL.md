@@ -3,7 +3,7 @@ name: mesclar-pull-request
 description: Mescla um pull request aberto na branch base e faz o que vem depois do merge, inclusive quando a pessoa avisa que mesclou. Usada quando a pessoa pede para mesclar, colocar na main ou diz que um PR foi mesclado, mesmo sem dizer merge. Não serve para fechar sem merge, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.6.3"
+  version: "0.6.4"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
@@ -105,8 +105,9 @@ Espere a resposta antes de agir.
 
 ### Passo 4
 
-Se perguntarem "já mesclou?", responda primeiro sim ou não e depois o que falta.
-Abra a resposta com o link do PR, `[#123](url)`, e diga o hash, o estado de cada item do Passo 3 e, se houver, quem precisa aprovar ou mesclar.
+Se perguntarem "já mesclou?" ou o que vai acontecer com o PR, como "vai corrigir, fechar ou manter?", responda primeiro sim ou não, ou qual das opções, e depois o que falta.
+Abra a resposta com uma frase que traz o link do PR, `[#123](url)`, e diz o estado dele (aberto, em rascunho, fechado ou mesclado), o que já foi feito nele, o que falta e quem faz o próximo passo. Outro PR ou outro assunto não entra nessa resposta: vai em outra mensagem.
+Depois da frase, diga o hash, o estado de cada item do Passo 3 e, se houver, quem precisa aprovar ou mesclar.
 Cada PR, issue e commit citado vai como link clicável em markdown.
 
 ### Passo 5
@@ -146,6 +147,14 @@ Se você mesclar com thread sem resolver ou comentário sem resposta, a revisão
 2. Siga `atender-revisao-de-pull-request` e volte.
 3. Thread que espera a pessoa segura o merge.
 
+### Resposta que mistura o PR com outro assunto
+
+Se você responder sobre o estado de um PR e trouxer na mesma mensagem o aviso de outro PR, a limpeza de uma cópia ou uma pergunta sobre outra coisa, a pessoa não entende se o PR vai ser corrigido, fechado ou mantido.
+
+1. Abra com uma frase só: o estado do PR, o que foi feito nele, o que falta e quem faz o próximo passo.
+2. Deixe o outro PR e o outro assunto para uma mensagem à parte.
+3. Termine com uma só pergunta, sobre esse PR.
+
 ### Revisão esquecida no merge
 
 Se você só limpar a cópia depois do merge, o comentário que ninguém tratou se perde, ainda mais o de uma revisão pendente.
@@ -170,6 +179,10 @@ Confirmei MERGED e o hash. A issue ligada foi para concluído. Nenhum comunicado
 
 O PR mudava a mensagem de erro do CI para uma branch com o prefixo de um agente de código. A revisão pendente da pessoa, nunca enviada, pedia que a mensagem mandasse o agente conferir se as próprias instruções já tinham a regra antes de criá-la. O PR era dela: abri um PR novo a partir da base com a mensagem corrigida, citando o #57, além do resto do Passo 3.
 
+### Vai corrigir, fechar ou manter o PR #65?
+
+"[#65](url) está aberto, com o conflito resolvido e os checks rodando. Falta o merge, que é seu: nada mais muda nele." A resposta não cita outro PR.
+
 ## Casos-limite
 
 - O PR está em rascunho: diga isso e pergunte se tira do rascunho antes. O merge não tira sozinho.
@@ -189,6 +202,7 @@ O PR mudava a mensagem de erro do CI para uma branch com o prefixo de um agente 
 - O merge feito pelo botão, ou avisado pela pessoa, pode deixar a branch remota. Só o `fetch --prune` diz se ela sumiu.
 - `mergeStateStatus` `BLOCKED` com checks verdes costuma ser aprovação ou check exigido que ainda não rodou. Leia os dois antes de dizer por quê.
 - O aviso "mesclado" parece encerrar o assunto. É o gatilho do Passo 3.
+- O aviso de outro PR parece útil na mesma resposta. Quem perguntou pelo estado de um PR lê tudo como se fosse sobre ele: o outro PR vai em outra mensagem.
 - Fechar e reabrir o PR parece pôr o check na frente da fila. Ele cria execuções novas no fim dela, e a execução anterior do mesmo commit, já concluída, deixa de aparecer nos checks.
 - A sincronização parece começar depois do merge. Ela pode já ter terminado, ou nem disparar, quando você vai conferir. Leia o estado e os gatilhos antes de esperar.
 - A hora de uma execução não diz o commit dela. Leia o `headSha` antes de chamar uma execução de antiga.
