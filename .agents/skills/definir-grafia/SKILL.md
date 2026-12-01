@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet. A busca semântica nas listas usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.3"
   aliases:
     - procurar-grafia
   related:
@@ -54,6 +54,8 @@ Se a forma citada já está na lista, não duplique. Se ainda não está e só u
 Antes de acrescentar uma forma que veio de uma fala, confira se ela é um erro de transcrição ou um apelido de verdade.
 Quando a fala puder ser brincadeira, pergunte à pessoa.
 O apelido que a pessoa diz ter sido brincadeira da conversa não entra na lista.
+
+Quando a própria pessoa afirma que uma forma é transcrição errada ou grafia alternativa de um registro, a correção dela já autoriza: acrescente o item na mesma hora, sem perguntar e sem esperar pedido, mesmo no meio de outra tarefa, e diga que acrescentou.
 
 ### Passo 5
 
@@ -104,11 +106,12 @@ Se você acrescentar à lista um apelido que só valeu como brincadeira numa con
 
 ### Variação parada
 
-Se você só disser a grafia certa e não guardar a forma errada, a próxima transcrição repete o erro.
+Se você só disser a grafia certa, ou perguntar se pode guardar a forma errada, a próxima transcrição repete o erro e a pessoa precisa pedir de novo.
 
-1. Acrescente a forma que ainda não está, no feitio dos itens que já existem.
+1. Acrescente a forma que ainda não está, no feitio dos itens que já existem, sem perguntar.
 2. Mantenha os itens que já estão.
 3. Não mude o nome do registro.
+4. Diga que acrescentou.
 
 ### Homônimo
 
@@ -166,8 +169,13 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 na lista de pessoas, o nome completo é Bia Moreira. Bia é o apelido correto, Beatriz é o primeiro nome correto e Biá é erro de transcrição. Bia Moreira e Beatriz Moreira são a mesma pessoa. A busca de remetente é Beatriz e beatriz.moreira, como texto, além das outras formas da lista. Não mandei from:. E-mail vazio não dispensa essas formas. Na frase, escrevi Bia Moreira. Não reduzi a busca ao nome do registro. Não disse que a busca por Beatriz não achou Bia Moreira.
 
+### a sala do Polo 9, transcrito errado de Polo Nova
+
+Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que "Polo 9" foi transcrição errada. Acrescentei "Polo 9" às grafias alternativas na mesma hora, no feitio dos itens que já existiam, sem perguntar, e disse que acrescentei.
+
 ## Casos-limite
 
+- A própria pessoa diz que a forma é transcrição errada ou grafia alternativa: acrescente na mesma hora, sem perguntar, e diga que acrescentou.
 - A forma já está na lista: use a correta. Não duplique o item.
 - A forma ainda não está e só um registro casa: acrescente o item na mesma hora, sem apagar os outros.
 - Há mais de um registro: liste cada um. Não grave.
@@ -185,6 +193,7 @@ na lista de pessoas, o nome completo é Bia Moreira. Bia é o apelido correto, B
 - Apelido correto, primeiro nome correto e erro de transcrição parecem pessoas diferentes. Quando a variação marca as três como o mesmo registro, a frase usa só a forma correta. A busca usa todas, inclusive o primeiro nome e esse nome, ponto, e o sobrenome, como texto, mesmo com e-mail vazio. Não diga que a busca pelo primeiro nome não achou o apelido. O operador from: não filtra o remetente.
 - Cada item traz a forma entre aspas e termina com ponto e vírgula. A nota entre parênteses diz se a forma é correta ou se a transcrição a captou.
 - Uma forma errada não muda o nome completo. Ela entra na variação.
+- Perguntar "posso acrescentar a grafia?" parece prudência. A correção da pessoa já é o sim: acrescente e diga que acrescentou.
 - Um apelido dito numa reunião parece variação de grafia. Pode ser brincadeira só daquela conversa, e só a pessoa sabe.
 - Nome civil vazio não se completa com o e-mail.
 - Grafia de empresa não mora na lista de pessoas. Mora na lista de empresas, nas variações de grafia dela.
