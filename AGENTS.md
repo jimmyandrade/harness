@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.1"
+  version: "1.77.2"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -49,12 +49,9 @@ metadata:
 
 - Este repositório é o harness core. Ele é público. Nunca adicione a ele nome de empresa, regra de negócio, espaço de trabalho, banco, página, pessoa ou segredo.
 - Um harness de negócio é um repositório próprio. Ele guarda as skills do negócio, os schemas e os mapeamentos das fontes de dados, o glossário e os estilos de saída. Ele usa este repositório para o verificador, a sincronização com o Notion e as skills compartilhadas. A API, a linha de comando e o MCP do vocabulário ficam neste repositório, em `vocabulary/`, como decide a ADR 0018.
-- Uma skill passa de um harness de negócio para este repositório uma de cada vez, depois de uma auditoria. A auditoria remove todo nome de empresa, regra de negócio e nome de espaço de trabalho ou de banco, e leva para as instruções do projeto o que ainda muda de um negócio para outro. Mantenha o nome, a versão e `metadata.aliases` quando a skill mudar de repositório, para a página no Notion de cada negócio manter o histórico.
-- Não traga uma skill para cá porque dois negócios têm skills parecidas. Traga quando um texto só servir para os dois.
 
 ## Instruções do projeto
 
-- O texto da skill diz "instruções do projeto". Ele não cita arquivo, caminho, espaço de trabalho nem página.
 - A sincronização escreve a página das instruções do projeto no Notion a partir do `AGENTS.md`, como decide a ADR 0008, com a descrição e o `metadata.version` do frontmatter, e os parâmetros num bloco de código YAML no fim da página. Nunca edite essa página à mão: mude o `AGENTS.md` no harness de negócio.
 
 ## Respostas
