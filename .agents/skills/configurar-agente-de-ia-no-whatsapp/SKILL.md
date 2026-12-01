@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -41,7 +41,9 @@ Antes de abrir qualquer tela, leia o registro e diga o estado atual: elegibilida
 
 ### Passo 2
 
-Confira se o número é elegível. O recurso vale para empresas e idiomas selecionados, e o idioma da IA segue o número. Sem a opção do agente de IA nas ferramentas do aplicativo, a empresa está na lista de espera: registre isso, diga que a configuração espera a Meta liberar e pare.
+Confira se o número é elegível. O recurso vale para empresas e idiomas selecionados, e o idioma da IA segue o número. Sem a opção do agente de IA nas ferramentas do aplicativo do celular, a empresa está na lista de espera: registre isso, diga que a configuração espera a Meta liberar e pare.
+
+Antes de aceitar qualquer coisa, confira que a conta que está logada na Meta administra a conta de mensagens da empresa, abrindo o Gerenciador do WhatsApp com ela. Se a tela diz que a conta não tem acesso, o clique em continuar na página de boas-vindas não termina: pare, registre e peça ao dono da conta o acesso.
 
 ```mermaid
 flowchart LR
@@ -170,6 +172,7 @@ A habilidade pediu o sim para pausar a IA, pausou no menor alcance, confirmou na
 - A documentação oficial não traz log nem histórico das respostas da IA, e os valores da cobrança ficam em outra página. A auditoria e o custo são conferidos à parte.
 - No caminho por API, a configuração antes do onboarding do agente devolve que o agente não foi encontrado. O cabeçalho de versão dos endpoints do agente é a 2.0.0, e sem ele vale a antiga.
 - O clique em continuar na página de boas-vindas pode abrir um pop-up de outra janela, como a instalação do app na loja virtual, e o botão fica em "Configurando…" até a pessoa responder. Recarregar a página volta à tela inicial e não prova que o aceite falhou.
+- O WhatsApp Web da conta comercial não mostra o agente de IA: a tela de ferramentas comerciais e as configurações dele não têm esse item, e a sessão dona do WhatsApp Web, por `usar-whatsapp-web`, só prova a ausência ali, não na conta. A elegibilidade se confere no celular.
 - O público da IA não sobrepõe o roteamento por ponto de entrada nem o controle da conversa.
 - As respostas da IA podem já estar ligadas pelo Gerenciador de Anúncios, e a tela do celular pede para terminar a configuração no aplicativo.
 - O aceite dos termos no celular é Continuar e depois Aceitar, depois de ler o código QR.
