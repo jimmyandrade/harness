@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.76.3"
+  version: "1.76.4"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -59,7 +59,6 @@ metadata:
 - Os valores dos parâmetros formam uma árvore em `metadata.parameters`, como decide a ADR 0008: uma entrada com o nome da skill e uma entrada chamada `Global`. A skill lê primeiro a própria entrada, depois a `Global`. Um valor no primeiro nível dos parâmetros conta como `Global`.
 - Antes de dizer que um parâmetro está vazio ou que falta, abra o frontmatter do `AGENTS.md` do repositório: o texto das instruções que a sessão carrega não traz os parâmetros.
 - Um parâmetro que as instruções do projeto não definem usa o padrão escrito na skill. Quando a skill não tem padrão, procure no workspace antes de perguntar e pergunte só se a busca não achar.
-- O idioma das instruções do projeto é o parâmetro `Idioma das instruções do projeto`, que tem como padrão português do Brasil. Um projeto que escreve as instruções em outro idioma define esse parâmetro no próprio `AGENTS.md`.
 - A sincronização escreve a página das instruções do projeto no Notion a partir do `AGENTS.md`, como decide a ADR 0008, com a descrição e o `metadata.version` do frontmatter, e os parâmetros num bloco de código YAML no fim da página. Nunca edite essa página à mão: mude o `AGENTS.md` no harness de negócio.
 
 ## Respostas
@@ -96,7 +95,6 @@ stateDiagram-v2
 - Só pare e peça quando todos os meios que existem na sessão falharam, e diga quais tentou, o que cada um devolveu e qual funcionou.
 - Uma negativa de permissão ou de segurança não é falha técnica e nenhum outro meio a contorna.
 - Senha, código de verificação e login são da pessoa: o agente nunca os digita, e usa o preenchimento do gerenciador de senhas quando a sessão o tem.
-- O navegador de uma sessão que não é a dona do WhatsApp Web segue `usar-whatsapp-web`: não abra outra aba do WhatsApp Web.
 - Ação com efeito fora, como enviar, publicar ou apagar, pede o sim da pessoa mesmo quando o meio muda.
 - Quando uma tarefa depende do navegador porque faltam linha de comando, API e conector, proponha criar a abstração que falta: uma linha de comando, uma API, um MCP ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
 - A primeira busca de um objeto, como um banco, uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode ter apagado ou arquivado o objeto sem avisar. O objeto achado ali não volta sem o pedido da pessoa.
@@ -104,22 +102,16 @@ stateDiagram-v2
 - Resolva a referência da habilidade seguinte no catálogo conectado quando as regras do ambiente permitirem. A ausência na lista inicial não prova que ela não existe. Não peça à pessoa uma referência que já está na conversa.
 - Todo texto gravado no Notion, em propriedade ou no corpo, escreve o cifrão de um valor com barra invertida, como `R\$ 62,87`. O Notion lê o trecho entre dois cifrões sem barra como fórmula e o texto sai ilegível. Releia o campo depois de gravar um texto com valor em reais.
 - Distinga a restrição explícita de descoberta, a busca sem resultado e o erro de permissão que a ferramenta devolveu. Não chame uma restrição das instruções de falta de acesso nem prometa que um pull request remove uma restrição do ambiente.
-- Ao receber uma correção sobre o seu comportamento, siga `evoluir-habilidade` na mesma conversa e transforme o feedback em correção no repositório de origem, não na cópia instalada, em vez de só explicar o erro. Com pedido de pull request, abra-o e diga o que mudou e o que ainda não foi validado.
 - Tarefa que uma habilidade cobre, como cadastrar pessoa, passa por ela antes de gravar arquivo: à mão, pula as fontes e os campos que ela exige.
-- Ao começar a trabalhar num repositório, antes do primeiro passo, siga `levantar-ambiente-do-repositorio`: liste as habilidades do próprio repositório e as que chegam por dependência ou plugin, como as deste repositório, e abra as que a tarefa vai usar. A ausência na lista da sessão não prova que ela não existe.
-- As tarefas deste repositório são as issues do GitHub dele. Um harness de negócio faz o mesmo com as issues do próprio repositório. Não há banco de tarefas à parte.
 - Numa tarefa de código, siga nesta ordem: `procurar-tarefa` para os detalhes da issue ou da tarefa, `levantar-ambiente-do-repositorio`, `escrever-teste`, `escrever-codigo`, `criar-commit` e `criar-pull-request`. Use TDD por padrão: o teste vem primeiro, roda e falha, e só então vem o código que o faz passar. Depois de criar um commit ou de mudar o estado do pull request, siga `sincronizar-status-da-tarefa`. O merge segue `mesclar-pull-request`. Criar ou evoluir uma habilidade segue a mesma cadeia. Toda issue sai por `definir-issue-do-github`, que procura antes as issues abertas e fechadas do mesmo assunto, e todo pull request sai por `criar-pull-request`. Isso vale também para a issue ou o PR que outra habilidade manda abrir. Nunca abra pelo comando direto: ele cria issue repetida e deixa o PR sem rótulo, sem rascunho e sem pessoa atribuída.
 - Execute cada habilidade dessa ordem até o fim. Ler o arquivo começa a habilidade e não a encerra.
 - Um comando em segundo plano não encerra o turno. Quando o próximo passo depende do resultado dele, como uma instalação, uma suíte de testes, um build ou um check, leia antes o estado atual uma vez: o resultado pode já ter saído, ou o gatilho pode nem disparar. Para esperar, acompanhe em segundo plano, com intervalos que dobram a partir de 10 segundos, e dê o status à pessoa a cada mudança. Passado o tempo esperado, confira por outro caminho, como o navegador, ou pergunte à pessoa se já terminou. Siga com o resultado no mesmo turno. Encerre o turno só quando o trabalho terminar ou quando faltar uma decisão da pessoa.
 - Diante de uma tela de login no navegador, peça a credencial ao gerenciador de senhas conectado e preencha com ele antes de pedir que a pessoa entre. A pessoa entra só quando nenhum gerenciador está conectado, quando o preenchimento falha ou quando a tela pede um código ou um captcha que o gerenciador não resolve. A senha nunca passa pela conversa.
-- Toda habilidade que lê ou responde uma conversa, por e-mail ou WhatsApp, deixa a conversa rotulada seguindo `rotular-item`, mesmo quando o pedido era só ler.
 - Regra nova vai para uma skill (ADR 0029). O valor de um parâmetro fica nas instruções do projeto. O guia de contribuição cita o nome do parâmetro e não copia o valor, para a mudança acontecer num lugar só. Uma convenção de código que não é parâmetro fica no guia de contribuição. Não fica na memória de um projeto.
 
 ## Git
 
 - Toda mudança entra por pull request. Não dê push no `main`.
-- Ao terminar o trabalho de uma sessão, siga `limpar-copias-de-trabalho` para remover as cópias de trabalho que ela deixou.
-- Commit segue `Idioma da mensagem de commit` e PR segue `Idioma do PR`, quem quer que proponha.
 
 ## Configuração
 
@@ -131,7 +123,6 @@ stateDiagram-v2
 ## Skills
 
 - Quando a ferramenta tem acesso direto a um sistema de arquivos e a uma linha de comando, como o Claude Code ou o Cursor, crie a skill antes de mover os dados dela para o projeto. Os dados de uma skill ficam numa pasta com o nome da skill. Dado numa pasta que nenhuma skill lê não tem dono, e a regra dele se perde. Se a skill ainda não existe, crie primeiro e só então mova os dados.
-- Uma lição ou boa prática vai para a skill que já trata do assunto, como ajuste dessa skill. Crie uma skill nova só quando nenhuma skill atende a demanda, ou quando a skill que atende já está sem folga abaixo de `Tokens do corpo` e precisa ser dividida.
 
 ## Sincronização com o Notion
 
