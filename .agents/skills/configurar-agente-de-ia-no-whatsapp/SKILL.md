@@ -1,0 +1,178 @@
+---
+name: configurar-agente-de-ia-no-whatsapp
+description: Configura e audita o agente de IA que responde clientes no WhatsApp, do público inicial restrito às fontes que a IA aprende, à transferência para pessoa, ao registro de cada mudança e à revisão das respostas. Usada quando a pessoa quer ligar, ajustar, ampliar, pausar ou auditar a IA do WhatsApp. NÃO serve para redigir mensagem, atender a conversa nem decidir a política.
+compatibility: Precisa de internet.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - consultar-vocabulario
+    - conversar-no-whatsapp
+    - definir-artigo-da-base-de-conhecimento
+    - definir-politica
+    - evoluir-habilidade
+    - formalizar-decisao
+    - triar-conversas
+    - usar-whatsapp-web
+---
+
+# Configurar agente de IA no WhatsApp
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Público inicial da IA` é `lista restrita` ou `pausada`. `lista restrita` responde só aos números da lista de teste. `pausada` não responde e só aprende.
+"Público inicial da IA": "lista restrita"
+# `Fontes que a IA aprende` são os tipos de conteúdo que a pessoa aprova para a IA ler. Um tipo fora da lista não entra sem o sim da pessoa.
+"Fontes que a IA aprende": ["políticas", "catálogo", "perguntas frequentes"]
+# `Respostas revisadas por rodada` é `todas` ou um número. A revisão compara cada resposta da IA com o vocabulário e as políticas.
+"Respostas revisadas por rodada": "todas"
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+O registro da configuração é a página do agente de IA, no mapeamento de dados do projeto, no workspace conectado. Sem ela nessa conexão, pare e peça. Cada mudança deste fluxo vira um comentário datado nela, com quem decidiu, o que mudou e a fonte.
+
+Antes de abrir qualquer tela, leia o registro e diga o estado atual: elegibilidade, termos, público, fontes e se a IA está ligada.
+
+### Passo 2
+
+Confira se o número é elegível. O recurso vale para empresas e idiomas selecionados, e o idioma da IA segue o número. Sem a opção do agente de IA nas ferramentas do aplicativo, a empresa está na lista de espera: registre isso, diga que a configuração espera a Meta liberar e pare.
+
+```mermaid
+flowchart LR
+  A{Como a configuração é feita?} -->|aplicativo do WhatsApp Business| B[Ferramentas, Agente de IA, no celular]
+  A -->|integração por API| C[Gerenciador do WhatsApp, aba Meta Business Agent]
+  B --> D[Passo 3]
+  C --> D
+```
+
+O caminho por API pede a conta de mensagens, o portfólio da empresa, um app Meta com as duas permissões do WhatsApp, um usuário do sistema e um token. Quem cuida da integração cria esses itens, e esta habilidade só confere que existem.
+
+### Passo 3
+
+Aceitar os termos da IA da Meta, informar o método de pagamento e ativar a IA para todos são da pessoa: o agente nunca os faz. Antes de pedir, diga o que cada um autoriza: os termos valem para a empresa, a Meta cobra as mensagens da IA, e ativar para todos exige o pagamento.
+
+Os valores da cobrança ficam na página de cobrança da Meta. A habilidade não os cita nem os estima: peça à pessoa que os confira e registre o que ela decidiu.
+
+### Passo 4
+
+Escolha o que a IA aprende nas `Fontes que a IA aprende`. Cada informação vem das políticas e do catálogo do projeto, com `definir-politica` e `consultar-vocabulario`, e nunca do conhecimento geral do modelo. Não coloque dado de cliente, de pessoa ou de conversa.
+
+O que a política manda evitar vira o tópico a evitar da IA. O que a política manda passar a uma pessoa vira a regra de transferência. Uma regra que a política ainda não tem volta à pessoa por `formalizar-decisao`, antes de entrar na IA.
+
+### Passo 5
+
+Comece pelo menor público: o `Público inicial da IA`. Com `lista restrita`, cadastre só os números de teste. Com `pausada`, a IA aprende com as conversas novas sem responder.
+
+Teste conversando com a IA como um cliente faria, com perguntas que a política responde, perguntas que ela não responde e um pedido que deve ir a uma pessoa. Registre cada pergunta e a resposta no comentário da página. Uma resposta fora da política volta ao Passo 4, e o teste recomeça.
+
+### Passo 6
+
+Ampliar o público é decisão da pessoa. Mostre os testes, as respostas revisadas e o custo, e peça o sim por `formalizar-decisao`. Com o sim, amplie um degrau por vez, do público de teste a conversas de anúncios, a clientes que não são contatos e, por fim, a todas as novas conversas, e registre cada degrau.
+
+Uma conversa já em andamento só recebe respostas da IA depois de dias sem mensagem, e a pessoa pode reiniciá-las nela. Diga isso antes de a pessoa estranhar o silêncio.
+
+### Passo 7
+
+A documentação oficial da Meta não traz um log nem um histórico das respostas da IA. A trilha de auditoria é desta empresa e se faz assim.
+
+1. Cada resposta da IA entra no registro com a data, a conversa, o que o cliente perguntou, o que a IA respondeu e a configuração vigente. A fonte é o tráfego de mensagens da integração ou a leitura da conversa, por `conversar-no-whatsapp`.
+2. A varredura de conversas marca como respondida pela IA a conversa em que ela falou, por `triar-conversas`.
+3. Nada se apaga do registro, e a correção entra como um comentário novo.
+
+### Passo 8
+
+A cada rodada, revise as `Respostas revisadas por rodada` contra o vocabulário e as políticas. Procure uma regra quebrada, um valor ou prazo inventado, um termo proibido e uma transferência que faltou.
+
+Achada uma resposta fora da regra, peça o sim da pessoa para pausar a IA na conversa ou no geral, corrija a fonte do Passo 4 e registre o achado, a pausa e a correção. A ordem da pessoa para pausar já é esse sim.
+
+### Passo 9
+
+Para pausar, use o menor alcance que resolve.
+
+```mermaid
+flowchart LR
+  A{O que pausar?} -->|uma conversa| B[Desativar as respostas da IA na conversa]
+  A -->|todas as novas conversas| C[Escolher pausada, mas aprendendo]
+  A -->|integração por API| D[Desligar o agente nas configurações]
+```
+
+Depois de pausar, abra a tela e confira que a IA parou. Só então diga que parou e registre.
+
+### Passo 10
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Termos aceitos pelo agente
+
+Se você clicar em continuar na tela de boas-vindas da IA, a empresa aceita termos e uma cobrança que a pessoa não autorizou.
+
+1. Pare na tela de termos e diga o que o aceite autoriza.
+2. Espere a pessoa aceitar, ou o sim dela para o agente clicar.
+3. Registre o aceite, com a data e quem o fez.
+
+### IA ligada para todos no primeiro dia
+
+Se você ativar a IA para todas as conversas antes do teste, um cliente real recebe a primeira resposta errada e não há registro do que ela dizia.
+
+1. Comece pelo `Público inicial da IA`.
+2. Amplie um degrau por vez, com o sim da pessoa.
+3. Registre cada degrau.
+
+### Auditoria esperada da Meta
+
+Se você assumir que a Meta guarda o histórico das respostas da IA, a pergunta sobre o que a IA disse a um cliente fica sem resposta.
+
+1. Monte a trilha do Passo 7 antes de ampliar o público.
+2. Registre cada resposta no momento em que ela acontece.
+3. Não apague nem reescreva um comentário já gravado.
+
+### IA ensinada com conhecimento geral
+
+Se você escrever as informações da empresa de memória, a IA repete um prazo ou um valor que a política não tem.
+
+1. Leia a política e o catálogo.
+2. Se a regra não existe, peça-a por `formalizar-decisao`.
+3. Escreva na IA só o que está na política.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### recebemos acesso à IA do WhatsApp, vamos configurar
+
+A habilidade leu o registro, conferiu que a opção do agente de IA aparece nas ferramentas, parou na tela de termos e disse o que o aceite autoriza e que a Meta cobra as mensagens. Depois do aceite da pessoa, cadastrou só o número de teste, ensinou a IA com as políticas e o catálogo e registrou cada passo no comentário da página.
+
+### a IA disse um prazo de entrega que a gente não tem
+
+A habilidade pediu o sim para pausar a IA, pausou no menor alcance, confirmou na tela que ela parou, achou o prazo na fonte que a IA aprendeu, corrigiu a política com `formalizar-decisao` e registrou o achado, a pausa e a correção.
+
+## Casos-limite
+
+- A opção do agente de IA não aparece: a empresa está na lista de espera. Registre e pare.
+- A pessoa quer ativar para todos já: mostre o custo e os testes que faltam e peça o sim por `formalizar-decisao`.
+- A conversa em andamento não recebe resposta da IA: a IA só responde depois de dias sem mensagem, a menos que a pessoa a reinicie nela.
+- O contato é outra empresa com agente de IA: a resposta da IA pode não estar disponível. Atenda por uma pessoa.
+- A política não cobre a pergunta do cliente: a IA transfere para uma pessoa, e a lacuna vai à pessoa como decisão.
+- O registro da configuração não está na conexão: pare e peça.
+
+## Pegadinhas
+
+- A documentação oficial não traz log nem histórico das respostas da IA, e os valores da cobrança ficam em outra página. A auditoria e o custo são conferidos à parte.
+- No caminho por API, a configuração antes do onboarding do agente devolve que o agente não foi encontrado. O cabeçalho de versão dos endpoints do agente é a 2.0.0, e sem ele vale a antiga.
+- O público da IA não sobrepõe o roteamento por ponto de entrada nem o controle da conversa.
+- As respostas da IA podem já estar ligadas pelo Gerenciador de Anúncios, e a tela do celular pede para terminar a configuração no aplicativo.
+- O aceite dos termos no celular é Continuar e depois Aceitar, depois de ler o código QR.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.
