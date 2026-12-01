@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.76.5"
+  version: "1.76.6"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -106,7 +106,6 @@ stateDiagram-v2
 - Execute cada habilidade dessa ordem até o fim. Ler o arquivo começa a habilidade e não a encerra.
 - Um comando em segundo plano não encerra o turno. Quando o próximo passo depende do resultado dele, como uma instalação, uma suíte de testes, um build ou um check, leia antes o estado atual uma vez: o resultado pode já ter saído, ou o gatilho pode nem disparar. Para esperar, acompanhe em segundo plano, com intervalos que dobram a partir de 10 segundos, e dê o status à pessoa a cada mudança. Passado o tempo esperado, confira por outro caminho, como o navegador, ou pergunte à pessoa se já terminou. Siga com o resultado no mesmo turno. Encerre o turno só quando o trabalho terminar ou quando faltar uma decisão da pessoa.
 - Diante de uma tela de login no navegador, peça a credencial ao gerenciador de senhas conectado e preencha com ele antes de pedir que a pessoa entre. A pessoa entra só quando nenhum gerenciador está conectado, quando o preenchimento falha ou quando a tela pede um código ou um captcha que o gerenciador não resolve. A senha nunca passa pela conversa.
-- Regra nova vai para uma skill (ADR 0029). O valor de um parâmetro fica nas instruções do projeto. O guia de contribuição cita o nome do parâmetro e não copia o valor, para a mudança acontecer num lugar só. Uma convenção de código que não é parâmetro fica no guia de contribuição. Não fica na memória de um projeto.
 
 ## Git
 
@@ -114,8 +113,6 @@ stateDiagram-v2
 
 ## Configuração
 
-- Toda configuração fica em `metadata.parameters` no frontmatter do `AGENTS.md`, como decide a ADR 0009. O frontmatter deste arquivo guarda os padrões. Um harness de negócio guarda só os valores que mudam, e um valor que falta usa o daqui. O verificador valida os parâmetros de todo projeto.
-- Um projeto que roda só numa ferramenta com sistema de arquivos e linha de comando, como o Claude Code ou o Cursor, pode guardar os parâmetros de uma skill em `<pasta>/<skill>/config.yaml`, na chave `parametros`, e dizer a pasta em `Pasta dos arquivos de configuração`, como decide a ADR 0020. O arquivo conta como instruções do projeto, e a skill não muda. Cada skill tem uma fonte só: com o arquivo, ela não tem entrada em `metadata.parameters`, e o verificador falha quando tem as duas. O agente do Notion não lê arquivo local: um projeto que usa o Notion guarda os parâmetros no `AGENTS.md`.
 - Um script acha o projeto pelo `HARNESS_ROOT` ou pela pasta de trabalho. Ele acha este repositório pela própria localização. Não faça um script ler um arquivo deste repositório quando o projeto tem o seu.
 - Todo documento Markdown declara o `locale` no frontmatter, menos: o `CHANGELOG.md`, que o Release Please escreve e reescreve a cada release; o `LICENSE.md`, que mantém o texto da licença sem mudança; o `CLAUDE.md`, que só importa o `AGENTS.md`; o `AGENTS.md`, deste repositório ou de um projeto, cujo idioma é o parâmetro `Idioma das instruções do projeto`; e cada `SKILL.md`, cujo frontmatter segue o formato de skill e cujo texto é em português.
 

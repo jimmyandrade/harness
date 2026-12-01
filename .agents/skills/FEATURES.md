@@ -1008,6 +1008,7 @@ How these skills relate is in `README.md`, in this folder.
   - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
   - Creates each destination before removing the passage, then updates the references to the old location
   - Keeps every YAML a skill or a project writes valid, with short one-line parameters, and reads it with a parser before saying it is done
+  - Keeps the defaults in the core frontmatter and only the changed values in a business harness, and lets a project that runs only in a coding tool keep a skill's parameters in a `config.yaml` instead, never both, as ADR 0020 decides
 - **Test Criteria**:
   - [ ] Instructions over the body token limit end under it, with every moved passage reachable from its destination
   - [ ] A parameter added for two skills lands in `Global` under the exact key the skills read
