@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.124.0](https://github.com/jimmyandrade/harness/compare/v1.123.0...v1.124.0) (2026-12-01)
+
+
+### Features
+
+* **agents:** check the focus before typing in the browser ([#1684](https://github.com/jimmyandrade/harness/issues/1684)) ([e8ddae9](https://github.com/jimmyandrade/harness/commit/e8ddae930aa85a3154128d84186c159138ec5ccf))
+* **escolher-ferramentas-de-imagem:** read the cost the image tool shows before each generation ([#1691](https://github.com/jimmyandrade/harness/issues/1691)) ([92d3c62](https://github.com/jimmyandrade/harness/commit/92d3c622ca00282d50bd0fea930d5173120f0d0f)), closes [#1690](https://github.com/jimmyandrade/harness/issues/1690)
+* **registrar-preco-de-produto-fisico:** put the fee calculation in the rationale when the list price comes from the cash price ([#1681](https://github.com/jimmyandrade/harness/issues/1681)) ([9a6a686](https://github.com/jimmyandrade/harness/commit/9a6a6863485ba9782e2117c8967b7c7e7418ddb5))
+* **transcrever-audio-e-video:** read video frames and look for the meeting notes before transcribing ([#1689](https://github.com/jimmyandrade/harness/issues/1689)) ([3f2d7c5](https://github.com/jimmyandrade/harness/commit/3f2d7c5b3689e9af7ec3ad617197dcdca635082a))
+
+
+### Bug Fixes
+
+* **tratar-foto-de-moda:** keep rejected generations as photos and clear only the file ([#1698](https://github.com/jimmyandrade/harness/issues/1698)) ([b2ed8f5](https://github.com/jimmyandrade/harness/commit/b2ed8f54e56637173b20603a54c4b7d0d0657c6a)), closes [#1697](https://github.com/jimmyandrade/harness/issues/1697)
+
 ## [1.123.0](https://github.com/jimmyandrade/harness/compare/v1.122.0...v1.123.0) (2026-12-01)
 
 
