@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   related:
     - cadastrar-foto-de-moda
     - escolher-ferramentas-de-imagem
@@ -52,7 +52,7 @@ Ferramenta de conversa no navegador, sem API, recebe a foto de referência por a
 
 Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
 
-Entregue as versões lado a lado, na ordem que ela devolveu, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida avança no registro. Marque a escolhida como aprovada e cada versão não escolhida como reprovada, como `escolher-ferramentas-de-imagem` manda: o banco recalcula a nota e a taxa. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
+Entregue as versões lado a lado, na ordem que ela devolveu, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida pode virar aprovada. Marque a escolhida como aprovada e cada versão não escolhida como reprovada, como `escolher-ferramentas-de-imagem` manda: o banco recalcula a nota e a taxa. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
 
 Pare só quando todas as ferramentas falharem: diga quais peças ficaram sem foto e não troque por uma geração só de texto, que não preserva a peça.
 
@@ -126,7 +126,7 @@ A foto fica `Precisa revisar` até a aprovação explícita da pessoa, e vira `R
 
 Depois da avaliação humana, registre a avaliação como comentário datado na página do produto, na página de cada foto e nas mídias brutas de referência, e as características da peça como comentário do produto.
 
-A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o resumo do pedido, o feedback da pessoa e o motivo da escolha ou da recusa. Uma geração não escolhida não vira foto da lista e vive só nesse comentário, e as observações de fidelidade guardam só o estado atual da foto escolhida.
+A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o resumo do pedido, o feedback da pessoa e o motivo da escolha ou da recusa. Uma geração não escolhida também é uma foto da lista, com o status `Reprovada` e ligada à combinação que a gerou, e o comentário a resume. Nunca apague a linha de uma foto reprovada: ela é o denominador da taxa de aprovação, e para liberar espaço se apaga só o arquivo da imagem. As observações de fidelidade guardam só o estado atual da foto escolhida.
 
 O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que esta habilidade não edita sozinha.
 

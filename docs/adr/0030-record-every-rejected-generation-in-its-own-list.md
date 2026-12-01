@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. It builds on the ranking of `escolher-ferramentas-de-imagem`, which orders model-in-stack combinations by approval rate.
+Superseded by ADR 0032. It builds on the ranking of `escolher-ferramentas-de-imagem`, which orders model-in-stack combinations by approval rate.
 
 ## Context
 
