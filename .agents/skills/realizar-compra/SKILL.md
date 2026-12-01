@@ -1,13 +1,15 @@
 ---
 name: realizar-compra
-description: Leva até a tela final o pedido de compra que a pessoa mandou fazer, confere endereço, prazo e nome da nota, decide com ela os extras do checkout, como seguro, e finaliza só com o sim dela ao item, ao total e ao pagamento. Usada quando a pessoa pede para comprar um item já escolhido, mesmo sem dizer checkout. Não serve para pesquisar ou comparar opções, nem para registrar a compra depois de paga.
+description: Leva até a tela final o pedido de compra que a pessoa mandou fazer, decide com ela os extras do checkout, como seguro, e finaliza só com o sim dela ao item, ao total e ao pagamento. Vale para o link de pagamento da fornecedora. Usada ao comprar um item já escolhido ou pagar um link, mesmo sem dizer checkout. Não serve para pesquisar opções nem registrar a compra paga.
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.2.0"
   related:
+    - conversar-no-whatsapp
     - definir-ativo-imobilizado
     - completar-despesa-de-compra
+    - definir-negociacao
     - definir-rotina
     - evoluir-habilidade
     - gerenciar-estoque
@@ -33,6 +35,8 @@ Confirme que a pessoa pediu a compra deste item. Recomendação, aprovação de 
 
 Abra a página do anúncio e confira que o item, o vendedor, a variação, a voltagem e o preço são os que a pessoa escolheu. Diferença de preço ou de variação volta à pessoa antes de seguir.
 
+Quando a compra é um link de pagamento que a fornecedora mandou pela conversa, a página é uma fatura: confira quem recebe, o documento e o total, e o parcelamento que a conversa combinou. A fatura quase nunca lista os itens, e quem mandou o link nem sempre conhece o pedido. Procure a lista de itens, as quantidades e a finalidade nas conversas com todas as pessoas da fornecedora e nos registros do projeto, com `conversar-no-whatsapp` e `definir-negociacao`. O que ainda faltar vai à pessoa antes de registrar a despesa. Não deduza item, metragem nem finalidade pelo total.
+
 ### Passo 2
 
 Leve o pedido até a tela final de revisão, sem pagar. Use o navegador em que a pessoa já está logada e nunca contorne verificação de conta, captcha ou login: peça que ela os resolva.
@@ -53,6 +57,8 @@ Antes de pagar, peça o sim da pessoa a três coisas juntas: o item, o total e o
 
 Depois de finalizar, confira a confirmação do site e diga o número do pedido, o total pago, o endereço e a data de entrega. Sem confirmação visível, diga que o pagamento não foi confirmado e não repita a compra.
 
+A página de pagamento que pede número do cartão, código de segurança ou captcha é da pessoa: pare nela, diga o total e o parcelamento que a página mostra e peça que ela pague. Quando ela avisar que pagou, recarregue a mesma página: a confirmação é o saldo zerado e a data de recebimento que a plataforma mostra, e não o aviso dela.
+
 ### Passo 5
 
 Com o pagamento confirmado pelo site, registre a despesa no mesmo turno, sem perguntar, seguindo `lancar-despesa-da-empresa`. Capture as telas da revisão, do seguro e da confirmação enquanto estão abertas e anexe todas como evidência.
@@ -62,6 +68,10 @@ O insumo vai para `gerenciar-estoque` e o bem durável para `definir-ativo-imobi
 Compra com entrega futura ganha, no mesmo turno, uma rotina que acompanha a entrega, seguindo `definir-rotina`: ao confirmar a entrega ela cria o ativo, avisa a pessoa e se pausa. A rotina também pede a nota fiscal ao vendedor, porque o chat do marketplace só abre depois do recebimento. O pedido da nota é texto da marca e passa por `redigir-com-tom-de-voz` antes de ir para a rotina.
 
 O meio de pagamento da despesa segue `completar-despesa-de-compra`: compra paga com o saldo de uma conta de pagamento tem o meio de saldo de conta de pagamento. Se a lista não tem o meio usado, deixe-o vazio, diga qual é o mais próximo e não mude a lista.
+
+Quando a plataforma esconde o número do cartão, o meio é o cartão de crédito e a conta que pagou fica vazia até a pessoa dizer qual cartão foi. A soma dos itens pela lista de preços pode não fechar com o total pago: grave a diferença nas observações, sem inventar a causa, como frete ou imposto.
+
+Quando a fornecedora avisa que vai mandar um tecido ou item sem custo para teste, esse item não entra no valor da despesa. A mensagem a ela diz o que o vocabulário do projeto manda dizer, e a conversa só o cita para quem a pessoa disse que pode saber.
 
 ### Passo 6
 
@@ -100,9 +110,29 @@ Se você seguir sem avisar que a nota sai no nome de outra pessoa ou que o ender
 1. Compare o que o site mostra com o que ela disse.
 2. Aponte a diferença e espere a decisão.
 
+### Itens pedidos só a quem mandou o link
+
+Se você perguntar à pessoa quais itens a fatura cobre, ou procurar só na conversa de quem mandou o link, ela repete o que já disse a outra vendedora e a despesa atrasa.
+
+1. Leia a conversa com cada pessoa da fornecedora e os registros do projeto.
+2. Pergunte só o que nenhuma fonte diz, com a lista do que já achou.
+3. Não deduza metragem pelo total nem registre item sem a pessoa confirmar.
+
+### Tela do cartão preenchida por você
+
+Se você tentar digitar o cartão ou resolver o captcha da página de pagamento, a página recusa e a pessoa descobre que o pagamento não saiu.
+
+1. Pare na página e diga o total e o parcelamento.
+2. Peça que a pessoa pague.
+3. Recarregue a página e confira o saldo zerado e a data de recebimento antes de registrar.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### pague o link que a fornecedora mandou pela conversa
+
+Abri a fatura e li quem recebe, o total e as 4 parcelas sem juros que a conversa combinou. A fatura não listava os itens: procurei nas conversas com as duas vendedoras e nos registros, e perguntei só o que faltava. A página pedia número do cartão e captcha: parei e pedi que a pessoa pagasse. Quando ela avisou, recarreguei a página e vi o saldo zerado e a data de recebimento. Registrei a despesa com a tela como comprovante e deixei o cartão e a conta pendentes.
 
 ### realize a compra desta impressora, entrega amanhã na minha casa
 
@@ -115,12 +145,16 @@ Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, ent
 - A loja pede verificação de conta ou captcha: peça que a pessoa resolva.
 - A oferta tem hora limite: diga o prazo, e não pague para ganhar tempo sem o sim.
 - A confirmação não aparece: não repita a compra, diga que não foi confirmada.
+- O link de pagamento chegou pela conversa e a fatura não lista os itens: procure nas conversas com a fornecedora e nos registros, e pergunte só o que faltar.
+- A pessoa avisa que pagou: confira na própria página de pagamento antes de registrar a despesa.
 
 ## Pegadinhas
 
 - Recusar o seguro parece a escolha neutra. É dinheiro da pessoa, e quem decide é ela.
 - O endereço da conta parece o da entrega. Confira o que o site mostra e o que a pessoa disse.
 - O nome da nota é o da conta logada, que pode não ser o de quem compra.
+- Quem mandou o link parece conhecer o pedido. A lista de itens pode estar com outra vendedora da mesma fornecedora, ou só com a pessoa.
+- A soma da lista de preços parece fechar com o total pago. Uma diferença sem causa na conversa fica nas observações como diferença, sem nome de frete ou imposto.
 
 ## Scripts disponíveis
 

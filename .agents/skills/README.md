@@ -1171,7 +1171,9 @@ flowchart LR
   rascunhar_pedido_de_suporte --> redigir_com_tom_de_voz
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
   realizar_compra --> completar_despesa_de_compra
+  realizar_compra --> conversar_no_whatsapp
   realizar_compra --> definir_ativo_imobilizado
+  realizar_compra --> definir_negociacao
   realizar_compra --> definir_rotina
   realizar_compra --> gerenciar_estoque
   realizar_compra --> lancar_despesa_da_empresa
