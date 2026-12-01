@@ -75,6 +75,7 @@ flowchart LR
     definir_estampa["definir-estampa"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
+    definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_grafia["definir-grafia"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
@@ -127,6 +128,7 @@ flowchart LR
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
     escrever_copywriting["escrever-copywriting"]
+    escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
     escrever_link["escrever-link"]
     escrever_teste["escrever-teste"]
@@ -563,6 +565,8 @@ flowchart LR
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
   definir_fonograma --> definir_obra_musical
+  definir_fonte_de_dados --> descrever_habilidade_ou_schema
+  definir_fonte_de_dados --> procurar_banco_de_dados
   definir_formato_do_preco --> registrar_preco_de_produto_fisico
   definir_grafia --> definir_perfil_social
   definir_grafia --> definir_pessoa
