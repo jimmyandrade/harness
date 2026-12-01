@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.77.12"
+  version: "1.78.0"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -83,6 +83,7 @@ stateDiagram-v2
 - Uma negativa de permissão ou de segurança não é falha técnica e nenhum outro meio a contorna.
 - Senha, código de verificação e login são da pessoa: o agente nunca os digita, e usa o preenchimento do gerenciador de senhas quando a sessão o tem.
 - Ação com efeito fora, como enviar, publicar ou apagar, pede o sim da pessoa mesmo quando o meio muda.
+- No navegador, antes de digitar, confira pela leitura da página ou por uma captura que o foco está no campo pretendido, como a busca já aberta. Num aplicativo de mensagens, o clique que não abriu a busca deixa o foco na caixa da conversa, e o Enter envia o texto em nome da pessoa. Prefira a URL de busca ou a leitura da página a digitar, e nunca aperte Enter sem essa conferência. Texto enviado por engano é dito à pessoa na hora, com o lugar e o horário, e só é apagado com o sim dela, conferindo depois que sumiu.
 - Quando uma tarefa depende do navegador porque faltam linha de comando, API e conector, proponha criar a abstração que falta: uma linha de comando, uma API, um MCP ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
 - A primeira busca de um objeto, como um banco, uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode ter apagado ou arquivado o objeto sem avisar. O objeto achado ali não volta sem o pedido da pessoa.
 - Resolva a referência da habilidade seguinte no catálogo conectado quando as regras do ambiente permitirem. A ausência na lista inicial não prova que ela não existe. Não peça à pessoa uma referência que já está na conversa.
