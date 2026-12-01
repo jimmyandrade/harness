@@ -3,7 +3,7 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.16.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -48,6 +48,8 @@ flowchart LR
 
 Na dúvida entre ficar e sair, saia: o destino continua a um link de distância.
 
+O guia de contribuição cita o nome de um parâmetro e não copia o valor, para a mudança acontecer num lugar só. Nenhuma regra fica na memória de um projeto.
+
 ### Passo 3
 
 Escreva no `Idioma das instruções do projeto`, uma regra por linha, no imperativo, sem justificar. Separe o que vale em qualquer lugar, o que vale só no Notion e o que vale só em ferramentas de código. A regra de código, inclusive a de segurança, como comando, branch, build e segredo, vai para o guia de contribuição e nunca entra na parte do Notion. A regra que manda usar uma habilidade que fica fora do Notion também vai para o guia de contribuição, porque as instruções do projeto vão inteiras para o Notion. A parte de qualquer lugar copia do modelo, palavra por palavra, as regras fixas: a do idioma das respostas, a dos modelos de saída, a do próximo passo e a dos links. A parte do Notion copia do modelo, palavra por palavra, a abertura, o aviso e as duas subseções. Só as regras sob a identidade do agente e a interação de chat mudam de um projeto para outro. A parte de ferramentas de código é só a ordem de ler o guia, copiada do modelo. A abertura descreve o documento, não o repositório: para quais ferramentas e quais tarefas ele serve.
@@ -61,6 +63,10 @@ Monte os parâmetros no frontmatter, em `metadata.parameters`, como árvore: a e
 Entra só o valor que difere do padrão da habilidade e que ela não acha sozinha. O valor que ela calcula, como o repositório a partir do remoto, e o que ela lê de um registro da fonte de dados, como as medidas do formato de um post no Notion, ficam fora do bloco. Antes de propor uma chave, leia no passo da habilidade de onde vem o valor: se vem de um registro, ele fica no registro, porque o parâmetro passaria por cima dele em toda execução e prenderia um valor que varia de registro para registro.
 
 Todo YAML que a skill ou o projeto grava, como o frontmatter, o bloco de parâmetros e o `config.yaml`, é YAML válido. Um parâmetro tem chave e valor curtos, numa linha, sem `: ` no meio. Texto com `: ` ou com mais de uma linha não é parâmetro: vai para o texto da skill, para uma árvore de decisão ou para uma referência, e o parâmetro guarda só o nome ou um valor curto que aponta para isso. Sem aspas, esse texto quebra o parser com "Implicit keys need to be on a single line". Quando o repositório tem convenção própria, a skill a descobre nele e o parâmetro só dá o padrão. Depois de gravar, leia o YAML com um parser antes de dizer que está pronto.
+
+Toda configuração fica em `metadata.parameters`, como decide a ADR 0009. No core, o frontmatter guarda os padrões. Um harness de negócio guarda só os valores que mudam, e um valor que falta usa o do core. O verificador valida os parâmetros de todo projeto.
+
+Um projeto que roda só numa ferramenta com sistema de arquivos e linha de comando, como o Claude Code ou o Cursor, pode guardar os parâmetros de uma skill em `<pasta>/<skill>/config.yaml`, na chave `parametros`, e dizer a pasta em `Pasta dos arquivos de configuração`, como decide a ADR 0020. O arquivo conta como instruções do projeto, e a skill não muda. Cada skill tem uma fonte só: com o arquivo, ela não tem entrada em `metadata.parameters`, e o verificador falha quando tem as duas. O agente do Notion não lê arquivo local: um projeto que usa o Notion guarda os parâmetros no `AGENTS.md`.
 
 O frontmatter tem `metadata.version` e, num harness de negócio, também `description`. Suba a versão a cada mudança, inclusive no core: patch para correção, minor para regra nova, major para mudança que quebra. Ela vira a versão da página no Notion, e os parâmetros aparecem no fim da página, num bloco de código.
 
