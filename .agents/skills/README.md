@@ -808,9 +808,11 @@ flowchart LR
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   escrever_codigo --> criar_commit
   escrever_codigo --> criar_pull_request
+  escrever_codigo --> definir_issue_do_github
   escrever_codigo --> escrever_teste
   escrever_codigo --> levantar_ambiente_do_repositorio
   escrever_codigo --> preparar_tarefa_do_pull_request
+  escrever_codigo --> procurar_tarefa
   escrever_copywriting --> criar_carrossel_do_instagram
   escrever_copywriting --> criar_ideia_de_conteudo
   escrever_copywriting --> definir_reel_do_instagram
