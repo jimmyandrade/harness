@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for comentar, em nome da marca, num 
 compatibility: Precisa de internet e do perfil da marca logado no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-negociacao
     - escrever-legenda-do-post
@@ -15,6 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 {}
 ```

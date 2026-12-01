@@ -3,7 +3,7 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - definir-negociacao
     - definir-vocabulario
@@ -17,7 +17,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco, depois nas instruções de usuário. Quando um valor não estiver lá, use o padrão abaixo. Um valor vazio não impõe regra.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Um valor vazio não impõe regra.
 ```yaml
 # `Fonte da amostra` diz onde ler as mensagens, como o histórico da conversa privada ou o de um canal.
 "Fonte da amostra": ""

@@ -3,7 +3,7 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - anexar-arquivo-no-whatsapp
     - conversar-no-whatsapp
@@ -21,7 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Empresa de quem compra` é o nome, na lista de empresas do projeto, da empresa que compra. O CNPJ e o e-mail que toda mensagem de cotação traz vêm da página dela. Vazio, é a empresa dona do projeto.

@@ -3,7 +3,7 @@ name: definir-post-mortem
 description: Escreve, revisa e publica o post-mortem de um incidente, com impacto, linha do tempo, causa, ações e o que muda no padrão, sem caça às bruxas, no destino e no modelo do projeto. Usada quando algo deu errado e o caso precisa ficar registrado, mesmo sem dizer post-mortem. Não serve para ata de reunião, relatório de teste nem para cadastrar a tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-tarefa
     - evoluir-habilidade
@@ -13,7 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Destino do post-mortem` é o nome do banco ou do espaço onde os post-mortems ficam na ferramenta conectada, como um banco do Notion ou um espaço do Confluence. Vazio, procure o destino na ferramenta conectada.
 "Destino do post-mortem": ""

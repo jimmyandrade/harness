@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.28.0"
+  version: "0.28.1"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -30,7 +30,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo. As datas são AAAA-MM-DD.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. As datas são AAAA-MM-DD.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 # `Considerar grupos de oportunidades` é `sim` ou `não`.
@@ -244,7 +244,6 @@ gravei a edição com o resto. No fim, listei o comentário sem propriedade e pr
 - A empresa do local não está na lista e a fonte traz o nome do espaço e o endereço: cadastre por `definir-local-fisico`, sem perguntar. Sem o endereço, ou com a localidade fora da lista, a pergunta é a dela.
 - A legenda não traz o dado, e a imagem traz: use a imagem e diga que veio dela. Legenda e imagem com datas diferentes: avise a organização, como o Passo 5 manda.
 - Já há inscrição em outra oportunidade na mesma data: avise do conflito. Não decida quem vai em cada uma.
-- Seleção, inscrição, edital ou chamada: não vira página na lista de oportunidades.
 - A pessoa enviou cartaz, print ou comunicado da edição: o arquivo vai nos anexos da edição, sem duplicar. Na consulta, só ofereça.
 - Conta própria desta edição: perfis da edição. Perfil oficial fica com `definir-grupo-de-oportunidades`.
 - O pedido é revisar uma edição que já existe: `revisar-oportunidade`.

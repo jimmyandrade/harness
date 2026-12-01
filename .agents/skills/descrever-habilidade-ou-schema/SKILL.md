@@ -3,7 +3,7 @@ name: descrever-habilidade-ou-schema
 description: Escolhe o nome e redige, corrige e testa se a descrição de uma skill, das instruções do projeto ou de um schema dispara, em subdisparo, sobredisparo, paráfrase ou tópico sem relação. Usada quando o nome ou a descrição é o assunto, mesmo sem dizer descrição. NÃO serve para escrever o corpo da skill, avaliar a qualidade da saída, descrever produto nem gravar a página no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.23.1"
   related:
     - criar-commit
     - criar-pull-request
@@ -20,6 +20,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Tokens do catálogo": 100
 "Caracteres da descrição": 1024

@@ -3,7 +3,7 @@ name: testar-ponta-a-ponta
 description: Cuida do teste ponta a ponta, o E2E. Planeja o teste novo, roda para provar uma mudança e acha a causa de um vermelho, sem digitar credencial nem criar dado real. Usada quando o pedido envolve um E2E, mesmo sem dizer ponta a ponta. Não serve para teste de unidade ou de integração nem para corrigir bug do produto.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-issue-do-github
     - escrever-teste
@@ -16,7 +16,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Pasta dos workflows` é onde ficam os arquivos do CI que rodam o E2E.

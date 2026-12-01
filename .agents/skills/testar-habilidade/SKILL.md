@@ -3,7 +3,7 @@ name: testar-habilidade
 description: Testa uma skill com a tarefa, as entradas e as saídas de uma execução real, grava os casos e o Gherkin e compara a versão atual, a anterior e a execução sem skill. Usada quando a pessoa pede para testar uma skill ou conferir a saída dela, mesmo sem dizer teste. Não serve para mudar uma regra, só ver se a descrição dispara, só revisar sem executar nem medir o tamanho.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - descrever-habilidade-ou-schema
     - evoluir-habilidade
@@ -15,6 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Executar testes` é `sob pedido` ou `sempre`.
 "Executar testes": "sob pedido"

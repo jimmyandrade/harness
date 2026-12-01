@@ -3,7 +3,7 @@ name: conferir-login-salvo
 description: Use essa habilidade sempre que for saber se o login de um serviço já está salvo no gerenciador de senhas, como o 1Password, mesmo sem dizer cofre. NÃO use para entrar no site, preencher senha ou cartão, criar ou trocar a senha, nem para mostrar um valor guardado.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   aliases:
     - conferir-credencial-no-gerenciador-de-senhas
   related:
@@ -14,7 +14,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Gerenciador de senhas` é o programa onde a pessoa guarda os logins.
 "Gerenciador de senhas": "1Password"

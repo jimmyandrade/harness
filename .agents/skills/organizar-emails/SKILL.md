@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.25.1"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -26,7 +26,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo. `Etiquetas de status` é de `rotular-item` e fica na entrada `Global`.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. `Etiquetas de status` é de `rotular-item` e fica na entrada `Global`.
 
 ```yaml
 "Contas": []
@@ -322,7 +322,6 @@ As ofertas recebem a etiqueta do credor e saem da entrada por filtro dos remeten
 
 - A caixa pessoal pode ser recuperação de conta de trabalho; um alerta recebido nela pode proteger outra identidade.
 - A data do comprovante pode ser posterior à viagem, inclusive em outro ano.
-- Uma caixa de uma atividade antiga pode ter finalidade de trabalho em `Contas` e, mesmo assim, não ser o trabalho atual. `Organizações` decide o contexto.
 - Empresa de cobrança escreve em nome do credor com assunto alarmante, como "seu CPF foi notificado", e o corpo traz só uma proposta de acordo.
 - Uma fatura de cartão no rotativo pode ter pagamento mínimo igual ao total.
 - A ação em lote pode falhar só em parte e devolver sucesso no conjunto. A leitura de volta mostra o que faltou.

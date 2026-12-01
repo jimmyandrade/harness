@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa e, depois do envio, compara o proposto com o aplicado para alimentar o vocabulário. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.12.2"
+  version: "0.12.3"
   related:
     - definir-agenda
     - definir-pessoa
@@ -19,7 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco, depois nas instruções de usuário. Quando um valor não estiver lá, use o padrão abaixo. Um parâmetro vazio não impõe regra.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Um parâmetro vazio não impõe regra.
 ```yaml
 "Retroalimentar o vocabulário": "sim"
 # `Limite de rascunhos por canal` é quantos rascunhos você cria num mesmo canal nesta sessão, porque o Slack guarda poucos por canal.
@@ -155,7 +155,6 @@ Ajuste o formato do Slack, valendo para qualquer texto:
 - Um texto com link nunca segue a sintaxe `<url|rótulo>`: o editor do Slack não a interpreta e mostra tudo cru.
 - Emoji padrão do Slack vai no formato `:nome:`, nunca o caractere unicode.
 - Identificador técnico, como nome de projeto, de branch ou de label, vai entre crases.
-- Resposta a uma mensagem vai na thread dela, como em `Saudação e resposta`.
 
 ### Passo 5
 

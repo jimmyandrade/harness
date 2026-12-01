@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - acompanhar-veiculo
     - definir-agenda
@@ -21,7 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 "Modo de aprendizado": "perguntar"
@@ -385,7 +385,6 @@ A viagem que já casava foi atualizada. BH entrou como a mesma origem de Belo Ho
 - Duas fontes parecem uma escolha. As duas permanecem, salvo a mais recente e explicitamente oficial. A lacuna fica vazia e nomeada.
 - BH parece outra cidade. É a mesma origem de Belo Horizonte. RJ, Rio e Rio de Janeiro são o mesmo destino. Datas sobrepostas são a mesma viagem quando a rota casa.
 - A cidade parece texto livre. Origem e destino são páginas da lista de localidades. Siga o flowchart do Passo 2.
-- Passagem ou reserva parecem despesa. Sem valor, ficam na viagem.
 - «Nossa viagem é na terça?» parece pedido de cadastro. É pergunta. Não cria.
 
 ## Scripts disponíveis

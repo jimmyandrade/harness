@@ -3,7 +3,7 @@ name: priorizar-itens
 description: Classifica itens em Deve ter, Deveria ter, Poderia ter e Não terá agora (MoSCoW) e os ordena, pelo impacto. Usada para priorizar achados, ajustes recebidos, escopo de um card ou trabalho que não cabe todo. Não serve para decidir a ação final nem para escrever o texto que vai ao público.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - evoluir-habilidade
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco, depois nas instruções de usuário, que o agente do Notion não lê. Quando um valor não estiver lá, use o padrão abaixo. Um critério vazio usa a definição do Passo 2.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário, que o agente do Notion não lê. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Um critério vazio usa a definição do Passo 2.
 
 ```yaml
 "Ação de Deve ter": "fazer antes de seguir; bloqueia"

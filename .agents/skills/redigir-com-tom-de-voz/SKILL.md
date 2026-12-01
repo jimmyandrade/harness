@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.32.1"
+  version: "0.32.2"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -21,6 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Público` é o público padrão. Vazio, o pedido informa. Se o pedido nomeia outro público, vale o do pedido. As regras de voz ficam nesta habilidade e no vocabulário. Um playbook antigo não é uma segunda fonte: a regra dele entra aqui ou no vocabulário.
 "Público": ""
@@ -269,11 +270,9 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 
 ## Casos-limite
 
-- A copy depende de cliente, peça, oportunidade ou histórico comercial: consulte a fonte que a pessoa indicou. Não assuma.
 - O pedido altera um formato de conteúdo: pare. A copy não muda esse formato.
 - Título só «Reservado», «Evento», «Reunião» ou «Feira»: leve o nome canônico. Provisório pode abrir com «Reservado para» ou «A confirmar».
 - A grafia ainda não foi conferida: pare. Use a grafia que a pessoa ou as instruções do projeto já fecharam. Não grave a forma do pedido.
-- O texto traz emoji, combinação ou uso simbólico: o estado vem do vocabulário. Sem a linha, pare. Não invente. O cadastro segue `definir-vocabulario`.
 - O rascunho tem uma expressão de mais de uma palavra: `classify_text` a devolve em `expressions`, fora de `words`. Leia as duas listas e consulte a expressão inteira com `lookup_terms` quando precisar da linha completa.
 
 ## Pegadinhas
@@ -288,7 +287,6 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 - Assunto de e-mail parece legenda. No celular ele é notificação: curto, pessoal e com curiosidade.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - Oferecer disponibilidade no fim parece cortesia. "Se preferir, me fala" e "qualquer dúvida, me chama" deixam a pessoa com mais uma tarefa. Peça uma ação simples ou deixe-a livre para ajustar.
-- O dado que a conversa já citou parece confirmado. Cliente, peça, oportunidade e histórico comercial vêm da fonte que a pessoa indicou.
 - Título publicitário parece o tom de voz. O texto pede intenção, recorte e conexão, e recusa a fórmula genérica. A busca precisa continuar achando o nome canônico.
 - "Reunião com X" parece claro. Em evento externo, o título diz o encontro e guarda o nome mais buscável.
 - A classificação do rascunho parece listar só palavras. A expressão de mais de uma palavra vem em `expressions`, fora de `words`: ler só `words` a deixa passar.

@@ -3,7 +3,7 @@ name: extrair-tarefas-da-reuniao
 description: Extrai os action items de uma reunião registrada e cria uma tarefa por item, sem duplicar, na sprint da data da reunião. Usada quando o status da reunião fica pronto para processar ou a pessoa pede as tarefas de uma reunião. Não serve para registrar a reunião, editar uma tarefa existente nem só saber se ela existe.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-registro-de-reuniao
     - definir-tarefa
@@ -16,7 +16,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 "Status da reunião pronta": "Pronta para processar"

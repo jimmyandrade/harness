@@ -3,7 +3,7 @@ name: limpar-copias-de-trabalho
 description: Remove as cópias de trabalho do git e as branches locais já mescladas na base, inclusive as de outras sessões, depois de conferir que nada se perde. Usada ao terminar o trabalho de uma sessão ou quando sobram cópias de trabalho ou branches locais de código. Não serve para liberar espaço em disco em geral nem para apagar arquivo da pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - criar-copia-de-trabalho
     - criar-pull-request
@@ -15,6 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Modo de aprendizado": "perguntar"
 ```
@@ -236,7 +237,6 @@ Só a cópia principal existia, e sobraram quatro branches `renovate/*`. Três P
 - Apagar a branch ao mesclar ligado no repositório não garante que ela sumiu: o merge pelo botão ou a opção desligada podem deixá-la. O `fetch --prune` diz se ela sumiu.
 - Só o estado do PR diz que o trabalho entrou.
 - Comportamento de produto que ficou de fora parece motivo para esta máquina guardar a branch de outra pessoa.
-- Se o commit está no GitHub e a pessoa não está continuando o trabalho, pode apagar.
 - "Faz menos" parece quantidade de commits ou de comportamento de produto. Não use termos como "faz menos que".
 - A frase de processo fala dos commits.
 - A frase de produto nomeia a tela, a ação e de quem é o trabalho.

@@ -3,7 +3,7 @@ name: registrar-evidencia-visual
 description: Registra o que a pessoa passa a ver quando um trabalho termina, no pull request e no card. Usada quando a entrega muda a tela, no Storybook, no ambiente local, na pré-produção ou na produção, mesmo sem dizer print. NÃO serve para mudança sem percepção visual, para medir performance, para ler texto de imagem nem para mandar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.1"
   models:
     - evidencia-visual-do-pr
   related:
@@ -14,6 +14,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Variações de tema` lista todos os temas do projeto que a evidência e as stories cobrem, como a marca, o claro e o escuro, o de campanha e o sazonal, ativo ou não. Vazio, descubra todos no repositório e nas instruções do projeto.
 "Variações de tema": ""
@@ -299,7 +300,6 @@ A página, com o bloco novo no meio do resto da tela e o relógio travado em 1 d
 - A story ainda mostra "No Preview": espere e leia o texto de novo.
 - A descrição do card não aceita imagem: o recorte vai num comentário e a página inteira continua como link. Um comentário seu com a evidência que já está no card é editado, não duplicado.
 - O Git não ignora `Pasta das evidências`: grave na pasta temporária do sistema e não crie pasta nova na raiz.
-- Não há chave de card nem número de pull request: a subpasta leva o dia e um nome curto do trabalho.
 - A pessoa não confirma o conjunto: não grave no card nem no pull request.
 - A sobreposição volta depois de fechada: espere, feche de novo e capture em seguida. Sem conseguir, diga que a captura está coberta e não a guarde no conjunto.
 - O ambiente com o código da mudança não abre: a simulação entra com a legenda de simulação, e a resposta diz que a captura da mudança falta.
@@ -308,12 +308,11 @@ A página, com o bloco novo no meio do resto da tela e o relógio travado em 1 d
 
 - A story do componente parece a tela e esconde o que fica em volta.
 - A imagem só do componente parece prova de cor, mas a cor só se compara ao lado do vizinho.
-- Uma pasta nova na raiz parece organizada e o próximo commit pode levar as imagens.
 - A página inteira dentro do texto parece completa e alonga o card.
 - Uma legenda não conserta o contador de dezenas de milhares de dias. A pessoa lê o número, não a legenda.
 - O iframe do Storybook responde que não há preview enquanto o bundle da preview ainda compila. O id da story pode estar certo.
 - O print do painel do navegador é mais estreito que o layout. O contador fica à direita da faixa e sai cortado.
-- Uma data de fixture anos à frente faz o contador mostrar dezenas de milhares de dias. Esse arquivo não é a tela.
+- Uma data de fixture anos à frente faz o contador mostrar dezenas de milhares de dias.
 - A seção de imagens é a que o modelo do repositório já tem. Não abra outra.
 - A porta do Storybook está no script daquele projeto. Não reaproveite a porta de outro app.
 - Uma frase de exemplo parece inofensiva numa story. A evidência mostra o texto como se fosse do negócio.

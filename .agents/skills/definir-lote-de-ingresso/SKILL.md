@@ -3,7 +3,7 @@ name: definir-lote-de-ingresso
 description: Confere, cadastra ou corrige o lote de ingresso de um evento no banco de lotes, com o valor, a taxa, a quantidade, a janela de venda e a conta recebedora. Usada quando alguém pergunta se os lotes foram lançados ou pede para criar ou corrigir um lote. Não serve para abrir vendas na tiqueteira, definir preço e quantidade nem conferir uma página de venda.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-conta-bancaria
     - evoluir-habilidade
@@ -13,7 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 "Nome do data source de lotes": ""

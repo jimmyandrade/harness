@@ -3,7 +3,7 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.20.1"
   aliases:
     - criar-tarefa
     - revisar-tarefa
@@ -18,7 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 # `Habilidade do ponto de contato` vazia quer dizer que o ponto de contato só não entra no corpo da tarefa.
@@ -289,7 +289,6 @@ não criei. Perguntei em quais serviços, por que trocar, quem responde, quem é
 
 ## Casos-limite
 
-- Nomeou a tarefa e não passou o link: abra essa tarefa. Título ausente na conexão: peça a lista e pare.
 - Sem lista indicada: use a do mapeamento. Se o mapeamento não a traz, siga `procurar-banco-de-dados`. Peça e pare só quando a busca não resolver.
 - Sem o que será feito, sem link e sem nome: peça e pare.
 - Benefício dito na revisão: grave nas observações nessa resposta, com o que já está. Não descarte o fato que ela separou desta tarefa.

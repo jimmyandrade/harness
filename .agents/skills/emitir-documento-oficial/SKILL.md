@@ -3,7 +3,7 @@ name: emitir-documento-oficial
 description: Emite e baixa certidões e certificados oficiais em PDF nos portais do governo, como o CCMEI, com os dados do titular vindos da fonte de verdade, e guarda cada documento com a data de emissão. Usada quando um edital, um credenciamento ou uma tarefa pede um documento oficial, mesmo sem dizer certidão. Não serve para abrir empresa, alterar cadastro nem pagar guia.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - evoluir-habilidade
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Fonte dos dados do titular` é o nome do banco, da página ou do cofre onde ficam o CNPJ, o CPF e o nome do titular. Vazio, pergunte.

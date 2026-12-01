@@ -3,7 +3,7 @@ name: definir-janela-de-contato
 description: Use essa habilidade sempre que for gravar a janela de contato de uma pessoa, os dias de descanso e os horários sem contato, ou conferi-la antes de enviar uma mensagem, um e-mail ou um convite, mesmo sem dizer janela. NÃO use para cadastrar a pessoa, redigir a mensagem nem escolher o canal.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -13,7 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 "Modo de aprendizado": "perguntar"

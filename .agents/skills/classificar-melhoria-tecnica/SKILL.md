@@ -3,7 +3,7 @@ name: classificar-melhoria-tecnica
 description: Decide se um item (card, PR, issue ou ideia) entra no documento de melhorias técnicas do time e em qual seção, com o motivo. Usada quando alguém pergunta se algo conta como melhoria técnica ou precisa registrar um item no documento. Não serve para priorizar itens nem para publicar a página.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - evoluir-habilidade
     - priorizar-itens
@@ -13,7 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco, depois nas instruções de usuário, que o agente do Notion não lê. Quando um valor não estiver lá, use o padrão abaixo. Todo nome de seção, de documento e de regra vem daqui: esta habilidade não conhece nenhum.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário, que o agente do Notion não lê. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Todo nome de seção, de documento e de regra vem daqui: esta habilidade não conhece nenhum.
 
 ```yaml
 "Documento (ID)": ""

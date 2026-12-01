@@ -3,7 +3,7 @@ name: definir-tipo-do-evento
 description: Use essa habilidade sempre que for saber o tipo real de um compromisso antes de criar, revisar ou alterar a agenda, mesmo sem dizer tipo. NÃO use para gravar o evento no Google Agenda, reservar tempo de carreira, auditar o uso do tempo, nem saber o que já está no dia.
 metadata:
   author: jimmyandrade
-  version: "0.3.5"
+  version: "0.3.6"
   related:
     - criar-oportunidade
     - definir-agenda
@@ -23,6 +23,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 {}
 ```

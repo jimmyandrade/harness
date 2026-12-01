@@ -3,7 +3,7 @@ name: verificar-origem-do-link
 description: Verifica, sem abrir nem clicar, de quem é o domínio de um link ou de um remetente, por registro, DNS, e-mail e certificado, e diz o grau de confiança. Usada quando chega um link ou e-mail de cobrança, reativação ou pagamento de terceiro, ou antes de abrir um link desconhecido. Não serve para triar a caixa, bloquear remetente nem abrir o link.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - acompanhar-veiculo
     - evoluir-habilidade
@@ -15,6 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Domínios oficiais` mapeia o nome de cada organização ao domínio que a pessoa confirmou como oficial, como {"Associação X": "associacao-x.org.br"}. Vazio, o domínio oficial vem do site ou do cadastro que a pessoa indicar.
 "Domínios oficiais": {}
