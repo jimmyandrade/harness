@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -57,7 +57,9 @@ O caminho por API pede a conta de mensagens, o portfólio da empresa, um app Met
 
 ### Passo 3
 
-Aceitar os termos da IA da Meta, informar o método de pagamento e ativar a IA para todos são da pessoa: o agente nunca os faz. Antes de pedir, diga o que cada um autoriza: os termos valem para a empresa, a Meta cobra as mensagens da IA, e ativar para todos exige o pagamento.
+Aceitar os termos da IA da Meta, informar o método de pagamento e ativar a IA para todos são da pessoa. O agente aceita os termos só com o sim dela, e nunca informa o pagamento nem digita dado de cartão. Antes de pedir, diga o que cada um autoriza: os termos valem para a empresa, a Meta cobra as mensagens da IA, e ativar para todos exige o pagamento.
+
+A tela que avisa que o agente foi instalado pede o pagamento para ele começar a responder clientes. Antes de a pessoa adicioná-lo, restrinja o público, porque o público restrito responde sem pagamento e o público de todos não.
 
 Os valores da cobrança ficam na página de cobrança da Meta. A habilidade não os cita nem os estima: peça à pessoa que os confira e registre o que ela decidiu.
 
