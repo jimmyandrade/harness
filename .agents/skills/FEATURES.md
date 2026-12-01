@@ -652,6 +652,18 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### definir-fonte-de-dados
+- **Stability**: experimental
+- **Description**: Describe a business data source with a JSON Schema and a separate Notion mapping, mark legacy fields, and create a new database in the right place
+- **Properties**:
+  - Lives at `.agents/skills/definir-fonte-de-dados/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides
+  - Keeps logical names in the schema and the business names in the mapping, as ADR 0001 decides, in the business harness and never in the core
+  - Has a core skill stop before writing when a required concept is missing from the mapping, and list a missing optional one at the end without writing it in the page body
+  - Marks a legacy field with `deprecated`, a `legacy_` key, `x-replaced-by`, and `x-migration`, writes no new data to it, and deletes it only with the person's yes
+  - Creates a new Notion database straight in the teamspace, or private for the person to move when the tool only creates it inside a page
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
