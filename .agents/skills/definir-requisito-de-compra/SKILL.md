@@ -3,7 +3,7 @@ name: definir-requisito-de-compra
 description: Fecha e grava a especificação do que vai ser comprado, entrevistando a pessoa com o briefing de especificação, antes de pesquisar empresas e de pedir orçamento. Usada quando a compra de um item ou serviço ainda não tem requisito cadastrado, ou quando a empresa pede dados que a pessoa ainda não definiu. NÃO serve para pesquisar empresas, pedir orçamento nem registrar a compra.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - evoluir-habilidade
     - gerenciar-estoque
@@ -17,7 +17,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Modo de aprendizado": "perguntar"
 ```

@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   aliases:
     - definir-legenda-do-post
   related:
@@ -19,7 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Habilidade de tom de voz` vazia quer dizer que as palavras da legenda seguem só esta habilidade.
 "Habilidade de tom de voz": ""

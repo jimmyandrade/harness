@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.4.8"
+  version: "0.4.9"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -22,7 +22,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Registros ao fim da investigação` lista o que a habilidade oferece ao terminar. Cada item é feito só com o sim da pessoa.
@@ -265,7 +265,6 @@ Abri o monitor e li a consulta: ele soma os erros por tipo e compara com semanas
 - A reprodução num exemplo mínimo parece provar o caso real. Ela prova o mecanismo, e o ambiente real está nos registros das execuções: leia-os antes de listar o limite como "não provado".
 - Um erro de certificado ou de rota num preview parece falha da mudança testada. O ambiente compartilhado pode ter caído e estar sendo apagado, e o aviso do time está no canal.
 - Uma lista de "não verificado" parece honestidade. Cada item que uma consulta ao seu alcance resolve é investigação por fazer: rode-o antes de responder.
-- O texto de um alerta parece dizer que houve um pico. O monitor de anomalia compara com semanas passadas e o de limite conta o valor absoluto, então a mesma hora dos dias anteriores, em taxa, é que diz se há um.
 - Um código de erro que domina parece defeito. Numa regra do negócio ele pode ser proposital: leia o que o time dono da regra disse antes de falar em configuração errada.
 - Descartar parece o jeito de tirar o ruído. O descarte apaga o dado para sempre, e marcar o evento mantém o dado e tira o ruído só dos monitores.
 - Uma consulta vazia parece provar que não há nada. Um campo agrupado com o nome errado descarta tudo: leia um evento cru e copie o nome do campo dele.

@@ -3,7 +3,7 @@ name: capturar-tela-de-passo-a-passo
 description: Captura o print de cada passo de uma tela, com o estado do passo à vista, o carregamento terminado e os dados pessoais cobertos, e entrega as imagens. Usada quando um artigo ou guia precisa de print, mesmo sem dizer print. NÃO serve para a prova visual de um pull request, nem para subir a imagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
@@ -14,7 +14,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 "Modo de aprendizado": "perguntar"

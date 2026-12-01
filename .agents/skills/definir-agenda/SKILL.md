@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.1"
+  version: "0.53.2"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -26,7 +26,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 # `Agendas` lista cada agenda pelo `"Nome"` e pelo `"ID"` opcional, com o `"Uso"`: `padrão`, `em uso`, `só leitura`, `aposentada` ou `ignorada`, e a `"Finalidade"` opcional. O evento novo vai para a `padrão`, ou para a principal da conta, salvo quando o Passo 3 manda confirmar a agenda. Nunca grave em `só leitura`, `aposentada` ou `ignorada`.
@@ -295,7 +295,6 @@ Conferi a grafia. O título usou o nome canônico e o papel do encontro. A descr
 
 ## Casos-limite
 
-- Sem nome, data, organização, oportunidade relacionada ou outro identificador mínimo: peça. Não crie.
 - O evento provável já na agenda: atualize e complete o que falta. Não duplique.
 - A resposta não traz resumo, estado do evento ou fuso: escreva os três.
 

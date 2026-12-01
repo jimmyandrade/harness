@@ -3,7 +3,7 @@ name: atualizar-cadastro-fiscal
 description: Altera os dados de um cadastro fiscal nos portais do governo, como o do MEI, só nos campos que o titular confirmou, e depois atualiza a fonte de verdade com os valores novos. Usada quando muda o telefone, o e-mail, o endereço ou a atividade de uma empresa, mesmo sem dizer cadastro. Não serve para abrir ou fechar empresa, mudar a natureza jurídica nem emitir certidão.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - evoluir-habilidade
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Fonte dos dados do titular` é o nome do banco, da página ou do cofre onde ficam os dados oficiais da empresa. Vazio, pergunte.

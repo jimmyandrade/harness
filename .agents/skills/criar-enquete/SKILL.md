@@ -3,7 +3,7 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, como a cidade, o repertório ou o interesse em participar, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia ou o post, nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.3.4"
   aliases:
     - sugerir-enquete-de-publico
   related:
@@ -21,7 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Banco de modelos de conteúdo` é opcional: guarda modelos que o projeto reaproveita, como a mesma peça para praças ou franquias diferentes. Vazio: não pergunte nem procure, e siga sem ele.
 "Banco de modelos de conteúdo": ""

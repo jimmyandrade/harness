@@ -3,7 +3,7 @@ name: transcrever-audio-e-video
 description: Transcreve um áudio ou vídeo local com o SpeechAnalyzer da Apple e o Whisper local, os dois no mesmo áudio, compara os textos, detecta o que está instalado e só propõe instalar com o sim da pessoa. Usada quando a pessoa manda uma gravação para virar texto, mesmo sem dizer Whisper. NÃO serve para reunião que já tem transcrição, identificar quem fala nem enviar o arquivo a um serviço externo.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
     - conversar-no-whatsapp
     - definir-registro-de-reuniao
@@ -15,6 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Ordem dos motores` lista os motores locais, na ordem em que rodam. Todos os disponíveis rodam no mesmo áudio, e a comparação entre eles dá o texto final. `SpeechTranscriber` é o SpeechAnalyzer da Apple, do macOS 26 em diante. `Whisper` é o `whisper-cli`. O `SFSpeechRecognizer` não entra na lista: a ADR 0027 mostra que ele perde a maior parte da fala.
 "Ordem dos motores": ["SpeechTranscriber", "Whisper"]

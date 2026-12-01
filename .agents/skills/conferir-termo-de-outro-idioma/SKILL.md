@@ -4,7 +4,7 @@ description: Confere o significado de uma palavra de outro idioma, como uma lín
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   aliases:
     - conferir-termo-de-lingua-indigena
   related:
@@ -16,7 +16,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Fontes por confiança` lista os tipos de fonte, do mais confiável ao menos confiável. Resumo gerado por IA nunca passa de pista.
 "Fontes por confiança": ["falante ou comunidade", "dicionário ou gramática de referência", "pesquisa acadêmica", "instituição", "site colaborativo", "pista"]

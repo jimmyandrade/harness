@@ -3,7 +3,7 @@ name: ler-anexo-da-conversa
 description: Abre cada anexo de uma conversa, como áudio, vídeo com fala, PDF e foto, e o entrega a quem sabe lê-lo, gravando o resultado no registro e no cadastro do assunto. Usada ao ler uma conversa que tem anexo, mesmo só para registrar. Não serve para achar a conversa, transcrever um arquivo local nem ler o texto de uma imagem solta.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - conversar-no-whatsapp
     - definir-tecido
@@ -17,7 +17,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Reação ao áudio transcrito` é o emoji que marca o áudio já transcrito. Vazio não reage. A pessoa do outro lado vê a reação, e o valor preenchido vale como o sim da pessoa.
 "Reação ao áudio transcrito": ""

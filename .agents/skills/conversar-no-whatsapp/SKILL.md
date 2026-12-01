@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.1"
+  version: "0.47.2"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -45,7 +45,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia os valores nas instruções do projeto, na entrada desta habilidade. Na ausência, use os padrões abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Formato da data com dia da semana` vale para resumo e registro, como tarefa e planilha.
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"

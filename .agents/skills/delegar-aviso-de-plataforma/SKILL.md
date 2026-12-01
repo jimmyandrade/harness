@@ -3,7 +3,7 @@ name: delegar-aviso-de-plataforma
 description: Transforma cada aviso de plataforma onde o negócio vende ou divulga, como campanha de vendas, missão de LIVE, regra nova ou pendência da conta, em campanha, tarefa ou política com responsável e prazo. Usada quando a triagem acha um aviso de marketplace, rede social ou loja virtual. NÃO serve para oportunidade de evento, posts nem decidir a participação.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - organizar-emails
     - definir-campanha-de-conteudo
@@ -18,7 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 # `Antecedência da tarefa`: quantos dias antes do fim da inscrição, ou do início da campanha quando não há inscrição, a tarefa vence, salvo prazo da plataforma mais cedo.

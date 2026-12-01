@@ -3,7 +3,7 @@ name: definir-idioma-da-conversa
 description: Define o idioma em que se escreve um texto dirigido a uma pessoa, a tradução recolhível e se o texto leva a frase sobre o idioma. Usada antes de escrever uma revisão, uma resposta ou uma mensagem quando o idioma de quem recebe não está dito. Não serve para o idioma de PR, commit ou documento do projeto, nem para traduzir.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -13,7 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo. Quem chama pode passar o valor, e ele vale mais.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Quem chama pode passar o valor, e ele vale mais.
 ```yaml
 # `Idioma sem preferência conhecida` é o idioma de quem não tem preferência nem histórico, como `o idioma do projeto` ou o nome de um idioma.
 "Idioma sem preferência conhecida": "o idioma do projeto"

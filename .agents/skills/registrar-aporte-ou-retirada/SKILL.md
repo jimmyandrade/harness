@@ -4,7 +4,7 @@ description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou t
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -19,7 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Banco de movimentações` é a lista das movimentações de dinheiro entre pessoas ligadas e a empresa. Vazio, a pessoa informa o data source na execução.
 "Banco de movimentações": ""

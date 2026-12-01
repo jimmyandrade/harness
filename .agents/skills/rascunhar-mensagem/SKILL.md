@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.5.2"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -32,7 +32,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia os valores nas instruções do projeto, na entrada desta habilidade. Na ausência, use os padrões abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
 "Formato da data na mensagem": "terça-feira, 1 de setembro de 2026"
@@ -252,7 +252,6 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 
 ## Casos-limite
 
-- A resposta é "pode" ou "sim" a uma pergunta sem dia nem condição: vale para tudo o que a pergunta cobria. Não rascunhe a pergunta de novo.
 - Uma frase ou um item numerado sozinho passa do limite: não corte no meio. Proponha encurtar o texto.
 - A leitura da conversa não foi feita: volte a `conversar-no-whatsapp` antes de rascunhar.
 

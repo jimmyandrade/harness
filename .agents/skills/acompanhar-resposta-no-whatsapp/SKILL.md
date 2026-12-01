@@ -3,7 +3,7 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.10.4"
   related:
     - rascunhar-mensagem
     - acompanhar-retornos-pendentes
@@ -21,7 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia os valores nas instruções do projeto, na entrada desta habilidade. Na ausência, use os padrões abaixo. As etiquetas vêm de `Etiquetas de status`, nas instruções do projeto: `Ação esperada` marca a conversa que espera resposta e `Respondida` marca a que já recebeu.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. As etiquetas vêm de `Etiquetas de status`, nas instruções do projeto: `Ação esperada` marca a conversa que espera resposta e `Respondida` marca a que já recebeu.
 ```yaml
 "Modo de aprendizado": "perguntar"
 # `Canal da rotina de resposta` é onde a rotina lê as conversas: `navegador`, um cliente aberto no computador da pessoa, como o WhatsApp Web, ou `API`, que roda na nuvem. Um cliente não oficial pode bloquear o número e só entra a pedido da pessoa.

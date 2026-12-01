@@ -4,7 +4,7 @@ description: Anexa um arquivo local a uma página do Notion com a linha de coman
 compatibility: Precisa de terminal e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - evoluir-habilidade
     - procurar-banco-de-dados
@@ -14,6 +14,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Modo de aprendizado": "perguntar"
 ```

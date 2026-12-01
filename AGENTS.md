@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.76.6"
+  version: "1.76.7"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -54,11 +54,7 @@ metadata:
 
 ## Instruções do projeto
 
-- Uma skill lê nas instruções do projeto o que muda de um projeto para outro. Num repositório, elas são o `AGENTS.md`. No Notion, são a página com o título `AGENTS.md` no banco de skills daquele espaço de trabalho. Quando as duas existem, o repositório vale para o trabalho no repositório.
 - O texto da skill diz "instruções do projeto". Ele não cita arquivo, caminho, espaço de trabalho nem página.
-- Os valores dos parâmetros formam uma árvore em `metadata.parameters`, como decide a ADR 0008: uma entrada com o nome da skill e uma entrada chamada `Global`. A skill lê primeiro a própria entrada, depois a `Global`. Um valor no primeiro nível dos parâmetros conta como `Global`.
-- Antes de dizer que um parâmetro está vazio ou que falta, abra o frontmatter do `AGENTS.md` do repositório: o texto das instruções que a sessão carrega não traz os parâmetros.
-- Um parâmetro que as instruções do projeto não definem usa o padrão escrito na skill. Quando a skill não tem padrão, procure no workspace antes de perguntar e pergunte só se a busca não achar.
 - A sincronização escreve a página das instruções do projeto no Notion a partir do `AGENTS.md`, como decide a ADR 0008, com a descrição e o `metadata.version` do frontmatter, e os parâmetros num bloco de código YAML no fim da página. Nunca edite essa página à mão: mude o `AGENTS.md` no harness de negócio.
 
 ## Respostas

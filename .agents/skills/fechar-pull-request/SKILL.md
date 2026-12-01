@@ -3,7 +3,7 @@ name: fechar-pull-request
 description: Fecha um pull request sem merge com o motivo e os links que o comprovam, e faz o que vem depois do fechamento. Usada quando a pessoa pede para fechar um PR, ou quando outra habilidade fecha um PR que foi substituído, mesmo sem dizer fechar. Não serve para mesclar, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
@@ -19,7 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo. `Repositório` vem do remoto `origin` quando as instruções não dizem.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. `Repositório` vem do remoto `origin` quando as instruções não dizem.
 
 ```yaml
 "Repositório": ""

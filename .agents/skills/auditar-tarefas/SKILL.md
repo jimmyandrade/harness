@@ -3,7 +3,7 @@ name: auditar-tarefas
 description: Use essa habilidade sempre que um gatilho em um cronograma, de página adicionada à base de dados ou de propriedade atualizada pedir a revisão de tarefas, ou quando for varrer a lista de tarefas, mesmo sem dizer auditar. NÃO use para cadastrar, revisar a pedido, editar ou mesclar uma tarefa, nem para marcar tarefa como concluída.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-tarefa
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Considerar pessoas consultadas` é `sim` ou `não`.
 "Considerar pessoas consultadas": "não"

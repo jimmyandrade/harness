@@ -3,7 +3,7 @@ name: registrar-resultados-da-validacao-na-tarefa
 description: Registra na tarefa, num comentário só, os resultados da validação de cada etapa (local, preview do PR, pré-produção e produção), com o endereço do ambiente, para comprovar que foi testada. Usada quando a tarefa muda de etapa ou um teste novo roda, mesmo sem dizer comentar. Não serve para escrever a descrição, mudar o status nem registrar evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   aliases:
     - registrar-validacao-na-tarefa
   related:
@@ -19,6 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Idioma do comentário` é o idioma em que o comentário é escrito. Vazio usa o idioma da tarefa.
 "Idioma do comentário": ""

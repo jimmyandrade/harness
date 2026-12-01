@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for abordar, responder, revisar, aco
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - abordar-contato
     - definir-negociacao
@@ -16,7 +16,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto: primeiro na entrada com o nome desta habilidade, depois na entrada `Global`. Quando um valor não estiver lá, use o padrão abaixo.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
 # `Recursos de aprendizado do funil` lista as páginas de recurso de aprendizado que descrevem as etapas do funil do negócio. Vazio, peça os recursos e pare. Não invente as etapas.

@@ -3,7 +3,7 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -18,7 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nas instruções do projeto e no mapeamento de dados, primeiro na entrada com o nome desta habilidade, depois na entrada `Global` ou no primeiro nível do bloco. Esta habilidade não traz nome de lista nem de página como padrão.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar, e no mapeamento de dados: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Esta habilidade não traz nome de lista nem de página como padrão: sem valor, procure antes de perguntar.
 
 ```yaml
 # `Fontes de ganchos` lista os caminhos, páginas ou bancos onde o projeto guarda o que a marca tem de real para contar: produto, tecnologia, peça, história, bastidor. Vazio, peça as fontes à pessoa e pare.

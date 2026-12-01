@@ -3,7 +3,7 @@ name: acompanhar-retornos-pendentes
 description: Mantém uma rotina por canal, como e-mail, WhatsApp e site ou aplicativo, que lê as conversas em espera, o aviso que uma tarefa espera e a condição que um painel deve mostrar, avisa quando chegam e entrega o resultado à sessão. Usada quando uma mensagem espera resposta, uma tarefa espera um aviso ou um status precisa mudar num painel. Não serve para escrever a resposta, entrar com senha nem criar uma rotina por mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.9.4"
+  version: "0.9.5"
   related:
     - acompanhar-resposta-no-whatsapp
     - definir-hospedagem
@@ -22,6 +22,7 @@ metadata:
 
 ## Parâmetros de configuração
 
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Etiqueta de espera` marca a conversa que espera resposta, e `Etiqueta de respondida` marca a que já foi respondida. As duas existem no e-mail e no WhatsApp.
 "Etiqueta de espera": "Aguardando retorno"
@@ -277,13 +278,10 @@ A rotina do e-mail avisou. A sessão gravou na página da hospedagem o estaciona
 - A resposta traz fato novo e a página do assunto não existe: siga a habilidade do assunto para criá-la ou diga que ela falta. Não deixe o fato só na conversa.
 - A conversa está na etiqueta e fora do registro: avise só a pessoa, sem sessão.
 - O WhatsApp pede o QR code: a rotina avisa a pessoa, como `usar-whatsapp-web` manda, e segue só com o e-mail.
-- A resposta cobre só parte do que a pessoa espera: a etiqueta de espera fica.
-- A conversa ativa fica horas sem resposta: volta para a rotina espaçada, e o aviso diz isso.
 - Há mais de uma conversa ativa no canal: elas dividem a mesma rotina da conversa ativa.
 - O aviso prova só parte da definição de concluído da tarefa: marque os itens provados e deixe a tarefa em andamento.
 - A tarefa espera um aviso e não tem linha no registro: acrescente a linha antes de procurar o aviso.
 - O aviso é mais velho que `desde`: não vale como o aviso esperado.
-- O painel pede login, SMS ou captcha: a rotina avisa a pessoa e a linha continua aberta.
 - Não há linha de site aberta: a rotina do site encerra em silêncio.
 
 ## Pegadinhas
