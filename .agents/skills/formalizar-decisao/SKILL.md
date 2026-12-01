@@ -3,7 +3,7 @@ name: formalizar-decisao
 description: Leva uma decisão de comportamento a quem decide, com a dúvida, a hipótese e o que já está definido, e formaliza a resposta na tarefa e no pull request, em qualquer canal e em qualquer momento, do refinamento ao desk check. Usada quando surge uma dúvida ou uma escolha de comportamento que não é sua, mesmo sem dizer decisão. Não serve para dúvida de código, status de entrega nem para escrever o texto da mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.6.4"
+  version: "0.6.5"
   aliases:
     - abrir-thread-de-decisao
   related:
@@ -97,8 +97,9 @@ A conversa nunca é o registro.
 
 ### Passo 6
 
-Sem resposta ainda, marque a decisão como pendente no texto da tarefa e do pull request, com quem decide e o que depende dela.
-Ela não entra na área de decisões até ser tomada.
+Sem resposta ainda, não reescreva a descrição da tarefa, os critérios de aceite nem a descrição do pull request.
+O texto muda uma vez, depois da resposta, como o Passo 5 manda.
+A pendência, com quem decide e o que depende dela, fica na conversa e na resposta à pessoa, e não entra na área de decisões.
 
 ### Passo 7
 
@@ -106,7 +107,7 @@ Para decisões já tomadas numa conversa antiga, como a thread de status de uma 
 Liste cada decisão e cada discussão.
 Leve cada uma ao card ou à issue que a implementa ou que ela afeta.
 Registre como no Passo 5, com o permalink de cada mensagem que a sustenta.
-O que ficou ambíguo entra como pendente.
+O que ficou ambíguo fica pendente, como o Passo 6 manda.
 
 ## Problemas comuns
 
@@ -139,8 +140,8 @@ Se você registrar só o que foi decidido, quem lê depois não sabe quem decidi
 Se você pôr na área de decisões o que ainda espera resposta, quem lê entende que está decidido.
 
 1. Deixe só a decisão tomada na área.
-2. Marque a pendente no texto, com quem decide.
-3. Passe para a área quando a resposta chegar.
+2. Não reescreva a tarefa nem o pull request enquanto a resposta não chega. Diga à pessoa o que está pendente e com quem.
+3. Passe para a área, e acerte os critérios e a descrição, quando a resposta chegar.
 
 ### Resposta ambígua registrada como decisão
 
@@ -237,6 +238,7 @@ Perguntei só o que as fontes não respondiam: "A nota de 12/03 é a versão fin
 ## Pegadinhas
 
 - Uma thread geral de status parece o lugar mais rápido para perguntar. A decisão se perde nela.
+- Escrever a dúvida na descrição do pull request e nos critérios logo depois de perguntar parece deixar tudo em dia. O texto muda duas vezes, e a primeira versão pode contar o que a resposta desmente.
 - Uma proposta de implementação que não bate com a história parece uma dúvida de produto. A decisão já existe, e quem propôs ajusta.
 - "O fulano ia olhar" parece um ponto em aberto novo. O trabalho pode já ter card, com causa e evidência, e a busca no rastreador acha antes de a pessoa precisar apontar.
 - Um joinha numa thread parece vir de quem foi consultado. A leitura da thread não diz quem reagiu: leia a lista antes de citar um nome.
