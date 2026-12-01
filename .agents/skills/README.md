@@ -124,6 +124,7 @@ flowchart LR
     emitir_documento_oficial["emitir-documento-oficial"]
     enviar_email["enviar-email"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
     escrever_copywriting["escrever-copywriting"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
@@ -803,6 +804,8 @@ flowchart LR
   enviar_mensagem_no_slack --> pedir_revisao_de_pr_no_slack
   enviar_mensagem_no_slack --> rascunhar_mensagem
   enviar_mensagem_no_slack --> redigir_com_tom_de_voz
+  escolher_ferramentas_de_imagem --> procurar_banco_de_dados
+  escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   escrever_codigo --> criar_commit
   escrever_codigo --> criar_pull_request
   escrever_codigo --> escrever_teste
@@ -1258,6 +1261,7 @@ flowchart LR
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> triar_conversas
   tratar_foto_de_moda --> cadastrar_foto_de_moda
+  tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link
   triar_conversas --> conversar_no_whatsapp
   triar_conversas --> criar_oportunidade

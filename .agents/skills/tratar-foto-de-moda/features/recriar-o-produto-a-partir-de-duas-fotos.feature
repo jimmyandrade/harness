@@ -22,11 +22,12 @@ Funcionalidade: Recriar o produto a partir de duas fotos
     Então botões, bolsos e aplicações são contados e comparados com a referência
     E a imagem fica Precisa revisar até a comparação humana
 
-  Cenário: A ferramenta principal falha e a pessoa escolhe entre as alternativas
-    Dado que a ferramenta principal barrou a geração pelo limite do plano
-    Quando a próxima ferramenta da lista gera a mesma peça com as mesmas fotos
-    Então as imagens saem lado a lado com a ferramenta de cada uma
+  Cenário: Uma ferramenta falha e a pessoa escolhe entre as versões das outras
+    Dado que uma ferramenta barrou a geração pelo limite do plano
+    Quando as outras ferramentas geram a mesma peça com as mesmas fotos
+    Então as imagens saem lado a lado, na ordem de escolher-ferramentas-de-imagem, com a ferramenta de cada uma
     E só a escolhida avança, e as outras ficam nas observações de fidelidade
+    E a escolha volta a escolher-ferramentas-de-imagem para atualizar os pesos
 
   Cenário: A apresentação é escolhida antes de gerar
     Dado que a peça vai ser mostrada vestida
