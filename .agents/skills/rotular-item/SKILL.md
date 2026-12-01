@@ -3,7 +3,7 @@ name: rotular-item
 description: Aplica, troca e tira rótulos, etiquetas e tags de organização num item, como pull request, issue, e-mail, conversa ou página, pela escolha da habilidade de origem, sem duplicar rótulo nem mexer no de uma ferramenta. Usada quando outra habilidade rotula um item, lê ou responde uma conversa, ou o estado do item muda. Não serve para decidir o assunto do item, hashtags nem categorias de conteúdo.
 metadata:
   author: jimmyandrade
-  version: "0.9.4"
+  version: "0.9.5"
   related:
     - criar-pull-request
     - definir-filtro-de-email
@@ -67,6 +67,9 @@ O contexto é a escolha da habilidade de origem, de preferência entre `Etiqueta
 Quando nenhum deles serve, ou o rótulo que ela passou não existe, a escolha é o assunto da conversa pelo esquema BASB de `organizar-emails`, que diz o lugar do rótulo.
 O rótulo que falta entra pelo Passo 3: é criado e aplicado na mesma rodada, sem perguntar e sem deixar a conversa só com o estado.
 
+O contexto nomeia o assunto da conversa, nunca um balde que caberia em toda conversa, como "Relacionamentos" ou "Contatos": toda conversa é parte de uma relação.
+Quem a pessoa é para a marca, como fã, parceira ou fornecedora, fica no cadastro dela, e o rótulo diz do que a conversa trata.
+
 Um contexto de `Etiquetas de contexto` que serve ao assunto e ainda não existe no sistema entra do mesmo jeito: é criado e aplicado na mesma rodada, sem perguntar se a pessoa quer. Se o caminho dele não começa por uma raiz do esquema BASB de `organizar-emails`, crie-o sob a raiz que serve ao assunto, como `Recursos` para o que é referência, com o mesmo último nível, e a resposta propõe corrigir o parâmetro.
 A resposta diz o rótulo criado e propõe acrescentá-lo a `Etiquetas de contexto`.
 
@@ -129,6 +132,14 @@ Se você aplicar o rótulo novo de estado e deixar o antigo, quem filtra pelo an
 
 1. Tire o rótulo do estado anterior na mesma rodada.
 2. Leia o item de volta.
+
+### Rótulo genérico para quem a marca cultiva
+
+Se você propuser um rótulo como "Relacionamentos" para a pessoa que a marca quer manter por perto, a lista vira um balde que cabe em toda conversa, e o assunto de cada uma se perde.
+
+1. Rotule pelo assunto da conversa.
+2. Registre quem a pessoa é, como fã ou parceira, no cadastro dela.
+3. Não crie o rótulo genérico nem o proponha para as instruções do projeto.
 
 ### Item criado sem o rótulo exigido
 
