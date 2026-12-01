@@ -3,7 +3,7 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.14.2"
+  version: "0.15.1"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -34,7 +34,8 @@ Classifique cada trecho pelo destino, antes de escrever. Grave o plano como uma 
 
 ```mermaid
 flowchart LR
-  A{O trecho é} -->|regra do Notion ou de toda tarefa| F[Fica nas instruções]
+  A{O trecho é} -->|regra fixa do modelo agents-md| F[Fica nas instruções]
+  A -->|regra nova, mesmo de toda tarefa| G[Skill da tarefa ou criar-habilidade]
   A -->|regra de uma tarefa que uma skill cobre| K[evoluir-habilidade na skill da tarefa]
   A -->|regra de código, inclusive de segurança| C[Guia de contribuição]
   A -->|mapa de arquivos, pastas e dados| R[Mapa da arquitetura]
@@ -90,7 +91,7 @@ Se você gravar nas instruções do projeto a regra de uma tarefa que uma skill 
 
 1. Ache a skill da tarefa e leve a regra para ela, com `evoluir-habilidade`.
 2. Valor que muda de um projeto para outro vira parâmetro dessa skill.
-3. Nas instruções ficam só a regra que vale para toda tarefa e a que nenhuma skill cobre.
+3. Nas instruções não entra regra nova. Sem skill que a cubra, crie uma com `criar-habilidade`, como decide a ADR 0029.
 
 ### Regra de código duplicada
 

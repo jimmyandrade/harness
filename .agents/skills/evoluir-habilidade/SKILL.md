@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.36.2"
+  version: "0.37.1"
   related:
     - criar-commit
     - criar-habilidade
@@ -67,7 +67,7 @@ No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `
 
 Depois, proponha um caso real. Sem execução, a mudança não conta como validada.
 
-Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto só recebem a regra que vale para toda tarefa e não cabe em nenhuma skill: edite seguindo o formato de `definir-instrucoes-do-projeto` e suba `metadata.version`. Elas não têm `evals/` nem `features/`.
+Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0029): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
 
 ### Passo 2
 
@@ -189,7 +189,7 @@ Se você gravar nas instruções do projeto a regra de uma tarefa que uma skill 
 
 1. Ache a skill da tarefa em que o comportamento aconteceu, mesmo quando o pedido nasce numa conversa sobre outra coisa.
 2. Edite essa skill. Valor que muda de um projeto para outro vira parâmetro dela.
-3. As instruções do projeto só recebem a regra que vale para toda tarefa e não cabe em nenhuma skill.
+3. As instruções do projeto não recebem regra nova. Sem skill que cubra a regra, crie uma com `criar-habilidade`.
 
 ### Rename sem o nome antigo
 
