@@ -3,7 +3,7 @@ name: escrever-documento-do-repositorio
 description: Escreve e atualiza os documentos Markdown de um repositório, como o mapa da arquitetura, a lista de funcionalidades, o índice de instalação, os runbooks e as decisões de arquitetura. Usada quando um documento do repositório é criado ou muda, mesmo sem dizer documento. NÃO serve para o SKILL.md, as instruções do projeto, o pull request nem o changelog.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
 ---
@@ -36,7 +36,7 @@ flowchart LR
 
 ### Passo 2
 
-Nenhum documento grava a lista de arquivos e pastas, nem como árvore, nem como tabela. Ela muda a cada mudança e envelhece no texto, e o agente que precisa dela lista pela linha de comando e lê o estado do momento, como `Scripts disponíveis` mostra. Uma árvore achada num documento sai na mesma mudança.
+Nenhum documento grava a lista de arquivos e pastas, nem como árvore, nem como tabela. Ela muda a cada mudança e envelhece no texto, e o agente que precisa dela lista pela linha de comando e lê o estado do momento, como `Scripts disponíveis` mostra. Uma árvore achada num documento sai na mesma mudança, e a checagem de skills reprova o documento que ainda a tiver.
 
 O `ARCHITECTURE.md` descreve os componentes, as fronteiras e como as partes conversam, no formato ARCHITECTURE.md, sem a seção de estrutura de pastas. Os outros documentos apontam para ele. Atualize-o na mesma mudança em que um componente ou uma fronteira muda.
 
