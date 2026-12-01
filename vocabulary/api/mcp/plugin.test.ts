@@ -90,8 +90,18 @@ function launcherCopy(version: string, installed: boolean, npmExit = 0) {
     "esac",
     "",
   ].join("\n")
-  /** The stand-in npm takes a second, like a real install, so two launchers started together overlap. */
-  const npm = ["#!/bin/sh", `echo "$*" >> "${join(dir, "npm-calls.log")}"`, "sleep 1", `exit ${npmExit}`, ""].join("\n")
+  /**
+   * The stand-in npm takes a second, like a real install, so two launchers started together overlap.
+   * It logs one line per call, with its pid and the second it started and ended, so a run with two installs shows whether they overlapped.
+   */
+  const npm = [
+    "#!/bin/sh",
+    "started=$(date +%s)",
+    "sleep 1",
+    `echo "pid=$$ started=$started ended=$(date +%s) $*" >> "${join(dir, "npm-calls.log")}"`,
+    `exit ${npmExit}`,
+    "",
+  ].join("\n")
   writeFileSync(join(dir, "bin/node"), node)
   writeFileSync(join(dir, "bin/npm"), npm)
   chmodSync(join(dir, "bin/node"), 0o755)
@@ -153,14 +163,16 @@ test("the launcher installs again over a half-installed node_modules", () => {
 /** A host can start the server twice at once, such as a restart during the first connection or two sessions opening together. */
 test("two launchers started together install once and both start the server", async () => {
   const dir = launcherCopy("24.22.1", false)
+  const origin = Date.now()
   const run = () =>
-    new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve) => {
+    new Promise<{ code: number | null; stdout: string; stderr: string; startedAt: number; exitedAt: number }>((resolve) => {
+      const startedAt = Date.now() - origin
       const child = spawn("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { env: launcherEnv(dir) })
       let stdout = ""
       let stderr = ""
       child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString("utf8")))
       child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString("utf8")))
-      child.on("exit", (code) => resolve({ code, stdout, stderr }))
+      child.on("exit", (code) => resolve({ code, stdout, stderr, startedAt, exitedAt: Date.now() - origin }))
     })
   const results = await Promise.all([run(), run()])
   for (const result of results) {
@@ -168,11 +180,12 @@ test("two launchers started together install once and both start the server", as
     assert.equal(result.stdout.trim(), "started")
   }
   const calls = npmCalls(dir)
-  assert.equal(
-    calls.length,
-    1,
-    `expected one install, got ${calls.length}: ${JSON.stringify(calls)}; stderr of each launcher: ${JSON.stringify(results.map((result) => result.stderr))}`,
-  )
+  const state = {
+    marker: existsSync(join(dir, "node_modules/.vocabulary-installed")),
+    lock: existsSync(join(dir, ".vocabulary-install.lock")),
+    launchers: results.map(({ code, startedAt, exitedAt, stderr }) => ({ code, startedAtMs: startedAt, exitedAtMs: exitedAt, stderr })),
+  }
+  assert.equal(calls.length, 1, `expected one install, got ${calls.length}: ${JSON.stringify(calls)}; state after both exited: ${JSON.stringify(state)}`)
 })
 
 test("a failed install says what to do, frees the lock, and leaves no marker", () => {
