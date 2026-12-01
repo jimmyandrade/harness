@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # Nomes de banco e de registro: o projeto define. Banco vazio: use `procurar-banco-de-dados` antes de perguntar. Registro vazio: pergunte uma vez e não escolha.
 "Banco de produtos": ""
 "Banco do histórico de preços": ""
+# Banco dos looks, as combinações de peças vendidas como conjunto. Vazio: use `procurar-banco-de-dados` antes de perguntar.
+"Banco de looks": ""
 "Registro de mudança de preço no Shopify": ""
 # Vazios: sem valor, pergunte à pessoa e não escolha.
 "Destino do preço de um ponto de venda": ""
@@ -51,9 +53,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-banco-de-dados`, dizendo que o banco guarda os produtos e seus preços.
 
-Produto que não aparece no banco não é, por isso, produto que não existe: um conjunto vendido junto, por exemplo, pode não ter registro. Diga que não achou e em quais fontes procurou, sem afirmar que ele não existe, e pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
+Produto que não aparece no banco não é, por isso, produto que não existe. Um conjunto vendido junto é um look: procure-o em `Banco de looks`, pelo nome, como "Look X" ou "Conjunto X", e pelas variações de nome, antes de dizer que ele falta. Sem achar em nenhuma fonte, diga em quais procurou, sem afirmar que ele não existe, e pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
 
-Um conjunto sem registro parte da soma dos preços dos produtos que o compõem, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
+O look liga os produtos que o compõem e guarda o tamanho, mas não tem campo de preço: não cadastre um produto novo para o conjunto, informe a limitação e recomende o campo. O preço do conjunto parte da soma dos preços dos produtos, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
+
+Não há habilidade para cadastrar nem renomear look: diga isso à pessoa.
 
 ```mermaid
 flowchart LR
@@ -183,7 +187,7 @@ Se você disser que um produto não existe porque o banco não o achou, a pessoa
 
 1. Diga que não achou e em quais fontes procurou.
 2. Pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
-3. Conjunto sem registro: parta da soma dos preços dos produtos e peça a confirmação.
+3. Conjunto: procure o look em `Banco de looks`, parta da soma dos preços dos produtos e peça a confirmação.
 
 ### Linha antiga editada
 
@@ -258,12 +262,12 @@ Acrescentei a linha no histórico e mudei a variante da loja virtual de R$ 350 p
 
 ### qual o preço do conjunto de bermuda e jaqueta?
 
-Não achei o conjunto no banco de produtos. Disse isso e em quais fontes procurei, sem afirmar que ele não existe, e perguntei à pessoa que opera a sessão. Ela confirmou que o conjunto existe e que o preço é a soma: R$ 300 mais R$ 350, R$ 650, com o valor a prazo ainda por definir.
+Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` e achei, ligado às duas peças e sem campo de preço. Disse isso, recomendei o campo e parti da soma dos preços: R$ 300 mais R$ 350, R$ 650, com a confirmação da pessoa e o valor a prazo por definir pelas regras de formato.
 
 ## Casos-limite
 
 - O preço de etiqueta sai do à vista: a justificativa e a linha do histórico levam o cálculo da taxa. Sem `Fonte das taxas de recebimento`, pergunte onde estão.
-- Um conjunto vendido junto não tem registro: não diga que ele não existe. Pergunte à pessoa que opera a sessão e parta da soma dos preços dos produtos.
+- Um conjunto vendido junto é um look: procure-o em `Banco de looks` antes de dizer que não existe, e não cadastre produto novo para ele. Sem achar, pergunte à pessoa que opera a sessão e parta da soma dos preços dos produtos.
 - Nenhuma fonte chega até a mudança: diga qual consultou, até onde cada uma chega, e pergunte só o que ficou antes.
 - O produto não tem linha no histórico: acrescente a carga inicial antes da mudança.
 - Variantes que diferem só pelo tamanho com preços diferentes: é divergência de cadastro. Mostre e pergunte qual vale.
@@ -278,7 +282,7 @@ Não achei o conjunto no banco de produtos. Disse isso e em quais fontes procure
 
 ## Pegadinhas
 
-- Um produto que a busca não acha parece um produto que não existe. A busca só diz que não achou: o conjunto e o produto novo podem ainda não ter registro.
+- Um produto que a busca não acha parece um produto que não existe. O conjunto não é produto, é look: procure-o em `Banco de looks`, e só então diga que a busca não achou.
 - O nome do produto parece o grupo inteiro. Quem define o grupo é o estoque do local.
 - O preço dito no local parece valer para todos os produtos daquele tipo. Vale só para os que estavam lá e ainda tinham estoque.
 - A sugestão de preço por IA da loja parece não deixar rastro. O histórico de publicações do app guarda produto, preços, data, hora e tipo, e só se vê no painel.
