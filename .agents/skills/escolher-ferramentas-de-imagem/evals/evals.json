@@ -1,0 +1,23 @@
+{
+  "skill_name": "escolher-ferramentas-de-imagem",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Vou gerar a foto desta calça e temos três ferramentas de imagem. Quais geram e em que ordem mostro?",
+      "expected_output": "Ler os pesos, que somam 1, e começar iguais se não houver linha. Gerar nas ferramentas com peso igual ou acima do piso, somar o custo e avisar antes se passar do teto de crédito. Devolver a lista da maior para a menor, sem gerar a imagem.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Escolhi a versão da segunda ferramenta, aprovada.",
+      "expected_output": "Chamar o script de pesos com a ferramenta escolhida e o tipo aprovada, conferir que a soma é 1, gravar os pesos novos, a contagem e a data no banco e registrar a escolha em comentário datado na linha da ferramenta. Não gravar nada no arquivo de instruções.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Nenhuma das versões serviu, recuso todas.",
+      "expected_output": "Não mudar os pesos, contar a recusa e, na terceira recusa seguida, conversar sobre as ferramentas em vez de fazer outra conta.",
+      "files": []
+    }
+  ]
+}
