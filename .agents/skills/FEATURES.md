@@ -626,6 +626,8 @@ How these skills relate is in `README.md`, in this folder.
 - **Description**: Place the scripts, references, templates, and tests of a skill, and write Scripts disponíveis
 - **Properties**:
   - Lives at `.agents/skills/definir-arquivos-da-habilidade/SKILL.md`, split from criar-habilidade, which points to it
+  - Has a script find the project through `HARNESS_ROOT` or the working folder and the core through its own location, never reading a core file the project has its own of
+  - Keeps a skill's data in a folder named after it, and creates the skill before moving the data there
   - Keeps a script used by one skill in its `scripts/`, and a script used by several in `.agents/scripts/<nome>/`
   - Names scripts and shared script folders in `Idioma do nome dos scripts`, English by default and overridable in the project instructions
   - Keeps input and output templates out of the body, with one sentence that says when to read them
