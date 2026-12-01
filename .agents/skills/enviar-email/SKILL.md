@@ -3,7 +3,7 @@ name: enviar-email
 description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo do Notion e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - conversar-no-whatsapp
     - definir-pessoa
@@ -101,8 +101,9 @@ Cada assunto vira um item de uma lista numerada, com o pedido dele, e o texto an
 Quando o assunto é uma viagem, diga a ida e a volta, com os dias.
 Assim a organização sabe o período inteiro e, se for o caso, cota a extensão do serviço.
 
-Uma data limite ou um prazo vira urgência, e não limite.
-Escreva "preciso do serviço ativo o quanto antes, de preferência antes de sábado", e não "preciso do serviço ativo até sábado", que parece dizer que a necessidade acaba no sábado.
+Uma data limite ou um prazo vira urgência, e não limite, e vira pedido: nunca uma ordem à organização.
+Escreva "você consegue ativar o serviço o quanto antes, de preferência antes de sábado, por favor?", e não "preciso do serviço ativo até sábado", que parece dizer que a necessidade acaba no sábado, nem "me responda assim que puder", que soa como ordem.
+Quando a pessoa precisa da resposta num prazo, pergunte até quando a organização consegue responder, com "por favor".
 O `definir-vocabulario` guarda cada correção dessas.
 
 ### Passo 6
@@ -122,6 +123,8 @@ O link da primeira vez sobe na conversa e a pessoa não o acha na hora de dar o 
 Rotule a conversa assim que criar o rascunho, por `rotular-item`, com o estado de ação esperada e o contexto: o rótulo da conversa vale para a mensagem que a pessoa enviar depois, mesmo pelo Gmail, quando você não está presente. Depois do envio, leia a conversa para confirmar que saiu e confira os rótulos, como `organizar-emails` manda.
 
 O envio direto, sem rascunho, não dispensa o rótulo: a conversa do e-mail novo nasce no envio, então rotule-a no mesmo turno, logo depois de ler que saiu, antes de registrar a troca em qualquer outro lugar.
+
+A hora do envio que a resposta diz é a da mensagem enviada, lida na conversa, no fuso da pessoa. Nunca escreva uma hora aproximada nem uma letra no lugar do número.
 
 Uma mensagem que espera resposta entra no acompanhamento no mesmo turno, sem perguntar, por `acompanhar-retornos-pendentes`.
 Não crie rotina: etiquete a conversa como aguardando retorno e acrescente uma linha ao registro das pendências, com a sessão que espera.
@@ -169,6 +172,22 @@ Se você rotular só depois do envio e a pessoa enviar o rascunho pelo Gmail, a 
 2. Aplique o estado de ação esperada e o contexto, e crie o rótulo que faltar.
 3. Depois do envio, leia a conversa e confira os rótulos.
 4. Sem rascunho, porque o envio foi direto, rotule a conversa nova logo depois do envio, no mesmo turno.
+
+### Prazo escrito como ordem
+
+Se você escrever o prazo da pessoa como "preciso da resposta hoje, então me responda assim que puder", a organização lê uma ordem e o pedido soa arrogante.
+
+1. Peça o prazo como pergunta, com "por favor", como o Passo 5 manda.
+2. Pergunte até quando a organização consegue responder.
+3. Não diga o que a organização deve fazer sem o pedido gentil.
+
+### Hora do envio aproximada
+
+Se você disser que o e-mail saiu "às 15h5x", a pessoa não fica sabendo a hora e precisa conferir sozinha.
+
+1. Leia a hora da mensagem enviada na conversa.
+2. Escreva-a no fuso da pessoa.
+3. Sem a leitura, diga que não conferiu a hora.
 
 ### Pedido de envio sem o link do rascunho
 
