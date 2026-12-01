@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.122.0](https://github.com/jimmyandrade/harness/compare/v1.121.0...v1.122.0) (2026-12-01)
+
+
+### Features
+
+* **skills:** add escolher-ferramentas-de-imagem and use it in tratar-foto-de-moda ([#1652](https://github.com/jimmyandrade/harness/issues/1652)) ([c2ad1a1](https://github.com/jimmyandrade/harness/commit/c2ad1a1f82967ab51ffc2da9dfe67e2946d24768)), closes [#1651](https://github.com/jimmyandrade/harness/issues/1651)
+
 ## [1.121.0](https://github.com/jimmyandrade/harness/compare/v1.120.4...v1.121.0) (2026-11-30)
 
 
