@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.45.0"
+  version: "0.45.1"
   models:
     - descricao-do-pr
   related:
@@ -148,7 +148,8 @@ Mande o link na resposta.
 
 ### Passo 7
 
-Depois de abrir, leia o status do PR pelas ferramentas de PR do app e vincule o PR se ele não aparecer. Não fique consultando o CI em loop.
+Depois de abrir, leia o status do PR pelas ferramentas de PR do app e vincule o PR se ele não aparecer.
+Com o CI rodando, espere o fim em segundo plano, sem consultar em loop, e leia o log do check que falhar antes de responder.
 
 Depois de ligar o PR, renomeie a sessão de conversa com a IA, o nome da conversa na lista do app, para `[CHAVE] título do PR`, com a chave do card e o título do PR como estão (`[ABC-123] fix(login): accept an uppercase email`).
 O título do PR e o da issue não mudam, só o da conversa.
@@ -164,7 +165,7 @@ Com pedido de merge, siga `mesclar-pull-request` para o PR aberto. Sem pedido, e
 
 ### Passo 9
 
-Na resposta final, abra com o link do PR, `[#123](url)`, e depois informe o nome da branch, se ela está no GitHub e o hash de cada commit, e diga o estado de cada etapa: commit, push, PR, quem foi atribuído, o rótulo e o CI.
+Na resposta final, abra com o link do PR, `[#123](url)`, e depois informe o nome da branch, se ela está no GitHub e o hash de cada commit, e diga o estado de cada etapa: commit, push, PR, quem foi atribuído, o rótulo e o resultado do CI.
 Cada PR citado, inclusive na pergunta sobre quem mescla, vai como link, como manda `escrever-link`.
 Com `Criar pull request ao terminar` em `rascunho`, o padrão, a branch está no GitHub, o pull request está aberto em rascunho e a resposta leva o link.
 Com `sim`, o pull request está aberto pronto e a resposta leva o link.
@@ -276,7 +277,6 @@ O pedido autoriza push e merge. O push espera o hook de pre-push. Com o PR abert
 - Não existe `timeout` no macOS. Use o timeout da ferramenta ou rode em segundo plano.
 - Um hook de pre-push pode rodar também no push que só apaga uma branch remota.
 - Um Markdown parece documentação. Correção de erro em Markdown é `fix`, com o rótulo de bug.
-- Conferir a cada commit parece necessário. A conferência é uma vez, depois do push.
 - As respostas, a issue e as instruções em português parecem pedir o título do PR em português. O título segue `Idioma do PR`, lido nos parâmetros.
 - "Sessão" parece o PR ou a issue. É a conversa com a IA no app, e só o nome dela muda. O título do PR e o da issue ficam como estão.
 
