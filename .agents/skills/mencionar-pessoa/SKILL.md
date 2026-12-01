@@ -1,10 +1,10 @@
 ---
 name: mencionar-pessoa
-description: Use essa habilidade sempre que for citar uma pessoa num texto publicado no Slack, GitHub, Jira ou Confluence, mesmo sem dizer menção. NÃO use para cadastrar a pessoa nem para escrever o texto no tom da marca.
+description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, num texto publicado no Slack, GitHub, Jira ou Confluence, ou em resposta, comentário, rascunho ou pergunta, mesmo sem dizer menção. NÃO use para cadastrar a pessoa nem para escrever o texto no tom da marca.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -49,9 +49,15 @@ flowchart LR
 - A menção notifica a pessoa.
 - Acrescentar menções a um texto já publicado há tempo pede o sim de quem escreve.
 
-Fora da menção, o texto se refere à pessoa pelo pronome registrado nela. Sem pronome registrado, escreva sem pronome, com o nome, o login ou uma frase neutra, como "na revisão". Nunca deduza o pronome do nome, do apelido, do login nem da foto.
-
 ### Passo 2
+
+Em qualquer texto sobre uma pessoa, na resposta, no comentário, no rascunho, na pergunta ou no botão, leia os pronomes no registro dela antes de escrever, como `definir-pessoa` grava, e use esses pronomes e o artigo dela, com as contrações: "ao" e "do" para ele/dele/o, "à" e "da" para ela/dela/a.
+
+Confira o artigo cada vez que o nome aparece, e não o repita de uma frase ou de uma mensagem anterior sem conferir.
+
+Sem pronome registrado, escreva sem artigo nem adjetivo de gênero marcado, com o nome, o login ou uma frase neutra, como "na revisão". Nunca deduza o pronome do nome, do apelido, do login nem da foto.
+
+### Passo 3
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -66,13 +72,14 @@ Se você escrever o nome de quem participou ou de quem responde por uma ação s
 3. Sem o ID, procure pelo e-mail.
 4. Sem resultado único, pergunte.
 
-### Pronome deduzido do nome
+### Pronome ou artigo errado
 
-Se você escolher o pronome pelo nome, pelo apelido ou pelo login, o texto pode errar o gênero da pessoa num lugar público.
+Se você escolher o pronome pelo nome, pelo apelido ou pelo login, ou copiar o artigo de uma frase anterior, o texto erra o gênero da pessoa, num lugar público ou na resposta a quem a conhece.
 
 1. Leia o pronome no registro, como `definir-pessoa` grava.
-2. Sem pronome registrado, escreva sem pronome.
-3. Ao ser corrigido, ache cada texto publicado com o pronome errado, corrija-o e diga onde.
+2. Confira o artigo e a contração em cada vez que o nome aparece, também na pergunta e no botão.
+3. Sem pronome registrado, escreva sem pronome nem artigo de gênero.
+4. Ao ser corrigido, ache cada texto com o erro, corrija-o e diga onde.
 
 ## Exemplos de entrada e saída
 
@@ -82,7 +89,13 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Achei o login no registro da pessoa e escrevi `@login`. Conferi pelo assunto do pull request quem era e não escolhi o primeiro resultado da busca.
 
+### pergunte se envio a mensagem ao Pedro
+
+Li no registro que os pronomes do Pedro são ele/dele/o e escrevi "Envio ao Pedro agora?", com "ao" também no botão. Na frase seguinte, "o texto dele", sem copiar o artigo da pergunta anterior.
+
 ## Casos-limite
+
+- O texto cita a pessoa mais de uma vez: confira o artigo em cada citação, na pergunta e nos botões também.
 
 - O texto já foi publicado há tempo: acrescentar a menção pede o sim de quem escreve.
 - A plataforma não tem o ID no registro e há dois registros de nome parecido: pergunte.
@@ -92,6 +105,7 @@ Achei o login no registro da pessoa e escrevi `@login`. Conferi pelo assunto do 
 - O markdown não gera menção no Confluence: o texto sai com o nome puro e ninguém é notificado. Use HTML.
 - Uma menção parece só um jeito de escrever o nome. Ela notifica a pessoa.
 - Um nome ou um apelido parece dizer o pronome da pessoa. Só o registro diz.
+- O artigo da frase anterior parece servir à seguinte. Cada vez que o nome aparece, confira o artigo no registro.
 
 ## Scripts disponíveis
 
