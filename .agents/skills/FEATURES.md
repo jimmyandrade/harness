@@ -643,6 +643,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides
   - Keeps each subject in one document, and keeps no list of files and folders in any document: an agent lists them from the command line for the current state
+  - The skill check fails on a versioned Markdown document that keeps a file tree drawn with box-drawing branches
   - Keeps `ARCHITECTURE.md` to components, boundaries, and how they talk, with no folder structure section, updated in the same change
   - Keeps one hand-written entry per skill in the skills `FEATURES.md`
   - Keeps `INSTALL.md` as the index of one runbook per tool, each step with a command and a check, copying configuration from `examples/` and with no number in a step title
