@@ -365,6 +365,8 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/criar-habilidade/SKILL.md`
   - Treats the skill as a living document and repeats while feedback asks for it
+  - Brings a skill from a business harness to the core one at a time, after an audit that removes every company, business rule, workspace, and database name, keeping the name, the version, and `metadata.aliases`, and only when one text serves both businesses
+  - Says "instruções do projeto" in the skill text, never a file, path, workspace, or page
   - Sends undertriggering and overtriggering to descrever-habilidade-ou-schema, and inconsistent results, failed calls, and corrections to evoluir-habilidade
   - Keeps the skill test as Portuguese Gherkin in features/
   - Reads the skill-md output model for the shape of SKILL.md, and follows descrever-habilidade-ou-schema for the name and evoluir-habilidade for the version

@@ -3,7 +3,7 @@ name: criar-habilidade
 description: Cria, adiciona e escreve skills a partir de uma tarefa real. Usada quando a pessoa quer uma skill nova, mesmo sem dizer skill. NÃO serve para editar código, escrever página que não seja skill, otimizar só a descrição nem gravar a skill no Notion.
 metadata:
   author: jimmyandrade
-  version: "3.24.1"
+  version: "3.25.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -45,6 +45,9 @@ Extraia e insira na skill as etapas que funcionaram, na sequência que levou ao 
 
 Siga `Cópia de trabalho` antes de escrever a skill no repositório de origem.
 
+Uma skill passa de um harness de negócio para o core uma de cada vez, depois de uma auditoria. A auditoria remove todo nome de empresa, regra de negócio e nome de espaço de trabalho ou de banco, e leva para as instruções do projeto o que ainda muda de um negócio para outro. Mantenha o nome, a versão e `metadata.aliases`, para a página no Notion de cada negócio manter o histórico.
+Não traga uma skill para o core porque dois negócios têm skills parecidas. Traga quando um texto só servir para os dois.
+
 ### Passo 2
 
 Sintetize a skill a partir de material específico do projeto. Não use artigo genérico de melhores práticas.
@@ -58,6 +61,7 @@ Leia o modelo de saída `skill-md` quando for gerar a saída.
 O nome e a descrição seguem `descrever-habilidade-ou-schema`, e a versão segue `evoluir-habilidade`.
 Pastas, scripts, referências, modelos e `Scripts disponíveis` seguem `definir-arquivos-da-habilidade`.
 O comando não entra no passo.
+O texto diz "instruções do projeto" e não cita arquivo, caminho, espaço de trabalho nem página.
 
 Antes de escrever, leia as skills do mesmo assunto, as instruções do projeto e, ao atualizar, a skill inteira. Uma frase nova não contradiz outra já escrita: quando a regra muda, reescreva a que existe.
 
