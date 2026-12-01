@@ -3,14 +3,16 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - criar-commit
     - criar-pull-request
+    - definir-issue-do-github
     - escrever-teste
     - evoluir-habilidade
     - levantar-ambiente-do-repositorio
     - preparar-tarefa-do-pull-request
+    - procurar-tarefa
 ---
 
 # Escrever código
@@ -37,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Siga `Cópia de trabalho` antes de escrever. Com `worktree`, o ideal, crie um git worktree novo desta tarefa. Só use `workspace`, uma cópia independente do repositório, exclusiva desta tarefa e com a raiz de trabalho nela, quando o `worktree` não funcionar e escrever no clone não for seguro. Não use o clone aberto da pessoa nem uma cópia que outra tarefa já ocupa. Não apague a cópia no fim: o trabalho continua nela. Com valor vazio, escreva onde a pessoa já está.
+
+Se a demanda é uma issue ou uma tarefa, leia antes os detalhes dela com `procurar-tarefa`.
 
 Chame `levantar-ambiente-do-repositorio` para achar a convenção de código e as habilidades do repositório, nas instruções do projeto e nas habilidades do próprio repositório. Ela vale mais que qualquer preferência desta habilidade. Diga à pessoa quando uma preferência dela contraria o repositório e siga o repositório. Se a demanda é uma issue do rastreador, siga `preparar-tarefa-do-pull-request` para conferir se a descrição está no modelo do tipo antes de escrever. Não escreva código enquanto a descrição estiver fora do modelo. Antes de escrever o código, siga `escrever-teste`: com TDD, o padrão dela, o teste que falha vem primeiro, e o código é o que o faz passar.
 
@@ -73,6 +77,9 @@ Antes de criar um componente, siga `Antes de criar um componente`: leia o desenh
 ### Passo 6
 
 Rode o teste da mudança e confirme que ele passa. Para o commit e o pull request, siga `criar-commit` e `criar-pull-request`. O pedido de implementar só está pronto quando a resposta tem o link do pull request. Com `Criar pull request ao terminar` em `rascunho`, esse pull request é um rascunho. Uma resposta que só diz que o código está pronto, sem o link, não encerra o pedido. Depois do push, uma vez, o título e a descrição têm de continuar contando o que o código faz. Não confira a cada commit.
+
+Execute até o fim cada habilidade dessa sequência, de `procurar-tarefa` a `criar-pull-request`: ler o arquivo começa a habilidade e não a encerra.
+Toda issue sai por `definir-issue-do-github` e todo pull request por `criar-pull-request`, também os que outra habilidade manda abrir. Nunca abra pelo comando direto: ele repete a issue e deixa o pull request sem rótulo, sem rascunho e sem pessoa atribuída.
 
 ### Passo 7
 
