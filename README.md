@@ -10,7 +10,7 @@ This repository is the core layer. A business keeps its own harness repository w
 
 A skill starts in a business harness. It moves here once it carries no company name, no business rule, and no workspace or database name.
 
-The map of files and components is `ARCHITECTURE.md`. Setup is in `INSTALL.md`. Tools are in `FEATURES.md`. Skills are in `.agents/skills/FEATURES.md`.
+The map of components and boundaries is `ARCHITECTURE.md`, and the list of files comes from the command line. Setup is in `INSTALL.md`. Tools are in `FEATURES.md`. Skills are in `.agents/skills/FEATURES.md`.
 
 ## Vocabulary
 

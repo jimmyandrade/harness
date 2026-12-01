@@ -4,72 +4,13 @@ locale: en
 
 # Architecture Overview
 
-This document is the map of this repository: which files exist, what each part does, and how the parts talk to each other. It is written for agents and people who need to find their way before changing anything. Other documents link here instead of repeating the layout. Update it when a directory, a component, or a boundary changes, not when a skill is added.
+This document describes the components of this repository, what each one does, and how they talk to each other. It is written for agents and people who need to find their way before changing anything. Other documents link here instead of repeating it. Update it when a component or a boundary changes, not when a file, a folder, or a skill is added.
+
+No document keeps the list of files and folders, because it changes with every change. List it from the command line for the current state, such as `git ls-files` for the versioned files or `ls -R <folder>` for a folder.
 
 This repository is the core harness. A business harness is a separate, private repository that uses it, as decided in `docs/adr/0005-split-the-core-from-business-harnesses.md`.
 
-## 1. Project Structure
-
-```text
-harness/
-├── .agents/
-│   ├── assets/templates/           # Models that skills cite by name when they write a file, published to Notion when the project maps them
-│   ├── mappings/                   # Templates of the Notion mappings a business harness copies, for skills and for models
-│   ├── schemas/                    # JSON Schema of a skill page, of a model page, and of a person record
-│   ├── scripts/
-│   │   ├── check-skill/            # Skill checker (Python), run by Lefthook and the check-skill action
-│   │   ├── check-models/           # Checks the frontmatter and the sections of each model in assets/templates, run by check-skill
-│   │   ├── core-pins/              # Checks that every pin of the core in a project names the same tag, run by check-skill
-│   │   ├── plugin-manifests/       # Checks that the Cursor manifest and the Codex-readable marketplace agree with .claude-plugin/, run by check-skill
-│   │   ├── reinstall-dependencies/ # Reinstalls the dependencies when the lockfile changed, run by Lefthook after a checkout or a merge
-│   │   ├── project-parameters/     # Reads and validates the parameters in the AGENTS.md frontmatter, for every script
-│   │   ├── skill-graph/            # Writes .agents/skills/README.md, the Mermaid graph of skills
-│   │   ├── weekday/                # Prints the weekday of a date in Portuguese, so no skill works it out in its head
-│   │   ├── skill-folder-icon/      # macOS folder icon for each skill, run by Lefthook in the checker's virtual environment
-│   │   └── sync-notion-pages/      # Notion sync (TypeScript), run by the sync-notion-pages action: one module per page kind, on shared modules
-│   └── skills/                     # Shared skills, one <name>/SKILL.md each
-│       ├── FEATURES.md             # One entry per skill, written by hand
-│       └── README.md               # Generated skill graph; do not edit
-├── .claude-plugin/                 # Plugin core and the harness marketplace, read by Claude Code and Codex
-├── .cursor-plugin/                 # Cursor manifest of the core plugin, kept equal to .claude-plugin/plugin.json
-├── .github/
-│   ├── actions/                    # Composite actions called by business harnesses
-│   │   ├── check-branch-name/
-│   │   ├── check-duplicate-pull-request/
-│   │   ├── check-skill/
-│   │   └── sync-notion-pages/
-│   ├── scripts/                    # Scripts the workflows of this repository call
-│   └── workflows/                  # CI and Release Please for this repository
-├── docs/
-│   ├── adr/                        # Architecture decisions
-│   └── runbooks/                   # Setup steps, one runbook per tool
-│       └── images/                 # Screenshots of the runbooks, one folder per runbook, with no personal data
-├── examples/                       # Files the runbooks copy into a project, pinned as vX.Y.Z
-├── plugins/                        # Plugins by area, each with skills/<name>/SKILL.md; the skill checker reads them like .agents/skills/ (issue 1212, under issue 884)
-├── vocabulary/                     # Vocabulary engine: API, CLI, and MCP server of the glossary
-│   ├── api/
-│   │   ├── cli.ts                  # Reads and writes glossary terms from the command line
-│   │   ├── mcp/                    # MCP server and launch.sh, which the core plugin runs
-│   │   ├── routes/                 # One HTTP endpoint per directory
-│   │   └── shared/                 # Glossary access, Zod schemas, HTTP server, and test helpers
-│   ├── dist/                       # JavaScript compiled from api/ on install, not committed
-│   ├── docs/
-│   │   ├── adr/                    # Decisions of the engine, numbered apart from docs/adr
-│   │   └── runbooks/               # MCP hosts and glossary migration
-│   ├── examples/mcp.json           # Server list a project copies
-│   ├── schemas/                    # JSON Schema of each glossary file format, one file per version
-│   ├── tsconfig.build.json         # Compiles api/ to dist/
-│   └── types.ts                    # Type declarations business harnesses import
-├── default.json                    # Renovate preset extended by business harnesses
-├── lefthook.yml                    # Pre-commit checker for this repository
-├── AGENTS.md                       # Rules for agents working here
-├── ARCHITECTURE.md                 # This map
-├── CONTRIBUTING.md                 # Commits, CI, actions, releases
-├── FEATURES.md                     # Tools a person or a repository uses directly
-├── INSTALL.md                      # Index of the runbooks
-├── SECURITY.md                     # Supported runtimes, secrets, reporting
-└── TROUBLESHOOTING.md              # Failure diagnosis
-```
+## 1. Repositories
 
 A business harness is a repository of its own, with the same `.agents/` layout holding its own skills, data source schemas and mappings, glossary, and output styles, and `node_modules/harness` holding a pinned release of this repository, which gives it the checker, the Notion sync, and the shared skills. The vocabulary engine is in `vocabulary/` in this repository, as ADR 0018 decides, and a business harness reads it from `node_modules/harness/vocabulary`. The vocabulary module also exports the MCP server itself, `createVocabularyServer` (`harness/vocabulary/mcp`, from `vocabulary/api/mcp/index.ts`), which builds the low-level `Server` of `@modelcontextprotocol/sdk` for a glossary, as ADR 0024 decides, so any SDK transport serves it, a reusable MCP server HTTP utilities library (`vocabulary/api/shared/mcp-http.ts`) and type declarations (`vocabulary/types.ts`), so a business harness that serves the vocabulary over HTTP imports them typed instead of loading compiled files by path. The protocol types and the HTTP transport come from `@modelcontextprotocol/sdk`. The library keeps the CORS header fields, the write-tool gate, and the bearer token check, and `createVocabularyHttpHandler` serves the vocabulary server over the SDK's Streamable HTTP transport with them, as `vocabulary/docs/runbooks/mcp-hosts.md` shows. `Forma do harness` chooses a business harness repository, an install inside a repository that already exists, or both, with the other repositories installing that business harness and the core. A repository whose install is `global` uses the plugin already installed in the tool and receives no dependency, skills link, or plugin files of its own. None of these choices decides where the glossary lives. `INSTALL.md` has the table.
 

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Run the skill checker for the project in HARNESS_ROOT, or in the working directory,
 # then check that .agents/skills/README.md matches the skill graph, that the plugin manifests agree,
-# that every pin of the core names the same tag, and that every model in .agents/assets/templates is valid.
+# that every pin of the core names the same tag, that every model in .agents/assets/templates is valid,
+# and that no versioned Markdown document keeps a file tree.
 # The virtual environment lives in this harness, so a project does not need its own.
 set -eu
 CORE="$(CDPATH= cd -- "$(dirname "$0")/../../.." && pwd)"
@@ -10,6 +11,7 @@ GRAPH="$CORE/.agents/scripts/skill-graph/skill-graph.py"
 MANIFESTS="$CORE/.agents/scripts/plugin-manifests/plugin-manifests.py"
 PINS="$CORE/.agents/scripts/core-pins/core-pins.py"
 MODELS="$CORE/.agents/scripts/check-models/check-models.py"
+FILE_TREE="$CORE/.agents/scripts/check-file-tree/check-file-tree.py"
 VENV="${HARNESS_VENV:-$CORE/.venv}"
 if [ -n "${HARNESS_ROOT:-}" ]; then
   cd "$HARNESS_ROOT"
@@ -47,4 +49,5 @@ fi
 "$VENV/bin/python" "$MANIFESTS" || status=1
 "$VENV/bin/python" "$PINS" || status=1
 "$VENV/bin/python" "$MODELS" || status=1
+"$VENV/bin/python" "$FILE_TREE" || status=1
 exit "$status"

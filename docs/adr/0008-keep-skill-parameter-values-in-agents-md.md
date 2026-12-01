@@ -71,7 +71,7 @@ Claude Code, Cursor, Copilot, and, after the sync, the Notion agent read the sam
 
 `AGENTS.md` loads in every session, so each value costs context in every task. The checker now reports that cost the same way it reports a skill. A skill that would need most columns of a schema as parameters stays in its business harness.
 
-A project whose `AGENTS.md` is over the limit moves the rest to other documents: rules for people to `CONTRIBUTING.md`, the file map to `ARCHITECTURE.md`, design rules to their own document, and procedures to skills.
+A project whose `AGENTS.md` is over the limit moves the rest to other documents: rules for people to `CONTRIBUTING.md`, the component map to `ARCHITECTURE.md`, design rules to their own document, and procedures to skills.
 
 Until the `AGENTS.md` sync exists, a core skill that reads a business data source reaches Notion with defaults only. Move such a skill to the core only after that sync works. Until then, the business keeps its own copy.
 
