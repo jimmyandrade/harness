@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -54,6 +54,8 @@ flowchart LR
 ```
 
 O caminho por API pede a conta de mensagens, o portfólio da empresa, um app Meta com as duas permissões do WhatsApp, um usuário do sistema e um token. Quem cuida da integração cria esses itens, e esta habilidade só confere que existem.
+
+Os dois caminhos atendem números diferentes. A documentação do agente por API exige um número de conta da plataforma, e não do aplicativo, e não diz que um número em coexistência, com o aplicativo e a API juntos, é elegível. Antes de propor coexistência para ter um número só, diga que a elegibilidade não está confirmada e o que ela desliga: listas de transmissão, grupos pela API e chamadas pela API. O agente do aplicativo atende o número do próprio aplicativo, e a conferência dele é no celular.
 
 ### Passo 3
 
