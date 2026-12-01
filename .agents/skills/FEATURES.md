@@ -642,7 +642,8 @@ How these skills relate is in `README.md`, in this folder.
 - **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the install index, the runbooks, and the architecture decisions
 - **Properties**:
   - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides
-  - Keeps each subject in one document, with `ARCHITECTURE.md` as the only map of folders, components, and boundaries, updated in the same change
+  - Keeps each subject in one document, and keeps no list of files and folders in any document: an agent lists them from the command line for the current state
+  - Keeps `ARCHITECTURE.md` to components, boundaries, and how they talk, with no folder structure section, updated in the same change
   - Keeps one hand-written entry per skill in the skills `FEATURES.md`
   - Keeps `INSTALL.md` as the index of one runbook per tool, each step with a command and a check, copying configuration from `examples/` and with no number in a step title
   - Keeps one architecture decision per file in `docs/adr/`, in `Idioma das decisões de arquitetura`, and only the decision that holds
@@ -1021,6 +1022,7 @@ How these skills relate is in `README.md`, in this folder.
   - Lives at `.agents/skills/definir-instrucoes-do-projeto/SKILL.md`, with the output model `agents-md` at `.agents/assets/templates/agents-md.md`, cited by name
   - Measures the instructions with the skill checker before and after, against the skill body limits
   - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
+  - Sends no list of files and folders to any document, since the command line lists them
   - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for anywhere, Notion only, and coding tools only
   - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
   - Creates each destination before removing the passage, then updates the references to the old location
