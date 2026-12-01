@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.1.6"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -84,6 +84,8 @@ Teste conversando com a IA como um cliente faria, com perguntas que a política 
 Ampliar o público é decisão da pessoa. Mostre os testes, as respostas revisadas e o custo, e peça o sim por `formalizar-decisao`. Com o sim, amplie um degrau por vez, do público de teste a conversas de anúncios, a clientes que não são contatos e, por fim, a todas as novas conversas, e registre cada degrau.
 
 Uma conversa já em andamento só recebe respostas da IA depois de dias sem mensagem, e a pessoa pode reiniciá-las nela. Diga isso antes de a pessoa estranhar o silêncio.
+
+O idioma da IA segue o número, e um número de outro país faz a IA responder no idioma dele. A conversa também mostra o aviso de que a IA da Meta recebe as mensagens e pode usá-las para melhorar a própria qualidade. Diga os dois à pessoa antes de ampliar o público, e registre o que ela decidiu.
 
 ### Passo 7
 
@@ -176,7 +178,7 @@ A habilidade pediu o sim para pausar a IA, pausou no menor alcance, confirmou na
 - A documentação oficial não traz log nem histórico das respostas da IA, e os valores da cobrança ficam em outra página. A auditoria e o custo são conferidos à parte.
 - No caminho por API, a configuração antes do onboarding do agente devolve que o agente não foi encontrado. O cabeçalho de versão dos endpoints do agente é a 2.0.0, e sem ele vale a antiga.
 - O clique em continuar na página de boas-vindas pode abrir um pop-up de outra janela, como a instalação do app na loja virtual, e o botão fica em "Configurando…" até a pessoa responder. Recarregar a página volta à tela inicial e não prova que o aceite falhou.
-- A visão geral do Gerenciador do WhatsApp pode mostrar "IA ativa" numa conta enquanto a aba do agente diz que ele está desativado. O estado do agente se lê na aba do agente, em "Status do agente", e a etiqueta da visão geral não prova que ele responde.
+- A visão geral do Gerenciador do WhatsApp pode mostrar "IA ativa" numa conta enquanto a aba do agente diz que ele está desativado para outro número, e a IA ativa responde de verdade. Mande uma mensagem de teste a cada número e nome de usuário da empresa e leia a resposta antes de dizer que a IA está desligada.
 - O link da página de boas-vindas e a tela de cobrança podem trazer o ID de contas diferentes, e o Gerenciador mostra mais de uma conta de mensagens, como uma de teste com número de teste. Confira qual número é o da empresa antes de ligar o agente.
 - O WhatsApp Web da conta comercial não mostra o agente de IA: a tela de ferramentas comerciais e as configurações dele não têm esse item, e a sessão dona do WhatsApp Web, por `usar-whatsapp-web`, só prova a ausência ali, não na conta. A elegibilidade se confere no celular.
 - O público da IA não sobrepõe o roteamento por ponto de entrada nem o controle da conversa.
