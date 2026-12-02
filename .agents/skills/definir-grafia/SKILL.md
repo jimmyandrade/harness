@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet. A busca semântica nas listas usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   aliases:
     - procurar-grafia
   related:
@@ -86,9 +86,19 @@ O produto fica na lista de produtos, e a lista de variantes e a de unidades de e
 
 Busque o nome dito e as variações dele nas três listas, por consulta direta e por busca semântica: a página do produto, as variantes e as unidades de estoque. Siga `identificar-duplicata` para ligar a unidade ou a variante à página do produto. Quando o nome dito não bate com o título, mostre à pessoa os nomes achados, cada um com a lista onde está, e pergunte qual é o canônico. Não escreva o texto antes da resposta. Se mais de um produto casa com o nome, liste cada um e pergunte qual é.
 
-Com o sim da pessoa, o texto ao terceiro usa o nome canônico. Só então proponha mudar o título do produto para o nome canônico e guardar o título anterior nas variações de nome, e só grave com o sim. Se nenhuma lista tem o nome, diga isso e pergunte antes de escrever. Não conclua que o produto não existe só porque nenhuma página tem o título dito.
+Com o sim da pessoa, o texto ao terceiro usa o nome canônico, com as maiúsculas e minúsculas do cadastro, letra por letra. Só então proponha mudar o título do produto para o nome canônico e guardar o título anterior nas variações de nome, e só grave com o sim. Se nenhuma lista tem o nome, diga isso e pergunte antes de escrever. Não conclua que o produto não existe só porque nenhuma página tem o título dito.
+
+A caixa do nome canônico vale em todo texto que cita o produto, não só no que vai a um terceiro: descrição, legenda, resposta e título. A inicial maiúscula em cada palavra é a boa prática, e a maiúscula posta de propósito em outro lugar, como numa letra do meio da palavra, fica onde o cadastro a tem. Um canal que normaliza a caixa, como o catálogo de uma maquininha, não muda o nome canônico: o texto de origem segue o cadastro.
 
 ## Problemas comuns
+
+### Nome de produto na caixa errada
+
+Se você escrever o nome do produto em minúsculas, ou com a inicial maiúscula só na primeira palavra, o texto cita um nome que o cadastro não tem, e a pessoa corrige palavra por palavra.
+
+1. Leia o título canônico do cadastro e copie a caixa dele, letra por letra.
+2. Maiúscula posta de propósito no meio da palavra fica onde está.
+3. Título do cadastro fora da boa prática, como todo em minúsculas: pergunte se o canônico muda, como o Passo 6 manda.
 
 ### Grafia inventada
 
@@ -187,6 +197,7 @@ Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que 
 - Nada nessa lista e não há print de pessoa ou de perfil: diga que não está. Não crie.
 - O print mostra pessoa ou perfil ausente: siga `definir-pessoa` e `definir-perfil-social` para o que falta. Não crie outro se já existe.
 - O produto vem de uma frase da equipe e vai a um terceiro, e o nome não bate com o título: siga o Passo 6. O cadastro pode ser o lado desatualizado.
+- O texto cita um produto pelo nome, como numa descrição: use a caixa do cadastro. Maiúscula posta de propósito no meio da palavra fica.
 - A pergunta é o e-mail, a inscrição ou a tarefa: devolva as formas de busca e a forma da frase. A busca não fica só na forma da frase.
 - O nome chegou no título de um evento ou no comando de uma despesa: devolva a forma canônica e o registro à habilidade de origem. Não grave a operação.
 
@@ -201,6 +212,7 @@ Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que 
 - Nome civil vazio não se completa com o e-mail.
 - Grafia de empresa não mora na lista de pessoas. Mora na lista de empresas, nas variações de grafia dela.
 - A forma escrita no pedido, inclusive por ditado, pode ser erro de transcrição. A forma canônica sai do cadastro confirmado, não da semelhança sonora.
+- O nome do produto em minúsculas parece escolha de estilo. A boa prática é a inicial maiúscula, e a exceção é a maiúscula posta de propósito no cadastro, não a que o texto escolhe.
 - O título do produto no cadastro parece o nome certo. Pode ser a grafia antiga, com o nome novo só nas unidades de estoque: pergunte qual é o canônico.
 - A pessoa ausente parece motivo para só corrigir a frase. O print cadastra a pessoa e o perfil que ele mostra.
 

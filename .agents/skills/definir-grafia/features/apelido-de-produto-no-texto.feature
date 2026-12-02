@@ -12,3 +12,10 @@ Funcionalidade: Nome de produto que o cadastro desatualizou
     E depois do sim o texto ao terceiro leva o nome X
     E propõe pôr Y nas variações de nome do produto
     Mas não grava o título nem a variação sem o sim da pessoa
+
+  Exemplo: Nome citado numa descrição com a caixa do cadastro
+    Dado que o título do produto no cadastro é "Corta-Vento Goiaba"
+    Quando a habilidade que escreve a descrição cita o produto
+    Então o texto leva "Corta-Vento Goiaba", com a caixa do cadastro
+    E uma maiúscula posta de propósito no meio de outro nome fica onde o cadastro a tem
+    Mas o texto não escreve o nome em minúsculas nem com a inicial maiúscula só na primeira palavra
