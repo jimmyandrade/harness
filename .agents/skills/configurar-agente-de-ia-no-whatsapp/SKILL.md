@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.7"
+  version: "0.1.8"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -79,7 +79,7 @@ O que a política manda evitar vira o tópico a evitar da IA. O que a política 
 
 Comece pelo menor público: o `Público inicial da IA`. Com `lista restrita`, cadastre só os números de teste. Com `pausada`, a IA aprende com as conversas novas sem responder.
 
-Teste conversando com a IA como um cliente faria, com perguntas que a política responde, perguntas que ela não responde e um pedido que deve ir a uma pessoa. Registre cada pergunta e a resposta no comentário da página. Uma resposta fora da política volta ao Passo 4, e o teste recomeça.
+Teste conversando com a IA como um cliente faria, com perguntas que a política responde, perguntas que ela não responde e um pedido que deve ir a uma pessoa. Comece pelo ambiente de teste da Meta, que não cobra nem fala com clientes, e repita ao vivo com a lista restrita, porque a resposta ao vivo pode diferir da do ambiente de teste, como no idioma. Registre cada pergunta e a resposta no comentário da página. Uma resposta fora da política volta ao Passo 4, e o teste recomeça.
 
 ### Passo 6
 
