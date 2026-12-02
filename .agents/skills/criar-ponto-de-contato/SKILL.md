@@ -1,6 +1,6 @@
 ---
 name: criar-ponto-de-contato
-description: Use essa habilidade sempre que for criar a página de um ponto de contato físico a partir de uma oportunidade que existe, inclusive pop-up e feira, ou corrigir o número, o ciclo, a ordem visual, o status, o início ou o espaço ocupado de um ponto já criado, ou gravar nele o que a organização combinou, como a baia, mesmo sem dizer criar. NÃO use para cadastrar a oportunidade, planejar o que falta organizar, gravar o evento na agenda, organizar a viagem, nem criar a tarefa.
+description: Use essa habilidade sempre que for criar a página de um ponto de contato físico a partir de uma oportunidade que existe, inclusive pop-up e feira, ou corrigir o número, o ciclo, a ordem visual, o status, o início ou a baia de um ponto já criado, mesmo sem dizer criar. NÃO use para cadastrar a oportunidade, planejar o que falta organizar, gravar o evento na agenda, organizar a viagem, nem criar a tarefa.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
