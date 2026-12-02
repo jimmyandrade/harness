@@ -3,7 +3,7 @@ name: dividir-mensagem
 description: Decide como o rascunho de uma mensagem sai, em mensagens curtas por ideia, numa só ou em partes numeradas pelo limite de caracteres, e devolve as mensagens na ordem do envio com a contagem de cada uma. Usada quando um texto de WhatsApp vai ser mostrado ou enviado, ou quando passa do limite. Não serve para escrever o texto, enviar a mensagem nem decidir o tom.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - rascunhar-mensagem
     - comunicar-novidade-do-produto
@@ -18,8 +18,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Dividir em mensagens curtas`: `sim` divide o rascunho em mensagens, uma por ideia. `não` não divide por ideia: o rascunho vai inteiro, até o `Limite de caracteres por mensagem`.
 "Dividir em mensagens curtas": "sim"
-# `Vários assuntos no rascunho` vale quando o rascunho tem mais de um assunto que pede resposta. `lista numerada` manda uma mensagem, dentro do `Limite de caracteres por mensagem`, com a abertura e um item numerado por assunto, para a pessoa responder pelo número. `mensagens separadas` manda uma mensagem por assunto.
-"Vários assuntos no rascunho": "lista numerada"
+# `Vários assuntos no rascunho` vale quando o rascunho tem mais de um assunto. `mensagens separadas` manda uma mensagem por assunto, na ordem do envio. `lista numerada` manda uma mensagem, dentro do `Limite de caracteres por mensagem`, com a abertura e um item numerado por assunto, para a pessoa responder pelo número.
+"Vários assuntos no rascunho": "mensagens separadas"
 # `Mensagem única para` lista os tipos de mensagem que não se dividem por ideia e vão numa mensagem, dentro do `Limite de caracteres por mensagem`, como um status de demanda para alguém do time.
 "Mensagem única para": []
 # `Comunicado numa mensagem só`: `sim` não divide o comunicado de produto por ideia, e ele vai numa mensagem dentro do `Limite de caracteres por mensagem`. `não` segue `Dividir em mensagens curtas`.
@@ -41,7 +41,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Com `Dividir em mensagens curtas` em `sim`, como as pessoas costumam escrever no WhatsApp, divida o rascunho em mensagens, uma por ideia.
 
-Dois assuntos que pedem resposta, como uma análise que se espera e uma extensão que se pede, nunca dividem o mesmo parágrafo. Eles seguem `Vários assuntos no rascunho`, e não a divisão por ideia.
+Dois assuntos, como uma análise que se espera e uma extensão que se pede, nunca dividem o mesmo parágrafo. Eles seguem `Vários assuntos no rascunho`, e não a divisão por ideia.
+
+Um aviso com o anexo, o pedido de confirmação dele e uma pergunta sobre outro tema são três assuntos. Com `mensagens separadas`, o aviso vai com o anexo numa mensagem, o pedido de confirmação noutra, e o outro tema numa terceira, nessa ordem. A saudação do período fica só na primeira.
 
 Um rascunho de um tipo listado em `Mensagem única para` não se divide por ideia: vai numa mensagem, com uma linha em branco entre as ideias, até o limite.
 
@@ -97,8 +99,8 @@ Se você mostrar o rascunho numa mensagem só, com o pedido num parágrafo do me
 Se você juntar um pedido de resposta com outro no mesmo parágrafo, a pessoa responde um e esquece o outro.
 
 1. Siga `Vários assuntos no rascunho`.
-2. Na lista numerada, abra com o contexto e dê um item por assunto.
-3. Em mensagens separadas, mande uma por assunto.
+2. Em mensagens separadas, mande uma por assunto, na ordem: o aviso com o anexo, o pedido de confirmação e depois o outro tema. Um assunto sigiloso vai só na conversa de quem pode saber dele.
+3. Na lista numerada, abra com o contexto e dê um item por assunto.
 
 ### Última mensagem que só se despede
 
@@ -122,6 +124,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### um aviso de pagamento, o comprovante e um pedido de confirmação, com despedida
 
 Dividi por ideia: o aviso numa mensagem e o pedido noutra, com a despedida no fim do pedido. Fechei com uma frase curta que convida a abrir, tirada do pedido ("Consegue confirmar hoje?"). Todas cabiam no limite. Mostrei as três numeradas, com a contagem de cada uma.
+
+### o comprovante de um pagamento, o pedido de confirmação e uma pergunta sobre tecido
+
+Eram três assuntos, então saíram três mensagens, nesta ordem: o aviso com o comprovante e a saudação, o pedido para confirmar que está tudo certo e a pergunta sobre o tecido. Nenhuma ficou como parágrafo da outra. Mostrei as três numeradas, com a contagem de cada uma.
 
 ### um texto de 900 caracteres com saudação, três parágrafos e despedida
 
