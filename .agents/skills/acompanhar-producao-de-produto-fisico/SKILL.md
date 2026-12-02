@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -14,7 +14,7 @@ metadata:
     - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Acompanhar produção de produto físico
@@ -23,7 +23,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
-Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-banco-de-dados`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
+Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-antes-de-perguntar`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
 
 ```yaml
 "Modo de aprendizado": "perguntar"
@@ -63,7 +63,7 @@ A produção fica nos registros do produto, não em tarefa. O produto fica no `B
 
 Cada unidade física é uma linha do `Banco de unidades`, ligada à variação pela `Relação da unidade com a variação`. A etiqueta fica nela.
 
-Banco sem valor: use `procurar-banco-de-dados` para cada um, dizendo para que serve. Não use a lista de outro workspace.
+Banco sem valor: use `procurar-antes-de-perguntar` para cada um, dizendo para que serve. Não use a lista de outro workspace.
 
 ```mermaid
 flowchart LR

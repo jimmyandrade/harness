@@ -664,6 +664,60 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### escrever-data
+- **Stability**: experimental
+- **Description**: Write a date and a time in any text in the person's time zone, with the weekday computed, a period with a start and an end, and a relative date resolved
+- **Properties**:
+  - Lives at `.agents/skills/escrever-data/SKILL.md`, with the date rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Reads the local date and time from the command line before saying "today" or comparing with a deadline, and turns a UTC timestamp into the `Fuso horário` before writing the day
+  - Computes every weekday with the core weekday script, never in its head or copied from an earlier message, and fixes a wrong one at once
+  - Writes a period in a table with a start and an end column
+  - Asks which date counts when "tomorrow" comes between 00h00 and 05h59, before scheduling, sending, or saving
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### responder-a-pessoa
+- **Stability**: experimental
+- **Description**: Answer the person in the conversation with the AI, opening with the result of an action, saying what a yes authorizes, and citing each pending item by name
+- **Properties**:
+  - Lives at `.agents/skills/responder-a-pessoa/SKILL.md`, with the answer rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Answers in `Idioma das respostas`, speaking to the person, with the result of an action in the first sentence and the next step at the end
+  - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
+  - Answers "I did not understand" with who does what and the next step only
+  - Cites a pending item by its exact name, never by position or "above", and checks that it is still pending
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### contornar-falha-de-ferramenta
+- **Stability**: experimental
+- **Description**: Try the other means of a session, in the configured order, when a tool or a connector fails, is missing, or the task depends on the browser, before asking the person
+- **Properties**:
+  - Lives at `.agents/skills/contornar-falha-de-ferramenta/SKILL.md`, with the execution rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Tries other tools and paths of the same connection before calling a failure a lack of access, and tells a restriction, an empty search, and a permission error apart
+  - Walks `Ordem dos canais de execução`, asking to turn on a connector the person can enable, and stops only when every means failed, saying what each returned
+  - Never works around a permission or security refusal, and asks for the yes again before a side effect when the means changes
+  - Calls the API a page uses instead of driving the browser, checks the focus before typing, and proposes the missing CLI, API, MCP, or skill once per service
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### procurar-antes-de-perguntar
+- **Stability**: experimental
+- **Description**: Look in the connected sources, the databases of the workspace, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
+- **Properties**:
+  - Lives at `.agents/skills/procurar-antes-de-perguntar/SKILL.md`, with the rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Runs the allowed lookups without asking again for a confirmation already given, and asks only for what the sources lack or a human decision
+  - Answers a question with the analysis and the text, without sending it
+  - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
+  - Runs the skill that covers a task before writing by hand, and resolves the next skill in the connected catalog
+  - Finds the database, list, or field another skill needs when neither the project parameter nor the data mapping defines it, searching only databases and comparing their properties, as `procurar-banco-de-dados` did before it merged here; the old name stays as an alias
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] A filled database parameter is used without a search
+  - [x] A similar database name without the properties is discarded
+  - [x] Two candidate databases make the skill ask and not choose
+  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
+  - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
@@ -2219,25 +2273,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
-### procurar-banco-de-dados
-- **Stability**: experimental
-- **Description**: Find the database, a list, or a field of it, that another skill needs when neither the project parameter nor the project data mapping defines it, before asking the person for its name
-- **Properties**:
-  - Lives at `.agents/skills/procurar-banco-de-dados/SKILL.md`
-  - Does not search when the project instructions or the project data mapping already define the database
-  - Searches only among databases by name and short synonyms, never the page contents or the whole workspace, never uses a database from another workspace, and when no active database fits looks in the trash and the archived ones, shows what it finds as possibly removed by mistake, and restores nothing without a yes; if the tool cannot reach them, asks the person whether the database was archived or deleted
-  - Reads the structure of each candidate and discards one that lacks the properties the calling skill asked for, even with a similar name
-  - Uses the only database that fits and says which, shows the candidates and asks when more than one fits, and asks for the database or suggests creating it when none does, never creating it without a yes
-  - Follows the same path for a field inside the known database
-  - Tells the person the value found so they can fix it in the project instructions, and never writes it there by itself
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] A filled parameter is used without a search
-  - [x] A similar name without the properties is discarded
-  - [x] Two candidates make the skill ask and not choose
-  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
-  - [x] No candidate makes the skill ask or suggest creation and not create without a yes
-
 ### procurar-data-significativa
 - **Stability**: experimental
 - **Description**: Say when a significant date falls, or whether it is already in the list of significant dates
@@ -2395,6 +2430,20 @@ How these skills relate is in `README.md`, in this folder.
   - [x] An unknown fee is never zero and a missing floor is asked for
   - [x] The reserve is the larger of the projected safe cash and the group floor
   - [x] The response compares the period cash with the recommended safe cash
+
+### projetar-layout-de-feira
+- **Stability**: experimental
+- **Description**: Design numbered layout options for a fair the business organizes or quotes, dividing the floor plan into stalls of equal area and visibility
+- **Properties**:
+  - Lives at `.agents/skills/projetar-layout-de-feira/SKILL.md`
+  - Asks for the technical floor plans and confirms in one question what the plan does not show, such as pillars, balcony, toilets, spans, aisles, entrance, and the area variation threshold
+  - Reads the fair from the contact points, then the opportunities, then the request, and the number of stalls from the opportunity, asking when it is missing or zero
+  - Takes the racks, tables, and chairs per exhibitor from the project parameters, with the measures of the fixed assets they name
+  - Returns options A, B, C with strategy, stalls, balcony, aisle flow, facing, islands, feeling, visibility, and entrance reading, and offers the images
+  - Checks every option with validar-layout-de-feira before delivering
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses checking a ready map, choosing a stall as an exhibitor, and hanging pieces on the rack
 
 ### reconhecer-imagem
 - **Stability**: experimental
@@ -2671,3 +2720,15 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering the term, rating it, writing it, and inventing a field
+
+### validar-layout-de-feira
+- **Stability**: experimental
+- **Description**: Check a fair layout, designed by the business or received as the organizer's map, against the floor plan, the organizer's rules, and the stalls already used
+- **Properties**:
+  - Lives at `.agents/skills/validar-layout-de-feira/SKILL.md`
+  - Checks an organizer layout against five criteria: equal visibility, nobody behind a pillar, equal area within the threshold, balcony in line with the parapet, and a presentation-ready answer
+  - As an exhibitor, gathers the stalls of past editions of the same opportunity group, the organizer's rules from the negotiation, and the measures of what the business takes
+  - Returns a table per stall with measure, fit, pillar, rule, past use, and verdict, treats a forbidden rack as a veto, and keeps a rule still to be confirmed as pending
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses designing the layout, booking or paying the stall, and recording the negotiation

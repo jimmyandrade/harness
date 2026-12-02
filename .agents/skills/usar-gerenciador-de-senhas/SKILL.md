@@ -3,7 +3,7 @@ name: usar-gerenciador-de-senhas
 description: Use essa habilidade sempre que for saber se o login de um serviço já está salvo no gerenciador de senhas, como o 1Password, ou entrar num site cuja tela de login apareceu no navegador, mesmo sem dizer cofre. NÃO use para criar ou trocar a senha, mostrar um valor guardado, nem preencher cartão ou endereço.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - conferir-login-salvo
     - conferir-credencial-no-gerenciador-de-senhas
@@ -37,7 +37,7 @@ flowchart LR
 
 Receba o serviço pelo endereço raiz do site. Sem o endereço, pergunte e pare.
 
-Nunca leia, mostre nem copie senha, usuário ou código, nem na resposta, nem num comando, nem no registro da execução.
+Senha, código de verificação e login são da pessoa: o agente nunca os digita, e usa o preenchimento do gerenciador quando a sessão o tem. Nunca leia, mostre nem copie senha, usuário ou código, nem na resposta, nem num comando, nem no registro da execução.
 
 ### Passo 2
 
