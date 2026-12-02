@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   aliases:
     - feedback
   related:
@@ -64,14 +64,14 @@ Não explique quando nem por que esta habilidade dispara, a menos que a pessoa p
 
 ### Passo 6
 
-Grave o registro na lista de feedbacks antes de responder: o conteúdo bruto, a pessoa ou o perfil que interagiu, o canal, o perfil alvo quando houver, a data e a hora da mensagem, o objetivo do fechamento do loop e a sugestão de fechamento do loop. A peça e a composição lida entram ligadas ou citadas.
+Grave o registro na lista de feedbacks antes de responder: o conteúdo bruto, a pessoa ou o perfil que interagiu, o canal, o perfil alvo quando houver, a data e a hora da mensagem, o link ou a origem da mensagem, o objetivo do fechamento do loop e a sugestão de fechamento do loop. A peça e a composição lida entram ligadas ou citadas.
 Os nomes das propriedades vêm do mapeamento de dados do projeto.
 Faltou dado essencial para ligar o registro com segurança, como a pessoa, o canal ou o produto: faça a menor pergunta possível, ou grave só o que está seguro e escreva no próprio registro o que precisa de confirmação.
 Releia o registro antes de dizer que gravou. Não responda só com orientação ou resumo quando há dados para cadastrar.
 
 ### Passo 7
 
-A resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
+Antes de redigir, procure a resposta pronta que atende à mensagem, por `procurar-resposta-pronta`. Sem ela, a resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
 O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`. Etiqueta de estado ou de contexto segue `rotular-item`.
 
 ### Passo 8
