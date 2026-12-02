@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   aliases:
     - feedback
   related:
@@ -19,6 +19,7 @@ metadata:
     - evoluir-habilidade
     - identificar-duplicata
     - procurar-banco-de-dados
+    - procurar-resposta-pronta
     - redigir-com-tom-de-voz
     - rotular-item
 ---

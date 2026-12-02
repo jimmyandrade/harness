@@ -575,6 +575,7 @@ flowchart LR
   definir_feedback_de_cliente --> definir_tecido
   definir_feedback_de_cliente --> identificar_duplicata
   definir_feedback_de_cliente --> procurar_banco_de_dados
+  definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
