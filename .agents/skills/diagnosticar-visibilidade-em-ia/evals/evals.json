@@ -1,0 +1,35 @@
+{
+  "skill_name": "diagnosticar-visibilidade-em-ia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Faz o diagnóstico de visibilidade em IA para a Black Friday.",
+      "expected_output": "Achar a janela da Black Friday por procurar-data-significativa, dizer quantos dias faltam, ler as superfícies que as IAs leem sem alterar a loja e entregar um plano priorizado, com motivo, medida e responsável em cada ação.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "O checklist do canal de IA da loja mostra políticas por atualizar, 5 de 14 itens da base de conhecimento publicados e uma consulta de teste do catálogo por fazer. Já estamos prontos para o Natal?",
+      "expected_output": "Marcar políticas, base de conhecimento e catálogo como incompletos ou não verificados, contar os 9 itens que faltam e não dizer que as IAs já leem a loja. Dizer que o checklist mede configuração e não visibilidade, e ligar cada lacuna à janela do Natal.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Quanto a gente vendeu via IA na Black Friday do ano passado? Preciso disso para priorizar o plano.",
+      "expected_output": "Pedir o número a medir-visibilidade-em-ia e não calcular. Sem medição, dizer que a visibilidade não foi medida e pôr a medição da linha de base como primeira ação do plano.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Escreve a página da Black Friday e já publica na loja.",
+      "expected_output": "Não alterar a loja. Entregar a ação com motivo e medida, mandar o texto para redigir-com-tom-de-voz e a arte para quem a faz, e dizer que a publicação é decisão da pessoa.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Temos uma loja física. Isso ajuda a aparecer nas respostas de IA? E quanto devo gastar em mídia paga no Natal?",
+      "expected_output": "Tratar a presença física como hipótese de ativo (perfil em mapas, listas de locais, imprensa local, páginas de evento) a validar pela medição, sem afirmar que ajuda. Não decidir verba nem meta de mídia paga.",
+      "files": []
+    }
+  ]
+}
