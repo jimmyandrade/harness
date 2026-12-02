@@ -676,6 +676,18 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### responder-a-pessoa
+- **Stability**: experimental
+- **Description**: Answer the person in the conversation with the AI, opening with the result of an action, saying what a yes authorizes, and citing each pending item by name
+- **Properties**:
+  - Lives at `.agents/skills/responder-a-pessoa/SKILL.md`, with the answer rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Answers in `Idioma das respostas`, speaking to the person, with the result of an action in the first sentence and the next step at the end
+  - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
+  - Answers "I did not understand" with who does what and the next step only
+  - Cites a pending item by its exact name, never by position or "above", and checks that it is still pending
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
