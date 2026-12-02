@@ -123,6 +123,7 @@ flowchart LR
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
     diagnosticar_funil["diagnosticar-funil"]
+    diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     dividir_mensagem["dividir-mensagem"]
     emitir_documento_oficial["emitir-documento-oficial"]
     enviar_email["enviar-email"]
@@ -832,6 +833,9 @@ flowchart LR
   diagnosticar_funil --> abordar_contato
   diagnosticar_funil --> definir_negociacao
   diagnosticar_funil --> definir_recurso_de_aprendizado
+  diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
+  diagnosticar_visibilidade_em_ia --> procurar_data_significativa
+  diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> rascunhar_mensagem
   enviar_email --> acompanhar_retornos_pendentes
