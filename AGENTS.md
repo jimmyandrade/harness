@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.78.7"
+  version: "1.78.8"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -44,15 +44,3 @@ metadata:
 ---
 
 # Instruções do projeto
-
-## Instruções do projeto
-
-- A sincronização escreve a página das instruções do projeto no Notion a partir do `AGENTS.md`, como decide a ADR 0008, com a descrição e o `metadata.version` do frontmatter, e os parâmetros num bloco de código YAML no fim da página. Nunca edite essa página à mão: mude o `AGENTS.md` no harness de negócio.
-
-## Execução
-
-- Todo texto gravado no Notion, em propriedade ou no corpo, escreve o cifrão de um valor com barra invertida, como `R\$ 62,87`. O Notion lê o trecho entre dois cifrões sem barra como fórmula e o texto sai ilegível. Releia o campo depois de gravar um texto com valor em reais.
-
-## Sincronização com o Notion
-
-- Não edite as páginas de skill nem o banco delas no Notion: a sincronização é a única que escreve. Como ela funciona está no `CONTRIBUTING.md`.

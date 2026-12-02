@@ -3,7 +3,7 @@ name: definir-orcamento-de-fornecedor
 description: Lê o orçamento ou a proposta que um fornecedor envia, por PDF, imagem, link ou mensagem, confere preço, prazo e validade, compara com a conversa e o registra onde o projeto indica. Usada quando chega orçamento de fornecedor. NÃO serve para pesquisar preço de compra, decidir se fecha, responder ao fornecedor nem lançar a despesa.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - conversar-no-whatsapp
     - definir-empresa
@@ -15,6 +15,7 @@ metadata:
     - reconhecer-imagem
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
+    - escrever-valor-monetario
 ---
 
 # Definir orçamento de fornecedor
@@ -141,7 +142,7 @@ Gravei o protocolo, a empresa abordada, o preço à vista em reais, a categoria 
 - No WhatsApp Web, o PDF de semanas atrás abre "Documento indisponível" quando já não está no celular. O reenviado no dia abre.
 - O total de uma proposta pode já incluir o frete ou o imposto. Confira antes de comparar.
 - O protocolo e o preço citados na conversa parecem bastar como registro. Sem a propriedade própria preenchida, o dado não filtra nem soma.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

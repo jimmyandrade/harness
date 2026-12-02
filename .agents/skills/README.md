@@ -137,6 +137,7 @@ flowchart LR
     escrever_link["escrever-link"]
     escrever_teste["escrever-teste"]
     escrever_texto_da_revisao["escrever-texto-da-revisao"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     extrair_tarefas_da_reuniao["extrair-tarefas-da-reuniao"]
     fatiar_pull_request["fatiar-pull-request"]
     fazer_fechamento["fazer-fechamento"]
@@ -289,6 +290,7 @@ flowchart LR
   acompanhar_veiculo --> acompanhar_retornos_pendentes
   acompanhar_veiculo --> definir_obrigacao_financeira
   acompanhar_veiculo --> definir_viagem
+  acompanhar_veiculo --> escrever_valor_monetario
   acompanhar_veiculo --> lancar_despesa_da_empresa
   acompanhar_veiculo --> lancar_despesa_pessoal
   acompanhar_veiculo --> organizar_emails
@@ -654,6 +656,7 @@ flowchart LR
   definir_lancamento_financeiro --> definir_ativo_imobilizado
   definir_lancamento_financeiro --> definir_obrigacao_financeira
   definir_lancamento_financeiro --> definir_planejamento_financeiro
+  definir_lancamento_financeiro --> escrever_valor_monetario
   definir_lancamento_financeiro --> gerenciar_estoque
   definir_lancamento_financeiro --> lancar_despesa_da_empresa
   definir_lancamento_financeiro --> lancar_despesa_pessoal
@@ -700,6 +703,7 @@ flowchart LR
   definir_orcamento_de_fornecedor --> definir_empresa
   definir_orcamento_de_fornecedor --> definir_localidade_geografica
   definir_orcamento_de_fornecedor --> definir_negociacao
+  definir_orcamento_de_fornecedor --> escrever_valor_monetario
   definir_orcamento_de_fornecedor --> lancar_despesa_da_empresa
   definir_orcamento_de_fornecedor --> procurar_email
   definir_orcamento_de_fornecedor --> reconhecer_imagem
@@ -888,6 +892,7 @@ flowchart LR
   escrever_texto_da_revisao --> publicar_resposta_de_revisao
   escrever_texto_da_revisao --> publicar_revisao_de_codigo
   escrever_texto_da_revisao --> redigir_com_tom_de_voz
+  escrever_valor_monetario --> definir_formato_do_preco
   extrair_tarefas_da_reuniao --> definir_registro_de_reuniao
   extrair_tarefas_da_reuniao --> definir_tarefa
   extrair_tarefas_da_reuniao --> identificar_duplicata
@@ -989,6 +994,7 @@ flowchart LR
   lancar_despesa_da_empresa --> reconhecer_imagem
   lancar_despesa_pessoal --> anexar_arquivo_no_notion
   lancar_despesa_pessoal --> definir_obrigacao_financeira
+  lancar_despesa_pessoal --> escrever_valor_monetario
   lancar_despesa_pessoal --> lancar_despesa_da_empresa
   lancar_venda --> conciliar_recebimento
   lancar_venda --> definir_lancamento_financeiro
@@ -1274,6 +1280,7 @@ flowchart LR
   registrar_aporte_ou_retirada --> definir_conta_bancaria
   registrar_aporte_ou_retirada --> definir_lancamento_financeiro
   registrar_aporte_ou_retirada --> definir_obrigacao_financeira
+  registrar_aporte_ou_retirada --> escrever_valor_monetario
   registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
   registrar_aporte_ou_retirada --> lancar_venda
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
@@ -1283,10 +1290,12 @@ flowchart LR
   registrar_evidencia_visual --> criar_pull_request
   registrar_preco_de_combustivel --> definir_empresa
   registrar_preco_de_combustivel --> definir_viagem
+  registrar_preco_de_combustivel --> escrever_valor_monetario
   registrar_preco_de_combustivel --> identificar_duplicata
   registrar_preco_de_combustivel --> lancar_despesa_da_empresa
   registrar_preco_de_combustivel --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> definir_formato_do_preco
+  registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> gerenciar_estoque
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> publicar_produto_fisico_na_loja_virtual
