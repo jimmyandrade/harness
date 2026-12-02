@@ -48,3 +48,9 @@ Funcionalidade: Validar o layout de uma feira
       E que a conversa daquela época não traz mapa
       Quando a habilidade confere o histórico
       Então ela lista a edição como lacuna de mapa
+
+    Exemplo: a mídia antiga não carrega no WhatsApp Web
+      Dado que a imagem do mapa de uma edição antiga não abre no WhatsApp Web
+      Quando a habilidade precisa desse mapa
+      Então ela pede a exportação da conversa inteira, com mídia
+      E não pede a imagem solta à pessoa

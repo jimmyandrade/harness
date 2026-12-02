@@ -3,7 +3,7 @@ name: validar-layout-de-feira
 description: Confere um layout ou mapa de feira contra a planta, as regras da organização e as baias já usadas. Usada ao revisar um layout projetado, receber o mapa ou escolher e trocar de baia. NÃO serve para projetar o layout, reservar a baia nem registrar a negociação.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - anexar-arquivo-no-notion
     - conversar-no-whatsapp
@@ -32,6 +32,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Ache a planta ou o mapa, legível e com a metragem, antes de pedir à pessoa. Procure, nesta ordem, na propriedade de mapa do ponto de contato da edição, que vem do mapeamento de dados do projeto, e na conversa com a organização, por `conversar-no-whatsapp` e `ler-anexo-da-conversa`, e no e-mail. Peça só quando nenhuma fonte tem o mapa, dizendo onde procurou. A validação não se faz pela memória do mapa.
+
+A mídia que o WhatsApp Web não carrega, como a imagem antiga já expirada no servidor, e a conversa que só existe em outro número, como o celular pessoal de alguém da equipe, não se pedem imagem por imagem. Peça a exportação da conversa inteira, com mídia, feita no celular que a tem. Dela saem os mapas de cada edição, e a conversa inteira vai para a linha do tempo da organização e dos pontos de contato, como `conversar-no-whatsapp` manda.
 
 O mapa achado fora do Notion vai para a propriedade de mapa do ponto de contato daquela edição, por `anexar-arquivo-no-notion`, com a data em que a organização o mandou. Confira também as edições anteriores do mesmo grupo de oportunidades: a que não tem mapa recebe o da conversa daquela época, e a que não tem em fonte nenhuma entra como lacuna na resposta. O histórico de mapas é o que permite comparar baias entre edições.
 
@@ -88,7 +90,8 @@ Se você pedir o mapa sem procurar, a pessoa repete o que já mandou a organiza�
 
 1. Procure no ponto de contato, na conversa com a organização e no e-mail.
 2. Anexe o mapa achado ao ponto de contato da edição.
-3. Peça só quando nenhuma fonte tem, dizendo onde procurou.
+3. Mídia que não carrega ou conversa noutro número: peça a exportação da conversa com mídia, não a imagem solta.
+4. Peça só quando nenhuma fonte tem, dizendo onde procurou.
 
 ### Regra dita na conversa
 
@@ -111,6 +114,7 @@ Li o mapa e os comentários do ponto de contato. A organização disse que na C5
 - A baia foi trocada no meio de uma edição: as duas contam no histórico, com o comentário da troca.
 - Não há edição anterior no grupo: diga que não há histórico e siga só com o mapa e as regras.
 - O mapa veio por imagem na conversa da organização: ele conta como fonte, e vai para o ponto de contato da edição.
+- A imagem do mapa aparece na conversa mas não abre no WhatsApp Web: peça a exportação da conversa com mídia, que também alimenta a linha do tempo.
 - A estrutura da baia já serve de balcão: não some mesa ao kit, porque ela trava o fluxo e polui o espaço.
 
 ## Pegadinhas
