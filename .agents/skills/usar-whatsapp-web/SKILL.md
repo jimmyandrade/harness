@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.10"
+  version: "0.8.11"
   related:
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
@@ -58,15 +58,15 @@ Só a dona envia: ela mostra a conversa e o texto à pessoa na conversa dela e e
 Depois de enviar, a dona registra a troca por `definir-negociacao`, na mesma rodada e sem perguntar, mesmo quando outra sessão pediu o envio, e diz o link do registro: a sessão que pediu não vê o que a dona enviou.
 Depois de ler ou enviar numa conversa, a dona segue `manter-contato-no-whatsapp` antes de responder a quem pediu.
 
+Quando a dona descobre que o que disse a uma sessão par estava incompleto ou errado, como uma ordem de mensagens que ela não tinha conferido, ela confere o que faltava e manda a correção a essa sessão na hora, por mensagem entre sessões, sem perguntar à pessoa. A correção diz o que mudar, e a dona conta à pessoa.
+
 Áudio recebido na conversa lida é transcrito na mesma leitura, por `transcrever-audio-e-video`, e a dona devolve a transcrição completa, palavra por palavra, com a duração e o horário. Quem pediu mostra essa transcrição completa à pessoa, na própria resposta e antes de qualquer resumo ou conclusão, e nunca só um resumo. A pessoa nunca precisa ouvir o áudio para saber o que ele diz. Só se a transcrição falhar, diga o que falhou e peça o arquivo.
 
-Antes de dizer que um áudio falta transcrever, leia a reação nossa nele e as respostas citadas: se trazem o texto, mostre-o inteiro, sem transcrever de novo.
+Antes de dizer que um áudio falta transcrever, leia a reação e as respostas citadas: se trazem o texto, mostre-o inteiro.
 
-Antes de cada Enter, a dona relê a conversa inteira, desde a última mensagem que ela enviou, e compara com o texto que vai mandar. O texto vem de quem o escreveu, com o que essa pessoa ou sessão sabia na hora, e a conversa pode ter mudado depois. Se a pessoa do outro lado respondeu, mesmo com um "olá" ou um "só fazendo teste", o texto não sai como veio: a dona o refaz à luz da resposta e o mostra de novo, como o parágrafo acima manda.
+Antes de cada Enter, a dona relê a conversa inteira, desde a última mensagem que ela enviou, e compara com o texto que vai mandar. O texto vem de quem o escreveu, com o que essa pessoa ou sessão sabia na hora, e a conversa pode ter mudado depois. Se a pessoa do outro lado respondeu, mesmo com um "olá" ou um "só fazendo teste", o texto não sai como veio: a dona o refaz à luz da resposta, sem repetir a pergunta igual, e o mostra de novo.
 
-Uma resposta que não responde à pergunta, como uma saudação ou um teste, quer dizer que a pessoa não leu ou não entendeu: o próximo texto não repete a pergunta igual.
-
-A conta pode estar em uso por outra pessoa ao mesmo tempo, pelo celular ou por outra janela: ela responde, edita ou apaga no meio do envio. A dona confere o estado da conversa antes de cada envio e não assume que a última mensagem foi dela.
+A conta pode estar em uso por outra pessoa, pelo celular ou por outra janela, que responde, edita ou apaga no meio do envio. A dona não assume que a última mensagem foi dela.
 
 Num atendimento automático, como um robô com menu que pede um dado ou oferece falar com atendente, a dona tenta cada passo do fluxo na própria conversa e relata o resultado real de cada um. O que outro canal, outra sessão ou um caso anterior mostrou é dica, nunca motivo para não tentar nem para aconselhar esperar. Quando o robô pede o passo seguinte, ela mostra o passo exato e pede o sim, sem dizer que vai falhar. O mesmo sim pode cobrir os passos seguintes do mesmo fluxo que a pessoa descreveu, como escolher falar com atendente.
 
@@ -74,7 +74,7 @@ Depois que o robô transfere para um atendente, a dona lê a conversa em esperas
 
 Com `Notas de comunicação no contato` em `sim`, a dona grava no campo de notas do contato, "Adicione notas sobre seu cliente." na conta comercial, o que a conversa ensinou sobre como falar com ele: o caminho do menu, o horário do atendimento, a janela de resposta e o e-mail de apoio, com a data. Ela lê o campo antes e acrescenta, sem apagar. Senha, código e documento de pessoa não entram.
 
-Quando o contexto da dona está perto de lotar, ela avisa a pessoa antes, para dar tempo de abrir a sessão seguinte: diga o que a sessão ainda faz e peça para abrir a nova. Uma dona lotada é arquivada, e a aba e o login se perdem com ela.
+Quando o contexto da dona está perto de lotar, ela avisa a pessoa antes, para dar tempo de abrir a sessão seguinte: diga o que a sessão ainda faz e peça para abrir a nova.
 
 A dona nova é uma sessão nova, aberta com um brief completo, porque ela não herda a conversa. O brief diz:
 - a aba é uma só, no Claude in Chrome, no grupo que a sessão já tem, e a dona nova a abre depois de listar as abas;
@@ -197,6 +197,14 @@ Se você disser que o robô vai responder "não localizado" porque outro canal m
 2. Envie e leia a resposta do robô.
 3. Relate o resultado de cada passo, com a hora.
 
+### Correção à sessão par que espera a pessoa pedir
+
+Se você esperar o sim da pessoa para corrigir o que disse a outra sessão, ela segue com o dado errado nas notas.
+
+1. Confira o que faltava.
+2. Mande a correção à sessão par na hora.
+3. Conte à pessoa o que corrigiu.
+
 ### Texto pronto enviado sem reler
 
 Se você enviar o texto que outra sessão escreveu sem reler a conversa, a pergunta sai de novo depois de a pessoa já ter respondido, e quem usa a conta tem de editar a mensagem a tempo para não passar vergonha.
@@ -243,8 +251,6 @@ Mostrei o CNPJ como o passo seguinte e pedi o sim, sem dizer que ia falhar. Com 
 - Enter na busca da lista abre a primeira conversa e marca as mensagens como lidas. Digite o nome e leia o resultado sem apertar Enter.
 - O texto da página traz a lista de conversas inteira antes da conversa aberta. A conversa aberta começa depois do nome do contato no cabeçalho.
 - A mensagem editada mostra "Editada", e o texto antigo some para os dois lados. Uma mensagem sua pode aparecer editada por outra pessoa que usa a conta: leia a conversa antes de enviar de novo.
-- Um "olá" ou um "só fazendo teste" parece resposta à pergunta que você fez. Não é: a pessoa não leu ou não entendeu, e repetir a pergunta igual é o erro.
-- O texto pronto de outra sessão parece seguro por já estar escrito. Ele vale para a conversa do momento em que foi escrito: releia antes de mandar.
 - O separador do dia mostra "Ontem" ou só o dia da semana. Ao devolver a leitura a outra sessão, diga a data inteira, com o dia calculado como a regra do dia da semana manda.
 - "Mostrar documentos de todas as conversas" lista só os documentos recentes. Um arquivo antigo não aparece ali nem na conversa.
 - Baixar um áudio, pelo menu da mensagem, ou um documento, pelo ícone do visualizador, deixa o arquivo oculto `.com.google.Chrome.*` em Downloads, sem o nome dele. Ache o áudio pela duração, com o `ffprobe`, e mova-o com o nome da conversa, da pessoa e da hora. Copie o documento como `.pdf`. O sim vale para PDF e imagem.
