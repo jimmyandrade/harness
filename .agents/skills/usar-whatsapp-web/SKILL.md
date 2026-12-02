@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.9"
+  version: "0.8.10"
   related:
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
@@ -101,6 +101,8 @@ Ao terminar, deixe a aba aberta, mesmo quando as outras abas da tarefa forem fec
 ### Passo 4
 
 Para anexar uma imagem ou um documento, siga `anexar-arquivo-no-whatsapp`: o destino, o arquivo e o sim da pessoa já vêm de quem chama, e o anexo, com os scripts de captura e restauração, é dela.
+
+Leia-a antes do menu Anexar. O `file_upload` na única entrada da página envia figurinha. Sem legenda na pré-visualização, não envie.
 
 ### Passo 5
 
