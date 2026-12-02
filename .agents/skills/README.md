@@ -179,6 +179,7 @@ flowchart LR
     procurar_inscricao["procurar-inscricao"]
     procurar_oportunidade["procurar-oportunidade"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
+    procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
     procurar_venda["procurar-venda"]
@@ -205,6 +206,7 @@ flowchart LR
     revisar_habilidade["revisar-habilidade"]
     revisar_inscricoes["revisar-inscricoes"]
     revisar_oportunidade["revisar-oportunidade"]
+    revisar_respostas_salvas["revisar-respostas-salvas"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
@@ -573,6 +575,7 @@ flowchart LR
   definir_feedback_de_cliente --> definir_tecido
   definir_feedback_de_cliente --> identificar_duplicata
   definir_feedback_de_cliente --> procurar_banco_de_dados
+  definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
@@ -1115,6 +1118,10 @@ flowchart LR
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
   procurar_pedido_de_revisao --> definir_pessoa
   procurar_pedido_de_revisao --> enviar_mensagem_no_slack
+  procurar_resposta_pronta --> conversar_no_whatsapp
+  procurar_resposta_pronta --> identificar_duplicata
+  procurar_resposta_pronta --> procurar_banco_de_dados
+  procurar_resposta_pronta --> redigir_com_tom_de_voz
   procurar_tarefa --> procurar_inscricao
   procurar_variacao_de_termo --> definir_vocabulario
   procurar_venda --> definir_grafia
@@ -1259,6 +1266,11 @@ flowchart LR
   revisar_oportunidade --> definir_inscricao
   revisar_oportunidade --> definir_tarefa
   revisar_oportunidade --> procurar_oportunidade
+  revisar_respostas_salvas --> identificar_duplicata
+  revisar_respostas_salvas --> procurar_banco_de_dados
+  revisar_respostas_salvas --> procurar_resposta_pronta
+  revisar_respostas_salvas --> redigir_com_tom_de_voz
+  revisar_respostas_salvas --> usar_whatsapp_web
   revisar_uso_do_tempo --> definir_agenda
   revisar_uso_do_tempo --> definir_agenda_de_popstar
   revisar_uso_do_tempo --> procurar_agenda
