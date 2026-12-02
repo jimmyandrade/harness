@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Ferramentas de geração de imagem": []
 # `Preparo local da foto` vale `sim` ou `não`. `sim` permite trocar o fundo, limpar e ajustar a foto no computador, com recorte, Apple Vision ou Foundation Models, antes da geração ou no lugar dela. `não` leva toda foto à geração.
 "Preparo local da foto": "sim"
-# `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, o número vai no comentário da foto e a resposta recomenda o campo.
+# `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, procure no banco das fotos o equivalente antes de perguntar.
 "Feedbacks até a aprovação": ""
 "Modo de aprendizado": "perguntar"
 ```
@@ -128,6 +128,8 @@ O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma
 
 Na foto aprovada, registre quantas rodadas de feedback ela precisou até a aprovação, em `Feedbacks até a aprovação`, contando cada pedido de ajuste depois da primeira geração, e zero se a primeira foi a aprovada. O número entra nas estatísticas de qual modelo acerta com menos feedback.
 
+Sem o parâmetro, procure no banco das fotos a propriedade equivalente. Sem ela, pergunte se pode criar a propriedade e crie só com o sim da pessoa. Se ela disser que não, ofereça o comentário da foto como alternativa.
+
 A foto fica `Precisa revisar` até a aprovação explícita da pessoa, e vira `Reprovada` quando a pessoa a recusa ou escolhe outra versão. Sem a propriedade da combinação no registro, diga a limitação e recomende o campo, sem criar propriedade.
 
 Depois da avaliação humana, registre a avaliação como comentário datado na página do produto, na página de cada foto e nas mídias brutas de referência, e as características da peça como comentário do produto.
@@ -136,7 +138,7 @@ A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o res
 
 O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que esta habilidade não edita sozinha.
 
-Nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Fora o caso acima, nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Todo registro de foto que a resposta citar leva o link da página, como `escrever-link` manda.
 
