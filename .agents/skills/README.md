@@ -206,6 +206,7 @@ flowchart LR
     revisar_habilidade["revisar-habilidade"]
     revisar_inscricoes["revisar-inscricoes"]
     revisar_oportunidade["revisar-oportunidade"]
+    revisar_respostas_salvas["revisar-respostas-salvas"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
@@ -1264,6 +1265,11 @@ flowchart LR
   revisar_oportunidade --> definir_inscricao
   revisar_oportunidade --> definir_tarefa
   revisar_oportunidade --> procurar_oportunidade
+  revisar_respostas_salvas --> identificar_duplicata
+  revisar_respostas_salvas --> procurar_banco_de_dados
+  revisar_respostas_salvas --> procurar_resposta_pronta
+  revisar_respostas_salvas --> redigir_com_tom_de_voz
+  revisar_respostas_salvas --> usar_whatsapp_web
   revisar_uso_do_tempo --> definir_agenda
   revisar_uso_do_tempo --> definir_agenda_de_popstar
   revisar_uso_do_tempo --> procurar_agenda
