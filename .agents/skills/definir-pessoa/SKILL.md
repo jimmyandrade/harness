@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.28.2"
+  version: "0.29.0"
   related:
     - definir-empresa
     - definir-grafia
@@ -16,6 +16,7 @@ metadata:
     - mencionar-pessoa
     - definir-cliente-da-loja
     - definir-janela-de-contato
+    - definir-localidade-geografica
 ---
 
 # Definir pessoa
@@ -88,8 +89,7 @@ Confirmação que a pessoa admite não lembrar não vale: o nome segue `inferido
 Só pergunte o que nem o registro nem essas fontes respondem. O telefone de quem escreveu pelo WhatsApp se lê no WhatsApp Web, por `usar-whatsapp-web`, e se grava na hora, sem pendência.
 Um candidato único e plausível pelo contexto entra como hipótese `inferido`, com a frase da fonte. Só o que a fonte responde com certeza entra como confirmado.
 Com vários candidatos, liste cada um com o que ajuda a diferenciar, como cargo e e-mail, e com outros dados que as fontes tragam, junto da frase em que o nome aparece, e pergunte só qual deles. Nunca pergunte só pelo nome.
-Uma variação com o estado `inferido` ajuda a achar a pessoa, mas é hipótese: o texto diz que é inferência e, havendo chance, pede a confirmação a quem esteve na conversa.
-Confirmada, troque o estado para `confirmado` e grave a data. Contrariada, apague a entrada.
+O estado `inferido`, a confirmação e a entrada contrariada seguem `definir-grafia`.
 
 ```mermaid
 flowchart LR
@@ -100,15 +100,15 @@ flowchart LR
 
 ### Passo 3
 
-O nome completo é o nome da pessoa. O handle não entra nesse nome. Não invente e-mail, telefone, pronome, tipo de público nem empresa.
+O nome completo é o nome da pessoa. O handle não entra nesse nome, e o grupo, a empresa ou a comunidade em que a pessoa foi vista também não, nem entre parênteses: isso sugere um vínculo que ninguém confirmou. Não invente e-mail, telefone, pronome, tipo de público nem empresa.
 
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 é celular sem o 9: confira na conversa e grave com o 9 na frente, dizendo que o acrescentou. Pergunte só se não for celular.
 
-Com `Cadastro na loja` em `sim`, o cliente da pessoa na loja segue `definir-cliente-da-loja`, e o link dele vai em `Campo do cliente na loja`, ou nas notas quando o campo está vazio. Tipo de público em `Tipos de público sem cadastro na loja` não ganha cliente nem pendência.
+Com `Cadastro na loja` em `sim`, o cliente da pessoa na loja segue `definir-cliente-da-loja`, e o link dele vai em `Campo do cliente na loja`, ou nas notas quando o campo está vazio. Tipo de público em `Tipos de público sem cadastro na loja` não ganha cliente nem pendência. Quem só apareceu num grupo e ainda não foi abordada está no começo do funil: o cliente na loja espera a conversa direta, e a resposta diz isso em vez de criá-lo.
 
 Todo perfil social que a pessoa informar, em link, print ou handle, como o LinkedIn, o Instagram ou o WhatsApp que ela passou para contato, é cadastrado por `definir-perfil-social` na mesma resposta e relacionado nos perfis sociais relacionados. O link do perfil nunca vai nas notas, e a skill não deixa o perfil de fora.
 
-O cadastro de uma pessoa com nome parcial, sem sobrenome, segue `identificar-duplicata`.
+A pessoa só entra na lista com nome e sobrenome, porque sem o sobrenome não há como desambiguar. Quem aparece só com o primeiro nome, como um participante de grupo no WhatsApp, fica só com o perfil social, cadastrado por `definir-perfil-social` com o nome que o perfil exibe e sem relação com pessoa. A página da pessoa nasce quando o sobrenome aparecer, por `identificar-duplicata`.
 
 Em contexto de negócio, parceria, fornecimento ou curadoria, veja se a pessoa já tem perfil de LinkedIn nos perfis sociais. Sem perfil, peça o link quando ajudar a rastrear, sem travar o cadastro.
 
@@ -116,7 +116,9 @@ Não grave o print no corpo.
 
 Crie a página pelo modelo da lista de pessoas, quando a lista tem um: o conteúdo dele guia o cadastro.
 
-Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório e o que não vai em cada campo. Preencha a localidade com a cidade que a fonte sustenta, como a do perfil comercial do contato. Com só a cidade e o estado, grave-os também no endereço de entrega, sem inventar rua nem número, para que o endereço não fique vazio. Sem fonte, pergunte a cidade a quem usa a habilidade na resposta do cadastro, sem travá-lo.
+Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório e o que não vai em cada campo.
+
+Preencha a localidade com a cidade que a fonte sustenta, como a do perfil comercial do contato ou a que quem usa a habilidade diz que a pessoa mora, e faça isso na mesma rodada. A cidade que não está na lista de localidades é cadastrada por `definir-localidade-geografica` antes de ligá-la. Com só a cidade e o estado, grave-os também no endereço de entrega, sem inventar rua nem número, para que o endereço não fique vazio. Sem fonte, pergunte a cidade a quem usa a habilidade na resposta do cadastro, sem travá-lo.
 
 Grave como confirmado só o que veio direto da pessoa que usa a habilidade ou de uma fonte que respondeu com certeza. Nunca invente papel, time nem apelido. Sem e-mail em nenhuma fonte, o e-mail fica como pendência no registro.
 
@@ -126,13 +128,11 @@ A empresa segue `identificar-duplicata` e `definir-empresa`, e o perfil segue `d
 
 Quando uma pessoa ou uma empresa indica esta pessoa, ou esta pessoa indica outra pessoa ou uma empresa, a indicação liga as duas páginas por relação, e o comentário não substitui a relação. Use a relação de indicação que o mapeamento de dados tem, como a da negociação ou a das empresas relacionadas. Sem relação para o par, não crie propriedade: diga a limitação e recomende o campo na resposta, e registre quem indicou nas observações até lá.
 
-A empresa que o cadastro cita, como a do atendente ou a que o contato representa, e que `identificar-duplicata` não acha na lista de empresas, é cadastrada por `definir-empresa` na mesma rodada, sem perguntar, e a pessoa entra nas pessoas responsáveis dela. Só pergunte o dado que as fontes não respondem. O nome da empresa nas observações não substitui a página, e a resposta não termina em "não existe" sem a página criada.
+A empresa que o cadastro cita e que `identificar-duplicata` não acha na lista de empresas é cadastrada por `definir-empresa` na mesma rodada, sem perguntar. O papel que alguém tem na empresa, a pessoa entre as responsáveis e a leitura de volta seguem essa habilidade, e o papel entra também no campo de papel da pessoa, ou nas observações quando a lista não tem o campo.
 
 O que nenhuma fonte responde fica pendente, e a resposta diz qual propriedade e por quê. Quando algo precisa ir à pessoa, use o canal que já existe: sem e-mail e com WhatsApp, mande pelo WhatsApp, por `conversar-no-whatsapp`. Só sem nenhum canal, peça o contato.
-Uma transcrição errada do nome, como a de uma reunião transcrita por voz, que a pessoa confirma ser errada diante do nome canônico, entra nas variações de grafia, com a data e a fonte. O nome completo fica com o canônico, e a transcrição não se descarta nem vira o nome.
-O que quem usa a habilidade diz sobre o papel de alguém numa empresa, como quem cuida dos recebimentos e quem só é informado, vem direto dela e entra na mesma rodada, sem perguntar. Na pessoa, vai no campo de papel, ou nas observações quando a lista não tem esse campo. Na empresa, a pessoa entra na lista de pessoas responsáveis, e o papel de cada uma vai nas notas da empresa e nas listas do negócio que o citam, como a negociação e o grupo do evento. Depois de gravar, leia as páginas de volta e diga o que gravou e o que não coube.
-Um apelido ou uma grafia ambígua que a pessoa decide inferir, como "vamos inferir que Bia é a Beatriz", entra no registro de quem foi inferida, na lista das transcrições erradas do nome, com o estado `inferido`, a data, quem inferiu, a frase da transcrição e o que descartou as outras hipóteses.
-A entrada não vira confirmada por ter sido pedida: o estado `confirmado` só vale quando alguém que sabe confirma. Uma entrada sem estado conta como confirmada. Ao atualizar um registro, mude o campo pontualmente: nunca regrave o registro inteiro descartando campos já confirmados ou o conteúdo de `extensions`. Todo texto que nomeia a pessoa usa como ela é chamada, e não o primeiro nome do nome completo quando os dois divergem.
+
+A transcrição errada do nome, o apelido e a grafia inferida seguem `definir-grafia`. O nome completo fica com o canônico, e a transcrição não vira o nome. Ao atualizar um registro, mude o campo pontualmente: nunca regrave o registro inteiro descartando campos já confirmados ou o conteúdo de `extensions`. Todo texto que nomeia a pessoa usa como ela é chamada, e não o primeiro nome do nome completo quando os dois divergem.
 
 O nome civil, o nome social e qual deles vai em cada uso seguem `definir-grafia`.
 
@@ -152,30 +152,14 @@ Se você criar a página só com o nome, a pessoa fica sem o telefone, a empresa
 2. Preencha as que uma fonte responde e deixe a pendência dita no relatório, com a propriedade e o motivo.
 3. Telefone de quem tem conversa no WhatsApp se lê nos dados do contato, também de um membro de grupo: peça a leitura à sessão do WhatsApp Web.
 
-### Empresa citada e não cadastrada
-
-Se você gravar o nome da empresa só nas observações, ou disser que ela não existe na lista, a pessoa fica sem a empresa relacionada e o próximo cadastro repete a pergunta.
-
-1. Busque a empresa por `identificar-duplicata`.
-2. Sem equivalente, cadastre por `definir-empresa` na mesma rodada, sem perguntar, com a pessoa nas pessoas responsáveis.
-3. Leia a página da empresa e a da pessoa de volta, e diga o que ficou pendente.
-
 ### Desambiguação pedida antes da busca
 
-Se você perguntar à pessoa quem é um nome ambíguo antes de pesquisar, ela responde o que o diretório e as fontes já mostravam.
+Se você perguntar à pessoa quem é um nome ambíguo, ou listar o nome como pendente, antes de pesquisar, ela responde o que o diretório e as fontes já mostravam.
 
-1. Consulte o diretório e cada ferramenta de `Fontes para resolver identidade`, pelo nome e pelo e-mail.
+1. Pesquise no mesmo turno, no diretório e em cada ferramenta de `Fontes para resolver identidade`, pelo nome e pelo e-mail.
 2. Compare cargo, time e canais com o assunto da conversa.
 3. Um candidato plausível entra como `inferido`, com a frase.
-4. Só pergunte o que sobrar, com os candidatos já pesquisados.
-
-### Nome listado como pendente sem ter pesquisado
-
-Se você listar um nome como pendente sem ter pesquisado, a pessoa confirma o que as fontes já mostravam.
-
-1. Pesquise no mesmo turno, antes de listar, no diretório e em cada ferramenta de `Fontes para resolver identidade`, pelo nome e pelo e-mail.
-2. Um candidato plausível entra como `inferido`, com a frase.
-3. A lista de pendentes leva só o que a busca em todas as fontes não resolveu.
+4. Só pergunte ou liste como pendente o que sobrar, com os candidatos já pesquisados.
 
 ### Texto emendado no cadastro pelo navegador
 
@@ -202,21 +186,13 @@ Se você ler o perfil colado, usar a informação na resposta e não gravar o re
 3. A saída da empresa entra nas notas, e o registro fica.
 4. Não pergunte se deve gravar. Depois, diga o que gravou.
 
-### Papel dito e não gravado
+### Primeiro nome virou pessoa
 
-Se você só explicar como cadastrar o papel de alguém numa empresa, o que a pessoa já disse fica na conversa, e a próxima consulta não o acha.
+Se você criar a página de quem só mostrou o primeiro nome, ou puser o grupo no título, como "Ana (Grupo de Moda)", a lista ganha uma pessoa que ninguém consegue desambiguar e que parece trabalhar no grupo.
 
-1. Grave o papel na pessoa e na empresa, como o Passo 3 manda.
-2. Não pergunte se deve gravar.
-3. Leia as páginas de volta e diga o que gravou.
-
-### Inferência gravada como confirmada
-
-Se você gravar o que a pessoa só inferiu como confirmado, a próxima consulta trata o palpite como fato e a dúvida some.
-
-1. Grave a entrada com o estado `inferido`, a data, quem inferiu e a frase da transcrição.
-2. Escreva nas notas o que descartou as outras hipóteses e quais ficam abertas.
-3. Ao usá-la, diga que é inferência e peça a confirmação quando houver chance.
+1. Sem sobrenome, cadastre só o perfil social, com o nome exibido, por `definir-perfil-social`.
+2. Crie a página da pessoa quando o sobrenome aparecer.
+3. O grupo e a data em que a pessoa respondeu vão em comentário do perfil, não no título.
 
 ### Handle no nome
 
@@ -234,29 +210,25 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Busquei na lista de pessoas e não havia Ana Exemplo. Criei a página com o nome completo Ana Exemplo. O handle anaexemplo.oficial não entrou no nome. O perfil seguiu definir-perfil-social.
 
-### a reunião transcrita escreveu Ana Souza, e o nome canônico é Ana Sousa
-
-Cadastrei a página com o nome completo Ana Sousa. Gravei Ana Souza nas variações de grafia, como transcrição errada de uma reunião, com a data. Não usei a transcrição como nome.
-
 ### cadastre a Bia, atendente da Seguradora Exemplo, que não está na lista de empresas
 
 Busquei a pessoa e a empresa, e nenhuma existia. Criei a página da Bia e, por `definir-empresa`, a da Seguradora Exemplo, com a Bia nas pessoas responsáveis. Li as duas de volta e disse que a cidade da empresa ficou pendente.
 
-### a Tula cuida dos recebimentos da Brasil 75 e o Thi só é informado
+### cinco participantes de um grupo de WhatsApp mostraram interesse numa fanzine, dois com nome e sobrenome
 
-A Tula não estava na lista de pessoas. Criei a página dela, com o papel nas observações, e a coloquei nas pessoas responsáveis da empresa do local e da empresa que recebe. O papel de cada um entrou nas notas das duas empresas, e o Thi ficou com a nota de que só é informado. Li as páginas de volta e disse o que gravei.
+Criei a página só da Ana Exemplo e da Bia Moreira, com a cidade onde cada uma mora. Os que só mostraram o primeiro nome e o número sem nome ficaram só em perfis sociais, no canal WhatsApp, e ninguém foi cadastrado como cliente na loja. O que cada um disse no grupo ficou em comentário datado.
 
 ## Casos-limite
 
 - A lista de pessoas não está no workspace conectado: pare.
-- A empresa citada não está na lista de empresas: cadastre por `definir-empresa` na mesma rodada, sem perguntar. Não deixe só o nome nas observações.
+- Só o primeiro nome, sem sobrenome: só o perfil social. Não crie a página da pessoa.
+- A empresa citada não está na lista de empresas: cadastre por `definir-empresa` na mesma rodada, sem perguntar.
 - Já existe uma pessoa: use essa página. Não crie outra.
 - Há mais de uma: liste. Não crie.
 - O print traz handle e nome: o nome fica aqui. O perfil segue `definir-perfil-social`.
 - O pedido é só a grafia de quem já está na lista: siga `definir-grafia`. Não crie outra página.
 - O perfil colado tem poucos campos: grave os que vieram e deixe o resto vazio. Não espere o perfil completo.
 - A pessoa saiu da empresa: atualize ou crie o registro com a nota. Não apague.
-- O apelido ambíguo cabe a mais de uma pessoa e a pessoa infere uma: grave só no registro da inferida, com as outras hipóteses nas notas. Não grave nas outras.
 - Dois registros têm nomes parecidos, como Ana Souza e Ana Souza Lima: não marque pelo primeiro resultado. Confira pelo assunto da fala e pelo perfil nas fontes. Na dúvida, liste os candidatos com o que os diferencia, como cargo e e-mail, e pergunte.
 
 ## Pegadinhas
@@ -267,8 +239,6 @@ A Tula não estava na lista de pessoas. Criei a página dela, com o papel nas ob
 - O nome exibido com o nicho parece o nome completo. O nome completo é o nome da pessoa. O restante fica no perfil.
 - O handle parece o título da pessoa. Ele fica no perfil.
 - O primeiro nome do nome completo nem sempre é como a pessoa é chamada: um texto que usa o primeiro nome erra o nome dela.
-- Uma inferência que a pessoa decidiu parece confirmação. Ela é hipótese até alguém que sabe confirmar.
-
 ## Scripts disponíveis
 
 - Nenhum.

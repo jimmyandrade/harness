@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.10"
+  version: "0.10.0"
   related:
     - definir-grafia
     - definir-rotina
@@ -117,7 +117,9 @@ Toda conversa enviada ou recebida, por WhatsApp, e-mail, reunião ou outro canal
 
 Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório, como a cidade, e o que não vai em cada campo, como o telefone fixo no campo do WhatsApp ou o telefone nas notas. Uma propriedade obrigatória sem dado exato recebe o que a fonte sustenta, como o estado quando a cidade não aparece, e a resposta diz que foi inferido. A negociação já cadastrada com a empresa liga-se à empresa nos negócios em que ela foi abordada.
 
-Quando houver pessoa identificada, relacione-a nas pessoas responsáveis. Os donos são outra relação e não substituem essa. Quem verifica é usuário do workspace e não substitui essa. No tipo de público, acrescente a opção de fornecedor quando fizer sentido. Não apague os valores que já estão. Com pessoa vinculada, abra o registro dela e confira as empresas relacionadas. Se a empresa já apareceu, pare. Se não apareceu, relacione. Não relacione de novo. As notas qualificam o papel, o contexto, a pendência ou a certeza. A nota não substitui a relação. Telefone, WhatsApp e endereço não entram na nota.
+Quando houver pessoa identificada, relacione-a nas pessoas responsáveis. Os donos são outra relação e não substituem essa. No tipo de público, acrescente a opção de fornecedor quando fizer sentido. Não apague os valores que já estão. Com pessoa vinculada, abra o registro dela e confira as empresas relacionadas. Se a empresa já apareceu, pare. Se não apareceu, relacione. As notas qualificam o papel, o contexto, a pendência ou a certeza. Telefone, WhatsApp e endereço não entram na nota.
+
+O papel que quem usa a habilidade diz que alguém tem na empresa entra na mesma rodada, sem perguntar: a pessoa nas pessoas responsáveis e o papel de cada uma nas notas da empresa e nas listas do negócio que a citam.
 
 Quando a pessoa descobre que o nome que usávamos para a empresa estava errado, o nome certo vira o nome da empresa e o nome que entendemos antes entra nas variações de grafia, no feitio de `definir-grafia`, sem apagar os itens que já estão. Registre também a página que já existir com o nome errado, em vez de criar outra.
 

@@ -684,6 +684,7 @@ flowchart LR
   definir_pessoa --> definir_empresa
   definir_pessoa --> definir_grafia
   definir_pessoa --> definir_janela_de_contato
+  definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> identificar_duplicata
   definir_pessoa --> mencionar_pessoa
