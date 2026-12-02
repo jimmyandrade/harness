@@ -3,7 +3,7 @@ name: consultar-responsavel-pela-oportunidade
 description: Pergunta ao responsável por uma oportunidade o que o regulamento não diz e a logística exige, pelos canais dele, e grava a resposta na oportunidade, no ponto de contato e nas notas do grupo. Usada quando a análise do regulamento deixa uma lacuna, ou antes de perguntar à organização sobre espaço ou formato. NÃO serve para ler o regulamento, redigir no tom da marca nem acompanhar resposta já pedida.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - rascunhar-mensagem
     - acompanhar-retornos-pendentes
@@ -55,6 +55,8 @@ Só a conversa nova com quem não conhece a marca abre com a marca se apresentan
 Com `Pergunta de segmento` preenchida, a mensagem a uma organização que a marca ainda não conhece, sobre espaço, formato ou inscrição, leva essa pergunta como o primeiro item da lista, mesmo quando o convite já mostra os espaços e os valores: o convite quase nunca diz se o segmento da marca cabe em cada espaço. A resposta de uma organização vale para ela, e a próxima pergunta de novo.
 
 A pergunta de segmento sai se a organização já respondeu, no manual, no formulário ou na conversa, ou se já aceitou a marca no mesmo espaço. Para quem já aceitou a marca, pergunte só se o espaço novo, ou o maior, está disponível.
+
+Cada pergunta diz só o que a marca precisa saber. Não repita o valor nem outro dado que a organização já informou, e não junte ao item uma oração de outro assunto, como o mobiliário. A pergunta sobre o espaço nomeia o espaço, como "existe a possibilidade de a gente expor num espaço 3x3?".
 
 Reúna as lacunas numa mensagem por canal, em lista numerada, uma pergunta curta e concreta por item.
 O prazo da resposta vem uma vez, no fim, na frase cuidadosa do vocabulário, nunca como cobrança.
@@ -160,7 +162,7 @@ Mesmo com os valores à vista, abri a lista com a pergunta de segmento e só dep
 
 ### a marca já expôs na edição anterior da mesma organização
 
-Li as notas do grupo, a edição anterior, a negociação e a conversa com cada pessoa. Já constavam a seleção, o espaço, o valor e o mobiliário que a marca levou. Não apresentei a marca nem perguntei isso. Escrevi que perguntava só o que mudou: a curadoria da nova edição, se há espaço maior no novo local e o prazo.
+Li as notas do grupo, a edição anterior, a negociação e a conversa com cada pessoa. Já constavam a seleção, o espaço, o valor e o mobiliário que a marca levou. Não apresentei a marca nem perguntei isso. Escrevi que perguntava só o que mudou: a curadoria da nova edição, "existe a possibilidade de a gente expor num espaço 3x3?" e o prazo, sem citar valor nem mobiliário.
 
 ### o organizador respondeu que o carro entra até as 21h
 
@@ -180,6 +182,7 @@ Gravei a resposta na página do ponto de contato e na viagem, atualizei o horár
 - A resposta de uma edição parece valer para a próxima. Ela fica registrada como daquela.
 - O convite com os espaços e os valores parece dispensar a `Pergunta de segmento`. Ele mostra a oferta, não em qual espaço a organização aceita a marca.
 - A pergunta básica parece cortesia. Para quem já trabalhou com a marca, é sinal de que ninguém leu o histórico. A memória da sessão não vale como fonte: o registro vale.
+- Citar o valor ou o mobiliário num item parece contexto. Num item sobre espaço, repete o que a organização informou e confunde o que se pergunta.
 - Uma edição anterior parece só história. Ela responde a seleção, o mobiliário, o valor e quem atendeu.
 - A sugestão ao organizador parece reclamação. Ela vai depois da oportunidade, em tom cordial.
 
