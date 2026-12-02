@@ -139,6 +139,7 @@ flowchart LR
     fazer_fechamento["fazer-fechamento"]
     fechar_pull_request["fechar-pull-request"]
     formalizar_decisao["formalizar-decisao"]
+    formatar_texto_no_navegador["formatar-texto-no-navegador"]
     garantir_ingresso["garantir-ingresso"]
     gerenciar_estoque["gerenciar-estoque"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
@@ -822,6 +823,7 @@ flowchart LR
   enviar_mensagem_no_slack --> definir_pessoa
   enviar_mensagem_no_slack --> definir_vocabulario
   enviar_mensagem_no_slack --> escrever_link
+  enviar_mensagem_no_slack --> formatar_texto_no_navegador
   enviar_mensagem_no_slack --> pedir_revisao_de_pr_no_slack
   enviar_mensagem_no_slack --> rascunhar_mensagem
   enviar_mensagem_no_slack --> redigir_com_tom_de_voz
@@ -885,6 +887,10 @@ flowchart LR
   formalizar_decisao --> definir_registro_de_reuniao
   formalizar_decisao --> enviar_mensagem_no_slack
   formalizar_decisao --> preparar_tarefa_do_pull_request
+  formatar_texto_no_navegador --> enviar_mensagem_no_slack
+  formatar_texto_no_navegador --> escrever_link
+  formatar_texto_no_navegador --> mencionar_pessoa
+  formatar_texto_no_navegador --> usar_whatsapp_web
   garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa
