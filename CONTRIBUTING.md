@@ -77,6 +77,8 @@ With `include-core`, which is on by default, the action also publishes the skill
 
 GitHub is where skills are written. The sync action is the only writer of the skill pages in Notion, so nobody edits those pages or their database there.
 
+The sync also writes the project instructions page in Notion from the `AGENTS.md`, as ADR 0008 decides, with the description and `metadata.version` of its frontmatter and the parameters in a YAML code block at the end. Nobody edits that page by hand: the change goes to the `AGENTS.md` of the business harness.
+
 The schema of a skill page is `.agents/schemas/skill-page.schema.json`. Each business keeps its own mapping, with the data source id, the property names and the status option names. `.agents/mappings/skill-page.notion.example.json` is the model.
 
 A model in `.agents/assets/templates/` is published to a models database only when the business has `.agents/mappings/template-page.notion.json`, as ADR 0015 decides. Its schema is `.agents/schemas/template-page.schema.json`, and `.agents/mappings/template-page.notion.example.json` is the model. The sync is the only writer of the properties that mapping binds and of the page body.

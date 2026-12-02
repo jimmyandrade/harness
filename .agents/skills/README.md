@@ -147,6 +147,7 @@ flowchart LR
     gerenciar_estoque["gerenciar-estoque"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     gravar_termos_no_vocabulario["gravar-termos-no-vocabulario"]
+    gravar_texto_no_notion["gravar-texto-no-notion"]
     identificar_duplicata["identificar-duplicata"]
     identificar_pagamento["identificar-pagamento"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
