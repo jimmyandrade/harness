@@ -179,6 +179,7 @@ flowchart LR
     procurar_inscricao["procurar-inscricao"]
     procurar_oportunidade["procurar-oportunidade"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
+    procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
     procurar_venda["procurar-venda"]
@@ -1115,6 +1116,10 @@ flowchart LR
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
   procurar_pedido_de_revisao --> definir_pessoa
   procurar_pedido_de_revisao --> enviar_mensagem_no_slack
+  procurar_resposta_pronta --> conversar_no_whatsapp
+  procurar_resposta_pronta --> identificar_duplicata
+  procurar_resposta_pronta --> procurar_banco_de_dados
+  procurar_resposta_pronta --> redigir_com_tom_de_voz
   procurar_tarefa --> procurar_inscricao
   procurar_variacao_de_termo --> definir_vocabulario
   procurar_venda --> definir_grafia
