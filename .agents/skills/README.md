@@ -39,7 +39,6 @@ flowchart LR
     completar_despesa_de_compra["completar-despesa-de-compra"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conciliar_recebimento["conciliar-recebimento"]
-    conferir_login_salvo["conferir-login-salvo"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
@@ -218,6 +217,7 @@ flowchart LR
     transcrever_audio_e_video["transcrever-audio-e-video"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
     triar_conversas["triar-conversas"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
     verificar_origem_do_link["verificar-origem-do-link"]
@@ -359,6 +359,7 @@ flowchart LR
   configurar_harness_de_negocio --> criar_pull_request
   configurar_harness_de_negocio --> definir_issue_do_github
   configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
+  configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   consultar_responsavel_pela_oportunidade --> acompanhar_retornos_pendentes
   consultar_responsavel_pela_oportunidade --> analisar_regulamento_da_oportunidade
   consultar_responsavel_pela_oportunidade --> definir_agenda
@@ -1334,6 +1335,7 @@ flowchart LR
   triar_conversas --> rotular_item
   triar_conversas --> transcrever_audio_e_video
   triar_conversas --> usar_whatsapp_web
+  usar_gerenciador_de_senhas --> configurar_harness_de_negocio
   usar_whatsapp_web --> acompanhar_resposta_no_whatsapp
   usar_whatsapp_web --> anexar_arquivo_no_whatsapp
   usar_whatsapp_web --> conversar_no_whatsapp
