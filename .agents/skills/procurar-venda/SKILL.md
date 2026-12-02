@@ -5,13 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-grafia
     - evoluir-habilidade
     - lancar-despesa-da-empresa
     - lancar-venda
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Procurar venda
@@ -39,7 +39,7 @@ flowchart LR
   Q -->|gasto| D[lancar-despesa-da-empresa]
 ```
 
-As vendas ficam em `Banco de vendas`. Com ele vazio, siga `procurar-banco-de-dados`, dizendo que o banco guarda as vendas e tem a data e a hora da venda, o valor e a pessoa cliente. Não use a lista de outro workspace.
+As vendas ficam em `Banco de vendas`. Com ele vazio, siga `procurar-antes-de-perguntar`, dizendo que o banco guarda as vendas e tem a data e a hora da venda, o valor e a pessoa cliente. Não use a lista de outro workspace.
 
 Este texto usa conceitos, e o mapeamento de dados do projeto diz o nome de cada propriedade: a data e a hora da venda, o valor pago pelos produtos, o valor com frete, o valor recebido, o status do pagamento, a pessoa cliente, o ponto de contato, as unidades, o produto, o número do pedido, o link do pedido e o identificador da transação.
 
@@ -130,7 +130,7 @@ Se você disser só que não achou quando uma venda bate com o dia e diverge no 
 Se você escolher um banco ou uma propriedade que o projeto não definiu, a busca lê a lista errada e diz que a venda não existe.
 
 1. Leia o parâmetro e o mapeamento de dados do projeto.
-2. Banco vazio: siga `procurar-banco-de-dados`.
+2. Banco vazio: siga `procurar-antes-de-perguntar`.
 3. Não escreva nome de banco nesta habilidade.
 
 ## Exemplos de entrada e saída

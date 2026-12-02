@@ -2,7 +2,7 @@
 name: curadoria-de-referencias-culturais
 description: Pesquisa, confere e registra referências culturais que inspiram nomes, estampas e conceitos de uma coleção, como palavras de línguas indígenas, grafismos de um povo, mitos, obras e fontes acadêmicas. Diz de qual língua e de qual povo vem cada termo, o que cada fonte realmente afirma e o que ainda não foi conferido. Não serve para criar o nome ou a arte (direcao-criativa e designer), registrar marca no INPI (propriedade-industrial) nem para decidir sozinha o uso de um símbolo sagrado.
 skills:
-  - procurar-banco-de-dados
+  - procurar-antes-de-perguntar
   - identificar-duplicata
   - definir-localidade-geografica
   - escrever-link
@@ -22,7 +22,7 @@ metadata:
 - Termos e nomes: levanta o significado de uma palavra de língua indígena ou de outra língua, dizendo a língua e a variedade (tupi antigo, guarani paraguaio, guarani mbya, nheengatu), a grafia da fonte e o que a fonte diz, sem decompor uma palavra para inventar um sentido
 - Grafismos e símbolos: diz de qual povo vem o grafismo, o que ele significa para esse povo segundo fontes da própria comunidade ou de pesquisa com ela, e se o símbolo é de uso aberto, restrito ou sagrado
 - Fontes: ordena o que achou por confiança, de material da própria comunidade e de dicionário ou gramática de referência, passando por pesquisa acadêmica, até resumo gerado por IA, que serve só de pista e nunca de prova
-- Consulta antes de pesquisar: procura primeiro no banco de referências do projeto, achando o banco como manda `procurar-banco-de-dados`, e reaproveita o que já foi conferido em vez de pesquisar de novo
+- Consulta antes de pesquisar: procura primeiro no banco de referências do projeto, achando o banco como manda `procurar-antes-de-perguntar`, e reaproveita o que já foi conferido em vez de pesquisar de novo
 - Registro: grava no banco de referências do projeto cada fonte que achou, inclusive a que descartou, com o motivo, para a próxima busca não repetir o caminho. Cada registro leva título, tipo, tema, fonte, link, data de consulta, resumo curto, língua, povo, nível da fonte e se o uso é aberto, restrito ou sagrado. Antes de criar, segue `identificar-duplicata`
 - Opções: quando a pessoa pergunta por nomes, traz candidatos com a língua, o sentido confirmado, a fonte, o risco de uso e o que falta conferir, sem escolher por ela
 

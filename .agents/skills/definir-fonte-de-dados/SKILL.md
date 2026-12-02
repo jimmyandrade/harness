@@ -3,11 +3,11 @@ name: definir-fonte-de-dados
 description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista ou um campo entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - descrever-habilidade-ou-schema
     - evoluir-habilidade
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Definir fonte de dados
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Descreva a fonte com JSON Schema e um mapeamento do Notion separado, como decide a ADR 0001. O schema usa nomes lógicos e fica igual de um negócio para outro. O mapeamento liga cada nome lógico à lista e às propriedades daquele negócio. O nome e a descrição do schema seguem `descrever-habilidade-ou-schema`.
 
-O schema e o mapeamento de uma fonte do negócio ficam no harness de negócio, nunca no core. Não escreva schema para um banco que o workspace conectado não lê, nem invente os campos dele. Para achar um banco que já existe, siga `procurar-banco-de-dados`.
+O schema e o mapeamento de uma fonte do negócio ficam no harness de negócio, nunca no core. Não escreva schema para um banco que o workspace conectado não lê, nem invente os campos dele. Para achar um banco que já existe, siga `procurar-antes-de-perguntar`.
 
 ### Passo 2
 
