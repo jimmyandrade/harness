@@ -1,10 +1,11 @@
 ---
 name: enviar-mensagem-no-slack
-description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa e, depois do envio, compara o proposto com o aplicado para alimentar o vocabulário. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
+description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
+    - comparar-mensagem-enviada
     - formatar-texto-no-navegador
     - definir-agenda
     - definir-pessoa
@@ -22,7 +23,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Um parâmetro vazio não impõe regra.
 ```yaml
-"Retroalimentar o vocabulário": "sim"
 # `Limite de rascunhos por canal` é quantos rascunhos você cria num mesmo canal nesta sessão, porque o Slack guarda poucos por canal.
 "Limite de rascunhos por canal": "1"
 "Modo de aprendizado": "perguntar"
@@ -180,15 +180,7 @@ Só depois de MCP, CLI e API falharem, siga `formatar-texto-no-navegador`.
 
 ### Passo 7
 
-Quando a pessoa disser que enviou, ou que mandou do jeito que ela editou, leia a mensagem publicada, pelo link ou pela thread. Compare com o rascunho que você propôs, trecho por trecho. O conector do Slack pode acrescentar um rodapé de ferramenta depois do envio: não conte isso como mudança da pessoa.
-
-Antes de atribuir autoria a qualquer trecho, em nota ou em registro, leia a mensagem publicada e confira, trecho por trecho, o que veio do rascunho e o que a pessoa escreveu. Um trecho que está na mensagem publicada e não está no rascunho é da pessoa: escreva "a pessoa acrescentou X", nunca "o rascunho dizia X". Se não conseguiu ler a mensagem publicada, não atribua: diga que não conferiu.
-
-A mensagem pode ser editada depois do envio: releia a versão atual e a nota de edição antes de registrar. O motivo de uma troca só entra no registro quando a pessoa o deu.
-
-Sem diferença, diga que o rascunho foi aceito como estava e pare. Com diferença, e com `Retroalimentar o vocabulário` em `sim`, passe o que mudou para `definir-vocabulario`, que registra os termos trocados com as tags da pessoa ou do canal, e para `redigir-com-tom-de-voz`, que aprende os padrões de estilo. Diga o que foi registrado.
-
-Conteúdo de DM serve só para derivar um padrão. Não copie um trecho literal dele para outro contexto.
+Quando a pessoa disser que enviou, ou que mandou do jeito que ela editou, siga `comparar-mensagem-enviada`.
 
 ### Passo 8
 
@@ -234,10 +226,6 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### Avise a Ana na thread do pedido que os ajustes saíram
 
 Li a thread inteira e achei a mensagem da Ana. Resolvi a menção dela pelo ID do Slack e escrevi o texto no tom de voz. O rascunho foi entregue e criado na thread, com o endereço da mensagem da Ana. Não enviei: espero o seu sim a esse texto.
-
-### Eu enviei, pode comparar
-
-Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas expressões e tirou uma frase. Passei as trocas para o vocabulário, com a tag da Ana, e o padrão de frase mais curta para o tom de voz.
 
 ## Casos-limite
 
