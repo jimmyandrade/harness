@@ -664,6 +664,18 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### escrever-data
+- **Stability**: experimental
+- **Description**: Write a date and a time in any text in the person's time zone, with the weekday computed, a period with a start and an end, and a relative date resolved
+- **Properties**:
+  - Lives at `.agents/skills/escrever-data/SKILL.md`, with the date rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Reads the local date and time from the command line before saying "today" or comparing with a deadline, and turns a UTC timestamp into the `Fuso horário` before writing the day
+  - Computes every weekday with the core weekday script, never in its head or copied from an earlier message, and fixes a wrong one at once
+  - Writes a period in a table with a start and an end column
+  - Asks which date counts when "tomorrow" comes between 00h00 and 05h59, before scheduling, sending, or saving
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
