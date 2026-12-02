@@ -72,6 +72,20 @@ Funcionalidade: Resposta pronta
       Então diz o que achou, com os links
       Mas não apaga nem junta nada sem a pessoa pedir
 
+    Exemplo: Resposta salva sem canal ou gatilho fora do formato
+      Dado que a habilidade vê uma resposta salva sem canal, ou um gatilho com sublinhado, hífen ou espaço, ou diferente entre o sugerido pela IA e o da pessoa
+      Quando devolve o resultado
+      Então diz o que achou, com os links
+      Mas não corrige sem a pessoa pedir
+
+  Regra: a cópia achada também respeita o vocabulário
+
+    Exemplo: Cópia com termo desaconselhado
+      Dado que a cópia achada traz termo proibido ou desaconselhado pelo vocabulário da marca
+      Quando a habilidade a confere pelo tom de voz
+      Então diz quais termos reprovaram e entrega uma versão ajustada como sugestão
+      E não muda a cópia do banco nem cria resposta salva para ela até a pessoa decidir
+
   Regra: o texto sai preenchido e só é enviado com o sim
 
     Exemplo: Campos da cópia
