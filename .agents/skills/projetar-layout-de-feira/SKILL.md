@@ -10,6 +10,7 @@ metadata:
     - analisar-regulamento-da-oportunidade
     - definir-ativo-imobilizado
     - escolher-ferramentas-de-imagem
+    - evoluir-habilidade
     - procurar-oportunidade
     - validar-layout-de-feira
 ---

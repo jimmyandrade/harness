@@ -29,7 +29,7 @@ Funcionalidade: Validar o layout de uma feira
   Regra: layout de organização passa pelos cinco critérios
 
     Exemplo: uma baia fica colada à pilastra
-      Dado um layout projetado em que uma baia encosta numa pilastra
+      Dado que um layout projetado tem uma baia encostada numa pilastra
       Quando a habilidade confere as opções
       Então ela reprova a opção no critério da pilastra
       E devolve a opção a projetar-layout-de-feira com o motivo

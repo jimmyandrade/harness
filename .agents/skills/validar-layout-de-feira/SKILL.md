@@ -7,6 +7,7 @@ metadata:
   related:
     - definir-ativo-imobilizado
     - definir-negociacao
+    - evoluir-habilidade
     - organizar-ponto-de-contato
     - procurar-oportunidade
     - projetar-layout-de-feira
