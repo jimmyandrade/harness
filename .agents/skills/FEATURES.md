@@ -631,6 +631,7 @@ How these skills relate is in `README.md`, in this folder.
   - Keeps a script used by one skill in its `scripts/`, and a script used by several in `.agents/scripts/<nome>/`
   - Names scripts and shared script folders in `Idioma do nome dos scripts`, English by default and overridable in the project instructions
   - Keeps input and output templates out of the body, with one sentence that says when to read them
+  - Opens a cited output model from the project's or the core's models folder, or in Notion from `Banco de modelos no Notion` or by its exact title, and says it is missing instead of inventing the format
   - Keeps commands out of the steps and lists them only in Scripts disponíveis, with a path for Notion, where the script may be missing
   - Keeps a case decision the skill learns from the person in a Mermaid decision tree in a `.mmd` file next to `config.yaml`, read top to bottom
   - Regenerates the skill graph in the skills `README.md` after `metadata.related` changes, and does not commit while the Lefthook check fails
@@ -1102,7 +1103,7 @@ How these skills relate is in `README.md`, in this folder.
   - Measures the instructions with the skill checker before and after, against the skill body limits
   - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
   - Sends no list of files and folders to any document, since the command line lists them
-  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for anywhere, Notion only, and coding tools only
+  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for Notion only and coding tools only, and no part for anywhere: every rule lives in a skill
   - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
   - Creates each destination before removing the passage, then updates the references to the old location
   - Keeps every YAML a skill or a project writes valid, with short one-line parameters, and reads it with a parser before saying it is done
