@@ -3,13 +3,14 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
   related:
     - acompanhar-resposta-no-whatsapp
     - anexar-arquivo-no-whatsapp
+    - consultar-responsavel-pela-oportunidade
     - conversar-no-whatsapp
     - definir-negociacao
     - definir-pessoa
@@ -77,6 +78,7 @@ Antes de qualquer rascunho, diga o que o contato respondeu, com as palavras dele
 A mesma pessoa ou empresa pode ter mais de um pedido aberto, como duas impressões em materiais diferentes. Antes de rascunhar, liste os pedidos abertos com ela. A mensagem diz de qual pedido trata, pelo material e pelo uso. Com mais de um, numere cada um, com o material e o que precisa agora, como o prazo. Resposta que não diz a qual pedido responde: confirme de qual ele falava, antes de seguir.
 
 Confira no manual da oportunidade cada exigência do organizador, como a janela de montagem, e use a que ele dá.
+A mensagem a uma organização sobre espaço, formato ou inscrição segue `consultar-responsavel-pela-oportunidade`.
 
 A resposta que confirma interesse diz de qual oferta fala, pela organização e pelo formato. Duas ofertas parecidas, no mesmo lugar ou perto das mesmas datas, não entram na mesma frase.
 
@@ -261,12 +263,10 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 - O rascunho parece certo porque soa natural. Soar natural não é estar no vocabulário: a classificação mostra a palavra que a pessoa já recusou, como a forma que marca gênero.
 - O nome de quem atendeu parece óbvio. O nome que o cadastro ou a conversa antiga traz pode não ser o de quem falou na visita. Confirme com quem a pessoa falou antes de usar o nome, e sem fonte escreva a mensagem sem nome.
 - O widget parece guardar o rascunho. Ele sobe com a conversa e some, e a pessoa não acha o que ficou pendente. O artefato com os rascunhos pendentes fica no mesmo endereço.
-- Um bloco de código parece prévia suficiente. Com a ferramenta de widget, a pessoa também espera o widget editável, com copiar e aprovar.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
 - A caixa de marcar parece só do agente. A pessoa também a marca, e a marca dela não se desfaz.
 - A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
-- Uma chave Pix em forma de e-mail parece só um destino de pagamento. Quando a organização a mandou para pagar, o comprovante vai para esse endereço, e perguntar se ele serve repete o que ela já disse.
 
 ## Scripts disponíveis
 

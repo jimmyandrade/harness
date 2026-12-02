@@ -1183,6 +1183,7 @@ flowchart LR
   publicar_revisao_de_codigo --> priorizar_itens
   rascunhar_mensagem --> acompanhar_resposta_no_whatsapp
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
+  rascunhar_mensagem --> consultar_responsavel_pela_oportunidade
   rascunhar_mensagem --> conversar_no_whatsapp
   rascunhar_mensagem --> definir_janela_de_contato
   rascunhar_mensagem --> definir_negociacao
