@@ -456,9 +456,11 @@ flowchart LR
   criar_ponto_de_contato --> criar_oportunidade
   criar_ponto_de_contato --> definir_agenda
   criar_ponto_de_contato --> definir_grupo_de_oportunidades
+  criar_ponto_de_contato --> definir_negociacao
   criar_ponto_de_contato --> lancar_despesa_da_empresa
   criar_ponto_de_contato --> organizar_ponto_de_contato
   criar_ponto_de_contato --> procurar_oportunidade
+  criar_ponto_de_contato --> usar_whatsapp_web
   criar_pull_request --> atualizar_branch_do_pull_request
   criar_pull_request --> criar_commit
   criar_pull_request --> escrever_link
@@ -650,6 +652,7 @@ flowchart LR
   definir_medicao_de_metrica --> reconhecer_imagem
   definir_negociacao --> abordar_contato
   definir_negociacao --> acompanhar_retornos_pendentes
+  definir_negociacao --> criar_ponto_de_contato
   definir_negociacao --> definir_agenda
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
