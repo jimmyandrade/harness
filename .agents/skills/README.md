@@ -43,6 +43,7 @@ flowchart LR
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     consultar_vocabulario["consultar-vocabulario"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     conversar_no_whatsapp["conversar-no-whatsapp"]
     convidar_para_evento["convidar-para-evento"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
@@ -273,6 +274,7 @@ flowchart LR
   acompanhar_resposta_no_whatsapp --> rotular_item
   acompanhar_resposta_no_whatsapp --> usar_whatsapp_web
   acompanhar_retornos_pendentes --> acompanhar_resposta_no_whatsapp
+  acompanhar_retornos_pendentes --> contornar_falha_de_ferramenta
   acompanhar_retornos_pendentes --> definir_hospedagem
   acompanhar_retornos_pendentes --> definir_negociacao
   acompanhar_retornos_pendentes --> definir_obrigacao_financeira
@@ -381,6 +383,7 @@ flowchart LR
   consultar_vocabulario --> definir_vocabulario
   consultar_vocabulario --> procurar_variacao_de_termo
   consultar_vocabulario --> redigir_com_tom_de_voz
+  contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   conversar_no_whatsapp --> acompanhar_resposta_no_whatsapp
   conversar_no_whatsapp --> anexar_arquivo_no_whatsapp
   conversar_no_whatsapp --> comunicar_novidade_do_produto
