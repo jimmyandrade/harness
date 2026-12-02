@@ -73,6 +73,7 @@ flowchart LR
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
     definir_estampa["definir-estampa"]
+    definir_feedback_de_cliente["definir-feedback-de-cliente"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
@@ -564,6 +565,17 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_banco_de_dados
+  definir_feedback_de_cliente --> conversar_no_whatsapp
+  definir_feedback_de_cliente --> definir_cliente_da_loja
+  definir_feedback_de_cliente --> definir_composicao_textil
+  definir_feedback_de_cliente --> definir_perfil_social
+  definir_feedback_de_cliente --> definir_pessoa
+  definir_feedback_de_cliente --> definir_tarefa
+  definir_feedback_de_cliente --> definir_tecido
+  definir_feedback_de_cliente --> identificar_duplicata
+  definir_feedback_de_cliente --> procurar_banco_de_dados
+  definir_feedback_de_cliente --> redigir_com_tom_de_voz
+  definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
   definir_fonograma --> definir_obra_musical
