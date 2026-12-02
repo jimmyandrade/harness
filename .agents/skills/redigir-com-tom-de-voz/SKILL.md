@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.32.3"
+  version: "0.33.0"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -13,7 +13,7 @@ metadata:
     - consultar-vocabulario
     - conversar-no-whatsapp
     - definir-negociacao
-    - definir-pessoa
+    - redigir-mensagem-para-uma-pessoa
     - evoluir-habilidade
 ---
 
@@ -25,8 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Público` é o público padrão. Vazio, o pedido informa. Se o pedido nomeia outro público, vale o do pedido. As regras de voz ficam nesta habilidade e no vocabulário. Um playbook antigo não é uma segunda fonte: a regra dele entra aqui ou no vocabulário.
 "Público": ""
-# `Pessoa que fala`: quem assina a mensagem para uma pessoa, com a empresa. Vazio, pergunte quem fala.
-"Pessoa que fala": ""
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -53,9 +51,9 @@ O texto redigido que a pessoa vai aprovar antes do envio, no bloco e no widget, 
 
 Consulte o vocabulário com `consultar-vocabulario`, com as `tags` de quem fala, do evento, do canal e do formato do texto, no idioma do texto que vai escrever. Ele classifica o texto, consulta cada expressão que o texto pode usar, inteira, e devolve o `when` dos termos permitidos com ressalva, que vale para este texto.
 
-Quem fala vem de `Pessoa que fala` e das instruções do projeto: pergunte só se nenhuma fonte disser. Só diga que o vocabulário não existe depois de consultá-lo.
+Quem fala vem das instruções do projeto: pergunte só se nenhuma fonte disser. Só diga que o vocabulário não existe depois de consultá-lo.
 
-Mensagem para uma pessoa sai de uma pessoa, a `Pessoa que fala`, nunca da empresa, e continua a conversa que já houve: leia-a antes de rascunhar. Detalhes em `references/mensagem-para-uma-pessoa.md`.
+Mensagem para uma pessoa, que sai da `Pessoa que fala` e continua a conversa que já houve, segue `redigir-mensagem-para-uma-pessoa`. Esta habilidade entrega o vocabulário e a classificação do texto.
 
 Para o tom de quem fala, siga `perfilar-tom-de-voz`.
 
@@ -84,18 +82,6 @@ Emoji marcado como evitar, proibido, ruim, desalinhado ou restrito não entra na
 Termo da categoria `cliche` não entra como palavra final. A descrição pede imagem, cena, ação, efeito ou situação com a mesma sensação. Use isso. Não troque o clichê por sinônimo. A frase em `rejected` e o termo ligado em `related` também ficam de fora.
 
 Frase que sugere perda consumada, cobrança agressiva, exclusão, capacitismo, ameaça real, culpa ou sensação incompatível com o tom sai do texto. A alternativa mantém desejo, urgência e conversa natural, sem dizer que a pessoa já perdeu a chance. O motivo dessa rejeição fica na descrição do termo no vocabulário. Sem essa linha, não invente o termo.
-
-Mensagem para uma pessoa não revela contexto interno que ela não precisa saber e que pode deixá-la desconfortável, como a troca frequente de pessoas no papel que ela assume. O motivo neutro entra no lugar, como uma mudança na padronização. A mensagem abre pelo que muda para ela.
-
-A mensagem chama a pessoa como o cadastro de `definir-pessoa` diz que ela é chamada. Um apelido que a pessoa nunca usou conosco e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar. Sem nenhum dos dois, não chame por nome: o nome de um perfil ou de uma conta, como o de uma organização, não é o de quem responde.
-
-O tratamento carinhoso que a própria pessoa usa conosco, como "meu querido", "amiga" ou um diminutivo afetuoso, volta na mesma medida: é rapport, e não apelido inventado. Leia as últimas mensagens dela antes de rascunhar e devolva o mesmo calor, também o do conteúdo (agradecimento, entusiasmo, exclamações), a risada e o emoji, dentro do vocabulário, sem perguntar se pode. Quem é cordial e formal recebe o mesmo tom, e o calor não se oferece a quem não o deu primeiro. A mensagem longa e calorosa não recebe só o pedido: abra com um retorno ao que disse.
-
-Isso vale também quando a pessoa tem perfil de tom no vocabulário: os termos do perfil, como "te", entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
-
-A saudação com que ela abre a conversa volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
-
-A saudação do período sai uma vez por dia em cada conversa. Se uma mensagem nossa já saudou hoje, a seguinte começa direto, sem bom dia, boa tarde nem boa noite.
 
 Afirmação de fato que só vem de uma busca ou de uma leitura sua, como "conferi o código e só X usa Y", não entra como certeza.
 Escreva o que você viu ("não vi Z usar") e, quando alguém é dono do assunto, formule a conferência como pergunta a essa pessoa ("só X usa Y, certo?").
@@ -159,28 +145,11 @@ Se você manter a palavra clichê, ou trocar por outro termo da mesma fórmula, 
 
 ### Expressão ignorada na classificação
 
-Se você ler só `words` na resposta de `classify_text`, uma expressão proibida de mais de uma palavra passa no rascunho, porque a classificação a devolve em `expressions`.
+Se você ler só `words` na resposta de `classify_text`, uma expressão de mais de uma palavra passa no rascunho, porque a classificação a devolve em `expressions`, onde `case_matches` falso marca a caixa diferente da cadastrada.
 
-1. Depois de rascunhar, classifique o texto inteiro e leia `words` e `expressions`.
-2. Antes de rascunhar, consulte as expressões que o texto pode usar, inteiras, com `lookup_terms`, para ler a linha completa de cada uma.
-3. Tire a que voltar proibida ou a evitar, com a troca da linha.
-
-### Tratamento carinhoso não devolvido
-
-Se você escrever num tom neutro ou formal para quem nos trata com carinho, como "meu querido", o texto sai correto e frio, e a pessoa percebe que não houve rapport.
-
-1. Leia as últimas mensagens dela antes de rascunhar.
-2. Devolva o mesmo tratamento, a mesma saudação, com o mesmo alongamento de vogal, e o mesmo grau de calor, dentro do vocabulário.
-3. Não transforme isso em pergunta à pessoa que escreve, e não use apelido que ela não usou.
-4. Com perfil de tom, aplique os termos dele e, além deles, o calor das últimas mensagens: o perfil sozinho deixa o texto frio.
-
-### Nome ou saudação que a conversa já resolveu
-
-Se você chamar o contato pelo nome do perfil ou repetir a saudação que já saiu hoje, o texto soa descuidado e a pessoa corrige de novo.
-
-1. Chame por nome só quem se apresentou ou consta no cadastro. O nome da conta não vale.
-2. Leia as mensagens nossas de hoje na conversa antes de abrir o texto.
-3. Com saudação já enviada hoje, comece direto pelo assunto.
+1. Depois de rascunhar, classifique o texto inteiro, com o trecho que já existia, e leia `words` e `expressions`.
+2. Antes de rascunhar, consulte inteiras, com `lookup_terms`, as expressões que o texto pode usar, como o nome do produto.
+3. Tire a que voltar proibida ou a evitar, com a troca da linha. A de `case_matches` falso vai como o termo cadastrado.
 
 ### Fala de outra pessoa
 
@@ -260,7 +229,7 @@ Consultei o vocabulário com as tags de quem fala, do festival e do palco. As fa
 
 ### Rascunhe a resposta. O texto pode usar uma expressão de duas ou mais palavras.
 
-Classifiquei o rascunho: uma expressão de duas palavras voltou proibida em `expressions`. Escrevi a frase sem ela, com a troca da linha. Ler só `words` teria deixado a expressão passar.
+Classifiquei o texto inteiro, com o trecho que já existia: uma expressão voltou proibida em `expressions` e o nome do produto voltou com `case_matches` falso. Troquei a primeira pela linha e escrevi o nome como o termo cadastrado. Ler só `words` teria deixado as duas passarem.
 
 ### Escreva o assunto do e-mail. A pessoa vê isso no celular.
 
@@ -275,7 +244,7 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 - O pedido altera um formato de conteúdo: pare. A copy não muda esse formato.
 - Título só «Reservado», «Evento», «Reunião» ou «Feira»: leve o nome canônico. Provisório pode abrir com «Reservado para» ou «A confirmar».
 - A grafia ainda não foi conferida: pare. Use a grafia que a pessoa ou as instruções do projeto já fecharam. Não grave a forma do pedido.
-- O rascunho tem uma expressão de mais de uma palavra: `classify_text` a devolve em `expressions`, fora de `words`. Leia as duas listas e consulte a expressão inteira com `lookup_terms` quando precisar da linha completa.
+- O rascunho tem uma expressão de mais de uma palavra, como o nome do produto: `classify_text` a devolve em `expressions`, fora de `words`. Leia as duas listas, classifique o texto inteiro e consulte a expressão inteira com `lookup_terms`. `case_matches` falso é grafia errada, mesmo com nível `allowed`.
 
 ## Pegadinhas
 
@@ -285,13 +254,11 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 - Emoji parece enfeite de legenda. Ele é vocabulário. O nível vem da linha. Sem linha, a copy espera.
 - Um emoji na moda parece melhor que a regra. Evitar, proibido, ruim, desalinhado e restrito saem da versão final.
 - Um sinônimo parece resolver o clichê. A troca é imagem, cena, ação, efeito ou situação. A palavra literal, a frase rejeitada e o termo ligado ficam de fora.
-- O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
 - Assunto de e-mail parece legenda. No celular ele é notificação: curto, pessoal e com curiosidade.
-- Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - Oferecer disponibilidade no fim parece cortesia. "Se preferir, me fala" e "qualquer dúvida, me chama" deixam a pessoa com mais uma tarefa. Peça uma ação simples ou deixe-a livre para ajustar.
 - Título publicitário parece o tom de voz. O texto pede intenção, recorte e conexão, e recusa a fórmula genérica. A busca precisa continuar achando o nome canônico.
 - "Reunião com X" parece claro. Em evento externo, o título diz o encontro e guarda o nome mais buscável.
-- A classificação do rascunho parece listar só palavras. A expressão de mais de uma palavra vem em `expressions`, fora de `words`: ler só `words` a deixa passar.
+- A classificação do rascunho parece listar só palavras. A expressão de mais de uma palavra vem em `expressions`, fora de `words`: ler só `words` a deixa passar. O trecho que já existia parece conferido, mas entra na classificação junto com o novo.
 - Guardar o comando da CLI numa variável de shell parece encurtar a chamada. O zsh não separa as palavras da variável e a chamada falha. Escreva o comando inteiro.
 - Criatividade parece substituir o campo estruturado. Edição, data, cidade e contexto curto podem entrar no título quando ajudam a busca. Horário, convidados, link e página continuam fora do título.
 

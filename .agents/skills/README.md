@@ -193,6 +193,7 @@ flowchart LR
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
+    redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
@@ -1187,10 +1188,16 @@ flowchart LR
   redigir_com_tom_de_voz --> consultar_vocabulario
   redigir_com_tom_de_voz --> conversar_no_whatsapp
   redigir_com_tom_de_voz --> definir_negociacao
-  redigir_com_tom_de_voz --> definir_pessoa
   redigir_com_tom_de_voz --> definir_vocabulario
   redigir_com_tom_de_voz --> perfilar_tom_de_voz
   redigir_com_tom_de_voz --> rascunhar_mensagem
+  redigir_com_tom_de_voz --> redigir_mensagem_para_uma_pessoa
+  redigir_mensagem_para_uma_pessoa --> conversar_no_whatsapp
+  redigir_mensagem_para_uma_pessoa --> definir_negociacao
+  redigir_mensagem_para_uma_pessoa --> definir_pessoa
+  redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
+  redigir_mensagem_para_uma_pessoa --> rascunhar_mensagem
+  redigir_mensagem_para_uma_pessoa --> redigir_com_tom_de_voz
   registrar_aporte_ou_retirada --> definir_ativo_imobilizado
   registrar_aporte_ou_retirada --> definir_conta_bancaria
   registrar_aporte_ou_retirada --> definir_lancamento_financeiro
