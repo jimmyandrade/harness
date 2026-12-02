@@ -1017,6 +1017,7 @@ flowchart LR
   levantar_gravacoes_de_reunioes --> procurar_agenda
   levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao
   levantar_gravacoes_de_reunioes --> transcrever_audio_e_video
+  levantar_gravacoes_de_reunioes --> usar_gerenciador_de_senhas
   liberar_espaco_em_disco --> limpar_copias_de_trabalho
   limpar_copias_de_trabalho --> criar_copia_de_trabalho
   limpar_copias_de_trabalho --> criar_pull_request
