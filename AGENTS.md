@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.78.1"
+  version: "1.78.2"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -56,10 +56,6 @@ metadata:
 - Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde (PR, tarefa, canal) e, se o sim é a arquivos ou a um texto, quais são, com a quantidade, enviando-os junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança. Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai marcado como deduzido, com a origem: o sim ao conjunto não o confirma. Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, em uma frase simples, com o efeito prático de cada opção; o botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
 - Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e nomeia se o clique é no aplicativo ou na página da conta no navegador.
 - Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo ou um arquivo, só por número, posição, categoria, contagem ou "acima": a conversa longa o empurra para cima e a referência se perde. Cite o nome exato. Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listá-lo como pendente, confira na fonte ou no canal de destino se ainda está.
-- Uma data ou hora em UTC (`gh`, API, comprovante) entra na resposta no fuso da pessoa, com o dia local: o dia nunca se lê direto do carimbo. Antes de dizer "hoje" ou comparar com um prazo, leia a data e a hora locais por comando.
-- Toda data escrita com dia da semana, em qualquer texto, tem o dia calculado antes de escrever: pelo `weekday.py` do core harness ou, sem comando, contando a partir de uma data de dia conhecido e avançando o resto da divisão por 7. Nunca deduza o dia de cabeça nem o copie de uma mensagem anterior. Dia errado: corrija na hora e diga o certo.
-- Tabela com o período de um evento, feira, inscrição ou compromisso tem uma coluna de início e outra de fim, nunca uma só de dias, como "19 e 20/12". Data única repete nas duas. A data segue a fonte, com ano quando cruza o ano ou é ambígua, e o dia da semana só entra calculado.
-- Um pedido com data relativa, como "hoje" ou "amanhã", se resolve pela data e hora da pessoa no momento da mensagem, lidas por comando, no `Fuso horário`. Entre 00h00 e 05h59 ela pode estar no dia anterior e chamar de "amanhã" o dia que já começou: antes de agendar, enviar ou gravar, diga as duas datas, cada uma com o dia da semana, e pergunte qual vale. Se o texto a enviar cita um dia, como "no domingo", confira se combina com a data escolhida. Fora desse intervalo, resolva sem perguntar.
 
 ## Execução
 

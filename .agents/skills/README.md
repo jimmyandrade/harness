@@ -129,6 +129,7 @@ flowchart LR
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
     escrever_copywriting["escrever-copywriting"]
+    escrever_data["escrever-data"]
     escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
     escrever_link["escrever-link"]
@@ -263,6 +264,7 @@ flowchart LR
   acompanhar_resposta_no_whatsapp --> definir_negociacao
   acompanhar_resposta_no_whatsapp --> definir_pessoa
   acompanhar_resposta_no_whatsapp --> definir_rotina
+  acompanhar_resposta_no_whatsapp --> escrever_data
   acompanhar_resposta_no_whatsapp --> identificar_duplicata
   acompanhar_resposta_no_whatsapp --> rascunhar_mensagem
   acompanhar_resposta_no_whatsapp --> rotular_item
@@ -293,6 +295,7 @@ flowchart LR
   analisar_regulamento_da_oportunidade --> definir_grupo_de_oportunidades
   analisar_regulamento_da_oportunidade --> definir_tarefa
   analisar_regulamento_da_oportunidade --> definir_viagem
+  analisar_regulamento_da_oportunidade --> escrever_data
   analisar_regulamento_da_oportunidade --> inscrever_na_oportunidade
   analisar_regulamento_da_oportunidade --> organizar_ponto_de_contato
   analisar_regulamento_da_oportunidade --> procurar_tarefa
@@ -392,6 +395,7 @@ flowchart LR
   conversar_no_whatsapp --> diagnosticar_funil
   conversar_no_whatsapp --> dividir_mensagem
   conversar_no_whatsapp --> enviar_email
+  conversar_no_whatsapp --> escrever_data
   conversar_no_whatsapp --> escrever_link
   conversar_no_whatsapp --> lancar_despesa_da_empresa
   conversar_no_whatsapp --> ler_anexo_da_conversa
@@ -450,6 +454,7 @@ flowchart LR
   criar_oportunidade --> definir_local_fisico
   criar_oportunidade --> definir_localidade_geografica
   criar_oportunidade --> enviar_email
+  criar_oportunidade --> escrever_data
   criar_oportunidade --> inscrever_na_oportunidade
   criar_oportunidade --> organizar_emails
   criar_oportunidade --> procurar_inscricao
@@ -461,6 +466,7 @@ flowchart LR
   criar_ponto_de_contato --> criar_oportunidade
   criar_ponto_de_contato --> definir_agenda
   criar_ponto_de_contato --> definir_grupo_de_oportunidades
+  criar_ponto_de_contato --> escrever_data
   criar_ponto_de_contato --> lancar_despesa_da_empresa
   criar_ponto_de_contato --> organizar_ponto_de_contato
   criar_ponto_de_contato --> procurar_oportunidade
@@ -482,6 +488,7 @@ flowchart LR
   definir_agenda --> definir_reserva
   definir_agenda --> definir_tipo_do_evento
   definir_agenda --> definir_viagem
+  definir_agenda --> escrever_data
   definir_agenda --> organizar_ponto_de_contato
   definir_agenda --> procurar_agenda
   definir_agenda --> revisar_uso_do_tempo
@@ -560,6 +567,7 @@ flowchart LR
   definir_cronograma --> procurar_oportunidade
   definir_cronograma --> revisar_oportunidade
   definir_cronograma --> sincronizar_cronograma
+  definir_data_significativa --> escrever_data
   definir_data_significativa --> procurar_data_significativa
   definir_empresa --> definir_grafia
   definir_empresa --> definir_perfil_social
@@ -628,6 +636,7 @@ flowchart LR
   definir_issue_do_github --> criar_pull_request
   definir_issue_do_github --> levantar_ambiente_do_repositorio
   definir_janela_de_contato --> definir_pessoa
+  definir_janela_de_contato --> escrever_data
   definir_jornada_de_producao --> definir_agenda
   definir_jornada_de_producao --> definir_agenda_de_popstar
   definir_jornada_de_producao --> organizar_ponto_de_contato
@@ -728,6 +737,7 @@ flowchart LR
   definir_prestacao_de_contas --> redigir_com_tom_de_voz
   definir_prestacao_de_contas --> usar_whatsapp_web
   definir_recurso_de_aprendizado --> definir_agenda
+  definir_recurso_de_aprendizado --> escrever_data
   definir_recurso_de_aprendizado --> procurar_agenda
   definir_reel_do_instagram --> criar_ideia_de_conteudo
   definir_reel_do_instagram --> definir_roteiro_de_video
@@ -760,6 +770,7 @@ flowchart LR
   definir_rotina --> usar_whatsapp_web
   definir_tarefa --> auditar_tarefas
   definir_tarefa --> definir_grafia
+  definir_tarefa --> escrever_data
   definir_tarefa --> procurar_banco_de_dados
   definir_tarefa --> procurar_tarefa
   definir_tecido --> acompanhar_producao_de_produto_fisico
@@ -786,6 +797,7 @@ flowchart LR
   definir_viagem --> acompanhar_veiculo
   definir_viagem --> definir_agenda
   definir_viagem --> definir_inscricao
+  definir_viagem --> escrever_data
   definir_viagem --> lancar_despesa_da_empresa
   definir_viagem --> organizar_ponto_de_contato
   definir_viagem --> procurar_oportunidade
@@ -1048,6 +1060,7 @@ flowchart LR
   organizar_ponto_de_contato --> definir_grupo_de_oportunidades
   organizar_ponto_de_contato --> definir_tarefa
   organizar_ponto_de_contato --> definir_viagem
+  organizar_ponto_de_contato --> escrever_data
   organizar_ponto_de_contato --> fazer_fechamento
   organizar_ponto_de_contato --> procurar_oportunidade
   organizar_ponto_de_contato --> sincronizar_cronograma
@@ -1095,6 +1108,7 @@ flowchart LR
   preparar_tarefa_do_pull_request --> sincronizar_status_da_tarefa
   prever_tempo_de_viagem --> acompanhar_veiculo
   prever_tempo_de_viagem --> definir_viagem
+  prever_tempo_de_viagem --> escrever_data
   prever_tempo_de_viagem --> organizar_ponto_de_contato
   prever_tempo_de_viagem --> sincronizar_cronograma
   procurar_agenda --> criar_oportunidade
@@ -1104,6 +1118,7 @@ flowchart LR
   procurar_agenda --> definir_grupo_de_oportunidades
   procurar_agenda --> definir_recurso_de_aprendizado
   procurar_agenda --> definir_viagem
+  procurar_agenda --> escrever_data
   procurar_agenda --> organizar_ponto_de_contato
   procurar_agenda --> procurar_oportunidade
   procurar_agenda --> revisar_uso_do_tempo
@@ -1111,6 +1126,7 @@ flowchart LR
   procurar_artista --> mesclar_registro
   procurar_banco_de_dados --> identificar_duplicata
   procurar_data_significativa --> definir_data_significativa
+  procurar_data_significativa --> escrever_data
   procurar_email --> analisar_regulamento_da_oportunidade
   procurar_email --> definir_grafia
   procurar_email --> definir_inscricao
@@ -1125,6 +1141,7 @@ flowchart LR
   procurar_oportunidade --> criar_oportunidade
   procurar_oportunidade --> definir_grupo_de_oportunidades
   procurar_oportunidade --> definir_inscricao
+  procurar_oportunidade --> escrever_data
   procurar_oportunidade --> identificar_duplicata
   procurar_oportunidade --> mesclar_registro
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
@@ -1193,6 +1210,7 @@ flowchart LR
   rascunhar_mensagem --> definir_vocabulario
   rascunhar_mensagem --> dividir_mensagem
   rascunhar_mensagem --> enviar_email
+  rascunhar_mensagem --> escrever_data
   rascunhar_mensagem --> escrever_link
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
@@ -1323,6 +1341,7 @@ flowchart LR
   triar_conversas --> definir_rotina
   triar_conversas --> definir_tarefa
   triar_conversas --> enviar_mensagem_no_slack
+  triar_conversas --> escrever_data
   triar_conversas --> identificar_duplicata
   triar_conversas --> ler_anexo_da_conversa
   triar_conversas --> manter_contato_no_whatsapp
@@ -1341,6 +1360,7 @@ flowchart LR
   usar_whatsapp_web --> conversar_no_whatsapp
   usar_whatsapp_web --> definir_negociacao
   usar_whatsapp_web --> definir_rotina
+  usar_whatsapp_web --> escrever_data
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
