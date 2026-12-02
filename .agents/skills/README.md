@@ -1121,6 +1121,7 @@ flowchart LR
   procurar_inscricao --> definir_grafia
   procurar_inscricao --> definir_inscricao
   procurar_inscricao --> procurar_email
+  procurar_oportunidade --> conversar_no_whatsapp
   procurar_oportunidade --> criar_oportunidade
   procurar_oportunidade --> definir_grupo_de_oportunidades
   procurar_oportunidade --> definir_inscricao
