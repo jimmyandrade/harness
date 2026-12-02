@@ -32,7 +32,7 @@ Funcionalidade: Revisão das respostas salvas
 
     Exemplo: Vocabulário
       Dado que uma resposta, do banco ou do canal, tem texto
-      Quando a habilidade a confere pela habilidade de tom de voz
+      Quando a habilidade a confere pela habilidade de tom de voz, com a classificação completa do servidor
       Então lista os termos proibidos ou desaconselhados que ela traz
       E diz se o texto mistura idiomas
 
@@ -45,6 +45,31 @@ Funcionalidade: Revisão das respostas salvas
       Dado que uma resposta salva está disponível para uso e sem canal
       Quando a habilidade a confere
       Então aponta a resposta com o link
+
+  Regra: o vocabulário se confere pela classificação completa do servidor
+
+    Exemplo: Lista de memória não basta
+      Dado que a habilidade conhece de memória alguns termos reprovados
+      Quando confere o vocabulário de um texto
+      Então chama a classificação do servidor de vocabulário
+      E não usa a lista de termos que o agente lembra
+
+    Exemplo: Com e sem a etiqueta do canal
+      Dado que o nível de um termo muda conforme a etiqueta do canal
+      Quando a habilidade classifica um texto de um canal
+      Então classifica com a etiqueta do canal e sem ela
+      E mostra os termos que só reprovam numa das duas
+
+    Exemplo: Em lotes
+      Dado que a resposta do classificador é longa e há dezenas de textos
+      Quando a habilidade confere o vocabulário
+      Então divide os textos em lotes de cerca de dez, um subagente por lote
+      E cada subagente grava o resultado de cada texto
+
+    Exemplo: Versão do servidor no relatório
+      Dado que a conferência terminou
+      Quando a habilidade entrega o relatório
+      Então diz a versão do servidor de vocabulário usada
 
   Regra: os dois lados concordam
 
