@@ -688,6 +688,18 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### contornar-falha-de-ferramenta
+- **Stability**: experimental
+- **Description**: Try the other means of a session, in the configured order, when a tool or a connector fails, is missing, or the task depends on the browser, before asking the person
+- **Properties**:
+  - Lives at `.agents/skills/contornar-falha-de-ferramenta/SKILL.md`, with the execution rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Tries other tools and paths of the same connection before calling a failure a lack of access, and tells a restriction, an empty search, and a permission error apart
+  - Walks `Ordem dos canais de execução`, asking to turn on a connector the person can enable, and stops only when every means failed, saying what each returned
+  - Never works around a permission or security refusal, and asks for the yes again before a side effect when the means changes
+  - Calls the API a page uses instead of driving the browser, checks the focus before typing, and proposes the missing CLI, API, MCP, or skill once per service
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
