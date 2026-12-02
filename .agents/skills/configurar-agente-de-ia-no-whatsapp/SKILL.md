@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.1.7"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -70,6 +70,8 @@ Conectar a loja virtual ao agente é uma autorização à parte, também da pess
 ### Passo 4
 
 Escolha o que a IA aprende nas `Fontes que a IA aprende`. Cada informação vem das políticas e do catálogo do projeto, com `definir-politica` e `consultar-vocabulario`, e nunca do conhecimento geral do modelo. Não coloque dado de cliente, de pessoa ou de conversa.
+
+Com a loja virtual conectada, a IA já chega com a descrição e as políticas da loja, e editar esses campos na Meta é temporário, porque reconectar a loja os substitui. Antes de ligar, leia o que a IA sabe, sem salvar, e compare com as políticas do projeto. A correção entra na loja, não na Meta, e o texto da IA não pode levar marcação crua nem marcador interno.
 
 O que a política manda evitar vira o tópico a evitar da IA. O que a política manda passar a uma pessoa vira a regra de transferência. Uma regra que a política ainda não tem volta à pessoa por `formalizar-decisao`, antes de entrar na IA.
 
