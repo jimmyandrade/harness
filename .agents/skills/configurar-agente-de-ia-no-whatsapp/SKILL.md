@@ -4,7 +4,7 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.8"
+  version: "0.1.9"
   related:
     - consultar-vocabulario
     - conversar-no-whatsapp
@@ -35,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O registro da configuração é a página do agente de IA, no mapeamento de dados do projeto, no workspace conectado. Sem ela nessa conexão, pare e peça. Cada mudança deste fluxo vira um comentário datado nela, com quem decidiu, o que mudou e a fonte.
+O registro da configuração é a página do agente de IA, no mapeamento de dados do projeto, no workspace conectado. Sem ela nessa conexão, pare e peça. Cada mudança deste fluxo vira um comentário datado nela, com quem decidiu, quem executou, o que mudou e a fonte. Quem executou vem do histórico da plataforma, como o da instalação do app na loja, e nunca do usuário do git nem de um palpite. Sem o histórico, pergunte à pessoa quem é.
 
 Antes de abrir qualquer tela, leia o registro e diga o estado atual: elegibilidade, termos, público, fontes e se a IA está ligada.
 
@@ -72,6 +72,8 @@ Conectar a loja virtual ao agente é uma autorização à parte, também da pess
 Escolha o que a IA aprende nas `Fontes que a IA aprende`. Cada informação vem das políticas e do catálogo do projeto, com `definir-politica` e `consultar-vocabulario`, e nunca do conhecimento geral do modelo. Não coloque dado de cliente, de pessoa ou de conversa.
 
 Com a loja virtual conectada, a IA já chega com a descrição e as políticas da loja, e editar esses campos na Meta é temporário, porque reconectar a loja os substitui. Antes de ligar, leia o que a IA sabe, sem salvar, e compare com as políticas do projeto. A correção entra na loja, não na Meta, e o texto da IA não pode levar marcação crua nem marcador interno.
+
+As formas de pagamento se leem na loja, em pagamentos e em canais de vendas, e não nas páginas antigas do projeto. Diga qual forma vale em cada canal, como loja virtual, ponto de venda e redes, e se a compra direto pelo WhatsApp existe. Um app da Meta que só visualiza a loja não fecha pedido, então a IA indica o site. Uma forma que a loja não ativa, como o débito, sai do texto, e o que a loja não mostra, como as parcelas, volta à pessoa.
 
 O que a política manda evitar vira o tópico a evitar da IA. O que a política manda passar a uma pessoa vira a regra de transferência. Uma regra que a política ainda não tem volta à pessoa por `formalizar-decisao`, antes de entrar na IA.
 
