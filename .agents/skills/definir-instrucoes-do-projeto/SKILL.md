@@ -3,10 +3,12 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
+    - escrever-link
+    - responder-a-pessoa
   models:
     - agents-md
 ---
@@ -55,7 +57,13 @@ O guia de contribuição cita o nome de um parâmetro e não copia o valor, para
 
 ### Passo 3
 
-Escreva no `Idioma das instruções do projeto`, uma regra por linha, no imperativo, sem justificar. Separe o que vale em qualquer lugar, o que vale só no Notion e o que vale só em ferramentas de código. A regra de código, inclusive a de segurança, como comando, branch, build e segredo, vai para o guia de contribuição e nunca entra na parte do Notion. A regra que manda usar uma habilidade que fica fora do Notion também vai para o guia de contribuição, porque as instruções do projeto vão inteiras para o Notion. A parte de qualquer lugar copia do modelo, palavra por palavra, as regras fixas: a do idioma das respostas, a dos modelos de saída, a do próximo passo e a dos links. A parte do Notion copia do modelo, palavra por palavra, a abertura, o aviso e as duas subseções. Só as regras sob a identidade do agente e a interação de chat mudam de um projeto para outro. A parte de ferramentas de código é só a ordem de ler o guia, copiada do modelo. A abertura descreve o documento, não o repositório: para quais ferramentas e quais tarefas ele serve.
+Escreva no `Idioma das instruções do projeto`, uma regra por linha, no imperativo, sem justificar. Separe o que vale em qualquer lugar, o que vale só no Notion e o que vale só em ferramentas de código. A abertura descreve o documento, não o repositório: para quais ferramentas e quais tarefas ele serve.
+
+A regra de código, inclusive a de segurança, como comando, branch, build e segredo, vai para o guia de contribuição e nunca entra na parte do Notion. A regra que manda usar uma habilidade que fica fora do Notion também vai para o guia de contribuição, porque as instruções do projeto vão inteiras para o Notion. A parte de ferramentas de código é só a ordem de ler o guia, copiada do modelo.
+
+A parte de qualquer lugar copia do modelo, palavra por palavra, a regra fixa dos modelos de saída. A resposta à pessoa segue `responder-a-pessoa` e o link segue `escrever-link`, e as regras delas não entram nas instruções.
+
+A parte do Notion copia do modelo, palavra por palavra, a abertura, o aviso e as duas subseções. Só as regras sob a identidade do agente e a interação de chat mudam de um projeto para outro.
 
 Leia o modelo de saída `agents-md` quando for gerar a saída.
 
