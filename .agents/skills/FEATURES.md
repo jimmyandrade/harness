@@ -700,6 +700,18 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### procurar-antes-de-perguntar
+- **Stability**: experimental
+- **Description**: Look in the connected sources, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
+- **Properties**:
+  - Lives at `.agents/skills/procurar-antes-de-perguntar/SKILL.md`, with the rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Runs the allowed lookups without asking again for a confirmation already given, and asks only for what the sources lack or a human decision
+  - Answers a question with the analysis and the text, without sending it
+  - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
+  - Runs the skill that covers a task before writing by hand, and resolves the next skill in the connected catalog
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-aplicacao-textil
 - **Stability**: experimental
 - **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
