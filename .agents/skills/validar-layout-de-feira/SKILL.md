@@ -55,7 +55,7 @@ Como expositora, ache a feira e o ponto de contato com `procurar-oportunidade`. 
 
 1. As baias já ocupadas nas edições anteriores do mesmo grupo de oportunidades, na propriedade de espaço ocupado dos pontos de contato, e o que os comentários dizem de cada uma, como pilastra, troca ou tamanho.
 2. As regras da organização, no regulamento e nos comentários da negociação registrados por `definir-negociacao`, como onde a arara não pode ficar.
-3. O que o negócio leva, com a medida de cada bem, por `definir-ativo-imobilizado` e pela lista de itens de `organizar-ponto-de-contato`.
+3. O que o negócio leva, com a medida de cada bem, por `definir-ativo-imobilizado` e pela lista de itens de `organizar-ponto-de-contato`. O kit muda de uma feira para outra: leia nas notas do grupo de oportunidades o que o negócio leva ali, antes de supor o mobiliário de outra feira.
 
 ### Passo 4
 
@@ -95,6 +95,7 @@ Li o mapa e os comentários do ponto de contato. A organização disse que na C5
 - O mapa numera meias baias: some a medida de cada número antes de comparar com o que o negócio ocupou.
 - A baia foi trocada no meio de uma edição: as duas contam no histórico, com o comentário da troca.
 - Não há edição anterior no grupo: diga que não há histórico e siga só com o mapa e as regras.
+- A estrutura da baia já serve de balcão: não some mesa ao kit, porque ela trava o fluxo e polui o espaço.
 
 ## Pegadinhas
 
