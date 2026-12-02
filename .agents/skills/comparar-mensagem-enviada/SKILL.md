@@ -3,7 +3,7 @@ name: comparar-mensagem-enviada
 description: Acha a mensagem que a pessoa enviou a partir de um rascunho, compara com ele trecho por trecho e passa o que mudou ao vocabulário. Usada quando a pessoa diz que enviou, ou enviou editado, um rascunho de mensagem. NÃO serve para redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-vocabulario
     - enviar-mensagem-no-slack
@@ -31,8 +31,9 @@ Se ela não está no destino, procure antes de perguntar à pessoa onde enviou.
 Busque no espaço de trabalho inteiro um trecho exclusivo do rascunho, como um caminho, um número ou uma frase rara, e leia a lista de enviados da pessoa.
 Ela pode ter mandado em outro canal, em outra thread ou com o texto editado.
 
-Sem achar, diga onde procurou e o que cada busca trouxe, e só então pergunte se o envio aconteceu e onde.
-Não pergunte onde está uma mensagem que você não procurou.
+Sem achar, conclua você mesmo que a mensagem não saiu, e diga onde procurou e o que cada busca trouxe.
+Não pergunte à pessoa se o envio aconteceu: ela pode não saber, e conferir é o seu trabalho.
+Ofereça o próximo passo, como entregar o rascunho de novo para ela enviar.
 
 ### Passo 2
 
@@ -63,13 +64,13 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Pergunta antes da busca
+### Pergunta no lugar da conferência
 
-Se você perguntar onde a pessoa enviou sem procurar, ela repete um trabalho que a busca faria, e a resposta depende da memória dela.
+Se você perguntar onde a pessoa enviou, ou se enviou, ela repete um trabalho que a busca faria, e a resposta depende da memória dela, que pode não saber.
 
 1. Busque um trecho exclusivo do rascunho no espaço de trabalho inteiro e nos enviados.
-2. Sem achar, diga onde procurou e o que cada busca trouxe.
-3. Só então pergunte.
+2. Sem achar, conclua que a mensagem não saiu e diga onde procurou e o que cada busca trouxe.
+3. Ofereça o próximo passo, sem perguntar se o envio aconteceu.
 
 ## Exemplos de entrada e saída
 
@@ -82,6 +83,10 @@ Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas e
 ### Enviei (e a mensagem não está na thread)
 
 Busquei o caminho `/produto-x`, que só aparece no rascunho, no espaço de trabalho inteiro e li os seus enviados. Achei a mensagem em outro canal, com uma frase a mais, e comparei a partir dela.
+
+### Enviei (e a mensagem não aparece em lugar nenhum)
+
+Busquei dois trechos exclusivos do rascunho no espaço de trabalho inteiro e li os seus enviados e rascunhos. Nenhuma busca trouxe a mensagem, então ela não saiu. Entreguei o rascunho de novo para você enviar.
 
 ## Casos-limite
 
