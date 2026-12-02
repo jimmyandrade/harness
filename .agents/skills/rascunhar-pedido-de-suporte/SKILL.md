@@ -3,7 +3,7 @@ name: rascunhar-pedido-de-suporte
 description: Escreve o pedido a atendimento ou suporte sobre algo que se vê numa tela, com o print e o problema contado em palavras comuns. Usada quando uma tela, como um formulário, não tem a opção que a pessoa precisa. NÃO serve para escrever a mensagem em geral, enviar nem ler a conversa.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - anexar-arquivo-no-whatsapp
     - evoluir-habilidade
@@ -46,6 +46,8 @@ Um termo abstrato, como gênero, não vai sozinho. Conte o que ele significa nes
 Cite o caminho do print junto do texto e peça o sim aos dois. O envio é da sessão dona do WhatsApp Web, como `usar-whatsapp-web` manda, e o anexo segue `anexar-arquivo-no-whatsapp` depois do sim.
 
 A ordem de envio é a primeira parte do texto, o print como Foto e o resto do texto, para o print chegar logo depois de ser citado.
+
+Quando o site de outra empresa falha e a pessoa precisa do suporte dele, acione na mesma rodada todos os canais que o site oferece, como e-mail, chat e WhatsApp. O pedido da pessoa para acionar o suporte autoriza enviar a mesma mensagem em cada canal. Diga o que cada canal respondeu, inclusive o horário de atendimento, e registre na tarefa.
 
 ### Passo 4
 
