@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet. A busca semântica nas listas usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.12.0"
   aliases:
     - procurar-grafia
   related:
@@ -56,6 +56,8 @@ Quando a fala puder ser brincadeira, pergunte à pessoa.
 O apelido que a pessoa diz ter sido brincadeira da conversa não entra na lista.
 
 Quando a própria pessoa afirma que uma forma é transcrição errada ou grafia alternativa de um registro, a correção dela já autoriza: acrescente o item na mesma hora, sem perguntar e sem esperar pedido, mesmo no meio de outra tarefa, e diga que acrescentou.
+
+Um apelido ou uma grafia ambígua que a pessoa decide inferir, como "vamos inferir que Bia é a Beatriz", entra só no registro de quem foi inferida, com o estado `inferido`, a data, quem inferiu, a frase da transcrição e o que descartou as outras hipóteses, que ficam nas notas. A entrada não vira confirmada por ter sido pedida: `confirmado` só vale quando alguém que sabe confirma, e uma entrada sem estado conta como confirmada. Ao usá-la, diga que é inferência e peça a confirmação quando houver chance. Confirmada, troque o estado e grave a data. Contrariada, apague a entrada.
 
 ### Passo 5
 
@@ -195,6 +197,7 @@ Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que 
 - Uma forma errada não muda o nome completo. Ela entra na variação.
 - Perguntar "posso acrescentar a grafia?" parece prudência. A correção da pessoa já é o sim: acrescente e diga que acrescentou.
 - Um apelido dito numa reunião parece variação de grafia. Pode ser brincadeira só daquela conversa, e só a pessoa sabe.
+- Uma inferência que a pessoa decidiu parece confirmação. Ela é hipótese até alguém que sabe confirmar.
 - Nome civil vazio não se completa com o e-mail.
 - Grafia de empresa não mora na lista de pessoas. Mora na lista de empresas, nas variações de grafia dela.
 - A forma escrita no pedido, inclusive por ditado, pode ser erro de transcrição. A forma canônica sai do cadastro confirmado, não da semelhança sonora.

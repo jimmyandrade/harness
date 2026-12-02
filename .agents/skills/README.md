@@ -193,6 +193,7 @@ flowchart LR
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
+    redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
@@ -683,6 +684,7 @@ flowchart LR
   definir_pessoa --> definir_empresa
   definir_pessoa --> definir_grafia
   definir_pessoa --> definir_janela_de_contato
+  definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> identificar_duplicata
   definir_pessoa --> mencionar_pessoa
@@ -1171,7 +1173,9 @@ flowchart LR
   rascunhar_pedido_de_suporte --> redigir_com_tom_de_voz
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
   realizar_compra --> completar_despesa_de_compra
+  realizar_compra --> conversar_no_whatsapp
   realizar_compra --> definir_ativo_imobilizado
+  realizar_compra --> definir_negociacao
   realizar_compra --> definir_rotina
   realizar_compra --> gerenciar_estoque
   realizar_compra --> lancar_despesa_da_empresa
@@ -1185,10 +1189,16 @@ flowchart LR
   redigir_com_tom_de_voz --> consultar_vocabulario
   redigir_com_tom_de_voz --> conversar_no_whatsapp
   redigir_com_tom_de_voz --> definir_negociacao
-  redigir_com_tom_de_voz --> definir_pessoa
   redigir_com_tom_de_voz --> definir_vocabulario
   redigir_com_tom_de_voz --> perfilar_tom_de_voz
   redigir_com_tom_de_voz --> rascunhar_mensagem
+  redigir_com_tom_de_voz --> redigir_mensagem_para_uma_pessoa
+  redigir_mensagem_para_uma_pessoa --> conversar_no_whatsapp
+  redigir_mensagem_para_uma_pessoa --> definir_negociacao
+  redigir_mensagem_para_uma_pessoa --> definir_pessoa
+  redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
+  redigir_mensagem_para_uma_pessoa --> rascunhar_mensagem
+  redigir_mensagem_para_uma_pessoa --> redigir_com_tom_de_voz
   registrar_aporte_ou_retirada --> definir_ativo_imobilizado
   registrar_aporte_ou_retirada --> definir_conta_bancaria
   registrar_aporte_ou_retirada --> definir_lancamento_financeiro
