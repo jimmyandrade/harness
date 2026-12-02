@@ -5,8 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet. A busca semântica na lista de oportunidades usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.12.0"
   related:
+    - conversar-no-whatsapp
     - criar-oportunidade
     - definir-grupo-de-oportunidades
     - definir-inscricao
@@ -68,9 +69,11 @@ A pessoa diz que duas edições que parecem a mesma são coisas diferentes, por 
 
 Nenhuma: diga que ela não existe na lista de oportunidades. Mostre o link da lista. Repita o nome, a data e o lugar buscados, e que usou as duas buscas. Não organize a participação. Não crie tarefa. A resposta não pede para nomear a habilidade.
 
+Sem o texto de um comunicado, a lista não encerra a busca: procure a edição na internet, pelo nome, no site e nos perfis oficiais da organização, e, quando a pessoa disser que a edição foi comentada numa conversa ou num grupo, nessa conversa, por `conversar-no-whatsapp`. Traga o que achou com o link de cada fonte, sem inventar a data nem a organização, e diga o que não achou. Essa busca não cadastra.
+
 A entrada é o texto de um comunicado ou convite de evento, colado ou encaminhado, com nome e data, e a edição não existe: siga `criar-oportunidade` na mesma resposta, sem perguntar o que fazer. A chamada cadastra a edição e, se faltar o grupo, passa por `definir-grupo-de-oportunidades`, e nunca cria o grupo dentro da edição. Só pergunte se faltar o nome ou a data, e só o que falta. Quem manda ou encaminha o texto não é, por isso, a organização: pode estar só divulgando outra feira. Não grave quem encaminhou como organizador.
 
-A entrada é a pergunta se a oportunidade existe, sem o texto de um comunicado: pare na resposta e não crie.
+A entrada é a pergunta se a oportunidade existe, sem o texto de um comunicado: pare na resposta, depois da busca fora da lista, e não crie. Com o nome e a data achados nessa busca, ofereça o cadastro por `criar-oportunidade`.
 
 Com o nome da edição e a data na mão, ela existindo ou não, renomeie a sessão de conversa com a IA, o nome da conversa na lista do app, para o nome da edição e a data no formato da data com dia da semana, sem o grupo e sem a cidade. Só renomeie quando a sessão ainda leva o nome padrão do app: um nome que a pessoa deu fica como está. Não pergunte.
 
@@ -123,6 +126,14 @@ Se você cadastrar aqui a oportunidade que não achou, ou perguntar o que fazer 
 3. Só a pergunta se existe: pare. Falta o nome ou a data: pergunte só o que falta.
 4. Não grave quem encaminhou o texto como organizador.
 
+### Parar na lista sem procurar fora
+
+Se você disser que a edição não existe e parar na lista, a pessoa que já viu a feira anunciada precisa repetir o pedido com o comunicado.
+
+1. Sem o texto de um comunicado, procure o nome na internet e, se a pessoa citou uma conversa ou um grupo, nela.
+2. Traga cada achado com o link da fonte. Não invente a data nem a organização.
+3. Não cadastre: com o nome e a data achados, ofereça `criar-oportunidade`.
+
 ### Lista pedida à toa
 
 Se você pedir a lista quando a pessoa não passou outra, a busca não acontece.
@@ -164,7 +175,11 @@ a oportunidade não existe na lista de oportunidades. Mostrei o link da lista. B
 
 ### já temos a oportunidade Festival Rota Sul?
 
-Não existe na lista de oportunidades. Mostrei o link da lista e o que busquei. Como é só a pergunta, sem o texto de um comunicado, não cadastrei.
+Não existe na lista de oportunidades. Mostrei o link da lista e o que busquei. Como é só a pergunta, sem o texto de um comunicado, procurei também na internet e trouxe os achados com o link de cada fonte. Não cadastrei e ofereci o cadastro.
+
+### Feira Rota Sul
+
+Só o nome, sem data nem comunicado, e a pessoa diz que o pessoal comentou a feira num grupo. Não existe na lista. Procurei o site e os perfis oficiais na internet e a conversa do grupo, trouxe a data e o link de cada fonte, e não cadastrei.
 
 ### a fonte diz segunda-feira, 01/09/2026
 
@@ -186,7 +201,7 @@ A edição não existia. A sessão passou a se chamar Festival Rota Sul — ter�
 - A pessoa não passa a lista: use a do mapeamento, no workspace conectado. Não peça.
 - A pessoa indicou outra lista e ela não está no workspace conectado: pare e peça a lista certa.
 - Nada igual nessa lista e a entrada é um comunicado ou convite com nome e data: diga que não existe e siga `criar-oportunidade` na mesma resposta, sem perguntar.
-- Nada igual nessa lista e a entrada é só a pergunta se existe: diga que não existe. Não crie. Não busque o workspace inteiro.
+- Nada igual nessa lista e a entrada é só a pergunta se existe: diga que não existe. Procure na internet e, se a pessoa citou uma conversa ou um grupo, nela. Não crie. Não busque o workspace inteiro.
 - O comunicado não traz o nome ou a data: pergunte só o que falta.
 - Quem encaminhou o comunicado não é a organização: não grave quem encaminhou como organizador.
 - O dia da semana da fonte não bate com a data: sinalize. Não grave.
@@ -202,6 +217,7 @@ A edição não existia. A sessão passou a se chamar Festival Rota Sul — ter�
 - Uma variação nas variações de nome parece apelido solto. É a mesma oportunidade.
 - Não achar um comunicado com nome e data parece pedir uma pergunta à pessoa. Siga `criar-oportunidade` na mesma resposta. Quem manda o comunicado parece ser a organização. Pode ser só quem divulga.
 - Não achar na pergunta se existe parece licença para cadastrar. Sem o texto de um comunicado, a habilidade para na resposta. O cadastro fica com `criar-oportunidade`.
+- Não achar na lista parece o fim da busca. Sem o texto de um comunicado, a internet e a conversa que a pessoa citou ainda faltam.
 - Achar a edição parece o fim de um pedido confirmado. A inscrição segue `definir-inscricao` na mesma resposta.
 - Grupo vazio parece pendência desta busca. Esta habilidade não pede o grupo e não preenche.
 - A data numérica parece bastar. A resposta leva o dia da semana, calculado com a data, o horário e o fuso.
