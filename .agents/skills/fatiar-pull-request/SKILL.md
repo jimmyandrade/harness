@@ -3,7 +3,7 @@ name: fatiar-pull-request
 description: Corta a demanda em um rascunho por pergunta de revisão, empilha esses rascunhos e liga a pilha no GitHub. Usada quando a mesma demanda junta a chave, o componente e o lugar em que ele aparece, ou quando PRs abertos dependem uns dos outros. NÃO serve para commits da mesma pergunta nem para mesclar.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.6.3"
   related:
     - criar-pull-request
     - criar-commit
@@ -24,7 +24,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fatiar por subtarefa": "não"
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` trabalha num git worktree novo da `main`, nunca no clone da pessoa. Vazio trabalha onde a pessoa já está.
 "Cópia de trabalho": "worktree"
-# `PR que depende de outro`: `sempre` põe na pilha todo PR aberto da pessoa no repositório, na ordem de abertura, dependam ou não. Vazio empilha só o que depende de outro.
+# `PR que depende de outro`: `sempre` põe na pilha todo PR aberto da pessoa no repositório, menos o de release, na ordem de abertura, dependam ou não. Vazio empilha só o que depende de outro.
 "PR que depende de outro": ""
 "Modo de aprendizado": "perguntar"
 ```
@@ -72,7 +72,8 @@ A resposta no antigo aponta o commit do novo.
 ### Passo 3
 
 Com mais de um PR que depende de outro, ligue-os numa pilha do GitHub.
-Com `PR que depende de outro` em `sempre`, todo PR aberto seu no repositório entra na pilha, na ordem em que foi aberto, mesmo sem dependência. O de baixo é o mais antigo e entra primeiro.
+Com `PR que depende de outro` em `sempre`, todo PR aberto seu no repositório, menos o de release, entra na pilha, na ordem em que foi aberto, mesmo sem dependência. O de baixo é o mais antigo e entra primeiro.
+O PR de release, como o do Release Please, nunca entra na pilha, nem com `sempre`: ele fica fora, com a base na `main`.
 A pilha é uma cadeia: cada PR abre contra a branch do de baixo, e há um PR por degrau.
 Um PR irmão, que abre contra a mesma branch de outro, não cabe na cadeia.
 
@@ -157,6 +158,14 @@ Se você ligar um PR que abre contra a mesma branch de outro, o `link` troca a b
 2. Atualize o PR que mudou de base com a branch de baixo, resolva o conflito e valide antes de enviar.
 3. Se ele não depende do degrau de baixo, deixe-o fora da pilha.
 
+### PR de release na pilha
+
+Se você ligar o PR de release à pilha, o `link` troca a base dele e o merge da pilha o leva junto, antes da hora.
+
+1. Deixe o PR de release fora da lista do `link`, também com `sempre`.
+2. Leia a base dele depois do `link`: continua a `main`.
+3. Ele se mescla à parte, depois dos outros.
+
 ### Degrau pequeno demais
 
 Se você fizer um degrau de uma mudança minúscula, ou de uma camada que não funciona sozinha, a pilha ganha um PR que ninguém consegue julgar nem reverter sem os outros.
@@ -204,6 +213,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - A branch de baixo fica atrás da base depois do corte: as de cima andam junto, e cada diff continua só com os arquivos daquela pergunta.
 - A extensão `gh stack` não está instalada: peça o sim para instalar. Sem o sim, a pilha vale pela base de cada PR.
 - Um PR da pilha ainda é rascunho: o merge da pilha recusa rascunho, e tirar do rascunho é decisão da pessoa.
+- Há um PR de release aberto: ele fica fora da pilha, com a base na `main`, também com `PR que depende de outro` em `sempre`.
 - A pessoa quer na pilha um PR irmão de outro: o `link` muda a base dele, então atualize-o com a branch de baixo e valide antes de enviar.
 
 ## Pegadinhas
@@ -216,6 +226,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - Atualizar só a de baixo parece não mexer nas de cima. O diff delas mistura os arquivos de baixo. Elas andam junto.
 - `gh stack link` parece só ligar PRs. Ele também troca a base de quem está fora da cadeia, sem avisar.
 - `gh stack link` parece deixar o rascunho como está, mesmo sem `--open`. Ao criar a pilha, ele tirou do rascunho PRs que estavam em rascunho. Releia o estado de cada PR depois e devolva o rascunho com `gh pr ready --undo`.
+- "Todo PR aberto" parece incluir o de release. Ele nunca entra na pilha.
 - `gh stack view` parece mostrar a pilha ligada com `link`. Sem estado local, ele diz que a branch não faz parte da pilha.
 - O nome da branch local parece não importar. O commit de merge feito numa cópia de trabalho leva esse nome na mensagem, então dê à branch local o nome da de destino.
 
