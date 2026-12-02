@@ -3,7 +3,7 @@ name: comparar-mensagem-enviada
 description: Acha a mensagem que a pessoa enviou a partir de um rascunho, compara com ele trecho por trecho e passa o que mudou ao vocabulário. Usada quando a pessoa diz que enviou, ou enviou editado, um rascunho de mensagem. NÃO serve para redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-vocabulario
     - enviar-mensagem-no-slack
@@ -56,6 +56,11 @@ Com diferença, e com `Retroalimentar o vocabulário` em `sim`, passe o que mudo
 Diga o que foi registrado.
 O motivo de uma troca só entra no registro quando a pessoa o deu.
 
+Toda diferença vai ao vocabulário, também a pequena: pontuação, tempo verbal, aspas, uma pergunta direta no lugar de uma indireta, uma palavra cortada.
+Não descarte uma diferença como ajuste só desta conversa: a pessoa espera que cada edição dela ensine o próximo rascunho.
+Sem o motivo dado pela pessoa, grave a regra com o contexto em que ela vale, como a tag do canal, e diga nas notas que a leitura é sua.
+A resposta lista cada diferença e onde ela foi gravada, sem deixar nenhuma de fora.
+
 Conteúdo de mensagem direta serve só para derivar um padrão. Não copie um trecho literal dele para outro contexto.
 
 ### Passo 5
@@ -71,6 +76,14 @@ Se você perguntar onde a pessoa enviou, ou se enviou, ela repete um trabalho qu
 1. Busque um trecho exclusivo do rascunho no espaço de trabalho inteiro e nos enviados.
 2. Sem achar, conclua que a mensagem não saiu e diga onde procurou e o que cada busca trouxe.
 3. Ofereça o próximo passo, sem perguntar se o envio aconteceu.
+
+### Diferença tratada como ajuste da conversa
+
+Se você só anotar na resposta uma diferença que parece pequena ou de ocasião, o próximo rascunho repete o que a pessoa já corrigiu, e ela corrige de novo.
+
+1. Liste todas as diferenças, inclusive pontuação, tempo verbal e aspas.
+2. Passe cada uma a `definir-vocabulario` ou a `redigir-com-tom-de-voz`, com a tag do canal ou da pessoa.
+3. Diga na resposta o que foi gravado, item por item.
 
 ## Exemplos de entrada e saída
 
@@ -97,6 +110,8 @@ Busquei dois trechos exclusivos do rascunho no espaço de trabalho inteiro e li 
 
 - A mensagem que não aparece na thread do rascunho parece não enviada. A pessoa pode ter mandado em outro lugar ou com o texto editado: a busca pelo trecho exclusivo acha.
 - A busca com filtro de data pode voltar vazia mesmo com mensagens no período. Sem resultado, repita sem o filtro antes de concluir.
+
+- Uma troca pequena, como uma vírgula ou "se era" no lugar de "se for", parece não valer um registro. Ela é o que a pessoa vai corrigir de novo no próximo rascunho.
 
 ## Scripts disponíveis
 
