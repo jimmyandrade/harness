@@ -175,6 +175,7 @@ flowchart LR
     prever_tempo_de_viagem["prever-tempo-de-viagem"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
+    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_artista["procurar-artista"]
     procurar_banco_de_dados["procurar-banco-de-dados"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -1131,6 +1132,8 @@ flowchart LR
   procurar_agenda --> organizar_ponto_de_contato
   procurar_agenda --> procurar_oportunidade
   procurar_agenda --> revisar_uso_do_tempo
+  procurar_antes_de_perguntar --> procurar_banco_de_dados
+  procurar_antes_de_perguntar --> procurar_tarefa
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
   procurar_banco_de_dados --> identificar_duplicata
