@@ -40,6 +40,7 @@ flowchart LR
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conciliar_recebimento["conciliar-recebimento"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
+    configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     consultar_vocabulario["consultar-vocabulario"]
@@ -364,6 +365,13 @@ flowchart LR
   conciliar_recebimento --> rotular_item
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_banco_de_dados
+  configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
+  configurar_agente_de_ia_no_whatsapp --> conversar_no_whatsapp
+  configurar_agente_de_ia_no_whatsapp --> definir_artigo_da_base_de_conhecimento
+  configurar_agente_de_ia_no_whatsapp --> definir_politica
+  configurar_agente_de_ia_no_whatsapp --> formalizar_decisao
+  configurar_agente_de_ia_no_whatsapp --> triar_conversas
+  configurar_agente_de_ia_no_whatsapp --> usar_whatsapp_web
   configurar_harness_de_negocio --> criar_pull_request
   configurar_harness_de_negocio --> definir_issue_do_github
   configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
