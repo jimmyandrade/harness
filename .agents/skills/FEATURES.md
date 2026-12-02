@@ -718,13 +718,15 @@ How these skills relate is in `README.md`, in this folder.
   - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
   - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
 
-### gravar-texto-no-notion
+### escrever-valor-monetario
 - **Stability**: experimental
-- **Description**: Write text into a Notion property or page body so that a value in reais and the rest of the text come out readable
+- **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion
 - **Properties**:
-  - Lives at `.agents/skills/gravar-texto-no-notion/SKILL.md`, with the Notion rules that left the project instructions, as ADR 0029 decides
-  - Does not edit in Notion a page that the repository sync writes, such as a skill, a model, or the project instructions
-  - Escapes the dollar sign of a value, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field after writing
+  - Lives at `.agents/skills/escrever-valor-monetario/SKILL.md`, with the Notion rule that left the project instructions, as ADR 0029 decides
+  - Writes the value in `Formato do valor monetário` of the `Moeda`, with the cents of the source, never rounded; a sale price follows definir-formato-do-preco
+  - Writes only the number in a numeric property
+  - Escapes the dollar sign of a value in a Notion text, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field
+  - Writes another currency with its code and converts it only with a dated source
 - **Test Criteria**:
   - [x] The skill is present at that path
 
