@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   aliases:
     - definir-lancamento
   related:
@@ -18,6 +18,7 @@ metadata:
     - lancar-venda
     - registrar-aporte-ou-retirada
     - revisar-financas
+    - escrever-valor-monetario
 ---
 
 # Definir lançamento financeiro
@@ -239,7 +240,7 @@ O valor em dólar, o câmbio, a data e a fonte do câmbio vieram da fatura. O va
 - A tarifa do meio de pagamento parece ruído do extrato. É gasto da empresa.
 - A conversa parece o histórico. O saldo sai da fonte. Lançamento anterior permanece.
 - A fatura em dólar parece já estar na `Moeda`. O valor original, o câmbio e o valor convertido ficam juntos. Sem o câmbio, pergunte.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

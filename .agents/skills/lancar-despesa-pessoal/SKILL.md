@@ -5,12 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.4"
+  version: "0.5.5"
   related:
     - anexar-arquivo-no-notion
     - definir-obrigacao-financeira
     - evoluir-habilidade
     - lancar-despesa-da-empresa
+    - escrever-valor-monetario
 ---
 
 # Lançar despesa pessoal
@@ -140,7 +141,7 @@ Lancei como despesa avulsa, sem obrigação, com o valor e a data de pagamento d
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - Ser sócia da empresa parece tornar o gasto da empresa. A finalidade decide.
 - Fatura com vencimento parece despesa paga. Sem comprovante, ela segue em aberto.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

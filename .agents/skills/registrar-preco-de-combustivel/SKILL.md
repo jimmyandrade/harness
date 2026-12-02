@@ -4,7 +4,7 @@ description: Registra o preço de combustível visto num posto da estrada, com d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.1.7"
   related:
     - definir-empresa
     - definir-viagem
@@ -12,6 +12,7 @@ metadata:
     - identificar-duplicata
     - lancar-despesa-da-empresa
     - procurar-antes-de-perguntar
+    - escrever-valor-monetario
 ---
 
 # Registrar preço de combustível
@@ -149,7 +150,7 @@ Não criei a linha: o posto está na contramão e não dá para virar. Avisei qu
 - Dois postos da mesma bandeira e do mesmo preço no mesmo trecho são dois postos, até a pessoa dizer o contrário.
 - O horário do cupom é o do pagamento, não o da leitura da placa de outro posto.
 - A posição lida parece a do posto. Ela está à frente dele, porque o carro não para enquanto a pessoa avisa e a posição é consultada.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 
