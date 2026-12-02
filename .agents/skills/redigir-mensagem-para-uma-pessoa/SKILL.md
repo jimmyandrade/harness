@@ -3,8 +3,9 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
+    - mencionar-pessoa
     - redigir-com-tom-de-voz
     - rascunhar-mensagem
     - conversar-no-whatsapp
@@ -31,7 +32,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Mensagem para uma pessoa sai de uma pessoa, nunca da empresa: pessoas falam com pessoas. Quem fala é a `Pessoa que fala`, e o pedido de outra pessoa do time endereça a mensagem como se fosse dela. A mensagem nunca abre com "aqui é a empresa".
 
-A dúvida sobre o que uma pessoa disse num grupo vai a ela, numa conversa direta, e não ao grupo, quando ela é quem sabe a resposta: o grupo lê o assunto de todos, e ela responde sem plateia. Cite a mensagem dela. Sem a conversa direta nem o número dela, diga isso e pergunte se a dúvida vai ao grupo.
+A dúvida sobre o que uma pessoa disse num grupo é dela: a pergunta sai no próprio grupo, dirigida a ela e com ela marcada por menção real, como `mencionar-pessoa` manda no WhatsApp. Cite a mensagem dela. A menção avisa a pessoa, e o nome sem `@` se perde entre as mensagens.
 
 Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <empresa>", com o nome de quem fala. Para quem já conhece a empresa, que já conversou conosco ou nos convidou, o melhor é não se apresentar e abrir pelo assunto. Se for preciso dizer quem fala, diga a pessoa e depois a empresa.
 
@@ -118,12 +119,12 @@ Se você chamar o contato pelo nome do perfil ou repetir a saudação que já sa
 2. Leia as mensagens nossas de hoje na conversa antes de abrir o texto.
 3. Com saudação já enviada hoje, comece direto pelo assunto.
 
-### Dúvida de um grupo mandada ao grupo
+### Pergunta a uma pessoa do grupo sem marcá-la
 
-Se você mandar ao grupo a pergunta sobre o que uma pessoa do grupo escreveu, todos leem a dúvida e a pessoa responde diante de todos.
+Se você perguntar no grupo sobre o que uma pessoa escreveu e só citar o primeiro nome dela, ela não é notificada e a pergunta se perde.
 
-1. Mande a pergunta a ela, numa conversa direta, citando a mensagem dela.
-2. Sem a conversa direta nem o número dela, diga isso e pergunte se a dúvida vai ao grupo.
+1. Dirija a pergunta a ela, citando a mensagem dela.
+2. Marque a pessoa com a menção real do WhatsApp, como `mencionar-pessoa` manda.
 3. Um grupo continua sem receber o trabalho interno, como o Passo 7 manda.
 
 ### Motivo interno dito na pergunta
@@ -155,7 +156,7 @@ A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma
 - A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
-- Perguntar no grupo parece o caminho natural quando o assunto nasceu nele. Quem sabe a resposta está no grupo e tem conversa direta: pergunte a ela.
+- O primeiro nome parece chamar a pessoa no grupo. Só a menção real, com `@` e a escolha na lista, a notifica.
 - Explicar por que perguntamos parece educação. Dizer num grupo que estamos cadastrando uma feira expõe o nosso trabalho a todos. A pergunta sai sem o motivo.
 
 ## Scripts disponíveis
