@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.78.2"
+  version: "1.78.3"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -48,14 +48,6 @@ metadata:
 ## Instruções do projeto
 
 - A sincronização escreve a página das instruções do projeto no Notion a partir do `AGENTS.md`, como decide a ADR 0008, com a descrição e o `metadata.version` do frontmatter, e os parâmetros num bloco de código YAML no fim da página. Nunca edite essa página à mão: mude o `AGENTS.md` no harness de negócio.
-
-## Respostas
-
-- Responda sempre no `Idioma das respostas`, que tem como padrão português do Brasil. Um projeto que quer as respostas em outro idioma define esse parâmetro no próprio `AGENTS.md`.
-- Fale com a pessoa na resposta, sem usar o nome dela no lugar dela. Comece pelo que precisa ser feito. Quando o pedido manda executar uma ação, a primeira frase diz se ela foi feita, quando e o resultado, antes de achados; se não, por quê. Termine com a sugestão do próximo passo e, se houver, com a decisão que cabe a ela. Terceira pessoa fica na descrição da habilidade.
-- Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde (PR, tarefa, canal) e, se o sim é a arquivos ou a um texto, quais são, com a quantidade, enviando-os junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança. Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai marcado como deduzido, com a origem: o sim ao conjunto não o confirma. Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, em uma frase simples, com o efeito prático de cada opção; o botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
-- Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e nomeia se o clique é no aplicativo ou na página da conta no navegador.
-- Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo ou um arquivo, só por número, posição, categoria, contagem ou "acima": a conversa longa o empurra para cima e a referência se perde. Cite o nome exato. Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listá-lo como pendente, confira na fonte ou no canal de destino se ainda está.
 
 ## Execução
 
