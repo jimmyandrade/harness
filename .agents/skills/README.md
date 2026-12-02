@@ -161,6 +161,7 @@ flowchart LR
     limpar_copias_de_trabalho["limpar-copias-de-trabalho"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     medir_habilidade["medir-habilidade"]
+    medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
@@ -1031,6 +1032,8 @@ flowchart LR
   manter_contato_no_whatsapp --> triar_conversas
   manter_contato_no_whatsapp --> usar_whatsapp_web
   medir_habilidade --> testar_habilidade
+  medir_visibilidade_em_ia --> definir_medicao_de_metrica
+  medir_visibilidade_em_ia --> procurar_data_significativa
   mencionar_pessoa --> definir_pessoa
   mencionar_pessoa --> redigir_com_tom_de_voz
   mesclar_pull_request --> atender_revisao_de_pull_request
