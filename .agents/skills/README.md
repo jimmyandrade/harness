@@ -185,6 +185,7 @@ flowchart LR
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
     procurar_venda["procurar-venda"]
     projetar_caixa["projetar-caixa"]
+    projetar_layout_de_feira["projetar-layout-de-feira"]
     prospectar_oportunidades["prospectar-oportunidades"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
     publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
@@ -218,6 +219,7 @@ flowchart LR
     tratar_foto_de_moda["tratar-foto-de-moda"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+    validar_layout_de_feira["validar-layout-de-feira"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
@@ -1141,6 +1143,11 @@ flowchart LR
   projetar_caixa --> organizar_ponto_de_contato
   projetar_caixa --> procurar_banco_de_dados
   projetar_caixa --> revisar_financas
+  projetar_layout_de_feira --> analisar_regulamento_da_oportunidade
+  projetar_layout_de_feira --> definir_ativo_imobilizado
+  projetar_layout_de_feira --> escolher_ferramentas_de_imagem
+  projetar_layout_de_feira --> procurar_oportunidade
+  projetar_layout_de_feira --> validar_layout_de_feira
   prospectar_oportunidades --> consultar_responsavel_pela_oportunidade
   prospectar_oportunidades --> criar_ideia_de_conteudo
   prospectar_oportunidades --> criar_oportunidade
@@ -1337,6 +1344,11 @@ flowchart LR
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
+  validar_layout_de_feira --> definir_ativo_imobilizado
+  validar_layout_de_feira --> definir_negociacao
+  validar_layout_de_feira --> organizar_ponto_de_contato
+  validar_layout_de_feira --> procurar_oportunidade
+  validar_layout_de_feira --> projetar_layout_de_feira
   validar_plano_de_vocabulario --> classificar_estado_do_termo
   validar_plano_de_vocabulario --> definir_vocabulario
   validar_plano_de_vocabulario --> gravar_termos_no_vocabulario

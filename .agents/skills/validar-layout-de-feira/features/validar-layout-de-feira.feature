@@ -1,0 +1,35 @@
+# language: pt
+
+Funcionalidade: Validar o layout de uma feira
+
+  Regra: restrição da organização é veto
+
+    Exemplo: a organização proíbe arara numa baia central
+      Dado que a negociação registra que a organização não aceita arara na baia pedida
+      E que o negócio leva uma arara
+      Quando a habilidade confere a baia
+      Então ela marca a baia como vetada, com a data e quem disse
+      E não a sugere como alternativa
+
+  Regra: o histórico das edições conta
+
+    Exemplo: baia atrás da pilastra já recusada
+      Dado que um comentário de uma edição anterior diz que a baia fica atrás da pilastra
+      Quando a organização oferece essa baia de novo
+      Então a habilidade diz que ela perde visibilidade, citando a edição
+
+  Regra: regra a confirmar fica pendente
+
+    Exemplo: a organização ainda vai dizer a partir de qual baia a arara é permitida
+      Dado que a organização disse que vai confirmar o limite
+      Quando a habilidade monta a tabela
+      Então ela marca o limite como pendente, com quem deve responder
+      E não dá nenhuma baia como liberada por esse motivo
+
+  Regra: layout de organização passa pelos cinco critérios
+
+    Exemplo: uma baia fica colada à pilastra
+      Dado um layout projetado em que uma baia encosta numa pilastra
+      Quando a habilidade confere as opções
+      Então ela reprova a opção no critério da pilastra
+      E devolve a opção a projetar-layout-de-feira com o motivo
