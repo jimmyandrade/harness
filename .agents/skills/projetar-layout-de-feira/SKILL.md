@@ -40,7 +40,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Peça as plantas técnicas em resolução maior, com a metragem de cada baia no espaço da feira, anexadas ao pedido. Sem planta legível, pare e peça.
+Use as plantas técnicas em resolução maior, com a metragem de cada baia no espaço da feira, anexadas ao pedido. Sem elas no pedido, procure na oportunidade, no ponto de contato e na conversa com o espaço ou a organização antes de pedir. Sem planta legível em fonte nenhuma, pare e peça, dizendo onde procurou.
 Leia da planta o que está abaixo. O que não der para entender, confirme com a pessoa numa pergunta só, com a lista:
 
 - Posição das pilastras e distância entre pilares.

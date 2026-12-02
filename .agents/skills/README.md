@@ -1344,8 +1344,11 @@ flowchart LR
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
+  validar_layout_de_feira --> anexar_arquivo_no_notion
+  validar_layout_de_feira --> conversar_no_whatsapp
   validar_layout_de_feira --> definir_ativo_imobilizado
   validar_layout_de_feira --> definir_negociacao
+  validar_layout_de_feira --> ler_anexo_da_conversa
   validar_layout_de_feira --> organizar_ponto_de_contato
   validar_layout_de_feira --> procurar_oportunidade
   validar_layout_de_feira --> projetar_layout_de_feira

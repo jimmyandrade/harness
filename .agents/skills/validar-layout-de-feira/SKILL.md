@@ -5,9 +5,12 @@ metadata:
   author: jimmyandrade
   version: "0.1.0"
   related:
+    - anexar-arquivo-no-notion
+    - conversar-no-whatsapp
     - definir-ativo-imobilizado
     - definir-negociacao
     - evoluir-habilidade
+    - ler-anexo-da-conversa
     - organizar-ponto-de-contato
     - procurar-oportunidade
     - projetar-layout-de-feira
@@ -28,7 +31,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Peça a planta ou o mapa, legível e com a metragem. Sem ele, pare e peça: a validação não se faz pela memória do mapa.
+Ache a planta ou o mapa, legível e com a metragem, antes de pedir à pessoa. Procure, nesta ordem, na propriedade de mapa do ponto de contato da edição, que vem do mapeamento de dados do projeto, e na conversa com a organização, por `conversar-no-whatsapp` e `ler-anexo-da-conversa`, e no e-mail. Peça só quando nenhuma fonte tem o mapa, dizendo onde procurou. A validação não se faz pela memória do mapa.
+
+O mapa achado fora do Notion vai para a propriedade de mapa do ponto de contato daquela edição, por `anexar-arquivo-no-notion`, com a data em que a organização o mandou. Confira também as edições anteriores do mesmo grupo de oportunidades: a que não tem mapa recebe o da conversa daquela época, e a que não tem em fonte nenhuma entra como lacuna na resposta. O histórico de mapas é o que permite comparar baias entre edições.
+
+Sem propriedade de mapa no mapeamento, diga a limitação e proponha a propriedade de arquivos no ponto de contato. Não guarde o mapa no corpo da página.
 Diga qual dos dois casos é:
 
 ```mermaid
@@ -75,6 +82,14 @@ Se você conferir só a tabela de valores por baia, a baia barata atrás da pila
 1. Abra o mapa e marque as pilastras antes de comparar preço.
 2. Leia os comentários das edições anteriores sobre a baia.
 
+### Mapa pedido à pessoa
+
+Se você pedir o mapa sem procurar, a pessoa repete o que já mandou a organização e a edição fica sem o mapa no histórico.
+
+1. Procure no ponto de contato, na conversa com a organização e no e-mail.
+2. Anexe o mapa achado ao ponto de contato da edição.
+3. Peça só quando nenhuma fonte tem, dizendo onde procurou.
+
 ### Regra dita na conversa
 
 Se você ler só o regulamento, a restrição que a organização disse na conversa, como arara proibida numa baia central, fica de fora.
@@ -95,6 +110,7 @@ Li o mapa e os comentários do ponto de contato. A organização disse que na C5
 - O mapa numera meias baias: some a medida de cada número antes de comparar com o que o negócio ocupou.
 - A baia foi trocada no meio de uma edição: as duas contam no histórico, com o comentário da troca.
 - Não há edição anterior no grupo: diga que não há histórico e siga só com o mapa e as regras.
+- O mapa veio por imagem na conversa da organização: ele conta como fonte, e vai para o ponto de contato da edição.
 - A estrutura da baia já serve de balcão: não some mesa ao kit, porque ela trava o fluxo e polui o espaço.
 
 ## Pegadinhas

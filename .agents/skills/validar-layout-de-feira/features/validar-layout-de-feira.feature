@@ -33,3 +33,18 @@ Funcionalidade: Validar o layout de uma feira
       Quando a habilidade confere as opções
       Então ela reprova a opção no critério da pilastra
       E devolve a opção a projetar-layout-de-feira com o motivo
+
+  Regra: o mapa vem das fontes antes de vir da pessoa
+
+    Exemplo: a organização mandou o mapa pelo WhatsApp
+      Dado que a organização mandou o mapa como imagem na conversa
+      E que o ponto de contato da edição não tem o mapa
+      Quando a habilidade precisa do mapa
+      Então ela lê o mapa na conversa, sem pedir à pessoa
+      E o anexa ao ponto de contato da edição, com a data do envio
+
+    Exemplo: uma edição anterior não tem mapa em fonte nenhuma
+      Dado que o ponto de contato de uma edição anterior não tem mapa
+      E que a conversa daquela época não traz mapa
+      Quando a habilidade confere o histórico
+      Então ela lista a edição como lacuna de mapa
