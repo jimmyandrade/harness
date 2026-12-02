@@ -500,7 +500,7 @@ How these skills relate is in `README.md`, in this folder.
 
 ### criar-ponto-de-contato
 - **Stability**: experimental
-- **Description**: Create the page of a physical contact point from an existing opportunity, and fix the number, cycle, visual order, status, or start of a point that already exists
+- **Description**: Create the page of a physical contact point from an existing opportunity, and fix the number, cycle, visual order, status, start, or occupied space of a point that already exists
 - **Properties**:
   - Lives at `.agents/skills/criar-ponto-de-contato/SKILL.md`
   - Searches both lists for the name, uses an existing point instead of creating a second one, asks when several match, and sends a missing opportunity to criar-oportunidade
@@ -511,6 +511,9 @@ How these skills relate is in `README.md`, in this folder.
   - Writes the start only from a date the person said or the opportunity confirms, treats a provisional reservation as no date, saves the date and time when the opening time is known, saves a single date when there is no time, and says when the start stayed empty
   - Fills a missing cycle and an empty visual order without asking, renumbers a repeated number without asking, and asks which status applies when the date has passed and the status is from an earlier phase
   - Links without asking the already-launched expenses that cite the event but have no touchpoint, and says which ones
+  - Writes the occupied space, such as the stall, in the space property of the touchpoint, adds both spaces when the place changed during the edition, and stops to ask when the data mapping has no such property
+  - Records on the touchpoint of the edition, in a dated comment, what the organization agreed, such as space, price, payment deadline, and a rule like no clothing rack, in the same round it is read, so nobody has to reopen the chat
+  - Reads the WhatsApp chat up to its first message before calling the history incomplete, asks for an export only of what WhatsApp Web does not show, and says which editions have no source
   - Writes the event date in replies with the weekday, formatted from the YAML mapping under Parâmetros de configuração
   - Leaves the planning, the calendar event, and the trip to organizar-ponto-de-contato and definir-viagem
 - **Test Criteria**:
