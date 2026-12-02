@@ -1,12 +1,15 @@
 ---
 name: procurar-antes-de-perguntar
-description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma confirmação ou onde está algo, ou fazer à mão uma tarefa, para procurar antes nas fontes, na lixeira e no catálogo de habilidades, mesmo sem dizer procurar. NÃO use para achar um banco do projeto, uma tarefa ou um registro de um tipo que tem habilidade própria.
+description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma confirmação ou onde está algo, quando outra habilidade precisar de um banco, lista ou campo que o projeto não define, ou antes de fazer uma tarefa à mão, mesmo sem dizer procurar. NÃO use para ler ou gravar registros, achar um registro dentro de um banco nem criar o banco sem o sim.
+compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.3.0"
+  aliases:
+    - procurar-banco-de-dados
   related:
     - evoluir-habilidade
-    - procurar-banco-de-dados
+    - identificar-duplicata
     - procurar-tarefa
 ---
 
@@ -23,23 +26,54 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Execute as consultas e verificações permitidas que o pedido exige, sem pedir uma confirmação que a pessoa já deu.
+Execute as consultas e verificações permitidas que o pedido exige, sem pedir uma confirmação que a pessoa já deu. Escolha o caminho pelo que falta.
+
+```mermaid
+flowchart LR
+  A{O que falta?} -->|um fato do negócio ou uma resposta| F[Passo 2]
+  A -->|um banco, uma lista ou um campo que o projeto não define| B[Passos 3 e 4]
+  A -->|outro objeto, como uma página ou um registro| O[Passo 5]
+  A -->|a habilidade da tarefa| H[Passo 6]
+```
+
+### Passo 2
 
 Antes de perguntar à pessoa um fato do negócio, como um dado de cadastro, procure nas fontes conectadas, como o registro da empresa ou da pessoa. Com conhecimento, e-mail ou navegador conectado, busque neles: a tarefa e a página do assunto, a mensagem, a conta aberta da pessoa. O fato do negócio vai para o sistema de conhecimento, nunca para a memória do projeto.
 
 Pergunte só quando o dado faltar nessas fontes ou quando faltar uma decisão humana que mude a ação. Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
 
-### Passo 2
-
-A primeira busca de um objeto, como um banco, uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode ter apagado ou arquivado o objeto sem avisar. O objeto achado ali não volta sem o pedido da pessoa.
-
 ### Passo 3
+
+Para um banco, quem chamou diz o nome do parâmetro vazio, para que serve o banco e as propriedades que ele precisa ter. Sem isso, peça a quem chamou. Se o parâmetro ou o mapeamento de dados do projeto já definem o banco, ele vale: não procure. Uma lista, como a de uma ferramenta que não a chama de banco, segue o mesmo caminho.
+
+Procure só entre bancos, pelo nome do parâmetro e por sinônimos curtos, primeiro entre os ativos. Não varra o conteúdo das páginas nem o workspace inteiro: essa busca gasta mais créditos. Leia a estrutura de cada candidato e compare com as propriedades pedidas: o nome parecido não basta, e um banco sem as propriedades essenciais fica fora. Não use o banco de outro workspace.
+
+### Passo 4
+
+```mermaid
+flowchart LR
+  Q{Quantos bancos servem?} -->|um| U[Use e diga qual, com o link]
+  Q -->|mais de um| C[Mostre e peça a escolha]
+  Q -->|nenhum ativo| T[Procure na lixeira e nos arquivados]
+  T -->|achou| R[Mostre e pergunte se restaura]
+  T -->|nada| N[Peça o banco ou sugira criá-lo]
+```
+
+Um só: devolva-o com o link e diga qual usou. Mais de um de nome igual ou parecido: mostre cada um, com o nome, o link e as propriedades, e peça a escolha. Nenhum ativo: procure pelo mesmo nome na lixeira e entre os arquivados, como no Passo 5. Se a ferramenta não alcança esses lugares, pergunte se o banco foi arquivado ou apagado. Nada, nem ali: peça que a pessoa informe o banco e sugira criá-lo, com o nome e as propriedades esperadas, sem criar antes do sim.
+
+Um campo dentro do banco segue o mesmo caminho: um só do tipo esperado, devolva; mais de um, peça a escolha; nenhum, sugira criar o campo, sem criar antes do sim. Devolva a quem chamou o banco ou o campo, com o link, e diga o valor para a pessoa poder fixá-lo nas instruções do projeto. Não o grave sozinha.
+
+### Passo 5
+
+A primeira busca de um objeto, como uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode tê-lo apagado ou arquivado sem avisar. Mostre o objeto achado ali, com o link e onde está, e não o restaure nem o use sem o pedido da pessoa.
+
+### Passo 6
 
 Uma tarefa que uma habilidade cobre, como cadastrar uma pessoa, passa por ela antes de gravar um arquivo: à mão, ela pula as fontes e os campos que a habilidade exige.
 
 Resolva a referência da habilidade seguinte no catálogo conectado, quando as regras do ambiente permitirem. A ausência na lista inicial da sessão não prova que ela não existe. Não peça à pessoa uma referência que já está na conversa.
 
-### Passo 4
+### Passo 7
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -52,12 +86,33 @@ Se você perguntar à pessoa um dado que está no cadastro, ela procura por voc�
 1. Procure nas fontes conectadas.
 2. Pergunte só o que faltar ali.
 
+### Busca no workspace inteiro
+
+Se você varrer o conteúdo do workspace atrás de um banco, a busca gasta créditos e traz páginas no lugar de bancos.
+
+1. Busque só entre bancos, pelo nome.
+2. Use poucos sinônimos curtos.
+
+### Nome parecido aceito
+
+Se você devolver um banco só porque o nome lembra o pedido, a escrita cai num banco que não tem as propriedades.
+
+1. Leia a estrutura de cada candidato.
+2. Descarte o que não tem as propriedades essenciais.
+
 ### Objeto dado como inexistente
 
 Se você disser que o objeto não existe depois da primeira busca, um item apagado ou arquivado por engano fica perdido, e alguém cria um repetido.
 
-1. Proponha a segunda busca na lixeira e nos arquivados.
-2. Não restaure sem o pedido da pessoa.
+1. Procure, ou proponha procurar, na lixeira e nos arquivados.
+2. Restaure só com o sim.
+
+### Criação sem o sim
+
+Se você criar o banco ou o campo quando nada serve, o workspace ganha uma estrutura que ninguém pediu.
+
+1. Sugira a criação, com o nome e as propriedades.
+2. Espere o sim.
 
 ### Tarefa feita à mão
 
@@ -78,16 +133,29 @@ Li o registro da empresa no sistema de conhecimento e respondi com o número e o
 
 Disse que sim e por quê, e entreguei o texto pronto, com o destino. Não enviei, porque a pergunta pedia análise.
 
+### Há dois bancos de tecidos no workspace
+
+Mostrei os dois, com o link e as propriedades de cada um, e pedi que a pessoa escolhesse. Não escolhi sozinha.
+
+### O banco de tecidos não está entre os ativos
+
+Achei um banco com esse nome na lixeira, com as propriedades certas. Mostrei o link, disse que pode ter sido apagado por engano e perguntei se a pessoa o restaura.
+
 ## Casos-limite
 
 - A fonte conectada não tem o dado: pergunte, dizendo onde procurou.
 - A decisão é da pessoa, como escolher entre duas opções: pergunte, mesmo com as fontes completas.
-- O objeto está na lixeira: mostre onde está e pergunte se restaura.
+- Não há workspace conectado: diga isso e peça o banco à pessoa.
+- Um banco ativo e outro igual na lixeira: use o ativo e não procure na lixeira.
+- Quem chamou não disse as propriedades esperadas: peça antes de comparar.
 - A habilidade não está na lista da sessão: procure no catálogo antes de dizer que não existe.
 
 ## Pegadinhas
 
 - Perguntar parece mais rápido que procurar. A pessoa responde o que a fonte já dizia, e a próxima pergunta repete o custo.
+- O banco achado parece o certo pelo nome. Só as propriedades dizem.
+- A falta de um objeto ativo parece provar que ele não existe. Ele pode estar na lixeira ou arquivado por engano.
+- O valor achado parece poder ser gravado para a próxima vez. Quem fixa o parâmetro é a pessoa.
 - A lista inicial de habilidades parece completa. Ela pode não trazer uma habilidade que o catálogo tem.
 - Uma pergunta como "vale avisar?" parece pedir o envio. Ela pede a análise e o texto.
 

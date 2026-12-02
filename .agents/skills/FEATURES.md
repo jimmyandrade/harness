@@ -702,15 +702,21 @@ How these skills relate is in `README.md`, in this folder.
 
 ### procurar-antes-de-perguntar
 - **Stability**: experimental
-- **Description**: Look in the connected sources, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
+- **Description**: Look in the connected sources, the databases of the workspace, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
 - **Properties**:
   - Lives at `.agents/skills/procurar-antes-de-perguntar/SKILL.md`, with the rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
   - Runs the allowed lookups without asking again for a confirmation already given, and asks only for what the sources lack or a human decision
   - Answers a question with the analysis and the text, without sending it
   - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
   - Runs the skill that covers a task before writing by hand, and resolves the next skill in the connected catalog
+  - Finds the database, list, or field another skill needs when neither the project parameter nor the data mapping defines it, searching only databases and comparing their properties, as `procurar-banco-de-dados` did before it merged here; the old name stays as an alias
 - **Test Criteria**:
   - [x] The skill is present at that path
+  - [x] A filled database parameter is used without a search
+  - [x] A similar database name without the properties is discarded
+  - [x] Two candidate databases make the skill ask and not choose
+  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
+  - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
 
 ### definir-aplicacao-textil
 - **Stability**: experimental
@@ -2266,25 +2272,6 @@ How these skills relate is in `README.md`, in this folder.
   - Writes nothing and routes to definir-artista or mesclar-registro
 - **Test Criteria**:
   - [x] The skill is present at that path
-
-### procurar-banco-de-dados
-- **Stability**: experimental
-- **Description**: Find the database, a list, or a field of it, that another skill needs when neither the project parameter nor the project data mapping defines it, before asking the person for its name
-- **Properties**:
-  - Lives at `.agents/skills/procurar-banco-de-dados/SKILL.md`
-  - Does not search when the project instructions or the project data mapping already define the database
-  - Searches only among databases by name and short synonyms, never the page contents or the whole workspace, never uses a database from another workspace, and when no active database fits looks in the trash and the archived ones, shows what it finds as possibly removed by mistake, and restores nothing without a yes; if the tool cannot reach them, asks the person whether the database was archived or deleted
-  - Reads the structure of each candidate and discards one that lacks the properties the calling skill asked for, even with a similar name
-  - Uses the only database that fits and says which, shows the candidates and asks when more than one fits, and asks for the database or suggests creating it when none does, never creating it without a yes
-  - Follows the same path for a field inside the known database
-  - Tells the person the value found so they can fix it in the project instructions, and never writes it there by itself
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] A filled parameter is used without a search
-  - [x] A similar name without the properties is discarded
-  - [x] Two candidates make the skill ask and not choose
-  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
-  - [x] No candidate makes the skill ask or suggest creation and not create without a yes
 
 ### procurar-data-significativa
 - **Stability**: experimental

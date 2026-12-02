@@ -1,6 +1,6 @@
 # language: pt
 
-Funcionalidade: Banco de dados
+Funcionalidade: Procurar um banco de dados
   Quando o parâmetro de um banco está vazio, a habilidade procura o banco no workspace conectado antes de perguntar o nome à pessoa.
 
   Regra: o parâmetro preenchido vale
