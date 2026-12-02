@@ -2408,6 +2408,20 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The reserve is the larger of the projected safe cash and the group floor
   - [x] The response compares the period cash with the recommended safe cash
 
+### projetar-layout-de-feira
+- **Stability**: experimental
+- **Description**: Design numbered layout options for a fair the business organizes or quotes, dividing the floor plan into stalls of equal area and visibility
+- **Properties**:
+  - Lives at `.agents/skills/projetar-layout-de-feira/SKILL.md`
+  - Asks for the technical floor plans and confirms in one question what the plan does not show, such as pillars, balcony, toilets, spans, aisles, entrance, and the area variation threshold
+  - Reads the fair from the contact points, then the opportunities, then the request, and the number of stalls from the opportunity, asking when it is missing or zero
+  - Takes the racks, tables, and chairs per exhibitor from the project parameters, with the measures of the fixed assets they name
+  - Returns options A, B, C with strategy, stalls, balcony, aisle flow, facing, islands, feeling, visibility, and entrance reading, and offers the images
+  - Checks every option with validar-layout-de-feira before delivering
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses checking a ready map, choosing a stall as an exhibitor, and hanging pieces on the rack
+
 ### reconhecer-imagem
 - **Stability**: experimental
 - **Description**: Read what an image says and pass that text to another skill
@@ -2683,3 +2697,15 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering the term, rating it, writing it, and inventing a field
+
+### validar-layout-de-feira
+- **Stability**: experimental
+- **Description**: Check a fair layout, designed by the business or received as the organizer's map, against the floor plan, the organizer's rules, and the stalls already used
+- **Properties**:
+  - Lives at `.agents/skills/validar-layout-de-feira/SKILL.md`
+  - Checks an organizer layout against five criteria: equal visibility, nobody behind a pillar, equal area within the threshold, balcony in line with the parapet, and a presentation-ready answer
+  - As an exhibitor, gathers the stalls of past editions of the same opportunity group, the organizer's rules from the negotiation, and the measures of what the business takes
+  - Returns a table per stall with measure, fit, pillar, rule, past use, and verdict, treats a forbidden rack as a veto, and keeps a rule still to be confirmed as pending
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses designing the layout, booking or paying the stall, and recording the negotiation
