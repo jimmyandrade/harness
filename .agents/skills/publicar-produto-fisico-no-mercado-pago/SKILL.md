@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -82,7 +82,9 @@ Um `PUT` com o corpo lido e a edição da descrição pela tela da família apag
 
 Uma variação nova num produto que já existe entra pela tela, com Adicionar valores no atributo Tamanho e depois Adicionar dados em cada variação, e o campo de preço da tela só aceita o valor digitado.
 
-O catálogo normaliza o título: o nome "aGue’i" voltou como "Aguei", sem o apóstrofo e com a maiúscula no começo, e "Short rIo-Azul" voltou como "Short Rio-azul", com maiúscula só no começo de cada palavra separada por espaço, minúscula depois do hífen e sem a caixa de marca no meio da palavra. A tela mostra o nome digitado logo depois de salvar, e a leitura depois de recarregar traz o normalizado. O cadastro com variações manteve as quebras de parágrafo da descrição. Releia o título e a descrição, diga o que foi gravado e avise que a caixa de marca no meio da palavra não se mantém no catálogo.
+O catálogo normaliza o título: o nome "aGue’i" voltou como "Aguei", sem o apóstrofo e com a maiúscula no começo, e "Short rIo-Azul" voltou como "Short Rio-azul", com maiúscula só no começo de cada palavra separada por espaço, minúscula depois do hífen e sem a caixa de marca no meio da palavra. A tela mostra o nome digitado logo depois de salvar, e a leitura depois de recarregar traz o normalizado. O nome do registro continua o canônico e não muda por causa disso.
+
+O cadastro com variações manteve as quebras de parágrafo da descrição. Releia o título e a descrição, diga o que foi gravado e avise que a caixa de marca no meio da palavra não se mantém no catálogo.
 
 ### Passo 5
 
@@ -98,7 +100,7 @@ Como a lista entra na cobrança não foi validado. Não crie lista sem pedido da
 
 ### Passo 6
 
-Depois de gravar, releia o produto e compare cada campo com o registro. Confira a foto pelo endereço que a leitura devolve e confira o título e a descrição, porque o catálogo os normaliza. Mostre o que gravou, com o link da lista de produtos do painel.
+Depois de gravar, releia o produto e compare cada campo com o registro. Confira a foto pelo endereço que a leitura devolve e confira o título e a descrição, porque o catálogo os normaliza. Uma diferença só de caixa entre o título gravado e o nome do registro vem dessa normalização: diga isso e não mude o nome do registro. Mostre o que gravou, com o link da lista de produtos do painel.
 
 O estoque do catálogo segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir até a próxima sincronização. Venda cobrada na maquininha segue `lancar-venda`.
 
@@ -198,6 +200,7 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 - O painel parece ter API pública para o catálogo. A documentação pública não traz um endpoint de produtos, e o painel usa endpoints do próprio domínio.
 - A descrição do produto único perdeu a quebra de parágrafo, e a do cadastro com variações a manteve.
 - O título volta normalizado: o apóstrofo some e a maiúscula muda, até a de marca no meio da palavra, e a tela mostra o digitado até a página recarregar.
+- Título diferente do registro só na caixa parece erro a corrigir. É a normalização do catálogo, e o nome do registro fica como está.
 - Renomear pelo `PUT` da variante parece funcionar, porque ele responde sem erro. O título volta o mesmo, e o nome só muda pela tela da família.
 - A categoria não vem pronta: a pessoa cria as categorias no painel.
 - A resposta 201 da criação parece sucesso. O sucesso está no campo `status` do corpo.
