@@ -4,14 +4,14 @@ description: Registra o preço de combustível visto num posto da estrada, com d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.1.6"
   related:
     - definir-empresa
     - definir-viagem
     - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Registrar preço de combustível
@@ -28,7 +28,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-banco-de-dados`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
+O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-antes-de-perguntar`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
 
 ### Passo 2
 
