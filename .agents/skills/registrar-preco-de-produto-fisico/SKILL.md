@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.8.3"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -15,6 +15,7 @@ metadata:
     - gerenciar-estoque
     - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
+    - escrever-valor-monetario
 ---
 
 # Registrar preço de produto físico
@@ -290,7 +291,7 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - A página do produto parece só ter o preço de hoje. As versões do produto e da variação guardam preços antigos que o banco do histórico ainda não tem.
 - O produto com uma variação só parece pedir o cadastro de produto único. O cadastro é sempre com variações, para a variação nova entrar no mesmo produto.
 - O custo na data parece recalculável. Ele é o custo copiado no dia da mudança.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

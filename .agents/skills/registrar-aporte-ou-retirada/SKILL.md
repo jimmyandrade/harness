@@ -4,7 +4,7 @@ description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou t
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -13,6 +13,7 @@ metadata:
     - definir-obrigacao-financeira
     - definir-conta-bancaria
     - evoluir-habilidade
+    - escrever-valor-monetario
 ---
 
 # Registrar aporte ou retirada
@@ -155,7 +156,7 @@ Criei uma movimentação de saída ligada ao empréstimo e li o saldo a devolver
 - Aporte parece sempre capital. Empresa sem sócio não tem capital social, e o dinheiro de terceiro costuma ser empréstimo, reembolso ou doação.
 - A despesa que o dinheiro paga parece a própria movimentação. São duas páginas, e a despesa sai da conta da empresa.
 - O nome do banco de movimentações não é padrão do core. Ele vem das instruções do projeto ou da pessoa.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 
