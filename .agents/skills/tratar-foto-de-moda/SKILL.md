@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.7.3"
+  version: "0.8.0"
   related:
     - cadastrar-foto-de-moda
     - escolher-ferramentas-de-imagem
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Ferramentas de geração de imagem": []
 # `Preparo local da foto` vale `sim` ou `não`. `sim` permite trocar o fundo, limpar e ajustar a foto no computador, com recorte, Apple Vision ou Foundation Models, antes da geração ou no lugar dela. `não` leva toda foto à geração.
 "Preparo local da foto": "sim"
+# `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, o número vai no comentário da foto e a resposta recomenda o campo.
+"Feedbacks até a aprovação": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -40,7 +42,7 @@ Diga se a foto serve de referência e o que será corrigido. Peça uma foto comp
 
 Antes de gerar, analise as imagens e leia a peça: modelagem, materiais, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. Não invente característica que não aparece na imagem nem foi dita.
 
-Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria.
+Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria. O mesmo vale para etiqueta externa: confirme se a peça tem uma e onde, e o pedido só manda preservar a que foi confirmada.
 
 Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido.
 
@@ -52,7 +54,7 @@ Ferramenta de conversa no navegador, sem API, recebe a foto de referência por a
 
 Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
 
-Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, não gere nem ligue a foto a uma combinação por palpite: pergunte como se escolhe a variante e diga quais combinações ficaram sem gerar.
+Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, gere mesmo assim e registre a foto como modo automático, sem afirmar qual variante rodou: a geração é dado histórico para comparar os modelos. Ligue-a à combinação mais próxima que o banco tiver e diga nas observações que a variante não foi confirmada.
 
 Entregue as versões lado a lado, na ordem que ela devolveu, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida pode virar aprovada. Marque a escolhida como aprovada e cada versão não escolhida como reprovada, como `escolher-ferramentas-de-imagem` manda: o banco recalcula a nota e a taxa. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
 
@@ -123,6 +125,8 @@ Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido de geraç
 ### Passo 10
 
 O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma foto gerada entra na lista das fotos tratadas com status `Precisa revisar`, o tipo e o ângulo, a peça, a ligação às duas mídias brutas usadas como referência, a combinação de modelo e stack que a gerou, uma só por foto, e as observações de fidelidade, que listam o que comparar. Proponha o texto alternativo e só o grave com o sim da pessoa.
+
+Na foto aprovada, registre quantas rodadas de feedback ela precisou até a aprovação, em `Feedbacks até a aprovação`, contando cada pedido de ajuste depois da primeira geração, e zero se a primeira foi a aprovada. O número entra nas estatísticas de qual modelo acerta com menos feedback.
 
 A foto fica `Precisa revisar` até a aprovação explícita da pessoa, e vira `Reprovada` quando a pessoa a recusa ou escolhe outra versão. Sem a propriedade da combinação no registro, diga a limitação e recomende o campo, sem criar propriedade.
 
