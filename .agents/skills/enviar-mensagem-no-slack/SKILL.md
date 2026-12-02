@@ -3,8 +3,9 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa e, depois do envio, compara o proposto com o aplicado para alimentar o vocabulário. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.12.3"
+  version: "0.13.0"
   related:
+    - formatar-texto-no-navegador
     - definir-agenda
     - definir-pessoa
     - definir-vocabulario
@@ -174,7 +175,8 @@ Envie só com a autorização explícita da pessoa a esse texto e a esse destino
 
 Em execução agendada ou automática, não envie: deixe o rascunho e o texto no resumo, com o link da thread. Um texto de resposta a uma pessoa passa antes pela leitura de quem usa a habilidade.
 
-Depois de enviar, leia a mensagem publicada, confira que aparece no destino certo e devolva o link dela.
+Depois de enviar, leia a mensagem publicada, confira que aparece no destino certo e devolva o link.
+Só depois de MCP, CLI e API falharem, siga `formatar-texto-no-navegador`.
 
 ### Passo 7
 
@@ -235,7 +237,7 @@ Li a thread inteira e achei a mensagem da Ana. Resolvi a menção dela pelo ID d
 
 ### Eu enviei, pode comparar
 
-Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas expressões e tirou uma frase. Passei as trocas para o vocabulário, com a tag da Ana, e o padrão de frase mais curta para o tom de voz. O rodapé do conector não contou como mudança.
+Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas expressões e tirou uma frase. Passei as trocas para o vocabulário, com a tag da Ana, e o padrão de frase mais curta para o tom de voz.
 
 ## Casos-limite
 
