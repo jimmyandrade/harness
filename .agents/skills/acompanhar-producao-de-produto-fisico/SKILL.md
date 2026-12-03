@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.5.2"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -118,6 +118,8 @@ Escreva um comentário datado na página da unidade com a etiqueta de antes e de
 
 Etiqueta errada ainda na peça não conta como costurada: não marque o tipo enquanto a certa não entrar.
 
+Quando a etiqueta traz o tamanho, confira que é o da variante da unidade antes de marcar o tipo como impresso ou costurado, e diga na resposta que conferiu. Sem a conferência, pergunte antes de marcar. Etiqueta com o tamanho de outra variante é etiqueta errada: quem lê a peça pelo tamanho impresso passa a achar que ela é de outra variante, e esse erro contamina estoque e venda.
+
 A unidade conta como etiquetada quando todos os tipos de `Etiquetas exigidas` estão em `Etiquetas costuradas`. A etiqueta corre em paralelo e não muda o status da produção.
 
 ### Passo 5
@@ -157,6 +159,14 @@ Se você trocar ou tirar um tipo de etiqueta da unidade sem registrar o antes, n
 1. Escreva o comentário datado na página da unidade, com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu.
 2. Tire um tipo só com o sim da pessoa.
 3. Releia a unidade e confira os tipos.
+
+### Etiqueta com o tamanho de outra variante
+
+Se você marcar a etiqueta como costurada sem comparar o tamanho impresso com o da variante, a peça passa a ser lida pelo tamanho errado, e estoque e venda herdam o engano.
+
+1. Compare o tamanho impresso na etiqueta com o da variante da unidade.
+2. Divergiu ou não deu para conferir: não marque e pergunte.
+3. Etiqueta que já está errada na peça segue o tratamento de etiqueta errada, com o comentário datado.
 
 ### Unidade sem tamanho
 
@@ -214,6 +224,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 - Produzidas passaria de previstas: pergunte antes de gravar.
 - Vários tamanhos no mesmo pedido: uma linha por tamanho.
 - A etiqueta de uma unidade está errada e foi trocada: o comentário datado guarda o antes e o depois, e o tipo só sai com o sim da pessoa.
+- A etiqueta traz o tamanho de outra variante: não marque o tipo como costurado e siga a troca de etiqueta errada.
 - A etiqueta é citada sem a unidade, como "etiquetei as blusas": pergunte quais unidades e quais tipos.
 - O pedido é uma entrega que não é o produto: `definir-tarefa`.
 
@@ -222,6 +233,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 - O produto tem o status da produção, mas a quantidade por tamanho fica no banco de variações e produção.
 - Falta de produção, total produzido, total previsto e progresso são fórmulas. Não grave nelas.
 - Numerar a partir da última unidade parece certo. A variação pode ter peça que nunca virou unidade, e o número vai para a etiqueta e o QR.
+- Etiquetar parece conferir o tamanho. A etiqueta pode trazer o tamanho de outra variante, e só a comparação com a variante da unidade mostra isso.
 - Imprimir parece etiquetar. A unidade só conta como etiquetada com os tipos exigidos em `Etiquetas costuradas`.
 
 ## Scripts disponíveis

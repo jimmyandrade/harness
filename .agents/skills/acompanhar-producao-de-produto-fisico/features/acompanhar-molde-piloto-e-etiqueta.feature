@@ -48,3 +48,9 @@ Funcionalidade: Molde, piloto, etiqueta e status do produto
     Quando a skill registra uma produção
     Então nenhum estoque é movido
     E nenhum campo de estoque é inventado
+
+  Exemplo: Etiqueta com o tamanho de outra variante
+    Dado que a etiqueta impressa traz o tamanho G e a unidade é da variante P
+    Quando a pessoa diz que a etiqueta foi costurada
+    Então o tipo não é marcado como costurado
+    E a resposta pergunta e segue o tratamento de etiqueta errada
