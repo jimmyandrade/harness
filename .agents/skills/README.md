@@ -24,6 +24,7 @@ flowchart LR
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
+    associar_venda_a_pessoa["associar-venda-a-pessoa"]
     atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
     atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
@@ -316,6 +317,11 @@ flowchart LR
   anexar_arquivo_no_whatsapp --> rascunhar_mensagem
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
+  associar_venda_a_pessoa --> definir_pessoa
+  associar_venda_a_pessoa --> identificar_duplicata
+  associar_venda_a_pessoa --> lancar_venda
+  associar_venda_a_pessoa --> procurar_antes_de_perguntar
+  associar_venda_a_pessoa --> rotular_item
   atender_revisao_de_pull_request --> atualizar_branch_do_pull_request
   atender_revisao_de_pull_request --> criar_commit
   atender_revisao_de_pull_request --> criar_pull_request
@@ -1007,9 +1013,9 @@ flowchart LR
   lancar_despesa_pessoal --> definir_obrigacao_financeira
   lancar_despesa_pessoal --> escrever_valor_monetario
   lancar_despesa_pessoal --> lancar_despesa_da_empresa
+  lancar_venda --> associar_venda_a_pessoa
   lancar_venda --> conciliar_recebimento
   lancar_venda --> definir_lancamento_financeiro
-  lancar_venda --> definir_pessoa
   lancar_venda --> escrever_link
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
@@ -1018,7 +1024,6 @@ flowchart LR
   lancar_venda --> procurar_venda
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
-  lancar_venda --> rotular_item
   lancar_venda --> sincronizar_estoque_dos_canais
   ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
