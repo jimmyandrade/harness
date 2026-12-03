@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
