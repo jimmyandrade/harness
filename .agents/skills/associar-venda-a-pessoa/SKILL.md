@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - lancar-venda
     - definir-pessoa
@@ -24,8 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Etiqueta do contato que pagou": ""
 # `Etiqueta do contato com envio` é a etiqueta de contato da venda que tem envio, com postagem. Vazio, a venda não a aplica.
 "Etiqueta do contato com envio": ""
-# `Registro de cliente não identificado` é o registro de pessoa que a venda anônima usa no lugar da pessoa cliente. Sem valor e sem padrão: pergunte uma vez como o projeto guarda a venda anônima e não escolha.
-"Registro de cliente não identificado": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -33,13 +31,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A pessoa cliente de uma venda, no máximo uma, é o histórico de compras. Cadastrar a pessoa segue `definir-pessoa`. Lançar a venda segue `lancar-venda`, que chama esta habilidade para decidir quem é a pessoa.
+A pessoa cliente de uma venda, no máximo uma, é o histórico de compras. Cadastrar a pessoa segue `definir-pessoa`. Identifique a pessoa sempre que der: a venda sem pessoa é a exceção do Passo 3. Lançar a venda segue `lancar-venda`, que chama esta habilidade para decidir quem é a pessoa.
 
 ```mermaid
 flowchart LR
   Q{Há pessoa cliente?} -->|achada| C[Passo 2: conferir]
   Q -->|não achada| N{Pode ficar sem pessoa?}
-  N -->|sim, Passo 3| A[Registro de cliente não identificado]
+  N -->|sim, Passo 3| A[Relação vazia e comentário datado]
   N -->|não| P[Identificar a pessoa e cadastrar por definir-pessoa]
   C --> E[Passo 4: etiquetar]
   A --> E
@@ -64,11 +62,13 @@ Antes de aceitar a venda sem nome, procure o nome no meio de pagamento, no pagad
 
 Pare e identifique a pessoa quando a compradora é pessoa jurídica, há envio, pediram nota, ou a venda é a prazo, encomenda, sinal ou consignação. Troca, devolução, estorno e cancelamento seguem o parecer da `contabilidade`, e a pessoa do pedido original não se perde.
 
-Mesmo anônima, a venda grava os dados mínimos: data real, valor pago, meio de pagamento, ponto de contato e unidades. Vincule o `Registro de cliente não identificado` e não crie pessoa para a venda anônima.
+Mesmo anônima, a venda grava os dados mínimos: data real, valor pago, meio de pagamento, ponto de contato e unidades. A relação com a pessoa fica vazia: não crie pessoa nem registro genérico, como "cliente não identificado", para preenchê-la.
+
+Grave num comentário datado da venda que ela é anônima, onde o nome foi procurado, quem confirmou as cinco condições e quando. Quando o nome aparecer depois, vincule a pessoa e comente a mudança.
 
 ### Passo 4
 
-Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa cliente, por `rotular-item`. A `Etiqueta do contato com envio` entra só quando a venda tem envio: retirada no local não leva. O registro de cliente não identificado não ganha etiqueta.
+Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa cliente, por `rotular-item`. A `Etiqueta do contato com envio` entra só quando a venda tem envio: retirada no local não leva. A venda sem pessoa não leva etiqueta.
 
 ### Passo 5
 
@@ -99,13 +99,21 @@ Se você deixar a venda sem pessoa só porque ninguém disse o nome, uma venda c
 2. Confira as cinco condições do Passo 3.
 3. Falhou uma: pare e identifique a pessoa.
 
+### Registro genérico no lugar da pessoa
+
+Se você vincular um registro como "cliente não identificado" à venda anônima, a relação aponta para uma pessoa que não existe, e o histórico de compras mistura clientes diferentes.
+
+1. Deixe a relação com a pessoa vazia.
+2. Comente a venda com a data, onde procurou o nome e quem confirmou as condições.
+3. Não crie pessoa para a venda anônima.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### A cliente do cartão presencial não tem nome na venda.
 
-Procurei o pagador no meio de pagamento, no Pix e na loja virtual e não achei. A venda era presencial, à vista, sem nota nem envio, para pessoa física. Vinculei o registro de cliente não identificado e gravei os dados mínimos.
+Procurei o pagador no meio de pagamento, no Pix e na loja virtual e não achei. A venda era presencial, à vista, sem nota nem envio, para pessoa física. Deixei a relação com a pessoa vazia, gravei os dados mínimos e comentei a venda com a data, onde procurei o nome e quem confirmou.
 
 ### A venda com envio chegou sem cliente.
 
@@ -115,8 +123,9 @@ Há envio, então a venda não pode ficar anônima. Parei e perguntei quem é a 
 
 - A busca acha uma página só, e o nome completo não bate: não vincule. Leia o pagador e pergunte.
 - Cliente, unidade ou conjunto ausente: pare e pergunte. A cliente se cadastra por `definir-pessoa`, e o conjunto e a unidade não se criam aqui.
-- `Registro de cliente não identificado` vazio e a venda pode ser anônima: pergunte uma vez como o projeto guarda a venda anônima e não escolha.
-- Pessoa jurídica, envio, pedido de nota, prazo, encomenda, sinal ou consignação: identifique a pessoa. Não use o registro anônimo.
+- Venda anônima: a relação com a pessoa fica vazia. Não crie pessoa nem registro genérico para ela.
+- Pessoa jurídica, envio, pedido de nota, prazo, encomenda, sinal ou consignação: identifique a pessoa. Não deixe a venda anônima.
+- O nome aparece depois de a venda ficar anônima: vincule a pessoa por este passo e comente a mudança com a data.
 - Troca, devolução, estorno ou cancelamento de venda anônima: siga o parecer da `contabilidade`.
 
 ## Pegadinhas
