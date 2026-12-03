@@ -1,11 +1,11 @@
 ---
 name: acompanhar-producao-de-produto-fisico
-description: Use essa habilidade sempre que for lembrar que um produto precisa ser produzido, ou registrar que ele foi cortado ou produzido, por unidade e tamanho, inclusive molde, piloto e etiqueta, mesmo sem dizer produção. NÃO use para criar a tarefa, lançar a venda, mover o estoque de insumo, nem definir o preço.
+description: Use essa habilidade sempre que for lembrar que um produto precisa ser produzido, ou registrar que ele foi cortado ou produzido, ou corrigir o tamanho, a variante, o título ou a etiqueta de uma unidade já cadastrada, por unidade e tamanho, inclusive molde, piloto e etiqueta, mesmo sem dizer produção. NÃO use para criar a tarefa, lançar a venda, mover o estoque de insumo, nem definir o preço.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -71,6 +71,7 @@ flowchart LR
   Q -->|molde, molde-base ou medida final| T
   Q -->|piloto| P[Atualiza o produto]
   Q -->|etiqueta| U[Atualiza a unidade]
+  Q -->|corrigir tamanho, variante, título ou etiqueta de unidade cadastrada| K[Corrige e comenta com data]
   Q -->|entrega sem produto, como compra ou reunião| D[definir-tarefa]
   Q -->|venda do produto| V[A skill de venda]
   Q -->|tecido, aviamento ou insumo| E[gerenciar-estoque]
@@ -82,7 +83,7 @@ Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
 
-Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
 
 ### Passo 3
 
@@ -143,7 +144,7 @@ Se você criar uma tarefa para lembrar de produzir um produto, a produção sai 
 
 ### Unidade corrigida sem rastro
 
-Se você mudar o título ou a variante de uma unidade sem registrar o antes, ninguém sabe depois por que o número de série e a contagem do estoque mudaram.
+Se você mudar o título ou a variante de uma unidade sem registrar o antes, ninguém sabe depois por que o número de série e a contagem do estoque mudaram. Corrigir sem abrir esta habilidade, porque o pedido parece só editar um cadastro, deixa a pessoa descobrir a falta ao perguntar por que não há comentário.
 
 1. Escreva o comentário datado na página da unidade, com o antes, o depois, o motivo e quem pediu.
 2. Releia a unidade e confira o título e a variante.
@@ -195,6 +196,10 @@ Acrescentei os dois tipos em Etiquetas costuradas da unidade da blusa M. O statu
 ### troquei a etiqueta de cuidados da unidade, que era de outra peça, e acrescentei a de instruções em texto
 
 Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acrescentei o de instruções em Etiquetas costuradas. Escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, e reli a unidade.
+
+### corrija a unidade Kimona Kohaku M #01, porque na verdade é M e nunca existiu Kohaku G
+
+Abri esta habilidade antes de editar. Religuei a unidade à variante M, acertei o título e escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, na mesma passada. Reli a unidade e disse que a etiqueta física, se já costurada, precisa de conferência.
 
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
