@@ -2133,6 +2133,7 @@ How these skills relate is in `README.md`, in this folder.
   - Warns and proposes the variation property when it is missing, and adds the previous name when a recent rename left that field empty
   - Is triggered by a plain rename of an existing record, with no merge, and adds the previous name to the variation property before the rename counts as done
   - Records every rename in the same pass as a dated comment on the page, with the previous name, the new name, and who asked, next to the previous name in the variations, without asking first and without counting the rename as done before the title, the variation, and the comment are written
+  - Records a name the person used by mistake for another record as a variation of the right record, with a note of the confusion, and tells the confusion in the dated comment without creating a record for it
   - Before copying, the reply is a diff of what the canonical page brings and what each duplicate brings, marking what only one page has and what conflicts
   - Copies onto the canonical record any property or relation that only a duplicate has and that does not conflict
   - Deletes the duplicate only when the person ordered it, after every property and relation merges safely; a conflict returns a diff and waits for which value is canonical
