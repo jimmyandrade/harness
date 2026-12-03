@@ -22,7 +22,7 @@ metadata:
     - identificar-duplicata
     - identificar-pagamento
     - lancar-despesa-pessoal
-    - ler-pagamentos-do-airbnb
+    - ler-pagamentos-da-plataforma
     - reconhecer-imagem
 ---
 
@@ -72,7 +72,7 @@ Quando a pessoa disser que o gasto saiu de uma conta de pagamento, como o Mercad
 
 A sessão de navegador da pessoa vale como acesso. Só deixe o pagamento pendente depois de abrir a página e não achar a cobrança, e diga isso.
 
-Pagamento do Airbnb: leia a lista e o recibo de cada pagamento por `ler-pagamentos-do-airbnb`.
+Pagamento de plataforma, como o Airbnb: leia a lista e o recibo de cada pagamento por `ler-pagamentos-da-plataforma`.
 Cada pagamento é um lançamento: uma reserva prorrogada tem um para a reserva inicial e um para cada diária extra, e o período que a lista mostra é o da reserva, não o do pagamento.
 Cite a lista de pagamentos como fonte, não o link do recibo, e anexe o PDF.
 

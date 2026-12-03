@@ -1,10 +1,12 @@
 ---
-name: ler-pagamentos-do-airbnb
-description: Lê a lista de pagamentos e os recibos do Airbnb na conta em que a pessoa já está logada e devolve, por pagamento, data, valor, forma, reserva, período e parcelamento. Usada quando uma despesa ou uma conciliação de hospedagem pede o valor ou o comprovante de uma reserva. NÃO serve para pagar, ler a conversa do anfitrião, lançar a despesa nem cadastrar a hospedagem.
+name: ler-pagamentos-da-plataforma
+description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Airbnb, na conta em que a pessoa está logada e devolve, por pagamento, data, valor, forma, referência, período e parcelamento. Usada quando uma despesa pede o valor ou o comprovante de um pedido ou reserva. NÃO serve para pagar, ler a conversa do anfitrião, lançar a despesa nem cadastrar a hospedagem.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
+  aliases:
+    - ler-pagamentos-do-airbnb
   related:
     - anexar-arquivo-no-notion
     - definir-hospedagem
@@ -14,7 +16,7 @@ metadata:
     - lancar-despesa-da-empresa
 ---
 
-# Ler pagamentos do Airbnb
+# Ler pagamentos da plataforma
 
 ## Parâmetros de configuração
 
@@ -30,30 +32,41 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Siga a ordem de `definir-viagem`: CLI, API, MCP, skill e, por último, o navegador na aba em que a pessoa já entrou.
 Não entre na plataforma por ela.
 
-A conta logada pode não ser a de quem reservou: abra as informações pessoais da conta, leia o nome legal e diga qual conta é.
-Se a reserva não aparece na lista, peça à pessoa que entre na conta certa, sem trocar de usuário por ela.
+A conta logada pode não ser a de quem comprou ou reservou: abra as informações pessoais da conta, leia o nome legal e diga qual conta é.
+Se o pedido não aparece na lista, peça à pessoa que entre na conta certa, sem trocar de usuário por ela.
 
 Quando só o navegador atende, diga uma vez que a leitura depende dele e proponha achar nas requisições de rede a API que a página chama, para chamá-la sem o navegador.
 
 ### Passo 2
 
-A lista de pagamentos fica em configurações da conta, em pagamentos e recebimentos, em seus pagamentos.
-Cada linha é um pagamento: situação (pago ou reembolsado), data, forma com os quatro últimos dígitos, cidade, período e valor.
+A lista de pagamentos fica nas configurações da conta. Cada linha é um pagamento: situação (pago ou reembolsado), data, forma com os últimos dígitos, descrição do pedido ou da reserva, período e valor.
 
-O período e a cidade da linha são os da reserva como ela está hoje, não os daquele pagamento.
+O período e a descrição da linha podem ser os do pedido ou da reserva como estão hoje, não os daquele pagamento.
 Uma reserva prorrogada mostra o período novo em todas as linhas, inclusive na do pagamento inicial.
-Nunca conclua pela lista que um pagamento inclui outro: some as linhas da reserva e compare com o recibo de cada uma.
+Nunca conclua pela lista que um pagamento inclui outro: some as linhas do mesmo pedido e compare com o recibo de cada uma.
+
+No Airbnb, o caminho é este:
+
+```mermaid
+flowchart LR
+  A[Configurações da conta] --> B[Pagamentos e recebimentos]
+  B --> C[Seus pagamentos]
+  C --> D[Linha do pagamento]
+  D --> E[Recibo em PDF]
+```
+
+Cada linha traz a situação (Pago ou Reembolsado), a forma e o final, a cidade, o período da reserva e o valor.
 
 ### Passo 3
 
 Abra o recibo clicando na linha da lista, na mesma sessão.
-O link do recibo leva tokens da sessão e pode dar 404 fora dela: não o grave nem o cite como fonte.
+O link do recibo pode levar tokens da sessão e dar 404 fora dela: não o grave nem o cite como fonte.
 Na aba do navegador, não acione a ação de imprimir, que trava a aba.
 
-Leia do recibo o ID, a data e a hora do pagamento, o código da reserva, o anfitrião, o viajante, as noites e o período do pagamento, o preço por noite, o desconto, o total, o plano de parcelamento, a forma e o final do cartão.
+Leia do recibo o ID, a data e a hora do pagamento, a referência do pedido ou da reserva, quem vendeu ou hospedou, quem consta como comprador ou viajante, as unidades ou noites e o período do pagamento, o preço por unidade, o desconto, o total, o plano de parcelamento, a forma e o final do cartão.
 Um campo que o recibo não mostra fica como "não lido", nunca completado de memória.
 
-O viajante e o final do cartão não dizem quem arcou com o dinheiro nem quem é o titular.
+O comprador ou viajante e o final do cartão não dizem quem arcou com o dinheiro nem quem é o titular.
 Isso se confirma no extrato do cartão ou da conta, por `identificar-pagamento`.
 
 ### Passo 4
@@ -63,9 +76,11 @@ O arquivo sobe como `anexar-arquivo-no-notion` manda, e o lançamento segue `lan
 
 ### Passo 5
 
-Entregue uma linha por pagamento: ID do recibo, data, valor, forma, parcelas, reserva, período do pagamento e o que ficou como "não lido".
-Diga em qual conta a leitura foi feita.
+Entregue uma linha por pagamento: ID do recibo, data, valor, forma, parcelas, referência, período do pagamento e o que ficou como "não lido".
+Diga em qual conta e em qual plataforma a leitura foi feita.
 A hospedagem e a despesa são gravadas por quem chamou esta habilidade, como `definir-hospedagem` e `lancar-despesa-da-empresa` mandam.
+
+Plataforma que ainda não tem caminho aqui: leia pela mesma sequência, a partir da lista de pagamentos da conta, e proponha acrescentar o caminho dela por `evoluir-habilidade`.
 
 ### Passo 6
 
@@ -78,8 +93,8 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 Se você ler duas linhas com o mesmo período e concluir que uma junta a outra, a despesa sai com o valor e o período trocados.
 
 1. Leia o recibo de cada linha.
-2. Use o período e as noites do recibo, não os da lista.
-3. Some as linhas só para conferir o total da reserva.
+2. Use o período e as unidades do recibo, não os da lista.
+3. Some as linhas só para conferir o total do pedido.
 
 ### Link de recibo guardado
 
@@ -89,11 +104,11 @@ Se você guardar o link do recibo como fonte da despesa, a próxima leitura dá 
 2. Anexe o PDF à despesa.
 3. Na fonte do registro, cite a lista de pagamentos, não o link do recibo.
 
-### Viajante tomado por quem pagou
+### Comprador tomado por quem pagou
 
-Se você grava como pagador o viajante do recibo, a despesa atribui o dinheiro a quem pode não tê-lo pago.
+Se você grava como pagador o comprador ou o viajante do recibo, a despesa atribui o dinheiro a quem pode não tê-lo pago.
 
-1. Grave o viajante e o final do cartão como lidos.
+1. Grave o comprador e o final do cartão como lidos.
 2. Deixe quem pagou como pendência.
 3. Confirme no extrato do cartão ou da conta.
 
@@ -109,16 +124,17 @@ Entreguei uma linha por pagamento, com o viajante e o final do cartão como lido
 
 ## Casos-limite
 
-- A conta logada não é a de quem reservou: diga qual é a conta e peça à pessoa que entre na certa.
+- A conta logada não é a de quem comprou ou reservou: diga qual é a conta e peça à pessoa que entre na certa.
 - O recibo não abre pela lista: diga o erro e o que foi tentado, e não recorra a um link guardado.
 - O pagamento foi reembolsado: entregue a linha com a situação e a data do reembolso, sem somá-la ao total pago.
 - A forma de pagamento é Pix: o recibo traz só os últimos dígitos da chave, que não identificam quem pagou.
+- A plataforma não tem lista de pagamentos na conta: diga que a leitura não é possível por aqui e peça o comprovante à pessoa.
 
 ## Pegadinhas
 
-- A lista parece mostrar o período de cada pagamento. Ela mostra o período atual da reserva em todas as linhas.
-- O viajante do recibo parece ser quem pagou. Ele é só o nome do hóspede da reserva.
-- O link do recibo parece estável. Ele leva tokens da sessão e pode dar 404 em outra aba ou depois.
+- A lista parece mostrar o período de cada pagamento. Ela pode mostrar o período atual do pedido ou da reserva em todas as linhas.
+- O comprador ou viajante do recibo parece ser quem pagou. Ele é só o nome registrado no pedido.
+- O link do recibo parece estável. Ele pode levar tokens da sessão e dar 404 em outra aba ou depois.
 - O cartão listado parece identificar o titular. A plataforma mostra só o final e a validade.
 
 ## Scripts disponíveis
