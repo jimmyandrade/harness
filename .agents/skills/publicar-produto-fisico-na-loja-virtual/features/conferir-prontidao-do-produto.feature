@@ -12,12 +12,6 @@ Funcionalidade: Conferir a prontidão do produto
       Então grava o SKU do registro na variante
       E relê a variante e diz o que gravou
 
-    Exemplo: Variante só prevista
-      Dado que o registro prevê uma variante sem unidade produzida
-      Quando a habilidade define o estoque da loja
-      Então a variante entra com estoque zero
-      Mas não trata o zero como divergência de estoque
-
   Regra: produto só é ativado com a lista completa
 
     Exemplo: Pedido para ativar sem foto aprovada

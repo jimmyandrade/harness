@@ -219,6 +219,7 @@ flowchart LR
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
+    sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
     sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     testar_habilidade["testar-habilidade"]
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
@@ -1015,6 +1016,7 @@ flowchart LR
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> rotular_item
+  lancar_venda --> sincronizar_estoque_dos_canais
   ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
   ler_anexo_da_conversa --> reconhecer_imagem
@@ -1214,15 +1216,15 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
-  publicar_produto_fisico_na_loja_virtual --> gerenciar_estoque
   publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
   publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
-  publicar_produto_fisico_no_mercado_pago --> gerenciar_estoque
+  publicar_produto_fisico_na_loja_virtual --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_no_mercado_pago --> identificar_duplicata
   publicar_produto_fisico_no_mercado_pago --> lancar_venda
   publicar_produto_fisico_no_mercado_pago --> publicar_produto_fisico_na_loja_virtual
   publicar_produto_fisico_no_mercado_pago --> registrar_preco_de_produto_fisico
+  publicar_produto_fisico_no_mercado_pago --> sincronizar_estoque_dos_canais
   publicar_resposta_de_revisao --> atender_revisao_de_pull_request
   publicar_resposta_de_revisao --> definir_pessoa
   publicar_resposta_de_revisao --> escrever_link
@@ -1306,6 +1308,7 @@ flowchart LR
   registrar_preco_de_produto_fisico --> gerenciar_estoque
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> publicar_produto_fisico_na_loja_virtual
+  registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
   registrar_resultados_da_validacao_na_tarefa --> criar_pull_request
   registrar_resultados_da_validacao_na_tarefa --> pedir_revisao_de_pr_no_slack
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
@@ -1357,6 +1360,13 @@ flowchart LR
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> definir_viagem
   sincronizar_cronograma --> procurar_agenda
+  sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
+  sincronizar_estoque_dos_canais --> gerenciar_estoque
+  sincronizar_estoque_dos_canais --> identificar_duplicata
+  sincronizar_estoque_dos_canais --> lancar_venda
+  sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_estoque_dos_canais --> publicar_produto_fisico_na_loja_virtual
+  sincronizar_estoque_dos_canais --> publicar_produto_fisico_no_mercado_pago
   sincronizar_status_da_tarefa --> criar_commit
   sincronizar_status_da_tarefa --> criar_pull_request
   sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request
