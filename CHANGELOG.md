@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.128.2](https://github.com/jimmyandrade/harness/compare/v1.128.1...v1.128.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **associar-venda-a-pessoa:** leave the person empty on an anonymous sale and comment it ([#1799](https://github.com/jimmyandrade/harness/issues/1799)) ([844bca1](https://github.com/jimmyandrade/harness/commit/844bca12061fc15a3e75255689ab5b52c98f1318))
+
 ## [1.128.1](https://github.com/jimmyandrade/harness/compare/v1.128.0...v1.128.1) (2026-12-03)
 
 
