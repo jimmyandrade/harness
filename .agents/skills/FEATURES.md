@@ -1709,7 +1709,8 @@ How these skills relate is in `README.md`, in this folder.
   - Finds which terms of a plan are already stored in one call, with `lookup-terms` or the MCP tool `lookup_terms`, reading an expression of more than one word as a whole
   - Corrects a stored term by sending only the fields that change, reading the row before and after, and clearing a field only when the person asks
   - Searches the spelling before it writes, keeps a plural, a gender, and an accent as their own rows, and suggests the other forms without writing them
-  - Asks for related terms before a new forbidden term is written, and never invents one
+  - Asks for related terms before a new forbidden term is written, bringing a suggestion taken from the vocabulary with the row it came from, writing it only with the person's yes, and never inventing one
+  - Runs `audit` after a forbidden term is written and proposes, from the vocabulary, a replacement for each example or alternative that now holds the term, checked with `classify-text` and written only with the person's yes
   - Tests a large or imported batch with a dry run before it writes, and fixes every problem the refusal lists in one pass
   - Reads and writes with `node node_modules/harness/vocabulary/dist/cli.js lookup`, `exists`, and `terms` when there is a terminal, and with the MCP tools `lookup_term`, `exists_in_text`, and `write_terms` when there is not
   - Imports a batch from another tool with `terms --file`
