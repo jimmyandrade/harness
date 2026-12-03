@@ -686,6 +686,7 @@ How these skills relate is in `README.md`, in this folder.
   - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
   - Answers "I did not understand" with who does what and the next step only
   - Cites a pending item by its exact name, never by position or "above", and checks that it is still pending
+  - Writes the name of a brand, company, person, or product with the spelling and letter case the person or the project registry uses, and checks the spelling with definir-grafia when unsure
 - **Test Criteria**:
   - [x] The skill is present at that path
 

@@ -3,10 +3,11 @@ name: responder-a-pessoa
 description: Use essa habilidade sempre que for responder à pessoa na conversa com a IA, inclusive ao relatar uma ação, pedir um sim ou listar pendências, mesmo sem dizer resposta. NÃO use para escrever texto publicado em nome da pessoa, a mensagem a outra pessoa, a data nem o link.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - escrever-data
     - escrever-link
+    - definir-grafia
     - evoluir-habilidade
     - rascunhar-mensagem
 ---
@@ -31,6 +32,8 @@ Responda no `Idioma das respostas`. Fale com a pessoa, sem usar o nome dela no l
 Comece pelo que precisa ser feito. Quando o pedido manda executar uma ação, a primeira frase diz se ela foi feita, quando e o resultado, antes de qualquer achado; se não foi, diz por quê. Termine com a sugestão do próximo passo e, se houver, com a decisão que cabe à pessoa.
 
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
+
+Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
 
 ### Passo 2
 
@@ -77,6 +80,14 @@ Se você listar "o item 2" ou "o texto acima" como pendente, a referência some 
 1. Cite o nome exato.
 2. Um texto a enviar vai inteiro, com o destino.
 
+### Nome escrito em outra caixa
+
+Se você escrever o nome da marca em maiúsculas ou na caixa errada, a pessoa vê a própria marca escrita errado e corrige a cada resposta.
+
+1. Copie a grafia, com a caixa, de como a pessoa escreveu ou do cadastro.
+2. Na dúvida, confira com `definir-grafia`.
+3. Vale também para título, lista e tabela.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -100,6 +111,7 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
+- Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
 
 ## Scripts disponíveis
