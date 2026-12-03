@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -81,7 +81,9 @@ No catálogo do Mercado Pago, o acesso segue o Passo 4 de `publicar-produto-fisi
 
 ### Passo 5
 
-Releia a quantidade e o SKU de cada variante em cada canal depois de gravar e compare com o plano. Variante que não bateu volta à pessoa com o canal, o valor esperado e o valor lido.
+Releia a quantidade, o SKU e o status de cada variante em cada canal depois de gravar e compare com o plano. Variante que não bateu volta à pessoa com o canal, o valor esperado e o valor lido.
+
+O catálogo do Mercado Pago pausa o anúncio sozinho quando a quantidade chega a zero. Não reative sem pedido: diga na resposta quais anúncios ficaram pausados e que, quando a variante voltar a ter unidade, o anúncio precisa ser reativado junto com a quantidade.
 
 Venda cobrada na maquininha ou pedido da loja pode não baixar a quantidade do canal: o catálogo do Mercado Pago manteve 1 numa variante vendida pelo QR Code. Nenhum canal é fonte, e só a unidade marcada como vendida corrige o banco. Unidade vendida e ainda não marcada faz a próxima sincronização devolver a quantidade ao canal: marque-a antes, seguindo `lancar-venda`.
 
@@ -147,6 +149,7 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - A variante prevista não tem unidade: loja virtual com zero, fora do catálogo do Mercado Pago, salvo pedido.
 - Todas as unidades da variante foram vendidas: zero nos dois canais, sem excluir a variante.
 - A variante nunca teve unidade e a pessoa pensa em apagá-la: não apague. Ela pode ser produzida, e apagá-la quebra a ligação com os canais.
+- A variante volta a ter unidade e o anúncio dela no catálogo está pausado: grave a quantidade e diga que o anúncio segue pausado até a pessoa pedir a reativação.
 - A pessoa diz que uma unidade está na variante errada: corrija a unidade antes de sincronizar.
 - A unidade não tem variante: fica fora da contagem, e a resposta diz quantas são.
 - A variante não tem SKU no canal: procure por nome e variações de nome e diga que falta o SKU.
@@ -163,6 +166,7 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - O título da unidade parece achar todas as unidades do produto. Ele varia, como 16-bit e 16bit, e a busca pelo título deixa unidade de fora.
 - A unidade em elaboração parece estoque porque integra o estoque contábil. Ela não é disponível para venda e não conta.
 - O piloto parece uma unidade de venda. Os tipos de `Tipos que não contam como estoque` ficam fora da contagem.
+- Zerar a quantidade no catálogo do Mercado Pago parece só mudar o número. O anúncio da variante também passa de ativo para pausado, e a quantidade nova depois não o reativa.
 - A API de estoque da loja exige uma chave de idempotência em cada gravação. Sem ela, a chamada falha.
 - O catálogo do Mercado Pago não acompanha a loja virtual nem o banco. O número dele só muda quando alguém grava.
 - O `PUT` do catálogo com o corpo lido pode apagar o SKU. A quantidade vai com o SKU junto.
