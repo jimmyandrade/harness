@@ -3,7 +3,7 @@ name: capturar-tela-de-passo-a-passo
 description: Captura o print de cada passo de uma tela, com o estado do passo à vista, o carregamento terminado e os dados pessoais cobertos, e entrega as imagens. Usada quando um artigo ou guia precisa de print, mesmo sem dizer print. NÃO serve para a prova visual de um pull request, nem para subir a imagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
@@ -38,10 +38,11 @@ Antes de capturar, espere o carregamento terminar: imagens de capa, fontes e con
 Olhe a própria captura e confira que cada imagem apareceu. Um espaço vazio onde deveria haver foto manda esperar mais e capturar de novo.
 Capture em tamanho cheio, sem reduzir a escala: um print reduzido sobe ilegível.
 Numa tela que muda dados, abra o passo, capture e cancele. O passo que só aparece depois de salvar fica sem print.
-Numa tela de login que a pessoa preenche, capture cada estado enquanto ela avança, porque depois do login não dá para voltar a essa tela sem sair da conta.
+Toda vez que a pessoa avisa que fez algo numa tela, como clicar num botão, pedir um código, digitar ou entrar, capture a tela na mesma resposta, antes de responder, e leia o que ela mostra.
+Numa tela de login ou num fluxo que avança, o estado de cada passo não volta: o print que não sai na hora se perde.
 Quando a pessoa precisa fazer um passo à mão, como entrar numa tela com a própria senha, a mesma mensagem traz o passo a passo completo: o atalho ou o clique até a tela (inclusive como abrir uma janela anônima), o endereço por extenso, o que digitar em cada campo, o que deve aparecer e o que me mandar de volta.
 Antes de pedir, deixe a tela pronta: saia da conta, abra a tela de entrada e deixe os campos à vista, e a pessoa só digita a senha.
-Quando a pessoa avisar que entrou, leia o resultado na tela, capture o que o passo mostra e registre o achado nos artigos que ele toca, na mesma sessão, sem esperar outro pedido.
+Registre o que a captura mostrou nos artigos que ele toca, na mesma sessão, sem esperar outro pedido, e diga à pessoa o que apareceu, inclusive um aviso que ninguém esperava.
 
 ### Passo 3
 
@@ -94,6 +95,7 @@ Esperei a foto de capa carregar em cada tema, olhei cada captura antes de guarda
 
 ## Pegadinhas
 
+- Uma mensagem como "cliquei no botão" parece só um aviso de andamento. Ela é o momento de capturar: o próximo passo apaga a tela.
 - O print da tela inicial parece bastar. O passo mostra o estado em que a pessoa clica: o menu aberto, o submenu, a janela de busca.
 - Esperar os prints da pessoa, ou perguntar se pode capturar, parece o caminho seguro. Quem escreve o artigo captura os prints que faltam, sem perguntar.
 - A tela de login num navegador parece encerrar a tentativa. Outro navegador da sessão pode já ter o login da pessoa.
