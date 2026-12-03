@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -47,7 +47,11 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 
 O banco de unidades manda: a quantidade de uma variante é o número de unidades dela com a `Situação que conta como estoque`, sem as de `Tipos que não contam como estoque`. Unidade em elaboração, vendida, de acervo ou descartada não conta. O número do canal nunca decide, e divergência não gera pergunta sobre qual vale.
 
+Ache as unidades pela relação com a variante, nunca pelo título da unidade: o título varia de grafia, como 16-bit e 16bit, e a busca pelo título deixa unidade de fora.
+
 Unidade sem variante não entra em contagem nenhuma: avise quantas são e siga com as outras. Peça o produto ou a variante ao pedido; sem pedido, o alvo é o conjunto de variantes que têm unidade no banco.
+
+Se a pessoa disser que o banco contradiz a realidade, como uma peça que existe sem unidade ou uma unidade ligada à variante errada, não sincronize ainda. A correção da unidade segue `acompanhar-producao-de-produto-fisico`, com o registro do antes e do depois, e só então a contagem entra no plano.
 
 ### Passo 2
 
@@ -67,7 +71,7 @@ flowchart LR
 
 Variante prevista, sem unidade cortada nem produzida, entra na loja virtual com estoque zero, para mostrar a disponibilidade futura. O zero é esperado, e a resposta diz que a variante é prevista. No catálogo do Mercado Pago ela fica de fora, salvo pedido da pessoa: então entra com estoque zero.
 
-Variante cujas unidades foram todas vendidas fica nos dois canais com estoque zero. Não exclua nem arquive a variante.
+Variante cujas unidades foram todas vendidas fica nos dois canais com estoque zero. Variante sem unidade, como a de um tamanho previsto, também fica cadastrada. Não exclua nem arquive nenhuma: ela está ligada aos canais, e apagá-la quebra essa ligação. Apagar é decisão da pessoa.
 
 ### Passo 4
 
@@ -79,7 +83,7 @@ No catálogo do Mercado Pago, o acesso segue o Passo 4 de `publicar-produto-fisi
 
 Releia a quantidade e o SKU de cada variante em cada canal depois de gravar e compare com o plano. Variante que não bateu volta à pessoa com o canal, o valor esperado e o valor lido.
 
-Venda cobrada na maquininha ou pedido da loja baixa a quantidade do canal sozinho, mas só a unidade marcada como vendida no banco corrige a fonte. Unidade vendida e ainda não marcada faz a próxima sincronização devolver a quantidade ao canal: marque-a antes, seguindo `lancar-venda`.
+Venda cobrada na maquininha ou pedido da loja pode não baixar a quantidade do canal: o catálogo do Mercado Pago manteve 1 numa variante vendida pelo QR Code. Nenhum canal é fonte, e só a unidade marcada como vendida corrige o banco. Unidade vendida e ainda não marcada faz a próxima sincronização devolver a quantidade ao canal: marque-a antes, seguindo `lancar-venda`.
 
 ### Passo 6
 
@@ -130,9 +134,9 @@ Se você disser que uma variante prevista está esgotada, a pessoa conclui que e
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
-### sincronize o estoque do Colete Asa Curta com a loja e a maquininha
+### sincronize o estoque do Colete Asa Curta 16-bit com a loja e a maquininha
 
-Contei no banco de unidades as unidades em estoque de cada tamanho, sem as de piloto, e li as quantidades na loja e no catálogo. Mostrei o plano com a diferença de cada tamanho e esperei o sim. Gravei a quantidade absoluta nos dois canais, com o SKU junto no catálogo, reli os valores e mandei a tabela com o antes, o depois e os links.
+Achei as unidades pela relação com a variante, contei as em estoque de cada tamanho, sem as de piloto, e li as quantidades na loja e no catálogo. A única unidade em estoque estava na variante M, que a pessoa disse nunca ter sido produzida: parei, corrigi a unidade pelo registro de produção e só então montei o plano. Mostrei o plano com a diferença de cada tamanho e esperei o sim. Gravei a quantidade absoluta nos dois canais, com o SKU junto no catálogo, reli os valores e mandei a tabela com o antes, o depois e os links.
 
 ### o estoque da loja está diferente do da maquininha
 
@@ -142,6 +146,8 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 
 - A variante prevista não tem unidade: loja virtual com zero, fora do catálogo do Mercado Pago, salvo pedido.
 - Todas as unidades da variante foram vendidas: zero nos dois canais, sem excluir a variante.
+- A variante nunca teve unidade e a pessoa pensa em apagá-la: não apague. Ela pode ser produzida, e apagá-la quebra a ligação com os canais.
+- A pessoa diz que uma unidade está na variante errada: corrija a unidade antes de sincronizar.
 - A unidade não tem variante: fica fora da contagem, e a resposta diz quantas são.
 - A variante não tem SKU no canal: procure por nome e variações de nome e diga que falta o SKU.
 - A variante não está no canal: não crie aqui, aponte a skill de publicação.
@@ -153,7 +159,8 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 ## Pegadinhas
 
 - O estoque zero numa variante parece produto esgotado. Pode ser variante prevista, que mostra a disponibilidade futura e ainda não foi produzida.
-- O canal parece a fonte quando a venda acabou de acontecer nele. A quantidade do canal já desceu sozinha, mas o banco só desce quando a unidade é marcada como vendida.
+- O canal parece a fonte quando a venda acabou de acontecer nele. A quantidade do canal pode não descer, como no QR Code do Mercado Pago, e o banco só desce quando a unidade é marcada como vendida.
+- O título da unidade parece achar todas as unidades do produto. Ele varia, como 16-bit e 16bit, e a busca pelo título deixa unidade de fora.
 - A unidade em elaboração parece estoque porque integra o estoque contábil. Ela não é disponível para venda e não conta.
 - O piloto parece uma unidade de venda. Os tipos de `Tipos que não contam como estoque` ficam fora da contagem.
 - A API de estoque da loja exige uma chave de idempotência em cada gravação. Sem ela, a chamada falha.
