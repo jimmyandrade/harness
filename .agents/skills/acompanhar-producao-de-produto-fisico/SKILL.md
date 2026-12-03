@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -46,8 +46,10 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 "Falta produção": ""
 # Propriedades do banco de unidades.
 "Relação da unidade com a variação": ""
-# `Número da unidade na produção`: o número da unidade dentro da variação. O título e o número de série da unidade saem dele e do nome da variação.
+# `Número da unidade na produção`: o número da unidade dentro da variação. O número de série da unidade sai dele e do nome da variação.
 "Número da unidade na produção": ""
+# `Quem escreve o título da unidade`: `automação` quando uma automação do projeto gera o título e a skill não o escreve. `à mão` quando a skill o escreve, no padrão das unidades do mesmo produto. Vazio: pergunte uma vez e pare.
+"Quem escreve o título da unidade": ""
 # `Detalhe que distingue a peça`: onde fica o detalhe que só aquela peça tem, como uma marca ou um acabamento, para localizá-la.
 "Detalhe que distingue a peça": ""
 # `Etiquetas impressas` e `Etiquetas costuradas` são seleções múltiplas com um tipo de etiqueta por opção.
@@ -86,7 +88,7 @@ Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
 
-Unidade cadastrada na variante errada se corrige religando-a à variante certa. O título se gera sozinho a partir do nome da variação e do `Número da unidade na produção`, então não o escreva à mão. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar para ver se o título acompanhou. Título que não mudou: diga e pergunte, sem escrevê-lo. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+Unidade cadastrada na variante errada se corrige religando-a à variante certa. Com `Quem escreve o título da unidade` em `à mão`, acerte também o título, no padrão das outras unidades do produto. Em `automação`, não o escreva: a automação o gera. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. Com `automação` e o título sem mudar, diga e pergunte, sem escrevê-lo. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
 
 ### Passo 3
 
@@ -106,11 +108,11 @@ flowchart LR
 
 Some só a quantidade dita. Sem número, a quantidade é 1 só quando a pessoa falou de uma unidade. Caso contrário, pergunte. Não preencha o título da linha: ele é gerado.
 
-Unidade com variação e sem `Número da unidade na produção` não gera título nem número de série. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Sem outra unidade na variação, o número é 1. Nunca repita um número que já existe nela nem renumere a que já tem.
+Unidade com variação e sem `Número da unidade na produção` não gera número de série, nem título quando a automação o gera. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Sem outra unidade na variação, o número é 1. Nunca repita um número que já existe nela nem renumere a que já tem.
 
 Detalhe que distingue a peça, dito pela pessoa, como uma marca ou um acabamento que só ela tem, ajuda a localizá-la. Confira se ele já está em `Detalhe que distingue a peça` da unidade. Se não estiver, proponha acrescentá-lo e espere o sim. Parâmetro vazio: pergunte onde guardar e pare, sem usar um nome suposto.
 
-Pedido para conferir as unidades de um produto: liste as que têm o título diferente do gerado e as que não têm número, cada uma pelo nome e pela variação, e corrija só o que a pessoa confirmar.
+Pedido para conferir as unidades de um produto: liste as que têm o título fora do padrão, o gerado pela automação ou o das outras unidades do produto, e as que não têm número, cada uma pelo nome e pela variação, e corrija só o que a pessoa confirmar.
 
 Antes de criar linhas no `Banco de unidades`, compare a quantidade cortada e a produzida da variação com as unidades que já existem ligadas a ela. O número da unidade entra no número de série da etiqueta e do QR, então a próxima numeração só sai dessa conta. Se a quantidade da variação for maior que a de unidades cadastradas, ou menor, pare, mostre a diferença e pergunte antes de numerar. Não renumere unidade que já existe sem o sim da pessoa.
 
@@ -175,13 +177,14 @@ Se você deixar o detalhe que a pessoa contou só na conversa, a peça fica sem 
 2. Se não estiver, proponha acrescentá-lo e espere o sim.
 3. Releia a unidade depois de salvar.
 
-### Título escrito à mão
+### Título tratado contra o parâmetro
 
-Se você escrever o título da unidade, a próxima edição o gera de novo a partir da variação e do número, e o texto some ou diverge.
+Se você escrever o título com `Quem escreve o título da unidade` em `automação`, a próxima edição o gera de novo e o texto some ou diverge. Se você o deixar sem escrever em `à mão`, a unidade fica com o título velho.
 
-1. Mude a variante ou o número e deixe o título se gerar.
-2. Releia a unidade e confira se ele acompanhou.
-3. Unidade sem número não gera título: proponha o número e espere o sim.
+1. Leia `Quem escreve o título da unidade` antes de mexer no título. Vazio: pergunte uma vez e pare.
+2. `automação`: mude a variante ou o número, releia a unidade e confira se o título acompanhou.
+3. `à mão`: escreva o título no padrão do produto e releia.
+4. Unidade sem número: proponha o número e espere o sim.
 
 ### Unidade sem tamanho
 
@@ -228,7 +231,7 @@ A unidade não tinha número e era a única da variação, então propus o núme
 
 ### confere as unidades do colete
 
-Listei as unidades com título diferente do gerado e as que têm a variação e não têm número, cada uma pelo nome. Propus o próximo número livre de cada variação e esperei o sim antes de gravar.
+Listei as unidades com título fora do padrão e as que têm a variação e não têm número, cada uma pelo nome. Propus o próximo número livre de cada variação e esperei o sim antes de gravar.
 
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
@@ -237,7 +240,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 ## Casos-limite
 
 - A quantidade da variação não bate com as unidades cadastradas: pergunte antes de numerar. Não renumere o que existe sem o sim.
-- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, deixe o título se gerar e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
+- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, trate o título como `Quem escreve o título da unidade` manda e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
 - Banco de produtos ou de variações e produção fora do workspace conectado: pare.
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
