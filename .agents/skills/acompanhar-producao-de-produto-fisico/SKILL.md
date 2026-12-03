@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -82,6 +82,8 @@ Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
 
+Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+
 ### Passo 3
 
 ```mermaid
@@ -134,6 +136,14 @@ Se você criar uma tarefa para lembrar de produzir um produto, a produção sai 
 2. Não crie tarefa.
 3. Só a entrega que não é o produto segue `definir-tarefa`.
 
+### Unidade corrigida sem rastro
+
+Se você mudar o título ou a variante de uma unidade sem registrar o antes, ninguém sabe depois por que o número de série e a contagem do estoque mudaram.
+
+1. Escreva o comentário datado na página da unidade, com o antes, o depois, o motivo e quem pediu.
+2. Releia a unidade e confira o título e a variante.
+3. Não apague a variante que ficou sem unidade.
+
 ### Unidade sem tamanho
 
 Se você gravar a unidade sem o tamanho, ela não cai em nenhuma linha e o SKU perde a variante.
@@ -176,6 +186,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 ## Casos-limite
 
 - A quantidade da variação não bate com as unidades cadastradas: pergunte antes de numerar. Não renumere o que existe sem o sim.
+- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, acerte o título e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
 - Banco de produtos ou de variações e produção fora do workspace conectado: pare.
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.

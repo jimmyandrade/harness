@@ -1,6 +1,6 @@
 ---
 name: curadoria-de-referencias-culturais
-description: Pesquisa, confere e registra referências culturais que inspiram nomes, estampas e conceitos de uma coleção, como palavras de línguas indígenas, grafismos de um povo, mitos, obras e fontes acadêmicas. Diz de qual língua e de qual povo vem cada termo, o que cada fonte realmente afirma e o que ainda não foi conferido. Não serve para criar o nome ou a arte (direcao-criativa e designer), registrar marca no INPI (propriedade-industrial) nem para decidir sozinha o uso de um símbolo sagrado.
+description: Pesquisa, confere e registra referências culturais que inspiram nomes, estampas e conceitos de uma coleção, como palavras de línguas indígenas, grafismos de um povo, mitos, obras e fontes acadêmicas. Diz de qual língua e de qual povo vem cada termo, o que cada fonte realmente afirma e o que ainda não foi conferido. Usada também quando alguém pergunta de que povo, etnia ou língua vem um nome, uma palavra ou um símbolo que um produto ou a marca já usa, mesmo sem dizer referência. Não serve para criar o nome ou a arte (direcao-criativa e designer), registrar marca no INPI (propriedade-industrial) nem para decidir sozinha o uso de um símbolo sagrado.
 skills:
   - procurar-antes-de-perguntar
   - identificar-duplicata
@@ -25,6 +25,7 @@ metadata:
 - Consulta antes de pesquisar: procura primeiro no banco de referências do projeto, achando o banco como manda `procurar-antes-de-perguntar`, e reaproveita o que já foi conferido em vez de pesquisar de novo
 - Registro: grava no banco de referências do projeto cada fonte que achou, inclusive a que descartou, com o motivo, para a próxima busca não repetir o caminho. Cada registro leva título, tipo, tema, fonte, link, data de consulta, resumo curto, língua, povo, nível da fonte e se o uso é aberto, restrito ou sagrado. Antes de criar, segue `identificar-duplicata`
 - Opções: quando a pessoa pergunta por nomes, traz candidatos com a língua, o sentido confirmado, a fonte, o risco de uso e o que falta conferir, sem escolher por ela
+- Origem de um nome em uso: quando a pergunta é de que povo, etnia ou língua vem um nome, uma palavra ou um símbolo que um produto ou a marca já usa, pesquisa e registra antes de responder, em vez de responder de memória. Entrega, além da resposta, um parágrafo curto e cauteloso para a narrativa e a descrição do produto, para a pessoa aprovar antes de ele seguir para o registro de produtos e para cada canal de venda
 
 ## Como responde
 

@@ -1,5 +1,66 @@
 # Changelog
 
+## [1.126.1](https://github.com/jimmyandrade/harness/compare/v1.126.0...v1.126.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sincronizar-estoque-dos-canais:** correct the unit before syncing and keep variants without units ([#1772](https://github.com/jimmyandrade/harness/issues/1772)) ([1df31fc](https://github.com/jimmyandrade/harness/commit/1df31fcc94325475f218547de9075bfb33eca5a6))
+* **sincronizar-estoque-dos-canais:** report that zero quantity pauses the catalogue listing ([#1774](https://github.com/jimmyandrade/harness/issues/1774)) ([fa455f9](https://github.com/jimmyandrade/harness/commit/fa455f91a14c958ff522325d1c9fea638ac88804))
+
+## [1.126.0](https://github.com/jimmyandrade/harness/compare/v1.125.0...v1.126.0) (2026-12-03)
+
+
+### Features
+
+* add the define-contract skill ([#1767](https://github.com/jimmyandrade/harness/issues/1767)) ([075fbf5](https://github.com/jimmyandrade/harness/commit/075fbf506a06c441efa98585f2be56711b9ffc74))
+* **sincronizar-estoque-dos-canais:** add the skill that syncs channel stock from the unit database ([#1771](https://github.com/jimmyandrade/harness/issues/1771)) ([d2cefa9](https://github.com/jimmyandrade/harness/commit/d2cefa9ebe9b940bfcc11e711135c84089b937a9))
+
+
+### Bug Fixes
+
+* **definir-pagamento-da-inscricao:** look for the announcement in the fair's WhatsApp group before the Instagram profile ([#1770](https://github.com/jimmyandrade/harness/issues/1770)) ([998edb5](https://github.com/jimmyandrade/harness/commit/998edb5de057fda701624098c8637d17efad200e))
+
+## [1.125.0](https://github.com/jimmyandrade/harness/compare/v1.124.0...v1.125.0) (2026-12-02)
+
+
+### Features
+
+* add projetar-layout-de-feira and validar-layout-de-feira ([#1737](https://github.com/jimmyandrade/harness/issues/1737)) ([ef5d2d6](https://github.com/jimmyandrade/harness/commit/ef5d2d67bcfb7de295d1a479f511c57ee03c4704))
+* **agents:** add the especialista-de-seo-geo subagent ([#1760](https://github.com/jimmyandrade/harness/issues/1760)) ([451159e](https://github.com/jimmyandrade/harness/commit/451159e3f9d90c67ec581fefe381dc87bd42df12)), closes [#1750](https://github.com/jimmyandrade/harness/issues/1750)
+* **comparar-mensagem-enviada:** find the sent message before asking where it went ([#1738](https://github.com/jimmyandrade/harness/issues/1738)) ([34edc31](https://github.com/jimmyandrade/harness/commit/34edc31edd41cda81f9720ffa82832f3d40e5783))
+* **comparar-mensagem-enviada:** send every difference to the vocabulary ([#1742](https://github.com/jimmyandrade/harness/issues/1742)) ([270a26e](https://github.com/jimmyandrade/harness/commit/270a26eca6abe011228bb7b38a6501e704108c04))
+* **contornar-falha-de-ferramenta:** take the tool failure rules from AGENTS.md and the agents-md model ([#1754](https://github.com/jimmyandrade/harness/issues/1754)) ([f754ffd](https://github.com/jimmyandrade/harness/commit/f754ffd250609d25575d7c695ec941cea2a89c83))
+* **definir-feedback-de-cliente:** record customer feedback and guide how to close the loop ([#1721](https://github.com/jimmyandrade/harness/issues/1721)) ([afda385](https://github.com/jimmyandrade/harness/commit/afda385e4b8e45f90ee2fa51aa58c863abdd3cca)), closes [#1720](https://github.com/jimmyandrade/harness/issues/1720)
+* **definir-grafia:** cite a product name with the case of the registry in every text ([#1731](https://github.com/jimmyandrade/harness/issues/1731)) ([3cb5751](https://github.com/jimmyandrade/harness/commit/3cb5751a9699f72366a7563bb5f795dd8b2be446))
+* **diagnosticar-visibilidade-em-ia:** diagnose brand visibility in search and AI answers by season ([#1759](https://github.com/jimmyandrade/harness/issues/1759)) ([d7844a4](https://github.com/jimmyandrade/harness/commit/d7844a43b3aa06c0968c49890c34f5e7d1a4e16b)), closes [#1749](https://github.com/jimmyandrade/harness/issues/1749)
+* **escrever-data:** take the date rules from AGENTS.md and the agents-md model ([#1752](https://github.com/jimmyandrade/harness/issues/1752)) ([18daaef](https://github.com/jimmyandrade/harness/commit/18daaefa81b88bd01ebed356a4a18a36cdb372ee))
+* **escrever-valor-monetario:** take the last rules from AGENTS.md, Notion escape included ([#1758](https://github.com/jimmyandrade/harness/issues/1758)) ([4238de6](https://github.com/jimmyandrade/harness/commit/4238de66a2f22d405a06c55c89a79d30d47b23e4))
+* **formatar-texto-no-navegador:** format rich editors through their own commands ([#1735](https://github.com/jimmyandrade/harness/issues/1735)) ([e6136c7](https://github.com/jimmyandrade/harness/commit/e6136c78bea8ecdefd20d3a6609192bda41f92e0))
+* **medir-visibilidade-em-ia:** measure AI sessions, orders and brand visibility ([#1751](https://github.com/jimmyandrade/harness/issues/1751)) ([751f078](https://github.com/jimmyandrade/harness/commit/751f078f0c7c3bfb27aec1266fb7bf6769e9757e)), closes [#1748](https://github.com/jimmyandrade/harness/issues/1748)
+* **procurar-antes-de-perguntar:** take the search-first rules from AGENTS.md and merge procurar-banco-de-dados ([#1756](https://github.com/jimmyandrade/harness/issues/1756)) ([e4689a0](https://github.com/jimmyandrade/harness/commit/e4689a0c5fe2a9dc2561ae87c31524196eab8180))
+* **procurar-resposta-pronta:** find a ready-made reply for a message and register the missing one ([#1723](https://github.com/jimmyandrade/harness/issues/1723)) ([03bc786](https://github.com/jimmyandrade/harness/commit/03bc786e5285f1fd0c1d2b5478a74ae379aabd8b))
+* **realizar-compra:** pay a payment link a supplier sent in a chat ([#1705](https://github.com/jimmyandrade/harness/issues/1705)) ([fb74d8a](https://github.com/jimmyandrade/harness/commit/fb74d8a53437620970c055d74252c345016a8aa6))
+* **responder-a-pessoa:** take the answer rules from AGENTS.md and the agents-md model ([#1753](https://github.com/jimmyandrade/harness/issues/1753)) ([188b604](https://github.com/jimmyandrade/harness/commit/188b604f69593f943d6a49f2d6ed905f79d6c3bd))
+* **revisar-respostas-salvas:** add a skill that reviews saved replies against the vocabulary and the channels ([#1727](https://github.com/jimmyandrade/harness/issues/1727)) ([6953caf](https://github.com/jimmyandrade/harness/commit/6953cafd8859d09b9c2e5ffab98fe0b54b503731)), closes [#1726](https://github.com/jimmyandrade/harness/issues/1726)
+* **tratar-foto-de-moda:** record automatic-mode generations and the feedback rounds to approval ([#1764](https://github.com/jimmyandrade/harness/issues/1764)) ([52cf858](https://github.com/jimmyandrade/harness/commit/52cf85893a1d17a849793967e452d2701cdae2d0))
+* **usar-gerenciador-de-senhas:** sign in with the password manager and rename the skill ([#1745](https://github.com/jimmyandrade/harness/issues/1745)) ([aff4899](https://github.com/jimmyandrade/harness/commit/aff4899d54a5aaae48b179fd00ec88ca5d55ae8a))
+
+
+### Bug Fixes
+
+* **agents:** call the cultural curation agent when asked where a name in use comes from ([#1704](https://github.com/jimmyandrade/harness/issues/1704)) ([76456bf](https://github.com/jimmyandrade/harness/commit/76456bfec837588fea5c10399419df10e9b56f19))
+* **comparar-mensagem-enviada:** conclude the message was not sent instead of asking ([#1739](https://github.com/jimmyandrade/harness/issues/1739)) ([c5d2521](https://github.com/jimmyandrade/harness/commit/c5d25211fecbb36f3f7a16c5066aa879b4db0d3b))
+* **definir-feedback-de-cliente:** keep the message origin and look for a ready-made reply before drafting ([#1725](https://github.com/jimmyandrade/harness/issues/1725)) ([2f22114](https://github.com/jimmyandrade/harness/commit/2f221141b0470b336306b1a8375eb11c48cfe490))
+* **definir-pessoa:** require a surname to create a person and keep the group out of the title ([#1715](https://github.com/jimmyandrade/harness/issues/1715)) ([740f992](https://github.com/jimmyandrade/harness/commit/740f9923dad2382545e07f9a179161b1b28fe1f5))
+* **dividir-mensagem:** send one message per subject by default ([#1707](https://github.com/jimmyandrade/harness/issues/1707)) ([9a456cc](https://github.com/jimmyandrade/harness/commit/9a456cc31c074fdc704995e3f65dda88442315b1))
+* **fatiar-pull-request:** never put the release pull request in a stack ([#1719](https://github.com/jimmyandrade/harness/issues/1719)) ([3f85a60](https://github.com/jimmyandrade/harness/commit/3f85a60fede9f856f319dd85554536534e6f4b12))
+* **redigir-com-tom-de-voz:** classify the whole text and check the canonical name, moving the message to a person into its own skill ([#1713](https://github.com/jimmyandrade/harness/issues/1713)) ([ee5419f](https://github.com/jimmyandrade/harness/commit/ee5419fc1feb5e6489715c655b2e637fe46ac520))
+* **rotular-item:** name the subject in the context label, never a generic bucket ([#1703](https://github.com/jimmyandrade/harness/issues/1703)) ([76d680f](https://github.com/jimmyandrade/harness/commit/76d680f65ca150c16514b2d027308ffcb84a4e30)), closes [#1702](https://github.com/jimmyandrade/harness/issues/1702)
+* **tratar-foto-de-moda:** confirm the model a stack runs before linking a photo to a combination ([#1763](https://github.com/jimmyandrade/harness/issues/1763)) ([1c3eeb2](https://github.com/jimmyandrade/harness/commit/1c3eeb2c7be36bd007d26473753b0e313efe8e73))
+* **usar-whatsapp-web:** read the attach skill before the Attach menu so images never go as stickers ([#1709](https://github.com/jimmyandrade/harness/issues/1709)) ([2584cff](https://github.com/jimmyandrade/harness/commit/2584cfff4081694713ede96304fcfcc012516a75))
+* **usar-whatsapp-web:** send a correction to the peer session without waiting for approval ([#1730](https://github.com/jimmyandrade/harness/issues/1730)) ([9c8160b](https://github.com/jimmyandrade/harness/commit/9c8160bde394c0bf05f40ebbd82a65334f38d589)), closes [#1729](https://github.com/jimmyandrade/harness/issues/1729)
+
 ## [1.124.0](https://github.com/jimmyandrade/harness/compare/v1.123.0...v1.124.0) (2026-12-01)
 
 
