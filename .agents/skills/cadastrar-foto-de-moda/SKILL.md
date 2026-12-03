@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.4"
+  version: "0.6.5"
   aliases:
     - definir-foto-de-moda
   related:
@@ -80,6 +80,8 @@ Preencha a peça quando há uma peça principal, e o look quando a imagem é uma
 Com pessoa modelo identificável, a pessoa vem da lista de pessoas, nunca de um usuário do espaço de trabalho. Sem a pessoa vinculada, não aprove nem publique: pergunte qual cadastro é.
 
 Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou publicada com a autorização de uso de imagem por escrito registrada no cadastro da pessoa. Sem o registro, a foto fica em `Precisa revisar`, as observações dizem que falta a autorização e a resposta pergunta se ela existe.
+
+Sem autorização, acione o agente de assessoria jurídica para verificar se já existe contrato de cessão de imagem com a pessoa e, se não existir, elaborar a minuta e o rascunho da mensagem que explica a intenção de uso. O envio à pessoa só sai com o sim de quem opera, e a foto não é usada enquanto a pessoa não assinar.
 
 Antes de dizer que a foto foi salva, confira as relações dos dois lados: a foto aponta a peça e o look, e a peça e o look apontam a foto.
 
@@ -211,7 +213,7 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 - A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte com a foto anexada.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
-- A foto de pessoa modelo não tem autorização de uso de imagem por escrito no cadastro: não aprove nem publique, e diga que falta.
+- A foto de pessoa modelo não tem autorização de uso de imagem por escrito no cadastro: não aprove nem publique, diga que falta e acione o agente de assessoria jurídica.
 - A foto mistura peça dobrada e aberta: dois registros.
 - A pessoa quer separar por ângulo dentro da mesma cena: separe, porque ela pediu.
 - Existe campo de arquivo no look com foto antiga: avise que a fonte é o registro de foto, migre e pergunte antes de limpar.
