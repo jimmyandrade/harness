@@ -35,6 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 O filtro sai do plano que a triagem de `organizar-emails` validou com a pessoa, ou do pedido dela para mudar um filtro.
 
 Leia os filtros existentes da conta antes de criar outro: um filtro com o mesmo remetente se edita, não se duplica.
+Uma conta sem filtro mostra só a lista de endereços bloqueados. Antes de dizer que ela não tem filtro, procure na tela o cabeçalho "Os seguintes filtros são aplicados a todos os e-mails recebidos", role a lista inteira e abra a busca do remetente com a opção de criar filtro, que mostra as ações do filtro que já existe. A tela pode carregar a lista depois do texto.
 
 Um filtro sem nenhuma ação, ou com uma etiqueta que a conta não tem mais, perdeu a etiqueta quando ela foi apagada e não organiza nada. Ele entra no plano como filtro a editar: a triagem escolhe a etiqueta, o filtro volta a etiquetar e a aplicação alcança as conversas antigas.
 
@@ -172,6 +173,7 @@ O filtro procurava o endereço antigo e os e-mails chegam de outro domínio. O c
 
 ## Pegadinhas
 
+- A aba de filtros que mostra só os endereços bloqueados parece provar que a conta não tem filtro. A lista de filtros pode não ter carregado: sem o cabeçalho dela à vista, a conclusão é suposição.
 - Um filtro que pula a entrada de uma plataforma parece só arrumar recibos. Ele esconde também o código de login, e quem espera o código conclui que ele não chegou.
 - Um filtro pelo domínio de uma organização grande parece pegar tudo dela. Ele pega também o e-mail em massa de um funcionário, que não é do tipo confirmado.
 - O filtro do Gmail busca no texto todo, não só no corpo, e aplica uma etiqueta de usuário por filtro.
