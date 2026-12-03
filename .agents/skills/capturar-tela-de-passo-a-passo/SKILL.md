@@ -3,7 +3,7 @@ name: capturar-tela-de-passo-a-passo
 description: Captura o print de cada passo de uma tela, com o estado do passo à vista, o carregamento terminado e os dados pessoais cobertos, e entrega as imagens. Usada quando um artigo ou guia precisa de print, mesmo sem dizer print. NÃO serve para a prova visual de um pull request, nem para subir a imagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
@@ -40,6 +40,7 @@ Capture em tamanho cheio, sem reduzir a escala: um print reduzido sobe ilegível
 Numa tela que muda dados, abra o passo, capture e cancele. O passo que só aparece depois de salvar fica sem print.
 Toda vez que a pessoa avisa que fez algo numa tela, como clicar num botão, pedir um código, digitar ou entrar, capture a tela na mesma resposta, antes de responder, e leia o que ela mostra.
 Numa tela de login ou num fluxo que avança, o estado de cada passo não volta: o print que não sai na hora se perde.
+Um passo que sai da ferramenta, como abrir o e-mail com o código ou o link, também é passo do fluxo: capture a caixa e a mensagem aberta, com o e-mail, o nome e o código cobertos, sem clicar no link pela pessoa.
 Quando a pessoa precisa fazer um passo à mão, como entrar numa tela com a própria senha, a mesma mensagem traz o passo a passo completo: o atalho ou o clique até a tela (inclusive como abrir uma janela anônima), o endereço por extenso, o que digitar em cada campo, o que deve aparecer e o que me mandar de volta.
 Antes de pedir, deixe a tela pronta: saia da conta, abra a tela de entrada e deixe os campos à vista, e a pessoa só digita a senha.
 Registre o que a captura mostrou nos artigos que ele toca, na mesma sessão, sem esperar outro pedido, e diga à pessoa o que apareceu, inclusive um aviso que ninguém esperava.
