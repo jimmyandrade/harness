@@ -3,7 +3,7 @@ name: definir-filtro-de-email
 description: Cria, edita e confere filtros de e-mail. Testa o critério na conta, escolhe as ações sem esconder o que a pessoa quer ver e lê o filtro salvo de volta. Usada quando a triagem pede um filtro ou a pessoa quer mudar um. Não serve para classificar mensagens nem cancelar assinatura.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.11.2"
   related:
     - organizar-emails
     - evoluir-habilidade
@@ -64,10 +64,10 @@ A etiqueta de concluída no filtro vale a mesma regra de pular a entrada: só pa
 
 Quando o filtro pula a entrada, inclua nunca marcar como importante, porque a caixa pode estar configurada para as mensagens importantes passarem por cima dos filtros.
 
-Código de login, código de verificação, link de entrada, redefinição de senha e alerta de segurança nunca pulam a entrada: quem espera o código procura na entrada, e o código expira em minutos.
+Código de login, código de verificação, link de entrada, redefinição de senha e alerta de segurança nunca pulam a entrada nem são marcados como lidos: quem espera o código procura na entrada, e o código expira em minutos.
 Um remetente que manda esses e-mails e também recibos ou novidades, como uma plataforma, ganha dois filtros com o mesmo endereço.
 O primeiro tira esses assuntos do critério, com `-subject:(code OR código OR verify OR verificação OR "log in" OR login OR "sign-in" OR password OR senha)`, e pode pular a entrada.
-O segundo pega só esses assuntos e apenas etiqueta, sem pular a entrada.
+O segundo pega só esses assuntos e apenas etiqueta, sem pular a entrada nem marcar como lida.
 Antes de salvar, rode as duas buscas e confira que cada código, link de entrada e alerta cai no segundo filtro.
 Ao ler os filtros da conta no Passo 1, um filtro que pula a entrada de um remetente desses entra no plano como filtro a editar.
 
