@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.2"
+  version: "0.20.0"
   aliases:
     - definir-venda
   related:
@@ -15,6 +15,7 @@ metadata:
     - registrar-preco-de-produto-fisico
     - evoluir-habilidade
     - gerenciar-estoque
+    - sincronizar-estoque-dos-canais
     - identificar-duplicata
     - lancar-despesa-da-empresa
     - procurar-antes-de-perguntar
@@ -95,7 +96,7 @@ Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa client
 
 Depois de vincular, releia o valor inferido e o desconto aplicado. Valor vazio, ou desconto igual ao valor pago, diz que o cálculo lê uma relação que falta: ache-a na fórmula e vincule, como as vendas anteriores.
 
-A situação da unidade não é o saldo. O saldo segue `gerenciar-estoque`. Não altere o saldo aqui.
+A situação da unidade não é a quantidade dos canais, que segue `sincronizar-estoque-dos-canais` depois da marcação. Não a altere aqui.
 
 ### Passo 4
 
@@ -211,7 +212,7 @@ Se você preencher as peças vendidas ou alterar o saldo, o histórico e o rastr
 
 1. Vincule a pessoa cliente, o conjunto e as unidades com as variantes que já existem, e marque cada unidade como vendida.
 2. Deixe as peças vendidas e os tipos de peças calculados.
-3. Deixe o saldo em `gerenciar-estoque`.
+3. Deixe a quantidade dos canais em `sincronizar-estoque-dos-canais`.
 
 ### Resposta sem os links
 
@@ -309,7 +310,7 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 
 - O pedido tardio na loja parece uma venda nova. Ele vincula a venda original. Data, pagamento, valor e contexto reais permanecem.
 - Vincular a unidade parece terminar a venda. A unidade continua em estoque até alguém marcar a situação dela como vendida.
-- Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. O saldo fica em `gerenciar-estoque`.
+- Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. A quantidade dos canais fica em `sincronizar-estoque-dos-canais`.
 - Valor pago, valor recebido e preço nominal parecem o mesmo número. Preço nominal é o valor inferido. Valor pago pelos produtos é o bruto que a pessoa cliente pagou, sem o frete e sem tirar a taxa. Valor recebido é o líquido liberado, lido por `conciliar-recebimento`.
 - O WhatsApp usado para achar a cliente parece o canal da venda. Ele só identifica a pessoa. O ponto de contato vem da pessoa, perguntado antes de criar.
 - O endereço de envio parece local da retirada. Retirada é onde a pessoa retirou. Destino do envio, origem do estoque e local de processamento não são propriedades da venda.
