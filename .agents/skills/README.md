@@ -68,6 +68,7 @@ flowchart LR
     definir_codigo_fiscal["definir-codigo-fiscal"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_conta_bancaria["definir-conta-bancaria"]
+    definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
     definir_cor["definir-cor"]
     definir_cronograma["definir-cronograma"]
@@ -556,6 +557,11 @@ flowchart LR
   definir_conta_bancaria --> definir_pessoa
   definir_conta_bancaria --> identificar_duplicata
   definir_conta_bancaria --> lancar_despesa_da_empresa
+  definir_contrato --> cadastrar_foto_de_moda
+  definir_contrato --> criar_ponto_de_contato
+  definir_contrato --> definir_empresa
+  definir_contrato --> definir_pessoa
+  definir_contrato --> procurar_oportunidade
   definir_convidado --> definir_agenda
   definir_convidado --> definir_inscricao
   definir_convidado --> procurar_agenda
