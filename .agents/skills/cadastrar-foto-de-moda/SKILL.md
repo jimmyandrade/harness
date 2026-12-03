@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos originais, das tratadas, dos nomes de arquivo, dos textos alternativos, do status e das observações de fidelidade. Sem ela, pergunte e pare. Não use a lista de outro workspace.
 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
+
+Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual peça é ou se foi gerada por IA, leva a foto junto: envie o arquivo, ou uma folha de contato com os nomes na ordem, pela ferramenta de envio de arquivo da sessão, na mesma resposta da pergunta. Sem a foto, a pessoa não tem como responder olhando e pede que você a mande.
 
 Quando outro trabalho precisa das fotos de um produto, como um material para um terceiro, procure antes na lista de fotos de moda e nos campos de foto do produto, tratada e bruta. Se estão vazios, diga na hora que o produto não tem foto no cadastro e qual é a fonte provável, como o álbum da marca num serviço de fotos, e peça à pessoa o link do álbum ou os arquivos. Não tente abrir um serviço que a sessão não tem conector para acessar, e não comece o material sem foto nem invente uma.
 
@@ -171,7 +173,7 @@ Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo
 
 1. Leia cada arquivo pela miniatura na orientação certa.
 2. Preencha os três na mesma execução, porque o sim do cadastro vale para o lote.
-3. Peça só o que a imagem não mostra, como uma peça ou uma pessoa que você não consegue identificar.
+3. Peça só o que a imagem não mostra, como uma peça ou uma pessoa que você não consegue identificar, e mande a foto com a pergunta.
 
 ### Álbum do produto sem equivalente no cadastro
 
@@ -202,7 +204,7 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 - Um material precisa de fotos de produtos e os campos de foto estão vazios: diga a fonte provável, peça o link do álbum ou os arquivos e não acesse um serviço sem conector.
 - O produto tem um álbum e nenhuma mídia bruta cadastrada, ou só parte: grave o link do álbum, diga quantas fotos faltam pelo nome do arquivo e cadastre só depois do sim para baixar.
 - A página do álbum não deixa contar as fotos sem rolar: peça a contagem ou conte rolando, e diga que ela pode estar incompleta.
-- A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte.
+- A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte com a foto anexada.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
 - A foto mistura peça dobrada e aberta: dois registros.
