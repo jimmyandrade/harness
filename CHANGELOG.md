@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.126.1](https://github.com/jimmyandrade/harness/compare/v1.126.0...v1.126.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sincronizar-estoque-dos-canais:** correct the unit before syncing and keep variants without units ([#1772](https://github.com/jimmyandrade/harness/issues/1772)) ([1df31fc](https://github.com/jimmyandrade/harness/commit/1df31fcc94325475f218547de9075bfb33eca5a6))
+* **sincronizar-estoque-dos-canais:** report that zero quantity pauses the catalogue listing ([#1774](https://github.com/jimmyandrade/harness/issues/1774)) ([fa455f9](https://github.com/jimmyandrade/harness/commit/fa455f91a14c958ff522325d1c9fea638ac88804))
+
 ## [1.126.0](https://github.com/jimmyandrade/harness/compare/v1.125.0...v1.126.0) (2026-12-03)
 
 
