@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.3"
+  version: "0.47.5"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -56,6 +56,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Canais em ordem de preferência": ["conector", "WhatsApp Web"]
 # `Não lidas antes de enviar` é `ler e mostrar`, que abre a conversa, lê as não lidas e mostra o que pede ação da pessoa antes de enviar, ou `perguntar antes de abrir`, que avisa que abrir marca como lidas e espera o sim.
 "Não lidas antes de enviar": "ler e mostrar"
+# `Contatos do negócio com clientes` diz por quais ferramentas e números o negócio fala com clientes, por público quando há mais de um, como o WhatsApp Business no celular, o WhatsApp Web no número do negócio, o Meta Business Suite e a integração da loja com o WhatsApp. Cada ferramenta consta nas stacks do projeto. Vazio, procure nas stacks antes de perguntar.
+"Contatos do negócio com clientes": ""
 ```
 ## Instruções
 
@@ -70,6 +72,12 @@ No WhatsApp Web, todo acesso segue `usar-whatsapp-web`: o Chrome da pessoa, a ab
 ### Passo 2
 
 Espere a lista de conversas carregar antes de ler. Com `Etiqueta das conversas` preenchida, filtre a lista por essa etiqueta antes de procurar. Ache a conversa pelo nome na lista ou pela busca. Um pedido costuma estar em mais de uma conversa: na de quem pediu, na da pessoa envolvida e num grupo. Abra cada conversa ligada ao assunto e leia o texto da conversa aberta, não só a prévia da lista. Logo depois de ler cada uma, rotule-a por `rotular-item`, antes do resumo ou de qualquer pergunta. O contexto é o do assunto que a pessoa trata: quem só fica a par não recebe o de quem cuida dele.
+
+Um pedido que traz só um telefone, como o da cliente de uma venda, procura a conversa pelo número, nas duas formas, com e sem o 9. Sem conversa na lista, abra a conversa pelo número no WhatsApp Web só para ler: a conversa vazia é a resposta, e a leitura não envia nada.
+
+O negócio fala com clientes só pelos `Contatos do negócio com clientes`, nunca pelo telefone pessoal de sócia, sócio ou equipe, e o telefone da pessoa contatada, que costuma ser pessoal, é dela. Um telefone que coletamos é da pessoa que o deu.
+
+Por isso não diga que a conversa pode estar no WhatsApp pessoal: o negócio pode ter mais de um número, por público, então busque o telefone em cada número do negócio e, sem conversa em nenhum, procure a pessoa no data source e na loja virtual pelo telefone, diga de onde ele veio, como a venda, o formulário ou a indicação, e devolva o que o cadastro mostra.
 
 Na mesma rodada, antes do resumo, siga a lista de `manter-contato-no-whatsapp` em cada conversa aberta, também numa leitura só: a pessoa e a empresa procuradas no data source pelo nome e pelo telefone, e cadastradas quando faltam; o número sem nome salvo nos contatos; a nota com o link da página. A resposta diz o resultado de cada item. Não espere a pessoa cobrar, nem o envio.
 
@@ -219,11 +227,20 @@ Disse que a organização confirmou a feira para sexta, sábado e domingo, com a
 
 Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atribuí as duas mensagens ao Caio pelo nome antes delas. Tratei os dois como a gráfica, sem perguntar se a Ana conhece o Caio e sem apresentá-lo no rascunho. Cadastrei o Caio por `definir-pessoa`, ligado à empresa.
 
+### Número sem conversa explicado por outra conta
+
+Se você responder que não achou a conversa de um telefone e que ela pode estar no WhatsApp pessoal ou noutra conta, a pessoa corrige o que o negócio já sabe: ele não usa o telefone pessoal de ninguém da equipe, e o telefone coletado é da pessoa contatada.
+
+1. Busque o número com e sem o 9, em cada número do negócio, e abra a conversa pelo número, só para ler.
+2. Procure a pessoa no data source e na loja virtual pelo telefone e diga de onde o número veio.
+3. Sem mensagens, diga que a conversa está vazia e devolva o que o cadastro mostra.
+
 ## Casos-limite
 
 - Nenhuma aba do WhatsApp Web e o QR code na tela, ou a extensão sem resposta: pare, peça a conexão e crie a rotina de lembrete, como `usar-whatsapp-web` manda.
 - Duas conversas com o mesmo nome: mostre as duas e pergunte qual é.
 - O pedido está num grupo: leia só as mensagens do assunto, com quem escreveu cada uma.
+- O telefone não tem conversa na lista: abra pelo número só para ler, procure a pessoa e a origem do número, e não atribua a ausência ao telefone pessoal de alguém da equipe.
 - Um nome novo aparece no chat de uma empresa: é uma colega dela, não da equipe de quem usa a habilidade. Registre-a e siga.
 
 ## Pegadinhas
