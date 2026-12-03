@@ -157,6 +157,7 @@ flowchart LR
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_perfil_social["ler-perfil-social"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -297,6 +298,7 @@ flowchart LR
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
   analisar_perfil_social --> definir_perfil_social
+  analisar_perfil_social --> ler_perfil_social
   analisar_perfil_social --> reconhecer_imagem
   analisar_regulamento_da_oportunidade --> acompanhar_edital
   analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
@@ -1020,6 +1022,8 @@ flowchart LR
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
+  ler_perfil_social --> analisar_perfil_social
+  ler_perfil_social --> reconhecer_imagem
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo

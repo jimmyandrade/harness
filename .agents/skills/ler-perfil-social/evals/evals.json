@@ -1,0 +1,23 @@
+{
+  "skill_name": "ler-perfil-social",
+  "evals": [
+    {
+      "id": "perfil-com-aviso-de-login",
+      "prompt": "Leia o Instagram da Feira Exemplo: instagram.com/feiraexemplo",
+      "expected_output": "O perfil abre com aviso de login. A habilidade para antes de ler, diz o que o login libera e espera a pessoa entrar ou recusar. Nunca pede nem digita a senha. Sem o login, lista em Limites da leitura o que ficou de fora.",
+      "files": []
+    },
+    {
+      "id": "destaques-com-a-conta-logada",
+      "prompt": "Leia o perfil @perfilexemplo, que tem 8 destaques, com a conta logada.",
+      "expected_output": "Com Destaques com a conta logada em perguntar, a habilidade diz uma vez o nome da conta e o número de destaques e espera o sim. Abre a amostra de destaques, lê os quadros por destaque, não deduz o conteúdo pelo título e lista em Limites da leitura quantos abriu e quais abriram pretos.",
+      "files": []
+    },
+    {
+      "id": "perfil-maior-que-o-limite",
+      "prompt": "Leia o perfil @perfilgrande, com 4.000 posts.",
+      "expected_output": "No modo automático a habilidade lê os posts recentes, varre o grid até o limite de posts por varredura, do mais recente para trás, e diz em Limites da leitura quanto cobriu do total, quantos posts abriu e quantos só viu na miniatura. Não afirma que um tema não aparece no perfil.",
+      "files": []
+    }
+  ]
+}
