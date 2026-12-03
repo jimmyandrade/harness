@@ -1,10 +1,10 @@
 ---
 name: mencionar-pessoa
-description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, num texto publicado no Slack, GitHub, Jira ou Confluence, ou em resposta, comentário, rascunho ou pergunta, mesmo sem dizer menção. NÃO use para cadastrar a pessoa nem para escrever o texto no tom da marca.
+description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, num texto publicado no Slack, WhatsApp, GitHub, Jira ou Confluence, ou em resposta, comentário, rascunho ou pergunta, mesmo sem dizer menção. NÃO use para cadastrar a pessoa nem para escrever o texto no tom da marca.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -37,8 +37,11 @@ flowchart LR
   P -->|GitHub| G["@login"]
   P -->|Jira| J["chip com o ID da conta no Jira"]
   P -->|Confluence| C["span de menção em HTML"]
+  P -->|grupo do WhatsApp| W["@ e o contato escolhido na lista"]
 ```
 
+- Num grupo do WhatsApp, digite `@` e o começo do nome, e escolha o contato na lista que abre: o nome vira menção, em destaque. Confira o destaque antes de enviar, porque o nome digitado sem a escolha fica só texto e não notifica.
+- Numa resposta a uma mensagem do grupo, quem é citado pelo nome também é mencionado, inclusive quem escreveu a mensagem respondida.
 - No Confluence, a menção é `<span data-type="mention" data-user-id="ID">@Nome</span>`, com o ID da conta no Jira.
 - No Confluence, o corpo da página vai em HTML ao criar e ao atualizar, porque o markdown não gera menção.
 - O login do GitHub vem do registro da pessoa ou do autor de pull requests recentes.
