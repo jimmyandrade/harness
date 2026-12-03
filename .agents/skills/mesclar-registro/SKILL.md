@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.12.2"
   related:
     - definir-empresa
     - definir-grafia
@@ -51,6 +51,8 @@ Escolha um registro como canônico. Prefira o que tem o link oficial correto. Em
 ### Passo 3
 
 No canônico, o título permanece o nome canônico. Renomear ou consolidar esse nome guarda a forma anterior quando ela ainda ajuda a busca, o histórico, a dedupe ou evita confusão. Entram o nome anterior, o apelido, a grafia incorreta, a grafia ambígua e a variação. Use a propriedade de variações que o mapeamento indica para a lista. Sem mapeamento, use a propriedade de variações que a lista já tem, como Variações de nome, ou outro campo de grafias. Quando a propriedade é Variações de nome, use uma lista de bullets, um nome alternativo por item, e termine cada item com ponto e vírgula. Mantenha as grafias úteis para a busca, com e sem sigla e com e sem ano, quando forem do mesmo registro canônico. Não apague as variações que já estão. Forma que já está na lista não entra de novo. A forma igual ao título canônico não entra. Forma diferente que veio da duplicata entra. Não troque o título do canônico pela forma da duplicata. Grafia de pessoa ou de empresa segue o flowchart do Passo 1. Sem a propriedade, avise e proponha a criação. Não dê a renomeação por concluída para a dedupe. Não crie a propriedade antes do sim. Renomeação recente com a variação antiga vazia: acrescente o nome anterior. Diferença permanente entre registros não entra na variação. A variação recebe só nome, grafia, apelido, transcrição incorreta e forma alternativa do mesmo canônico. O contexto permanente e o vínculo de parecidos seguem o flowchart do Passo 1. Contato, preço, disponibilidade, resposta, decisão, status, prazo e mudança operacional vão em comentário datado.
+
+Toda renomeação grava dois registros na mesma passada: a forma anterior nas variações e um comentário datado na página do registro, com o nome anterior, o nome novo e quem pediu. Não pergunte se a pessoa quer os dois registros e não dê a renomeação por concluída com um só deles. O comentário não vai no corpo nem numa propriedade.
 
 O mapeamento de dados pode trazer, por lista, até quatro chaves de título padronizado, todas opcionais: `name_variants`, `suggested_title`, `title_matches_suggestion` e `apply_suggested_title`. Lista sem a chave não usa o recurso. Não crie a propriedade sem o sim da pessoa.
 
@@ -116,6 +118,14 @@ Se você concluir a renomeação com a variação vazia, a dedupe perde o nome a
 1. Acrescente o nome anterior na propriedade de variações.
 2. Sem a propriedade, avise e proponha a criação.
 3. Não dê por concluída para a dedupe. Não crie a propriedade antes do sim.
+
+### Renomeação sem comentário
+
+Se você trocar só o título e depois perguntar se a pessoa quer o registro, a página perde quem mudou o nome, de qual para qual, e a pessoa precisa pedir de novo.
+
+1. Grave o comentário datado na página, com o nome anterior, o nome novo e quem pediu, na mesma passada em que troca o título e acrescenta a variação.
+2. Não pergunte antes. Os dois registros fazem parte da renomeação.
+3. Confira, antes de responder, que o título, a variação e o comentário estão gravados.
 
 ### Filho renomeado à mão
 
@@ -194,6 +204,7 @@ Conferi propriedades e relações. A data em conflito virou diff. Perguntei qual
 - Link oficial e quantidade de dados apontam registros diferentes: pergunte. Não escolha.
 - A lista não tem propriedade de variações: avise, proponha a criação e não dê a renomeação por concluída para a dedupe. Não crie a propriedade antes do sim.
 - Renomeação recente com a variação antiga vazia: acrescente o nome anterior. Não apague as variações que já estão.
+- Renomeação de um registro existente: grave o comentário datado e a variação com o nome anterior na mesma passada, sem perguntar.
 - Sem ordem para apagar: copie o que não conflita, note a duplicata e não a use como referência.
 - Ordem para apagar e tudo cabe: mescle e só então apague.
 - Ordem para apagar e há conflito: diff, confirmação, e o valor morto na propriedade que existir, ou no corpo.
@@ -208,6 +219,7 @@ Conferi propriedades e relações. A data em conflito virou diff. Perguntei qual
 - Nome parecido parece o mesmo item. Sem essa decisão, cada canônico permanece e a consolidação não começa.
 - Um perfil só parece pessoa única. Dois registros da mesma pessoa na lista de pessoas, com um perfil só, são o mesmo item. Não confundir com não separa essa duplicata.
 - O título mais curto parece o canônico. O link oficial correto vem antes. A quantidade de dados preenchidos desempatam.
+- Trocar o título parece a renomeação inteira. Ela só termina com a forma anterior nas variações e o comentário datado na página, sem perguntar antes.
 - Variações de nome é uma lista de bullets, um nome por item, com ponto e vírgula no fim. Os aliases de um grupo são um nome por linha.
 - Apagar parece o jeito de consolidar. Sem ordem, a duplicata fica, com a nota, e sai das referências futuras. Nas listas de `Listas que excluem a duplicata reconciliada`, a duplicata já reconciliada é excluída. Arquivar não resolve governança, busca nem reconciliação.
 - Uma frase só parece bastar. O diff separa o que a canônica traz e o que cada duplicata traz.

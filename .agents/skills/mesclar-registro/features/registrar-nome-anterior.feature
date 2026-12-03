@@ -33,3 +33,14 @@ Funcionalidade: Registrar o nome anterior ao renomear
       Quando a habilidade escolhe como atender o pedido
       Então a skill é acionada mesmo sem consolidação de duplicata
       E acrescenta o nome anterior à propriedade de variações antes de dar a renomeação por concluída
+
+  Regra: Toda renomeação grava o comentário datado junto com a variação
+
+    Exemplo: Correção do nome de um registro existente
+      Dado que a pessoa pede para corrigir o nome de um registro existente
+      Quando a skill troca o título
+      Então grava na mesma passada a forma anterior na propriedade de variações
+      E grava um comentário datado na página com o nome anterior o nome novo e quem pediu
+      E não grava esse comentário no corpo nem numa propriedade
+      E não pergunta se a pessoa quer esses dois registros
+      E só dá a renomeação por concluída com título variação e comentário gravados
