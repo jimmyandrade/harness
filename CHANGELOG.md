@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.128.1](https://github.com/jimmyandrade/harness/compare/v1.128.0...v1.128.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **contabilidade:** read the tax regime from the company registry and answer accounting questions in this role ([#1795](https://github.com/jimmyandrade/harness/issues/1795)) ([d909217](https://github.com/jimmyandrade/harness/commit/d9092176a082e709b6adc2ca696ba7f77bcd74b2))
+
 ## [1.128.0](https://github.com/jimmyandrade/harness/compare/v1.127.1...v1.128.0) (2026-12-03)
 
 
