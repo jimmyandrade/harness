@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.3"
+  version: "0.6.4"
   aliases:
     - definir-foto-de-moda
   related:
@@ -218,6 +218,7 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 
 ## Pegadinhas
 
+- Uma consulta à lista de fotos que devolve erro não é motivo para parar. Leia a mensagem, sem filtrá-la como JSON: o id do mapeamento costuma ser de fonte de dados e a rota de banco responde 404. Tente a rota de fonte de dados e só então diga que não alcançou a lista.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
