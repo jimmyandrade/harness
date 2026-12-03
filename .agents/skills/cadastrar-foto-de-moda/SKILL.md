@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.7"
+  version: "0.6.8"
   aliases:
     - definir-foto-de-moda
   related:
@@ -83,7 +83,7 @@ Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou pub
 
 Antes de acionar o jurídico, garanta a pessoa cadastrada e canônica na lista de pessoas, por `definir-pessoa`, e leia a conversa com ela no Instagram e no WhatsApp, se a sessão alcança, atrás de uma autorização. Conversa não substitui o termo assinado.
 
-Sem autorização, acione o agente de assessoria jurídica para ver se existe contrato de cessão de imagem e, se não, elaborar a minuta e a mensagem que explica a intenção de uso. O envio só sai com o sim de quem opera, e a foto não é usada até a pessoa assinar.
+Sem autorização, acione o agente de assessoria jurídica para ver se existe contrato de cessão de imagem e, se não, elaborar a minuta, gravada já no banco de contratos com o status do rascunho e nunca só em arquivo local, e a mensagem que explica a intenção de uso. O envio só sai com o sim de quem opera, e a foto não é usada até a pessoa assinar.
 
 Antes de dizer que a foto foi salva, confira as relações dos dois lados: a foto aponta a peça e o look, e a peça e o look apontam a foto.
 
