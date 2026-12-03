@@ -29,20 +29,21 @@ Funcionalidade: Associar venda a pessoa
       Dado que a venda é presencial, a pessoa física, à vista por Pix ou cartão, sem nota, sem envio, prazo nem sinal
       E que o nome não aparece no meio de pagamento, no pagador do Pix nem na loja virtual
       Quando a habilidade associa a venda
-      Então vincula o registro de cliente não identificado
+      Então deixa a relação com a pessoa vazia
       E grava data real, valor, meio de pagamento, ponto de contato e unidades
+      E comenta a venda com a data, onde procurou o nome e quem confirmou
+      Mas não cria pessoa nem registro genérico
 
     Exemplo: Venda com envio
       Dado que a venda tem envio
       Quando a habilidade associa a venda
       Então para e identifica a pessoa
-      Mas não usa o registro de cliente não identificado
+      Mas não deixa a venda anônima
 
-    Exemplo: Registro anônimo sem parâmetro
-      Dado que o parâmetro do registro de cliente não identificado está vazio
-      Quando a habilidade decide a venda anônima
-      Então pergunta uma vez como o projeto guarda a venda anônima
-      Mas não escolhe um registro
+    Exemplo: Nome que aparece depois
+      Dado que a venda ficou anônima e o nome aparece depois
+      Quando a habilidade associa a venda
+      Então vincula a pessoa e comenta a mudança com a data
 
   Regra: a etiqueta de contato segue o pagamento e o envio
 
