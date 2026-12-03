@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.130.0](https://github.com/jimmyandrade/harness/compare/v1.129.0...v1.130.0) (2026-12-03)
+
+
+### Features
+
+* **associar-venda-a-pessoa:** thank the customer and follow the post-purchase cadence when a phone was collected ([#1805](https://github.com/jimmyandrade/harness/issues/1805)) ([a3cf63d](https://github.com/jimmyandrade/harness/commit/a3cf63d827acdf27e66411f5ee58400ef06c5884))
+
+
+### Bug Fixes
+
+* **escrever-link:** copy the address from the tool result instead of retyping it ([#1797](https://github.com/jimmyandrade/harness/issues/1797)) ([f2c2497](https://github.com/jimmyandrade/harness/commit/f2c2497a4311d552670fd1e14c3d653924b194b3))
+
 ## [1.129.0](https://github.com/jimmyandrade/harness/compare/v1.128.2...v1.129.0) (2026-12-03)
 
 
