@@ -78,8 +78,8 @@ O final de cartão que um extrato identifica serve aos outros recibos com o mesm
 
 Baixe o PDF de cada recibo lido, sem perguntar, e anexe-o à despesa que já existe ou à que vai ser lançada, como `anexar-arquivo-no-notion` manda.
 A leitura sem o PDF anexado não terminou.
-No Chrome, baixe um recibo por aba e por carga de página: o segundo download automático na mesma aba some sem aviso.
-Confira na pasta de downloads que o arquivo chegou.
+No Chrome, baixe um recibo por vez e espere o arquivo chegar à pasta de downloads antes do próximo: o download pode levar minutos, e o segundo seguido na mesma aba pode ser descartado.
+Se o arquivo não chegar em um minuto, repita numa aba nova.
 O lançamento segue `lancar-despesa-da-empresa`.
 
 ### Passo 5
@@ -154,7 +154,7 @@ Entreguei uma linha por pagamento, com o viajante e o final do cartão como lido
 - O link do recibo parece estável. Ele pode levar tokens da sessão e dar 404 em outra aba ou depois.
 - O cartão listado parece identificar o titular. A plataforma mostra só o final e a validade.
 - O PDF parece opcional na leitura. Ele é o comprovante da despesa e se baixa a cada recibo lido.
-- O Chrome parece aceitar vários downloads seguidos. Na mesma aba, só o primeiro chega.
+- O download parece imediato. O Chrome pode levar minutos e descartar o segundo seguido na mesma aba.
 
 ## Scripts disponíveis
 
