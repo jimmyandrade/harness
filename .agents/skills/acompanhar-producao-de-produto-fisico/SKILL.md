@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -110,7 +110,12 @@ Molde e molde-base são relações do produto. Relacione o registro que já exis
 
 O status do piloto muda só quando a pessoa disser.
 
-A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado.
+A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado, a não ser na troca de uma etiqueta errada, que segue o parágrafo seguinte.
+
+Etiqueta errada, como a aproveitada de outra peça, se troca sem apagar o rastro. Pergunte qual tipo está errado e confirme que a etiqueta certa já está na peça. O tipo que continua existindo na unidade continua marcado depois da troca. Um tipo que ficaria sem etiqueta sai só com o sim da pessoa, e o tipo que a unidade ainda não tem entra como acréscimo normal.
+Escreva um comentário datado na página da unidade com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu, e releia a unidade depois de salvar.
+
+Etiqueta errada ainda na peça não conta como costurada: não marque o tipo enquanto a certa não entrar.
 
 A unidade conta como etiquetada quando todos os tipos de `Etiquetas exigidas` estão em `Etiquetas costuradas`. A etiqueta corre em paralelo e não muda o status da produção.
 
@@ -143,6 +148,14 @@ Se você mudar o título ou a variante de uma unidade sem registrar o antes, nin
 1. Escreva o comentário datado na página da unidade, com o antes, o depois, o motivo e quem pediu.
 2. Releia a unidade e confira o título e a variante.
 3. Não apague a variante que ficou sem unidade.
+
+### Etiqueta trocada sem rastro
+
+Se você trocar ou tirar um tipo de etiqueta da unidade sem registrar o antes, ninguém sabe depois se a etiqueta que está na peça é a certa.
+
+1. Escreva o comentário datado na página da unidade, com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu.
+2. Tire um tipo só com o sim da pessoa.
+3. Releia a unidade e confira os tipos.
 
 ### Unidade sem tamanho
 
@@ -179,6 +192,10 @@ Confirmei o tamanho XGG e relacionei o molde da camisa. Não criei tarefa.
 
 Acrescentei os dois tipos em Etiquetas costuradas da unidade da blusa M. O status da produção ficou como estava.
 
+### troquei a etiqueta de cuidados da unidade, que era de outra peça, e acrescentei a de instruções em texto
+
+Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acrescentei o de instruções em Etiquetas costuradas. Escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, e reli a unidade.
+
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
 Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de numerar as 10 novas. Não criei nenhuma antes da resposta.
@@ -191,6 +208,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
 - Vários tamanhos no mesmo pedido: uma linha por tamanho.
+- A etiqueta de uma unidade está errada e foi trocada: o comentário datado guarda o antes e o depois, e o tipo só sai com o sim da pessoa.
 - A etiqueta é citada sem a unidade, como "etiquetei as blusas": pergunte quais unidades e quais tipos.
 - O pedido é uma entrega que não é o produto: `definir-tarefa`.
 
