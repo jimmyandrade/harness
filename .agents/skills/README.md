@@ -157,6 +157,7 @@ flowchart LR
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_pagamentos_do_airbnb["ler-pagamentos-do-airbnb"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -631,6 +632,7 @@ flowchart LR
   definir_hospedagem --> definir_pessoa
   definir_hospedagem --> definir_viagem
   definir_hospedagem --> lancar_despesa_da_empresa
+  definir_hospedagem --> ler_pagamentos_do_airbnb
   definir_hospedagem --> procurar_email
   definir_hospedagem --> realizar_compra
   definir_hospedagem --> redigir_com_tom_de_voz
@@ -999,6 +1001,7 @@ flowchart LR
   lancar_despesa_da_empresa --> identificar_duplicata
   lancar_despesa_da_empresa --> identificar_pagamento
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
+  lancar_despesa_da_empresa --> ler_pagamentos_do_airbnb
   lancar_despesa_da_empresa --> reconhecer_imagem
   lancar_despesa_pessoal --> anexar_arquivo_no_notion
   lancar_despesa_pessoal --> definir_obrigacao_financeira
@@ -1023,6 +1026,11 @@ flowchart LR
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
+  ler_pagamentos_do_airbnb --> anexar_arquivo_no_notion
+  ler_pagamentos_do_airbnb --> definir_hospedagem
+  ler_pagamentos_do_airbnb --> definir_viagem
+  ler_pagamentos_do_airbnb --> identificar_pagamento
+  ler_pagamentos_do_airbnb --> lancar_despesa_da_empresa
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
