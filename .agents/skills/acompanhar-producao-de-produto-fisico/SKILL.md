@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -48,6 +48,8 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 "Relação da unidade com a variação": ""
 # `Número da unidade na produção`: o número da unidade dentro da variação. O título e o número de série da unidade saem dele e do nome da variação.
 "Número da unidade na produção": ""
+# `Detalhe que distingue a peça`: onde fica o detalhe que só aquela peça tem, como uma marca ou um acabamento, para localizá-la.
+"Detalhe que distingue a peça": ""
 # `Etiquetas impressas` e `Etiquetas costuradas` são seleções múltiplas com um tipo de etiqueta por opção.
 "Etiquetas impressas": ""
 "Etiquetas costuradas": ""
@@ -104,7 +106,9 @@ flowchart LR
 
 Some só a quantidade dita. Sem número, a quantidade é 1 só quando a pessoa falou de uma unidade. Caso contrário, pergunte. Não preencha o título da linha: ele é gerado.
 
-Unidade com variação e sem `Número da unidade na produção` não gera título nem número de série. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Nunca repita um número que já existe nela nem renumere a que já tem.
+Unidade com variação e sem `Número da unidade na produção` não gera título nem número de série. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Sem outra unidade na variação, o número é 1. Nunca repita um número que já existe nela nem renumere a que já tem.
+
+Detalhe que distingue a peça, dito pela pessoa, como uma marca ou um acabamento que só ela tem, ajuda a localizá-la. Confira se ele já está em `Detalhe que distingue a peça` da unidade. Se não estiver, proponha acrescentá-lo e espere o sim. Parâmetro vazio: pergunte onde guardar e pare, sem usar um nome suposto.
 
 Pedido para conferir as unidades de um produto: liste as que têm o título diferente do gerado e as que não têm número, cada uma pelo nome e pela variação, e corrija só o que a pessoa confirmar.
 
@@ -163,6 +167,14 @@ Se você trocar ou tirar um tipo de etiqueta da unidade sem registrar o antes, n
 2. Tire um tipo só com o sim da pessoa.
 3. Releia a unidade e confira os tipos.
 
+### Detalhe da peça só na conversa
+
+Se você deixar o detalhe que a pessoa contou só na conversa, a peça fica sem esse sinal para ser achada depois.
+
+1. Confira se o detalhe já está no registro da unidade.
+2. Se não estiver, proponha acrescentá-lo e espere o sim.
+3. Releia a unidade depois de salvar.
+
 ### Título escrito à mão
 
 Se você escrever o título da unidade, a próxima edição o gera de novo a partir da variação e do número, e o texto some ou diverge.
@@ -209,6 +221,10 @@ Acrescentei os dois tipos em Etiquetas costuradas da unidade da blusa M. O statu
 ### troquei a etiqueta de cuidados da unidade, que era de outra peça, e acrescentei a de instruções em texto
 
 Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acrescentei o de instruções em Etiquetas costuradas. Escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, e reli a unidade.
+
+### a calça tem uma faixa dourada na lateral e só existe uma
+
+A unidade não tinha número e era a única da variação, então propus o número 1. O detalhe da faixa não estava no registro, então propus acrescentá-lo em `Detalhe que distingue a peça` e esperei o sim.
 
 ### confere as unidades do colete
 
