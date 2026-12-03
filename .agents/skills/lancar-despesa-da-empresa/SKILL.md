@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.2"
+  version: "0.16.0"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -22,6 +22,7 @@ metadata:
     - identificar-duplicata
     - identificar-pagamento
     - lancar-despesa-pessoal
+    - ler-pagamentos-da-plataforma
     - reconhecer-imagem
 ---
 
@@ -70,6 +71,10 @@ Uma leitura bem-sucedida prova a leitura desse recurso, não a escrita. Com a fo
 Quando a pessoa disser que o gasto saiu de uma conta de pagamento, como o Mercado Pago, ou de uma plataforma que cobra, como o Airbnb, ou faltar valor, data, hora, recebedor ou comprovante, leia o extrato ou a página de pagamentos antes de perguntar e de deixar a data vazia: abra o detalhe e baixe o comprovante como `conciliar-recebimento` faz com a venda. Lançar do extrato ou pagar pela conta já autoriza baixar o comprovante, sem pedir sim.
 
 A sessão de navegador da pessoa vale como acesso. Só deixe o pagamento pendente depois de abrir a página e não achar a cobrança, e diga isso.
+
+Pagamento de plataforma, como o Airbnb: leia a lista e o recibo de cada pagamento por `ler-pagamentos-da-plataforma`.
+Cada pagamento é um lançamento: uma reserva prorrogada tem um para a reserva inicial e um para cada diária extra, e o período que a lista mostra é o da reserva, não o do pagamento.
+Cite a lista de pagamentos como fonte, não o link do recibo, e anexe o PDF.
 
 Cruze a descrição da pessoa com as movimentações do dia. Uma compatível é a evidência, e mais de uma, ou nenhuma, vira pergunta com as candidatas. O extrato não traz o produto nem a finalidade. No navegador, não acione a ação de imprimir: ela trava a aba.
 
@@ -124,6 +129,8 @@ Antes de qualquer gravação, confira e marque este checklist com o que a evidê
 O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Dizer apenas “despesa pessoal” ou “despesa da empresa” só confirma a natureza. Consulte o contexto e os registros relacionados; reúna as perguntas que faltam, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
 
 Quem pagou é quem arcou com o dinheiro, não o titular da conta. Um débito da empresa pode sair do dinheiro de outra pessoa que só passou pela conta, como a venda dela numa maquininha da empresa. Quando essa pessoa aceitou arcar com o débito, grave-a como pessoa pagadora e conte nas observações de onde veio o dinheiro. Sem esse aceite, pergunte: o valor é uma dívida com ela.
+
+O viajante e o final do cartão que um recibo mostra não provam quem pagou: grave-os como lidos e deixe a pessoa pagadora como pendência até o extrato do cartão ou da conta confirmar.
 
 Estorno, reembolso, cancelamento com devolução, ressarcimento ou auxílio de terceiro é tratado pelo agente `contabilidade`, e o parecer dele vai à pessoa antes de o lançamento seguir.
 
@@ -266,6 +273,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - Uma tela pode dizer "Crédito" como modalidade do cartão, não como entrada de receita.
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
 - Uma chave Pix parecida com a do cadastro parece a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
+- O recibo parece dizer quem pagou. Ele traz o viajante e o final do cartão, não o titular.
 - O mapeamento pode estar atrás da base. Um nome de propriedade que o esquema não mostra é divergência do mapeamento, não falta de acesso nem campo vazio.
 
 ## Scripts disponíveis
