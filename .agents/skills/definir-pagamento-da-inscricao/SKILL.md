@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - definir-inscricao
     - definir-negociacao
@@ -16,6 +16,7 @@ metadata:
     - rascunhar-mensagem
     - comentar-em-post
     - definir-agenda
+    - usar-whatsapp-web
 ---
 
 # Definir pagamento da inscrição
@@ -64,7 +65,7 @@ Registre o resultado como comentário datado na discussão da página da pessoa 
 
 ### Passo 5
 
-Depois do pagamento e do evento na agenda, procure o post de divulgação da organização no Instagram: a pessoa passa o link, ou você o acha pelo perfil da organização. Com o post, proponha um comentário do perfil da marca nele, para dar visibilidade à marca. Sem post, não proponha nada.
+Depois do pagamento e do evento na agenda, procure o post de divulgação da organização: a pessoa passa o link, ou você o acha. A organização costuma divulgar primeiro no grupo da feira no WhatsApp, que a sessão dona do WhatsApp Web lê por `usar-whatsapp-web`, e depois no perfil dela no Instagram. Leia o grupo antes do perfil e não diga que não achou sem ter olhado os dois. Com o post, proponha um comentário do perfil da marca nele, para dar visibilidade à marca. Sem post, não proponha nada.
 
 Leia o post pelo navegador: o texto, a data, o horário, o local e os comentários que já existem, em tom e tamanho. Use esses dados para completar o evento na agenda, por `definir-agenda`, e o registro do evento, conferindo contra o que já está lá. Dado que diverge do que já está registrado vai à pessoa, não se grava sozinho.
 
@@ -128,6 +129,7 @@ Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data 
 - Perguntar da reserva ou do desconto parece prudência antes de pagar. A reserva vem do pagamento, e com o prazo curto o desconto já oferecido por escrito vale como foi dito.
 - Consultar a chave parece o primeiro passo de pagar. A tela de conferência só mostra o titular: pagar começa em "Continuar", e quem continua é a pessoa.
 - A busca na internet pelo titular costuma voltar vazia para MEI. A tela de conferência do app de pagamento é a fonte.
+- O perfil da organização no Instagram parece o único lugar da divulgação. O grupo da feira no WhatsApp costuma receber o post antes, e a sessão que não é dona pede a leitura à dona em vez de pular o grupo.
 - O post da organização parece só divulgação. Ele também traz data, horário e local que completam o evento e o registro.
 
 ## Scripts disponíveis
