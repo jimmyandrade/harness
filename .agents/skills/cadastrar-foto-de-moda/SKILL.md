@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.6"
+  version: "0.6.7"
   aliases:
     - definir-foto-de-moda
   related:
@@ -81,9 +81,9 @@ Com pessoa modelo identificável, a pessoa vem da lista de pessoas, nunca de um 
 
 Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou publicada com a autorização de uso de imagem por escrito registrada no cadastro da pessoa. Sem o registro, a foto fica em `Precisa revisar`, as observações dizem que falta a autorização e a resposta pergunta se ela existe.
 
-Antes de acionar o jurídico, garanta que a pessoa está cadastrada e canônica na lista de pessoas, seguindo `definir-pessoa`, e confira o histórico de conversa com ela no Instagram e no WhatsApp, se a sessão alcança, atrás de uma autorização já dada. Mensagem de conversa não substitui o termo assinado: registre o que achou e siga.
+Antes de acionar o jurídico, garanta a pessoa cadastrada e canônica na lista de pessoas, por `definir-pessoa`, e leia a conversa com ela no Instagram e no WhatsApp, se a sessão alcança, atrás de uma autorização. Conversa não substitui o termo assinado.
 
-Sem autorização, acione o agente de assessoria jurídica para verificar se já existe contrato de cessão de imagem com a pessoa e, se não existir, elaborar a minuta e o rascunho da mensagem que explica a intenção de uso. O envio à pessoa só sai com o sim de quem opera, e a foto não é usada enquanto a pessoa não assinar.
+Sem autorização, acione o agente de assessoria jurídica para ver se existe contrato de cessão de imagem e, se não, elaborar a minuta e a mensagem que explica a intenção de uso. O envio só sai com o sim de quem opera, e a foto não é usada até a pessoa assinar.
 
 Antes de dizer que a foto foi salva, confira as relações dos dois lados: a foto aponta a peça e o look, e a peça e o look apontam a foto.
 
