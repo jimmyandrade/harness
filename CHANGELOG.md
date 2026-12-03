@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.127.0](https://github.com/jimmyandrade/harness/compare/v1.126.2...v1.127.0) (2026-12-03)
+
+
+### Features
+
+* **acompanhar-producao-de-produto-fisico:** replace a wrong unit label with a dated record ([#1779](https://github.com/jimmyandrade/harness/issues/1779)) ([55b8672](https://github.com/jimmyandrade/harness/commit/55b8672fd1addfa5e10fb2907b109580a9eea868))
+* **ler-pagamentos-da-plataforma:** read the payments list and receipts of a platform, and call it from the lodging and expense skills ([#1781](https://github.com/jimmyandrade/harness/issues/1781)) ([ff3a53d](https://github.com/jimmyandrade/harness/commit/ff3a53d58f033272f8aa35cd6ba54360536a2009))
+* **mencionar-pessoa:** mention people in WhatsApp groups ([#1783](https://github.com/jimmyandrade/harness/issues/1783)) ([003a5a6](https://github.com/jimmyandrade/harness/commit/003a5a6a6d1846077dd355ecadddc0bf2f9b82a0))
+
+
+### Bug Fixes
+
+* **capturar-tela-de-passo-a-passo:** capture the screen every time the person reports an action on it ([#1782](https://github.com/jimmyandrade/harness/issues/1782)) ([05dc384](https://github.com/jimmyandrade/harness/commit/05dc3845ab647aceba2a684b0f6e47056d9a2fb1))
+* **mesclar-pull-request:** suggest the next step from what stays pending ([#1777](https://github.com/jimmyandrade/harness/issues/1777)) ([7b43a91](https://github.com/jimmyandrade/harness/commit/7b43a913e57d9b2476d7b0450be2a4348ade914c))
+
 ## [1.126.2](https://github.com/jimmyandrade/harness/compare/v1.126.1...v1.126.2) (2026-12-03)
 
 
