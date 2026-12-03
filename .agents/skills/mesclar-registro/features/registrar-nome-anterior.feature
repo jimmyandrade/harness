@@ -44,3 +44,12 @@ Funcionalidade: Registrar o nome anterior ao renomear
       E não grava esse comentário no corpo nem numa propriedade
       E não pergunta se a pessoa quer esses dois registros
       E só dá a renomeação por concluída com título variação e comentário gravados
+
+  Regra: A forma confundida com outro registro entra nas variações
+
+    Exemplo: A pessoa chama o registro por um nome que não existe
+      Dado que a pessoa citou um nome que não existe porque o confundiu com outro registro
+      Quando a skill canoniza o nome do registro certo
+      Então a forma confundida entra nas variações do registro certo com a nota da confusão
+      E o comentário datado conta a confusão e nomeia o outro registro de nome parecido que não foi mexido
+      E a skill não cria registro para a forma confundida
