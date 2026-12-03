@@ -3,10 +3,13 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - lancar-venda
     - definir-pessoa
+    - definir-cliente-da-loja
+    - procurar-resposta-pronta
+    - rascunhar-mensagem
     - identificar-duplicata
     - rotular-item
     - evoluir-habilidade
@@ -24,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Etiqueta do contato que pagou": ""
 # `Etiqueta do contato com envio` é a etiqueta de contato da venda que tem envio, com postagem. Vazio, a venda não a aplica.
 "Etiqueta do contato com envio": ""
+# `Playbook da régua de pós-compra` é a página de políticas e playbooks com os contatos depois da compra e o prazo de cada um. Vazio, procure antes de perguntar.
+"Playbook da régua de pós-compra": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -72,6 +77,14 @@ Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa client
 
 ### Passo 5
 
+Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no WhatsApp, e a oRnii só fala com ela pelo WhatsApp da conta comercial, nunca pelo pessoal. Garanta que a pessoa está cadastrada como cliente da loja virtual, por `definir-cliente-da-loja`, com o telefone, e grave na página dela de onde o número veio: a venda, a data, o ponto de contato e quem o coletou.
+
+Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `rascunhar-mensagem` com a data da venda e envie com o sim da pessoa. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
+
+A régua do `Playbook da régua de pós-compra` manda um contato depois da compra a cada prazo dela. Confira na página da pessoa e na conversa quais contatos já saíram e rascunhe o que venceu, do mais atrasado ao mais recente, inclusive de venda antiga. Diga à pessoa cada contato que não saiu, com a data em que venceu. A venda sem telefone e sem conversa não tem o que enviar: diga isso.
+
+### Passo 6
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -107,6 +120,14 @@ Se você vincular um registro como "cliente não identificado" à venda anônima
 2. Comente a venda com a data, onde procurou o nome e quem confirmou as condições.
 3. Não crie pessoa para a venda anônima.
 
+### Telefone sem agradecimento
+
+Se você vincular a pessoa e parar na etiqueta, o telefone que a venda coletou fica sem o agradecimento e sem a régua, e a cliente não tem como nos achar.
+
+1. Cadastre a cliente na loja virtual com o telefone e grave de onde o número veio.
+2. Rascunhe o agradecimento com a resposta pronta e envie com o sim da pessoa.
+3. Confira a régua de pós-compra e diga cada contato atrasado.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -119,10 +140,15 @@ Procurei o pagador no meio de pagamento, no Pix e na loja virtual e não achei. 
 
 Há envio, então a venda não pode ficar anônima. Parei e perguntei quem é a destinatária.
 
+### A cliente pagou por Pix e deixou o telefone na venda presencial.
+
+Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na página dela que o número veio da venda daquele dia, no ponto de contato. Achei a resposta pronta de agradecimento, rascunhei com a data da venda e pedi o sim. A régua tinha mais um contato vencido, que listei com a data.
+
 ## Casos-limite
 
 - A busca acha uma página só, e o nome completo não bate: não vincule. Leia o pagador e pergunte.
 - Cliente, unidade ou conjunto ausente: pare e pergunte. A cliente se cadastra por `definir-pessoa`, e o conjunto e a unidade não se criam aqui.
+- Telefone coletado, mesmo sem conversa no WhatsApp: é da pessoa. Cadastre na loja virtual, grave a origem e rascunhe o agradecimento e os contatos vencidos da régua.
 - Venda anônima: a relação com a pessoa fica vazia. Não crie pessoa nem registro genérico para ela.
 - Pessoa jurídica, envio, pedido de nota, prazo, encomenda, sinal ou consignação: identifique a pessoa. Não deixe a venda anônima.
 - O nome aparece depois de a venda ficar anônima: vincule a pessoa por este passo e comente a mudança com a data.
