@@ -5,13 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.22.0"
   aliases:
     - definir-venda
   related:
     - conciliar-recebimento
     - definir-lancamento-financeiro
-    - definir-pessoa
+    - associar-venda-a-pessoa
     - registrar-preco-de-produto-fisico
     - evoluir-habilidade
     - gerenciar-estoque
@@ -22,7 +22,6 @@ metadata:
     - procurar-venda
     - registrar-ciclo-do-ativo
     - escrever-link
-    - rotular-item
 ---
 
 # Lançar venda
@@ -37,10 +36,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de vendas": ""
 # Opcional. Vazio: a venda não vincula unidade, não marca a situação dela e não mexe no saldo, e o produto vendido entra pelo mapeamento.
 "Banco de unidades": ""
-# `Etiqueta do contato que pagou` é a etiqueta de contato que a pessoa cliente ganha quando a venda está paga. Vazio, a venda não etiqueta a pessoa.
-"Etiqueta do contato que pagou": ""
-# `Etiqueta do contato com envio` é a etiqueta de contato da venda que tem envio, com postagem. Vazio, a venda não a aplica.
-"Etiqueta do contato com envio": ""
 # `Início da nota no envio`: data, no formato AAAA-MM-DD, a partir da qual a venda com envio exige nota fiscal para transportar a mercadoria.
 "Início da nota no envio": ""
 # `Forma de entrega sem envio`: a forma de entrega que não transporta a mercadoria e dispensa a nota do envio.
@@ -76,23 +71,19 @@ Complete só o que falta. Corrija só o que está errado. Dado válido que já e
 
 ### Passo 3
 
-Pessoa cliente, conjunto e unidades são páginas que já existem. A pessoa cliente, no máximo uma, é o histórico de compras. Cadastrar a pessoa segue `definir-pessoa`.
+Conjunto e unidades são páginas que já existem. Quem é a pessoa cliente, a conferência dela, a etiqueta de contato e a venda sem pessoa identificada seguem `associar-venda-a-pessoa`.
 
 Com `Banco de unidades` preenchido, a unidade traz o tamanho e as outras variantes, e esse vínculo é o rastro do estoque. As peças vendidas e os tipos de peças saem dessas unidades. Não preencha. Um conjunto não substitui as unidades. Com o banco vazio, vincule só o produto vendido, pelo mapeamento, e não vincule unidade.
 
-Antes de vincular a pessoa cliente, confira quem é, também quando a busca acha uma página só. Vincule apenas quando o nome completo, ou outro dado dito pela pessoa, como a cidade, bate com a página. O primeiro nome não basta.
-
-Quando não bate, leia o pagador no meio de pagamento da venda, na ordem de meios das instruções do projeto. Só então pergunte, mostrando a página, o que a pessoa disse e o que o meio mostrou. Não diga que ele não mostra o pagador sem abrir a transação. Cartão presencial costuma vir sem cliente associado e o Pix traz o pagador.
-
-Quando a pessoa diz que a cliente é outra, a venda não reaproveita a página do homônimo. Cadastre a cliente por `definir-pessoa`, com a localidade dita e o não confundir com ligado ao homônimo, e só então vincule.
-
 Nome antigo no produto ou na variante, dito pela pessoa ou por uma fonte: troque já pelo atual no produto e em cada variante e guarde o antigo nas variações de nome, nunca só no corpo ou no motivo da venda.
 
-Antes de vincular, busque com `identificar-duplicata`, também a pessoa cliente pelo nome, pelas variações, pelas notas e pelo nome civil. Sem a página, ou sem a variante na unidade, pare e pergunte. Não crie o produto, a unidade nem a variante na venda. Não escolha entre parecidos.
+Antes de vincular, busque com `identificar-duplicata`. Sem a página, ou sem a variante na unidade, pare e pergunte. Não crie o produto, a unidade nem a variante na venda. Não escolha entre parecidos.
+
+Quando o comprovante não traz o tamanho, a unidade vinculada depende do tamanho que a pessoa confirma. Pergunte quem viu a peça sair e como conferiu o tamanho: medida, etiqueta ou memória. Grave num comentário datado da venda quem confirmou, o meio e a data.
+
+Tamanho lido só da etiqueta da peça, ou de memória, fica como pendência aberta e não como confirmado, porque a etiqueta pode trazer o tamanho de outra variante. Nunca marque o item como confirmado sem dizer por quem e como.
 
 Com `Banco de unidades` preenchido, marque cada unidade vinculada como vendida, na propriedade de situação da unidade, e releia a unidade para conferir que ela aponta para a venda. Unidade que já consta como vendida em outra venda: pare e pergunte.
-
-Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa cliente, por `rotular-item`. A `Etiqueta do contato com envio` entra só quando a venda tem envio: retirada no local não leva.
 
 Depois de vincular, releia o valor inferido e o desconto aplicado. Valor vazio, ou desconto igual ao valor pago, diz que o cálculo lê uma relação que falta: ache-a na fórmula e vincule, como as vendas anteriores.
 
@@ -222,20 +213,21 @@ Se você responder só com o resumo da venda, ou só disser que marcou as unidad
 2. Com `Banco de unidades` vazio, ponha o link da venda e do produto.
 3. Escreva cada link como `escrever-link` manda.
 
-### Cliente ligada pelo primeiro nome
+### Tamanho confirmado sem fonte
 
-Se você vincular a pessoa cliente porque a busca pelo primeiro nome achou uma página só, a venda pode ir para a homônima e o histórico de compras muda de dono.
+Se você marcar o tamanho como confirmado sem dizer por quem e como, a venda guarda um tamanho que ninguém sabe de onde veio, e a unidade errada fica como vendida.
 
-1. Siga o Passo 3: compare o nome completo e a cidade, leia o pagador no meio de pagamento e, sem resposta lá, pergunte.
-2. Cliente que não é a página achada: cadastre-a por `definir-pessoa`, com o não confundir com ligado ao homônimo.
+1. Pergunte quem viu a peça sair e como conferiu o tamanho.
+2. Grave o comentário datado da venda com a pessoa, o meio e a data.
+3. Tamanho lido só da etiqueta ou de memória fica como pendência aberta.
 
-### Pessoa ou unidade duplicada
+### Unidade duplicada
 
-Se você criar cliente ou unidade que já existe, a venda aponta para o registro errado.
+Se você criar uma unidade que já existe, a venda aponta para o registro errado.
 
 1. Busque com `identificar-duplicata` antes de vincular.
 2. Sem a página, pare e pergunte.
-3. Não crie o produto nem a unidade. A pessoa se cadastra por `definir-pessoa`.
+3. Não crie o produto nem a unidade. A pessoa cliente segue `associar-venda-a-pessoa`.
 
 ### Retorno inventado
 
@@ -294,7 +286,8 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 - O banco de vendas não está no workspace conectado: pare. Não use a lista de outro workspace.
 - Venda provável já existe: atualize. Não duplique. Dúvida, ou várias parecidas: mostre e confirme.
 - Venda existente com um campo ausente e os demais válidos: preencha o ausente. Os válidos permanecem.
-- Cliente, unidade ou conjunto ausente: pare e pergunte. A cliente se cadastra por `definir-pessoa`, e o conjunto e a unidade não se criam aqui.
+- Conjunto ou unidade ausente: pare e pergunte. O conjunto e a unidade não se criam aqui. Pessoa cliente ausente: `associar-venda-a-pessoa`.
+- Comprovante sem tamanho e tamanho dito só pela etiqueta ou de memória: grave a fonte no comentário datado e deixe a pendência aberta.
 - Unidade sem a variante dita: pare e pergunte. Não invente a variante na venda. O saldo não muda aqui.
 - Taxa, repasse ou diferença sem explicação: não grave como desconto. Mostre o diff e pergunte.
 - Retirada sem local, ou venda sem o ponto de contato em que aconteceu: confirme antes de gravar.
@@ -309,10 +302,10 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 ## Pegadinhas
 
 - O pedido tardio na loja parece uma venda nova. Ele vincula a venda original. Data, pagamento, valor e contexto reais permanecem.
+- Um tamanho dito com segurança parece confirmado. Sem a fonte e sem medida, é só um tamanho dito, e a etiqueta pode estar errada.
 - Vincular a unidade parece terminar a venda. A unidade continua em estoque até alguém marcar a situação dela como vendida.
 - Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. A quantidade dos canais fica em `sincronizar-estoque-dos-canais`.
 - Valor pago, valor recebido e preço nominal parecem o mesmo número. Preço nominal é o valor inferido. Valor pago pelos produtos é o bruto que a pessoa cliente pagou, sem o frete e sem tirar a taxa. Valor recebido é o líquido liberado, lido por `conciliar-recebimento`.
-- O WhatsApp usado para achar a cliente parece o canal da venda. Ele só identifica a pessoa. O ponto de contato vem da pessoa, perguntado antes de criar.
 - O endereço de envio parece local da retirada. Retirada é onde a pessoa retirou. Destino do envio, origem do estoque e local de processamento não são propriedades da venda.
 - O histórico da página parece a trilha. Migração, correção, reversão e decisão de conciliação ficam num comentário, com o que mudou, o porquê, a fonte e quando.
 - O valor inferido parece um campo para editar o desconto. Ele é calculado a partir das peças. O motivo é que se escreve.

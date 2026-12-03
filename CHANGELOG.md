@@ -1,5 +1,39 @@
 # Changelog
 
+## [1.129.0](https://github.com/jimmyandrade/harness/compare/v1.128.2...v1.129.0) (2026-12-03)
+
+
+### Features
+
+* **definir-hospedagem:** add the full lodging review model ([#1801](https://github.com/jimmyandrade/harness/issues/1801)) ([cd0a391](https://github.com/jimmyandrade/harness/commit/cd0a3915cda430adbf84ea7e6fb35b739734e938))
+
+## [1.128.2](https://github.com/jimmyandrade/harness/compare/v1.128.1...v1.128.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **associar-venda-a-pessoa:** leave the person empty on an anonymous sale and comment it ([#1799](https://github.com/jimmyandrade/harness/issues/1799)) ([844bca1](https://github.com/jimmyandrade/harness/commit/844bca12061fc15a3e75255689ab5b52c98f1318))
+
+## [1.128.1](https://github.com/jimmyandrade/harness/compare/v1.128.0...v1.128.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **contabilidade:** read the tax regime from the company registry and answer accounting questions in this role ([#1795](https://github.com/jimmyandrade/harness/issues/1795)) ([d909217](https://github.com/jimmyandrade/harness/commit/d9092176a082e709b6adc2ca696ba7f77bcd74b2))
+
+## [1.128.0](https://github.com/jimmyandrade/harness/compare/v1.127.1...v1.128.0) (2026-12-03)
+
+
+### Features
+
+* **associar-venda-a-pessoa:** decide who the sale person is, move client identification out of lancar-venda and add the anonymous sale rule ([#1796](https://github.com/jimmyandrade/harness/issues/1796)) ([b0a2c8c](https://github.com/jimmyandrade/harness/commit/b0a2c8c40e760ec015c8d9a92965e208d432faab))
+
+
+### Bug Fixes
+
+* **acompanhar-producao-de-produto-fisico:** leave the dated comment on unit corrections and check the label size against the variant ([#1794](https://github.com/jimmyandrade/harness/issues/1794)) ([1ebe1df](https://github.com/jimmyandrade/harness/commit/1ebe1df2a6f1c5c85ac0e278b6669418ab9f9872))
+* **mesclar-registro:** keep a name the person confused with another record as a variation ([#1792](https://github.com/jimmyandrade/harness/issues/1792)) ([6d5806f](https://github.com/jimmyandrade/harness/commit/6d5806f566105b1bd8e4ad045772d6b7d5dafa94))
+
 ## [1.127.1](https://github.com/jimmyandrade/harness/compare/v1.127.0...v1.127.1) (2026-12-03)
 
 
