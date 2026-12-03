@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.129.0](https://github.com/jimmyandrade/harness/compare/v1.128.2...v1.129.0) (2026-12-03)
+
+
+### Features
+
+* **definir-hospedagem:** add the full lodging review model ([#1801](https://github.com/jimmyandrade/harness/issues/1801)) ([cd0a391](https://github.com/jimmyandrade/harness/commit/cd0a3915cda430adbf84ea7e6fb35b739734e938))
+
 ## [1.128.2](https://github.com/jimmyandrade/harness/compare/v1.128.1...v1.128.2) (2026-12-03)
 
 
