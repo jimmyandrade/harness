@@ -1279,6 +1279,7 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> conversar_no_whatsapp
   redigir_mensagem_para_uma_pessoa --> definir_negociacao
   redigir_mensagem_para_uma_pessoa --> definir_pessoa
+  redigir_mensagem_para_uma_pessoa --> mencionar_pessoa
   redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
   redigir_mensagem_para_uma_pessoa --> rascunhar_mensagem
   redigir_mensagem_para_uma_pessoa --> redigir_com_tom_de_voz
