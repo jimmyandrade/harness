@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.1"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -131,6 +131,9 @@ O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Di
 Quem pagou é quem arcou com o dinheiro, não o titular da conta. Um débito da empresa pode sair do dinheiro de outra pessoa que só passou pela conta, como a venda dela numa maquininha da empresa. Quando essa pessoa aceitou arcar com o débito, grave-a como pessoa pagadora e conte nas observações de onde veio o dinheiro. Sem esse aceite, pergunte: o valor é uma dívida com ela.
 
 O viajante e o final do cartão que um recibo mostra não provam quem pagou: grave-os como lidos e deixe a pessoa pagadora como pendência até o extrato do cartão ou da conta confirmar.
+
+A pessoa pagadora e a conta que pagou não apontam pessoas diferentes sem motivo: quando a conta é de uma pessoa e nada diz que outra arcou com o dinheiro, a pessoa pagadora é a titular dessa conta.
+Se as duas já divergem, corrija a pessoa pagadora pela conta e conte a correção nas observações.
 
 Estorno, reembolso, cancelamento com devolução, ressarcimento ou auxílio de terceiro é tratado pelo agente `contabilidade`, e o parecer dele vai à pessoa antes de o lançamento seguir.
 
@@ -274,6 +277,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
 - Uma chave Pix parecida com a do cadastro parece a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
 - O recibo parece dizer quem pagou. Ele traz o viajante e o final do cartão, não o titular.
+- A pessoa pagadora parece independente da conta que pagou. Sem sinal de que outra pessoa arcou, ela é a titular da conta.
 - O mapeamento pode estar atrás da base. Um nome de propriedade que o esquema não mostra é divergência do mapeamento, não falta de acesso nem campo vazio.
 
 ## Scripts disponíveis
