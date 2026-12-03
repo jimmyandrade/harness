@@ -34,3 +34,11 @@ Funcionalidade: Ler os pagamentos e os recibos de uma plataforma
       Quando a habilidade lê o pedido
       Então ela abre o recibo pela lista como faz no Airbnb
       E propõe acrescentar o caminho da plataforma
+
+  Regra: o PDF de cada recibo lido é baixado e anexado, sem perguntar
+
+    Exemplo: a habilidade lê dois recibos para conciliar despesas
+      Dado que a despesa de cada pagamento já existe
+      Quando a habilidade lê o recibo de cada pagamento
+      Então ela baixa o PDF de cada recibo sem perguntar
+      E anexa cada PDF à despesa do pagamento

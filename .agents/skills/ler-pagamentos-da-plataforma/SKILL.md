@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.2"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
@@ -69,10 +69,18 @@ Um campo que o recibo não mostra fica como "não lido", nunca completado de mem
 O comprador ou viajante e o final do cartão não dizem quem arcou com o dinheiro nem quem é o titular.
 Isso se confirma no extrato do cartão ou da conta, por `identificar-pagamento`.
 
+Quando a pessoa manda o extrato do cartão ou o comprovante Pix, case cada um com a linha da lista pelo código da reserva na descrição da cobrança, pelo valor e pela data.
+No Airbnb, a descrição vem como `AIRBNB * <código da reserva>`, o mesmo código do recibo.
+O comprovante Pix traz o nome e o CPF parcial de quem pagou: compare-os com o cadastro da pessoa, por `identificar-pagamento`.
+O final de cartão que um extrato identifica serve aos outros recibos com o mesmo final, mas não prova que cada cobrança aparece nele.
+
 ### Passo 4
 
-Baixe o PDF do recibo só quando for lançar a despesa ou a pessoa pedir; sem isso, pergunte antes.
-O arquivo sobe como `anexar-arquivo-no-notion` manda, e o lançamento segue `lancar-despesa-da-empresa`.
+Baixe o PDF de cada recibo lido, sem perguntar, e anexe-o à despesa que já existe ou à que vai ser lançada, como `anexar-arquivo-no-notion` manda.
+A leitura sem o PDF anexado não terminou.
+No Chrome, baixe um recibo por vez e espere o arquivo chegar à pasta de downloads antes do próximo: o download pode levar minutos, e o segundo seguido na mesma aba pode ser descartado.
+Se o arquivo não chegar em um minuto, repita numa aba nova.
+O lançamento segue `lancar-despesa-da-empresa`.
 
 ### Passo 5
 
@@ -95,6 +103,14 @@ Se você ler duas linhas com o mesmo período e concluir que uma junta a outra, 
 1. Leia o recibo de cada linha.
 2. Use o período e as unidades do recibo, não os da lista.
 3. Some as linhas só para conferir o total do pedido.
+
+### Recibo lido sem o PDF
+
+Se você ler o recibo e perguntar se baixa o PDF, a despesa fica sem comprovante e a pessoa manda refazer a leitura.
+
+1. Baixe o PDF de cada recibo lido, sem perguntar.
+2. Anexe-o à despesa que já existe.
+3. Confira que o arquivo chegou à pasta de downloads e à despesa.
 
 ### Link de recibo guardado
 
@@ -120,6 +136,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Abri a lista na conta logada e confirmei o nome legal.
 Li o recibo de cada linha: o de R$ 900,00 cobre 4 noites e o de R$ 180,00 é a diária extra, as duas com o mesmo período na lista porque a reserva foi prorrogada.
+Baixei o PDF de cada recibo, sem perguntar, e anexei à despesa dele.
 Entreguei uma linha por pagamento, com o viajante e o final do cartão como lidos e quem pagou como pendente.
 
 ## Casos-limite
@@ -136,6 +153,8 @@ Entreguei uma linha por pagamento, com o viajante e o final do cartão como lido
 - O comprador ou viajante do recibo parece ser quem pagou. Ele é só o nome registrado no pedido.
 - O link do recibo parece estável. Ele pode levar tokens da sessão e dar 404 em outra aba ou depois.
 - O cartão listado parece identificar o titular. A plataforma mostra só o final e a validade.
+- O PDF parece opcional na leitura. Ele é o comprovante da despesa e se baixa a cada recibo lido.
+- O download parece imediato. O Chrome pode levar minutos e descartar o segundo seguido na mesma aba.
 
 ## Scripts disponíveis
 
