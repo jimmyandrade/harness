@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.127.1](https://github.com/jimmyandrade/harness/compare/v1.127.0...v1.127.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **gravar-termos-no-vocabulario:** bring a replacement taken from the vocabulary before asking what takes the place of a forbidden term ([#1791](https://github.com/jimmyandrade/harness/issues/1791)) ([ad8c728](https://github.com/jimmyandrade/harness/commit/ad8c728eb6f4aae862aae42bca31b77f9d43758f)), closes [#1790](https://github.com/jimmyandrade/harness/issues/1790)
+* **lancar-despesa-da-empresa:** make the paying person follow the paying account when nothing says someone else paid ([#1787](https://github.com/jimmyandrade/harness/issues/1787)) ([b0d761a](https://github.com/jimmyandrade/harness/commit/b0d761a9a81729e0a07b943d90f490850f30d08a))
+* **ler-pagamentos-da-plataforma:** download and attach the PDF of every receipt read, and match statements by reservation code ([#1786](https://github.com/jimmyandrade/harness/issues/1786)) ([684bc5a](https://github.com/jimmyandrade/harness/commit/684bc5ab570827b8485dc5f40e129d5235d1ea6a))
+* **mesclar-registro:** record every rename as a dated comment next to the variation ([#1789](https://github.com/jimmyandrade/harness/issues/1789)) ([022e6ef](https://github.com/jimmyandrade/harness/commit/022e6efd22cdff471cec1f3f5bcec8c48cbfb6bb))
+
 ## [1.127.0](https://github.com/jimmyandrade/harness/compare/v1.126.2...v1.127.0) (2026-12-03)
 
 
