@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.126.2](https://github.com/jimmyandrade/harness/compare/v1.126.1...v1.126.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **levantar-ambiente-do-repositorio:** read the updated base when the clone is behind the remote ([#1762](https://github.com/jimmyandrade/harness/issues/1762)) ([9f7c0c2](https://github.com/jimmyandrade/harness/commit/9f7c0c283f1465436403bd992d8e61d1790e489c))
+* **mesclar-pull-request:** list what stays pending after the merge and the cleanup ([#1775](https://github.com/jimmyandrade/harness/issues/1775)) ([bf65fe5](https://github.com/jimmyandrade/harness/commit/bf65fe5f058b9118e464fbd53c07b470e073331c))
+
 ## [1.126.1](https://github.com/jimmyandrade/harness/compare/v1.126.0...v1.126.1) (2026-12-03)
 
 
