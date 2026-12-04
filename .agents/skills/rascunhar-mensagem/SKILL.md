@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto e a divisão conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -20,6 +20,7 @@ metadata:
     - enviar-comprovante-de-pagamento
     - escrever-link
     - evoluir-habilidade
+    - mencionar-pessoa
     - procurar-agenda
     - rascunhar-pedido-de-suporte
     - redigir-com-tom-de-voz
@@ -116,6 +117,8 @@ Depois de escrever o texto, siga `dividir-mensagem` para decidir como ele sai, e
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
 Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome e a empresa. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
+
+Num grupo, quem o texto chama, responde ou cita vai com a menção real, como `mencionar-pessoa` manda, já no rascunho mostrado. Quem é chamado só pelo cargo e não se sabe quem é fica pelo cargo.
 
 O comprovante de pagamento segue `enviar-comprovante-de-pagamento`.
 

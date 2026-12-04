@@ -1270,6 +1270,7 @@ flowchart LR
   rascunhar_mensagem --> enviar_comprovante_de_pagamento
   rascunhar_mensagem --> escrever_data
   rascunhar_mensagem --> escrever_link
+  rascunhar_mensagem --> mencionar_pessoa
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
