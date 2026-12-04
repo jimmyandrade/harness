@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.132.0](https://github.com/jimmyandrade/harness/compare/v1.131.0...v1.132.0) (2026-12-04)
+
+
+### Features
+
+* move responder-a-pessoa from a skill to the core output style ([d160e1f](https://github.com/jimmyandrade/harness/commit/d160e1fe461b88a8251fa725a5cf1e697aaa0577))
+* publish the core output styles on the project instructions page and check their parameters ([d160e1f](https://github.com/jimmyandrade/harness/commit/d160e1fe461b88a8251fa725a5cf1e697aaa0577))
+* **responder-a-pessoa:** notify the person when a background wait ends in a turn the app opened ([#1816](https://github.com/jimmyandrade/harness/issues/1816)) ([e0c6633](https://github.com/jimmyandrade/harness/commit/e0c6633980b98f3c449afee3bacf2ebd4100e102))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** name each item in the final box question and link it in the closing text ([#1814](https://github.com/jimmyandrade/harness/issues/1814)) ([e8a3175](https://github.com/jimmyandrade/harness/commit/e8a3175acf483af075d90ac3250ad29032fc4d18))
+
 ## [1.131.0](https://github.com/jimmyandrade/harness/compare/v1.130.0...v1.131.0) (2026-12-04)
 
 
