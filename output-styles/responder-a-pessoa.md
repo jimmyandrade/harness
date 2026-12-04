@@ -46,7 +46,7 @@ Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo o
 
 Isso vale também para a pergunta e o resumo de um quadro de encerramento, como o do próximo passo: "nos dois artistas" vira "na Ana Souza e no Bruno Lima". O quadro não mostra link, então o texto final da resposta traz o nome de cada item com o link da página dele, como `escrever-link` manda.
 
-Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Isso vale também quando a resposta só pergunta se o texto segue, muda ou é descartado: "o rascunho sobre a Ana" não basta, porque a pessoa pode não lembrar o que ele dizia. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
+Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Isso vale também quando a resposta só pergunta se o texto segue, muda ou é descartado: "o rascunho sobre a Ana" não basta, porque a pessoa pode não lembrar o que ele dizia. Antes de listar um item como pendente, ou de oferecer enviá-lo numa pergunta ou num botão, confira na fonte ou no canal de destino se ele ainda está e se o assunto segue aberto. Um texto que a pessoa já mandou por conta própria, ou de um assunto já resolvido, sai da lista e da pergunta, e a resposta diz quando ele foi enviado ou resolvido.
 
 ## Problemas comuns
 
@@ -116,6 +116,7 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
 - Um rascunho chamado pelo assunto, como "o rascunho sobre a Ana", parece identificado. Dias depois, a pessoa não lembra o texto e precisa perguntar qual era.
+- Um rascunho antigo que não saiu desta conversa parece ainda por enviar. A pessoa pode tê-lo mandado por conta própria, ou o assunto pode ter se resolvido: confira o canal antes de oferecer o envio.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
