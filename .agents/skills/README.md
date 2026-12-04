@@ -32,6 +32,7 @@ flowchart LR
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
@@ -159,7 +160,6 @@ flowchart LR
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
-    ler_perfil_social["ler-perfil-social"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -300,8 +300,8 @@ flowchart LR
   acompanhar_veiculo --> lancar_despesa_pessoal
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
+  analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
-  analisar_perfil_social --> ler_perfil_social
   analisar_regulamento_da_oportunidade --> acompanhar_edital
   analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
   analisar_regulamento_da_oportunidade --> anexar_arquivo_no_notion
@@ -356,6 +356,9 @@ flowchart LR
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
   cadastrar_foto_de_moda --> tratar_foto_de_moda
+  capturar_perfil_social --> analisar_perfil_social
+  capturar_perfil_social --> definir_perfil_social
+  capturar_perfil_social --> reconhecer_imagem
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   capturar_tela_de_passo_a_passo --> registrar_evidencia_visual
   classificar_estado_do_termo --> definir_vocabulario
@@ -1044,9 +1047,6 @@ flowchart LR
   ler_pagamentos_da_plataforma --> definir_viagem
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
-  ler_perfil_social --> analisar_perfil_social
-  ler_perfil_social --> definir_perfil_social
-  ler_perfil_social --> reconhecer_imagem
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo

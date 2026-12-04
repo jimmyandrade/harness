@@ -4,9 +4,9 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
-    - ler-perfil-social
+    - capturar-perfil-social
     - definir-perfil-social
     - evoluir-habilidade
   models:
@@ -58,7 +58,7 @@ Leia o modelo de saída `perfil-social` quando for gerar a saída.
 
 ### Passo 3
 
-Leia o perfil com `ler-perfil-social`, passando o canal, o perfil e o tipo do Passo 2. Ela devolve a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Escreva esses limites em `Limites da análise`, sem tirar nenhum.
+Capture o perfil com `capturar-perfil-social`, passando o canal, o perfil e o tipo do Passo 2. Ela devolve a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Escreva esses limites em `Limites da análise`, sem tirar nenhum.
 
 Perfil privado, bloqueado ou fora do ar: diga que não analisou e por quê, e não deduza estética nem valores do nome.
 

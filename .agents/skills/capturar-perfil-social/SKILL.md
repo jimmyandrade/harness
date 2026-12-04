@@ -1,10 +1,12 @@
 ---
-name: ler-perfil-social
-description: Lê um perfil social, como o do Instagram, e devolve a evidência com a data de cada item e os limites da leitura, da bio inteira aos destaques, fixados e posts com legenda, comentários, rótulos e contadores. Usada quando uma análise ou um cadastro precisa do que o perfil mostra, mesmo sem dizer ler o perfil. NÃO serve para dar nota, concluir fit, cadastrar o perfil nem publicar.
+name: capturar-perfil-social
+description: Captura o conteúdo de um perfil social, como o do Instagram, e devolve a evidência com a data de cada item e os limites da captura, da bio aos destaques, fixados e posts. Usada quando uma análise ou um cadastro precisa do que o perfil mostra, mesmo sem dizer capturar. NÃO serve para tirar print de tela, dar nota, cadastrar o perfil nem publicar.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
   version: "0.1.0"
+  aliases:
+    - ler-perfil-social
   related:
     - analisar-perfil-social
     - definir-perfil-social
@@ -12,7 +14,7 @@ metadata:
     - evoluir-habilidade
 ---
 
-# Ler perfil social
+# Capturar perfil social
 
 ## Parâmetros de configuração
 
@@ -41,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Receba o canal, o perfil e o que quem chamou precisa sustentar com a leitura, como a nota de uma análise ou o cadastro de um perfil. Leia só o perfil: não abra decisão, curadoria nem análise anterior dele. Esta habilidade só lê. Quem chamou conclui.
+Receba o canal, o perfil e o que quem chamou precisa sustentar com a leitura, como a nota de uma análise ou o cadastro de um perfil. Leia só o perfil: não abra decisão, curadoria nem análise anterior dele. Esta habilidade só captura o que o perfil mostra. Quem chamou conclui.
 
 ### Passo 2
 
@@ -131,7 +133,7 @@ Se você ler os destaques e alguns posts, e concluir que o perfil não tem um te
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
-### Leia o Instagram da Feira Exemplo para a análise
+### Capture o Instagram da Feira Exemplo para a análise
 
 O perfil abriu com aviso de login, e a pessoa entrou pelo gerenciador de senhas. Abri a bio inteira, os 3 destaques da amostra, com 3 quadros cada, e os 12 posts recentes com legenda e contadores. Devolvi cada item com a data e os limites: 40 posts no total, 12 abertos, 28 só na miniatura e os reposts não lidos.
 

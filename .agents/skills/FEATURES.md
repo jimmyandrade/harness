@@ -98,7 +98,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/analisar-perfil-social/SKILL.md`
   - Reads the brand positioning from the project instructions, and when it is missing asks once where it is and stops without scoring
-  - Reads the profile through ler-perfil-social, which returns the evidence with a date for each item and the limits of the reading, and writes those limits in the analysis
+  - Reads the profile through capturar-perfil-social, which returns the evidence with a date for each item and the limits of the reading, and writes those limits in the analysis
   - Chooses the sections of the perfil-social output model by profile type, and leaves out the product fit and approach sections for a brand, fair, or event
   - Cites the post or highlight and its date for each signal, and writes an ambiguous item as a hypothesis with the possible readings, never as the intent of the person
   - Scores aesthetics and values and discourse separately, lists up to 5 green and 5 red signals, a one-sentence summary, and a next step that names the axis that weighed
@@ -217,6 +217,25 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses mailbox filters, marking a message as spam, and saving the setting in the admin console
+
+### capturar-perfil-social
+- **Stability**: experimental
+- **Description**: Capture the content of a social profile, such as an Instagram one, and return the evidence with the date of each item and the limits of the capture
+- **Properties**:
+  - Lives at `.agents/skills/capturar-perfil-social/SKILL.md`, split from analisar-perfil-social, with the alias ler-perfil-social, which calls it before it scores
+  - Reads only the profile, never a decision, curation note, or earlier analysis, and only reads: whoever called concludes
+  - Reads with the browser account that is already signed in, and when the channel opens behind a login notice stops, says what the login unlocks, and without it lists what was left out; never types the person's password
+  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
+  - Reads the whole bio past the "more" cut, the bio link, the grid, the highlights, the pinned posts, and the configured number of recent posts, with captions and comments
+  - Opens a sample of the highlights and decides from it whether to read the rest, lists a highlight whose frames open empty or black as not read, never infers its content from its title, and says when opening a highlight may show the logged-in account as a viewer
+  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
+  - Reads a scanned document as images instead of counting it as read
+  - Returns the limits of the reading: how many highlights and posts it opened, how many it only saw as thumbnails, the total of the profile, what each parameter did, and which account read
+  - Says it did not read a private, blocked, or missing profile, and does not infer anything from a name
+  - Does not score the profile, register it, or publish
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses screenshots of a screen, scoring, registering, and publishing
 
 ### capturar-tela-de-passo-a-passo
 - **Stability**: experimental
@@ -460,25 +479,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses the trip, taking the step to the agenda, the production workday, signing up, and choosing the participation
-
-### ler-perfil-social
-- **Stability**: experimental
-- **Description**: Read a social profile, such as an Instagram one, and return the evidence with the date of each item and the limits of the reading
-- **Properties**:
-  - Lives at `.agents/skills/ler-perfil-social/SKILL.md`, split from analisar-perfil-social, which calls it before it scores
-  - Reads only the profile, never a decision, curation note, or earlier analysis, and only reads: whoever called concludes
-  - Reads with the browser account that is already signed in, and when the channel opens behind a login notice stops, says what the login unlocks, and without it lists what was left out; never types the person's password
-  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
-  - Reads the whole bio past the "more" cut, the bio link, the grid, the highlights, the pinned posts, and the configured number of recent posts, with captions and comments
-  - Opens a sample of the highlights and decides from it whether to read the rest, lists a highlight whose frames open empty or black as not read, never infers its content from its title, and says when opening a highlight may show the logged-in account as a viewer
-  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
-  - Reads a scanned document as images instead of counting it as read
-  - Returns the limits of the reading: how many highlights and posts it opened, how many it only saw as thumbnails, the total of the profile, what each parameter did, and which account read
-  - Says it did not read a private, blocked, or missing profile, and does not infer anything from a name
-  - Does not score the profile, register it, or publish
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses scoring, registering, and publishing
 
 ### revisar-inscricoes
 - **Stability**: experimental
