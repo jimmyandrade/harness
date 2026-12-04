@@ -640,13 +640,15 @@ How these skills relate is in `README.md`, in this folder.
 
 ### escrever-documento-do-repositorio
 - **Stability**: experimental
-- **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the install index, the runbooks, and the architecture decisions
+- **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the spec of each feature, the install index, the runbooks, and the architecture decisions
 - **Properties**:
-  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides
+  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides, and the output template at `.agents/assets/templates/especificacao-de-funcionalidade.md`
   - Keeps each subject in one document, and keeps no list of files and folders in any document: an agent lists them from the command line for the current state
   - The skill check fails on a versioned Markdown document that keeps a file tree drawn with box-drawing branches
   - Keeps `ARCHITECTURE.md` to components, boundaries, and how they talk, with no folder structure section, updated in the same change
   - Keeps one hand-written entry per skill in the skills `FEATURES.md`
+  - Keeps a product `FEATURES.md` as an index, one line per feature with its name, stability, and a link to its `spec.md`
+  - Writes the behavior of each feature in its own `spec.md` under `Pasta das especificações`, in `Idioma das especificações`, with numbered testable requirements and acceptance scenarios, following the `especificacao-de-funcionalidade` output template, and links the how to the architecture, the decisions, and the runbooks
   - Keeps `INSTALL.md` as the index of one runbook per tool, each step with a command and a check, copying configuration from `examples/` and with no number in a step title
   - Keeps one architecture decision per file in `docs/adr/`, in `Idioma das decisões de arquitetura`, and only the decision that holds
   - Declares the `locale` of every Markdown document but the listed exceptions, cites a section by name with a relative link and its anchor, and never writes a release in the text

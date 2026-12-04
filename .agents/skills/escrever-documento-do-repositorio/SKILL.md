@@ -1,9 +1,9 @@
 ---
 name: escrever-documento-do-repositorio
-description: Escreve e atualiza os documentos Markdown de um repositório, como o mapa da arquitetura, a lista de funcionalidades, o índice de instalação, os runbooks e as decisões de arquitetura. Usada quando um documento do repositório é criado ou muda, mesmo sem dizer documento. NÃO serve para o SKILL.md, as instruções do projeto, o pull request nem o changelog.
+description: Escreve e atualiza os documentos Markdown de um repositório, como o mapa da arquitetura, a lista de funcionalidades, a especificação de cada funcionalidade, o índice de instalação, os runbooks e as decisões de arquitetura. Usada quando um documento do repositório é criado ou muda, mesmo sem dizer documento. NÃO serve para o SKILL.md, as instruções do projeto, o pull request nem o changelog.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - evoluir-habilidade
 ---
@@ -16,6 +16,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Idioma das decisões de arquitetura` é o idioma em que cada decisão de arquitetura é escrita.
 "Idioma das decisões de arquitetura": "inglês"
+# `Pasta das especificações` é onde fica a pasta de cada funcionalidade, com o `spec.md` dela.
+"Pasta das especificações": "specs"
+# `Idioma das especificações` é o idioma em que cada `spec.md` é escrito.
+"Idioma das especificações": "inglês"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -30,6 +34,7 @@ flowchart LR
   A{O texto conta} -->|lista de arquivos e pastas| X[Nenhum documento: liste pela linha de comando]
   A -->|componentes, fronteiras e como conversam| R[ARCHITECTURE.md]
   A -->|ferramenta que alguém usa diretamente| F[FEATURES.md]
+  A -->|comportamento de uma funcionalidade| S[spec.md da funcionalidade]
   A -->|como instalar uma ferramenta| I[Runbook e INSTALL.md]
   A -->|decisão de arquitetura| D[Um arquivo em docs/adr]
 ```
@@ -40,7 +45,11 @@ Nenhum documento grava a lista de arquivos e pastas, nem como árvore, nem como 
 
 O `ARCHITECTURE.md` descreve os componentes, as fronteiras e como as partes conversam, no formato ARCHITECTURE.md, sem a seção de estrutura de pastas. Os outros documentos apontam para ele. Atualize-o na mesma mudança em que um componente ou uma fronteira muda.
 
-O `FEATURES.md` lista as ferramentas que uma pessoa ou um repositório usa diretamente. Cada skill tem a própria entrada, escrita à mão, no `FEATURES.md` da pasta de skills. Quando uma skill vem de um harness de negócio para o core, a entrada dela vem junto.
+O `FEATURES.md` lista as ferramentas que uma pessoa ou um repositório usa diretamente. Cada funcionalidade ocupa uma linha, com o nome, a estabilidade e o link para o `spec.md` dela. O comportamento não entra na linha: entra na especificação. Cada skill tem a própria entrada, escrita à mão, no `FEATURES.md` da pasta de skills. Quando uma skill vem de um harness de negócio para o core, a entrada dela vem junto.
+
+O comportamento de uma funcionalidade fica num `spec.md` próprio, em `Pasta das especificações`, no `Idioma das especificações`, no formato do modelo de saída `especificacao-de-funcionalidade`. A especificação diz o que a funcionalidade faz, em requisitos numerados e testáveis, e aponta para o `ARCHITECTURE.md`, as decisões de arquitetura e os runbooks, que guardam o como. Uma mudança de comportamento muda o requisito na mesma mudança que muda o código.
+
+Uma linha do `FEATURES.md` que já descreve o comportamento, com caminhos, filas ou comandos, vai para a especificação da funcionalidade numa mudança própria, sem misturar com outra. A linha fica só com o nome, a estabilidade e o link.
 
 ### Passo 3
 
@@ -90,6 +99,14 @@ Se você criar uma decisão que substitui outra e deixar a antiga inteira, quem 
 1. Apague a antiga, ou só a parte substituída.
 2. Conte na nova o que mudou e por quê.
 
+### Comportamento escrito no FEATURES.md
+
+Se você descrever o comportamento de uma funcionalidade na linha dela no `FEATURES.md`, a linha cresce a cada mudança, e o diff de uma regra nova mostra a linha inteira.
+
+1. Escreva o comportamento no `spec.md` da funcionalidade, como requisito numerado.
+2. Deixe na linha só o nome, a estabilidade e o link.
+3. Mova uma linha longa que já existe numa mudança própria, sem misturar com outra.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -102,6 +119,10 @@ Criei a pasta e não mudei nenhum documento: ela não cria componente nem fronte
 
 Escrevi a decisão nova em inglês, num arquivo próprio, e tirei da anterior só o trecho que proibia o arquivo separado. A nova conta o que mudou e por quê.
 
+### a sincronização passa a preencher um campo vazio a partir de outro campo
+
+Acrescentei um requisito numerado no `spec.md` da funcionalidade, com um cenário de aceitação, e o teste novo cita o ID dele. A linha do `FEATURES.md` não mudou.
+
 ## Casos-limite
 
 - O documento é o changelog: não edite à mão, o Release Please escreve.
@@ -109,6 +130,7 @@ Escrevi a decisão nova em inglês, num arquivo próprio, e tirei da anterior s�
 - O formato ARCHITECTURE.md pede a estrutura de pastas: deixe a seção de fora e diga que a lista vem da linha de comando.
 - A seção citada é de um passo de runbook: o link usa a âncora do título, que não leva número.
 - Um exemplo precisa de uma versão: use `vX.Y.Z`.
+- A funcionalidade ainda não tem `spec.md` e a mudança é de outro assunto: escreva o requisito novo no `spec.md` que você cria para ela, e deixe a mudança da linha longa do `FEATURES.md` para a mudança própria.
 
 ## Pegadinhas
 
@@ -116,6 +138,8 @@ Escrevi a decisão nova em inglês, num arquivo próprio, e tirei da anterior s�
 - O número de um passo parece um jeito curto de citá-lo. A âncora muda quando um passo entra ou sai, e o link quebra.
 - A versão do momento parece ajudar quem lê. O Renovate move só o arquivo que fixa a versão, e o texto fica velho na release seguinte.
 - Um arquivo que junta as decisões parece mais fácil de ler. Cada decisão num arquivo deixa apagar ou tirar a parte que perdeu valor sem mexer nas outras.
+
+- Uma frase a mais na linha do `FEATURES.md` parece a menor mudança. A linha vira um bloco de milhares de caracteres, e ninguém acha a regra que mudou.
 
 ## Scripts disponíveis
 
