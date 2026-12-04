@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.132.1](https://github.com/jimmyandrade/harness/compare/v1.132.0...v1.132.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* pick the responder-a-pessoa output style by its plugin name ([#1819](https://github.com/jimmyandrade/harness/issues/1819)) ([43237ae](https://github.com/jimmyandrade/harness/commit/43237aea444160963404106990d62a60708a61d1))
+
 ## [1.132.0](https://github.com/jimmyandrade/harness/compare/v1.131.0...v1.132.0) (2026-12-04)
 
 
