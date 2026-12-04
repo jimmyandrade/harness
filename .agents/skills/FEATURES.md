@@ -1090,13 +1090,17 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] The dictated-command correction returns the confirmed record and preserves existing variants
 
 ### definir-historia-de-usuario
-- **Stability**: draft
-- **Description**: Write, review, or refine the user story of a demand
+- **Stability**: experimental
+- **Description**: Write, review, or refine the user story of a demand that changes a person's experience at any touchpoint, with acceptance criteria and every interface text in the brand voice
 - **Properties**:
-  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`
-  - Holds only the title until its procedure is written from a real task
+  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`, with the output template at `.agents/assets/templates/historia-de-usuario.md`
+  - Writes the story, assumptions, scope as a to-do list, out of scope, acceptance criteria in "Dado que", technical notes, interface texts and non-technical notes
+  - Writes every interface text through `redigir-com-tom-de-voz`, including the texts of a "coming soon" feature
+  - Puts the story in the task page body, keeps `Propriedade de contexto da tarefa` for context, definition of done, impact, risk and pending items, and puts bug evidence in `Propriedades de evidência da tarefa`
+  - Turns each acceptance criterion into a numbered requirement of the feature `spec.md` when the delivery ships
 - **Test Criteria**:
   - [x] The skill is present at that path
+  - [ ] The scenarios in `features/historia-de-usuario.feature` pass in a real case
 
 ### definir-instrucoes-do-projeto
 - **Stability**: experimental

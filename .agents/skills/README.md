@@ -633,6 +633,11 @@ flowchart LR
   definir_grupo_de_oportunidades --> organizar_emails
   definir_grupo_de_oportunidades --> procurar_oportunidade
   definir_grupo_de_oportunidades --> triar_conversas
+  definir_historia_de_usuario --> definir_issue_do_github
+  definir_historia_de_usuario --> definir_tarefa
+  definir_historia_de_usuario --> escrever_documento_do_repositorio
+  definir_historia_de_usuario --> procurar_tarefa
+  definir_historia_de_usuario --> redigir_com_tom_de_voz
   definir_hospedagem --> acompanhar_retornos_pendentes
   definir_hospedagem --> acompanhar_veiculo
   definir_hospedagem --> conversar_no_whatsapp
