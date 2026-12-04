@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - definir-agenda
     - definir-convidado
@@ -86,7 +86,9 @@ Horário real que substitui um marcador de dia inteiro já criado converte, atua
 
 ### Passo 7
 
-Horário anunciado se grava na hora. Primeiro a agenda, por `definir-agenda`: montagem, realização e desmontagem com horário são três eventos, e o dia inteiro do mesmo compromisso é atualizado no lugar, sem duplicata. Sem término anunciado, o evento sai com uma duração provisória, dita como provisória na descrição e na resposta.
+Horário anunciado se grava na hora. Primeiro a agenda, por `definir-agenda`: montagem, realização e desmontagem com horário são três eventos, e o dia inteiro do mesmo compromisso é substituído, sem duplicata. Sem término anunciado, o evento sai com uma duração provisória, dita como provisória na descrição e na resposta.
+
+Atualizar um evento de dia inteiro com horário pode não convertê-lo. Leia a resposta da ferramenta e releia a agenda: `start` e `end` precisam trazer hora. Se vierem só com data, crie o evento com hora, apague o de dia inteiro e releia de novo. Só diga que converteu depois de ver a hora na agenda.
 
 Depois o cronograma da oportunidade, que costuma estar a menos de 24 horas do evento: uma linha de montagem, uma de realização e uma de desmontagem, cada uma com início e fim planejados e ligada à oportunidade. Crie a que falta e acerte a que difere da agenda. O término que ninguém anunciou é estimativa, dita no contexto da linha sem repetir data nem hora nele.
 
