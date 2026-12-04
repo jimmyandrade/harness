@@ -46,7 +46,7 @@ Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo o
 
 Isso vale também para a pergunta e o resumo de um quadro de encerramento, como o do próximo passo: "nos dois artistas" vira "na Ana Souza e no Bruno Lima". O quadro não mostra link, então o texto final da resposta traz o nome de cada item com o link da página dele, como `escrever-link` manda.
 
-Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
+Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Isso vale também quando a resposta só pergunta se o texto segue, muda ou é descartado: "o rascunho sobre a Ana" não basta, porque a pessoa pode não lembrar o que ele dizia. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
 
 ## Problemas comuns
 
@@ -76,7 +76,7 @@ Se você só escreve na conversa o resultado de um deploy ou de um CI que termin
 Se você listar "o item 2" ou "o texto acima" como pendente, a referência some quando a conversa cresce.
 
 1. Cite o nome exato.
-2. Um texto a enviar vai inteiro, com o destino.
+2. Um texto a enviar vai inteiro, com o destino, também quando a pergunta é se ele segue ou é descartado.
 
 ### Contagem no quadro final
 
@@ -115,6 +115,7 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 ## Pegadinhas
 
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
+- Um rascunho chamado pelo assunto, como "o rascunho sobre a Ana", parece identificado. Dias depois, a pessoa não lembra o texto e precisa perguntar qual era.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
