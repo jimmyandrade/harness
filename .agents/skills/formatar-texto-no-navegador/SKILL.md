@@ -3,7 +3,7 @@ name: formatar-texto-no-navegador
 description: Formata o texto que vai a um aplicativo web pelo navegador, só depois de esgotar MCP, linha de comando e API, pelos comandos do editor da página, confere o HTML antes e depois de enviar e corrige pela edição o formato que não pegou. Usada por qualquer habilidade que envia, comenta ou edita texto pelo navegador. NÃO serve para redigir o texto, decidir se envia nem outras tarefas do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - enviar-mensagem-no-slack
     - escrever-link
