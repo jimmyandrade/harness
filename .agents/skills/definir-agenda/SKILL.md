@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.3"
+  version: "0.53.4"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -78,6 +78,7 @@ flowchart LR
 Quando o destino é outra habilidade, ela decide e esta só grava o evento que ela definir.
 O plano que a pessoa diz para um dia nomeado se grava, sem pedir permissão. Período sem produção já dito não vira pergunta. Não peça para nomear a habilidade.
 Bloco sem hora entra como dia inteiro.
+Horário anunciado de montagem, realização ou desmontagem segue `sincronizar-cronograma`.
 Saída de viagem confirmada exige data e hora: peça a hora e não grave sem ela, porque a falta pode causar atraso.
 Saída não confirmada e sem hora: proponha reserva com horário aproximado ou de dia inteiro, por `definir-reserva`.
 Não apague um dos `Compromissos de vida`. Não escreva orientação de saúde.

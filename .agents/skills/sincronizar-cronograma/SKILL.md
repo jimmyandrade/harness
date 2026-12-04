@@ -1,11 +1,11 @@
 ---
 name: sincronizar-cronograma
-description: Use essa habilidade sempre que for sincronizar viagem, missão, oportunidade ou o cronograma que tenha data sem início e fim confirmados, mesmo sem dizer sincronizar. NÃO use para gravar o evento que já tem horário, criar dia inteiro no lugar do horário, decidir o convidado, jornada de produção, nem saber o que já está no dia.
+description: Use essa habilidade sempre que for sincronizar viagem, missão, oportunidade ou o cronograma que tenha data sem início e fim confirmados, ou quando alguém anunciar o horário de montagem, realização ou desmontagem de um evento, mesmo sem dizer sincronizar. NÃO use para gravar o evento avulso que já tem horário, criar dia inteiro no lugar do horário, decidir o convidado, jornada de produção, nem saber o que já está no dia.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   related:
     - definir-agenda
     - definir-convidado
@@ -13,6 +13,8 @@ metadata:
     - definir-viagem
     - criar-ponto-de-contato
     - procurar-agenda
+    - triar-conversas
+    - usar-whatsapp-web
 ---
 
 # Sincronizar cronograma
@@ -21,7 +23,8 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-{}
+# `Reação de horário registrado` é o emoji com que a sessão dona do WhatsApp Web reage à mensagem que anunciou o horário, depois de a agenda e o cronograma estarem gravados. Vazio não reage: pergunte à pessoa qual emoji usar, uma vez, e proponha gravá-lo aqui.
+"Reação de horário registrado": ""
 ```
 
 ## Instruções
@@ -45,6 +48,8 @@ Quem entra como convidado segue `definir-convidado`.
 ### Passo 2
 
 Não crie evento de dia inteiro só para o item aparecer na agenda. O item permanece no cronograma, pendente de horário, e fora da agenda, até existir evidência temporal suficiente. Dia inteiro só entra se a pessoa confirmar que o compromisso é de dia inteiro. Marcador sem horário não usa o formato de dia inteiro.
+
+Horário de montagem, realização ou desmontagem anunciado por quem organiza, por mensagem, e-mail ou grupo, é evidência suficiente: o Passo 7 manda gravar tudo no mesmo turno, sem esperar autorização.
 
 ### Passo 3
 
@@ -78,6 +83,14 @@ Sem fim explícito, o início do próximo marco só vira término se a pessoa au
 ### Passo 6
 
 Horário real que substitui um marcador de dia inteiro já criado converte, atualiza ou remove o evento antigo. Se os eventos atômicos já cobrirem a programação, remova ou cancele bloco diário e evento guarda-chuva duplicado que não tenha função operacional própria. Antes de remover, confirme que os itens atômicos seguros foram criados e que nenhum dado exclusivo se perde. A gravação na agenda segue `definir-agenda`. Depois da sincronização, leia a agenda de novo. Se restar evento de dia inteiro usado só como marcador, converta, atualize ou remova.
+
+### Passo 7
+
+Horário anunciado se grava na hora. Primeiro a agenda, por `definir-agenda`: montagem, realização e desmontagem com horário são três eventos, e o dia inteiro do mesmo compromisso é atualizado no lugar, sem duplicata. Sem término anunciado, o evento sai com uma duração provisória, dita como provisória na descrição e na resposta.
+
+Depois o cronograma da oportunidade, que costuma estar a menos de 24 horas do evento: uma linha de montagem, uma de realização e uma de desmontagem, cada uma com início e fim planejados e ligada à oportunidade. Crie a que falta e acerte a que difere da agenda. O término que ninguém anunciou é estimativa, dita no contexto da linha sem repetir data nem hora nele.
+
+Anúncio feito no WhatsApp, com `Reação de horário registrado` preenchida: só depois de agenda e cronograma gravados, a sessão dona do WhatsApp Web reage à mensagem com esse emoji, por `usar-whatsapp-web`, sem passar por `Reagir e favoritar` de `triar-conversas`. A reação é a marca de que o horário foi registrado.
 
 ## Problemas comuns
 
