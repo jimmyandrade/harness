@@ -23,6 +23,8 @@ import {
   gitChangedFiles,
   gitSkillStatus,
   instructionsPage,
+  OUTPUT_STYLES_DIR,
+  outputStyleBodies,
   instructionsToPublish,
   PARAMETERS_HEADING,
   parseSkill,
@@ -486,6 +488,21 @@ test("the instructions file becomes a page with its frontmatter version and desc
   assert.deepEqual(properties(page, mapping)[mapping.properties.status], { status: { name: versionStatus("0.5.0", statusOptions(mapping)) } })
   assert.throws(() => instructionsPage("# Instruções do projeto\n"))
   assert.throws(() => instructionsPage(instructions("cinco", "x")))
+})
+
+test("the instructions page carries each output style of the core after the instructions", () => {
+  const page = instructionsPage(instructions("0.5.0", "Uma regra."), ["# Responder à pessoa\n\nComece pelo resultado.\n"])
+  assert.ok(page.body.includes("Uma regra.\n\n# Responder à pessoa\n\nComece pelo resultado."))
+  assert.ok(page.body.indexOf("Comece pelo resultado.") < page.body.indexOf(PARAMETERS_HEADING))
+})
+
+test("the output styles of the core are read without their frontmatter, in name order", () => {
+  const core = mkdtempSync(join(tmpdir(), "core-styles-"))
+  assert.deepEqual(outputStyleBodies(core), [])
+  mkdirSync(join(core, OUTPUT_STYLES_DIR))
+  writeFileSync(join(core, OUTPUT_STYLES_DIR, "b.md"), "---\nname: b\ndescription: B\nkeep-coding-instructions: true\n---\n\n# B\n\nSegundo.\n")
+  writeFileSync(join(core, OUTPUT_STYLES_DIR, "a.md"), "---\nname: a\ndescription: A\n---\n\n# A\n\nPrimeiro.\n")
+  assert.deepEqual(outputStyleBodies(core), ["# A\n\nPrimeiro.\n", "# B\n\nSegundo.\n"])
 })
 
 test("the instructions page is created once, then updated", async () => {
