@@ -3,7 +3,7 @@ name: anexar-arquivo
 description: Anexa um arquivo local a um destino, como uma página web, um formulário, um portal, uma mensagem ou o Notion, depois de conferir o que o arquivo mostra, e confere que o anexo entrou. Usada quando outra habilidade ou a pessoa precisa subir foto, PDF, comprovante ou print do computador. NÃO serve para escolher o destino, redigir o texto nem enviar o formulário sem o sim.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - anexar-arquivo-no-notion
     - anexar-arquivo-no-whatsapp
@@ -53,7 +53,7 @@ Numa página web, tente nesta ordem e pare no primeiro caminho que fizer a pági
 - [ ] O campo aceita colar: copie o arquivo para a área de transferência do computador e cole no campo.
 - [ ] A entrada não aparece para `find` nem `read_page`, como dentro de um iframe, ou o componente ignora o arquivo: sirva a pasta com o script do servidor local, para a origem da página, busque cada arquivo pela página e ponha-os na entrada. Encerre o servidor ao terminar.
 
-O navegador do aplicativo não tem `file_upload`: o botão de anexar abre a janela do sistema, e o atalho de colar não lê a área de transferência do computador. Numa página que recusa o servidor local, como o GitHub, use a extensão do navegador da pessoa. Se ela parar num login, diga em uma frase que a pessoa entra, onde e qual botão.
+O navegador do aplicativo não tem `file_upload`: o botão de anexar abre a janela do sistema, e o atalho de colar não lê a área de transferência do computador. Numa página que recusa o servidor local, como o GitHub, use a extensão do navegador da pessoa. Num login, clique você o botão que só segue o fluxo, como Continue. Peça à pessoa só a tela que pede senha, código, digital ou chave de segurança, com o print dela e o aplicativo onde ela está aberta.
 
 Um componente de upload pode ter mais de uma entrada de arquivo. Se a página não listar o arquivo depois do evento de mudança, tente a entrada seguinte do mesmo componente antes de desistir.
 
