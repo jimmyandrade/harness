@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.6"
+  version: "0.9.7"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -109,7 +109,9 @@ Numa tela de login, peça à pessoa que entre na própria janela e retome.
 Quando o artigo explica um fluxo ou um processo, confira nas fontes o endereço da ferramenta, quem tem acesso e como ele é controlado, o estado atual da migração ou da regra e as perguntas que a conversa deixou em aberto.
 As fontes são o código e a configuração de implantação, as tarefas, as páginas de documentação e a conversa do time, nessa ordem.
 Uma página de plano pode estar desatualizada: quando ela e a produção divergem, o artigo diz o que a produção mostra e a data da página.
-Uma chamada que o ambiente bloqueou não prova falta de acesso e não se repete nem se contorna: diga à pessoa o que foi bloqueado e peça a liberação ou a confirmação de quem sabe.
+Antes de testar um endereço interno direto, procure nas fontes o endereço e quem o confirmou, inclusive as mensagens de quem mantém o serviço, e só teste o que elas não respondem.
+Uma chamada que o ambiente bloqueou não prova falta de acesso, nem que a rede exige VPN, porque ela nem chegou ao destino: não se repete nem se contorna.
+Diga à pessoa o motivo provável do bloqueio, a requisição exata que pede liberada, uma só, de leitura e sem listar dados, e que a exigência de rede é inferência, ou peça a confirmação de quem sabe.
 Antes de publicar, leia de novo o estado atual da fonte, como o último commit do pull request, porque ela pode ter mudado enquanto você escrevia.
 No Confluence, ignore a conferência de modelo abaixo: o espaço não tem lista de modelos.
 Confira se uma página é modelo do banco pela lista de modelos do data source, que a API do Notion devolve.
@@ -237,7 +239,7 @@ Se você escrever o artigo de um fluxo e deixar "a verificar" o endereço, o ace
 
 1. Leia o código, a configuração de implantação, as tarefas, a documentação e a conversa do time.
 2. Quando uma página de plano diverge da produção, escreva o que a produção mostra e a data da página.
-3. Se o ambiente bloquear uma chamada, não a repita nem a contorne: diga o que foi bloqueado e peça a liberação.
+3. Procure o endereço e a confirmação nas fontes antes de testar um host interno. Se o ambiente bloquear a chamada, não a repita nem a contorne: diga o motivo provável, a requisição exata de leitura que pede liberada e que o bloqueio não prova VPN.
 4. Deixe "a verificar" só o que depende de outra pessoa, dita pelo nome.
 
 ### Faltas listadas sem abrir a ferramenta
