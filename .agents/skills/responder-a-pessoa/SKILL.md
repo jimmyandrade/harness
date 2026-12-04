@@ -3,7 +3,7 @@ name: responder-a-pessoa
 description: Use essa habilidade sempre que for responder à pessoa na conversa com a IA, inclusive ao relatar uma ação, pedir um sim ou listar pendências, mesmo sem dizer resposta. NÃO use para escrever texto publicado em nome da pessoa, a mensagem a outra pessoa, a data nem o link.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - escrever-data
     - escrever-link
@@ -51,6 +51,8 @@ Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, 
 
 Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo ou um arquivo, só por número, posição, categoria, contagem ou "acima": a conversa longa o empurra para cima e a referência se perde. Cite o nome exato.
 
+Isso vale também para a pergunta e o resumo de um quadro de encerramento, como o do próximo passo: "nos dois artistas" vira "na Ana Souza e no Bruno Lima". O quadro não mostra link, então o texto final da resposta traz o nome de cada item com o link da página dele, como `escrever-link` manda.
+
 Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
 
 ### Passo 5
@@ -79,6 +81,13 @@ Se você listar "o item 2" ou "o texto acima" como pendente, a referência some 
 
 1. Cite o nome exato.
 2. Um texto a enviar vai inteiro, com o destino.
+
+### Contagem no quadro final
+
+Se você escrever "nos dois artistas" na pergunta do quadro de encerramento, a pessoa não sabe de quem se trata, e o quadro não deixa clicar em nada.
+
+1. Escreva os nomes na pergunta e no resumo do quadro.
+2. No texto final da resposta, ponha o nome de cada item com o link da página dele.
 
 ### Nome escrito em outra caixa
 
