@@ -38,7 +38,7 @@ Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, procure a
 
 Peça o canal e o perfil, se a pessoa não os trouxe, e o gatilho: por que esse perfil entrou na lista.
 
-Não leia, antes de concluir, a decisão da pessoa, o veredito, a nota de curadoria, a avaliação do regulamento nem uma análise anterior do perfil, da feira ou da oportunidade. A base de comparação é só o `Posicionamento da marca`, e o resto vem do perfil. Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
+Não leia, antes de concluir, a decisão da pessoa, o veredito, a nota de curadoria, a avaliação do regulamento nem uma análise anterior do perfil, da feira ou da oportunidade. A base de comparação é só o `Posicionamento da marca`, e o resto vem do perfil. Do posicionamento, leia só as seções gerais: a que cita uma feira ou um evento específico fica fechada até concluir. Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
 
 Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial citado na página da oportunidade e, sem achá-lo, pergunte. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
 
