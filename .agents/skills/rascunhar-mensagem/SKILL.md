@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -131,6 +131,8 @@ Toda data no rascunho vai no `Formato da data na mensagem`. Calcule o dia da sem
 Antes de enviar, tire um print do campo e confira o texto, a lista e a mensagem citada. Se a formatação sair diferente do aprovado, limpe o campo e digite de novo.
 Imagem e arquivo seguem `anexar-arquivo-no-whatsapp`, depois do sim: a imagem nunca vai pela Nova figurinha.
 Depois de enviar, leia a conversa de novo, confira se a mensagem aparece e diga o horário.
+
+A primeira resposta de uma conta comercial costuma ser automática, como a saudação com link do Instagram. Ela não responde a pergunta. Depois de enviar, leia a conversa de novo, conte as mensagens que chegaram, diga à pessoa qual é automática e qual é de uma pessoa, e releia até a de uma pessoa chegar ou até o prazo de `acompanhar-resposta-no-whatsapp`. Numa pergunta com prazo curto, como o horário de fechamento de hoje, releia a cada minuto e avise a pessoa na hora em que a resposta chegar, antes de registrar e rotular.
 Compare o que saiu com o que você mostrou. Cada diferença que a pessoa fez antes de enviar vira termo por `definir-vocabulario`. Se não souber se a diferença é regra ou escolha do momento, pergunte.
 
 O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu não entra.
