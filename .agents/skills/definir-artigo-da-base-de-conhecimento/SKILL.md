@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.5"
+  version: "0.10.0"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -86,6 +86,7 @@ Um artigo responde uma pergunta só.
 Liste as perguntas que a conversa trouxe.
 Assuntos diferentes viram artigos separados, cada um com a própria pergunta.
 Ligue os artigos de assuntos vizinhos pelo campo `relacionados`, nos dois artigos.
+A mesma tarefa em ferramentas diferentes, como entrar com a chave de acesso no Google e no Facebook, é uma pergunta por ferramenta quando os passos ou as telas mudam: crie outro artigo em vez de ampliar o que já existe.
 Na seção de observações, aponte para o outro artigo em vez de repetir a explicação.
 
 ### Passo 4
@@ -129,6 +130,8 @@ Quando o artigo orienta uma decisão, um comportamento ou um padrão de trabalho
 ### Passo 6
 
 Escreva o campo `pergunta` como a pessoa faria a pergunta.
+Quando o passo a passo depende de uma ferramenta, a pergunta diz o nome dela, como "Como faço login no Facebook/Meta com a chave de acesso?". Sem o nome, a busca devolve o artigo de outra ferramenta e a pessoa segue os passos errados.
+Ao achar um artigo de ferramenta sem o nome dela na pergunta, acrescente o nome na mesma sessão.
 No campo `variações`, liste outros jeitos de perguntar a mesma coisa, entre aspas, um por linha.
 No corpo, ponha o `Aviso no topo do artigo` e depois as `Seções do artigo`, na ordem.
 O diagnóstico é um checklist.
@@ -281,6 +284,7 @@ Os critérios ficaram de fora. Cada guardrail virou item do diagnóstico rápido
 
 ## Pegadinhas
 
+- A pergunta sem o nome da ferramenta parece mais geral e mais útil. A busca devolve o artigo de outra ferramenta, e a pessoa segue os passos errados.
 - O upload da imagem parece aceitar o link do print. A imagem precisa ser enviada como arquivo pelo upload de arquivo da ferramenta, e o bloco de imagem cita o arquivo enviado.
 - A resposta do upload devolve a referência do arquivo, que é o que o bloco da imagem cita. Guarde-a ao subir: sem ela, o arquivo sobe de novo.
 - A imagem colada na mesma linha do passo parece ficar abaixo dele. Ela só vira bloco próprio com uma linha em branco antes e depois.
