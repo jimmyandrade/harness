@@ -1330,6 +1330,7 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
+  responder_a_pessoa --> definir_grafia
   responder_a_pessoa --> escrever_data
   responder_a_pessoa --> escrever_link
   responder_a_pessoa --> rascunhar_mensagem
