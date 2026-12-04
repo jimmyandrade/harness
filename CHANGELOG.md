@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.131.0](https://github.com/jimmyandrade/harness/compare/v1.130.0...v1.131.0) (2026-12-04)
+
+
+### Features
+
+* **definir-historia-de-usuario:** write the procedure and the user story template ([#1813](https://github.com/jimmyandrade/harness/issues/1813)) ([d6110ef](https://github.com/jimmyandrade/harness/commit/d6110ef7914ec4848ef042550346a3184b477b20))
+* **escrever-documento-do-repositorio:** keep FEATURES.md as an index and each feature's behavior in its own spec.md ([#1812](https://github.com/jimmyandrade/harness/issues/1812)) ([217eed7](https://github.com/jimmyandrade/harness/commit/217eed7f01d7c79e9e60621bf66d31445c68247b))
+
+
+### Bug Fixes
+
+* **escrever-teste:** take test titles from the convention, not from the neighbor test ([#1811](https://github.com/jimmyandrade/harness/issues/1811)) ([bb85455](https://github.com/jimmyandrade/harness/commit/bb85455b5aa7b32d659ea36e1724210034cc1205))
+* **responder-a-pessoa:** write a proper name with the spelling and case the person or the registry uses ([#1803](https://github.com/jimmyandrade/harness/issues/1803)) ([d653ee6](https://github.com/jimmyandrade/harness/commit/d653ee614d2f8aab8a5ef9cc208e58ab7861b4e7))
+
 ## [1.130.0](https://github.com/jimmyandrade/harness/compare/v1.129.0...v1.130.0) (2026-12-03)
 
 
