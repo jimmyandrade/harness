@@ -1317,6 +1317,7 @@ flowchart LR
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
   registrar_ciclo_do_ativo --> mesclar_registro
+  registrar_evidencia_visual --> anexar_arquivo
   registrar_evidencia_visual --> criar_pull_request
   registrar_preco_de_combustivel --> definir_empresa
   registrar_preco_de_combustivel --> definir_viagem

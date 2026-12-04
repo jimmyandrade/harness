@@ -3,11 +3,12 @@ name: registrar-evidencia-visual
 description: Registra o que a pessoa passa a ver quando um trabalho termina, no pull request e no card. Usada quando a entrega muda a tela, no Storybook, no ambiente local, na pré-produção ou na produção, mesmo sem dizer print. NÃO serve para mudança sem percepção visual, para medir performance, para ler texto de imagem nem para mandar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.16.1"
+  version: "0.16.2"
   models:
     - evidencia-visual-do-pr
   related:
     - criar-pull-request
+    - anexar-arquivo
 ---
 
 # Registrar evidência visual
@@ -150,7 +151,7 @@ Peça esse sim assim que o conjunto fica pronto, antes de abrir o pull request, 
 Depois do sim, suba as imagens pelo caminho que gasta menos, e só desça um degrau quando o de cima falhou de verdade:
 1. A linha de comando ou a API do destino, tentando o envio em vez de presumir que não existe.
 2. O conector do destino.
-3. O navegador logado, com o envio de arquivo do editor da descrição. Ele gasta mais tokens, então é o último recurso.
+3. O navegador logado, por `anexar-arquivo`. Ele gasta mais tokens, então é o último recurso.
 Subir a imagem é trabalho seu em qualquer degrau, nunca pendência nem pergunta para a pessoa, e a resposta diz qual caminho funcionou.
 No navegador, veja qual está logado, o do aplicativo ou o da pessoa, antes de dizer que falta um.
 Só quando nenhum degrau funcionou o pull request fica em rascunho, e a mesma resposta diz que a imagem falta e o que impediu.
