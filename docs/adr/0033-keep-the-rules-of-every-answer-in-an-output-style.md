@@ -18,7 +18,7 @@ Claude Code has output styles for this: a style goes into every request of the s
 
 The rules of every answer to the person live in the `responder-a-pessoa` output style of the core plugin, at `output-styles/responder-a-pessoa.md`, with `keep-coding-instructions: true` so the coding instructions of Claude Code stay. The `responder-a-pessoa` skill is removed.
 
-A project picks the style with `"outputStyle": "responder-a-pessoa"` in its `.claude/settings.json`. The core does not force it with `force-for-plugin`, so a person can still choose another style.
+A project picks the style with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`. Claude Code names an output style that comes from a plugin `<plugin>:<name>`, so the bare name does not load it. The core does not force it with `force-for-plugin`, so a person can still choose another style.
 
 The Notion sync appends the body of each output style of the core to the project instructions page, after the instructions and before the parameters, so the agent in Notion follows the same text. The file in `output-styles/` is the only source.
 
