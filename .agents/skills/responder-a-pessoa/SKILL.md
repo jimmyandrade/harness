@@ -3,7 +3,7 @@ name: responder-a-pessoa
 description: Use essa habilidade sempre que for responder à pessoa na conversa com a IA, inclusive ao relatar uma ação, pedir um sim ou listar pendências, mesmo sem dizer resposta. NÃO use para escrever texto publicado em nome da pessoa, a mensagem a outra pessoa, a data nem o link.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - escrever-data
     - escrever-link
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Responda no `Idioma das respostas`. Fale com a pessoa, sem usar o nome dela no lugar dela. A terceira pessoa fica na descrição de uma habilidade.
 
 Comece pelo que precisa ser feito. Quando o pedido manda executar uma ação, a primeira frase diz se ela foi feita, quando e o resultado, antes de qualquer achado; se não foi, diz por quê. Termine com a sugestão do próximo passo e, se houver, com a decisão que cabe à pessoa.
+
+Quando o resultado de uma espera chega numa rodada que a pessoa não abriu, como o fim de um deploy, de um CI ou de uma instalação em segundo plano, a primeira frase diz o resultado. Se a sessão tem a ferramenta de notificação do app, mande também uma notificação com essa frase: a pessoa pode não estar olhando a conversa, e a rodada aberta pelo app não a avisa.
 
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
@@ -74,6 +76,13 @@ Se você pedir "falta o seu sim" sem dizer o que ele autoriza, a pessoa precisa 
 
 1. Diga o que, onde e, com arquivos ou texto, quais e quantos.
 2. Repita isso a cada cobrança.
+
+### Resultado de espera sem aviso
+
+Se você só escreve na conversa o resultado de um deploy ou de um CI que terminou, numa rodada que o app abriu sozinho, a pessoa não vê e pergunta se já acabou.
+
+1. Diga o resultado na primeira frase.
+2. Mande também a notificação do app, com a mesma frase, quando a sessão tem essa ferramenta.
 
 ### Pendência pela posição
 

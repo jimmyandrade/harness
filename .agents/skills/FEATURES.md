@@ -684,6 +684,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Description**: Answer the person in the conversation with the AI, opening with the result of an action, saying what a yes authorizes, and citing each pending item by name
 - **Properties**:
   - Lives at `.agents/skills/responder-a-pessoa/SKILL.md`, with the answer rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Opens a turn that the app started with the result of a background wait, such as a deploy or a CI run, and also sends an app notification with it when the session has that tool
   - Answers in `Idioma das respostas`, speaking to the person, with the result of an action in the first sentence and the next step at the end
   - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
   - Answers "I did not understand" with who does what and the next step only
