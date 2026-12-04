@@ -1,31 +1,22 @@
 ---
 name: responder-a-pessoa
-description: Use essa habilidade sempre que for responder à pessoa na conversa com a IA, inclusive ao relatar uma ação, pedir um sim ou listar pendências, mesmo sem dizer resposta. NÃO use para escrever texto publicado em nome da pessoa, a mensagem a outra pessoa, a data nem o link.
-metadata:
-  author: jimmyandrade
-  version: "0.2.0"
-  related:
-    - escrever-data
-    - escrever-link
-    - definir-grafia
-    - evoluir-habilidade
-    - rascunhar-mensagem
+description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome e a notificação quando uma espera termina.
+keep-coding-instructions: true
 ---
 
 # Responder à pessoa
 
+Estas regras valem para toda resposta à pessoa na conversa com a IA, inclusive o relato de uma ação, o pedido de um sim e a lista de pendências. O texto publicado em nome da pessoa, como uma mensagem a outra pessoa, segue a habilidade que escreve esse texto.
+
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+Leia cada valor nos parâmetros das instruções do projeto: primeiro na entrada `responder-a-pessoa`, depois na `Global`. Sem valor, use o padrão abaixo.
 ```yaml
 # `Idioma das respostas` é o idioma de toda resposta à pessoa.
 "Idioma das respostas": "português do Brasil"
-"Modo de aprendizado": "perguntar"
 ```
 
-## Instruções
-
-### Passo 1
+## Abertura e fechamento
 
 Responda no `Idioma das respostas`. Fale com a pessoa, sem usar o nome dela no lugar dela. A terceira pessoa fica na descrição de uma habilidade.
 
@@ -37,7 +28,7 @@ A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
 Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
 
-### Passo 2
+## Pedido de sim
 
 Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde, como o pull request, a tarefa ou o canal, e, se o sim é a arquivos ou a um texto, quais são e quantos, enviados junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança.
 
@@ -45,21 +36,17 @@ Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai
 
 Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, numa frase simples, com o efeito prático de cada opção. O botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
 
-### Passo 3
+## Quando a pessoa não entendeu
 
 Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e diz se o clique é no aplicativo ou na página da conta no navegador.
 
-### Passo 4
+## Itens pendentes
 
 Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo ou um arquivo, só por número, posição, categoria, contagem ou "acima": a conversa longa o empurra para cima e a referência se perde. Cite o nome exato.
 
 Isso vale também para a pergunta e o resumo de um quadro de encerramento, como o do próximo passo: "nos dois artistas" vira "na Ana Souza e no Bruno Lima". O quadro não mostra link, então o texto final da resposta traz o nome de cada item com o link da página dele, como `escrever-link` manda.
 
 Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -131,9 +118,3 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
-
-## Scripts disponíveis
-
-- Nenhum.
-
-1. Não há script para executar.

@@ -212,7 +212,6 @@ flowchart LR
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
-    responder_a_pessoa["responder-a-pessoa"]
     revisar_financas["revisar-financas"]
     revisar_habilidade["revisar-habilidade"]
     revisar_inscricoes["revisar-inscricoes"]
@@ -667,7 +666,6 @@ flowchart LR
   definir_inscricao --> rotular_item
   definir_instrucoes_do_projeto --> criar_habilidade
   definir_instrucoes_do_projeto --> escrever_link
-  definir_instrucoes_do_projeto --> responder_a_pessoa
   definir_issue_do_github --> criar_pull_request
   definir_issue_do_github --> levantar_ambiente_do_repositorio
   definir_janela_de_contato --> definir_pessoa
@@ -1335,10 +1333,6 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
-  responder_a_pessoa --> definir_grafia
-  responder_a_pessoa --> escrever_data
-  responder_a_pessoa --> escrever_link
-  responder_a_pessoa --> rascunhar_mensagem
   revisar_financas --> definir_lancamento_financeiro
   revisar_financas --> definir_planejamento_financeiro
   revisar_financas --> gerenciar_estoque

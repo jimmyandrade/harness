@@ -17,7 +17,7 @@ import {
   type PageProperties,
   type StatusOptions,
 } from "./notion.ts"
-import { blankBase, gitNames, INSTRUCTIONS_FILE } from "./project.ts"
+import { blankBase, coreRoot, gitNames, INSTRUCTIONS_FILE } from "./project.ts"
 
 export type SkillPage = {
   name: string
@@ -248,8 +248,28 @@ export async function publish(
   return lines
 }
 
-/** The project instructions file as a page of the skills database (ADR 0008). */
-export function instructionsPage(text: string): SkillPage {
+/** The folder of the core plugin that holds its output styles (ADR 0033). */
+export const OUTPUT_STYLES_DIR = "output-styles"
+
+/** The body of each output style of the core, without its frontmatter, in name order. */
+export function outputStyleBodies(core: string): string[] {
+  const dir = join(core, OUTPUT_STYLES_DIR)
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter((file) => file.endsWith(".md"))
+    .sort()
+    .map((file) => {
+      const text = readFileSync(join(dir, file), "utf8")
+      return (frontmatterParts(text)?.body ?? text).replace(/^\s+/, "")
+    })
+}
+
+/**
+ * The project instructions file as a page of the skills database (ADR 0008).
+ * The output styles of the core follow the instructions, because the agent in Notion
+ * has no output style to load them from (ADR 0033).
+ */
+export function instructionsPage(text: string, outputStyles: string[] = []): SkillPage {
   const parts = frontmatterParts(text)
   const description = frontmatterField(text, "description", false)
   const version = frontmatterField(text, "version", true)
@@ -258,16 +278,22 @@ export function instructionsPage(text: string): SkillPage {
     throw new Error(`${INSTRUCTIONS_FILE} is missing metadata.version in its frontmatter`)
   }
   const yaml = parametersYaml(text)
+  const instructions = [parts.body, ...outputStyles].map((part) => part.replace(/\s+$/, "")).join("\n\n")
   const body = yaml
-    ? `${parts.body.replace(/\s+$/, "")}\n\n${PARAMETERS_HEADING}\n\n\`\`\`yaml\n${yaml}\`\`\`\n`
-    : parts.body
+    ? `${instructions}\n\n${PARAMETERS_HEADING}\n\n\`\`\`yaml\n${yaml}\`\`\`\n`
+    : `${instructions}\n`
   return { name: INSTRUCTIONS_FILE, description, version, body }
 }
 
-export async function publishInstructions(root: string, notion: PageWriter, mapping: SkillMapping): Promise<string> {
+export async function publishInstructions(
+  root: string,
+  notion: PageWriter,
+  mapping: SkillMapping,
+  core: string = coreRoot(),
+): Promise<string> {
   const path = join(root, INSTRUCTIONS_FILE)
   if (!existsSync(path)) return `skip ${INSTRUCTIONS_FILE}: missing`
-  const page = instructionsPage(readFileSync(path, "utf8"))
+  const page = instructionsPage(readFileSync(path, "utf8"), outputStyleBodies(core))
   const existing = await notion.findPage(mapping, page.name)
   if (existing === null) {
     const created = await notion.createPage(page, mapping)
