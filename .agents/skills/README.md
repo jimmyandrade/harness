@@ -161,6 +161,7 @@ flowchart LR
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
+    levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     limpar_copias_de_trabalho["limpar-copias-de-trabalho"]
@@ -531,6 +532,7 @@ flowchart LR
   definir_artigo_da_base_de_conhecimento --> definir_politica
   definir_artigo_da_base_de_conhecimento --> definir_tarefa
   definir_artigo_da_base_de_conhecimento --> formalizar_decisao
+  definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
   definir_artista --> definir_empresa
   definir_artista --> definir_perfil_social
   definir_artista --> definir_pessoa
@@ -998,6 +1000,7 @@ flowchart LR
   investigar_problema --> definir_post_mortem
   investigar_problema --> definir_tarefa
   investigar_problema --> enviar_email
+  investigar_problema --> levantar_fatos_na_fonte
   investigar_problema --> procurar_tarefa
   investigar_problema --> redigir_com_tom_de_voz
   investigar_problema --> usar_whatsapp_web
@@ -1052,6 +1055,8 @@ flowchart LR
   levantar_contexto_do_pull_request --> levantar_ambiente_do_repositorio
   levantar_contexto_do_pull_request --> mesclar_pull_request
   levantar_contexto_do_pull_request --> rotular_item
+  levantar_fatos_na_fonte --> definir_artigo_da_base_de_conhecimento
+  levantar_fatos_na_fonte --> investigar_problema
   levantar_gravacoes_de_reunioes --> definir_registro_de_reuniao
   levantar_gravacoes_de_reunioes --> procurar_agenda
   levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao

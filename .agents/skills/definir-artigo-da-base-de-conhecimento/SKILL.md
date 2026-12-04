@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.7"
+  version: "0.10.0"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -13,6 +13,7 @@ metadata:
     - definir-politica
     - evoluir-habilidade
     - formalizar-decisao
+    - levantar-fatos-na-fonte
 ---
 
 # Definir artigo da base de conhecimento
@@ -100,19 +101,11 @@ Quando a dúvida nasce de um caso visual ou de comportamento, como uma tela, um 
 Abra o desenho no Figma, abra a tela ou o Storybook do pull request na versão dele, leia o código do pull request e meça o que a pessoa viu, como as cores calculadas no navegador.
 Legende cada quadro do desenho pela estrutura, a linha, a coluna e o estado dele, e não pela aparência: um quadro que parece outro desenho pode ser o hover de um que já está na página.
 O artigo diz a causa confirmada e usa o caso conferido como exemplo, não só o que a conversa contou.
-Só deixe "a verificar" o que depende de uma decisão de outra pessoa ou de um acesso que a sessão não tem, e diga qual dos dois.
-Nunca deixe "a verificar" o que as ferramentas da sessão conseguem conferir.
-Antes de listar o que falta para o artigo, ou de perguntar se pode abrir a ferramenta, abra a ferramenta e leia o que ela mostra, como o histórico de versões, a configuração e as telas dos passos.
-Abrir para ler não pede licença: tente o conector, a linha de comando e cada navegador disponível, o do aplicativo e o da pessoa por extensão.
-Só diga que falta acesso depois de tentar, e conte o que cada caminho devolveu.
-Numa tela de login, peça à pessoa que entre na própria janela e retome.
-Quando o artigo explica um fluxo ou um processo, confira nas fontes o endereço da ferramenta, quem tem acesso e como ele é controlado, o estado atual da migração ou da regra e as perguntas que a conversa deixou em aberto.
-As fontes são o código e a configuração de implantação, as tarefas, as páginas de documentação e a conversa do time, nessa ordem.
-Uma página de plano pode estar desatualizada: quando ela e a produção divergem, o artigo diz o que a produção mostra e a data da página.
-Antes de testar um endereço interno direto, procure nas fontes o endereço e quem o confirmou, inclusive as mensagens de quem mantém o serviço, e só teste o que elas não respondem.
-Uma chamada que o ambiente bloqueou não prova falta de acesso, nem que a rede exige VPN, porque ela nem chegou ao destino: não se repete nem se contorna.
-Diga à pessoa o motivo provável do bloqueio, a requisição exata que pede liberada, uma só, de leitura e sem listar dados, e que a exigência de rede é inferência, ou peça a confirmação de quem sabe.
+Antes de escrever, siga `levantar-fatos-na-fonte` para o caso, a ferramenta e, quando o artigo explica um fluxo ou um processo, o endereço, o acesso, o estado atual e as perguntas em aberto.
+Só deixe "a verificar" o que depende de uma pessoa ou de um acesso que a sessão não tem, e diga qual dos dois.
 Antes de publicar, leia de novo o estado atual da fonte, como o último commit do pull request, porque ela pode ter mudado enquanto você escrevia.
+Antes de reescrever uma página do Confluence, leia os comentários abertos dela: tirar o trecho comentado deixa o comentário sem âncora, invisível na página.
+Responda ou resolva o comentário antes, ou mantenha o trecho reescrito no lugar.
 No Confluence, ignore a conferência de modelo abaixo: o espaço não tem lista de modelos.
 Confira se uma página é modelo do banco pela lista de modelos do data source, que a API do Notion devolve.
 O texto de exemplo das seções no corpo não prova que é modelo, porque alguém pode criar uma página a partir de um modelo e não mudar nada.
@@ -233,22 +226,13 @@ Se você escrever o artigo só com o que a conversa contou, a causa fica como su
 3. Ilustre com os prints do desenho e de cada estado, lado a lado.
 4. Deixe "a verificar" só o que depende de outra pessoa ou de um acesso que a sessão não tem.
 
-### Fluxo explicado com "a verificar"
+### Comentário que some na reescrita
 
-Se você escrever o artigo de um fluxo e deixar "a verificar" o endereço, o acesso, o estado da migração ou as perguntas em aberto, a pessoa precisa pedir de novo uma investigação que as fontes respondiam.
+Se você reescrever a página e tirar o trecho em que alguém comentou, o comentário continua aberto mas sem âncora, e a pessoa não o vê nem acha o link dele.
 
-1. Leia o código, a configuração de implantação, as tarefas, a documentação e a conversa do time.
-2. Quando uma página de plano diverge da produção, escreva o que a produção mostra e a data da página.
-3. Procure o endereço e a confirmação nas fontes antes de testar um host interno. Se o ambiente bloquear a chamada, não a repita nem a contorne: diga o motivo provável, a requisição exata de leitura que pede liberada e que o bloqueio não prova VPN.
-4. Deixe "a verificar" só o que depende de outra pessoa, dita pelo nome.
-
-### Faltas listadas sem abrir a ferramenta
-
-Se você disser que falta o que a ferramenta mostra, ou perguntar se pode abri-la, sem ter aberto, a pessoa recebe uma lista de pendências que uma tentativa resolveria.
-
-1. Abra a ferramenta e leia o histórico, a configuração e as telas dos passos.
-2. Liste como faltante só o que depende de uma pessoa ou de um acesso que a tentativa não deu.
-3. Diga o que cada caminho devolveu.
+1. Leia os comentários abertos antes de reescrever.
+2. Responda ou resolva o comentário antes de tirar o trecho, ou mantenha o trecho reescrito no lugar.
+3. Na resposta, traga de cada um o autor, o texto inteiro e o link da página com `?focusedCommentId=` e o id.
 
 ### Artigo repetido
 
