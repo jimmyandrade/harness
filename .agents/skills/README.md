@@ -159,6 +159,7 @@ flowchart LR
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    ler_perfil_social["ler-perfil-social"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -300,7 +301,7 @@ flowchart LR
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
   analisar_perfil_social --> definir_perfil_social
-  analisar_perfil_social --> reconhecer_imagem
+  analisar_perfil_social --> ler_perfil_social
   analisar_regulamento_da_oportunidade --> acompanhar_edital
   analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
   analisar_regulamento_da_oportunidade --> anexar_arquivo_no_notion
@@ -1043,6 +1044,9 @@ flowchart LR
   ler_pagamentos_da_plataforma --> definir_viagem
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
+  ler_perfil_social --> analisar_perfil_social
+  ler_perfil_social --> definir_perfil_social
+  ler_perfil_social --> reconhecer_imagem
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo

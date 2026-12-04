@@ -98,11 +98,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/analisar-perfil-social/SKILL.md`
   - Reads the brand positioning from the project instructions, and when it is missing asks once where it is and stops without scoring
-  - Opens the whole profile: bio, bio link, grid, highlights, pinned posts, and the configured number of recent posts, with captions and comments
-  - When the channel opens the profile with a login notice, stops before reading, asks the person to sign in through the browser, says what the login unlocks, and without it lists what was left out; never types the person's password
-  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
-  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
-  - Lists a highlight whose frames open empty or black as not read, does not infer its content from its title, offers to read it in the person's own browser, and says when opening a highlight may show the logged-in account as a viewer
+  - Reads the profile through ler-perfil-social, which returns the evidence with a date for each item and the limits of the reading, and writes those limits in the analysis
   - Chooses the sections of the perfil-social output model by profile type, and leaves out the product fit and approach sections for a brand, fair, or event
   - Cites the post or highlight and its date for each signal, and writes an ambiguous item as a hypothesis with the possible readings, never as the intent of the person
   - Scores aesthetics and values and discourse separately, lists up to 5 green and 5 red signals, a one-sentence summary, and a next step that names the axis that weighed
@@ -112,8 +108,9 @@ How these skills relate is in `README.md`, in this folder.
   - Registers a profile that has no page with definir-perfil-social before publishing, and, when the page already has an analysis, follows a parameter: ask, merge, replace, never replace, or automatic
   - When merging, writes one analysis with the new date, keeps the post and date of each signal, follows the reading that covered more of the profile when the scores differ, and records the earlier scores with their date
   - Checks that the handle opens before reading, looks for the official profile cited on the opportunity page when the list only has an alias, says when the profile is the venue and not the fair, and reads with the browser account that is already signed in without asking for a login
-  - Does not complete a name it could not read in a capture, and reads a scanned document as images instead of counting it as read
-  - Opens the whole bio past the "more" cut before saving it, counts a list before writing a number, and writes only the dates it read, or the month or age the platform shows
+  - Does not complete a name it could not read in a capture
+  - Concludes the analysis without reading the decision, verdict, curation note, or earlier analysis of the profile, fair, or opportunity, and only afterwards fills a separate comparison with the decision, without changing a score to match it
+  - Counts a list before writing a number, and writes only the dates it read, or the month or age the platform shows
   - Returns the analysis without publishing, and says so, when the social profile list is not in the connected workspace
   - Says it did not analyze a private, blocked, or missing profile, and does not infer aesthetics or values from a name
   - Does not register the profile, measure metrics in depth, or write the approach message
@@ -463,6 +460,25 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses the trip, taking the step to the agenda, the production workday, signing up, and choosing the participation
+
+### ler-perfil-social
+- **Stability**: experimental
+- **Description**: Read a social profile, such as an Instagram one, and return the evidence with the date of each item and the limits of the reading
+- **Properties**:
+  - Lives at `.agents/skills/ler-perfil-social/SKILL.md`, split from analisar-perfil-social, which calls it before it scores
+  - Reads only the profile, never a decision, curation note, or earlier analysis, and only reads: whoever called concludes
+  - Reads with the browser account that is already signed in, and when the channel opens behind a login notice stops, says what the login unlocks, and without it lists what was left out; never types the person's password
+  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
+  - Reads the whole bio past the "more" cut, the bio link, the grid, the highlights, the pinned posts, and the configured number of recent posts, with captions and comments
+  - Opens a sample of the highlights and decides from it whether to read the rest, lists a highlight whose frames open empty or black as not read, never infers its content from its title, and says when opening a highlight may show the logged-in account as a viewer
+  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
+  - Reads a scanned document as images instead of counting it as read
+  - Returns the limits of the reading: how many highlights and posts it opened, how many it only saw as thumbnails, the total of the profile, what each parameter did, and which account read
+  - Says it did not read a private, blocked, or missing profile, and does not infer anything from a name
+  - Does not score the profile, register it, or publish
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses scoring, registering, and publishing
 
 ### revisar-inscricoes
 - **Stability**: experimental

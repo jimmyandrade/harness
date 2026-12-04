@@ -4,10 +4,10 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.6"
+  version: "0.11.0"
   related:
+    - ler-perfil-social
     - definir-perfil-social
-    - reconhecer-imagem
     - evoluir-habilidade
   models:
     - perfil-social
@@ -21,22 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
-# `Posts recentes a olhar` é quantos posts a habilidade lê além da bio, dos destaques e dos fixados.
-"Posts recentes a olhar": 12
-# `Leitura do feed inteiro` é `sempre`, `nunca` ou `automático`. `sempre` varre o grid do primeiro ao último post, miniatura por miniatura. `nunca` fica nos `Posts recentes a olhar`. `automático` varre quando o que já foi lido não basta para a conclusão.
-"Leitura do feed inteiro": "automático"
-# `Limite de posts por varredura` é quantos posts o modo `automático` varre no grid e nos reposts antes de parar. Perfil com mais posts que o limite é varrido até ele, do mais recente para trás, e a análise diz o quanto cobriu. `0` não põe limite. `sempre` ignora o limite.
-"Limite de posts por varredura": 150
-# `Leitura dos reposts` é `sempre`, `nunca` ou `automático`, com o mesmo sentido, para a aba de reposts.
-"Leitura dos reposts": "automático"
-# `Abertura dos posts` é `todos`, `nenhum`, `automático em conjunto` ou `automático um por um`. `todos` abre cada post lido, com a legenda e os comentários. `nenhum` lê só a miniatura e o texto alternativo. `automático em conjunto` decide uma vez, pelo conjunto, entre abrir todos ou nenhum. `automático um por um` decide a cada post.
-"Abertura dos posts": "automático um por um"
-# `Quadros por destaque` é quantos quadros a habilidade lê em cada destaque, do primeiro em diante. `0` lê todos.
-"Quadros por destaque": 3
-# `Amostra de destaques` é quantos destaques a habilidade abre primeiro, para decidir se lê os outros. Vale em todos os modos em que ela abre destaques.
-"Amostra de destaques": 3
-# `Destaques com a conta logada` é `perguntar`, `sempre`, `automático` ou `nunca`. Abrir um destaque com a conta logada pode mostrar essa conta como quem viu, para a pessoa dona do perfil. `perguntar` diz isso uma vez por análise, com o nome da conta e o número de destaques, e espera o sim. Com o sim, segue como `automático`. `sempre` abre todos sem perguntar. `automático` abre sem perguntar a amostra e decide pelos demais. `nunca` não abre.
-"Destaques com a conta logada": "perguntar"
 # `Publicar a análise no perfil social` é `sim` ou `não`. `sim` grava a análise no `Destino da análise`. `não` só entrega a análise na resposta.
 "Publicar a análise no perfil social": "sim"
 # `Destino da análise` é onde a análise é gravada quando `Publicar a análise no perfil social` é `sim`. O padrão é o corpo da página do perfil, na lista de perfis sociais do mapeamento de dados do projeto. Um negócio que grava noutro lugar descreve o lugar aqui.
@@ -53,6 +37,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, procure antes de perguntar: busque no workspace a página de posicionamento da marca e os playbooks com critérios para perfis e oportunidades, e use o que achar, com o link. Pergunte só se não achar.
 
 Peça o canal e o perfil, se a pessoa não os trouxe, e o gatilho: por que esse perfil entrou na lista.
+
+Não leia, antes de concluir, a decisão da pessoa, o veredito, a nota de curadoria, a avaliação do regulamento nem uma análise anterior do perfil, da feira ou da oportunidade. A base de comparação é só o `Posicionamento da marca`, e o resto vem do perfil. Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
 
 Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial citado na página da oportunidade e, sem achá-lo, pergunte. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
 
@@ -72,41 +58,9 @@ Leia o modelo de saída `perfil-social` quando for gerar a saída.
 
 ### Passo 3
 
-Abra o perfil. Se o navegador da pessoa já abre o perfil logado, siga sem pedir login nem credencial e diga com qual conta leu. Se o canal abrir com um aviso de login, pare antes de ler e peça à pessoa que entre na conta. Diga o que o login libera, como os destaques, as legendas, os comentários e os posts além dos primeiros, e espere a resposta. Siga só depois que ela entrar ou disser que não quer entrar.
+Leia o perfil com `ler-perfil-social`, passando o canal, o perfil e o tipo do Passo 2. Ela devolve a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Escreva esses limites em `Limites da análise`, sem tirar nenhum.
 
-Com a ferramenta de credencial do gerenciador de senhas na sessão, ofereça o login por ela e espere o sim da pessoa. A pessoa aprova o item no próprio gerenciador, o valor entra direto na página e você nunca o vê, nem o código de verificação. Sem essa ferramenta, a pessoa entra pelo navegador. Nunca peça nem digite a senha da pessoa.
-
-Leia o perfil inteiro, não só o último post: a bio inteira, também o trecho depois do "mais", e o link da bio, o grid, os destaques, os posts fixados e os `Posts recentes a olhar`, com legendas e comentários. Destaque e post fixado contam como identidade do perfil, porque ficam ali mesmo depois de anos.
-
-Conte os destaques do perfil. Antes de abrir, siga `Destaques com a conta logada`: com `perguntar`, a pergunta sai antes da leitura e nenhum destaque fica sem ser aberto ou perguntado. Perfil sem destaques que cita o perfil do local abre os destaques desse perfil. Com `nunca`, ou com a pessoa dizendo não, nenhum destaque abre e todos ficam em `Limites da análise`, sem dedução pelo título.
-
-Abra a `Amostra de destaques`: o mais recente, o mais antigo e os do meio, e leia os `Quadros por destaque` de cada um. O título do destaque não diz o conteúdo, e o destaque fica no perfil por anos.
-
-Decida pela amostra se lê os demais. Leia todos quando a amostra mostra conteúdo que não se resume à divulgação do evento, como discurso, posicionamento, identidade ou um tema que pesa na marca, ou quando os destaques da amostra diferem entre si. Pare quando a amostra repete o mesmo formato, como o cartaz de cada edição. Com `sempre`, leia todos.
-
-Diga em `Limites da análise` quantos destaques o perfil tem, quantos abriu, quantos quadros leu de cada um e quais abriram pretos.
-
-O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`. O destaque não substitui o post, nem o post o destaque: os dois entram.
-
-No modo `automático`, a leitura é suficiente quando cada nota e cada sinal do veredito cita um post ou um destaque com data. Ela não basta quando o que você viu aponta para um tema que pesa na marca, como política, religião ou discurso, e ficou ambíguo, ou quando a miniatura traz texto na imagem, bandeira, slogan ou um post sem legenda que a plataforma descreve como imagem de texto.
-
-Um tema que só aparece dentro de uma imagem não aparece na legenda. Antes do veredito, releia o que reuniu. Se não basta, amplie o que o parâmetro deixar automático: varra o feed, leia os reposts ou abra os posts que faltam.
-
-Com `Abertura dos posts` em `automático um por um`, abra o post que a miniatura ou a legenda mostrar que pesa. Em `automático em conjunto`, decida pelo conjunto: abra todos se a leitura não basta, nenhum se basta.
-
-Post que não carregou é aberto de novo, e o que continua sem abrir fica listado com a data em `Limites da análise`.
-
-Em `Limites da análise`, diga o que cada parâmetro fez e, no modo automático, o que decidiu e por quê. Conte os posts abertos, os que só viu na miniatura e o total do perfil, diga se leu os reposts e quanto varreu do total quando o limite parou a leitura. Não escreva que um tema não aparece no perfil quando o alcance foi `nunca`, `nenhum` ou uma amostra pequena do total, nem que leu um post que só viu na grade.
-
-Post só de imagem ou documento escaneado pode não devolver texto pelo leitor de página. Leia o texto pela página aberta, pela captura ou pelas páginas como imagem, e não conte como lido o que não devolveu nada.
-
-Em cada post, leia o rótulo da plataforma, como "Conteúdo de IA", e os contadores de curtidas, comentários e compartilhamentos. Confira o que cada número é antes de usá-lo.
-
-Sem o login, leia só o que está visível e liste em `Limites da análise` o que ficou de fora.
-
-Quadro de destaque que abre vazio ou preto não foi lido. Não deduza o conteúdo pelo título do destaque: liste-o em `Limites da análise` e ofereça ler no navegador da própria pessoa. Diga na resposta quais destaques abriu e com qual conta.
-
-Perfil privado, bloqueado ou fora do ar: diga que não analisou e por quê, e pergunte se a pessoa quer trazer capturas. Não deduza estética nem valores do nome. Capturas trazidas pela pessoa seguem `reconhecer-imagem`.
+Perfil privado, bloqueado ou fora do ar: diga que não analisou e por quê, e não deduza estética nem valores do nome.
 
 ### Passo 4
 
@@ -124,6 +78,8 @@ Escreva o veredito. A nota de estética e a nota de valores e discurso ficam sep
 
 Diga em `Limites da análise` o que o perfil não mostra. Numa feira ou num evento, o perfil não mostra como é a presença no local: a leitura é da apresentação digital.
 
+Só depois do veredito, leia a decisão registrada da pessoa, se houver, e preencha `Comparação com a decisão` do modelo. Não mude uma nota para coincidir com a decisão.
+
 ### Passo 6
 
 Entregue a análise no modelo. Com mais de uma análise na conversa, feche com os `Padrões` do modelo.
@@ -136,7 +92,7 @@ Depois de gravar, abra a página e confira que o texto está lá. A resposta abr
 
 Com `sim`, publique sempre, também quando a execução é um teste da skill ou da análise. Quem não quer a publicação define `não` ou diz antes de rodar. Não decida por conta própria deixar de publicar.
 
-Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de ler a análise anterior inteira.
+Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de concluir a sua e de ler a análise anterior inteira.
 
 Com `mesclar`, grave uma análise só, com a data nova no título. Cada sinal mantém o post ou o destaque e a data de onde veio, seja da análise anterior ou da nova. Um sinal da anterior só sai quando a evidência nova o contradiz, e a análise diz o que mudou.
 
@@ -152,46 +108,12 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Análise começada sem o login
-
-Se você ler o perfil que abriu com aviso de login sem pedir o login antes, a análise sai sem os destaques, as legendas e os comentários, e a pessoa só descobre depois.
-
-1. Pare antes de ler e peça à pessoa que entre na conta, pelo gerenciador de senhas ou pelo navegador.
-2. Diga o que o login libera.
-3. Sem o login, liste em `Limites da análise` o que ficou de fora.
-
-### Destaque lido pelo título
-
-Se você descrever o conteúdo de um destaque pelo nome dele ou pela edição que ele arquiva, a análise afirma o que não viu.
-
-1. Conte os destaques e abra a `Amostra de destaques`, em qualquer modo, depois de seguir `Destaques com a conta logada`.
-2. Decida pela amostra se lê os demais.
-3. Confira se os quadros abriram. Quadro vazio ou preto não foi lido.
-4. Liste o destaque em `Limites da análise`, com os quadros lidos.
-5. Ofereça ler no navegador da própria pessoa.
-
 ### Nota única
 
 Se você der uma nota só, a estética alta esconde um discurso que destoa da marca, ou o contrário.
 
 1. Dê a nota de estética e a de valores e discurso separadas.
 2. Diga no próximo passo qual eixo pesou.
-
-### Só o último post
-
-Se você ler só os posts mais recentes, o destaque e o post fixado, que ficam anos no perfil, passam sem leitura.
-
-1. Abra a bio, os destaques e os fixados antes dos posts.
-2. Cite a data de cada sinal.
-
-### Amostra pequena tomada como o perfil inteiro
-
-Se você ler os destaques e alguns posts, e concluir que o perfil não tem um tema, o conteúdo que fica nas imagens, nos reposts e nos posts que você não abriu passa sem leitura.
-
-1. Confira `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. No modo automático, releia o que reuniu e amplie quando não basta.
-2. Tente de novo o que não carregou e liste o que continuar fechado.
-3. Diga em `Limites da análise` o que cada parâmetro fez, quantos posts abriu, quantos só viu na miniatura e o total do perfil.
-4. Com alcance `nunca` ou `nenhum`, não afirme que um tema não aparece.
 
 ### Conclusão sem evidência
 
@@ -231,11 +153,19 @@ Se você publicar a análise na página da pessoa ou da empresa do perfil, ela m
 2. Deixe a página da pessoa e a da empresa como estão.
 3. Dê o link da página do perfil na resposta.
 
+### Análise inclinada pela decisão
+
+Se você ler a decisão, a nota de curadoria ou a análise anterior antes de concluir, a nota segue o que a pessoa já pensa, e ela não tem como conferir a própria percepção.
+
+1. Conclua com o posicionamento da marca e o perfil, sem ler a decisão.
+2. Só depois, preencha `Comparação com a decisão`.
+3. Não ajuste uma nota para coincidir.
+
 ### Análise anterior coberta pela nova
 
 Se você grava a análise nova sem ler a que a página já tinha, uma leitura rasa pode cobrir uma funda, ou as duas ficam com notas que se contradizem sem explicação.
 
-1. Leia a análise anterior inteira e siga `Quando já existe análise publicada`.
+1. Depois de concluir a sua, leia a análise anterior inteira e siga `Quando já existe análise publicada`.
 2. Só substitua com `substituir`. Com `nunca substituir`, a anterior não muda.
 
 ## Exemplos de entrada e saída
@@ -250,8 +180,6 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 
 - O perfil é de pessoa: use todas as seções do modelo.
 - O perfil é de feira, evento ou marca: omita o encaixe com o produto e a aproximação.
-- O canal não é o Instagram: leia o equivalente de bio, destaques, fixados e posts recentes, e diga o que o canal não oferece.
-- O canal abre com aviso de login: peça à pessoa que entre na conta antes de ler, e ofereça o gerenciador de senhas quando a sessão tem a ferramenta. Se ela não quiser, siga com o que está visível e diga o que ficou de fora.
 - Mais de um perfil da mesma feira ou pessoa: analise cada um e junte no veredito.
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
@@ -259,10 +187,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 
 ## Pegadinhas
 
-- O aviso de login parece só uma janela a fechar. O grid inicial ainda carrega por baixo, mas os destaques, as legendas e os comentários não abrem sem a conta.
-- A ferramenta de credencial do gerenciador de senhas parece valer em qualquer navegador da sessão. Ela age só no navegador da própria pessoa, não no embutido no aplicativo, e pode estar sem conexão com o gerenciador. Sem ela, a pessoa entra pela aba.
 - A página da pessoa ou da empresa parece o lugar natural da análise. A estética e o público mudam de um canal para outro, então a análise fica na página do perfil de cada canal.
-- O destaque aberto parece lido. No navegador embutido no aplicativo os quadros podem abrir pretos, e o título do destaque não diz o que há nele.
 - A estética do feed parece a estética do evento. O perfil mostra a apresentação digital, não a presença no local.
 - Um número de seguidores alto parece bom sinal. A qualidade da conversa nos comentários pesa mais.
 - Um perfil sem post recente parece abandonado. Pode ser um perfil que publica só perto da edição, e a frequência é um sinal, não um veredito.
