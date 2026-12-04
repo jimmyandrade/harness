@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.5"
+  version: "0.9.6"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -106,6 +106,10 @@ Antes de listar o que falta para o artigo, ou de perguntar se pode abrir a ferra
 Abrir para ler não pede licença: tente o conector, a linha de comando e cada navegador disponível, o do aplicativo e o da pessoa por extensão.
 Só diga que falta acesso depois de tentar, e conte o que cada caminho devolveu.
 Numa tela de login, peça à pessoa que entre na própria janela e retome.
+Quando o artigo explica um fluxo ou um processo, confira nas fontes o endereço da ferramenta, quem tem acesso e como ele é controlado, o estado atual da migração ou da regra e as perguntas que a conversa deixou em aberto.
+As fontes são o código e a configuração de implantação, as tarefas, as páginas de documentação e a conversa do time, nessa ordem.
+Uma página de plano pode estar desatualizada: quando ela e a produção divergem, o artigo diz o que a produção mostra e a data da página.
+Uma chamada que o ambiente bloqueou não prova falta de acesso e não se repete nem se contorna: diga à pessoa o que foi bloqueado e peça a liberação ou a confirmação de quem sabe.
 Antes de publicar, leia de novo o estado atual da fonte, como o último commit do pull request, porque ela pode ter mudado enquanto você escrevia.
 No Confluence, ignore a conferência de modelo abaixo: o espaço não tem lista de modelos.
 Confira se uma página é modelo do banco pela lista de modelos do data source, que a API do Notion devolve.
@@ -226,6 +230,15 @@ Se você escrever o artigo só com o que a conversa contou, a causa fica como su
 2. Meça o que a pessoa viu e ponha a causa confirmada no artigo.
 3. Ilustre com os prints do desenho e de cada estado, lado a lado.
 4. Deixe "a verificar" só o que depende de outra pessoa ou de um acesso que a sessão não tem.
+
+### Fluxo explicado com "a verificar"
+
+Se você escrever o artigo de um fluxo e deixar "a verificar" o endereço, o acesso, o estado da migração ou as perguntas em aberto, a pessoa precisa pedir de novo uma investigação que as fontes respondiam.
+
+1. Leia o código, a configuração de implantação, as tarefas, a documentação e a conversa do time.
+2. Quando uma página de plano diverge da produção, escreva o que a produção mostra e a data da página.
+3. Se o ambiente bloquear uma chamada, não a repita nem a contorne: diga o que foi bloqueado e peça a liberação.
+4. Deixe "a verificar" só o que depende de outra pessoa, dita pelo nome.
 
 ### Faltas listadas sem abrir a ferramenta
 
