@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -131,6 +131,10 @@ Toda data no rascunho vai no `Formato da data na mensagem`. Calcule o dia da sem
 Antes de enviar, tire um print do campo e confira o texto, a lista e a mensagem citada. Se a formatação sair diferente do aprovado, limpe o campo e digite de novo.
 Imagem e arquivo seguem `anexar-arquivo-no-whatsapp`, depois do sim: a imagem nunca vai pela Nova figurinha.
 Depois de enviar, leia a conversa de novo, confira se a mensagem aparece e diga o horário.
+
+Na mesma rodada do envio, antes de responder à pessoa, confira cada item e diga o resultado de cada um:
+- [ ] os rótulos de cada conversa em que enviou, lidos de volta na lista, como o Passo 4 manda;
+- [ ] o registro da troca no assunto, como o Passo 4 manda.
 Compare o que saiu com o que você mostrou. Cada diferença que a pessoa fez antes de enviar vira termo por `definir-vocabulario`. Se não souber se a diferença é regra ou escolha do momento, pergunte.
 
 O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu não entra.
@@ -141,7 +145,7 @@ Para corrigir uma mensagem já enviada, edite-a e marque a palavra corrigida com
 
 Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, siga `acompanhar-resposta-no-whatsapp`. A pergunta que pede o sim do Passo 3 já diz que a resposta vai ser acompanhada, com a frequência e até quando.
 
-Depois do envio, atualize os rótulos de cada conversa em que enviou, e rotule a do e-mail do comprovante. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram.
+Depois do envio, atualize os rótulos de cada conversa em que enviou, inclusive o grupo, e rotule a do e-mail do comprovante, por `rotular-item`. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram, mesmo quando a conversa já tinha os certos.
 
 Depois de cada envio, e depois de cada resposta lida, registre a troca em comentário datado na discussão da página do assunto, seguindo `definir-negociacao`, na mesma rodada e sem perguntar. Nunca grave a conversa no corpo da página nem nas notas.
 
@@ -216,6 +220,14 @@ Se você escrever "ontem" ou "hoje" sem comparar com o dia da mensagem que respo
 1. Compare o dia e a hora da mensagem respondida com o relógio de agora.
 2. Responda à última mensagem do contato.
 3. Na dúvida sobre o dia, cite o conteúdo, sem dizer quando chegou.
+
+### Envio sem conferir os rótulos
+
+Se você enviar a mensagem aprovada e passar direto ao registro ou à resposta, a conversa fica sem o rótulo de estado ou de contexto, ou a pessoa não sabe quais ficaram, mesmo quando já estavam certos.
+
+1. Logo depois do envio, rotule cada conversa em que enviou, o grupo também, por `rotular-item`.
+2. Leia os rótulos de volta na lista e diga os que ficaram por conversa.
+3. O envio a um grupo sem retorno esperado leva só o de contexto e a etiqueta de triagem, e a resposta diz isso.
 
 ### E-mail do comprovante perguntado
 
