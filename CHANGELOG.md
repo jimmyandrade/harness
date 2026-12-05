@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.133.0](https://github.com/jimmyandrade/harness/compare/v1.132.1...v1.133.0) (2026-12-04)
+
+
+### Features
+
+* **acompanhar-resposta-no-whatsapp:** read every participant's messages in a group, not only the person cited ([#1827](https://github.com/jimmyandrade/harness/issues/1827)) ([238db88](https://github.com/jimmyandrade/harness/commit/238db8870678b823151b5f326c8d9a4622c31e73))
+* **definir-artigo-da-base-de-conhecimento:** name the tool in the question and keep one article per tool ([#1828](https://github.com/jimmyandrade/harness/issues/1828)) ([3c325de](https://github.com/jimmyandrade/harness/commit/3c325de9a3603c02c1353bf828bc264719861ee3))
+* **retomar-rascunho-pendente:** move pending-draft rules from the response style into a new skill ([#1824](https://github.com/jimmyandrade/harness/issues/1824)) ([b638c99](https://github.com/jimmyandrade/harness/commit/b638c9970954ca4c71475e92a3840fe93ef509ed))
+* **usar-gerenciador-de-senhas:** guide the person to the passkey dialog outside the page ([#1825](https://github.com/jimmyandrade/harness/issues/1825)) ([9efbf94](https://github.com/jimmyandrade/harness/commit/9efbf94c78d402f3025f82d9397b3f17772a6f7c))
+
 ## [1.132.1](https://github.com/jimmyandrade/harness/compare/v1.132.0...v1.132.1) (2026-12-04)
 
 
