@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -19,6 +19,7 @@ metadata:
     - dividir-mensagem
     - enviar-email
     - escrever-link
+    - escrever-mensagem-de-conversa
     - evoluir-habilidade
     - procurar-agenda
     - rascunhar-pedido-de-suporte
@@ -118,6 +119,7 @@ Depois de escrever o texto, siga `dividir-mensagem` para decidir como ele sai, e
 
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
 Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome de uma pessoa (`Quem se apresenta`) e a empresa. A empresa sozinha não apresenta ninguém, em especial quando o contato é uma pessoa com quem pode haver parceria, e não só cliente. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
+O texto a quem pode virar parceria, ou a quem a marca quer manter por perto, é escrito como `escrever-mensagem-de-conversa` manda.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 O comprovante de pagamento segue `Canal do comprovante`. O e-mail do comprovante é o que a organização já mandou para o pagamento, inclusive uma chave Pix em forma de e-mail: a mensagem diz para onde o comprovante vai, sem perguntar se o endereço serve. Pergunte só quando a conversa e o cadastro não trazem nenhum e-mail.
 O e-mail sai por `enviar-email`, com o arquivo anexado e o sim da pessoa, e o WhatsApp só avisa que foi por e-mail e pede a confirmação. Com `e-mail e WhatsApp`, o arquivo vai também na conversa, antes do aviso. Sem conversa de e-mail com a organização, mande o arquivo no WhatsApp e diga isso.

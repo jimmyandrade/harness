@@ -137,6 +137,7 @@ flowchart LR
     escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
     escrever_link["escrever-link"]
+    escrever_mensagem_de_conversa["escrever-mensagem-de-conversa"]
     escrever_teste["escrever-teste"]
     escrever_texto_da_revisao["escrever-texto-da-revisao"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -907,6 +908,10 @@ flowchart LR
   escrever_link --> enviar_mensagem_no_slack
   escrever_link --> publicar_resposta_de_revisao
   escrever_link --> publicar_revisao_de_codigo
+  escrever_mensagem_de_conversa --> comparar_mensagem_enviada
+  escrever_mensagem_de_conversa --> dividir_mensagem
+  escrever_mensagem_de_conversa --> rascunhar_mensagem
+  escrever_mensagem_de_conversa --> redigir_com_tom_de_voz
   escrever_teste --> criar_commit
   escrever_teste --> escrever_codigo
   escrever_teste --> levantar_ambiente_do_repositorio
@@ -1269,6 +1274,7 @@ flowchart LR
   rascunhar_mensagem --> enviar_email
   rascunhar_mensagem --> escrever_data
   rascunhar_mensagem --> escrever_link
+  rascunhar_mensagem --> escrever_mensagem_de_conversa
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
