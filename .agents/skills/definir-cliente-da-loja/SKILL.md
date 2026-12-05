@@ -1,15 +1,16 @@
 ---
 name: definir-cliente-da-loja
-description: Use essa habilidade sempre que for achar, criar ou atualizar o cliente de uma pessoa na loja do projeto, física ou virtual, inclusive de quem só demonstrou interesse e ainda não comprou, ou quando chegar o link de um cliente da loja, mesmo sem dizer cliente. NÃO use para cadastrar a pessoa na lista, venda, pedido, produto, tarefa de retorno nem consentimento de marketing.
+description: Use essa habilidade sempre que for achar, criar ou atualizar o cliente de uma pessoa na loja do projeto, física ou virtual, inclusive de quem só demonstrou interesse num produto, como um lead, e ainda não comprou, ou quando chegar o link de um cliente da loja, mesmo sem dizer cliente. NÃO use para cadastrar a pessoa na lista, venda, pedido, produto, tarefa de retorno nem consentimento de marketing.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.5.0"
   related:
     - definir-pessoa
     - definir-perfil-social
     - identificar-duplicata
     - definir-tarefa
+    - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
 
@@ -23,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Tipo de público de quem demonstrou interesse": ""
 # `Campo do cliente na loja` é o nome da propriedade da lista de pessoas que guarda o link do cliente na base de clientes da loja. Vazio, o link fica nas notas.
 "Campo do cliente na loja": ""
+# `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
+"Banco de interesses em produtos": ""
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -49,6 +52,12 @@ Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois d
 Grave o link do cliente em `Campo do cliente na loja`, ou nas notas da pessoa quando o parâmetro está vazio. Releia a página antes de dizer que gravou.
 O histórico das conversas fica nos comentários da página da pessoa, nunca na nota do cliente.
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
+
+Interesse num produto também vira uma linha em `Banco de interesses em produtos`, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra.
+
+A linha liga a pessoa, o produto e o tamanho pedido, mesmo quando nenhuma variante desse tamanho está prevista: é assim que a demanda por um tamanho ainda não planejado aparece. Com a variante já cadastrada, mesmo só prevista, ligue-a também.
+
+A linha liga o ponto de contato em que o interesse surgiu e, quando ele foi presencial, o local físico com o endereço. O que falta para atender, como a variante ainda não produzida, vai no comentário datado da pessoa e no da variante.
 
 ### Passo 5
 
@@ -82,6 +91,15 @@ Se você criar a página só com o nome, o telefone e o link, a pessoa fica sem 
 2. O WhatsApp que ela passou segue `definir-perfil-social`.
 3. Pergunte a cidade a quem usa a habilidade, na resposta do cadastro.
 
+### Interesse só no comentário
+
+Se você registrar o interesse num produto só em comentário, a lista de quem espera o produto fica vazia, e ninguém é avisado quando ele fica pronto.
+
+1. Procure a linha da mesma pessoa no mesmo produto em `Banco de interesses em produtos`.
+2. Sem linha, crie-a com a pessoa, o produto e a data.
+3. Ligue o tamanho, a variante que existir, o ponto de contato e o local físico.
+4. Ponha o que falta no comentário da pessoa e no da variante.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -98,7 +116,8 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 
 - O cliente existe e a pessoa não: cadastre a pessoa e grave o link. Não crie outro cliente.
 - A pessoa existe e o cliente não, e `Cadastro na loja` está em `sim`: crie o cliente e grave o link.
-- A pessoa não deixou telefone nem e-mail: não cadastre. Registre o interesse em comentário e diga o que falta.
+- A pessoa não deixou telefone nem e-mail: não crie o cliente na loja. Registre o interesse no banco e em comentário, e diga o que falta.
+- A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
 
