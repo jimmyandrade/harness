@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -50,7 +50,7 @@ Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <
 
 Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alguém do time mandou à mão, leia a conversa, com `conversar-no-whatsapp`, `definir-negociacao` ou o canal dela. Continue de onde ela parou, no mesmo fluxo, sem se apresentar de novo nem recomeçar o assunto.
 
-Leia também as mensagens nossas de hoje: a saudação do período sai uma vez por dia em cada conversa. Se uma mensagem nossa já saudou hoje, a seguinte começa direto, sem bom dia, boa tarde nem boa noite.
+Leia também as mensagens de hoje: a saudação do período sai uma vez por dia, quando a conversa recomeça. Com saudação nossa já enviada hoje, ou conversa em andamento, com troca de mensagens nos últimos minutos, a seguinte começa direto, sem bom dia, boa tarde nem boa noite, mesmo que a pessoa tenha saudado: responda ao que ela perguntou.
 
 ### Passo 3
 
@@ -72,7 +72,7 @@ Quem é cordial e formal recebe o mesmo tom, e o calor não se oferece a quem n�
 
 Isso vale também quando a pessoa tem perfil de tom: os termos do perfil, como "te", entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
 
-A saudação com que ela abre a conversa volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
+A saudação com que ela abre uma conversa que recomeça volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
 
 ### Passo 6
 
@@ -133,7 +133,7 @@ O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu n�
 
 ### Passo 10
 
-Abra com a frase de contexto e, se nenhuma mensagem nossa já saudou hoje, a saudação do período, lida no relógio. Fora do `Horário de trabalho`, peça desculpa pelo horário.
+Abra com a frase de contexto e, se nenhuma mensagem nossa já saudou hoje e a conversa não está em andamento, a saudação do período, lida no relógio. Fora do `Horário de trabalho`, peça desculpa pelo horário.
 
 Palavra de tempo relativo no texto, como "ontem", "hoje" e "agora há pouco", conta a partir do dia e da hora da mensagem que ele responde, comparados com o relógio de agora. Responda à última mensagem do contato, e não a uma anterior. Na dúvida sobre o dia, cite o conteúdo da mensagem, sem dizer quando ela chegou.
 
@@ -188,7 +188,7 @@ Se você chamar o contato pelo nome do perfil ou repetir a saudação que já sa
 
 1. Chame por nome só quem se apresentou ou consta no cadastro. O nome da conta não vale.
 2. Leia as mensagens nossas de hoje na conversa antes de abrir o texto.
-3. Com saudação já enviada hoje, comece direto pelo assunto.
+3. Com saudação já enviada hoje, ou com a conversa em andamento, comece direto pelo assunto.
 
 ### Comunicado no lugar de conversa
 
