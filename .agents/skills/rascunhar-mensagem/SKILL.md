@@ -3,12 +3,13 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.3"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
   related:
     - acompanhar-resposta-no-whatsapp
+    - acompanhar-veiculo
     - anexar-arquivo-no-whatsapp
     - conversar-no-whatsapp
     - definir-negociacao
@@ -20,6 +21,7 @@ metadata:
     - enviar-email
     - escrever-link
     - evoluir-habilidade
+    - procurar-antes-de-perguntar
     - procurar-agenda
     - rascunhar-pedido-de-suporte
     - retomar-rascunho-pendente
@@ -116,6 +118,7 @@ Depois de escrever o texto, siga `dividir-mensagem` para decidir como ele sai, e
 
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
 Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome e a empresa. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
+A saudação chama a pessoa pelo nome com que ela pede para ser chamada, e não pelo nome completo do pagamento ou do cadastro. Procure o apelido no título da página dela, no perfil social e na conversa antes de escrever. Achado, ele vale na saudação e no texto; sem fonte, escreva sem nome.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 O comprovante de pagamento segue `Canal do comprovante`. O e-mail do comprovante é o que a organização já mandou para o pagamento, inclusive uma chave Pix em forma de e-mail: a mensagem diz para onde o comprovante vai, sem perguntar se o endereço serve. Pergunte só quando a conversa e o cadastro não trazem nenhum e-mail.
 O e-mail sai por `enviar-email`, com o arquivo anexado e o sim da pessoa, e o WhatsApp só avisa que foi por e-mail e pede a confirmação. Com `e-mail e WhatsApp`, o arquivo vai também na conversa, antes do aviso. Sem conversa de e-mail com a organização, mande o arquivo no WhatsApp e diga isso.
@@ -259,9 +262,11 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 - "A mesma mensagem para cada uma" parece pedir um texto só. Quem já recusou não precisa ouvir nossa recusa: leia cada conversa e prepare antes o rascunho à parte.
 - O rascunho parece certo porque soa natural. Soar natural não é estar no vocabulário: a classificação mostra a palavra que a pessoa já recusou, como a forma que marca gênero.
 - O nome de quem atendeu parece óbvio. O nome que o cadastro ou a conversa antiga traz pode não ser o de quem falou na visita. Confirme com quem a pessoa falou antes de usar o nome, e sem fonte escreva a mensagem sem nome.
+- O dado que o contato pede, como a placa do carro, parece pedir resposta da pessoa. Ele costuma estar no cadastro: procure antes na página da viagem, no veículo e nas despesas, por `acompanhar-veiculo` e `procurar-antes-de-perguntar`, e só pergunte o que nenhum registro traz. O motivo do pedido que a conversa já dá, como o estacionamento do texto padrão, não vira pergunta na mensagem.
 - Um bloco de código parece prévia suficiente. Com a ferramenta de widget, a pessoa também espera o widget editável, com copiar e aprovar.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
+- O nome do pagamento parece o nome certo para a saudação. A pessoa pode preferir um apelido, como a cliente que o comprovante do Mercado Pago traz como "Beatriz" e que a página dela, no Notion, chama de "Bia". Leia a página e o perfil antes do primeiro "Oi".
 - A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
 - Uma chave Pix em forma de e-mail parece só um destino de pagamento. Quando a organização a mandou para pagar, o comprovante vai para esse endereço, e perguntar se ele serve repete o que ela já disse.
 
