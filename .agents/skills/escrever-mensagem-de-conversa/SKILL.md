@@ -3,7 +3,7 @@ name: escrever-mensagem-de-conversa
 description: Escreve a mensagem de WhatsApp a cliente, possível parceria ou pessoa que a marca quer cultivar como conversa, e não comunicado, em primeira pessoa e na ordem de quem fala. Usada na primeira mensagem, no agradecimento por uma compra ou no convite a uma parceria. NÃO serve para aviso de status, comunicado de produto, recusa nem para dividir ou enviar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - rascunhar-mensagem
     - dividir-mensagem
@@ -40,9 +40,15 @@ Monte as mensagens na ordem em que uma pessoa falaria, cada ideia numa mensagem 
 5. O pedido, que diz o que a gente quer e por que combina, em vez de só perguntar quando ela pode.
 6. A despedida da hora, como "Boa noite" à noite.
 
+Quando a mensagem responde a uma proposta da pessoa, como um convite para um café, abra pela resposta, como "Vamos sim!", antes do agradecimento e do resto.
+
 ### Passo 3
 
 Cite só o que a conversa e o cadastro confirmam: o encontro, a compra, a data. Sem fonte, a frase sai. Nunca escreva um combinado, uma data ou um encontro que ninguém confirmou.
+
+O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim, e não como afirmação.
+
+Deixe de fora o que a pessoa acabou de dizer e o que ela não pediu para saber, como o valor que ela confirmou ou a agenda interna da marca. Entra só o que ajuda a pessoa a responder.
 
 ### Passo 4
 
@@ -77,6 +83,20 @@ Se você fechar com "quando a gente pode conversar?", a pessoa responde uma agen
 1. Diga o que a gente quer e por que combina com ela.
 2. Reconheça o momento dela antes.
 
+### Afirmação onde cabia pergunta
+
+Se você afirmar a quem vende o que o pagamento cobre, a pessoa responde só "sim" ou corrige em silêncio, e o combinado fica sem a confirmação dela.
+
+1. Escreva o fato como pergunta de confirmação, com "certo?" no fim.
+2. Guarde a resposta dela no registro da conversa.
+
+### Mensagem com o que ninguém pediu
+
+Se você repetir o valor que a pessoa acabou de confirmar, ou contar a agenda da marca a quem só perguntou o dia, a mensagem se alonga e a pergunta se perde.
+
+1. Corte o que a pessoa já disse.
+2. Responda primeiro ao que ela propôs e dê só o dado que ajuda a responder.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -95,6 +115,7 @@ Escrevi sete mensagens curtas: a saudação com o nome, o motivo do horário (ch
 
 - Um texto correto parece uma boa mensagem. A possível parceria lê uma conversa, e o texto de balcão não convence.
 - "Obrigado por responder" parece educado. Agradeça pelo que a pessoa fez de verdade.
+- O rascunho completo parece mais cuidadoso. Jimmy enviou à fornecedora uma versão mais curta, com o fato em pergunta, e à cliente respondeu primeiro ao convite e pediu a semana dela antes de contar a nossa.
 - O agradecimento parece completo sem o desejo. Sem o desejo, ele é só praxe.
 
 ## Scripts disponíveis
