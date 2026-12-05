@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -53,7 +53,11 @@ Grave o link do cliente em `Campo do cliente na loja`, ou nas notas da pessoa qu
 O histórico das conversas fica nos comentários da página da pessoa, nunca na nota do cliente.
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
 
-Interesse num produto também vira uma linha em `Banco de interesses em produtos`, ligada à pessoa e ao produto, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra. O tamanho, a cor e o que falta para atender, como a variante ainda não produzida, vão no comentário datado da pessoa e no da variante.
+Interesse num produto também vira uma linha em `Banco de interesses em produtos`, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra.
+
+A linha liga a pessoa, o produto e o tamanho pedido, mesmo quando nenhuma variante desse tamanho está prevista: é assim que a demanda por um tamanho ainda não planejado aparece. Com a variante já cadastrada, mesmo só prevista, ligue-a também.
+
+A linha liga o ponto de contato em que o interesse surgiu e, quando ele foi presencial, o local físico com o endereço. O que falta para atender, como a variante ainda não produzida, vai no comentário datado da pessoa e no da variante.
 
 ### Passo 5
 
@@ -93,7 +97,8 @@ Se você registrar o interesse num produto só em comentário, a lista de quem e
 
 1. Procure a linha da mesma pessoa no mesmo produto em `Banco de interesses em produtos`.
 2. Sem linha, crie-a com a pessoa, o produto e a data.
-3. Ponha o tamanho e o que falta no comentário da pessoa e no da variante.
+3. Ligue o tamanho, a variante que existir, o ponto de contato e o local físico.
+4. Ponha o que falta no comentário da pessoa e no da variante.
 
 ## Exemplos de entrada e saída
 
@@ -112,6 +117,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 - O cliente existe e a pessoa não: cadastre a pessoa e grave o link. Não crie outro cliente.
 - A pessoa existe e o cliente não, e `Cadastro na loja` está em `sim`: crie o cliente e grave o link.
 - A pessoa não deixou telefone nem e-mail: não crie o cliente na loja. Registre o interesse no banco e em comentário, e diga o que falta.
+- A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
 
