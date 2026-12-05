@@ -732,6 +732,7 @@ flowchart LR
   definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
   definir_orcamento_de_fornecedor --> usar_whatsapp_web
   definir_pagamento_da_inscricao --> comentar_em_post
+  definir_pagamento_da_inscricao --> criar_enquete
   definir_pagamento_da_inscricao --> definir_agenda
   definir_pagamento_da_inscricao --> definir_inscricao
   definir_pagamento_da_inscricao --> definir_negociacao

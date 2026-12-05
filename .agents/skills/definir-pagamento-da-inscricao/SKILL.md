@@ -5,8 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
+    - criar-enquete
     - definir-inscricao
     - definir-negociacao
     - definir-tarefa
@@ -46,6 +47,10 @@ Sem data nem regra confiável, sinalize isso antes de qualquer recomendação, s
 A vaga se confirma depois do pagamento. Antes dele, a mensagem à organização pede só o que falta para pagar, como o valor, a chave Pix e o titular. Depois de enviar o comprovante, ela pede que a organização confirme que a vaga está reservada. Perguntar da reserva antes de pagar não faz sentido.
 
 Para confirmar o valor, a mensagem pede que a organização o informe e não repete o valor que a marca calculou, porque o valor dela pode ser outro e a conta da marca soaria como uma exigência. A conta da marca fica para a pessoa conferir contra a resposta.
+
+O espaço que a mensagem cita, como meia baia, baia inteira ou o número da baia, é o que a pessoa escolheu para esta edição. O espaço de uma edição anterior, mesmo registrado, não entra no texto: a organização pode vender outro formato agora. Sem a escolha, pergunte à pessoa antes de rascunhar.
+
+Quando a organização manda dois dados de pagamento diferentes, como duas chaves Pix, a mensagem pede que ela diga qual vale, com uma enquete de resposta única por `criar-enquete`, uma opção por chave, escrita como ela mandou e com o horário da mensagem. Ninguém paga antes da resposta, e a chave marcada ainda passa pela conferência do titular do Passo 3.
 
 Com o prazo de pagamento dentro de `Prazo curto para pagar`, a mensagem não pergunta de desconto nem de outra condição: o desconto que a organização já ofereceu por escrito vale como ela disse, e a mensagem pede só o que falta para pagar. Qualquer dúvida sobre o desconto fica para depois do pagamento, com o comprovante.
 
@@ -121,6 +126,8 @@ Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data 
 - O prazo de pagamento está dentro de `Prazo curto para pagar`: peça só o que falta para pagar, sem perguntar de desconto.
 - A organização já informou titular e banco por escrito e a tela mostra os mesmos: diga que batem e devolva a decisão à pessoa.
 - A tela de conferência não abre ou pede senha: não digite nada. Diga o que falhou e peça a confirmação à organização.
+- A organização mandou duas chaves Pix diferentes: pergunte qual vale por enquete, uma opção por chave, e não pague antes da resposta.
+- A edição anterior foi de meia baia e a organização agora só vende a baia inteira: a mensagem cita o espaço que a pessoa escolheu agora.
 - A chave é de um CNPJ e o nome da tela é um MEI com o número no nome: é o formato normal desse cadastro. Compare o documento e o banco com o que a organização disse.
 - Não há post de divulgação da organização, ou a pessoa não passou o link e o perfil da organização não o mostra: não proponha comentário.
 
