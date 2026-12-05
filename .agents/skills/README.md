@@ -318,6 +318,7 @@ flowchart LR
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
   associar_venda_a_pessoa --> definir_cliente_da_loja
+  associar_venda_a_pessoa --> definir_janela_de_contato
   associar_venda_a_pessoa --> definir_pessoa
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
