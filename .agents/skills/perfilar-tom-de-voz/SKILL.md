@@ -3,12 +3,12 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.5.4"
   related:
     - definir-negociacao
     - definir-vocabulario
     - evoluir-habilidade
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - redigir-com-tom-de-voz
     - rotular-item
 ---
@@ -64,7 +64,7 @@ Perfil em andamento: leia cada mensagem nova da pessoa na conversa e acrescente 
 
 Anote a origem do perfil: quantas mensagens, de que período, que as de quem pediu foram excluídas e o que ficou de fora, como um áudio não transcrito. Mostre à pessoa o que foi derivado, para ela corrigir se não bateu.
 
-Perfilar com um rascunho esperando o sim não tira o rascunho da vista. Na mesma resposta que mostra o perfil, volte ao rascunho por `rascunhar-mensagem`: o texto inteiro num bloco, conferido contra o perfil, com o pedido do sim. Mostre-o também quando o perfil não o mudou.
+Perfilar com um rascunho esperando o sim não tira o rascunho da vista. Na mesma resposta que mostra o perfil, volte ao rascunho por `enviar-mensagem-no-whatsapp`: o texto inteiro num bloco, conferido contra o perfil, com o pedido do sim. Mostre-o também quando o perfil não o mudou.
 
 ### Passo 6
 

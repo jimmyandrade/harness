@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.4.3"
   related:
     - definir-inscricao
     - definir-negociacao
@@ -13,7 +13,7 @@ metadata:
     - enviar-email
     - lancar-despesa-da-empresa
     - procurar-email
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - comentar-em-post
     - definir-agenda
     - usar-whatsapp-web
@@ -59,7 +59,7 @@ Compare o titular e o banco com o nome da organização e com o que ela informou
 
 Com o pagamento aprovado, abra o comprovante no app e baixe o arquivo sem pedir o sim: é o comprovante da própria empresa e o download não tira nada da conta. Guarde-o na pasta da sessão, anexe-o no Notion e confira o valor, o titular e o horário nele antes de enviar.
 
-Envie o comprovante à organização pelos dois canais. Pelo WhatsApp, o arquivo vem antes do texto que pede a confirmação do recebimento e da vaga, por `rascunhar-mensagem`. Por e-mail, por `enviar-email`, com o comprovante em anexo e o corpo montado com o `Design system do e-mail`. Sem o e-mail da organização, procure-o nas fontes, como o regulamento, o formulário e o histórico, e diga que não achou se for o caso. Cada texto passa pelo vocabulário e segue o sim da pessoa a ele.
+Envie o comprovante à organização pelos dois canais. Pelo WhatsApp, o arquivo vem antes do texto que pede a confirmação do recebimento e da vaga, por `enviar-mensagem-no-whatsapp`. Por e-mail, por `enviar-email`, com o comprovante em anexo e o corpo montado com o `Design system do e-mail`. Sem o e-mail da organização, procure-o nas fontes, como o regulamento, o formulário e o histórico, e diga que não achou se for o caso. Cada texto passa pelo vocabulário e segue o sim da pessoa a ele.
 
 Registre o resultado como comentário datado na discussão da página da pessoa ou da empresa, por `definir-negociacao`. O pagamento feito vai por `lancar-despesa-da-empresa`, com o comprovante.
 

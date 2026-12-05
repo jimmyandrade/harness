@@ -3,9 +3,9 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - acompanhar-retornos-pendentes
     - conversar-no-whatsapp
     - definir-negociacao
@@ -38,7 +38,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, a conversa leva a etiqueta `Ação esperada`, por `rotular-item`. `rascunhar-mensagem` já a aplica ao enviar.
+Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, a conversa leva a etiqueta `Ação esperada`, por `rotular-item`. `enviar-mensagem-no-whatsapp` já a aplica ao enviar.
 Mensagem que não espera nada, como um agradecimento ou um aviso, não leva a etiqueta.
 Uma rotina, que segue `definir-rotina`, lê todas as conversas com essa etiqueta. Acompanhar ou deixar de acompanhar um contato muda a etiqueta, nunca a rotina.
 Há uma rotina só por canal: antes de criar, liste as rotinas e, se uma já lê o WhatsApp Web, use essa.
@@ -46,7 +46,7 @@ Há uma rotina só por canal: antes de criar, liste as rotinas e, se uma já lê
 A rotina do WhatsApp, que `acompanhar-retornos-pendentes` define, lê esta etiqueta e entrega cada resposta à sessão que espera.
 A sessão que enviou a mensagem acrescenta uma linha ao registro das pendências, com o código dela.
 Ela roda onde está o `Canal da rotina de resposta`: com `navegador`, na máquina da pessoa, com o cliente aberto; com `API`, na nuvem.
-A pergunta que pede o sim do envio, em `rascunhar-mensagem`, já diz que a resposta vai ser acompanhada, e o mesmo sim vale para a etiqueta.
+A pergunta que pede o sim do envio, em `enviar-mensagem-no-whatsapp`, já diz que a resposta vai ser acompanhada, e o mesmo sim vale para a etiqueta.
 
 ### Passo 2
 
@@ -70,7 +70,7 @@ Ache a conversa e siga `usar-whatsapp-web` para o resto: o botão do aviso e o Q
 Quando a resposta chega, a rotina avisa a pessoa, com a data inteira e o dia da semana calculado como `escrever-data` manda, e troca `Ação esperada` por `Respondida`, por `rotular-item`. A conversa sai do filtro, e a rotina segue como está.
 A conversa que passa de `Dias sem resposta para avisar` sem resposta ganha um aviso, uma vez, e mantém a etiqueta.
 Sem nenhuma conversa na etiqueta, a rotina diz isso em uma linha.
-Conversa cuja última mensagem é nossa e é só uma abertura, como "Oi", mandada sem passar pelo Claude e sem linha no registro, deixa o assunto sem seguimento. A rotina avisa a pessoa, lê o cadastro e o histórico da pessoa ou da empresa, e propõe a mensagem de conteúdo, como `rascunhar-mensagem` manda, para a pessoa dar o sim. Ela não envia sozinha.
+Conversa cuja última mensagem é nossa e é só uma abertura, como "Oi", mandada sem passar pelo Claude e sem linha no registro, deixa o assunto sem seguimento. A rotina avisa a pessoa, lê o cadastro e o histórico da pessoa ou da empresa, e propõe a mensagem de conteúdo, como `enviar-mensagem-no-whatsapp` manda, para a pessoa dar o sim. Ela não envia sozinha.
 Ao avisar, a rotina traz o que a pessoa decide, e não só o que mudou: a pergunta que falta responder, o rascunho proposto e o prazo.
 
 O rascunho que espera o sim da pessoa fica onde o resto do assunto vive, como comentário datado na página da negociação, da pessoa ou da empresa, por `definir-negociacao`, com o canal, o destino, o texto e o que falta decidir. Um arquivo local só guarda o que a rotina leva ao próximo disparo, como a leitura da lista, nunca o rascunho. O destino é a página da pessoa, ou da empresa quando o contato fala por ela.
@@ -79,7 +79,7 @@ Com duas ou mais, desambigua pelo telefone, pelo perfil social e pela empresa, e
 A negociação do assunto recebe o resumo, e o texto do rascunho fica na página da pessoa. Sem página possível, a rotina avisa a pessoa em vez de deixar o rascunho num arquivo.
 
 Há um só comentário por mensagem. Quando a pessoa muda o texto, a rotina edita esse comentário no lugar, sem acrescentar outro, e a versão antiga não fica no Notion. Quando a mensagem sai, o comentário passa a ser o registro dela: o texto exatamente como foi enviado, com `Data da mensagem:`, o canal e quem falou. O rascunho recusado ou substituído por outra abordagem é apagado ou resolvido, e o desfecho não deixa texto que nunca saiu.
-Uma resposta que fecha o assunto, como uma confirmação ou um ok, não é a última palavra: para fechar o loop, a última mensagem de toda conversa é nossa, com um agradecimento curto. Ao avisar a pessoa que a resposta chegou, a sessão propõe essa mensagem, como `conversar-no-whatsapp` manda para o texto e o sim, com a janela de contato conferida como `rascunhar-mensagem` manda, e a conversa só ganha a etiqueta de assunto concluído depois que ela sai.
+Uma resposta que fecha o assunto, como uma confirmação ou um ok, não é a última palavra: para fechar o loop, a última mensagem de toda conversa é nossa, com um agradecimento curto. Ao avisar a pessoa que a resposta chegou, a sessão propõe essa mensagem, como `conversar-no-whatsapp` manda para o texto e o sim, com a janela de contato conferida como `enviar-mensagem-no-whatsapp` manda, e a conversa só ganha a etiqueta de assunto concluído depois que ela sai.
 A mensagem de fechamento só agradece. Se citar dia, horário ou compromisso, usa o que a conversa e o cadastro confirmaram, com o dia conferido na conversa: nunca acrescenta uma data que ninguém confirmou.
 Uma mensagem que espera resposta e saiu sem a etiqueta, porque a pergunta do sim não citou o acompanhamento ou porque a etiqueta ficou para depois, não sai dos próximos passos da resposta até a conversa ser etiquetada ou a pessoa recusar. Ao perceber a falta, confira antes a lista de conversas: a resposta pode já ter chegado.
 

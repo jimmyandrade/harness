@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -13,7 +13,7 @@ metadata:
     - escrever-link
     - evoluir-habilidade
     - pedir-revisao-de-pr-no-slack
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - redigir-com-tom-de-voz
 ---
 
@@ -167,7 +167,7 @@ Entregue o texto inteiro, com o link direto da thread ou da mensagem onde ele va
 
 Crie o rascunho no Slack. Antes, conte os que você já criou nesse canal nesta sessão: um rascunho de resposta numa thread conta no canal inteiro. No `Limite de rascunhos por canal`, não crie outro, porque o Slack apagaria um existente sem avisar. Nunca diga que há vários rascunhos no mesmo canal.
 Com o limite atingido, avise e entregue o texto pronto para colar, com o link da thread, e diga que a menção colada vira texto puro e precisa ser digitada de novo no compositor. Se o Slack recusar o rascunho, como num canal compartilhado com outra organização, entregue o texto pronto do mesmo jeito.
-Com `Entrega dos rascunhos` em `artefato`, a página dos rascunhos pendentes segue `rascunhar-mensagem`.
+Com `Entrega dos rascunhos` em `artefato`, a página dos rascunhos pendentes segue `enviar-mensagem-no-whatsapp`.
 
 ### Passo 6
 

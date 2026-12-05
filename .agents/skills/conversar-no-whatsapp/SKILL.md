@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.5"
+  version: "0.47.6"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -32,7 +32,7 @@ metadata:
     - procurar-agenda
     - procurar-tarefa
     - prospectar-oportunidades
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - transcrever-audio-e-video
     - reconhecer-imagem
     - redigir-com-tom-de-voz
@@ -101,7 +101,7 @@ A data vem do separador do dia na conversa. "Hoje" e "Ontem" contam a partir de 
 
 Separe o que o contato afirmou do que a mensagem dele não diz. O que quem fala pela organização afirma, como "terá feira na sexta, sábado e domingo", está confirmado por ela: diga como confirmado, com as palavras dela e o horário. O que falta vai em outra linha, como pendência, e só ela fica sem confirmação, como a data exata, o mapa e o valor. Um "ainda não está confirmado" só vale para o que ninguém da organização afirmou. A pergunta de um membro do grupo, como "está confirmada?", fica respondida quando a organização afirma depois.
 
-Quando o contato pergunta como foi uma participação, como a experiência numa feira, num festival ou num evento, leia o retorno da empresa na página da edição, quase sempre a retrospectiva no bloco de notas de reunião, como `prospectar-oportunidades` manda. Esse retorno entra no que vai para `rascunhar-mensagem`, e a resposta já sai completa: a pessoa só é perguntada sobre o que o registro não diz. Sem retorno registrado, diga isso antes de perguntar.
+Quando o contato pergunta como foi uma participação, como a experiência numa feira, num festival ou num evento, leia o retorno da empresa na página da edição, quase sempre a retrospectiva no bloco de notas de reunião, como `prospectar-oportunidades` manda. Esse retorno entra no que vai para `enviar-mensagem-no-whatsapp`, e a resposta já sai completa: a pessoa só é perguntada sobre o que o registro não diz. Sem retorno registrado, diga isso antes de perguntar.
 
 Antes de repassar o resumo de outra sessão ou de um subagente, compare cada "não confirmado" e "não achei" com a mensagem que ele citou. Se a mensagem afirma o fato, corrija o resumo antes de mostrá-lo à pessoa.
 
@@ -123,7 +123,7 @@ flowchart LR
   Q -->|registrar a demanda| T[definir-tarefa]
   Q -->|cadastrar quem pediu| P[definir-pessoa]
   Q -->|texto no tom de voz| V[redigir-com-tom-de-voz]
-  Q -->|responder ou enviar| E[rascunhar-mensagem]
+  Q -->|responder ou enviar| E[enviar-mensagem-no-whatsapp]
   Q -->|convidar para call ou evento| A[convidar-para-evento]
   Q -->|oferta de vaga numa feira| F[Skill de prospecção de feira do projeto]
 ```
@@ -134,11 +134,11 @@ Uma conversa que oferece uma vaga numa feira segue a skill de prospecção de fe
 
 ### Passo 5
 
-Para responder ou enviar, siga `rascunhar-mensagem` com a conversa de destino, quem mandou a última mensagem e o que o contato respondeu, com as palavras dele e o horário. `Não lidas antes de enviar` continua valendo antes de qualquer envio, e a janela de contato de quem recebe é conferida lá.
+Para responder ou enviar, siga `enviar-mensagem-no-whatsapp` com a conversa de destino, quem mandou a última mensagem e o que o contato respondeu, com as palavras dele e o horário. `Não lidas antes de enviar` continua valendo antes de qualquer envio, e a janela de contato de quem recebe é conferida lá.
 
 ### Passo 6
 
-Para convidar uma pessoa ou um grupo para uma call ou um evento pela conversa, siga `convidar-para-evento`. Ele lê o evento da agenda e manda o convite aqui, e cada mensagem segue o sim de `rascunhar-mensagem`.
+Para convidar uma pessoa ou um grupo para uma call ou um evento pela conversa, siga `convidar-para-evento`. Ele lê o evento da agenda e manda o convite aqui, e cada mensagem segue o sim de `enviar-mensagem-no-whatsapp`.
 
 Cada leitura de conversa com mensagem nova também vira comentário datado na página do assunto, por `definir-negociacao`, na mesma rodada. Uma conversa que ficou sem registro, ou que está registrada no corpo da página, é registrada em comentário agora. Nunca no corpo.
 

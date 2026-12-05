@@ -46,7 +46,7 @@ Nunca cite um item pendente, como um texto a enviar, uma propriedade, um campo o
 
 Isso vale também para a pergunta e o resumo de um quadro de encerramento, como o do próximo passo: "nos dois artistas" vira "na Ana Souza e no Bruno Lima". O quadro não mostra link, então o texto final da resposta traz o nome de cada item com o link da página dele, como `escrever-link` manda.
 
-Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
+Um texto pendente de envio vai inteiro, com o destino, como `enviar-mensagem-no-whatsapp` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
 
 ## Problemas comuns
 

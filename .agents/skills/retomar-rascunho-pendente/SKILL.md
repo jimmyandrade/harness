@@ -3,9 +3,10 @@ name: retomar-rascunho-pendente
 description: Guarda e retoma o rascunho de mensagem não enviado, mostrado inteiro sempre que é citado e conferido na conversa antes de ser oferecido de novo. Usada quando um rascunho fica para outro turno ou a pessoa pergunta por um texto que ficou para trás. Não serve para escrever, dividir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
+    - redigir-mensagem-para-uma-pessoa
     - conversar-no-whatsapp
     - evoluir-habilidade
 ---
@@ -25,7 +26,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Receba de `rascunhar-mensagem` o rascunho que não saiu no turno: o texto, a conversa de destino e a mensagem citada.
+Receba de `enviar-mensagem-no-whatsapp` o rascunho que não saiu no turno: o texto, a conversa de destino e a mensagem citada.
 
 O texto redigido e não enviado volta inteiro, num bloco, com o destino, na mensagem final de toda resposta que o cita, junto com o pedido do sim, e vai de novo em cada turno que deixa o envio pendente.
 
@@ -39,7 +40,7 @@ Antes de oferecer de novo um rascunho que ficou pendente, numa pergunta ou num b
 
 O texto que a pessoa já mandou por conta própria, ou de um assunto que se resolveu, sai da pergunta e da lista, e a resposta diz quando ele foi enviado ou resolvido.
 
-O que ainda falta volta para `rascunhar-mensagem`, que tira do texto o que já foi dito e pede o sim de novo.
+O que ainda falta volta para `redigir-mensagem-para-uma-pessoa`, que tira do texto o que já foi dito, e para `enviar-mensagem-no-whatsapp`, que pede o sim de novo.
 
 ### Passo 3
 
