@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -58,6 +58,8 @@ Interesse num produto também vira uma linha em `Banco de interesses em produtos
 A linha liga a pessoa, o produto e o tamanho pedido, mesmo quando nenhuma variante desse tamanho está prevista: é assim que a demanda por um tamanho ainda não planejado aparece. Com a variante já cadastrada, mesmo só prevista, ligue-a também.
 
 A linha liga o ponto de contato em que o interesse surgiu e, quando ele foi presencial, o local físico com o endereço. O que falta para atender, como a variante ainda não produzida, vai no comentário datado da pessoa e no da variante.
+
+Os nomes das propriedades do banco de interesses vêm do mapeamento de dados do projeto. Quando o banco calcula uma sugestão de título, grave o valor dela no título ao criar a linha, porque a API não aperta o botão que aplica a sugestão. Campo calculado, como os perfis sociais trazidos da pessoa, não se preenche.
 
 ### Passo 5
 
