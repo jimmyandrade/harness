@@ -3,11 +3,12 @@ name: rascunhar-pedido-de-suporte
 description: Escreve o pedido a atendimento ou suporte sobre algo que se vê numa tela, com o print e o problema contado em palavras comuns. Usada quando uma tela, como um formulário, não tem a opção que a pessoa precisa. NÃO serve para escrever a mensagem em geral, enviar nem ler a conversa.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - anexar-arquivo-no-whatsapp
     - evoluir-habilidade
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
+    - redigir-mensagem-para-uma-pessoa
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
 ---
@@ -31,7 +32,7 @@ Guarde o arquivo na pasta da sessão, com um nome que diga o assunto e a data. C
 
 ### Passo 2
 
-O texto segue `rascunhar-mensagem`, que cuida da conversa, do vocabulário, do limite de caracteres e do sim. Esta habilidade define o conteúdo, nesta ordem:
+O texto segue `redigir-mensagem-para-uma-pessoa`, que cuida da conversa e do vocabulário, e o envio segue `enviar-mensagem-no-whatsapp`, que cuida do limite de caracteres e do sim. Esta habilidade define o conteúdo, nesta ordem:
 
 - quem escreve e por que contata;
 - onde a pessoa travou, citando o print;
