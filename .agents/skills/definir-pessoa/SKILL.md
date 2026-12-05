@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.3"
+  version: "0.29.4"
   related:
     - definir-empresa
     - definir-grafia
@@ -137,6 +137,8 @@ O que nenhuma fonte responde fica pendente, e a resposta diz qual propriedade e 
 A transcrição errada do nome, o apelido e a grafia inferida seguem `definir-grafia`. O nome completo fica com o canônico, e a transcrição não vira o nome. Ao atualizar um registro, mude o campo pontualmente: nunca regrave o registro inteiro descartando campos já confirmados ou o conteúdo de `extensions`. Todo texto que nomeia a pessoa usa como ela é chamada, e não o primeiro nome do nome completo quando os dois divergem.
 
 O nome civil, o nome social e qual deles vai em cada uso seguem `definir-grafia`.
+
+O nome que o comprovante traz, como o do pagador, é o nome civil e vai na propriedade do nome civil. O título leva como a pessoa é chamada seguido do sobrenome, e o apelido e o nome civil entram nas variações de grafia. Quando só o perfil ou a conversa mostra o apelido, pergunte como ela é chamada em vez de pôr o nome civil no título.
 
 A janela de contato, os dias e os horários em que a pessoa não deve ser contatada, segue `definir-janela-de-contato`: grave nela quando quem usa a habilidade a informar, e confira nela antes de contatar a pessoa.
 
