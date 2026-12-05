@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.22.1"
   aliases:
     - definir-venda
   related:
@@ -20,6 +20,7 @@ metadata:
     - lancar-despesa-da-empresa
     - procurar-antes-de-perguntar
     - procurar-venda
+    - definir-perfil-social
     - registrar-ciclo-do-ativo
     - escrever-link
 ---
@@ -67,11 +68,15 @@ flowchart LR
 
 Antes de criar, siga `procurar-venda` com o número do pedido, o link do pedido e o identificador da transação. Sem nenhum dos três, com a data real, a pessoa cliente e as unidades.
 
+Venda pedida só pela data e pelo lugar, sem os dados do pagamento: leia a atividade do meio de pagamento do projeto na data, como a maquininha, o QR Code ou o link, e traga o valor bruto, a taxa, o líquido, o meio, as parcelas, os últimos dígitos, o ID da transação e a lista de produtos. Não peça esses dados à pessoa: pergunte só o que a fonte não traz, como a unidade escolhida e quem confirmou o tamanho.
+
 Complete só o que falta. Corrija só o que está errado. Dado válido que já está na propriedade certa permanece. Não reescreva a página. Dado no lugar errado, correção e reversão seguem o Passo 9.
 
 ### Passo 3
 
 Conjunto e unidades são páginas que já existem. Quem é a pessoa cliente, a conferência dela, a etiqueta de contato e a venda sem pessoa identificada seguem `associar-venda-a-pessoa`.
+
+Perfil social da cliente, como o do Instagram, quando a pessoa o informa: grave sempre, por `definir-perfil-social`, mesmo que a pessoa cliente ainda não esteja cadastrada, e ligue-o à pessoa depois do cadastro.
 
 Com `Banco de unidades` preenchido, a unidade traz o tamanho e as outras variantes, e esse vínculo é o rastro do estoque. As peças vendidas e os tipos de peças saem dessas unidades. Não preencha. Um conjunto não substitui as unidades. Com o banco vazio, vincule só o produto vendido, pelo mapeamento, e não vincule unidade.
 
