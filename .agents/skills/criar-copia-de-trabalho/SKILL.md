@@ -3,7 +3,7 @@ name: criar-copia-de-trabalho
 description: Cria a cópia de trabalho do git, uma worktree ao lado do clone, a partir da branch base atualizada, com a branch nomeada e o que falta ligado ao clone. Usada antes de escrever código, uma habilidade ou uma revisão num repositório quando `Cópia de trabalho` pede worktree. Não serve para remover cópias, instalar dependência nem rodar teste.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -21,6 +21,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Branch base` é a branch remota de onde a cópia nasce.
 "Branch base": "main"
+# `Pasta do clone` é onde mora o clone de cada repositório, a fonte da verdade do código: `<dono>` é o dono no GitHub e `<repositório>` o nome. Vazio, o clone é onde a sessão está.
+"Pasta do clone": ""
 # `Padrão do nome da pasta` é o nome da pasta da cópia, ao lado do clone. `<repositório>` é o nome da pasta do clone e `<nome>` é uma palavra da tarefa.
 "Padrão do nome da pasta": "<repositório>-wt-<nome>"
 # `Itens a ligar do clone` lista o que o git não versiona e a cópia precisa para commitar e rodar. Cada item entra na cópia como link para o do clone, só se existir no clone e faltar na cópia.
@@ -36,6 +38,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Rode quando a habilidade que escreve manda seguir `Cópia de trabalho` em `worktree`, como `evoluir-habilidade`, `criar-habilidade` e `criar-commit`, ou quando a pessoa pede uma cópia para revisar ou testar.
 Peça o repositório, o assunto da mudança e a chave do rastreador, se houver.
+Com `Pasta do clone` preenchida, o clone do repositório é essa pasta, e todo o trabalho acontece nele e nas cópias dele. Outro clone ou outra cópia solta do mesmo repositório não é base nem destino: não receba a mudança nela, e diga onde ela está.
 O clone da pessoa não recebe a mudança: ele pode estar noutra branch, com mudança pendente.
 
 ### Passo 2
@@ -56,11 +59,11 @@ A cópia do app tem limpeza própria. Não crie outra em `.claude/worktrees` nem
 
 Nomeie a branch `<tipo>/<descrição>`, em ASCII e kebab-case, com o tipo do Conventional Commits da mudança prevista.
 Ponha a chave do rastreador na branch quando houver, no formato que o repositório documenta.
-Nomeie a pasta pelo `Padrão do nome da pasta`, ao lado do clone. Não crie dentro do clone.
+Nomeie a pasta pelo `Padrão do nome da pasta`, ao lado do clone, na mesma pasta onde ele está. Não crie dentro do clone.
 
 ### Passo 4
 
-Atualize a `Branch base` remota e crie a cópia a partir dela, sem rastrear a base.
+Atualize a `Branch base` remota no clone e crie a cópia a partir dela, sem rastrear a base.
 Com `PR que depende de outro` em `sempre` e um PR seu aberto, crie a cópia a partir da branch do PR de cima da pilha, no remoto.
 Uma branch que rastreia a base manda o `push` para a base.
 Com o `Passo 2` em "ler o PR de outra pessoa", crie a cópia a partir da cabeça do PR e não leve commit seu.
@@ -139,6 +142,14 @@ Se você adicionar tudo ao índice com um comando amplo, o link de `node_modules
 2. Adicione só os arquivos da mudança, por caminho.
 3. Confira o índice antes de commitar.
 
+### Clone solto
+
+Se você editar numa cópia ou num clone do mesmo repositório que não está em `Pasta do clone`, o código fica espalhado e o clone verdadeiro nunca o recebe.
+
+1. Pare e confira onde o clone está, pela `Pasta do clone`.
+2. Crie a cópia a partir desse clone, pelo `Passo 4`.
+3. Diga onde a pasta solta está e deixe a limpeza dela para `limpar-copias-de-trabalho`.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -149,10 +160,12 @@ Criei `app-wt-corrige-teste` ao lado do clone `app`, na branch `fix/ABC-12-corri
 
 ### ajuste uma regra de uma habilidade do harness
 
-Criei `harness-wt-<nome>` ao lado do clone, numa branch `fix/` a partir da `origin/main`. Nada a ligar: o repositório não tem os itens da lista. O clone ficou como estava, com a branch dele.
+Com `Pasta do clone` em `~/GitHub/<dono>/<repositório>`, criei `harness-wt-<nome>` ao lado do clone `~/GitHub/jimmyandrade/harness`, numa branch `fix/` a partir da `origin/main`. Nada a ligar: o repositório não tem os itens da lista. O clone ficou como estava, com a branch dele.
 
 ## Casos-limite
 
+- `Pasta do clone` preenchida e a sessão está noutro clone do repositório: crie a cópia a partir do clone em `Pasta do clone`, não do da sessão, e não toque no outro.
+- `Pasta do clone` preenchida e o clone não existe nela: pare e pergunte, não clone por conta própria.
 - A sessão já está numa cópia que o app criou: use essa e não crie outra.
 - Já existe cópia da mesma branch: use essa, depois de conferir que está atualizada.
 - A pasta pelo padrão já existe e é de outra tarefa: troque o `<nome>` e não reaproveite.
@@ -165,6 +178,7 @@ Criei `harness-wt-<nome>` ao lado do clone, numa branch `fix/` a partir da `orig
 
 ## Pegadinhas
 
+- Um clone aberto no app parece o clone do repositório. Com `Pasta do clone` preenchida, só a pasta dela é o clone: outra pasta com o mesmo remoto é código solto.
 - O shell do chat volta para o clone a cada comando. O terminal da pessoa não: fica onde ela deixou.
 - `.husky/_` não é versionado: o instalador o cria. Numa cópia nova, o commit falha com `husky.sh` ausente até o link existir.
 - O link de `node_modules` faz a cópia usar as dependências do clone. Se a branch muda o `package.json` ou o lockfile, essas dependências não servem a mudança.
