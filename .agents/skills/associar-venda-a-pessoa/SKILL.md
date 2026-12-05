@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - lancar-venda
     - definir-pessoa
@@ -12,6 +12,7 @@ metadata:
     - rascunhar-mensagem
     - identificar-duplicata
     - rotular-item
+    - manter-contato-no-whatsapp
     - evoluir-habilidade
     - procurar-antes-de-perguntar
 ---
@@ -87,6 +88,8 @@ A régua do `Playbook da régua de pós-compra` manda um contato depois da compr
 
 ### Passo 6
 
+Antes de encerrar, releia a página da pessoa e diga o resultado de cada item: a etiqueta do Passo 4, a localidade, o tipo de público, o cliente na loja com o link, o telefone, e o contato no WhatsApp salvo, rotulado e com a nota que abre com o link da página, por `manter-contato-no-whatsapp`. O contato é da sessão dona do WhatsApp Web: peça-o a ela no mesmo pedido da leitura ou do envio, com o link da página, o nome no padrão e os rótulos. Item sem resultado é feito agora ou dito como pendente, nunca omitido.
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -129,6 +132,14 @@ Se você vincular a pessoa e parar na etiqueta, o telefone que a venda coletou f
 1. Cadastre a cliente na loja virtual com o telefone e grave de onde o número veio.
 2. Rascunhe o agradecimento com a resposta pronta e envie com o sim da pessoa.
 3. Confira a régua de pós-compra e diga cada contato atrasado.
+
+### Venda vinculada e cadastro parado
+
+Se você vincular a pessoa e parar no agradecimento, a página fica sem localidade, etiqueta, cliente na loja e contato salvo, e a pessoa completa tudo à mão.
+
+1. Cadastre a pessoa por `definir-pessoa`, com o modelo e todas as propriedades que uma fonte responde.
+2. Aplique a etiqueta, cadastre o cliente na loja e peça o contato à dona do WhatsApp Web.
+3. Releia a página e diga o resultado de cada item, como o Passo 6 manda.
 
 ## Exemplos de entrada e saída
 
