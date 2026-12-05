@@ -1381,6 +1381,8 @@ flowchart LR
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> definir_viagem
   sincronizar_cronograma --> procurar_agenda
+  sincronizar_cronograma --> triar_conversas
+  sincronizar_cronograma --> usar_whatsapp_web
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> gerenciar_estoque
   sincronizar_estoque_dos_canais --> identificar_duplicata
