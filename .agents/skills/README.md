@@ -1272,6 +1272,7 @@ flowchart LR
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
+  rascunhar_mensagem --> redigir_mensagem_para_uma_pessoa
   rascunhar_mensagem --> retomar_rascunho_pendente
   rascunhar_mensagem --> rotular_item
   rascunhar_mensagem --> usar_whatsapp_web
