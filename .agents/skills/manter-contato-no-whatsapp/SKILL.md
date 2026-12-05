@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.4.6"
+  version: "0.4.7"
   related:
     - conversar-no-whatsapp
     - definir-empresa
@@ -42,6 +42,8 @@ flowchart LR
 
 Só a sessão dona do WhatsApp Web mexe no contato, porque só ela tem a aba. O acesso, a aba e a sessão dona seguem `usar-whatsapp-web`.
 
+A sessão que pede uma leitura ou um envio inclui no pedido o link da página da pessoa, o nome do contato no padrão e os rótulos, para a dona fechar a lista do Passo 4 na mesma rodada.
+
 ### Passo 2
 
 A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. A nota é a de `Notas de comunicação no contato`, de `usar-whatsapp-web`: leia o campo antes e acrescente, sem apagar.
@@ -56,7 +58,7 @@ O contato salvo sem a organização recebe-a no nome. Sem a organização, pergu
 
 A conversa cujo nome de exibição é só o número é contato sem nome, e vale para qualquer leitura ou envio, inclusive a triagem e o pedido de outra sessão. Antes de salvar, procure a empresa e a pessoa no data source e confira o cadastro: o telefone com o 9, o link `wa.me` e a pessoa responsável. O que falta é cadastrado ou completado por `definir-pessoa` e `definir-empresa`. Depois de salvar, grave a nota com o link da página e mostre a lista do Passo 4 com o resultado de cada item. Sem o nome da pessoa, use o setor ou o papel que a conversa mostra, e pergunte só quando nem isso houver.
 
-Celular do Brasil leva o 9 depois do DDD, mesmo quando a conversa antiga mostra o número sem ele. O contato salvo, o link da conversa e o número da página da pessoa usam o número com o 9. Ao procurar o contato pelo número, busque as duas formas.
+Celular do Brasil costuma levar o 9 depois do DDD, mas o WhatsApp pode mostrar o número sem ele. O contato salvo, o link da conversa e o número da página da pessoa usam o número como o WhatsApp mostra. Ao procurar o contato pelo número, busque as duas formas.
 
 ### Passo 4
 
@@ -147,7 +149,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio (Casa Azul)",
 - A conversa é um grupo: sem nota de contato, o que ela guardaria vai para o registro no data source.
 - `Salvar contato sem número salvo` em `não`: deixe o número como está, diga que não salvou e inclua o contato no relatório para a pessoa salvar.
 - Sem a organização da pessoa, nem na página nem na conversa: pergunte uma vez e pare.
-- A conversa mostra um celular sem o 9 depois do DDD: grave e salve com o 9, e procure o contato nas duas formas.
+- A conversa mostra um celular sem o 9 depois do DDD: grave e salve como o WhatsApp mostra, e procure o contato nas duas formas.
 
 ## Pegadinhas
 

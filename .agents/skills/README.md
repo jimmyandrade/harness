@@ -321,6 +321,7 @@ flowchart LR
   associar_venda_a_pessoa --> definir_pessoa
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
+  associar_venda_a_pessoa --> manter_contato_no_whatsapp
   associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
   associar_venda_a_pessoa --> rascunhar_mensagem
