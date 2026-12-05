@@ -3,7 +3,7 @@ name: definir-rotina
 description: Cria, revisa e audita rotinas agendadas ou por evento, para rodarem só quando o resultado tem uso. Usada ao pedir, mudar ou auditar uma rotina, ou antes de pedir de novo um resultado que uma rotina já gerou, mesmo sem dizer rotina. Não serve para executar o trabalho da rotina, criar evento na agenda nem medir uma skill.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - acompanhar-fila-de-revisao
     - acompanhar-resposta-no-whatsapp
@@ -43,6 +43,7 @@ Antes de criar a rotina, e antes de pedir um resultado numa conversa longa ou a 
 Se já existe, aponte esse resultado em vez de gerar outro.
 Liste as rotinas que já existem e procure uma que leia a mesma fonte ou entregue o mesmo resultado.
 Se existir, ajuste essa rotina em vez de criar outra.
+O estado ativo e o cron de uma rotina de acompanhamento não dizem se a condição de parada já chegou. Antes de dizer que ela está parada, pendente ou por pausar, confira na fonte que ela acompanha, como a página da entrega, o ativo e a despesa no data source, e diga o que a fonte mostrou.
 Quando bots diferentes leem a mesma fonte, um bot coletor por fonte coleta e organiza, e repassa cada item ao bot especialista naquele tipo de comunicação.
 
 ### Passo 2
@@ -79,7 +80,7 @@ Não assuma se a execução agendada consegue pausar a si mesma: umas ferramenta
 O prompt da rotina com condição de parada, como a primeira resposta ou a data de fim, segue `Pausar a própria rotina`.
 Com `tentar e perguntar`, ele manda a execução tentar a pausa uma vez, com o motivo na descrição, e, se a chamada falhar, avisar numa linha que a condição chegou e que a pessoa pausa a rotina pelo nome dela.
 Com `perguntar`, ele manda só o aviso, sem chamar a ferramenta.
-A resposta que cria a rotina diz isso. Na próxima conversa com a pessoa, pause as rotinas cuja condição já chegou.
+A resposta que cria a rotina diz isso. Na próxima conversa com a pessoa, pause as rotinas cuja condição já chegou, conferida na fonte como o Passo 1 manda.
 Rotinas que usam a mesma sessão de navegador, como o WhatsApp Web, viram uma rotina só, que lê todos os itens na mesma execução. Duas execuções no mesmo horário abrem cada uma a própria aba e tomam a conexão uma da outra. No WhatsApp Web, a execução pede a leitura à dona, como `usar-whatsapp-web` manda.
 
 ### Passo 5
@@ -90,7 +91,7 @@ Proponha trocar a consulta periódica por gatilho, quando a fonte oferece, ou po
 Proponha baixar a frequência que passa da temperatura medida.
 Proponha tirar do fim de semana o que não precisa de resultado fresco, e levar para a `Janela de manutenção` o que é pesado e não avisa ninguém.
 Proponha juntar numa rotina só as que leem a mesma fonte, com um bot coletor que repassa ao especialista.
-Proponha pausar a que ninguém usa mais, que falha sempre ou cujo período acabou, com o motivo na descrição dela.
+Proponha pausar a que ninguém usa mais, que falha sempre ou cujo período acabou, conferido na fonte, com o motivo na descrição dela.
 Cada proposta diz quanto economiza, como o número de execuções a menos por semana.
 Mostre as propostas e só aplique com a confirmação da pessoa.
 
@@ -127,7 +128,15 @@ Se você escrever no prompt que a execução agendada pause a si mesma sem dizer
 
 1. No prompt, siga `Pausar a própria rotina`, com o aviso numa linha quando a pausa falhar ou não for tentada.
 2. Diga à pessoa que ela pausa a rotina pelo nome.
-3. Na próxima conversa, pause as rotinas cuja condição já chegou.
+3. Na próxima conversa, pause as rotinas cuja condição já chegou, conferida na fonte.
+
+### Rotina apontada como parada sem conferir a fonte
+
+Se você disser que uma rotina de acompanhamento deveria ter se pausado só porque ela segue ativa com um cron futuro, a pessoa descobre que a condição já tinha chegado e que o trabalho da rotina estava feito.
+
+1. Confira na fonte que a rotina acompanha, como a página da entrega, o ativo e a despesa no data source, se a condição de parada chegou.
+2. Diga o que a fonte mostrou. Feito o trabalho, o que falta é só a pausa, e a pausa é uma proposta.
+3. Só apresente como pendência o que a fonte confirma que ainda falta.
 
 ## Exemplos de entrada e saída
 
@@ -141,6 +150,10 @@ Os editais não precisam ser lidos no fim de semana. A rotina foi criada para os
 
 Três rotinas liam a mesma caixa de e-mail, e uma rodava de madrugada para avisar a equipe. Propus juntar as três numa rotina só, no horário de trabalho, e pausar a de um projeto encerrado. Apliquei depois da confirmação.
 
+### Liste as rotinas e diga se alguma ficou para trás
+
+A rotina que acompanha uma entrega seguia ativa, com a próxima execução no ano seguinte. Abri a página da entrega e a lista de ativos: o item tinha chegado e o ativo existia. Disse que o trabalho estava feito, que só faltava pausar a rotina, e propus a pausa em vez de apontá-la como parada.
+
 ## Casos-limite
 
 - O resultado precisa ser fresco, como um alerta de queda do site, que nenhuma pessoa tem de escrever: a rotina roda fora do horário de trabalho, e a resposta diz por quê.
@@ -153,6 +166,7 @@ Três rotinas liam a mesma caixa de e-mail, e uma rodava de madrugada para avisa
 - A maior parte do consumo costuma vir das conversas, não das rotinas. Pedir o mesmo resultado a vários bots em paralelo gasta mais que uma rotina diária.
 - Uma rotina sem execução vazia parece barata. Cada disparo que não acha nada também consome.
 - Um cron com dia e mês, como `0,30 17-19 9 11 *`, parece valer só para aquela data. Ele roda de novo no mesmo dia do ano seguinte: a rotina de um dia só pausa a si mesma na última execução, e uma checagem única usa disparo único, não cron.
+- Uma rotina ainda ativa parece uma rotina que falhou em parar. A execução pode ter terminado o trabalho e a ferramenta pode ter recusado a pausa: a fonte diz qual dos dois foi.
 
 ## Scripts disponíveis
 
