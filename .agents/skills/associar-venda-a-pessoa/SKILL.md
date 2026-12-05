@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - lancar-venda
     - definir-pessoa
@@ -31,6 +31,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Playbook da régua de pós-compra": ""
 # `Contatos do negócio com clientes` diz por quais ferramentas e números o negócio fala com clientes, por público quando há mais de um, como o WhatsApp Business no celular, o WhatsApp Web no número do negócio, o Meta Business Suite e a integração da loja com o WhatsApp. Cada ferramenta consta nas stacks do projeto. Vazio, procure nas stacks antes de perguntar.
 "Contatos do negócio com clientes": ""
+# `Perfis para cruzar com a venda` lista os perfis sociais do negócio, como o do Instagram, cujos seguidores novos se cruzam com o pagador de uma venda. Vazio, a venda não cruza seguidores.
+"Perfis para cruzar com a venda": []
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -53,9 +55,13 @@ flowchart LR
 
 ### Passo 2
 
+Quando a pessoa informa uma venda, procure antes a transação no meio de pagamento, na ordem de meios das instruções do projeto, pelo valor e pelo horário, e leia o pagador. Não pergunte quem comprou antes dessa busca.
+
+Com `Perfis para cruzar com a venda` preenchido, leia também quem começou a seguir cada perfil perto do horário da venda e cruze o nome e o usuário com o pagador e com o que a pessoa disse. O seguidor que bate é candidato: seguir o perfil não prova a compra, então mostre-o com o pagador e pergunte antes de vincular. Seguidor que não bate com ninguém não entra na venda.
+
 Antes de vincular a pessoa cliente, confira quem é, também quando a busca acha uma página só. Vincule apenas quando o nome completo, ou outro dado dito pela pessoa, como a cidade, bate com a página. O primeiro nome não basta.
 
-Quando não bate, leia o pagador no meio de pagamento da venda, na ordem de meios das instruções do projeto. Só então pergunte, mostrando a página, o que a pessoa disse e o que o meio mostrou. Não diga que ele não mostra o pagador sem abrir a transação. Cartão presencial costuma vir sem cliente associado e o Pix traz o pagador.
+Quando não bate, pergunte mostrando a página, o que a pessoa disse, o pagador que o meio mostrou e o seguidor candidato. Não diga que ele não mostra o pagador sem abrir a transação. Cartão presencial costuma vir sem cliente associado e o Pix traz o pagador.
 
 Quando a pessoa diz que a cliente é outra, a venda não reaproveita a página do homônimo. Cadastre a cliente por `definir-pessoa`, com a localidade dita e o não confundir com ligado ao homônimo, e só então vincule.
 
@@ -65,7 +71,7 @@ Antes de vincular, busque a pessoa cliente com `identificar-duplicata`, pelo nom
 
 A venda fica sem pessoa identificada só quando as cinco condições valem juntas: é presencial, a compradora é pessoa física, o pagamento é à vista por Pix ou cartão, ninguém pediu nota fiscal e não há envio, prazo nem sinal. A norma que permite isso é da contabilidade: confirme a regra do regime da empresa com `contabilidade` antes de dizer que vale.
 
-Antes de aceitar a venda sem nome, procure o nome no meio de pagamento, no pagador do Pix e na loja virtual. Achou o nome: siga o Passo 2.
+Antes de aceitar a venda sem nome, procure o nome no meio de pagamento, no pagador do Pix, na loja virtual e nos seguidores novos de `Perfis para cruzar com a venda`. Achou o nome: siga o Passo 2.
 
 Pare e identifique a pessoa quando a compradora é pessoa jurídica, há envio, pediram nota, ou a venda é a prazo, encomenda, sinal ou consignação. Troca, devolução, estorno e cancelamento seguem o parecer da `contabilidade`, e a pessoa do pedido original não se perde.
 
@@ -98,6 +104,14 @@ Se você vincular a pessoa cliente porque a busca pelo primeiro nome achou uma p
 1. Siga o Passo 2: compare o nome completo e a cidade, leia o pagador no meio de pagamento e, sem resposta lá, pergunte.
 2. Cliente que não é a página achada: cadastre-a por `definir-pessoa`, com o não confundir com ligado ao homônimo.
 
+### Comprador perguntado antes da busca
+
+Se você perguntar quem comprou antes de abrir o meio de pagamento e os seguidores novos, a pessoa responde o que a transação já mostrava, e a venda presencial fica anônima sem necessidade.
+
+1. Ache a transação pelo valor e pelo horário e leia o pagador.
+2. Cruze o pagador com os seguidores novos de `Perfis para cruzar com a venda`.
+3. Mostre o candidato e pergunte antes de vincular.
+
 ### Pessoa duplicada
 
 Se você criar uma cliente que já existe, a venda aponta para o registro errado.
@@ -110,7 +124,7 @@ Se você criar uma cliente que já existe, a venda aponta para o registro errado
 
 Se você deixar a venda sem pessoa só porque ninguém disse o nome, uma venda com envio, nota pedida ou prazo fica sem a identificação que ela exige.
 
-1. Procure o nome no meio de pagamento, no pagador do Pix e na loja virtual.
+1. Procure o nome no meio de pagamento, no pagador do Pix, na loja virtual e nos seguidores novos.
 2. Confira as cinco condições do Passo 3.
 3. Falhou uma: pare e identifique a pessoa.
 
@@ -136,7 +150,11 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### A cliente do cartão presencial não tem nome na venda.
 
-Procurei o pagador no meio de pagamento, no Pix e na loja virtual e não achei. A venda era presencial, à vista, sem nota nem envio, para pessoa física. Deixei a relação com a pessoa vazia, gravei os dados mínimos e comentei a venda com a data, onde procurei o nome e quem confirmou.
+Procurei o pagador no meio de pagamento, no Pix, na loja virtual e nos seguidores novos e não achei. A venda era presencial, à vista, sem nota nem envio, para pessoa física. Deixei a relação com a pessoa vazia, gravei os dados mínimos e comentei a venda com a data, onde procurei o nome e quem confirmou.
+
+### Vendemos agora uma bolsa por Pix.
+
+Achei o Pix no meio de pagamento pelo valor e pelo horário, com o nome do pagador. Entre os seguidores novos do perfil, um tinha o mesmo nome. Mostrei os dois e perguntei antes de vincular.
 
 ### A venda com envio chegou sem cliente.
 
@@ -151,6 +169,7 @@ Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na págin
 - A busca acha uma página só, e o nome completo não bate: não vincule. Leia o pagador e pergunte.
 - Cliente, unidade ou conjunto ausente: pare e pergunte. A cliente se cadastra por `definir-pessoa`, e o conjunto e a unidade não se criam aqui.
 - Telefone coletado, mesmo sem conversa no WhatsApp: é da pessoa. Cadastre na loja virtual, grave a origem e rascunhe o agradecimento e os contatos vencidos da régua.
+- Cartão presencial sem o nome do pagador: cruze os seguidores novos pelo horário e pergunte. Sem candidato, siga o Passo 3.
 - Venda anônima: a relação com a pessoa fica vazia. Não crie pessoa nem registro genérico para ela.
 - Pessoa jurídica, envio, pedido de nota, prazo, encomenda, sinal ou consignação: identifique a pessoa. Não deixe a venda anônima.
 - O nome aparece depois de a venda ficar anônima: vincule a pessoa por este passo e comente a mudança com a data.
@@ -160,6 +179,7 @@ Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na págin
 
 - O WhatsApp usado para achar a cliente parece o canal da venda. Ele só identifica a pessoa. O ponto de contato vem da pessoa, perguntado antes de criar, e `lancar-venda` o grava.
 - Nome de cliente que parece completo pode ser só o primeiro nome com a cidade errada. A página achada só vale com o nome completo ou outro dado dito.
+- Um seguidor novo com o nome do pagador parece o comprador. Seguir o perfil não prova a compra: mostre e pergunte antes de vincular.
 - Venda anônima parece venda sem dado nenhum. Data real, valor, meio de pagamento, ponto de contato e unidades continuam obrigatórios.
 
 ## Scripts disponíveis
