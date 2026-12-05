@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.2"
+  version: "0.26.3"
   aliases:
     - post-code-review
   related:
@@ -97,6 +97,7 @@ Chame `priorizar-itens` com os achados e junte o resultado com a ficha:
 
 - Um achado que coincide com um comentário já existente e ainda aberto vira resposta na thread dele, com o complemento ou um reforço curto. Não abre comentário novo, e não descarta o achado em silêncio. Em thread que o autor encerrou, ou já resolvida, não responda.
 - Antes de perguntar ao autor, verifique sozinho o que der: o comportamento no ambiente do PR, o que a dependência ou outro serviço devolve, o dado de um monitor. O comentário traz o que foi rodado e o que apareceu, e pergunta só o que está fora do alcance ou é decisão do autor.
+- Um achado sobre o que o código faz num caminho, como uma falha, uma nova tentativa ou uma borda, só se publica depois de rodar esse caminho na cópia, com um teste que você escreve e não commita, no mesmo estilo dos testes vizinhos. A leitura do código é a hipótese, e o teste a confirma ou a refuta. O comentário traz o resultado.
 - Não escreva que não conseguiu verificar antes de tentar o caminho alternativo. Um timeout no ambiente do PR pede conferir se a VPN está conectada, e a pessoa conecta. O comportamento de um framework se testa dentro dele. O que um serviço repassa se confirma no código dele e na telemetria.
 - Um achado fora do escopo do PR, como a versão de uma dependência com aviso de segurança, não vira pedido ao autor: diga à pessoa que ele merece uma tarefa à parte.
 - Um achado fraco, sem cenário concreto de falha, vira pergunta que espera resposta, tratada como importante. Nunca como "não bloqueia".
@@ -210,6 +211,14 @@ Se você ler o diff pela API do GitHub e repetir a medida do autor, a revisão n
 1. Abra a cópia no Passo 3, também em execução agendada e em PR pequeno.
 2. Rode os testes e confirme medindo o que o autor informou.
 
+### Achado de caminho só lido
+
+Se você publicar que um caminho de falha ou de nova tentativa "é leitura do código", sem ter rodado, o autor recebe uma hipótese e quem publica não sabe se o ponto é real.
+
+1. Escreva na cópia um teste que reproduza o caminho, com o mesmo tipo de mock dos testes vizinhos, e rode.
+2. Confirmado, o comentário traz o que o teste mostrou, em números quando houver. Refutado, o achado cai.
+3. Só diga que não rodou quando algo fora do seu alcance impede, como um serviço de outro time, e diga o que impede. Sem rodar, o achado é pergunta, nunca afirmação.
+
 ### Trava deixada para trás
 
 Se você sair sem remover a cópia desta tarefa, com `Cópia de trabalho` vazio a próxima revisão do repositório não começa.
@@ -259,6 +268,7 @@ Rodei a revisão e achei bloqueio. Não aprovei. Avisei que ainda não dá para 
 
 ## Pegadinhas
 
+- Ler o código e fazer a conta parecem provar um caminho de falha. É só a hipótese: o teste que roda o caminho a confirma ou a refuta.
 - A `code-review` devolve categoria e confiança. Ambas são dado de trabalho, nunca texto.
 - Um comentário que toca o mesmo trecho mas aponta outro problema não é um achado repetido.
 - Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar, mesmo com `Ler o texto antes de publicar` em `sim`.
