@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.10.0"
   related:
     - cadastrar-foto-de-moda
     - escolher-ferramentas-de-imagem
@@ -82,7 +82,7 @@ Remover o manequim de uma peça com gola ou decote exige uma foto do acabamento 
 
 A boa referência para recriar o produto isolado sem manequim são duas fotos juntas: a peça aberta sobre uma superfície, que mostra o interior da gola e o acabamento e cumpre esta exigência sem foto extra, e a mesma peça no manequim, de frente. Pé ou chão na borda da peça aberta saem na geração, e isso não é pessoa usando.
 
-Sem foto do produto sozinho, recorte a área dele em cada foto que o mostra, no manequim, com pessoa ou num conjunto, com Apple Vision ou Foundation Models quando `Preparo local da foto` está em `sim`. O recorte é um arquivo novo, e a original fica intacta. Os recortes vão à geração como referência, e o pedido diz que a foto do produto sozinho não existe e pede que a geração a crie a partir deles.
+Sem foto do produto sozinho, e com `Preparo local da foto` em `sim`, recorte a peça de cada foto que a mostra pelo script de recorte, num arquivo novo, e refaça à mão o recorte errado que a folha de comparação mostrar. Os recortes vão à geração como referência, e o pedido diz que a foto do produto sozinho não existe e pede que a geração a crie a partir deles.
 
 O recorte de um look pega pedaço de outra peça por cima, como a barra ou a etiqueta de uma camisa aberta. Antes de gerar, aponte cada detalhe que pode ser de outra peça e pergunte de qual é: resposta que não cita o detalhe não o confirma.
 
@@ -226,6 +226,8 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `crop_garment.py`: recorta a peça num JPEG novo e imprime a caixa e o método. Compila `crop_garment.swift`, num macOS.
+- Em `.agents/scripts/`: `contact-sheet` (folha de comparação), `receive-files` (receptor local) e `google-flow` (envio e download no Google Flow).
 
-1. Não há script para executar.
+1. `python3 -I scripts/crop_garment.py "<foto>" --part lower --out "<recorte.jpg>"`.
+2. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
