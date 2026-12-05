@@ -1257,6 +1257,7 @@ flowchart LR
   publicar_revisao_de_codigo --> levantar_contexto_do_pull_request
   publicar_revisao_de_codigo --> priorizar_itens
   rascunhar_mensagem --> acompanhar_resposta_no_whatsapp
+  rascunhar_mensagem --> acompanhar_veiculo
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
   rascunhar_mensagem --> conversar_no_whatsapp
   rascunhar_mensagem --> definir_janela_de_contato
@@ -1270,6 +1271,7 @@ flowchart LR
   rascunhar_mensagem --> escrever_data
   rascunhar_mensagem --> escrever_link
   rascunhar_mensagem --> procurar_agenda
+  rascunhar_mensagem --> procurar_antes_de_perguntar
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
   rascunhar_mensagem --> retomar_rascunho_pendente
