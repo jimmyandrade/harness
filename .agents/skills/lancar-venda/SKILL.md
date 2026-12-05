@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.23.0"
   aliases:
     - definir-venda
   related:
@@ -93,6 +93,10 @@ A situação da unidade não é a quantidade dos canais, que segue `sincronizar-
 
 A data real da venda fica na data e hora da venda. Ponto de contato entra quando a venda aconteceu nele. O projeto chega por esse ponto, e a ordem do projeto é calculada. Não preencha.
 
+Venda que também vai para a loja on-line, inclusive a presencial que a pessoa pede para registrar lá: crie antes o pedido na loja, com a pessoa cliente, o valor pago e a entrega, e só depois a venda no Notion. A venda nasce com o pedido, o ID da confirmação, o link e a data do lançamento na loja. Mostre o plano das duas gravações e espere o sim.
+
+Produto que não existe na loja entra no pedido como item avulso, com o nome da variante e o preço pago, e o pedido não baixa estoque. Sem permissão para criar o pedido direto, crie um pedido em rascunho, conclua-o como pago e registre a entrega da retirada, sem avisar a cliente.
+
 Quando o pedido da loja on-line é lançamento retroativo de uma venda que já ocorreu, siga `procurar-venda` para achar a venda original pela data real, pelo cliente e pelas unidades. Vincule o pedido nessa página. Não crie outra. Sem a venda original, pare e pergunte.
 
 A data da loja fica no campo de lançamento na loja. Pedido, ID da confirmação e link do pedido entram para conciliar com o canal. Data real, meio de pagamento, valor e contexto permanecem. Contexto é cliente, unidades, conjunto, ponto de contato, local e forma de entrega. O meio e o valor do lançamento tardio não substituem os da venda real.
@@ -148,6 +152,13 @@ Unidade marcada como vendida sem venda vinculada: diga qual é e pergunte. Não 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Venda gravada antes do pedido da loja
+
+Se você criar a venda antes do pedido na loja, ela nasce sem os dados do pedido e pede uma segunda edição.
+
+1. Com o sim do plano, crie o pedido na loja primeiro.
+2. Crie a venda já com os dados dele.
 
 ### Venda duplicada pelo retroativo
 
