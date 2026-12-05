@@ -1431,6 +1431,7 @@ flowchart LR
   usar_whatsapp_web --> conversar_no_whatsapp
   usar_whatsapp_web --> definir_negociacao
   usar_whatsapp_web --> definir_rotina
+  usar_whatsapp_web --> dividir_mensagem
   usar_whatsapp_web --> escrever_data
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video
