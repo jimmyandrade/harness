@@ -3,7 +3,7 @@ name: anexar-arquivo-no-whatsapp
 description: Anexa e envia um arquivo já aprovado pelo WhatsApp Web, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.7.3"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
@@ -53,8 +53,8 @@ O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada 
 - [ ] Abra o destino e o menu Anexar.
 - [ ] Rode o script de captura.
 - [ ] Clique em Fotos e vídeos, ou em Documento para um documento.
-- [ ] Confira a entrada capturada: `data-wa-captured` preenchido e, para foto, `accept` com `video`. A que já existia, só com `image/*`, é a da figurinha: não use.
-- [ ] Ache o novo `file-input` com `find` ou `read_page` e envie o arquivo a ele com `file_upload`.
+- [ ] Confira a entrada capturada: o script lhe dá o nome `anexo-foto`, quando o `accept` tem `video`, ou `anexo-documento`. Sem esse nome, a entrada é a da figurinha: não envie nada a ela.
+- [ ] Ache a entrada pelo nome, com `find`, e envie o arquivo a ela com `file_upload`. Dois `file-input` na lista não bastam: use só o que tem o nome.
 - [ ] Confira a pré-visualização. Foto tem o campo de legenda e o botão de mais. Sem legenda é figurinha: feche no X e recomece.
 - [ ] Envie.
 - [ ] Rode o script de restauração.
@@ -151,6 +151,7 @@ window.__origClick = window.__origClick || HTMLInputElement.prototype.click;
 HTMLInputElement.prototype.click = function () {
   if (this.type === 'file') {
     this.setAttribute('data-wa-captured', String(window.__waInputs.length));
+    this.setAttribute('aria-label', /video/.test(this.accept) ? 'anexo-foto' : 'anexo-documento');
     this.style.display = 'none';
     document.body.appendChild(this);
     window.__waInputs.push(this);
