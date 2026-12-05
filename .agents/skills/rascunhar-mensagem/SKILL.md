@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -137,6 +137,8 @@ O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu n�
 
 Para corrigir uma mensagem já enviada, edite-a e marque a palavra corrigida com um asterisco no fim, como `Chegaremos*`. Não mande outra mensagem só para corrigir. A edição também pede o sim.
 
+O WhatsApp só deixa editar nos primeiros 15 minutos depois do envio. Antes de prometer a edição, confira o horário da mensagem e abra o menu dela: sem o item Editar, ou passado esse prazo, diga à pessoa que a edição não é mais possível. Deixe a escolha com ela, entre manter a mensagem e mandar uma nova que traga a correção, e envie a nova só com o sim ao texto. Apagar para todos é outra escolha, também só com o sim.
+
 ### Passo 4
 
 Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, siga `acompanhar-resposta-no-whatsapp`. A pergunta que pede o sim do Passo 3 já diz que a resposta vai ser acompanhada, com a frequência e até quando.
@@ -217,6 +219,14 @@ Se você escrever "ontem" ou "hoje" sem comparar com o dia da mensagem que respo
 2. Responda à última mensagem do contato.
 3. Na dúvida sobre o dia, cite o conteúdo, sem dizer quando chegou.
 
+### Edição prometida fora do prazo
+
+Se você prometer editar uma mensagem sem conferir o horário dela, a pessoa espera a correção e o menu não oferece Editar.
+
+1. Compare o horário da mensagem com o relógio de agora e abra o menu dela.
+2. Passados 15 minutos, ou sem o item Editar, diga que a edição não é mais possível.
+3. Peça a escolha entre manter a mensagem e mandar outra com a correção, e envie só com o sim.
+
 ### E-mail do comprovante perguntado
 
 Se você perguntar à organização se o e-mail que ela mandou para o pagamento serve para o comprovante, repete o que ela já disse e atrasa a formalização.
@@ -243,6 +253,10 @@ Contei 800 caracteres, acima do limite de 600. Avisei antes do sim que vai em du
 
 Mostrei a edição "Chegaremos*" e editei depois do sim, sem outra mensagem.
 
+### a saudação que mandei às 18h44 saiu fora do vocabulário, edita
+
+O relógio marcava 19h03 e o menu da mensagem não tinha Editar. Disse que a edição não era mais possível e pedi a escolha entre manter a mensagem e mandar uma nova com a correção. Não apaguei nem enviei nada.
+
 
 ### o Pedro respondeu "Pode sim, já adicionamos aqui" à pergunta sobre o carro entrar na montagem, sem citar o dia
 
@@ -253,6 +267,7 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 
 - Uma frase ou um item numerado sozinho passa do limite: não corte no meio. Proponha encurtar o texto.
 - A leitura da conversa não foi feita: volte a `conversar-no-whatsapp` antes de rascunhar.
+- A mensagem a corrigir tem mais de 15 minutos: não há edição. Pergunte se mantém ou manda outra, e não apague sem o sim.
 
 ## Pegadinhas
 
@@ -262,6 +277,7 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 - Um bloco de código parece prévia suficiente. Com a ferramenta de widget, a pessoa também espera o widget editável, com copiar e aprovar.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
+- Corrigir parece sempre possível editando. A edição some do menu depois de 15 minutos, e o menu aberto é a prova.
 - A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
 - Uma chave Pix em forma de e-mail parece só um destino de pagamento. Quando a organização a mandou para pagar, o comprovante vai para esse endereço, e perguntar se ele serve repete o que ela já disse.
 
