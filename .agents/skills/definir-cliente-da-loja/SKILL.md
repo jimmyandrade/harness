@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -41,7 +41,7 @@ Quem demonstrou interesse e ainda não comprou entra com o `Tipo de público de 
 
 ### Passo 3
 
-Achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
+Achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. O nome do cliente leva como a pessoa é chamada e, no sobrenome, o restante do nome civil. Sem cliente, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8. Quando o WhatsApp mostra o número sem o 9, o cliente da loja leva o 9, a página da pessoa guarda o número como o WhatsApp mostra, e um comentário datado na página diz a diferença.
 
 ### Passo 4
