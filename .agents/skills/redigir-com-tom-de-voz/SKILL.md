@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.33.0"
+  version: "0.34.0"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -48,6 +48,8 @@ Antes de criar, redigir, editar, revisar ou responder, consulte o vocabulário e
 Texto que vai ser enviado por um conector, como uma resposta de e-mail, depende da ferramenta de envio. Antes de redigir, confira se as configurações da ferramenta a liberam. Sem a liberação, peça-a logo, com o nome da ferramenta, em vez de descobrir o bloqueio só no envio. A liberação não dispensa o sim da pessoa ao texto e ao destino. Se o envio for bloqueado mesmo assim, deixe o rascunho no destino e diga o que bloqueou.
 
 O texto redigido que a pessoa vai aprovar antes do envio, no bloco e no widget, segue `rascunhar-mensagem`.
+
+Todo texto que a pessoa vai aprovar, para enviar ou para gravar, como uma descrição de produto, aparece inteiro na mesma resposta que pede a aprovação, em citação. Um texto mostrado antes, um resumo ou o diff não valem: reexiba o texto atual a cada pedido de aprovação, com a caixa do nome do produto e as correções já aplicadas.
 
 Consulte o vocabulário com `consultar-vocabulario`, com as `tags` de quem fala, do evento, do canal e do formato do texto, no idioma do texto que vai escrever. Ele classifica o texto, consulta cada expressão que o texto pode usar, inteira, e devolve o `when` dos termos permitidos com ressalva, que vale para este texto.
 
@@ -118,6 +120,14 @@ Evento com convidada, convidado ou organização de fora, quando a pessoa pede o
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Aprovação pedida sem o texto
+
+Se você perguntar "aprova?" sem mostrar o texto na mesma resposta, a pessoa não tem o que aprovar e repete o pedido.
+
+1. Mostre o texto inteiro, em citação, na mesma resposta que pede a aprovação.
+2. Reexiba o texto a cada pedido, com as correções já aplicadas.
+3. Não resuma o texto nem aponte uma resposta anterior.
 
 ### Copy sem fonte
 
@@ -248,6 +258,7 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 
 ## Pegadinhas
 
+- Um texto mostrado antes parece aprovado por já ter sido lido. Depois de uma correção, o texto mudou: a aprovação pede o texto atual, inteiro, na mesma resposta.
 - Texto fluido parece aprovado. Sem contexto, canal, público, fonte da marca, vocabulário e intenção, a copy espera.
 - Pontuação e diminutivo parecem neutros. Os que o vocabulário proíbe saem quando enfraquecem desejo, clareza, personalidade ou potência comercial.
 - Uma frase cadastrada parece valer para qualquer texto. A fala em primeira pessoa de uma pessoa só entra no texto dela.
