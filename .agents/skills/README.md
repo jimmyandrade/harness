@@ -22,6 +22,7 @@ flowchart LR
     acompanhar_veiculo["acompanhar-veiculo"]
     analisar_perfil_social["analisar-perfil-social"]
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
+    anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
     associar_venda_a_pessoa["associar-venda-a-pessoa"]
@@ -312,7 +313,11 @@ flowchart LR
   analisar_regulamento_da_oportunidade --> inscrever_na_oportunidade
   analisar_regulamento_da_oportunidade --> organizar_ponto_de_contato
   analisar_regulamento_da_oportunidade --> procurar_tarefa
+  anexar_arquivo --> anexar_arquivo_no_notion
+  anexar_arquivo --> anexar_arquivo_no_whatsapp
+  anexar_arquivo_no_notion --> anexar_arquivo
   anexar_arquivo_no_notion --> procurar_antes_de_perguntar
+  anexar_arquivo_no_whatsapp --> anexar_arquivo
   anexar_arquivo_no_whatsapp --> conversar_no_whatsapp
   anexar_arquivo_no_whatsapp --> rascunhar_mensagem
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
@@ -1318,6 +1323,7 @@ flowchart LR
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
   registrar_ciclo_do_ativo --> mesclar_registro
+  registrar_evidencia_visual --> anexar_arquivo
   registrar_evidencia_visual --> criar_pull_request
   registrar_preco_de_combustivel --> definir_empresa
   registrar_preco_de_combustivel --> definir_viagem
