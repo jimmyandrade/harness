@@ -3,13 +3,14 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.4.9"
+  version: "0.5.0"
   related:
     - procurar-tarefa
     - definir-tarefa
     - definir-artigo-da-base-de-conhecimento
     - definir-post-mortem
     - definir-pessoa
+    - levantar-fatos-na-fonte
     - acompanhar-retornos-pendentes
     - redigir-com-tom-de-voz
     - conversar-no-whatsapp
@@ -41,8 +42,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Receba o problema: o que acontece, quem relatou, quando e onde.
 Carregue esta habilidade antes de ler código ou de perguntar se a pessoa quer que você investigue: a pergunta já é o começo da investigação.
 Quando o relato é uma mensagem ou thread do Slack, reaja a ela com o emoji de olhos (`eyes`) antes de ler os detalhes, para quem acompanha ver que alguém assumiu. Se a reação já estiver lá, não repita.
-Leia o relato na fonte: o conector primeiro e, sem ele, cada navegador disponível, o interno do aplicativo e o da pessoa por extensão, que costuma já estar logado.
-Só diga que falta acesso à fonte, ou peça à pessoa que entre nela, depois que todos esses caminhos falharam.
+Leia o relato na fonte, seguindo `levantar-fatos-na-fonte`: o navegador da pessoa, por extensão, costuma já estar logado.
 Uma página que só redireciona costuma oferecer o link para abrir no navegador: siga-o.
 Siga `procurar-tarefa` com esse assunto. Sem tarefa, crie uma com `definir-tarefa`, com quem relatou e a data do relato.
 Todo aviso de andamento a quem relatou leva o link da tarefa.
@@ -83,9 +83,8 @@ Corte os eventos por navegador, dispositivo e versão e conte quantos eventos da
 Liste as hipóteses, da que a evidência mais apoia para a que menos apoia.
 Confira cada uma na fonte: a tela da ferramenta, o registro, a configuração ou quem administra.
 Só leia nesse passo. Uma correção que muda algo, como uma permissão, um pagamento ou uma configuração, espera o sim da pessoa, com o que muda e o risco.
-Cada hipótese e cada ponto que você ainda não conferiu e que dá para conferir, você confere antes de responder, no código, nos dados e nas ferramentas ao seu alcance, o console da ferramenta aberto nos dois navegadores, o interno e o da pessoa. O objetivo é achar a causa.
+Cada hipótese e cada ponto que você ainda não conferiu e que dá para conferir, você confere antes de responder, seguindo `levantar-fatos-na-fonte`, no código, nos dados e nas ferramentas ao seu alcance, o console da ferramenta aberto nos dois navegadores, o interno e o da pessoa. O objetivo é achar a causa.
 A resposta dá o veredito de cada hipótese: confirmada, descartada ou sem acesso. "Provavelmente", com a fonte ao alcance, volta para a investigação.
-Só fica como "não verificado" o que depende de um acesso que nenhum caminho ao seu alcance dá: diga qual fonte falta e quem tem.
 Quando o que se procura é onde algo está no código, como um texto, uma constante ou um código de cupom visto no site, busque nos arquivos versionados (`git grep`), não na árvore inteira: as pastas de build, como `.next` e `dist`, enchem a lista e escondem o resultado.
 Leia a saída inteira, ou tire as pastas de build, antes de dizer que não achou: uma lista cortada não prova ausência.
 Sem resultado no repositório aberto, amplie sem perguntar: os outros repositórios locais da pessoa e a busca de código da organização no GitHub (`gh search code`).
@@ -142,14 +141,6 @@ Se você investigar sem tarefa, o andamento fica na conversa e quem relatou não
 1. Crie a tarefa antes de começar.
 2. Ponha o link em todo aviso.
 
-### Relato sem acesso à fonte
-
-Se você abrir só o navegador interno, cair no login e pedir à pessoa que entre, ela perde tempo com um caminho que o navegador dela já abria.
-
-1. Tente o conector da fonte.
-2. Sem ele, tente cada navegador disponível, o interno do aplicativo e o da pessoa por extensão.
-3. Só peça ajuda depois que todos falharam, e diga o que tentou.
-
 ### Cobrança sem dossiê
 
 Se você cobrar o atendente do portal só com o relato da pessoa, ele não acha o cadastro e a conversa recomeça a cada contato.
@@ -169,16 +160,10 @@ Se você responder com a primeira hipótese sem conferir, a causa errada vira o 
 
 Se você entregar uma lista do que não conferiu, como se um erro é esperado ou como uma taxa se compara com a normal, a pessoa fica sem causa e tem de pedir de novo.
 
-1. Confira cada um desses pontos que esteja ao seu alcance antes de responder.
-2. Só deixe como "não verificado" o que exige acesso que você não tem, e diga qual e quem tem.
-3. Não proponha tarefa de correção enquanto a causa não estiver entendida.
-4. Antes de pedir a quem relatou um dado do caso, como o id, a cor, a versão ou o que foi cadastrado, procure-o por conta própria: no que a ferramenta de monitoramento registrou no horário do relato, no conector da fonte e no navegador.
-5. Só peça a quem relatou depois que cada um desses caminhos falhou, e diga o que cada um devolveu.
-6. Não diga que um sistema não dá acesso, nem descreva o que ele mostra, sem ter tentado abri-lo: sem a tentativa, a frase é suposição.
-7. Quando o próximo passo é um teste ou uma consulta ao seu alcance, rode-o no mesmo turno em vez de propô-lo. Proponha à pessoa só o que depende de acesso ou de decisão dela.
-8. Um limite que fala do ambiente de execução, como o sistema, a arquitetura ou a versão, confere-se nos registros das execuções reais, como o job de integração contínua e o log do build, antes de aparecer como pendência.
-9. Uma reprodução num exemplo mínimo cobre o mecanismo. Diga isso, e rode no ambiente real o que estiver ao seu alcance. O que exige subir uma branch ou um pull request, diga qual é e pergunte.
-10. Antes de responder, releia o que ficou sem conferir. O que uma consulta ao seu alcance resolve volta para a investigação, e a resposta só sai quando a lista restante é de acesso que falta.
+1. Siga `levantar-fatos-na-fonte`: confira cada ponto ao seu alcance antes de responder e deixe como "não verificado" só o que exige acesso que você não tem.
+2. Não proponha tarefa de correção enquanto a causa não estiver entendida.
+3. Um limite que fala do ambiente de execução, como o sistema, a arquitetura ou a versão, confere-se nos registros das execuções reais, como o job de integração contínua e o log do build, antes de aparecer como pendência.
+4. Uma reprodução num exemplo mínimo cobre o mecanismo. Diga isso, e rode no ambiente real o que estiver ao seu alcance. O que exige subir uma branch ou um pull request, diga qual é e pergunte.
 
 ### Código procurado só até onde a lista cabe
 
