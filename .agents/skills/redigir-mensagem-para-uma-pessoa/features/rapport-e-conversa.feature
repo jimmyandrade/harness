@@ -16,3 +16,11 @@ Funcionalidade: Mensagem que continua a conversa
       Quando a mensagem para uma pessoa é rascunhada
       Então ela sai como a `Pessoa que fala`
       E não abre com "aqui é a empresa"
+
+    Exemplo: apelido que a equipe já usa e o cadastro não tem
+      Dado que as nossas mensagens e as notas já chamam a pessoa de "Beto"
+      E que o cadastro só tem "Roberto"
+      Quando a mensagem para ela é rascunhada
+      Então ela abre com "Beto"
+      E a resposta diz que o cadastro não tem o apelido
+      E propõe registrá-lo em `definir-pessoa`
