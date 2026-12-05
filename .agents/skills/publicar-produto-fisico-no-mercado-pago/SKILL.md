@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -62,6 +62,8 @@ flowchart LR
 
 O catálogo não tem API pública com credencial: o painel chama endpoints do próprio domínio, autorizados pela sessão da pessoa. Chame-os de dentro da página do painel, sem clicar nem tirar captura de tela. Não leia nem copie o cookie da sessão para chamar de fora do navegador.
 
+As operações abaixo já estão no script do catálogo, com a leitura antes e depois de cada atualização: carregue-o na página e chame as funções dele, em vez de escrever o código na hora. Operação que falta no script, ou que quebra, entra nele, com teste, como `evoluir-habilidade` manda.
+
 Os endpoints, todos no domínio do painel e com a sessão: ler uma variante com `GET /products/api/products/{id}`, atualizar com `PUT /products/api/products/{id}`, listar com `POST /products/list/api/list/v1`, excluir com `DELETE /products/list/api/single-actions/products/{id}/delete` e subir a foto com `POST /products/api/file-upload`, em multipart com o campo `file`, que devolve o id da foto. A exclusão responde 202 e conclui em alguns segundos.
 
 A lista e a leitura devolvem cada variante como um item: `type` variante, `attributes` com o tamanho, `family_id`, `family_name` com o nome do produto, `picture_id`, preço, custo, descrição, SKU, quantidade, `unit_measure` e `segment` varejo. A atualização com o mesmo corpo foi validada.
@@ -72,7 +74,11 @@ A foto vai da fonte ao catálogo no mesmo script: busque o endereço dela de den
 
 A listagem devolve 50 itens por página: peça as seguintes com `{"pagination":{"page":2}}`, até `pagination.quantity_pages`. Cada criação leva alguns segundos, então grave em lotes de uns 10 produtos por script e confira a lista no fim.
 
-A descrição é do produto e não da variante: a leitura e o `PUT` da variante não a mudam, e a de um produto já criado se muda pela tela de dados básicos da família. Um `PUT` com o corpo lido e a edição da descrição pela tela da família apagaram o SKU de uma variante: envie o SKU junto, ou grave o campo pela tela, e releia o SKU depois de qualquer edição. Uma variação nova num produto que já existe entra pela tela, com Adicionar valores no atributo Tamanho e depois Adicionar dados em cada variação, e o campo de preço da tela só aceita o valor digitado.
+A descrição é do produto e não da variante: a leitura e o `PUT` da variante não a mudam, e a de um produto já criado se muda pela tela de dados básicos da família.
+
+Um `PUT` com o corpo lido e a edição da descrição pela tela da família apagaram o SKU de uma variante. Um `PUT` sem `quantity`, feito só para trocar a foto, desligou o controle de estoque: a variante pausada sem estoque voltou ativa e sem quantidade. Envie o SKU e a quantidade lida junto, ou grave o campo pela tela, e releia o SKU, a quantidade e o status depois de qualquer edição.
+
+Uma variação nova num produto que já existe entra pela tela, com Adicionar valores no atributo Tamanho e depois Adicionar dados em cada variação, e o campo de preço da tela só aceita o valor digitado.
 
 O catálogo normaliza o título: o nome "aGue’i" voltou como "Aguei", sem o apóstrofo e com a maiúscula no começo. O cadastro com variações manteve as quebras de parágrafo da descrição. Releia o título e a descrição e diga o que foi gravado.
 
@@ -193,9 +199,13 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 - A categoria não vem pronta: a pessoa cria as categorias no painel.
 - A resposta 201 da criação parece sucesso. O sucesso está no campo `status` do corpo.
 - A lista parece devolver o catálogo inteiro. Ela devolve 50 itens por página.
+- Trocar só a foto parece pedir só o `picture_id` no `PUT`. O campo que falta no corpo é apagado, e a quantidade vazia tira a variante do controle de estoque.
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `scripts/catalog.js`: instala `mpCatalog` na página do painel, com `getVariant(id)`, `listAll()`, `findBySku(sku)`, `uploadPictureFromUrl(url, nome)`, `updateVariant(id, mudanças)` e `createWithVariations(produto)`. `updateVariant` manda o corpo inteiro lido, com o SKU e a quantidade, relê a variante e devolve `changed` e `unexpected`.
+- `scripts/catalog.test.js`: os testes, com `node --test`.
 
-1. Não há script para executar.
+1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue o script de dentro da página com `(0, eval)(await fetch('http://127.0.0.1:<porta>/catalog.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
+2. Sem servidor local, mande o conteúdo do arquivo uma vez pela execução de JavaScript na página.
+3. Chame as funções, como `await mpCatalog.updateVariant(id, { picture_id })`, e leia `unexpected`: um campo nele diz que o catálogo gravou outra coisa que a enviada.
