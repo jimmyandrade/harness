@@ -1239,6 +1239,8 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
+  publicar_produto_fisico_na_loja_virtual --> consultar_vocabulario
+  publicar_produto_fisico_na_loja_virtual --> definir_vocabulario
   publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
   publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
