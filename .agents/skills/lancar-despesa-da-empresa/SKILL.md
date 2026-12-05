@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.1"
+  version: "0.16.2"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -24,6 +24,7 @@ metadata:
     - lancar-despesa-pessoal
     - ler-pagamentos-da-plataforma
     - reconhecer-imagem
+    - registrar-aporte-ou-retirada
 ---
 
 # Lançar despesa da empresa
@@ -167,6 +168,10 @@ A falta da relação não autoriza copiar a placa para texto livre nem declarar 
 
 Quem recebeu e de qual conta saiu o dinheiro segue `identificar-pagamento`: ele vincula a empresa recebedora e a conta de origem à mesma despesa, sem bloquear o lançamento quando a conta ainda não foi identificada.
 
+A conta que pagou sai da origem do comprovante desta transação, conferida no cadastro de contas: um CPF na origem é conta de pessoa física, e o CNPJ no nome é conta da empresa. Não copie a conta de outra despesa da mesma recebedora, porque a origem muda de um pagamento para o outro.
+
+O dinheiro de pessoa ligada que paga direto à recebedora, sem passar pela conta da empresa, deixa a despesa com a pessoa como quem pagou e a conta pessoal dela como conta que pagou. A contrapartida entre a pessoa e a empresa segue `registrar-aporte-ou-retirada`.
+
 Grave os dados nas propriedades mapeadas, não no corpo. Separe a data do documento da data de pagamento. Não invente valor, data, conta, finalidade, categoria nem parcelas. Um valor ou uma data que a pessoa informa de memória e que diverge da evidência, como o extrato ou o comprovante, não substitui o da evidência: grave o da evidência e aponte a diferença na resposta.
 
 Desconto por antecipação, juros e multa mudam o valor pago, não o original: grave o valor cheio da cobrança no valor original e o efetivamente pago no valor final. Juros e multa vão nos campos deles quando a evidência os separa. Campo opcional ausente fica pendente; produto, finalidade e informação necessária à classificação não são opcionais. Preserve o modelo da página.
@@ -278,6 +283,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - Uma chave Pix parecida com a do cadastro parece a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
 - O recibo parece dizer quem pagou. Ele traz o viajante e o final do cartão, não o titular.
 - A pessoa pagadora parece independente da conta que pagou. Sem sinal de que outra pessoa arcou, ela é a titular da conta.
+- A conta da despesa anterior da mesma recebedora parece a conta desta. Leia a origem do comprovante: CPF é conta pessoal, CNPJ no nome é conta da empresa.
 - O mapeamento pode estar atrás da base. Um nome de propriedade que o esquema não mostra é divergência do mapeamento, não falta de acesso nem campo vazio.
 
 ## Scripts disponíveis

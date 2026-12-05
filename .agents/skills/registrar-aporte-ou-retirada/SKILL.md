@@ -1,10 +1,10 @@
 ---
 name: registrar-aporte-ou-retirada
-description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou tira dela, como aporte, empréstimo, devolução e retirada, depois do parecer do agente de contabilidade. Usada quando um Pix ou comprovante leva dinheiro de uma conta pessoal à da empresa, ou o contrário, sem ser venda nem gasto. NÃO serve para venda, despesa, bem durável nem dívida com cobranças.
+description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou tira dela, como aporte, empréstimo, devolução e retirada, depois do parecer do agente de contabilidade. Usada quando um Pix ou comprovante leva dinheiro de uma conta pessoal à da empresa, ou o contrário, ou quando a pessoa paga direto a terceira um gasto da empresa. NÃO serve para venda, despesa, bem durável nem dívida com cobranças.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -41,13 +41,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Registrar o dinheiro que passa entre uma pessoa ligada à empresa e a conta dela, e encaminhar o que não é isso, é esta habilidade. O data source vem de `Banco de movimentações` ou da pessoa, na execução. Se ele não estiver no workspace conectado, pare. Não use o de outro workspace.
+Registrar o dinheiro que passa entre uma pessoa ligada à empresa e a empresa, e encaminhar o que não é isso, é esta habilidade. Isso inclui o gasto da empresa que a pessoa paga direto à terceira, sem passar pela conta da empresa: a despesa é de `lancar-despesa-da-empresa`, e a contrapartida entre a pessoa e a empresa é daqui. O data source vem de `Banco de movimentações` ou da pessoa, na execução. Se ele não estiver no workspace conectado, pare. Não use o de outro workspace.
 
 ```mermaid
 flowchart LR
-  T{O que chegou?} -->|dinheiro de pessoa ligada para a empresa, ou da empresa para ela| A[Aqui]
+  T{O que chegou?} -->|dinheiro de pessoa ligada para a empresa, ou da empresa para ela, ou gasto da empresa pago direto por ela| A[Aqui]
   T -->|venda| V[lancar-venda]
-  T -->|gasto da empresa, inclusive pró-labore| D[lancar-despesa-da-empresa]
+  T -->|gasto pago pela conta da empresa, inclusive pró-labore| D[lancar-despesa-da-empresa]
   T -->|bem durável| I[definir-ativo-imobilizado]
   T -->|contrato ou dívida com cobranças| O[definir-obrigacao-financeira]
   T -->|entre contas do mesmo titular| N[Não é movimentação: não grave]
@@ -57,7 +57,7 @@ Sem a lista, diga a limitação e sugira a estrutura do Passo 4. Não crie banco
 
 ### Passo 2
 
-Leia a evidência antes de perguntar: valor, data e hora no fuso da conta de origem, quem enviou e quem recebeu, as duas contas, o ID da transação e a finalidade que a pessoa disse. Confira, no cadastro da conta por `definir-conta-bancaria`, que a conta de destino é da empresa: o documento da chave Pix do comprovante tem de bater.
+Leia a evidência antes de perguntar: valor, data e hora no fuso da conta de origem, quem enviou e quem recebeu, as duas contas, o ID da transação e a finalidade que a pessoa disse. Confira, no cadastro da conta por `definir-conta-bancaria`, a conta de destino: o documento da chave Pix do comprovante tem de bater. Na entrada de dinheiro, ela é da empresa. No pagamento direto à terceira, o destino é a recebedora do gasto e a conta de origem é pessoal, pelo CPF do comprovante.
 
 Sem a finalidade, ou sem saber se haverá devolução, pergunte uma vez. Não conclua a natureza pelo valor, redondo ou não.
 
@@ -72,7 +72,7 @@ O parecer diz o que o enquadramento da empresa permite. Uma empresa sem sócio, 
 Procure antes de criar, pelo ID da transação e, sem ele, por valor, data e pessoa. Achada, complete a página e não duplique. Crie uma página por movimentação, com os nomes de propriedade lidos nas instruções do projeto:
 
 - título, sentido (entrada ou saída da empresa), natureza e valor;
-- data e hora, conta de origem, conta de destino, pessoa e ID da transação;
+- data e hora, conta de origem, conta de destino (vazia no pagamento direto à terceira), pessoa e ID da transação;
 - comprovante, finalidade, forma de devolução e situação de conciliação;
 - empréstimo que a devolução quita e saldo a devolver;
 - viagem, despesa ou venda relacionada.
@@ -83,7 +83,7 @@ Propriedade que falta não é criada. Diga a limitação, grave o dado num comen
 
 A devolução em dinheiro é outra movimentação, de sentido contrário, ligada ao empréstimo que quita. O saldo a devolver sai da soma lida na lista, nunca refeito pela conversa. A devolução em produtos é venda: siga `lancar-venda` com o parecer e ligue a venda à movimentação.
 
-A despesa que o dinheiro financia segue `lancar-despesa-da-empresa`, paga pela conta da empresa. O dinheiro da pessoa não vira despesa. Histórico, decisão e conversa vão em comentário datado na página, nunca no corpo.
+A despesa que o dinheiro financia segue `lancar-despesa-da-empresa`. Paga pela conta da empresa, o dinheiro da pessoa não vira despesa. Paga direto pela pessoa, a despesa leva a pessoa como quem pagou, o caixa bancário da empresa não muda e a movimentação registra só a contrapartida. Histórico, decisão e conversa vão em comentário datado na página, nunca no corpo.
 
 ### Passo 6
 
@@ -135,6 +135,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 A conta de destino era da empresa, pelo documento da chave Pix. Chamei o agente `contabilidade`, que apontou mútuo como natureza provável e deixou a devolução em aberto. A natureza ficou `A confirmar`. A lista não existia: disse a limitação, sugeri o banco e gravei um comentário datado na conta da empresa.
 
+### Pix de R$ 560,00 da minha conta pessoal direto para a organizadora da feira, para pagar a tenda da empresa
+
+O comprovante mostrava CPF na origem e a recebedora no destino, sem conta da empresa. A despesa ficou em `lancar-despesa-da-empresa`, com a pessoa como quem pagou e a conta pessoal como conta que pagou. O agente `contabilidade` apontou a contrapartida como empréstimo, reembolso ou doação, e a natureza ficou `A confirmar`.
+
 ### Devolvi os R$ 191,43 em dinheiro
 
 Criei uma movimentação de saída ligada ao empréstimo e li o saldo a devolver na lista, que ficou em zero.
@@ -146,6 +150,7 @@ Criei uma movimentação de saída ligada ao empréstimo e li o saldo a devolver
 - A empresa não tem sócio: o parecer diz o que muda na natureza. Não grave aporte de capital.
 - A devolução vai ser em produtos: é venda. Siga `lancar-venda` com o parecer antes de entregar.
 - O comprovante mostra duas contas do mesmo titular: não é movimentação. Não grave.
+- A pessoa pagou direto à terceira um gasto da empresa: lance a despesa e registre a movimentação `A confirmar`, sem conta de destino da empresa.
 - O mesmo comprovante chega de novo: busque pelo ID da transação e não duplique.
 - O parecer não fechou: a natureza fica `A confirmar` e a resposta diz o que falta.
 
@@ -154,7 +159,8 @@ Criei uma movimentação de saída ligada ao empréstimo e li o saldo a devolver
 - Um Pix de uma pessoa ligada parece transferência entre contas. Só é entre contas do mesmo titular quando o titular é o mesmo. Outra pessoa na origem é movimentação.
 - O valor com centavos parece pagamento de algo, e o redondo parece aporte. O valor não diz a natureza: o parecer diz.
 - Aporte parece sempre capital. Empresa sem sócio não tem capital social, e o dinheiro de terceiro costuma ser empréstimo, reembolso ou doação.
-- A despesa que o dinheiro paga parece a própria movimentação. São duas páginas, e a despesa sai da conta da empresa.
+- A despesa que o dinheiro paga parece a própria movimentação. São duas páginas, e a despesa sai da conta da empresa ou direto da pessoa.
+- O pagamento direto da pessoa à terceira parece não ter movimentação, porque a conta da empresa não foi usada. A empresa passa a dever à pessoa, ou a receber uma doação, e isso é movimentação.
 - O nome do banco de movimentações não é padrão do core. Ele vem das instruções do projeto ou da pessoa.
 - O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
