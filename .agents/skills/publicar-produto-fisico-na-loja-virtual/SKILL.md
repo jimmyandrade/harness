@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   aliases:
     - definir-produto-na-loja
   related:
@@ -11,6 +11,8 @@ metadata:
     - sincronizar-estoque-dos-canais
     - identificar-duplicata
     - redigir-com-tom-de-voz
+    - consultar-vocabulario
+    - definir-vocabulario
     - evoluir-habilidade
 ---
 
@@ -42,6 +44,8 @@ Antes de criar um produto, procure na loja o que pode ser o mesmo, seguindo `ide
 O título da loja é o nome completo do produto no registro. Um título mais curto que o nome do registro é divergência: mostre e proponha o alinhamento.
 
 O título mantém a grafia do registro, com as maiúsculas internas, como em tanGa. Um canal que normaliza o nome, como o catálogo da maquininha, fica com a grafia dele, e a resposta diz isso.
+
+Antes de gravar o título, consulte o nome inteiro no vocabulário, com `consultar-vocabulario`. Nome proibido ou com a caixa diferente da cadastrada é divergência do registro: mostre a grafia do vocabulário e, com o sim, renomeie no registro e na loja, guardando o nome antigo nas Variações de nome. Nome sem linha no vocabulário segue `definir-vocabulario` antes da publicação.
 
 ### Passo 3
 
@@ -94,6 +98,13 @@ Na resposta, mande o link de cada produto criado ou alterado: o do painel da loj
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Nome fora do vocabulário
+
+Se você copiar o nome do registro sem consultar o vocabulário, a loja publica uma grafia que a marca já proibiu, como o nome sem o hífen decidido.
+
+1. Consulte o nome inteiro no vocabulário antes de gravar o título.
+2. Proibido ou com a caixa errada: mostre a grafia certa e renomeie no registro e na loja com o sim.
 
 ### Slug que corta o nome
 
