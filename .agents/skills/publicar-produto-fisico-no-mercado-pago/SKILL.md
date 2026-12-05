@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -61,6 +61,8 @@ flowchart LR
 ```
 
 O catálogo não tem API pública com credencial: o painel chama endpoints do próprio domínio, autorizados pela sessão da pessoa. Chame-os de dentro da página do painel, sem clicar nem tirar captura de tela. Não leia nem copie o cookie da sessão para chamar de fora do navegador.
+
+As operações abaixo já estão no script do catálogo, com a leitura antes e depois de cada atualização: carregue-o na página e chame as funções dele, em vez de escrever o código na hora. Operação que falta no script, ou que quebra, entra nele, com teste, como `evoluir-habilidade` manda.
 
 Os endpoints, todos no domínio do painel e com a sessão: ler uma variante com `GET /products/api/products/{id}`, atualizar com `PUT /products/api/products/{id}`, listar com `POST /products/list/api/list/v1`, excluir com `DELETE /products/list/api/single-actions/products/{id}/delete` e subir a foto com `POST /products/api/file-upload`, em multipart com o campo `file`, que devolve o id da foto. A exclusão responde 202 e conclui em alguns segundos.
 
@@ -201,6 +203,9 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `scripts/catalog.js`: instala `mpCatalog` na página do painel, com `getVariant(id)`, `listAll()`, `findBySku(sku)`, `uploadPictureFromUrl(url, nome)`, `updateVariant(id, mudanças)` e `createWithVariations(produto)`. `updateVariant` manda o corpo inteiro lido, com o SKU e a quantidade, relê a variante e devolve `changed` e `unexpected`.
+- `scripts/catalog.test.js`: os testes, com `node --test`.
 
-1. Não há script para executar.
+1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue o script de dentro da página com `(0, eval)(await fetch('http://127.0.0.1:<porta>/catalog.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
+2. Sem servidor local, mande o conteúdo do arquivo uma vez pela execução de JavaScript na página.
+3. Chame as funções, como `await mpCatalog.updateVariant(id, { picture_id })`, e leia `unexpected`: um campo nele diz que o catálogo gravou outra coisa que a enviada.
