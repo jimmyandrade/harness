@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-grupo-de-oportunidades
+    - fazer-fechamento
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-oportunidade
@@ -88,7 +89,7 @@ Vale ao criar e ao achar um ponto que já existe.
 3. Número repetido no nome, ou fora da ordem do início da execução: renumere sem perguntar pela ordem do início, como o Passo 2 manda, no nome e na ordem visual. Diga o que renumerou.
 4. Início da execução vazio: diga isso, com o que falta para preencher. Com o dia e o horário sabidos, grave.
 5. Início em intervalo do dia com ele mesmo e sem horário: troque por data única.
-6. Data já passada com status de fase anterior à execução: pergunte qual status vale. Não escolha sozinha.
+6. Início já passado com status de fase anterior à execução: troque pelo de em andamento, quando a lista o tem, sem perguntar, e diga o que trocou. O ponto segue em andamento até o caixa fechar. O status de caixa fechado só entra pelo fechamento, em `fazer-fechamento`.
 7. Despesa já lançada que cita o evento, pelo nome, pelas datas ou pela viagem, e não tem ponto: ligue ao ponto sem perguntar e diga quais ligou.
 
 ### Passo 4
@@ -123,8 +124,8 @@ Se você numerar só pela ordem visual, sem olhar o início dos outros pontos, o
 
 Se você deixar o status de fase anterior num ponto cuja data já passou, a lista mostra uma fase que acabou.
 
-1. Diga ao achar.
-2. Pergunte qual status vale. O fechamento do caixa depende de outras etapas, então não escolha sozinha.
+1. Troque pelo de em andamento, sem perguntar, e diga o que trocou.
+2. Não marque caixa fechado: ele depende do fechamento, em `fazer-fechamento`, que fecha os pontos em ordem.
 
 ### Atividade formativa virou ponto de venda
 
@@ -181,9 +182,9 @@ Renumerei pela ordem do início: o que começa antes ficou com o 34, e o outro s
 
 Os dois são no mesmo dia, mas a feira começa antes. Troquei os números no nome e na ordem visual, sem perguntar, e disse o que mudou.
 
-### o evento já passou e o ponto está em pré-produção
+### o evento já passou e o ponto está em não iniciada
 
-Perguntei qual status vale. Não mudei sozinha.
+O caixa ainda não fechou. Troquei o status pelo de em andamento e disse o que mudou. Não marquei caixa fechado.
 
 ## Casos-limite
 
