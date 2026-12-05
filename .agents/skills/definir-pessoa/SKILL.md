@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.1"
+  version: "0.29.2"
   related:
     - definir-empresa
     - definir-grafia
@@ -102,9 +102,9 @@ flowchart LR
 
 O nome completo é o nome da pessoa. O handle não entra nesse nome, e o grupo, a empresa ou a comunidade em que a pessoa foi vista também não, nem entre parênteses: isso sugere um vínculo que ninguém confirmou. Não invente e-mail, telefone, pronome, tipo de público nem empresa.
 
-Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 é celular sem o 9: grave com o 9 na frente, dizendo que o acrescentou.
+Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 pode ser celular sem o 9, ou pode ser o número que o WhatsApp realmente mostra.
 
-Confirme o número no WhatsApp na mesma rodada, por `usar-whatsapp-web`: procure a conversa pelo nome e pelo número, com e sem o 9, e leia o número nos dados do contato. Não deixe "a confirmar" no comentário nem peça a confirmação à pessoa quando ela diz que já conversou com o contato, ou quando a sessão tem o WhatsApp Web. Pergunte só se a busca não achar a conversa ou se o número não for celular.
+Confirme o número no WhatsApp na mesma rodada, por `usar-whatsapp-web`: procure a conversa pelo nome e pelo número, com e sem o 9, leia o número nos dados do contato e grave exatamente como ele aparece lá. Só acrescente o 9 quando o WhatsApp não puder ser consultado, dizendo que o acrescentou. Não deixe "a confirmar" no comentário nem peça a confirmação à pessoa quando ela diz que já conversou com o contato, ou quando a sessão tem o WhatsApp Web. Pergunte só se a busca não achar a conversa ou se o número não for celular.
 
 Com `Cadastro na loja` em `sim`, o cliente da pessoa na loja segue `definir-cliente-da-loja`, e o link dele vai em `Campo do cliente na loja`, ou nas notas quando o campo está vazio. Tipo de público em `Tipos de público sem cadastro na loja` não ganha cliente nem pendência. Quem só apareceu num grupo e ainda não foi abordada está no começo do funil: o cliente na loja espera a conversa direta, e a resposta diz isso em vez de criá-lo.
 
@@ -235,7 +235,7 @@ Criei a página só da Ana Exemplo e da Bia Moreira, com a cidade onde cada uma 
 
 ## Pegadinhas
 
-- O número do WhatsApp parece o telefone completo. Num celular do Brasil, ele pode vir sem o 9 depois do DDD. A conversa que a pessoa diz ter tido com o contato é a fonte para confirmar o número: leia-a no WhatsApp Web antes de gravar o telefone como pendente.
+- O número de 8 dígitos parece celular sem o 9. O WhatsApp pode mostrar o contato sem o 9, e esse é o número que vale: acrescentar o 9 por conta própria grava um número errado. A conversa que a pessoa diz ter tido com o contato é a fonte para confirmar o número: leia-a no WhatsApp Web antes de gravar o telefone como pendente.
 
 - Um perfil colado parece só contexto para a resposta. É o pedido de cadastro: grave no mesmo turno.
 - O nome exibido com o nicho parece o nome completo. O nome completo é o nome da pessoa. O restante fica no perfil.
