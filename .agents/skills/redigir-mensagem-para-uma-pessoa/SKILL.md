@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -101,7 +101,7 @@ Quando a mensagem responde a uma proposta da pessoa, como um convite para um caf
 
 Cite só o que a conversa e o cadastro confirmam: o encontro, a compra, a data. Sem fonte, a frase sai. Nunca escreva um combinado, uma data ou um encontro que ninguém confirmou.
 
-O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim, e não como afirmação.
+O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim. O dado que o cadastro não traz, como uma inscrição, não vira "a gente não tem": pergunte à pessoa antes e diga ao contato que confirma e manda.
 
 Deixe de fora o que a pessoa acabou de dizer, como o valor que ela confirmou. Entra só o que ajuda a pessoa a responder.
 
@@ -272,15 +272,15 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Responda a mensagem dela. Ela abriu com "Oieee, meu querido!" e já saudamos hoje.
 
-A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, e abriu com um retorno ao que ela disse. Não repetiu o bom dia. Não se apresentou, porque ela já nos conhece.
+A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, com um retorno ao que ela disse. Não repetiu o bom dia.
 
 ### Mande o primeiro oi a quem comprou o chaveiro e pode virar parceira, à meia-noite
 
-Escrevi mensagens curtas, uma ideia em cada: a saudação com o nome, o motivo do horário (chegamos em casa da desmontagem), o agradecimento pela compra com a data e o desejo de que o chaveiro leve gente até ela, o fim de ano corrido reconhecido antes do pedido, o pedido com a razão de combinar com a gente e a despedida "Boa noite".
+Escrevi mensagens curtas, uma ideia em cada: saudação com o nome, motivo do horário (chegamos em casa da desmontagem), o agradecimento pela compra com a data e o desejo de que o chaveiro leve gente até ela, o fim de ano corrido reconhecido, o pedido com a razão e a despedida "Boa noite".
 
 ### o Pedro respondeu "Pode sim, já adicionamos aqui" à pergunta sobre o carro entrar na montagem, sem citar o dia
 
-Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer janela. Disse à pessoa as palavras dele e o horário, e tirei a pergunta do carro do texto. Perguntei só o que a conversa ainda não respondia.
+Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer janela. Citei à pessoa as palavras dele e o horário e tirei a pergunta do texto. Perguntei só o que faltava.
 
 ## Casos-limite
 
