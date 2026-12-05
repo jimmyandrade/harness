@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.23.0"
   aliases:
     - definir-venda
   related:
@@ -22,6 +22,7 @@ metadata:
     - procurar-venda
     - registrar-ciclo-do-ativo
     - escrever-link
+    - publicar-produto-fisico-na-loja-virtual
 ---
 
 # Lançar venda
@@ -40,6 +41,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Início da nota no envio": ""
 # `Forma de entrega sem envio`: a forma de entrega que não transporta a mercadoria e dispensa a nota do envio.
 "Forma de entrega sem envio": ""
+# `Canais do produto antes da venda` lista onde cada produto vendido precisa estar cadastrado e publicado antes do lançamento, como o registro de produtos, a loja virtual e o catálogo da maquininha. Vazio: pergunte uma vez quais canais o projeto usa.
+"Canais do produto antes da venda": []
 ```
 
 ## Instruções
@@ -78,6 +81,8 @@ Com `Banco de unidades` preenchido, a unidade traz o tamanho e as outras variant
 Nome antigo no produto ou na variante, dito pela pessoa ou por uma fonte: troque já pelo atual no produto e em cada variante e guarde o antigo nas variações de nome, nunca só no corpo ou no motivo da venda.
 
 Antes de vincular, busque com `identificar-duplicata`. Sem a página, ou sem a variante na unidade, pare e pergunte. Não crie o produto, a unidade nem a variante na venda. Não escolha entre parecidos.
+
+Antes do lançamento, cada produto vendido está publicado em cada canal de `Canais do produto antes da venda`, com a variante vendida. Produto em rascunho ou ausente num canal deixa o pedido sem par: não lance nada, diga o que falta por canal e acerte primeiro com a habilidade de publicação do canal, como `publicar-produto-fisico-na-loja-virtual`.
 
 Quando o comprovante não traz o tamanho, a unidade vinculada depende do tamanho que a pessoa confirma. Pergunte quem viu a peça sair e como conferiu o tamanho: medida, etiqueta ou memória. Grave num comentário datado da venda quem confirmou, o meio e a data.
 
@@ -220,6 +225,13 @@ Se você marcar o tamanho como confirmado sem dizer por quem e como, a venda gua
 1. Pergunte quem viu a peça sair e como conferiu o tamanho.
 2. Grave o comentário datado da venda com a pessoa, o meio e a data.
 3. Tamanho lido só da etiqueta ou de memória fica como pendência aberta.
+
+### Venda de produto em rascunho
+
+Se você lançar o pedido com um produto em rascunho, o pedido fica sem par, e a loja não acusa erro.
+
+1. Confira cada produto em cada canal antes do plano.
+2. Acerte o canal primeiro e releia.
 
 ### Unidade duplicada
 

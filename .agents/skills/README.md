@@ -1032,6 +1032,7 @@ flowchart LR
   lancar_venda --> lancar_despesa_da_empresa
   lancar_venda --> procurar_antes_de_perguntar
   lancar_venda --> procurar_venda
+  lancar_venda --> publicar_produto_fisico_na_loja_virtual
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> sincronizar_estoque_dos_canais
