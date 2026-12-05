@@ -1,9 +1,9 @@
 ---
 name: retomar-rascunho-pendente
-description: Guarda e retoma o rascunho de mensagem não enviado, mostrado inteiro sempre que é citado e conferido na conversa antes de ser oferecido de novo. Usada quando um rascunho fica para outro turno ou a pessoa pergunta por um texto que ficou para trás. Não serve para escrever, dividir nem enviar a mensagem.
+description: Guarda e retoma o rascunho de mensagem não enviado, mostrado inteiro sempre que é citado, em resposta ou em registro, e conferido na conversa antes de ser oferecido de novo. Usada quando um rascunho fica para outro turno ou a pessoa pergunta por um texto que ficou para trás. Não serve para escrever, dividir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - rascunhar-mensagem
     - conversar-no-whatsapp
@@ -32,6 +32,8 @@ O texto redigido e não enviado volta inteiro, num bloco, com o destino, na mens
 O quadro de próximo passo, que mostra só a pergunta, não substitui o bloco: com a aprovação perguntada nele, o texto ainda vai inteiro na mensagem final, e o escrito antes do quadro pode ser cortado.
 
 Isso vale também quando a resposta só pergunta se o rascunho segue, muda ou é descartado. Chamá-lo pelo assunto, como "o rascunho sobre a Ana", não basta, porque a pessoa pode não lembrar o que ele dizia.
+
+O texto inteiro vai também quando o pedido é outra ação sobre o rascunho, como gravá-lo num arquivo ou conferir se já foi enviado, e quando o rascunho entra num registro que outra sessão ou a pessoa vai ler, como a lista de rascunhos de um relatório de leitura. Registro com só o título do rascunho obriga quem lê a pedir o texto.
 
 ### Passo 2
 
@@ -62,6 +64,14 @@ Se você perguntar se "o rascunho sobre a Ana" segue, sem o texto, a pessoa não
 1. Mostre o texto inteiro, num bloco, com o destino.
 2. Faça a pergunta depois do texto, na mesma resposta.
 
+### Rascunho citado numa ação que não é o envio
+
+Se você perguntar "posso gravar os dois rascunhos?" ou listar rascunhos num relatório só pelo nome, a pessoa e a sessão que lê não sabem quais são, e a pergunta fica sem resposta.
+
+1. Mostre o texto inteiro de cada rascunho, num bloco, com o destino, antes de pedir a decisão.
+2. No registro que outra sessão vai ler, grave o texto inteiro, nunca só o título.
+3. Rascunho cujo texto você não tem mais, como depois de um resumo da conversa: diga isso e procure o texto no registro antes de citá-lo.
+
 ### Rascunho antigo oferecido sem conferir
 
 Se você oferecer enviar um rascunho de dias atrás sem ler a conversa, a pessoa pode reenviar o que já mandou por conta própria, ou falar de um assunto que já se resolveu.
@@ -78,6 +88,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Antes de perguntar, li a conversa da Ana desde o dia do rascunho. A pessoa já tinha mandado a mesma informação no grupo, e o assunto tinha se resolvido dois dias depois. Disse isso, com as datas, e não ofereci o envio.
 
+### Posso gravar os dois rascunhos e conferir se foram enviados?
+
+A pergunta citava "os rascunhos da Cmanequim e da Zabe" sem texto, e a pessoa respondeu "Quais rascunhos?". Refiz a resposta com o texto inteiro de cada um, o destino e o motivo, e só então pedi a decisão.
+
 ## Casos-limite
 
 - O rascunho foi enviado em outra sessão: a conversa mostra o envio. Tire da lista e diga o horário.
@@ -87,6 +101,7 @@ Antes de perguntar, li a conversa da Ana desde o dia do rascunho. A pessoa já t
 
 - O widget parece guardar o rascunho. Ele sobe com a conversa e some, e a pessoa não acha o que ficou pendente. O artefato com os rascunhos pendentes fica no mesmo endereço.
 - Um rascunho chamado pelo assunto parece identificado. Dias depois, a pessoa não lembra o texto.
+- Citar o rascunho para gravar, conferir ou descartar parece falar de algo que a pessoa já conhece. Ela pode não lembrar, e a sessão que lê o registro nunca o viu: o texto vai inteiro em toda citação.
 - Um rascunho antigo que não saiu desta conversa parece ainda por enviar. A pessoa pode tê-lo mandado por conta própria, ou o assunto pode ter se resolvido.
 - A caixa de marcar parece só do agente. A pessoa também a marca, e a marca dela não se desfaz.
 
