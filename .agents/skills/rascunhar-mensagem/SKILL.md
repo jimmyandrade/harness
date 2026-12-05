@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -39,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
 "Formato da data na mensagem": "terça-feira, 1 de setembro de 2026"
 "Modo de aprendizado": "perguntar"
+# `Quem se apresenta` é o nome de quem escreve e assina pela organização, que a primeira mensagem usa. Vazio, leia a identidade nas instruções do projeto; sem nome em nenhuma, pergunte antes de rascunhar.
+"Quem se apresenta": ""
 # `Canal do comprovante` é `e-mail na mesma conversa` (e-mail em resposta à organização, com o arquivo anexado; o WhatsApp só avisa), `WhatsApp` (arquivo na conversa) ou `e-mail e WhatsApp` (nos dois).
 "Canal do comprovante": "WhatsApp"
 # `Página de instruções do WhatsApp` é o endereço da página com as regras da conta, como a ferramenta comercial por onde a mensagem sai. Vazio pula a leitura.
@@ -115,7 +117,7 @@ O texto não usa Markdown: negrito é um asterisco de cada lado, itálico é sub
 Depois de escrever o texto, siga `dividir-mensagem` para decidir como ele sai, em mensagens curtas, numa só ou em partes numeradas pelo limite. O sim da pessoa vale para o texto mostrado, com todas as partes numeradas. Envie na mesma ordem, uma de cada vez.
 
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
-Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome e a empresa. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
+Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome de uma pessoa (`Quem se apresenta`) e a empresa. A empresa sozinha não apresenta ninguém, em especial quando o contato é uma pessoa com quem pode haver parceria, e não só cliente. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 O comprovante de pagamento segue `Canal do comprovante`. O e-mail do comprovante é o que a organização já mandou para o pagamento, inclusive uma chave Pix em forma de e-mail: a mensagem diz para onde o comprovante vai, sem perguntar se o endereço serve. Pergunte só quando a conversa e o cadastro não trazem nenhum e-mail.
 O e-mail sai por `enviar-email`, com o arquivo anexado e o sim da pessoa, e o WhatsApp só avisa que foi por e-mail e pede a confirmação. Com `e-mail e WhatsApp`, o arquivo vai também na conversa, antes do aviso. Sem conversa de e-mail com a organização, mande o arquivo no WhatsApp e diga isso.
@@ -186,6 +188,14 @@ Se você mostrar o rascunho sem classificá-lo, ele traz palavra que o vocabulá
 2. Troque cada palavra proibida ou muito desaconselhada pela alternativa do vocabulário.
 3. Valide de novo o texto corrigido, e mostre só a versão validada.
 
+### Apresentação só com o nome da empresa
+
+Se você abrir a primeira mensagem com "Aqui é a empresa", o contato não sabe com quem fala, e uma pessoa com possível parceria recebe um texto de balcão.
+
+1. Abra com o nome de quem escreve, de `Quem se apresenta`, e a empresa.
+2. Sem esse nome no parâmetro nem nas instruções do projeto, pergunte antes de mostrar o rascunho.
+3. Não assine no fim: a apresentação da abertura basta.
+
 ### Rascunho fora da vista
 
 Se você disser que o rascunho está pronto sem mostrar o texto, ou o mostrar só num bloco de código, a pessoa não confere nem corrige antes do envio, pergunta pela prévia, não consegue editar cada mensagem e precisa copiar o texto à mão.
@@ -239,6 +249,11 @@ Mostrei a conversa do Caio e o texto "Podemos falar 15h00?". Enviei depois do si
 Contei 800 caracteres, acima do limite de 600. Avisei antes do sim que vai em duas partes, cortadas entre os itens: a Mensagem 1 com a saudação e o item 1 (410 caracteres) e a Mensagem 2 com o item 2 e o fechamento (390). Enviei uma depois da outra, com o sim às duas.
 
 
+### Mande um oi para o dono da loja que levou nosso chaveiro e pode virar parceiro
+
+O rascunho abria com "Aqui é a empresa" e foi recusado. Reescrevi a abertura com o nome de quem escreve e a empresa, sem assinatura no fim, e mostrei de novo antes do sim.
+
+
 ### escrevi chegamos, mas a gente ainda não chegou
 
 Mostrei a edição "Chegaremos*" e editei depois do sim, sem outra mensagem.
@@ -263,6 +278,7 @@ Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer j
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
 - A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
+- A empresa parece bastar como apresentação. A primeira mensagem diz o nome de uma pessoa e a empresa, e o contato que pode virar parceria precisa saber com quem fala.
 - Uma chave Pix em forma de e-mail parece só um destino de pagamento. Quando a organização a mandou para pagar, o comprovante vai para esse endereço, e perguntar se ele serve repete o que ela já disse.
 
 ## Scripts disponíveis
