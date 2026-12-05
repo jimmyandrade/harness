@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.4"
+  version: "0.2.5"
   related:
     - definir-ativo-imobilizado
     - definir-lancamento-financeiro
@@ -42,6 +42,8 @@ flowchart LR
 Entrada soma a quantidade ao saldo atual. Saída subtrai. A unidade do saldo segue a chave `Unidades do saldo`. Lote e volume não entram nessa propriedade. Se a pessoa falar lote ou volume, pergunte qual unidade da chave usar. Não grave lote nem volume. A quantidade adquirida é a quantidade comprada. Não use esse campo como saldo. Saldo desconhecido: deixe o saldo atual vazio. Não invente. Saída maior que o saldo conhecido: pergunte. Não grave saldo negativo.
 
 O valor total é o do recibo, da nota ou do Pix. Um valor dito que difere deles, ou da leitura da reunião, não substitui a fonte: mostre a diferença e pergunte antes de gravar. Item que vem em pacote de N unidades se usa por unidade: grave a quantidade em unidades, a unidade `unidade` e o valor unitário como o valor do pacote dividido por N, e diga a conta. O valor total fica o do pacote.
+
+Na nota fiscal, a quantidade vem com três casas decimais e a vírgula é decimal: "1,000" é 1 e "2,000" é 2, nunca mil nem dois mil. Leia a quantidade junto da unidade da nota, que pode ser UN, PCT, kg, m, cm ou mm, e da descrição, que diz quantas peças o pacote tem.
 
 ### Passo 3
 
@@ -104,6 +106,7 @@ Se você gravar o valor que a pessoa disse sem conferir com o recibo ou a reuni�
 ## Pegadinhas
 
 - Lote e volume parecem unidade do saldo. A chave `Unidades do saldo` aceita metro, unidade, pacote, rolo e kit.
+- A quantidade "1,000" da nota fiscal parece mil. É 1 na unidade da nota, como 1 pacote de 1000 peças.
 - A quantidade adquirida parece o saldo. Ela é a quantidade comprada. O disponível é o saldo atual.
 - Compra de estoque parece incluir o pagamento. O dinheiro segue `definir-lancamento-financeiro`.
 
