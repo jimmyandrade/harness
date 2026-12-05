@@ -4,7 +4,7 @@ description: Leva até a tela final o pedido de compra que a pessoa mandou fazer
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - conversar-no-whatsapp
     - definir-ativo-imobilizado
@@ -51,6 +51,8 @@ A pergunta vem como enquete, com uma alternativa para cada opção do site, com 
 
 O endereço, o nome da nota e o meio de pagamento também são dela. Diga o que o site mostra, aponte o que difere do que a pessoa disse, como a nota em nome de outra pessoa, e espere. Não digite número de cartão, código de segurança, CPF nem senha.
 
+Quando o meio que a pessoa escolheu não está entre os que o checkout mostra, abra a lista completa antes de dizer que falta. Um cartão que a conta não guarda entra por "novo cartão": abra o formulário, pare nele e peça que a pessoa preencha, porque os dados são dela. As parcelas e os juros de um cartão só aparecem depois que o número é digitado, então não diga que há parcelamento sem juros antes disso.
+
 ### Passo 4
 
 Antes de pagar, peça o sim da pessoa a três coisas juntas: o item, o total e o meio de pagamento. Só então marque o meio e finalize. Uma aprovação anterior de outro total ou de outro meio não vale.
@@ -59,9 +61,13 @@ Depois de finalizar, confira a confirmação do site e diga o número do pedido,
 
 A página de pagamento que pede número do cartão, código de segurança ou captcha é da pessoa: pare nela, diga o total e o parcelamento que a página mostra e peça que ela pague. Quando ela avisar que pagou, recarregue a mesma página: a confirmação é o saldo zerado e a data de recebimento que a plataforma mostra, e não o aviso dela.
 
+Quando a pessoa avisa que finalizou o checkout por conta própria, confira a compra na lista de compras da loja: o número, a data e a situação são a confirmação. A tela de confirmação do checkout não mostra total, cartão nem parcelas, e o Passo 5 diz onde achá-los.
+
 ### Passo 5
 
 Com o pagamento confirmado pelo site, registre a despesa no mesmo turno, sem perguntar, seguindo `lancar-despesa-da-empresa`. Capture as telas da revisão, do seguro e da confirmação enquanto estão abertas e anexe todas como evidência.
+
+Antes de perguntar o total pago, o cartão, as parcelas, o vendedor ou o documento dele, leia o e-mail do resumo da compra, o e-mail da nota fiscal e o print ou a notificação do pagamento que a pessoa mandou. O e-mail traz o vendedor, o documento dele e se a nota já está disponível. O print traz o total, os quatro últimos dígitos do cartão e se a compra pode ser parcelada. O cartão virtual tem número diferente do físico: vale o da transação. Pergunte só o que nenhuma dessas fontes diz.
 
 O insumo vai para `gerenciar-estoque` e o bem durável para `definir-ativo-imobilizado` quando chegarem, como o Passo 7 de `pesquisar-compra` manda: o item pago e ainda a caminho não é imobilizado. Diga à pessoa que o bem espera a entrega.
 
@@ -69,7 +75,7 @@ Compra com entrega futura ganha, no mesmo turno, uma rotina que acompanha a entr
 
 O meio de pagamento da despesa segue `completar-despesa-de-compra`: compra paga com o saldo de uma conta de pagamento tem o meio de saldo de conta de pagamento. Se a lista não tem o meio usado, deixe-o vazio, diga qual é o mais próximo e não mude a lista.
 
-Quando a plataforma esconde o número do cartão, o meio é o cartão de crédito e a conta que pagou fica vazia até a pessoa dizer qual cartão foi. A soma dos itens pela lista de preços pode não fechar com o total pago: grave a diferença nas observações, sem inventar a causa, como frete ou imposto.
+Quando nem a plataforma nem o print do pagamento mostram o número do cartão, o meio é o cartão de crédito e a conta que pagou fica vazia até a pessoa dizer qual cartão foi. A soma dos itens pela lista de preços pode não fechar com o total pago: grave a diferença nas observações, sem inventar a causa, como frete ou imposto.
 
 Quando a fornecedora avisa que vai mandar um tecido ou item sem custo para teste, esse item não entra no valor da despesa. A mensagem a ela diz o que o vocabulário do projeto manda dizer, e a conversa só o cita para quem a pessoa disse que pode saber.
 
@@ -110,6 +116,22 @@ Se você seguir sem avisar que a nota sai no nome de outra pessoa ou que o ender
 1. Compare o que o site mostra com o que ela disse.
 2. Aponte a diferença e espere a decisão.
 
+### Dados da despesa pedidos à pessoa
+
+Se você perguntar o total, o cartão ou as parcelas depois da compra, sem ler o e-mail da compra e o print do pagamento, a pessoa repete o que já está na caixa de entrada e na tela que ela mandou.
+
+1. Leia o e-mail do resumo da compra, o da nota fiscal e o print ou a notificação do pagamento.
+2. Pergunte só o que nenhum deles diz.
+3. Registre a despesa no mesmo turno.
+
+### Cartão fora da lista do checkout
+
+Se você disser que o cartão que a pessoa escolheu não existe, ou prometer parcelas sem juros que ainda não apareceram, ela decide o pagamento com um dado que a página não deu.
+
+1. Abra a lista completa de meios de pagamento.
+2. Abra o formulário de novo cartão, pare nele e peça que a pessoa o preencha.
+3. Leia as parcelas e os juros só depois que ela digitar o número.
+
 ### Itens pedidos só a quem mandou o link
 
 Se você perguntar à pessoa quais itens a fatura cobre, ou procurar só na conversa de quem mandou o link, ela repete o que já disse a outra vendedora e a despesa atrasa.
@@ -138,6 +160,10 @@ Abri a fatura e li quem recebe, o total e as 4 parcelas sem juros que a conversa
 
 Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, entrega no dia seguinte e total. O checkout ofereceu seguro: deixei a tela das opções à frente e abri a enquete com cada plano e o preço. A nota estava no nome de outra pessoa, e avisei. Perguntei o meio de pagamento e finalizei só depois do sim ao item, ao total e ao meio.
 
+### a pessoa finalizou a compra e mandou o link da confirmação
+
+Conferi a compra na lista de compras: número, data e situação. A tela de confirmação não trazia total nem cartão. Li o e-mail do resumo da compra e o da nota fiscal, e o print do pagamento que a pessoa mandou, que mostrava o total, os quatro últimos dígitos do cartão virtual e que a compra não podia ser parcelada. Registrei a despesa com esses dados e perguntei só o que nenhum deles dizia.
+
 ## Casos-limite
 
 - A pessoa só aprovou uma recomendação: não compre, volte a `pesquisar-compra`.
@@ -147,6 +173,8 @@ Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, ent
 - A confirmação não aparece: não repita a compra, diga que não foi confirmada.
 - O link de pagamento chegou pela conversa e a fatura não lista os itens: procure nas conversas com a fornecedora e nos registros, e pergunte só o que faltar.
 - A pessoa avisa que pagou: confira na própria página de pagamento antes de registrar a despesa.
+- O cartão escolhido não está salvo na conta da loja: abra o formulário de novo cartão e peça que a pessoa o preencha.
+- A pessoa mandou o print do pagamento ou o link da confirmação: leia os e-mails da compra e o print antes de perguntar o total, o cartão ou as parcelas.
 
 ## Pegadinhas
 
@@ -155,6 +183,8 @@ Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, ent
 - O nome da nota é o da conta logada, que pode não ser o de quem compra.
 - Quem mandou o link parece conhecer o pedido. A lista de itens pode estar com outra vendedora da mesma fornecedora, ou só com a pessoa.
 - A soma da lista de preços parece fechar com o total pago. Uma diferença sem causa na conversa fica nas observações como diferença, sem nome de frete ou imposto.
+
+- A tela de confirmação do checkout parece trazer tudo. Ela não mostra total, cartão nem parcelas: o e-mail e o print do pagamento mostram.
 
 ## Scripts disponíveis
 
