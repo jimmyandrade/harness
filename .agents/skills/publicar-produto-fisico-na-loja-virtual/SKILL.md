@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - definir-produto-na-loja
   related:
@@ -73,7 +73,7 @@ Os atributos do produto no registro, como cuidados, características e comprimen
 
 O produto está pronto para venda e para marcação num post quando:
 
-- [ ] Tem ao menos uma foto aprovada pela pessoa.
+- [ ] Tem ao menos uma foto aprovada pela pessoa, e a primeira mostra o produto sozinho, do registro de fotos do produto. A foto do conjunto ou do look com outros produtos não conta.
 - [ ] A descrição foi aprovada pela pessoa. Sugestão da IA não aprovada não é gravada.
 - [ ] O título e o slug passaram pelos Passos 2 e 3.
 - [ ] O status está ativo, e cada variante tem preço e SKU, com o estoque gravado por `sincronizar-estoque-dos-canais`.
@@ -212,6 +212,7 @@ Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei com o r
 - A busca pelo título exato parece bastar. A mesma peça pode estar na loja com outro nome, outra grafia ou só no conjunto: busque também pelas palavras do nome e pelo tipo.
 - O campo de atributo com o mesmo nome parece valer para toda categoria. Cada categoria aceita só os seus: a gravação de um campo de outra categoria falha.
 
+- O nome do arquivo, como "peça isolada", parece provar o que a foto mostra. Abra a imagem: ela pode mostrar o conjunto, e a mesma foto errada costuma estar em todos os canais.
 - O pedido de ativar parece dispensar a lista do Passo 7. Ele não dispensa: um produto ativo e publicado sem foto nem descrição aprovadas aparece vazio na loja.
 - O título da loja parece poder seguir a grafia que o canal devolve. Ele segue a do registro, como tanGa, mesmo que outro canal troque as maiúsculas.
 
