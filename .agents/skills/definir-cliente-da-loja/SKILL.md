@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.3"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -41,8 +41,8 @@ Quem demonstrou interesse e ainda não comprou entra com o `Tipo de público de 
 
 ### Passo 3
 
-Achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
-Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8: confira o número com a pessoa ou na conversa antes de gravar.
+Achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. O nome do cliente leva como a pessoa é chamada e, no sobrenome, o restante do nome civil. Sem cliente, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
+Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8. Quando o WhatsApp mostra o número sem o 9, o cliente da loja leva o 9, a página da pessoa guarda o número como o WhatsApp mostra, e um comentário datado na página diz a diferença.
 
 ### Passo 4
 
@@ -106,7 +106,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 
 - O cliente nasce na loja antes da pessoa na lista: uma compra ou um cadastro do site cria o cliente sozinho.
 - Loja parece só a loja virtual, e cliente parece só quem comprou. A loja pode ser física, e quem só demonstrou interesse também entra na base.
-- O número do WhatsApp parece completo. Num celular do Brasil ele pode vir sem o 9, e a loja recusa o de 8 dígitos.
+- O número do WhatsApp parece completo. Num celular do Brasil ele pode vir sem o 9, e a loja recusa o de 8 dígitos: lá vai com o 9, e a lista fica como o WhatsApp mostra.
 - A linha do tempo do cliente parece o lugar da conversa. A API da loja pode não gravar comentário nela: a conversa fica na página da pessoa.
 - A busca sem resultado no workspace inteiro parece prova de que a pessoa não existe. Ela pode não alcançar a lista de pessoas: restrinja a busca à lista.
 
