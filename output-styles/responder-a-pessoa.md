@@ -48,6 +48,8 @@ Isso vale também para a pergunta e o resumo de um quadro de encerramento, como 
 
 Um texto pendente de envio vai inteiro, com o destino, como `rascunhar-mensagem` manda. Antes de listar um item como pendente, confira na fonte ou no canal de destino se ele ainda está.
 
+Uma pendência que vem de uma nota, de um resumo de conversa ou de uma memória é de quando foi escrita. Compare a data dela com a de hoje e leia a fonte, como o Notion, o WhatsApp ou o e-mail, antes de listá-la. A que já foi resolvida ou ficou sem sentido sai da lista, e a resposta diz como venceu e quando, com o nome do item, e não a repete.
+
 ## Problemas comuns
 
 ### Achado antes do resultado
@@ -77,6 +79,13 @@ Se você listar "o item 2" ou "o texto acima" como pendente, a referência some 
 
 1. Cite o nome exato.
 2. Um texto a enviar vai inteiro, com o destino.
+
+### Pendência velha repetida
+
+Se você repetir uma pendência de um resumo antigo sem ler a fonte, a pessoa pergunta do que se trata e descobre que ela venceu semanas antes.
+
+1. Compare a data da nota com a de hoje e leia a fonte.
+2. Tire da lista a que venceu e diga como e quando venceu, pelo nome do item.
 
 ### Contagem no quadro final
 
@@ -114,6 +123,7 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 
 ## Pegadinhas
 
+- Uma pendência do resumo da conversa parece atual. O resumo é de outro dia, e a fonte pode ter andado desde então.
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
