@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - criar-oportunidade
     - definir-agenda
@@ -65,6 +65,8 @@ Não preencha fórmula, rollup nem botão. Não escreva a oportunidade nem o con
 O número do título segue a ordem do início da execução, com data e hora: o ponto que começa antes tem o número menor, mesmo no mesmo dia. O ponto que começa depois de todos recebe o maior número que aparece no nome dos pontos da lista mais um.
 O ponto que começa antes de um ponto já numerado fica com o número desse ponto, e ele e cada ponto seguinte sobem um, no nome e na ordem visual, sem perguntar. Só pontos com o mesmo início, ou sem horário no mesmo dia, mantêm a ordem de criação. Diga o que renumerou.
 Ponto de um dos `Tipos sem número` fica sem número no título e sem ordem visual. Releia os nomes antes de numerar: a pessoa pode ter renumerado os pontos.
+
+Ponto com o status de cancelado perde o número: o nome fica sem ele e a ordem visual fica vazia, e não deixa lacuna na numeração. Ao cancelar um ponto numerado, tire o número dele e renumere os seguintes, no nome e na ordem visual, sem perguntar. Diga o que renumerou.
 A ordem visual pode estar vazia num ponto antigo, e uma ordenação a põe por último. Leia também os nomes antes de numerar e não repita o número de outro ponto.
 Preencha a ordem visual com o mesmo número do título.
 Preencha o ciclo com o período que contém a data de início da execução, ou a da oportunidade quando o ponto não tem data. O ciclo do trimestre anterior esconde o ponto no trimestre certo.
@@ -204,6 +206,7 @@ Perguntei qual status vale. Não mudei sozinha.
 - Existir oportunidade, inscrição, cronograma, local, data ou custo parece provar que houve venda. Não prova: pergunte.
 - Participação confirmada ou taxa paga parece pedir o status de em andamento. O ponto ainda não começou: o status é o de pré-produção, salvo o que a pessoa disser.
 - O próximo número parece sempre o maior mais um. O número segue o início da execução, com a hora: o ponto que começa antes de outro já numerado fica com o número dele.
+- O ponto cancelado parece manter o número que já tinha. Ele perde o número e o seguinte ocupa o lugar.
 - Todo ponto de contato físico parece um pop-up numerado. Um showcase ou uma vitrine é ponto de contato sem ser feira, e não leva número.
 - A ordem visual parece dizer o próximo número. Ela pode estar vazia num ponto antigo. O número vem do nome.
 - O ciclo parece detalhe. Sem ele o ponto some da visão por trimestre.
