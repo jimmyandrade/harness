@@ -20,6 +20,7 @@ flowchart LR
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
     acompanhar_veiculo["acompanhar-veiculo"]
+    analisar_atendimento["analisar-atendimento"]
     analisar_perfil_social["analisar-perfil-social"]
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
@@ -302,6 +303,10 @@ flowchart LR
   acompanhar_veiculo --> lancar_despesa_pessoal
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
+  analisar_atendimento --> consultar_vocabulario
+  analisar_atendimento --> procurar_antes_de_perguntar
+  analisar_atendimento --> redigir_com_tom_de_voz
+  analisar_atendimento --> registrar_atendimento
   analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
   analisar_regulamento_da_oportunidade --> acompanhar_edital
