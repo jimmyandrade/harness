@@ -5,9 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - analisar-perfil-social
+    - definir-empresa
     - definir-grafia
     - definir-pessoa
     - identificar-duplicata
@@ -20,7 +21,12 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-{}
+# `APIs de busca de CNPJ por nome`: APIs que acham empresa e MEI pelo nome, na ordem de uso. `{termo}` e `{uf}` entram na URL. `chave` é o nome da variável de ambiente com a chave de API, enviada no cabeçalho `cabecalho`; sem a variável, a API fica de fora.
+"APIs de busca de CNPJ por nome": [{"nome": "CNPJá", "url": "https://api.cnpja.com/office?names.in={termo}&address.state.in={uf}", "chave": "CNPJA_API_KEY", "cabecalho": "Authorization"}]
+# `Sites de busca de CNPJ por nome`: páginas de busca abertas no navegador, o último meio, quando nenhuma API de busca respondeu. `{termo}` entra na URL.
+"Sites de busca de CNPJ por nome": ["https://cnpj.biz/procura/{termo}"]
+# `APIs de consulta de CNPJ`: APIs gratuitas que confirmam pelo número a razão social, a situação e a UF, na ordem de uso. `{cnpj}` são os 14 dígitos.
+"APIs de consulta de CNPJ": ["https://brasilapi.com.br/api/cnpj/v1/{cnpj}", "https://open.cnpja.com/office/{cnpj}", "https://minhareceita.org/{cnpj}"]
 ```
 
 ## Instruções
@@ -64,7 +70,13 @@ Ligue o perfil ao que ele representa. Um perfil que é a conta própria de uma f
 
 Cada perfil entra só no que representa, e uma mesma feira pode ter o perfil da empresa, o da feira e o da edição. Quando o organizador é uma pessoa física, o perfil dela entra só nos da pessoa, e a skill não cria uma empresa para isso. Sem certeza de qual deles é, ligue à página onde o perfil apareceu e diga na resposta qual ligação ficou em aberto.
 
-Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure a organizadora na bio, no link da bio, no regulamento e nos posts do perfil, verifique com `identificar-duplicata` se a pessoa e o perfil dela já existem e cadastre o que faltar: a pessoa com `definir-pessoa` e o perfil dela com esta habilidade, ligado à pessoa. A organização que já está na lista é usada, sem criar outra. O que a fonte não traz, como e-mail, localidade ou empresa, a resposta diz que ficou sem fonte, e a falta não adia o cadastro.
+Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure a organizadora na bio, no link da bio, no regulamento e nos posts do perfil, verifique com `identificar-duplicata` se a pessoa e o perfil dela já existem e cadastre o que faltar: a pessoa com `definir-pessoa` e o perfil dela com esta habilidade, ligado à pessoa. A organização que já está na lista é usada, sem criar outra. O que a fonte não traz, como e-mail ou localidade, a resposta diz que ficou sem fonte, e a falta não adia o cadastro.
+
+A empresa de quem organiza se procura no registro público de CNPJ antes de virar pendência: pelo nome do perfil e pelo nome fantasia, e, quando a organizadora é uma pessoa, pelo nome dela, para achar um MEI. Filtre pela UF da feira.
+
+A busca segue a `Ordem dos canais de execução` das instruções do projeto: o conector ou a linha de comando de CNPJ que a sessão tiver, depois cada API de `APIs de busca de CNPJ por nome` cuja chave existe e, por último, o navegador, em cada página de `Sites de busca de CNPJ por nome`. Cada CNPJ achado se confirma pelo número numa API de `APIs de consulta de CNPJ`, porque o texto de uma lista não é o registro. A resposta diz que meio respondeu e qual faltou, como a chave de uma API.
+
+Achada, a empresa segue `definir-empresa` e entra no organizador. Sem resultado, a resposta diz onde procurou, se a busca foi completa e por que não é prova, como um nome comum, e só então pede o CNPJ à pessoa.
 
 Perfil ligado a uma oportunidade, a um grupo de oportunidades, a quem organiza uma delas ou à empresa do local segue `analisar-perfil-social` na mesma resposta, sem perguntar. A análise decide se a oportunidade combina com a marca, e quem cadastra o perfil de uma feira quer essa resposta.
 
@@ -118,6 +130,14 @@ Se você cadastrar o perfil da feira e só avisar que a organizadora não está 
 2. Cadastre o que faltar na mesma resposta, a pessoa com `definir-pessoa` e o perfil ligado a ela.
 3. Diga na resposta o que cadastrou e o que ficou sem fonte.
 
+### CNPJ pedido sem busca
+
+Se você disser que não sabe se a organização tem CNPJ e pedir o número à pessoa, ela manda você procurar o que o registro público responde.
+
+1. Procure pelo nome do perfil, pelo nome fantasia e pelo nome da pessoa, filtrando pela UF: conector ou linha de comando, depois as APIs de busca com chave e, por último, os sites no navegador.
+2. Confirme cada CNPJ pelo número numa API de consulta. Achada, cadastre a empresa com `definir-empresa` e ligue-a ao organizador.
+3. Sem resultado, diga onde procurou e se a busca foi completa, e só então peça o CNPJ.
+
 ### Parecido juntado
 
 Se você tratar o perfil parecido como o mesmo cadastro, dois perfis viram um.
@@ -162,11 +182,16 @@ Liguei os dois em Não confundir com na hora. A variação de nome recebeu a for
 - A URL do website parece o título. Ela fica na URL do perfil.
 - Não confundir com parece um comentário no chat. O vínculo entra na propriedade na hora e a variação separa a busca.
 - O print parece existir só na conversa. É um arquivo no computador, e a skill o sobe para as capturas de tela.
+- O CNPJ de quem organiza parece dado que só a pessoa tem. O registro público lista empresa e MEI pelo nome, e a busca vem antes da pergunta.
 - A organizadora parece assunto para perguntar depois. Quem cadastra o perfil da feira cadastra também quem organiza, e o que faltar de dado vira aviso na resposta.
 - Um perfil só parece pessoa única. A pessoa relacionada pode estar duplicada na lista de pessoas. Essa checagem fica com `identificar-duplicata`.
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `curl -s "<URL de APIs de consulta de CNPJ com {cnpj}>"`: confirma um CNPJ pelo número, sem chave.
+- `curl -s -H "<cabecalho>: $<chave>" "<URL de APIs de busca de CNPJ por nome>"`: busca pelo nome, só com a variável da chave definida.
+- `.agents/scripts/cnpj-search/cnpj_search.js`: instala `cnpjSearch` na página de busca de um site de CNPJ. `await cnpjSearch.search("<URL de Sites de busca de CNPJ por nome>", "<nome>", { uf: "<UF>" })` devolve os CNPJs achados, os da UF e se a busca foi completa.
 
-1. Não há script para executar.
+1. Rode a busca pelo nome em cada API com chave.
+2. Sem resposta, abra a URL do site no navegador, para a verificação dele passar, envie o conteúdo do script pela chamada de JavaScript e chame `search` com cada nome.
+3. Confirme cada CNPJ achado com a API de consulta.

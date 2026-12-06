@@ -768,6 +768,7 @@ flowchart LR
   definir_pagamento_da_inscricao --> rascunhar_mensagem
   definir_pagamento_da_inscricao --> usar_whatsapp_web
   definir_perfil_social --> analisar_perfil_social
+  definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
   definir_perfil_social --> identificar_duplicata
