@@ -337,6 +337,7 @@ flowchart LR
   atender_revisao_de_pull_request --> fechar_pull_request
   atender_revisao_de_pull_request --> levantar_ambiente_do_repositorio
   atender_revisao_de_pull_request --> levantar_contexto_do_pull_request
+  atender_revisao_de_pull_request --> mencionar_pessoa
   atender_revisao_de_pull_request --> mesclar_pull_request
   atender_revisao_de_pull_request --> preparar_tarefa_do_pull_request
   atender_revisao_de_pull_request --> priorizar_itens

@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.29.2"
+  version: "0.29.3"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -18,6 +18,7 @@ metadata:
     - fechar-pull-request
     - levantar-ambiente-do-repositorio
     - levantar-contexto-do-pull-request
+    - mencionar-pessoa
     - mesclar-pull-request
     - preparar-tarefa-do-pull-request
     - priorizar-itens
@@ -115,6 +116,8 @@ No self review, a pessoa é a mesma: não peça revisão de novo.
 Nunca peça a um bot.
 
 ### Passo 8
+
+Cite quem revisou como manda `mencionar-pessoa`.
 
 Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por autor, e o que ficou esperando decisão. O relatório sai no `Idioma do relatório`, com cada PR como link, como manda `escrever-link`, e com `Agrupar o relatório por prioridade` em `sim` agrupa por Deve ter, Deveria ter, Poderia ter e Não terá agora. Diga se ainda há thread aberta, se pediu nova revisão e o que a validação não conseguiu. Devolva para quem chamou, com o endereço do PR. O merge segue `criar-pull-request`, que decide também pelos checks.
 
