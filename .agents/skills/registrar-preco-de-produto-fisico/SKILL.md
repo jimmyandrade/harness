@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.4"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -13,8 +13,9 @@ metadata:
     - definir-formato-do-preco
     - evoluir-habilidade
     - gerenciar-estoque
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
+    - escrever-valor-monetario
 ---
 
 # Registrar preço de produto físico
@@ -30,10 +31,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # Opções: `sempre`, `nunca`, `perguntar` e `automático`. `automático` lê as versões só quando a fonte do histórico não responde. O Notion não garante guardar as versões, então diga até onde chegam.
 "Leitura do histórico de versões da página": "perguntar"
 "Banco de variações": ""
-# Nomes de banco e de registro: o projeto define. Banco vazio: use `procurar-banco-de-dados` antes de perguntar. Registro vazio: pergunte uma vez e não escolha.
+# Nomes de banco e de registro: o projeto define. Banco vazio: use `procurar-antes-de-perguntar` antes de perguntar. Registro vazio: pergunte uma vez e não escolha.
 "Banco de produtos": ""
 "Banco do histórico de preços": ""
-# Banco dos looks, as combinações de peças vendidas como conjunto. Vazio: use `procurar-banco-de-dados` antes de perguntar.
+# Banco dos looks, as combinações de peças vendidas como conjunto. Vazio: use `procurar-antes-de-perguntar` antes de perguntar.
 "Banco de looks": ""
 "Registro de mudança de preço no Shopify": ""
 # Vazios: sem valor, pergunte à pessoa e não escolha.
@@ -51,9 +52,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-banco-de-dados`, dizendo que o banco guarda os produtos e seus preços.
+O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-antes-de-perguntar`, dizendo que o banco guarda os produtos e seus preços.
 
 Produto que não aparece no banco não é, por isso, produto que não existe. Um conjunto vendido junto é um look: procure-o em `Banco de looks`, pelo nome, como "Look X" ou "Conjunto X", e pelas variações de nome, antes de dizer que ele falta. Sem achar em nenhuma fonte, diga em quais procurou, sem afirmar que ele não existe, e pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
+
+Produto que não aparece num canal, como a loja virtual, também não prova que ele falta: procure pelo nome atual, pelos nomes antigos e variações de nome do registro e pelo SKU de cada variante antes de dizer que ele não existe ali. Diga os nomes e os SKUs que procurou. O produto de outro tipo que usa o nome antigo, como a kimona, não é o produto procurado.
 
 O look liga os produtos que o compõem e guarda o tamanho, mas não tem campo de preço: não cadastre um produto novo para o conjunto, informe a limitação e recomende o campo. O preço do conjunto parte da soma dos preços dos produtos, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
 
@@ -81,7 +84,7 @@ O que for anterior às linhas dessa fonte pode estar no histórico de versões d
 - `perguntar`: quando a fonte não responde, pergunte se lê as versões e espere.
 - `nunca`: não leia as versões.
 
-Leia as versões da página do produto e, quando as variantes têm preços diferentes por outro motivo que o tamanho, as da variante pedida. `Banco de variações` vazio: use `procurar-banco-de-dados`. Não leia as da unidade.
+Leia as versões da página do produto e, quando as variantes têm preços diferentes por outro motivo que o tamanho, as da variante pedida. `Banco de variações` vazio: use `procurar-antes-de-perguntar`. Não leia as da unidade.
 
 O Notion não garante guardar as versões, e o plano limita o prazo, como os cerca de 30 dias vistos num caso. Diga a partir de que data a página tem versões. Pergunte só o que nada respondeu e diga qual fonte consultou.
 
@@ -89,9 +92,11 @@ A loja virtual pode ter uma ferramenta de sugestão de preço por IA. O históri
 
 ### Passo 3
 
-Ao registrar uma mudança de preço de catálogo, acrescente uma linha na fonte do histórico. No banco do Notion, é uma linha em `Banco do histórico de preços`. No Shopify, é o `Registro de mudança de preço no Shopify` do produto. Com `Banco do histórico de preços` vazio, use `procurar-banco-de-dados`. Com o registro do Shopify vazio, pergunte onde acrescentar.
+Ao registrar uma mudança de preço de catálogo, acrescente uma linha na fonte do histórico. No banco do Notion, é uma linha em `Banco do histórico de preços`. No Shopify, é o `Registro de mudança de preço no Shopify` do produto. Com `Banco do histórico de preços` vazio, use `procurar-antes-de-perguntar`. Com o registro do Shopify vazio, pergunte onde acrescentar.
 
 Nunca edite nem apague uma linha antiga: a correção vai numa linha nova.
+
+Antes de gravar o preço na página do produto, garanta o histórico completo: o produto e cada variante do pedido têm linha, e o que não tem recebe a carga inicial antes da gravação.
 
 Produto sem nenhuma linha no histórico: antes de registrar a mudança, acrescente a linha de carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
 
@@ -185,7 +190,7 @@ Se você perguntar o preço anterior sem ler a fonte do histórico, a pessoa rep
 
 Se você disser que um produto não existe porque o banco não o achou, a pessoa que conhece o negócio precisa corrigir, e a pergunta a outra pessoa sai com a dúvida errada.
 
-1. Diga que não achou e em quais fontes procurou.
+1. Procure também pelos nomes antigos e pelo SKU de cada variante, em cada canal. Diga que não achou e em quais nomes e fontes procurou.
 2. Pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
 3. Conjunto: procure o look em `Banco de looks`, parta da soma dos preços dos produtos e peça a confirmação.
 
@@ -206,7 +211,7 @@ Se você achar preços diferentes entre variantes que só diferem pelo tamanho, 
 
 ### Histórico começado pela mudança
 
-Se você registrar a mudança de um produto sem nenhuma linha, o histórico começa com um preço anterior que nada prova.
+Se você registrar a mudança de um produto, ou gravar o preço na página dele, sem nenhuma linha no histórico, o histórico começa com um preço anterior que nada prova.
 
 1. Acrescente antes a linha de carga inicial, com o preço de hoje e a fonte.
 2. Leia as fontes do Passo 2 e diga até onde cada uma chega.
@@ -269,7 +274,7 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - O preço de etiqueta sai do à vista: a justificativa e a linha do histórico levam o cálculo da taxa. Sem `Fonte das taxas de recebimento`, pergunte onde estão.
 - Um conjunto vendido junto é um look: procure-o em `Banco de looks` antes de dizer que não existe, e não cadastre produto novo para ele. Sem achar, pergunte à pessoa que opera a sessão e parta da soma dos preços dos produtos.
 - Nenhuma fonte chega até a mudança: diga qual consultou, até onde cada uma chega, e pergunte só o que ficou antes.
-- O produto não tem linha no histórico: acrescente a carga inicial antes da mudança.
+- O produto não tem linha no histórico: acrescente a carga inicial antes da mudança e antes de gravar o preço na página do produto.
 - Variantes que diferem só pelo tamanho com preços diferentes: é divergência de cadastro. Mostre e pergunte qual vale.
 - Variantes que diferem por outro motivo, como a cor, com preços diferentes: uma linha por preço, cada uma com as variantes que ele cobre.
 - A mudança veio da ferramenta de sugestão de preço da loja: use a data e hora da publicação e grave como quem decidiu quem aceitou a sugestão.
@@ -278,11 +283,11 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - O banco ou o workspace não está conectado: pare e peça.
 - O destino do preço do ponto de venda está vazio: pergunte onde registrar.
 - `Canais que repetem o preço` está vazio: pergunte uma vez em quais canais o preço aparece.
-- O produto falta num canal: cadastre como produto com variações, mesmo com uma variação só, e com a foto do produto isolado.
+- O produto falta num canal: procure antes pelo nome antigo e pelo SKU, e então cadastre como produto com variações, mesmo com uma variação só, e com a foto do produto isolado.
 
 ## Pegadinhas
 
-- Um produto que a busca não acha parece um produto que não existe. O conjunto não é produto, é look: procure-o em `Banco de looks`, e só então diga que a busca não achou.
+- Um produto que a busca não acha parece um produto que não existe. O conjunto não é produto, é look: procure-o em `Banco de looks`. Num canal, o nome pode ser o antigo: procure também por ele e pelo SKU, e só então diga que a busca não achou.
 - O nome do produto parece o grupo inteiro. Quem define o grupo é o estoque do local.
 - O preço dito no local parece valer para todos os produtos daquele tipo. Vale só para os que estavam lá e ainda tinham estoque.
 - A sugestão de preço por IA da loja parece não deixar rastro. O histórico de publicações do app guarda produto, preços, data, hora e tipo, e só se vê no painel.
@@ -290,7 +295,7 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - A página do produto parece só ter o preço de hoje. As versões do produto e da variação guardam preços antigos que o banco do histórico ainda não tem.
 - O produto com uma variação só parece pedir o cadastro de produto único. O cadastro é sempre com variações, para a variação nova entrar no mesmo produto.
 - O custo na data parece recalculável. Ele é o custo copiado no dia da mudança.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

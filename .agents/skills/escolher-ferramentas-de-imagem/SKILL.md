@@ -3,10 +3,10 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - evoluir-habilidade
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
     - tratar-foto-de-moda
 ---
 
@@ -16,7 +16,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco dos modelos por stack` é a lista do projeto com uma linha por combinação de modelo de geração de imagem e stack que o executa, com o custo por imagem e, calculados pelas fotos ligadas à linha, a nota, as avaliadas, as geradas e a taxa de aprovação. Vazio, use `procurar-banco-de-dados` antes de perguntar.
+# `Banco dos modelos por stack` é a lista do projeto com uma linha por combinação de modelo de geração de imagem e stack que o executa, com o custo por imagem e, calculados pelas fotos ligadas à linha, a nota, as avaliadas, as geradas e a taxa de aprovação. Vazio, use `procurar-antes-de-perguntar` antes de perguntar.
 "Banco dos modelos por stack": ""
 # `Teto de crédito por foto` é o gasto máximo de uma foto, somando todas as combinações que vão gerar. Vazio, não há teto, e o custo ainda é mostrado antes de gerar.
 "Teto de crédito por foto": ""

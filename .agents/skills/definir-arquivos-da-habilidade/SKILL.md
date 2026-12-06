@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -17,6 +17,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Idioma do nome dos scripts": "inglês"
+# `Banco de modelos no Notion` é o link do banco de modelos de saída no Notion. Vazio, procure a página pelo título no espaço de trabalho.
+"Banco de modelos no Notion": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -46,7 +48,7 @@ O `README.md` da pasta de skills é o grafo Mermaid de como as skills se relacio
 Modelo de entrada ou saída não entra no corpo, nem quando é curto.
 Modelo de saída fica em `.agents/assets/templates/`, fora da skill. No corpo, cite pelo nome, numa frase e nada antes dela: ``Leia o modelo de saída `<nome>` quando for gerar a saída.`` Não escreva o caminho. Liste o nome em `metadata.models`, um por linha.
 Modelo de entrada de uma skill fica em `assets/` dela. Modelo de entrada de várias skills fica em `.agents/assets/`. No corpo: `Leia assets/<modelo> quando for pedir a entrada.` ou `Leia .agents/assets/<modelo> quando for pedir a entrada.`
-No Notion, o modelo de saída é a página com o mesmo nome no banco de modelos, e a frase da skill fica igual. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
+Ao ler um modelo de saída citado pelo nome, abra o arquivo com esse nome e a extensão `.md` na pasta de modelos do projeto ou do core. No Notion, o modelo de saída é a página com o mesmo nome no `Banco de modelos no Notion`, ou, sem esse parâmetro, a página com esse título exato no espaço de trabalho, e a frase da skill fica igual. Se não achar o modelo, diga que ele falta e não invente o formato. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
 
 ### Passo 3
 

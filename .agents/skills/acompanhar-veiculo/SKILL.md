@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.9.2"
   related:
     - acompanhar-retornos-pendentes
     - definir-obrigacao-financeira
@@ -15,6 +15,7 @@ metadata:
     - definir-viagem
     - sincronizar-cronograma
     - evoluir-habilidade
+    - escrever-valor-monetario
 ---
 
 # Acompanhar veículo
@@ -166,7 +167,7 @@ Contei as passagens do mês na mesma praça e no mesmo sentido pelas despesas e 
 - O e-mail da tag parece a fatura do pedágio sem praça. São cobranças diferentes.
 - Um acordo com desconto parece uma dívida nova. Ele quita faturas que já existem: as faturas originais vêm do extrato.
 - Planilha com o ano escrito como "26/01" pode ser 2026, e não uma data.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

@@ -3,7 +3,7 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -80,6 +80,8 @@ Rode o teste da mudança e confirme que ele passa. Para o commit e o pull reques
 
 Execute até o fim cada habilidade dessa sequência, de `procurar-tarefa` a `criar-pull-request`: ler o arquivo começa a habilidade e não a encerra.
 Toda issue sai por `definir-issue-do-github` e todo pull request por `criar-pull-request`, também os que outra habilidade manda abrir. Nunca abra pelo comando direto: ele repete a issue e deixa o pull request sem rótulo, sem rascunho e sem pessoa atribuída.
+
+Um comando em segundo plano, como uma instalação, os testes ou o build, não encerra o turno quando o próximo passo depende dele. Leia o estado uma vez antes de esperar: o resultado pode já ter saído, ou o gatilho pode nem ter disparado. Espere em segundo plano, com intervalos que dobram a partir de 10 segundos, e dê o status à pessoa a cada mudança. Passado o tempo esperado, confira por outro caminho ou pergunte se terminou, e siga com o resultado no mesmo turno.
 
 ### Passo 7
 

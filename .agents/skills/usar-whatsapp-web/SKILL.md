@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.11"
+  version: "0.8.12"
   related:
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
@@ -14,6 +14,7 @@ metadata:
     - evoluir-habilidade
     - manter-contato-no-whatsapp
     - triar-conversas
+    - escrever-data
 ---
 
 # Usar o WhatsApp Web
@@ -251,7 +252,7 @@ Mostrei o CNPJ como o passo seguinte e pedi o sim, sem dizer que ia falhar. Com 
 - Enter na busca da lista abre a primeira conversa e marca as mensagens como lidas. Digite o nome e leia o resultado sem apertar Enter.
 - O texto da página traz a lista de conversas inteira antes da conversa aberta. A conversa aberta começa depois do nome do contato no cabeçalho.
 - A mensagem editada mostra "Editada", e o texto antigo some para os dois lados. Uma mensagem sua pode aparecer editada por outra pessoa que usa a conta: leia a conversa antes de enviar de novo.
-- O separador do dia mostra "Ontem" ou só o dia da semana. Ao devolver a leitura a outra sessão, diga a data inteira, com o dia calculado como a regra do dia da semana manda.
+- O separador do dia mostra "Ontem" ou só o dia da semana. Ao devolver a leitura a outra sessão, diga a data inteira, com o dia calculado como `escrever-data` manda.
 - "Mostrar documentos de todas as conversas" lista só os documentos recentes. Um arquivo antigo não aparece ali nem na conversa.
 - Baixar um áudio, pelo menu da mensagem, ou um documento, pelo ícone do visualizador, deixa o arquivo oculto `.com.google.Chrome.*` em Downloads, sem o nome dele. Ache o áudio pela duração, com o `ffprobe`, e mova-o com o nome da conversa, da pessoa e da hora. Copie o documento como `.pdf`. O sim vale para PDF e imagem.
 - O comprovante que o chat mostra como miniatura borrada não baixa no WhatsApp Web. Diga isso e peça o arquivo à pessoa.

@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.13.2"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -29,6 +29,7 @@ metadata:
     - rotular-item
     - transcrever-audio-e-video
     - usar-whatsapp-web
+    - escrever-data
 ---
 
 # Triar conversas
@@ -113,7 +114,7 @@ Antes de ligar a uma edição, compare quem organiza e o formato. Outra oferta s
 
 O mapa, o cartaz ou a imagem que a organização manda no grupo para uma edição, com valores, vagas ou regras, é lido como todo anexo. Anexe o arquivo aos anexos da edição, como `criar-oportunidade` manda, e grave nas propriedades os valores e as regras que a imagem mostra. Cada edição leva o mapa dela, e o mais recente de cada uma fica anexado.
 
-Para a intercorrência, ache a edição com `procurar-oportunidade`. Quando a participação foi aprovada, o registro vai no ponto de contato dessa edição. Grave a intercorrência num comentário da página, não no corpo nem nas notas de curadoria. O comentário começa pela data e hora do fato no `Formato da data com dia da semana`, com o dia calculado como a regra do dia da semana manda, e diz quem relatou, o que aconteceu e o link da mensagem, quando houver. Cada fato novo é um comentário novo, e os comentários formam a linha do tempo da edição. Não edite um comentário antigo.
+Para a intercorrência, ache a edição com `procurar-oportunidade`. Quando a participação foi aprovada, o registro vai no ponto de contato dessa edição. Grave a intercorrência num comentário da página, não no corpo nem nas notas de curadoria. O comentário começa pela data e hora do fato no `Formato da data com dia da semana`, com o dia calculado como `escrever-data` manda, e diz quem relatou, o que aconteceu e o link da mensagem, quando houver. Cada fato novo é um comentário novo, e os comentários formam a linha do tempo da edição. Não edite um comentário antigo.
 
 Quando a intercorrência ensina algo para as próximas edições, como confirmar antes o local do estande no mapa da feira, proponha a lição no relatório. Com o sim, a lição vai para o grupo por `definir-grupo-de-oportunidades`, e o contrato da próxima participação é conferido por `organizar-ponto-de-contato`.
 

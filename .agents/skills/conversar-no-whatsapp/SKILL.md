@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.2"
+  version: "0.47.3"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -39,6 +39,7 @@ metadata:
     - rotular-item
     - triar-conversas
     - usar-whatsapp-web
+    - escrever-data
 ---
 
 # Conversar no WhatsApp
@@ -88,7 +89,7 @@ Pedido ou prazo dirigido à marca, lido numa conversa, num grupo, num e-mail ou 
 
 O mesmo resumo diz o que pediram, até quando e se o prazo já passou. Em grupo, liste pelo nome as marcas ou pessoas cobradas e diga se a marca está entre elas. A oferta de vaga segue o Passo 4.
 
-A data vem do separador do dia na conversa. "Hoje" e "Ontem" contam a partir de hoje. Separador com dia da semana, como "sexta-feira", é o último dia com esse nome antes de hoje. Separador com data fica como está. Escreva a data no `Formato da data com dia da semana`, com o dia calculado como a regra do dia da semana manda.
+A data vem do separador do dia na conversa. "Hoje" e "Ontem" contam a partir de hoje. Separador com dia da semana, como "sexta-feira", é o último dia com esse nome antes de hoje. Separador com data fica como está. Escreva a data no `Formato da data com dia da semana`, com o dia calculado como `escrever-data` manda.
 
 Separe o que o contato afirmou do que a mensagem dele não diz. O que quem fala pela organização afirma, como "terá feira na sexta, sábado e domingo", está confirmado por ela: diga como confirmado, com as palavras dela e o horário. O que falta vai em outra linha, como pendência, e só ela fica sem confirmação, como a data exata, o mapa e o valor. Um "ainda não está confirmado" só vale para o que ninguém da organização afirmou. A pergunta de um membro do grupo, como "está confirmada?", fica respondida quando a organização afirma depois.
 
