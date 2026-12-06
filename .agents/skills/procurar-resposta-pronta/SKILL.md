@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - conversar-no-whatsapp
     - evoluir-habilidade
@@ -56,6 +56,7 @@ Confira se os dois bancos concordam: cópia sem resposta salva, resposta salva s
 ### Passo 6
 
 Entregue o texto pronto, com os campos como o nome da pessoa ou o evento preenchidos pelo que a conversa e o cadastro dizem. O que não souber, pergunte, sem inventar.
+A frase da cópia que cita onde atendemos ou entregamos vale para a cidade de quem recebe: confira a cidade da pessoa e escreva a dela, ou tire a frase e pergunte. A cópia não muda por isso, e o texto vai para o canal já ajustado.
 Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
 
 ### Passo 7
@@ -96,6 +97,14 @@ Se você cadastrar sem `identificar-duplicata`, o banco ganha uma segunda cópia
 
 1. Procure por propósito, nome e gatilho nas duas listas.
 2. Use a existente.
+
+### Cópia com a cidade do negócio
+
+Se você entregar a cópia como está, a frase de entrega cita a cidade do negócio a quem mora noutra, e a promessa não vale para ela.
+
+1. Confira a cidade da pessoa antes de entregar o texto.
+2. Troque o lugar pelo dela, ou tire a frase sem a cidade.
+3. Deixe a cópia do banco como está.
 
 ### Correção só no banco
 

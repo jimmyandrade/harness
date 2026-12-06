@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -64,7 +64,9 @@ Antes de rascunhar e de novo ao enviar, confira a janela de contato de quem rece
 
 ### Passo 2
 
-Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salva no WhatsApp dela, com histórico. Antes do primeiro contato, procure a conversa pelo nome e pelo número. Achada, leia o histórico e continue a conversa, em vez de escrever como se fosse a primeira.
+Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salva no WhatsApp dela, com histórico. Antes do primeiro contato, procure a conversa pelo nome e pelo número. Achada, leia o histórico e continue a conversa, em vez de escrever como se fosse a primeira. Não achada, a conversa ainda não existe: o rascunho é a primeira mensagem e abre a conversa, com a apresentação do Passo 3. Diga isso à pessoa antes do texto e não o trate como falha da busca.
+
+A frase que diz onde atendemos ou entregamos vale para a cidade de quem recebe. Confira a cidade na página da pessoa, na venda ou na conversa e escreva o lugar dela, sem copiar o da cidade do negócio: para quem mora em outra cidade, "qualquer lugar de São Paulo e do Brasil", e não "qualquer lugar de Belo Horizonte". Sem a cidade, tire a frase ou pergunte, e vale também para o texto que outra sessão já aprovou.
 
 Antes de rascunhar, leia a conversa de destino desde a última mensagem lida, como `conversar-no-whatsapp` manda, e confira cada pergunta do rascunho contra ela inteira, inclusive a mensagem citada. A pergunta já respondida sai, mesmo quando outra fonte mais antiga diverge: mostre a divergência à pessoa, não ao contato. Sai também a que o site ou o cadastro da empresa já responde, como o horário de funcionamento.
 
@@ -201,6 +203,14 @@ Se você escrever que a investigação já começou sem o link da tarefa, quem p
 
 1. Ponha na mensagem o link do registro do trabalho.
 
+
+### Frase de entrega com a cidade do negócio
+
+Se você mandar "entregamos em qualquer lugar de Belo Horizonte" a quem mora noutra cidade, a mensagem promete o que não vale para ela e mostra que ninguém conferiu quem recebe.
+
+1. Confira a cidade da pessoa antes de mostrar o rascunho.
+2. Troque o lugar da frase pelo dela, ou tire a frase sem a cidade.
+3. Confira também o texto que veio pronto de outra sessão ou da resposta pronta.
 
 ### Mensagem cortada com "Ler mais"
 
