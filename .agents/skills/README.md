@@ -1016,6 +1016,7 @@ flowchart LR
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
   lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
   lancar_despesa_da_empresa --> reconhecer_imagem
+  lancar_despesa_da_empresa --> registrar_aporte_ou_retirada
   lancar_despesa_pessoal --> anexar_arquivo_no_notion
   lancar_despesa_pessoal --> definir_obrigacao_financeira
   lancar_despesa_pessoal --> escrever_valor_monetario
