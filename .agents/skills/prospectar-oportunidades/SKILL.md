@@ -5,14 +5,18 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
     - criar-oportunidade
     - definir-cronograma
+    - definir-empresa
     - definir-grupo-de-oportunidades
     - definir-inscricao
+    - definir-local-fisico
+    - definir-localidade-geografica
+    - definir-perfil-social
     - definir-rotina
     - definir-tarefa
     - definir-viagem
@@ -107,6 +111,8 @@ Grave a leitura de fit de cada candidato que passou nas notas de curadoria da ed
 
 A avaliação do fit é sua e não espera a pessoa pedir: compare com o posicionamento da marca no canvas, no playbook e nas políticas de participação e grave a leitura nas notas de curadoria da edição no mesmo turno, junto com a curadoria por IA, aprovada, vetada ou aguardando revisão humana. Não pergunte se deve avaliar nem se deve registrar. A pergunta fica para a decisão humana, a participação e o contato.
 
+O registro vai até o fim no mesmo turno. A organização, o perfil social dela, o local e a localidade que a fonte já traz são cadastrados por `definir-empresa`, `definir-perfil-social`, `definir-local-fisico` e `definir-localidade-geografica` e ligados à edição e ao grupo. Não pergunte se deve cadastrar nem ofereça o cadastro: pergunte só o dado que a fonte não traz, como o endereço que falta.
+
 Cada critério do playbook e das políticas de participação, como o custo de participação, a curadoria e o público, é conferido numa fonte antes de a leitura de fit ir às notas. Critério sem evidência fica nas notas como pendência, com o que faltou e o canal para perguntar, e a edição não é marcada como pronta para a decisão humana. Não deixe a lista do que verificar no corpo da edição.
 
 ### Passo 6
@@ -171,6 +177,14 @@ Se você rascunhar a resposta ao convite de uma organização antes de pesquisar
 1. Pesquise a organização e a edição e confira cada critério do playbook e das políticas de participação.
 2. Registre a oportunidade por `procurar-oportunidade` e `criar-oportunidade`, com a leitura de fit nas notas de curadoria.
 3. Só então rascunhe a resposta, e envie só com o sim ao texto.
+
+### Cadastro oferecido em vez de feito
+
+Se você registrar a edição e oferecer à pessoa o cadastro da organização, do perfil social, do local e da localidade, ela precisa autorizar o que já era do fluxo e o registro fica pela metade.
+
+1. Cadastre cada um com a habilidade dele e ligue à edição e ao grupo, no mesmo turno.
+2. Pergunte só o dado que a fonte não traz.
+3. Valor que ficou sem cadastro entra na resposta com o motivo, e não como oferta.
 
 ### Primeira mensagem sem posicionamento nem ticket
 
@@ -259,6 +273,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - Os dias de feira parecem tempo livre. Eles ficam fora da programação registrada.
 - Candidato que combina parece pronto quando está cadastrado. Falta o caminho para participar e quem escreve à organização.
 - O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
+- Oferecer o cadastro da organização, do perfil e do local parece cuidado. É pergunta que a pessoa já respondeu ao pedir o registro.
 - O ticket médio parece dado que se guarda para a negociação. Na primeira mensagem ele filtra: a organização vê o público que a marca procura, e a marca vê se o público é dela.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
 - A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.

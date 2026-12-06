@@ -1270,8 +1270,12 @@ flowchart LR
   prospectar_oportunidades --> criar_ideia_de_conteudo
   prospectar_oportunidades --> criar_oportunidade
   prospectar_oportunidades --> definir_cronograma
+  prospectar_oportunidades --> definir_empresa
   prospectar_oportunidades --> definir_grupo_de_oportunidades
   prospectar_oportunidades --> definir_inscricao
+  prospectar_oportunidades --> definir_local_fisico
+  prospectar_oportunidades --> definir_localidade_geografica
+  prospectar_oportunidades --> definir_perfil_social
   prospectar_oportunidades --> definir_rotina
   prospectar_oportunidades --> definir_tarefa
   prospectar_oportunidades --> definir_viagem
