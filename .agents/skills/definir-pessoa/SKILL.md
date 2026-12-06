@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.0"
+  version: "0.29.4"
   related:
     - definir-empresa
     - definir-grafia
@@ -102,7 +102,9 @@ flowchart LR
 
 O nome completo é o nome da pessoa. O handle não entra nesse nome, e o grupo, a empresa ou a comunidade em que a pessoa foi vista também não, nem entre parênteses: isso sugere um vínculo que ninguém confirmou. Não invente e-mail, telefone, pronome, tipo de público nem empresa.
 
-Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 é celular sem o 9: confira na conversa e grave com o 9 na frente, dizendo que o acrescentou. Pergunte só se não for celular.
+Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 pode ser celular sem o 9, ou pode ser o número que o WhatsApp realmente mostra.
+
+Confirme o número no WhatsApp na mesma rodada, por `usar-whatsapp-web`: procure a conversa pelo nome e pelo número, com e sem o 9, leia o número nos dados do contato e grave exatamente como ele aparece lá. Só acrescente o 9 quando o WhatsApp não puder ser consultado, dizendo que o acrescentou. Não deixe "a confirmar" no comentário nem peça a confirmação à pessoa quando ela diz que já conversou com o contato, ou quando a sessão tem o WhatsApp Web. Pergunte só se a busca não achar a conversa ou se o número não for celular.
 
 Com `Cadastro na loja` em `sim`, o cliente da pessoa na loja segue `definir-cliente-da-loja`, e o link dele vai em `Campo do cliente na loja`, ou nas notas quando o campo está vazio. Tipo de público em `Tipos de público sem cadastro na loja` não ganha cliente nem pendência. Quem só apareceu num grupo e ainda não foi abordada está no começo do funil: o cliente na loja espera a conversa direta, e a resposta diz isso em vez de criá-lo.
 
@@ -114,15 +116,15 @@ Em contexto de negócio, parceria, fornecimento ou curadoria, veja se a pessoa j
 
 Não grave o print no corpo.
 
-Crie a página pelo modelo da lista de pessoas, quando a lista tem um: o conteúdo dele guia o cadastro.
+Crie a página pelo modelo da lista de pessoas, quando a lista tem um: o conteúdo dele guia o cadastro. A criação pelo conector não aplica o modelo sozinha: leia o modelo e reproduza o conteúdo e as propriedades dele na página nova, na mesma rodada.
 
 Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório e o que não vai em cada campo.
 
-Preencha a localidade com a cidade que a fonte sustenta, como a do perfil comercial do contato ou a que quem usa a habilidade diz que a pessoa mora, e faça isso na mesma rodada. A cidade que não está na lista de localidades é cadastrada por `definir-localidade-geografica` antes de ligá-la. Com só a cidade e o estado, grave-os também no endereço de entrega, sem inventar rua nem número, para que o endereço não fique vazio. Sem fonte, pergunte a cidade a quem usa a habilidade na resposta do cadastro, sem travá-lo.
+Preencha a localidade com a cidade que a fonte sustenta, como a do perfil comercial do contato, a da empresa ou do ponto de contato presencial que a liga ao negócio, ou a que quem usa a habilidade diz que a pessoa mora, e faça isso na mesma rodada. A cidade que não está na lista de localidades é cadastrada por `definir-localidade-geografica` antes de ligá-la. Com só a cidade e o estado, grave-os também no endereço de entrega, sem inventar rua nem número, para que o endereço não fique vazio. Sem fonte, pergunte a cidade a quem usa a habilidade na resposta do cadastro, sem travá-lo.
 
 Grave como confirmado só o que veio direto da pessoa que usa a habilidade ou de uma fonte que respondeu com certeza. Nunca invente papel, time nem apelido. Sem e-mail em nenhuma fonte, o e-mail fica como pendência no registro.
 
-Antes de encerrar, passe por cada propriedade da lista de pessoas e preencha a que uma fonte responde: telefone, e-mail, as empresas relacionadas e as que ela possui, os perfis sociais e os canais, a localidade, o tipo de público, as variações de grafia e o campo de não confundir com quando há homônimo na lista.
+Antes de encerrar, passe por cada propriedade da lista de pessoas e preencha a que uma fonte responde: telefone, e-mail, as empresas relacionadas e as que ela possui, os perfis sociais e os canais, a localidade, o tipo de público, as etiquetas de contato, o cliente na loja, as variações de grafia e o campo de não confundir com quando há homônimo na lista.
 
 A empresa segue `identificar-duplicata` e `definir-empresa`, e o perfil segue `definir-perfil-social`. Ser dona da empresa só se grava quando a pessoa ou uma fonte diz isso. O nome que o WhatsApp mostra só indica a empresa relacionada.
 
@@ -135,6 +137,8 @@ O que nenhuma fonte responde fica pendente, e a resposta diz qual propriedade e 
 A transcrição errada do nome, o apelido e a grafia inferida seguem `definir-grafia`. O nome completo fica com o canônico, e a transcrição não vira o nome. Ao atualizar um registro, mude o campo pontualmente: nunca regrave o registro inteiro descartando campos já confirmados ou o conteúdo de `extensions`. Todo texto que nomeia a pessoa usa como ela é chamada, e não o primeiro nome do nome completo quando os dois divergem.
 
 O nome civil, o nome social e qual deles vai em cada uso seguem `definir-grafia`.
+
+O nome que o comprovante traz, como o do pagador, é o nome civil e vai na propriedade do nome civil. O título leva como a pessoa é chamada seguido do sobrenome, e o apelido e o nome civil entram nas variações de grafia. Quando só o perfil ou a conversa mostra o apelido, pergunte como ela é chamada em vez de pôr o nome civil no título.
 
 A janela de contato, os dias e os horários em que a pessoa não deve ser contatada, segue `definir-janela-de-contato`: grave nela quando quem usa a habilidade a informar, e confira nela antes de contatar a pessoa.
 
@@ -168,6 +172,14 @@ Se você digitar sem selecionar o texto que já está no campo, como o título "
 1. Entre no campo clicando no valor, nunca no nome da propriedade, que abre o menu de renomear e excluir. Depois dê triplo clique para selecionar tudo e digite.
 2. Confira que a página aberta é a da pessoa antes de editar: a busca guarda o termo anterior e o primeiro resultado pode ser outro.
 3. Releia o texto da página depois de gravar e corrija na mesma rodada, sem criar outra página.
+
+### Página criada sem o modelo e sem as propriedades
+
+Se você criar a página pelo conector só com o nome e o telefone, ela nasce sem o modelo, sem a localidade, sem as etiquetas e sem o cliente na loja, e a pessoa aplica tudo à mão.
+
+1. Leia o modelo da lista e reproduza o que ele pede.
+2. Passe por cada propriedade, como o Passo 3 manda, e preencha a que uma fonte responde.
+3. Releia a página e diga cada propriedade preenchida e cada pendência.
 
 ### Pessoa ausente só na frase
 
@@ -233,7 +245,7 @@ Criei a página só da Ana Exemplo e da Bia Moreira, com a cidade onde cada uma 
 
 ## Pegadinhas
 
-- O número do WhatsApp parece o telefone completo. Num celular do Brasil, ele pode vir sem o 9 depois do DDD.
+- O número de 8 dígitos parece celular sem o 9. O WhatsApp pode mostrar o contato sem o 9, e esse é o número que vale: acrescentar o 9 por conta própria grava um número errado. A loja, que recusa o de 8 dígitos, recebe o mesmo número com o 9, e a lista guarda o que o WhatsApp mostra. A conversa que a pessoa diz ter tido com o contato é a fonte para confirmar o número: leia-a no WhatsApp Web antes de gravar o telefone como pendente.
 
 - Um perfil colado parece só contexto para a resposta. É o pedido de cadastro: grave no mesmo turno.
 - O nome exibido com o nicho parece o nome completo. O nome completo é o nome da pessoa. O restante fica no perfil.

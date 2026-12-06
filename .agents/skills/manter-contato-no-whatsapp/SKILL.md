@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.4.6"
+  version: "0.4.7"
   related:
     - conversar-no-whatsapp
     - definir-empresa
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 # `Salvar contato sem número salvo`: `sim` salva, na conta comercial, o número de uma conversa que ainda não está nos contatos. `não` deixa como está.
 "Salvar contato sem número salvo": "sim"
-# `Padrão do nome do contato` é o formato do nome salvo. A organização é a empresa, o evento ou o lugar que liga a pessoa ao negócio.
+# `Padrão do nome do contato` é o formato do nome salvo. O nome é o nome completo, com sobrenome, como a pessoa o passou ou como está na página dela. A organização é a empresa, o evento ou o lugar que liga a pessoa ao negócio.
 "Padrão do nome do contato": "<nome> (<organização>)"
 ```
 
@@ -42,6 +42,8 @@ flowchart LR
 
 Só a sessão dona do WhatsApp Web mexe no contato, porque só ela tem a aba. O acesso, a aba e a sessão dona seguem `usar-whatsapp-web`.
 
+A sessão que pede uma leitura ou um envio inclui no pedido o link da página da pessoa, o nome do contato no padrão e os rótulos, para a dona fechar a lista do Passo 4 na mesma rodada.
+
 ### Passo 2
 
 A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. A nota é a de `Notas de comunicação no contato`, de `usar-whatsapp-web`: leia o campo antes e acrescente, sem apagar.
@@ -50,13 +52,13 @@ Depois de enviar e depois de receber, a troca entra num comentário datado na p�
 
 ### Passo 3
 
-Com `Salvar contato sem número salvo` em `sim`, salve o número de uma conversa que ainda não está nos contatos, no `Padrão do nome do contato`, com o nome e a organização lidos da página da pessoa ou da conversa.
+Com `Salvar contato sem número salvo` em `sim`, salve o número de uma conversa que ainda não está nos contatos, no `Padrão do nome do contato`, com o nome completo, sobrenome incluso, e a organização lidos da página da pessoa ou da conversa. Nome e sobrenome que a pessoa passou entram inteiros: nunca encurte para o primeiro nome.
 Salvar o contato não pede pergunta nem "sim" e não espera o rascunho: acontece assim que o número entra na conversa, antes de redigir, mesmo quando o envio ainda espera a aprovação. Só o envio de mensagem a terceiros espera o "sim".
 O contato salvo sem a organização recebe-a no nome. Sem a organização, pergunte à pessoa.
 
 A conversa cujo nome de exibição é só o número é contato sem nome, e vale para qualquer leitura ou envio, inclusive a triagem e o pedido de outra sessão. Antes de salvar, procure a empresa e a pessoa no data source e confira o cadastro: o telefone com o 9, o link `wa.me` e a pessoa responsável. O que falta é cadastrado ou completado por `definir-pessoa` e `definir-empresa`. Depois de salvar, grave a nota com o link da página e mostre a lista do Passo 4 com o resultado de cada item. Sem o nome da pessoa, use o setor ou o papel que a conversa mostra, e pergunte só quando nem isso houver.
 
-Celular do Brasil leva o 9 depois do DDD, mesmo quando a conversa antiga mostra o número sem ele. O contato salvo, o link da conversa e o número da página da pessoa usam o número com o 9. Ao procurar o contato pelo número, busque as duas formas.
+Celular do Brasil costuma levar o 9 depois do DDD, mas o WhatsApp pode mostrar o número sem ele. O contato salvo, o link da conversa e o número da página da pessoa usam o número como o WhatsApp mostra. Ao procurar o contato pelo número, busque as duas formas.
 
 ### Passo 4
 
@@ -116,6 +118,14 @@ Se você ler ou enviar numa conversa que mostra só o número e seguir adiante, 
 2. Salve o contato no padrão de nome e grave a nota com o link da página.
 3. Mostre a lista do Passo 4 com o resultado de cada item e diga qual contato foi salvo.
 
+### Contato salvo só com o primeiro nome
+
+Se você salvar "Ana (Casa Azul)" quando a pessoa passou "Ana Souza", o contato perde o sobrenome que ela deu e não bate com a página da pessoa.
+
+1. Leia o nome completo na mensagem da pessoa e na página da pessoa.
+2. Salve no `Padrão do nome do contato` com o nome inteiro, como "Ana Souza (Casa Azul)".
+3. Contato já salvo só com o primeiro nome: corrija o nome na mesma rodada e diga que corrigiu.
+
 ### Contato salvo sem a organização
 
 Se você salvar o número só com o nome, o contato não diz de onde a pessoa vem.
@@ -138,7 +148,7 @@ Recebi o número da Gráfica Exemplo, indicada pela Ana. Antes de redigir, sem p
 
 ### conversa com um número que não está nos contatos
 
-Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio (Casa Azul)", com a organização lida da página da pessoa, e gravei na página o link da conversa.
+Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio Duarte (Casa Azul)", com o nome completo e a organização lidos da página da pessoa, e gravei na página o link da conversa.
 
 ## Casos-limite
 
@@ -147,7 +157,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio (Casa Azul)",
 - A conversa é um grupo: sem nota de contato, o que ela guardaria vai para o registro no data source.
 - `Salvar contato sem número salvo` em `não`: deixe o número como está, diga que não salvou e inclua o contato no relatório para a pessoa salvar.
 - Sem a organização da pessoa, nem na página nem na conversa: pergunte uma vez e pare.
-- A conversa mostra um celular sem o 9 depois do DDD: grave e salve com o 9, e procure o contato nas duas formas.
+- A conversa mostra um celular sem o 9 depois do DDD: grave e salve como o WhatsApp mostra, e procure o contato nas duas formas.
 
 ## Pegadinhas
 
