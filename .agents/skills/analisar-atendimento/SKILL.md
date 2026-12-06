@@ -4,7 +4,7 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - consultar-vocabulario
     - priorizar-itens
@@ -69,7 +69,9 @@ Dê nota pelo tempo de resposta só quando o canal do atendimento tem valor em `
 
 Escreva a análise no modelo de saída `analise-de-atendimento`. Leia o modelo de saída `analise-de-atendimento` quando for gerar a saída.
 Entregue todas as orientações para o próximo atendimento, sem cortar nenhuma. Classifique-as com `priorizar-itens`, em Deve ter, Deveria ter, Poderia ter e Não terá agora, pelo impacto no resultado da venda. Escreva-as pela `redigir-com-tom-de-voz`, com os termos conferidos por `consultar-vocabulario`.
-Grave a análise inteira, com as fontes e os trechos, na seção de anotações da nota de reunião da linha, que é onde a pessoa procura o resultado. A API pública recusa gravar nesse bloco: grave pela ferramenta de edição de página do Notion MCP, trocando o texto atual da seção de anotações, lido antes. Uma reanálise vira uma seção nova com a data, sem apagar a anterior.
+Grave a análise inteira, com as fontes e os trechos, na seção de anotações da nota de reunião da linha, que é onde a pessoa procura o resultado. Uma reanálise vira uma seção nova com a data, sem apagar a anterior.
+Tente gravar primeiro pela ferramenta de edição de página do Notion MCP, trocando o texto atual da seção de anotações, lido antes. Se não funcionar, tente pela API pública.
+Se a API pública não der suporte ou recusar gravar nesse bloco, tente gravar pelo navegador embutido no app (como Claude). Se nada disso for possível, tente realizar a ação pelo navegador com extensão (como o Claude for Chrome).
 Linha sem nota de reunião: grave no corpo da linha, abaixo do briefing, e diga isso.
 Não deixe uma cópia da análise no corpo quando ela já está nas anotações.
 
