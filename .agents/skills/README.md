@@ -489,6 +489,7 @@ flowchart LR
   criar_ponto_de_contato --> definir_agenda
   criar_ponto_de_contato --> definir_grupo_de_oportunidades
   criar_ponto_de_contato --> escrever_data
+  criar_ponto_de_contato --> fazer_fechamento
   criar_ponto_de_contato --> lancar_despesa_da_empresa
   criar_ponto_de_contato --> organizar_ponto_de_contato
   criar_ponto_de_contato --> procurar_oportunidade

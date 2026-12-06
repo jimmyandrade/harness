@@ -4,7 +4,7 @@ description: Faz o fechamento financeiro de um ponto de contato, como evento, sh
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
@@ -80,6 +80,9 @@ No Notion, ligue cada entrada e cada custo ao ponto de contato.
 Se a lista ou a planilha não estiver no workspace conectado, pare. Não use a de outro workspace.
 
 ### Passo 3
+
+Os pontos de contato fecham em ordem, pelo número do título. Antes de fechar um ponto, confira o caixa do ponto anterior. Sem ele fechado, não feche este: diga qual é o anterior e o que falta nele, como lançamentos ou despesas soltas, e ofereça fechá-lo primeiro.
+No intervalo, feche os pontos do menor número para o maior, e o primeiro também confere o anterior a ele.
 
 Antes de marcar o checklist, confira o status do ponto de contato com a data e com as pendências.
 Um status de caixa fechado não prova que o caixa fechou: ele pode ter sido posto antes da hora.
@@ -165,6 +168,14 @@ Se você fechar só com o que já está ligado ao ponto e aceitar o status que a
 2. Procure o consumo de alimentação nas datas do ponto.
 3. Confira o status com a data e as pendências antes de calcular.
 
+### Fechamento fora de ordem
+
+Se você fechar um ponto com o anterior ainda aberto, um lançamento que chega depois ao anterior muda um caixa que já foi dado como fechado.
+
+1. Confira o caixa do ponto anterior pelo número do título.
+2. Aberto: pare, diga o que falta nele e ofereça fechá-lo primeiro.
+3. No intervalo, feche do menor número para o maior.
+
 ### Fonte fora do alcance
 
 Se você não achar a fonte de uma entrada e disser que a venda não existe, o fechamento perde dinheiro que entrou.
@@ -191,6 +202,10 @@ Conferi o status com a data e as pendências antes de calcular.
 Achei uma despesa que citava o ponto e estava solta, e o consumo de alimentação da data sem lançamento.
 Mostrei as duas, liguei a despesa depois do sim e mandei o consumo para `lancar-despesa-da-empresa`.
 
+### fecha o caixa do pop-up 40
+
+O pop-up 39 ainda estava em andamento, com lançamentos por fazer. Não fechei o 40: disse o que faltava no 39 e ofereci fechá-lo primeiro.
+
 ### faz o fechamento de caixa da pop-up de sábado
 
 O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei a diferença e não ajustei a venda.
@@ -198,6 +213,8 @@ O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei
 ## Casos-limite
 
 - Pedido sem ponto de contato e sem intervalo: pergunte o que fechar.
+- Ponto anterior com caixa aberto: não feche este. Diga o que falta no anterior e ofereça fechá-lo primeiro.
+- Ponto sem número, de um tipo sem número: não entra na ordem e não espera nenhum outro.
 - `Onde fica o fechamento` vazio: pergunte se fica no Notion ou na planilha.
 - A planilha sem link: procure pelo conector antes de pedir. Sem achar, diga as buscas e peça o compartilhamento ou o link.
 - O conector da planilha só lê ou só cria arquivo: pare e diga o bloqueio. Não crie arquivo novo.
@@ -213,6 +230,7 @@ O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei
 - O conector que lê e cria arquivos no Drive parece editar a planilha. Ele não edita um arquivo que já existe. A edição pede um conector de planilha com edição.
 - A planilha de outra pessoa não aparece na busca do conector até ser compartilhada com a conta conectada. Achar nada não prova que ela não existe.
 - A API do Notion devolve o resultado de uma fórmula, mas não o código dela. O total de uma propriedade de fechamento não mostra a regra. Confira o total com as entradas e os custos ligados ao ponto.
+- Cada ponto parece fechar sozinho. O caixa fecha em ordem: o anterior aberto segura o seguinte.
 - O status de caixa fechado parece o fim do trabalho. Ele pode ter sido posto antes da hora, e o fechamento confere.
 - A despesa que a pessoa lançou parece ligada ao ponto. Ela pode estar solta, e só a busca pelo nome e pelas datas a acha.
 - O ponto de contato do negócio pode ter outro nome, como `evento` ou `show`. O nome vem de `Nome do ponto de contato`.
