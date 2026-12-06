@@ -29,6 +29,7 @@ flowchart LR
     atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
     atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
+    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     auditar_tarefas["auditar-tarefas"]
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
@@ -356,6 +357,13 @@ flowchart LR
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
+  auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
+  auditar_publicacao_do_produto --> definir_grafia
+  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
+  auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
+  auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
+  auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
   auditar_tarefas --> definir_tarefa
   avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
   avaliar_atualizacoes_de_dependencia --> criar_commit
