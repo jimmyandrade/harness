@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.2"
+  version: "0.14.3"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -15,6 +15,7 @@ metadata:
     - diagnosticar-funil
     - evoluir-habilidade
     - inscrever-na-oportunidade
+    - registrar-atendimento
     - organizar-ponto-de-contato
     - procurar-antes-de-perguntar
     - procurar-email
@@ -253,6 +254,7 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 ## Casos-limite
 
 - A negociação não existe, ou é de outra edição da mesma empresa: busque pela empresa e pela oportunidade antes de criar, e só crie quando há negócio.
+- A conversa é um atendimento falado a uma pessoa cliente, com áudio ou transcrição: não grave aqui, siga `registrar-atendimento`.
 - A conversa é um convite, um agradecimento ou um café, sem negócio: grave na discussão da página da pessoa. Não crie negociação.
 - A lista de negociações proíbe o contato com a organização de feiras: grave a DM e o formulário na discussão da pessoa e da inscrição. Não crie negociação.
 - A pessoa avisa de um contato por um canal sem conector e sem colar o texto: leia a conversa pelo navegador do app e, se não abrir, pela extensão do navegador. Não peça o texto antes.
