@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.3"
+  version: "0.53.4"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -109,7 +109,7 @@ Ao atualizar, leia o evento inteiro e complete o que falta pelo Passo 5, como a 
 Pode trocar o título existente pelo nome canônico mais buscável.
 Só é mantido o que já está completo.
 Não crie duplicata. Na dúvida, mostre o que encontrou e peça confirmação antes de criar outro.
-Pedido com vários momentos: crie todos, inclusive os de data já passada.
+Pedido com vários momentos, ou edição de oportunidade sem evento: crie todos, inclusive os de data já passada, sem perguntar.
 Vários itens citados para a mesma janela, como as roupas de duas origens, são um evento só, salvo se a pessoa pedir separado.
 
 A pessoa diz que o compromisso já está marcado e a busca não o acha: a agenda é que está desatualizada. Isso é pedido para criar. Na mesma resposta, proponha o evento com o que a pessoa disse e peça só o que falta. Não responda só com o que a agenda mostra, como os horários livres e ocupados.

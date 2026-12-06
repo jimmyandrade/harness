@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.136.0](https://github.com/jimmyandrade/harness/compare/v1.135.0...v1.136.0) (2026-12-06)
+
+
+### Features
+
+* **associar-venda-a-pessoa:** look up the store customer before the sale plan ([#1877](https://github.com/jimmyandrade/harness/issues/1877)) ([812f27b](https://github.com/jimmyandrade/harness/commit/812f27b08afb237f02e9e36449291833f6c1cd20))
+* **configurar-agente-de-ia-no-whatsapp:** configure and audit the WhatsApp AI agent from a restricted audience ([#1711](https://github.com/jimmyandrade/harness/issues/1711)) ([bd2bd99](https://github.com/jimmyandrade/harness/commit/bd2bd994126290ef3d24199e87a8ad971f758cc6))
+* **procurar-resposta-pronta:** sync a corrected ready reply everywhere it lives ([#1879](https://github.com/jimmyandrade/harness/issues/1879)) ([4d4ae30](https://github.com/jimmyandrade/harness/commit/4d4ae303da1b11309cff51b1d7c2d09f725a8576))
+
+
+### Bug Fixes
+
+* **analisar-perfil-social:** keep the case page out of the positioning read and declare a slip ([#1874](https://github.com/jimmyandrade/harness/issues/1874)) ([15894b7](https://github.com/jimmyandrade/harness/commit/15894b7e3d39def4719132d61a2df6e304abd92a))
+* **associar-venda-a-pessoa:** hold the thank-you and the post-purchase cadence until the contact window ([#1844](https://github.com/jimmyandrade/harness/issues/1844)) ([cc24925](https://github.com/jimmyandrade/harness/commit/cc24925c55f6e8c13e1e1a54c089bcde833dd7a2))
+* **capturar-perfil-social:** stop at a reading ceiling when `sempre` does not fit the profile ([#1878](https://github.com/jimmyandrade/harness/issues/1878)) ([7ec6e8f](https://github.com/jimmyandrade/harness/commit/7ec6e8f455c446dbc0b55d68ed9a45944f487a07))
+* **criar-ponto-de-contato:** a cancelled point of contact loses its number ([#1880](https://github.com/jimmyandrade/harness/issues/1880)) ([a20f767](https://github.com/jimmyandrade/harness/commit/a20f76783db0496dddbecc638805470135c378df))
+* **criar-ponto-de-contato:** record a dated audit comment on each page a cancellation renumbers ([#1881](https://github.com/jimmyandrade/harness/issues/1881)) ([d8f72b7](https://github.com/jimmyandrade/harness/commit/d8f72b78de491c0319a9ff1f9b4790c5a2e84b59))
+* **definir-rotina:** route a scheduled send through the owner session ([#1882](https://github.com/jimmyandrade/harness/issues/1882)) ([b9ba71b](https://github.com/jimmyandrade/harness/commit/b9ba71b872191ed9d4767ad64b389055e4274ec9))
+* **procurar-oportunidade:** create the agenda event of a found edition without waiting for the status answer ([#1875](https://github.com/jimmyandrade/harness/issues/1875)) ([7bf5f13](https://github.com/jimmyandrade/harness/commit/7bf5f13de1dffb0eb770c9f2af1f0076c00f38b1))
+
 ## [1.135.0](https://github.com/jimmyandrade/harness/compare/v1.134.0...v1.135.0) (2026-12-06)
 
 
