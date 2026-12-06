@@ -3,7 +3,7 @@ name: definir-filtro-de-email
 description: Cria, edita e confere filtros de e-mail. Testa o critério na conta, escolhe as ações sem esconder o que a pessoa quer ver e lê o filtro salvo de volta. Usada quando a triagem pede um filtro ou a pessoa quer mudar um. Não serve para classificar mensagens nem cancelar assinatura.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.2"
   related:
     - organizar-emails
     - evoluir-habilidade
@@ -35,6 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 O filtro sai do plano que a triagem de `organizar-emails` validou com a pessoa, ou do pedido dela para mudar um filtro.
 
 Leia os filtros existentes da conta antes de criar outro: um filtro com o mesmo remetente se edita, não se duplica.
+Uma conta sem filtro mostra só a lista de endereços bloqueados. Antes de dizer que ela não tem filtro, procure na tela o cabeçalho "Os seguintes filtros são aplicados a todos os e-mails recebidos", role a lista inteira e abra a busca do remetente com a opção de criar filtro, que mostra as ações do filtro que já existe. A tela pode carregar a lista depois do texto.
 
 Um filtro sem nenhuma ação, ou com uma etiqueta que a conta não tem mais, perdeu a etiqueta quando ela foi apagada e não organiza nada. Ele entra no plano como filtro a editar: a triagem escolhe a etiqueta, o filtro volta a etiquetar e a aplicação alcança as conversas antigas.
 
@@ -62,6 +63,13 @@ Remetente que anuncia evento, workshop, curso, convite ou oportunidade fica na e
 A etiqueta de concluída no filtro vale a mesma regra de pular a entrada: só para remetente que nunca traz ação, como relatório automático ou newsletter. Remetente de cobrança, venda, operação, evento, cliente ou pessoa ganha só a etiqueta do assunto, e o status sai da leitura de cada conversa, como `rotular-item` manda.
 
 Quando o filtro pula a entrada, inclua nunca marcar como importante, porque a caixa pode estar configurada para as mensagens importantes passarem por cima dos filtros.
+
+Código de login, código de verificação, link de entrada, redefinição de senha e alerta de segurança nunca pulam a entrada nem são marcados como lidos: quem espera o código procura na entrada, e o código expira em minutos.
+Um remetente que manda esses e-mails e também recibos ou novidades, como uma plataforma, ganha dois filtros com o mesmo endereço.
+O primeiro tira esses assuntos do critério, com `-subject:(code OR código OR verify OR verificação OR "log in" OR login OR "sign-in" OR password OR senha)`, e pode pular a entrada.
+O segundo pega só esses assuntos e apenas etiqueta, sem pular a entrada nem marcar como lida.
+Antes de salvar, rode as duas buscas e confira que cada código, link de entrada e alerta cai no segundo filtro.
+Ao ler os filtros da conta no Passo 1, um filtro que pula a entrada de um remetente desses entra no plano como filtro a editar.
 
 ### Passo 3
 
@@ -161,9 +169,12 @@ O filtro procurava o endereço antigo e os e-mails chegam de outro domínio. O c
 - O remetente mandou uma mensagem só: ele ganha o filtro do mesmo jeito.
 - O critério não atinge nenhuma conversa: o filtro fica. Confira se o endereço está certo e, com o remetente usando outro, acrescente-o com `OR`.
 - O filtro precisa de duas etiquetas: crie dois filtros com o mesmo critério.
+- O remetente manda código de login e também recibo ou novidade: dois filtros, um que pula a entrada sem esses assuntos e outro que só etiqueta os códigos.
 
 ## Pegadinhas
 
+- A aba de filtros que mostra só os endereços bloqueados parece provar que a conta não tem filtro. A lista de filtros pode não ter carregado: sem o cabeçalho dela à vista, a conclusão é suposição.
+- Um filtro que pula a entrada de uma plataforma parece só arrumar recibos. Ele esconde também o código de login, e quem espera o código conclui que ele não chegou.
 - Um filtro pelo domínio de uma organização grande parece pegar tudo dela. Ele pega também o e-mail em massa de um funcionário, que não é do tipo confirmado.
 - O filtro do Gmail busca no texto todo, não só no corpo, e aplica uma etiqueta de usuário por filtro.
 - A ferramenta de etiqueta e a leitura do filtro podem mostrar identificadores distintos; a lista disponível pode não expor a correspondência necessária para verificar o nome no filtro.
