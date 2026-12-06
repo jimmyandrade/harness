@@ -27,3 +27,16 @@ Funcionalidade: Analisar o perfil sem ler a decisão antes
     Dado que a página do perfil já tem uma análise publicada
     Quando a habilidade vai publicar a nova
     Então ela lê a análise anterior só depois de concluir a sua
+
+  Cenário: Página de posicionamento com a seção do caso analisado
+    Dado que a página do posicionamento tem uma seção sobre a feira que a habilidade vai analisar
+    E que a ferramenta só devolve a página inteira
+    Quando a habilidade vai ler o posicionamento
+    Então ela não abre essa página e usa as outras que o parâmetro indica
+    E diz em Limites da análise que não leu essa página e por quê
+
+  Cenário: Trecho do caso lido sem querer
+    Dado que a leitura do posicionamento trouxe a seção sobre a feira antes de concluir
+    Quando a habilidade escreve as notas
+    Então ela não usa o trecho como sinal
+    E declara a leitura em Limites da análise e na Comparação com a decisão

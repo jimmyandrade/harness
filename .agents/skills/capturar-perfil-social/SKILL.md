@@ -4,7 +4,7 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   aliases:
     - ler-perfil-social
   related:
@@ -24,8 +24,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Posts recentes a olhar": 12
 # `Leitura do feed inteiro` é `sempre`, `nunca` ou `automático`. `sempre` varre o grid do primeiro ao último post, miniatura por miniatura. `nunca` fica nos `Posts recentes a olhar`. `automático` varre quando o que já foi lido não basta para a conclusão.
 "Leitura do feed inteiro": "automático"
-# `Limite de posts por varredura` é quantos posts o modo `automático` varre no grid e nos reposts antes de parar. Perfil com mais posts que o limite é varrido até ele, do mais recente para trás, e a leitura diz o quanto cobriu. `0` não põe limite. `sempre` ignora o limite.
+# `Limite de posts por varredura` é quantos posts o modo `automático` varre no grid e nos reposts antes de parar. Perfil com mais posts que o limite é varrido até ele, do mais recente para trás, e a leitura diz o quanto cobriu. `0` não põe limite. `sempre` ignora o limite, mas não o `Teto de posts por leitura`.
 "Limite de posts por varredura": 150
+# `Teto de posts por leitura` é quantos posts a leitura varre e abre, no máximo, mesmo com `sempre` ou `todos`. Perfil com mais posts que o teto é lido do mais recente para trás até ele, e a leitura diz o total, o quanto cobriu e que o teto a parou. `0` não põe teto.
+"Teto de posts por leitura": 300
 # `Leitura dos reposts` é `sempre`, `nunca` ou `automático`, com o mesmo sentido, para a aba de reposts.
 "Leitura dos reposts": "automático"
 # `Abertura dos posts` é `todos`, `nenhum`, `automático em conjunto` ou `automático um por um`. `todos` abre cada post lido, com a legenda e os comentários. `nenhum` lê só a miniatura e o texto alternativo. `automático em conjunto` decide uma vez, pelo conjunto, entre abrir todos ou nenhum. `automático um por um` decide a cada post.
@@ -69,7 +71,7 @@ Quadro de destaque que abre vazio ou preto não foi lido. Não deduza o conteúd
 
 ### Passo 4
 
-O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`. O destaque não substitui o post, nem o post o destaque: os dois entram.
+O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`. Perfil com mais posts que o `Teto de posts por leitura` é lido só até ele, em qualquer modo, inclusive com `sempre` e `todos`: pare no teto e não escreva que cumpriu o `sempre`. O destaque não substitui o post, nem o post o destaque: os dois entram.
 
 No modo `automático`, a leitura é suficiente quando cada nota e cada sinal que quem chamou vai escrever pode citar um post ou um destaque com data. Ela não basta quando o que você viu aponta para um tema que pesa na marca, como política, religião ou discurso, e ficou ambíguo, ou quando a miniatura traz texto na imagem, bandeira, slogan ou um post sem legenda que a plataforma descreve como imagem de texto.
 
@@ -85,7 +87,7 @@ Em cada post, leia o rótulo da plataforma, como "Conteúdo de IA", e os contado
 
 ### Passo 5
 
-Devolva a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Os limites dizem quantos destaques o perfil tem, quantos abriu, quantos quadros leu de cada um e quais abriram pretos. Dizem o que cada parâmetro fez e, no modo automático, o que decidiu e por quê. Contam os posts abertos, os que só viu na miniatura e o total do perfil, dizem se leu os reposts e quanto varreu do total quando o limite parou a leitura. Dizem também com qual conta leu e o que ficou de fora sem o login.
+Devolva a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Os limites dizem quantos destaques o perfil tem, quantos abriu, quantos quadros leu de cada um e quais abriram pretos. Dizem o que cada parâmetro fez e, no modo automático, o que decidiu e por quê. Contam os posts abertos, os que só viu na miniatura e o total do perfil, dizem quando foi o `Teto de posts por leitura` que parou a leitura, dizem se leu os reposts e quanto varreu do total quando o limite parou a leitura. Dizem também com qual conta leu e o que ficou de fora sem o login.
 
 Não escreva que um tema não aparece no perfil quando o alcance foi `nunca`, `nenhum` ou uma amostra pequena do total, nem que leu um post que só viu na grade.
 
@@ -128,6 +130,7 @@ Se você ler os destaques e alguns posts, e concluir que o perfil não tem um te
 2. Tente de novo o que não carregou e liste o que continuar fechado.
 3. Diga nos limites da leitura o que cada parâmetro fez, quantos posts abriu, quantos só viu na miniatura e o total do perfil.
 4. Com alcance `nunca` ou `nenhum`, não afirme que um tema não aparece.
+5. Com `sempre` ou `todos` e um perfil acima do `Teto de posts por leitura`, pare no teto e diga o total, o quanto cobriu e que o teto parou a leitura. Um tema fora do que cobriu não está provado ausente.
 
 ## Exemplos de entrada e saída
 

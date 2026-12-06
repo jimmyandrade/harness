@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.4"
   related:
     - capturar-perfil-social
     - definir-perfil-social
@@ -21,10 +21,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
-# Os oito parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
+# Os parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
 "Posts recentes a olhar": 12
 "Leitura do feed inteiro": "automático"
 "Limite de posts por varredura": 150
+"Teto de posts por leitura": 300
 "Leitura dos reposts": "automático"
 "Abertura dos posts": "automático um por um"
 "Quadros por destaque": 3
@@ -47,7 +48,13 @@ Leia o `Posicionamento da marca` nas instruções do projeto. Sem ele, procure a
 
 Peça o canal e o perfil, se a pessoa não os trouxe, e o gatilho: por que esse perfil entrou na lista.
 
-Não leia, antes de concluir, a decisão da pessoa, o veredito, a nota de curadoria, a avaliação do regulamento nem uma análise anterior do perfil, da feira ou da oportunidade. A base de comparação é só o `Posicionamento da marca`, e o resto vem do perfil. Do posicionamento, leia só as seções gerais: a que cita uma feira ou um evento específico fica fechada até concluir. Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
+Não leia, antes de concluir, a decisão da pessoa, o veredito, a nota de curadoria, a avaliação do regulamento nem uma análise anterior do perfil, da feira ou da oportunidade. A base de comparação é só o `Posicionamento da marca`, e o resto vem do perfil.
+
+Do posicionamento, leia só o que é geral: a seção que cita uma feira ou um evento específico fica fechada até concluir. A ferramenta de leitura de página devolve a página inteira, sem como ler só uma seção, então a seção do caso fica fora do parâmetro, numa página à parte. Se as instruções ou a página já dizem que ela traz seções por caso, não a abra: use as outras do parâmetro e diga em `Limites da análise` que não a leu e por quê.
+
+Um trecho que chegou sem querer antes de concluir não vira sinal: declare-o em `Limites da análise` e na `Comparação com a decisão`.
+
+Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
 
 Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial citado na página da oportunidade e, sem achá-lo, pergunte. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
 
@@ -169,6 +176,14 @@ Se você ler a decisão, a nota de curadoria ou a análise anterior antes de con
 1. Conclua com o posicionamento da marca e o perfil, sem ler a decisão.
 2. Só depois, preencha `Comparação com a decisão`.
 3. Não ajuste uma nota para coincidir.
+
+### Página de posicionamento com a seção do caso analisado
+
+Se você abrir o playbook que cita a feira que vai analisar, a ferramenta devolve a seção junto com o resto, e a regra de não ler o caso antes de concluir se quebra sem querer.
+
+1. Se as instruções ou a página já dizem que ela traz seções por caso, não a abra e use as outras páginas do parâmetro.
+2. Diga em `Limites da análise` que não leu essa página e por quê.
+3. Se o trecho já chegou, não o use como sinal. Declare a leitura em `Limites da análise` e na `Comparação com a decisão`.
 
 ### Análise anterior coberta pela nova
 
