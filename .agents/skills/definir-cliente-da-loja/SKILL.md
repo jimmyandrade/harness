@@ -4,13 +4,14 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.0"
   related:
     - definir-pessoa
     - definir-perfil-social
     - identificar-duplicata
     - definir-tarefa
     - procurar-antes-de-perguntar
+    - registrar-atendimento
     - evoluir-habilidade
 ---
 
@@ -54,6 +55,8 @@ O histórico das conversas fica nos comentários da página da pessoa, nunca na 
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
 
 Interesse num produto também vira uma linha em `Banco de interesses em produtos`, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra.
+
+Quando o interesse nasceu num atendimento registrado por `registrar-atendimento`, ligue a linha ao atendimento de origem, e a linha herda dele o ponto de contato e o local. O interesse que nasce fora de um atendimento, como o de quem viu a peça em outro lugar, fica sem essa ligação, e ela não é condição para criá-lo.
 
 A linha liga a pessoa, o produto e o tamanho pedido, mesmo quando nenhuma variante desse tamanho está prevista: é assim que a demanda por um tamanho ainda não planejado aparece. Com a variante já cadastrada, mesmo só prevista, ligue-a também.
 

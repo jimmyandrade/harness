@@ -3,12 +3,13 @@ name: transcrever-audio-e-video
 description: Transcreve um áudio ou vídeo local com o SpeechAnalyzer da Apple e o Whisper local, compara os textos, lê os quadros de um vídeo com o Vision e o Foundation Models e só instala com o sim da pessoa. Usada quando a pessoa manda uma gravação para virar texto, mesmo sem dizer Whisper. NÃO serve para identificar quem fala nem enviar o arquivo a um serviço externo.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - conversar-no-whatsapp
     - definir-registro-de-reuniao
     - evoluir-habilidade
     - levantar-gravacoes-de-reunioes
+    - registrar-atendimento
     - triar-conversas
 ---
 
@@ -173,6 +174,7 @@ Rodei só o `SpeechTranscriber`, sem instalar nada, e avisei que o primeiro uso 
 - O áudio está em outro idioma: troque `Idioma da transcrição` e `Idioma do SpeechAnalyzer` para a execução.
 - O `SpeechTranscriber` foi medido em dois áudios, um de três e um de 18 minutos: para uma gravação bem mais longa, diga que não mediu o tempo nem a qualidade dele nesse tamanho.
 - O modelo escolhido não é o padrão: o tamanho vem do repositório do modelo. Diga que não mediu a qualidade nem o tempo dele.
+- O áudio é de um atendimento falado a uma pessoa cliente: transcreva aqui e entregue o texto a `registrar-atendimento`, que o guarda inteiro, sem correção.
 - A reunião já tem transcrição pronta, como a do Meet: ela é o texto-base, porque traz quem fala. A transcrição local entra quando a pessoa pede, para cruzar, e a resposta diz o que diverge.
 - A pessoa pede um serviço externo: só com pedido explícito, avisando que o arquivo sai da máquina.
 - O arquivo não existe ou não abre: diga o caminho que tentou e pare.

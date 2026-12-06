@@ -209,6 +209,7 @@ flowchart LR
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
+    registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
@@ -571,6 +572,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
   definir_cliente_da_loja --> procurar_antes_de_perguntar
+  definir_cliente_da_loja --> registrar_atendimento
   definir_codigo_fiscal --> identificar_duplicata
   definir_composicao_textil --> acompanhar_producao_de_produto_fisico
   definir_composicao_textil --> definir_aplicacao_textil
@@ -633,6 +635,7 @@ flowchart LR
   definir_feedback_de_cliente --> procurar_antes_de_perguntar
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
+  definir_feedback_de_cliente --> registrar_atendimento
   definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
@@ -725,6 +728,7 @@ flowchart LR
   definir_negociacao --> procurar_email
   definir_negociacao --> procurar_oportunidade
   definir_negociacao --> redigir_com_tom_de_voz
+  definir_negociacao --> registrar_atendimento
   definir_negociacao --> rotular_item
   definir_negociacao --> sincronizar_cronograma
   definir_negociacao --> usar_whatsapp_web
@@ -1333,6 +1337,15 @@ flowchart LR
   registrar_aporte_ou_retirada --> escrever_valor_monetario
   registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
   registrar_aporte_ou_retirada --> lancar_venda
+  registrar_atendimento --> anexar_arquivo_no_notion
+  registrar_atendimento --> consultar_vocabulario
+  registrar_atendimento --> definir_cliente_da_loja
+  registrar_atendimento --> definir_feedback_de_cliente
+  registrar_atendimento --> definir_negociacao
+  registrar_atendimento --> definir_pessoa
+  registrar_atendimento --> procurar_antes_de_perguntar
+  registrar_atendimento --> procurar_venda
+  registrar_atendimento --> transcrever_audio_e_video
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
@@ -1421,6 +1434,7 @@ flowchart LR
   transcrever_audio_e_video --> conversar_no_whatsapp
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
+  transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
   tratar_foto_de_moda --> cadastrar_foto_de_moda
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem
