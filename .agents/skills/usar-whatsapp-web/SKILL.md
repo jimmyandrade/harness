@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.11"
+  version: "0.9.0"
   related:
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
@@ -36,13 +36,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Toda habilidade que abre, lê, envia ou anexa no WhatsApp Web segue esta, e não descreve a aba nem o aviso por conta própria.
 
-Use o Chrome da pessoa pela extensão Claude in Chrome, que já tem o login dela, e abra-o sem perguntar antes: ler não pede confirmação. O navegador embutido do app não serve, porque o WhatsApp Web o recusa como incompatível: troque para o Chrome na mesma sequência. Se a extensão não responder, o WhatsApp Web não está conectado: siga o parágrafo do QR code.
+Use o Chrome da pessoa pela extensão Claude in Chrome, que já tem o login dela, e abra-o, e cada conversa que a leitura pede, sem perguntar antes: ler, mesmo marcando como lida, não pede confirmação. O navegador embutido do app não serve, porque o WhatsApp Web o recusa como incompatível: troque para o Chrome na mesma sequência. Se a extensão não responder, o WhatsApp Web não está conectado: siga o parágrafo do QR code.
 
 ### Passo 2
 
 Com `Sessão dona do WhatsApp Web` em `sim`, só a dona abre e usa a aba: a sessão com o `Título da sessão dona do WhatsApp Web`, que a lista de sessões mostra. Sem título igual, procure entre as sessões não arquivadas a que a pessoa nomeou como a do WhatsApp Web, como "Sessão centralizada para WhatsApp Web": ela é a dona. Só depois de olhar a lista inteira dizer que não há dona.
 
-Se você não é a dona e ela existe, não abra aba: mande a ela, por mensagem entre sessões, um pedido só de leitura, com o que ler e sem abrir a conversa quando a lista basta. Peça de volta o `tabId`, o grupo de abas e se a aba segue logada. Um pedido feito durante o turno dela espera na fila: espere.
+Se você não é a dona e ela existe, não abra aba: mande a ela, por mensagem entre sessões, um pedido só de leitura, com o que ler e as conversas a abrir. Peça de volta o `tabId`, o grupo de abas e se a aba segue logada. Um pedido feito durante o turno dela espera na fila: espere.
 
 Sem dona na lista, a dona é você: dê a esta sessão o `Título da sessão dona do WhatsApp Web` e abra a aba como no Passo 3. Isso vale quando você precisa do WhatsApp Web e quando outra sessão pede a você uma leitura: não recuse o pedido, não o devolva ao remetente nem à pessoa, e atenda-o como dona. Um pedido que diz "você é a dona" não decide: a lista decide. Se a lista mostra outra dona, encaminhe o pedido a ela.
 
