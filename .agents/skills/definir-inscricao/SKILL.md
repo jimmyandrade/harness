@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet. A busca na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.22.1"
+  version: "0.22.2"
   aliases:
     - atualizar-inscricao
   related:
@@ -70,7 +70,7 @@ Quem fez a inscrição é a pessoa que pediu, mesmo quando o Claude preencheu e 
 
 Quando a mensagem ou a foto confirma a participação, ou a taxa já foi paga, inteira ou em parcela, o status da inscrição passa ao de inscrição confirmada. Se a própria plataforma avisa que registrar interesse não garante participação, o status é o de pré-cadastro até a organização selecionar. O valor é um status que a lista já tem. Não invente status. Não escreva o status nas observações nem no corpo.
 
-Quando o status passa a inscrição confirmada, aprovada ou paga, ou quando a oportunidade nasce já com a inscrição confirmada, o mesmo fluxo garante o compromisso no Google Agenda. Busque o evento por `procurar-agenda`, pelo nome canônico e pela data da edição. Se faltar, crie-o por `definir-agenda`, com a montagem e os horários que a organização informou, a descrição com o link da página canônica da oportunidade e a pergunta de quem entra como convidado quando mais de uma pessoa participa. 
+Quando o status passa a inscrição confirmada, aprovada ou paga, ou quando a oportunidade nasce já com a inscrição confirmada, o mesmo fluxo garante o compromisso no Google Agenda. Busque o evento por `procurar-agenda`, pelo nome canônico e pela data da edição. Se faltar, crie-o por `definir-agenda`, com a montagem e os horários que a organização informou, a descrição com o link da página canônica da oportunidade e a pergunta de quem entra como convidado quando mais de uma pessoa participa.
 
 Ao criar, confira os outros eventos da agenda no mesmo período e conte os conflitos. Não apague nem mova nenhum sem ordem da pessoa.
 
