@@ -260,12 +260,14 @@ def skill_parameter_keys(roots: list[Path]) -> dict[str, set[str]]:
     keys: dict[str, set[str]] = {}
     for root in dict.fromkeys(roots):
         folder = root / ".agents" / "skills"
-        if not folder.is_dir():
-            continue
-        for path in sorted(folder.glob("*/SKILL.md")):
+        paths = sorted(folder.glob("*/SKILL.md")) if folder.is_dir() else []
+        # An output style of the plugin declares its parameters like a skill (ADR 0033).
+        styles = sorted((root / "output-styles").glob("*.md"))
+        for path in [*paths, *styles]:
+            name = path.parent.name if path.name == "SKILL.md" else path.stem
             data, _, error = yaml_block(path.read_text(encoding="utf-8"), SKILL_HEADING)
             if error is None and isinstance(data, dict):
-                keys.setdefault(path.parent.name, set()).update(str(key) for key in data)
+                keys.setdefault(name, set()).update(str(key) for key in data)
     return keys
 
 

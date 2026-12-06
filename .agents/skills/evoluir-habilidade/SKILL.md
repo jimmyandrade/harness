@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.37.2"
+  version: "0.38.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -105,6 +105,8 @@ Sempre que a skill for executada, compare os rastros do agente entre os casos. S
 Script escrito na hora para uma execução não morre com a sessão: teste-o uma vez, grave-o no mesmo turno em `scripts/` quando só esta skill usa, ou em `.agents/scripts/<nome>/` quando várias usam, liste-o em `Scripts disponíveis` da skill e passe a chamá-lo. A resposta diz onde ele ficou. A lógica deixa de ser reescrita a cada execução, e o token de montar o script não se gasta de novo. O script que valida as próprias skills é o caso global: a checagem roda igual, em vez de o agente rederivar as regras.
 
 Script que quebra, escrito na hora ou já salvo, não se corrige só para a sessão: evolua o script no repositório de origem, para ele cobrir o caso que quebrou e mais de uma situação, e suba a versão da skill. A resposta diz por que ele quebrou e que agora cobre também esse caso, como "o script quebrou com arquivo fora de ordem; evoluí o script e ele também reordena".
+
+Um passo no navegador que roda como código na página vira script salvo já na primeira execução, e cada execução o evolui: a falha vira caso tratado, e o sucesso que pediu passo extra vira o caminho direto.
 
 O nome e o lugar do script, desde a proposta, seguem `definir-arquivos-da-habilidade`, inclusive o `Idioma do nome dos scripts`.
 
@@ -235,7 +237,7 @@ A skill mudou no repositório de origem e o pull request saiu no mesmo turno, em
 ## Casos-limite
 
 - O pedido não traz nome nem caminho da skill: pare e peça.
-- A mesma lógica aparece numa execução só: não proponha script.
+- A mesma lógica aparece numa execução só: não proponha script, salvo o código que roda na página do navegador.
 - A pessoa recusa o script: a lógica fica na instrução.
 - O script já existe: chame o script em vez de reescrever a lógica. Se ele quebrar, evolua-o, como o Passo 3 manda.
 - O pedido é testar a skill: use `testar-habilidade`. O resultado volta aqui e edita a skill validada no repositório de origem, na mesma conversa.

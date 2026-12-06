@@ -4,12 +4,12 @@ description: Confere o significado de uma palavra de outro idioma, como uma lín
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.2.3"
   aliases:
     - conferir-termo-de-lingua-indigena
   related:
     - definir-referencia-cultural
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Conferir termo de outro idioma

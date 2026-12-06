@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   aliases:
     - definir-foto-de-moda
   related:
@@ -35,17 +35,19 @@ A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos 
 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
 
-Quando outro trabalho precisa das fotos de um produto, como um material para um terceiro, procure antes na lista de fotos de moda e nos campos de foto do produto, tratada e bruta. Se estão vazios, diga na hora que o produto não tem foto no cadastro e qual é a fonte provável, como o álbum da marca num serviço de fotos, e peça à pessoa o link do álbum ou os arquivos. Não tente abrir um serviço que a sessão não tem conector para acessar, e não comece o material sem foto nem invente uma.
+Quando outro trabalho precisa das fotos de um produto, como um material para um terceiro, procure antes na lista de fotos de moda e nos campos de foto do produto, tratada e bruta. Se estão vazios, diga na hora que o produto não tem foto no cadastro e qual é a fonte provável, como o álbum da marca num serviço de fotos, e peça à pessoa o link do álbum ou os arquivos. Não tente abrir um serviço que a sessão não alcança, por conector ou pelo navegador com a sessão da pessoa, e não comece o material sem foto nem invente uma.
 
 Quando o produto tem um álbum de fotos, seja o link no registro do produto ou um link que a pessoa passa, grave o link no campo do álbum do produto e confira o álbum contra as mídias brutas do produto, sem esperar o material pedir. Liste as fotos do álbum e as mídias brutas já cadastradas do produto, e compare por nome de arquivo ou por conteúdo, sem baixar o que já existe.
 
+No navegador, o script do álbum lista as fotos da página da frente, rolando até o fim, e baixa cada uma em tamanho cheio para o receptor local, com a extensão do tipo real. A sessão fica na página.
+
 Diga à pessoa quantas fotos o álbum tem, quantas já têm equivalente nas mídias brutas e quais faltam, pelo nome do arquivo. Cadastre a que falta como mídia bruta, ligada ao produto, só depois do sim da pessoa para baixar os arquivos, que diz o nome, a origem e o tamanho de cada um.
 
-Esse sim autoriza o lote inteiro: nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência nem volta à pessoa como pergunta. Sem conector para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
+Esse sim autoriza o lote inteiro: nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência nem volta à pessoa como pergunta. Sem conector nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
 Para enviar o arquivo ao Notion e criar a página da mídia, use o envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
 
-Quando a página do álbum não permite contar as fotos sem rolar, peça a contagem à pessoa ou conte rolando a página, e diga que a contagem pode estar incompleta.
+Quando a página do álbum não permite contar as fotos sem rolar, conte pelo script do álbum, que rola a página. Sem ele, peça a contagem à pessoa e diga que ela pode estar incompleta.
 
 ### Passo 2
 
@@ -231,9 +233,11 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 - `notion_upload.py` envia um arquivo ao Notion e cria uma página pela linha de comando `ntn`, com a entrada fechada. Não conhece lista nem propriedade: o corpo da página vem do mapeamento do projeto.
 - `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.
 - `draft_alt_text.swift` é compilado por `draft_alt_text.py`. Não rode este arquivo direto.
+- `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()` e `sendAll(urls, receptor, prefixo)`, que devolve, por foto, o nome, o status, o tamanho e se chegou. O receptor é `.agents/scripts/receive-files/receive_files.py`.
 
 1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
 2. Para enviar um arquivo: `python3 -I scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: `python3 -I scripts/notion_upload.py create-page "<corpo.json>"`. Sem `ntn`, use o conector do Notion.
 3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
-5. Quando um script responde `local draft unavailable` ou `photo reader unavailable`, e em qualquer outro ambiente, como o Notion, não há rascunho local: o passo segue pela imagem aberta.
+5. Para baixar o álbum, rode o receptor em segundo plano e mande o conteúdo de `google_photos.js` à página, que bloqueia carregar script de fora. A chamada pode passar do limite de tempo da ferramenta e seguir na página: confira os arquivos na pasta do receptor.
+6. Quando um script responde `local draft unavailable` ou `photo reader unavailable`, e em qualquer outro ambiente, como o Notion, não há rascunho local: o passo segue pela imagem aberta.

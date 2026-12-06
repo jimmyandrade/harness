@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.13.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -17,6 +17,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Idioma do nome dos scripts": "inglês"
+# `Banco de modelos no Notion` é o link do banco de modelos de saída no Notion. Vazio, procure a página pelo título no espaço de trabalho.
+"Banco de modelos no Notion": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -33,6 +35,9 @@ Script devolve informação, como JSON ou texto. Quem a mostra é o agente, num 
 Tabela que estoura o limite vai para `references/`, com a condição de leitura. "Leia o material se a API não retornar 200" serve.
 Um script acha o projeto pelo `HARNESS_ROOT` ou pela pasta de trabalho, e acha o core pela própria localização. Ele não lê um arquivo do core quando o projeto tem o seu.
 
+Script que roda na página do navegador é JavaScript puro, num arquivo `.js`, com `// @ts-check` no topo e os tipos em comentários JSDoc, sem compilar nem gerar arquivo. Ele instala na página um objeto global com uma função por operação e devolve JSON. Ele chama o site de dentro da página, sem ler nem enviar o cookie da sessão. O teste roda em Node, com um `fetch` ou uma página falsos, e o primeiro reproduz o caso que pediu o script.
+Quando o site muda um nome, um endereço ou um botão, o script guarda o caminho antigo como alternativa e acrescenta o novo, para funcionar nas duas versões.
+
 Os dados de uma skill ficam numa pasta com o nome dela. Numa ferramenta com sistema de arquivos e linha de comando, como o Claude Code ou o Cursor, crie a skill antes de mover os dados dela para o projeto: dado numa pasta que nenhuma skill lê não tem dono, e a regra dele se perde.
 
 A skill é agnóstica a onde as coisas são guardadas. O detalhe de um modo de armazenamento, como os campos de um arquivo local, fica no texto da skill, mesmo acima de 95% do limite, e não vai para `references/`. Quando for preciso separar, separe uma responsabilidade que não dependa do armazenamento.
@@ -46,7 +51,7 @@ O `README.md` da pasta de skills é o grafo Mermaid de como as skills se relacio
 Modelo de entrada ou saída não entra no corpo, nem quando é curto.
 Modelo de saída fica em `.agents/assets/templates/`, fora da skill. No corpo, cite pelo nome, numa frase e nada antes dela: ``Leia o modelo de saída `<nome>` quando for gerar a saída.`` Não escreva o caminho. Liste o nome em `metadata.models`, um por linha.
 Modelo de entrada de uma skill fica em `assets/` dela. Modelo de entrada de várias skills fica em `.agents/assets/`. No corpo: `Leia assets/<modelo> quando for pedir a entrada.` ou `Leia .agents/assets/<modelo> quando for pedir a entrada.`
-No Notion, o modelo de saída é a página com o mesmo nome no banco de modelos, e a frase da skill fica igual. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
+Ao ler um modelo de saída citado pelo nome, abra o arquivo com esse nome e a extensão `.md` na pasta de modelos do projeto ou do core. No Notion, o modelo de saída é a página com o mesmo nome no `Banco de modelos no Notion`, ou, sem esse parâmetro, a página com esse título exato no espaço de trabalho, e a frase da skill fica igual. Se não achar o modelo, diga que ele falta e não invente o formato. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
 
 ### Passo 3
 

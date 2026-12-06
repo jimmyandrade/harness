@@ -3,7 +3,7 @@ name: escrever-teste
 description: Escreve ou altera testes de unidade antes do código, em TDD, só para a lógica do próprio projeto, seguindo a convenção de testes do projeto, com o Better Specs como padrão. Usada quando uma mudança precisa de teste novo, quando um teste existente muda ou quando uma revisão pede um teste. Não serve para rodar a suíte inteira nem refatorar testes antigos.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.10.2"
   related:
     - criar-commit
     - escrever-codigo
@@ -33,7 +33,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Numa tarefa de código, esta habilidade é chamada antes do código. Ler este arquivo começa a chamada e não a encerra. Chame `levantar-ambiente-do-repositorio` para achar a convenção de testes, os comandos e o runtime, nas instruções do projeto e nas habilidades do próprio repositório. Ela vale mais que a `Convenção de testes`. Leia um teste vizinho do mesmo tipo para copiar o jeito de montar, de limpar e de nomear. Sem `Comando de testes`, o resultado da chamada é dizer isso, depois de ler o manifesto do projeto. Não invente um runner. A habilidade seguinte só começa depois desse resultado.
+Numa tarefa de código, esta habilidade é chamada antes do código. Ler este arquivo começa a chamada e não a encerra. Chame `levantar-ambiente-do-repositorio` para achar a convenção de testes, os comandos e o runtime, nas instruções do projeto e nas habilidades do próprio repositório. Ela vale mais que a `Convenção de testes`.
+
+Leia um teste vizinho do mesmo tipo para copiar o jeito de montar e de limpar. Os títulos e a estrutura seguem o Passo 2, mesmo quando o vizinho usa outro padrão, como "should".
+
+Sem `Comando de testes`, o resultado da chamada é dizer isso, depois de ler o manifesto do projeto. Não invente um runner. A habilidade seguinte só começa depois desse resultado.
 
 ### Passo 2
 
@@ -158,6 +162,7 @@ O arquivo antigo usa "should" nos títulos. Escrevi só o caso novo no padrão, 
 - O Better Specs nasceu em RSpec. Em Jest ou Vitest valem os mesmos princípios, sem `let` nem `subject`.
 - "Só as linhas tocadas" inclui um `it` novo num arquivo antigo, e o contexto novo que o abriga.
 - Mudar o título de um teste antigo conta como tocá-lo e aparece no diff.
+- O teste vizinho parece o modelo dos títulos, porque é o que o arquivo já usa. Ele dá o jeito de montar e de limpar. O título do teste novo segue a `Convenção de testes`, mesmo num arquivo cheio de "should".
 
 ## Scripts disponíveis
 

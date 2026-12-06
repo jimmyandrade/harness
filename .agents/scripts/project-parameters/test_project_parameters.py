@@ -263,5 +263,17 @@ class ConfigFileTest(unittest.TestCase):
         self.assertIsNone(parameters.config_folder(root))
 
 
+class OutputStyleParameterKeysTest(unittest.TestCase):
+    def test_should_read_the_parameters_of_an_output_style_by_its_file_name(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "output-styles").mkdir()
+            (root / "output-styles" / "responder-a-pessoa.md").write_text(
+                "---\nname: responder-a-pessoa\n---\n\n# Responder\n\n## Parâmetros de configuração\n\n```yaml\n\"Idioma das respostas\": \"português do Brasil\"\n```\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(parameters.skill_parameter_keys([root]), {"responder-a-pessoa": {"Idioma das respostas"}})
+
+
 if __name__ == "__main__":
     unittest.main()

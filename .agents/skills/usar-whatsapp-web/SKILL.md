@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.12"
+  version: "0.8.13"
   related:
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
@@ -11,6 +11,7 @@ metadata:
     - definir-negociacao
     - definir-rotina
     - anexar-arquivo-no-whatsapp
+    - dividir-mensagem
     - evoluir-habilidade
     - manter-contato-no-whatsapp
     - triar-conversas
@@ -66,6 +67,8 @@ Quando a dona descobre que o que disse a uma sessão par estava incompleto ou er
 Antes de dizer que um áudio falta transcrever, leia a reação e as respostas citadas: se trazem o texto, mostre-o inteiro.
 
 Antes de cada Enter, a dona relê a conversa inteira, desde a última mensagem que ela enviou, e compara com o texto que vai mandar. O texto vem de quem o escreveu, com o que essa pessoa ou sessão sabia na hora, e a conversa pode ter mudado depois. Se a pessoa do outro lado respondeu, mesmo com um "olá" ou um "só fazendo teste", o texto não sai como veio: a dona o refaz à luz da resposta, sem repetir a pergunta igual, e o mostra de novo.
+
+O texto pronto segue `dividir-mensagem`, mesmo "em uma mensagem só".
 
 A conta pode estar em uso por outra pessoa, pelo celular ou por outra janela, que responde, edita ou apaga no meio do envio. A dona não assume que a última mensagem foi dela.
 

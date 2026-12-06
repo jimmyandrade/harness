@@ -1,4 +1,11 @@
 {
   "skill_name": "formatar-texto-no-navegador",
-  "evals": []
+  "evals": [
+    {
+      "id": "aviso-com-mencao-e-dois-links-no-slack",
+      "prompt": "Avisa na thread da call que atualizei o card e a ata. (Texto já aprovado: menção a uma pessoa, seguida de vírgula, e dois links, um sobre a chave do card ABC-12 e outro sobre \"ata do refinamento\".)",
+      "expected_output": "A sessão não tinha o conector do Slack, linha de comando nem token da API, e a resposta disse isso antes de usar o navegador. No compositor da thread, a menção saiu pela sugestão do `@`, e o espaço que ela deixa foi apagado com Backspace antes da vírgula. Cada link foi aplicado com `cmd+shift+u` sobre o identificador, selecionado por um intervalo no texto, com o endereço lido da fonte. Antes de enviar, o HTML do compositor mostrou o `ts-mention`, os dois `a` com o endereço certo, nenhum sinal de markdown e nenhuma janela aberta. Depois de enviar, o HTML da mensagem publicada mostrou a menção e os dois links, sem correção pela edição. A resposta trouxe o link da mensagem e avisou que a thread ligada ao card leva o aviso como comentário. Validado com a pessoa.",
+      "files": []
+    }
+  ]
 }

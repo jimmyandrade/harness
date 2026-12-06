@@ -1,14 +1,14 @@
 ---
 name: publicar-produto-fisico-na-loja-virtual
-description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes, estoque e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, movimentar estoque, vender no ponto de venda físico nem escrever o post.
+description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.1"
   aliases:
     - definir-produto-na-loja
   related:
     - registrar-preco-de-produto-fisico
-    - gerenciar-estoque
+    - sincronizar-estoque-dos-canais
     - identificar-duplicata
     - redigir-com-tom-de-voz
     - evoluir-habilidade
@@ -29,7 +29,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O registro de produtos do projeto manda: nome completo, variantes, preço e estoque saem dele, e a loja é o destino. Sem o registro, pergunte uma vez. Não invente nome, tamanho, preço, SKU nem quantidade.
+O registro de produtos do projeto manda: nome completo, variantes e preço saem dele, e a loja é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro, pergunte uma vez. Não invente nome, tamanho, preço nem SKU.
 
 Ache o produto do registro pelo título e pelas Variações de nome, com `identificar-duplicata`, e pelo SKU quando houver. Produto renomeado guarda o nome antigo nas variações, e olhar só o título diz que ele não existe.
 
@@ -59,9 +59,7 @@ Toda variante leva SKU, vindo da variante do registro, em cada lançamento e em 
 
 ### Passo 5
 
-Defina o estoque de cada variante e local com a quantidade do registro. Quando a loja ou o registro divergem de uma quantidade, pergunte qual vale antes de gravar. Movimento de entrada ou saída segue `gerenciar-estoque`.
-
-Variante prevista no registro, sem unidade cortada nem produzida, pode entrar na loja com estoque zero, para mostrar a disponibilidade futura. Isso não é divergência de estoque: diga que a variante é prevista e que o zero é esperado.
+O estoque de cada variante e local segue `sincronizar-estoque-dos-canais`, inclusive na primeira publicação e na variante prevista. Não grave quantidade aqui nem pergunte qual quantidade vale.
 
 ### Passo 6
 
@@ -74,16 +72,18 @@ O produto está pronto para venda e para marcação num post quando:
 - [ ] Tem ao menos uma foto aprovada pela pessoa.
 - [ ] A descrição foi aprovada pela pessoa. Sugestão da IA não aprovada não é gravada.
 - [ ] O título e o slug passaram pelos Passos 2 e 3.
-- [ ] O status está ativo, e cada variante tem preço, SKU e estoque.
+- [ ] O status está ativo, e cada variante tem preço e SKU, com o estoque gravado por `sincronizar-estoque-dos-canais`.
 - [ ] O produto está publicado em cada canal de `Canais exigidos`.
 
-A lista vale também quando a pessoa pede para ativar ou publicar. Com item faltando, não ative nem publique em canal: o produto fica em rascunho. Complete antes o que o registro já tem, como título, preço, SKU, estoque, tipo, atributos e a descrição aprovada, e diga o que falta e quem faz. Ative quando a lista estiver completa.
+A lista vale também quando a pessoa pede para ativar ou publicar. Com item faltando, não ative nem publique em canal: o produto fica em rascunho. Complete antes o que o registro já tem, como título, preço, SKU, tipo, atributos e a descrição aprovada, e diga o que falta e quem faz. Ative quando a lista estiver completa.
 
 Diga o que falta. Um canal que um aplicativo gerencia, como o do Instagram, não publica por API: peça à pessoa que o faça no painel da loja e avise que a sincronização com a rede leva tempo.
 
 ### Passo 8
 
 Quando a descrição do produto muda no registro, valide o texto novo contra o vocabulário, com `redigir-com-tom-de-voz`, antes de gravar, e sincronize a descrição com o produto na loja na mesma passada. Produto que ainda não está na loja: diga que não há o que sincronizar.
+
+A descrição nunca diz os tamanhos à venda nem se um tamanho acabou. A disponibilidade muda a cada venda, cada canal tem a sua fonte, e a loja já mostra a variante esgotada riscada. Antes de gravar, tire do texto a frase sobre tamanhos.
 
 ### Passo 9
 
@@ -138,9 +138,16 @@ Se você grava a descrição nova no registro e não a leva à loja, o texto da 
 2. Leia o produto na loja e grave a descrição nova na mesma passada.
 3. Produto fora da loja: diga que não há o que sincronizar.
 
+### Tamanhos na descrição
+
+Se você escrever na descrição os tamanhos à venda, o texto fica errado na próxima venda e contradiz a variante que a loja mostra esgotada.
+
+1. Tire da descrição a frase sobre tamanhos e disponibilidade.
+2. Deixe os tamanhos nas variantes, com o estoque de cada canal.
+
 ### Produto criado em duplicata
 
-Se você criar um produto sem procurar o que já está na loja, a loja fica com duas páginas da mesma peça, com estoque e links divididos.
+Se você criar um produto sem procurar o que já está na loja, a loja fica com duas páginas do mesmo produto, com estoque e links divididos.
 
 1. Antes de criar, procure por nome, palavras do nome, variações, slug e tipo, também em rascunho e arquivado.
 2. Achado um candidato, mostre o link e pergunte.
@@ -167,7 +174,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### ativa o Cropped Nadador tanGa
 
-Conferi o Passo 7: o produto não tinha foto aprovada nem descrição aprovada. Mantive o rascunho, completei título, preço, SKU e estoque do registro e disse que faltavam a foto e a descrição e quem aprova cada uma. Não ativei nem publiquei em canal.
+Conferi o Passo 7: o produto não tinha foto aprovada nem descrição aprovada. Mantive o rascunho, completei título, preço e SKU do registro e disse que faltavam a foto e a descrição e quem aprova cada uma. Não ativei nem publiquei em canal.
 
 ### use "calca-dupla-nhee" como slug da Calça Dupla Face nhEe
 
@@ -179,20 +186,16 @@ Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei com o r
 - O slug adequado já existe em outro produto: pergunte. Não acrescente sufixo de número em silêncio.
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - O produto não tem foto, ou outro item do Passo 7 falta: deixe em rascunho e diga o que falta. Vale também quando a pessoa pediu para ativar.
-- A quantidade do registro e a da loja divergem: pergunte qual vale.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe o atributo na descrição e diga qual ficou fora.
 - O nome da loja não bate com o título do registro: procure nas Variações de nome e pelo SKU antes de dizer que o produto não existe.
-- A variante é só prevista, sem unidade produzida: pode entrar com estoque zero. Não pergunte qual quantidade vale.
 - A variante da loja não tem SKU: grave o do registro, e sem SKU no registro pergunte.
 
 ## Pegadinhas
 
-- O estoque zero numa variante parece produto esgotado. Pode ser variante prevista, que mostra a disponibilidade futura e ainda não foi produzida.
 - A loja aceita variante sem SKU e não acusa erro. O SKU é o que liga a variante ao registro.
 - Um produto pode estar na loja sem estar à venda: o status não ativo o esconde, e a marcação em post exige o produto ativo e publicado no canal.
 - O canal do Instagram é gerenciado por aplicativo: a publicação por API não acusa erro, mas também não o publica.
-- A API de estoque atual exige uma chave de idempotência em cada gravação. Sem ela, a chamada falha.
 - O nome do canal de venda pelo campo antigo de nome está obsoleto: leia o título do catálogo.
 
 - A busca pelo título exato parece bastar. A mesma peça pode estar na loja com outro nome, outra grafia ou só no conjunto: busque também pelas palavras do nome e pelo tipo.

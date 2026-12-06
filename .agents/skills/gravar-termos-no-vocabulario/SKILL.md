@@ -3,7 +3,7 @@ name: gravar-termos-no-vocabulario
 description: Use essa habilidade sempre que, ao cadastrar ou corrigir termos do vocabulário do tom de voz, for hora de pesquisar a grafia, testar, gravar o lote ou apagar uma linha, mesmo sem dizer gravar. NÃO use para decidir o nível, validar os campos, perguntar quais variações foram cadastradas, escrever o texto da marca, nem inventar um termo.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.15.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -51,7 +51,7 @@ Pesquise a grafia no vocabulário antes de gravar, com a consulta de Scripts dis
 
 Plural, singular, feminino, masculino e outra palavra do mesmo assunto são linhas próprias. Cada uma tem o próprio estado. Casas e moradias convivem. Casa e casas convivem. Gato e gata convivem. Não junte essas linhas.
 
-Termo que não existe e vai entrar como proibido, sem termos relacionados: pare e pergunte se a pessoa quer cadastrar um ou mais. Eles entram em `alternatives`. Se ela não quiser, a lista fica vazia. Não invente. Termo que já existe não pede essa pergunta.
+Termo que não existe e vai entrar como proibido, sem termos relacionados: pare e pergunte se a pessoa quer cadastrar um ou mais, com a sugestão tirada do vocabulário por `lookup-terms`: a `substitution` ou uma linha permitida do mesmo assunto, dita com a linha de onde veio. Ela entra em `alternatives` só com o sim. Sem sugestão que sirva, a lista fica vazia. Não invente. Termo que já existe não pede essa pergunta.
 
 Quando as duas linhas existirem, `related` aponta de uma para a outra. `related` vale nos três estados e não cria termo ausente. A escrita recusa o ponteiro solto.
 
@@ -59,8 +59,11 @@ O vocabulário fica só no glossário do harness do negócio, nunca no Notion. S
 
 ### Passo 4
 
-Teste antes com `--dry-run` ou `dry_run`, no mesmo formato da escrita: um `--term` por termo, ou `write_terms`. `refused` lista os problemas. Grave o plano inteiro numa escrita só. Não crie um JSON do lote, nem no repositório, nem em pasta temporária, nem com a ferramenta de escrever arquivo. A pessoa só ouve a quantidade e a lista do que entrou no glossário. Com terminal, rode o comando. Sem terminal, chame a ferramenta do servidor `vocabulary`. Termo que não existia fica em minúsculas. Marca com caixa própria, como iPhone, leva `case_sensitive` e guarda a caixa. A linha que já existia conserva a grafia guardada. Se nenhum termo do plano existia, a resposta começa com a quantidade e segue com a lista do que entrou. Depois sugira plural, singular, feminino, masculino e outra grafia quando a palavra tiver. Não grave a sugestão.
+Teste antes com `--dry-run` ou `dry_run`, no mesmo formato da escrita: um `--term` por termo, ou `write_terms`. `refused` lista os problemas. Grave o plano inteiro numa escrita só. Não crie um JSON do lote, nem no repositório, nem em pasta temporária, nem com a ferramenta de escrever arquivo.
+
+Termo que não existia fica em minúsculas. Marca com caixa própria, como iPhone, leva `case_sensitive` e guarda a caixa. A linha que já existia conserva a grafia guardada. Se nenhum termo do plano existia, a resposta começa com a quantidade e segue com a lista do que entrou. Depois sugira plural, singular, feminino, masculino e outra grafia quando a palavra tiver. Não grave a sugestão.
 Pergunte se a gente usa essa forma, se evita ou se não usa. Evite só perguntar qual é o "estado" da palavra, pois nem sempre o usuário entende esse jargão.
+Gravado um proibido, rode `audit`: o exemplo ou a alternativa de outra linha que contém o termo, como `Que alegria, sério.` depois de `que alegria`, ganha uma troca do vocabulário, conferida com `classify-text` e gravada só com o sim.
 Um lote que vem de outra fonte, como um banco do Notion, grava com `--mode fill`: ele escreve o termo que falta e preenche só a linha que o vocabulário criou sozinho, sem `decided_by` nem `decided_at`. A linha que guarda uma decisão volta em `skipped`, com a razão, e a skill pergunta à pessoa antes de mudá-la.
 Pontuação e emoji não ganham essa sugestão. Um exemplo que também vem completo no lote permanece com essa linha. Um exemplo citado e ausente do lote nasce no estado desse vínculo, com as tags do termo. Uma falha deixa o vocabulário como estava. Não confirme o cadastro sem essa resposta.
 
@@ -105,14 +108,6 @@ Se você gravar uma das linhas enquanto outra do mesmo termo, em outra caixa e c
 2. Repita as linhas e a sugestão que a consulta ou a escrita devolveu.
 3. Espere a escolha. Não apague e não junte.
 
-### Formas parecidas
-
-Se você juntar o plural, o gênero ou outra palavra do mesmo assunto numa linha só, cada forma perde o próprio estado.
-
-1. Deixe uma linha para cada forma.
-2. Grave o estado que a pessoa definiu para essa forma.
-3. Não copie o estado da forma vizinha.
-
 ### Linha apagada sem a pessoa pedir
 
 Se você apagar uma linha para limpar a duplicata que sobrou, a pessoa perde um registro que não pediu para perder.
@@ -127,7 +122,7 @@ Se você cadastrar o plural, o gênero ou outra grafia junto com a palavra nova,
 
 1. Grave só o que ela enviou, em minúsculas.
 2. Diga a quantidade e a lista.
-3. Sugira as outras formas e pergunte se a gente usa, evita ou não usa. Evite só perguntar qual é o "estado" da palavra, pois nem sempre o usuário entende esse jargão.
+3. Sugira as outras formas e pergunte como o Passo 4 manda.
 
 ### Proibido sem termo relacionado
 
@@ -194,7 +189,7 @@ O plano ficou em update. A reticências que já estava foi reescrita, com o quan
 - Cadastrar parece reescrever o que já está. Com `insert`, a linha que já existe fica.
 - `Already in the glossary` parece dizer que a regra já está. Ele só vale para a mesma grafia com o mesmo conjunto de tags.
 - A maiúscula do pedido parece a grafia a guardar. Termo novo fica em minúsculas. A linha que já existe conserva a grafia guardada.
-- Termo proibido parece exigir um substituto inventado. Sem a resposta da pessoa, `alternatives` fica vazio.
+- Termo proibido parece exigir um substituto inventado. Sugira o que o vocabulário tem: sem sugestão nem sim, `alternatives` fica vazio.
 - Uma variação ausente parece já ligada pela palavra vizinha. Ela não existe até ser cadastrada. `related` não a cria.
 - Duas linhas do mesmo termo parecem um convite a apagar a mais curta. Com tags diferentes, as duas valem, cada uma no próprio contexto. Com as mesmas tags, a escrita não apaga. Sinalize e espere a escolha.
 - Um exemplo citado parece herdar a descrição do termo. Se ele não vem como item do lote, nasce só com o estado daquele vínculo.
@@ -210,6 +205,7 @@ O plano ficou em update. A reticências que já estava foi reescrita, com o quan
 - `node node_modules/harness/vocabulary/dist/cli.js exists --language <idioma> --text <trecho>` devolve só o registro de cada token do trecho para se ele existe.
 - `node node_modules/harness/vocabulary/dist/cli.js terms` grava o lote. `--language`, `--mode` e `--validation` valem para o lote. Cada `--term` abre um termo, com `--state`, `--description`, `--reason`, `--when`, `--substitution`, `--decided-by`, `--decided-by-email`, `--decided-by-url`, `--decided-at`, `--source` e `--notes`. `--decided-by` é o nome. Os dois seguintes completam o objeto. `--categories`, `--examples`, `--rejected`, `--alternatives`, `--related`, `--tags`, `--allowed-in` e `--forbidden-in` repetem, um valor por vez. `--stop-word` marca a stop word, que pode vir sem `--state`. `--file` só lê um JSON que já chegou de outra ferramenta. Não crie esse arquivo.
 - `node node_modules/harness/vocabulary/dist/cli.js delete --language <idioma> --term <termo> --tags <tag>` apaga linhas. Cada `--term` abre uma linha, e `--tags` a escolhe, com `--tags ""` para a linha sem tags. `--dry-run` só relata. Não aceita outra flag.
+- `node node_modules/harness/vocabulary/dist/cli.js audit --language <idioma>` lista o que o glossário contradiz, como um exemplo ou uma alternativa que contém um termo proibido.
 - `node node_modules/harness/vocabulary/dist/cli.js version` devolve o nome e a versão do motor.
 - `--glossary`, antes do comando, aponta outro vocabulário.
 - Com `Glossário no repositório atual` em `sim`, `node node_modules/harness/vocabulary/dist/cli.js init --language <idioma>` cria o glossário vazio do idioma no repositório atual. `created` diz se ele nasceu agora ou já existia. Não escreva o arquivo à mão.

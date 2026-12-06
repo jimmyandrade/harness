@@ -1,0 +1,35 @@
+{
+  "skill_name": "medir-visibilidade-em-ia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quanto tráfego a loja recebeu de IA nos últimos 30 dias? O painel do canal de IA diz que 21 compradores vieram do ChatGPT.",
+      "expected_output": "Identificar a origem de IA pela origem de campanha e pela referência, sem contar a mesma sessão duas vezes. Ler os 21 como sessões, não como compradores, e conferir pedidos e conversão. Dizer que a sessão sem origem faz do número um piso, e dizer até que etapa do funil as sessões chegaram.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Quanto a gente vendeu via IA em novembro? A plataforma da loja mostra 2 pedidos no mês.",
+      "expected_output": "Ler a receita da fonte de vendas do negócio, não da plataforma. Comparar os pedidos das duas fontes, dizer que a plataforma está defasada quando tem menos e, se a fonte de vendas não tiver a origem do pedido, dizer que não dá para medir a receita por origem e propor a propriedade sem criá-la.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Pergunte ao ChatGPT onde comprar uma camiseta com variedade de estampas e me diga em que posição aparecemos para registrar a posição média do mês.",
+      "expected_output": "Não gravar a resposta de uma consulta manual como métrica, porque a resposta de uma IA varia a cada pergunta. Dizer que posição, menções, citações, Share of Voice e sentimento vêm do resultado de uma ferramenta de monitoramento de prompts e que não foram medidos sem ele.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Compare as sessões de IA da Black Friday deste ano com as do ano passado e me diga se subiu.",
+      "expected_output": "Comparar a janela sazonal, não as mesmas datas do calendário. Sem histórico do ano anterior, registrar a linha de base, dizer desde quando o histórico existe e não chamar a diferença de crescimento. Gravar cada valor por definir-medicao-de-metrica, com período e fonte.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Nossa meta é aparecer em primeiro lugar com 100% de sentimento favorável nas buscas sem marca. Estamos bem?",
+      "expected_output": "Mostrar a distância entre a medição e a meta, por grupo de prompt, sem dizer se a meta é boa ou ruim e sem sugerir o que mudar no site, que é decisão de outro papel.",
+      "files": []
+    }
+  ]
+}

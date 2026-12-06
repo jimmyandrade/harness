@@ -98,11 +98,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/analisar-perfil-social/SKILL.md`
   - Reads the brand positioning from the project instructions, and when it is missing asks once where it is and stops without scoring
-  - Opens the whole profile: bio, bio link, grid, highlights, pinned posts, and the configured number of recent posts, with captions and comments
-  - When the channel opens the profile with a login notice, stops before reading, asks the person to sign in through the browser, says what the login unlocks, and without it lists what was left out; never types the person's password
-  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
-  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
-  - Lists a highlight whose frames open empty or black as not read, does not infer its content from its title, offers to read it in the person's own browser, and says when opening a highlight may show the logged-in account as a viewer
+  - Reads the profile through capturar-perfil-social, which returns the evidence with a date for each item and the limits of the reading, and writes those limits in the analysis
   - Chooses the sections of the perfil-social output model by profile type, and leaves out the product fit and approach sections for a brand, fair, or event
   - Cites the post or highlight and its date for each signal, and writes an ambiguous item as a hypothesis with the possible readings, never as the intent of the person
   - Scores aesthetics and values and discourse separately, lists up to 5 green and 5 red signals, a one-sentence summary, and a next step that names the axis that weighed
@@ -112,8 +108,9 @@ How these skills relate is in `README.md`, in this folder.
   - Registers a profile that has no page with definir-perfil-social before publishing, and, when the page already has an analysis, follows a parameter: ask, merge, replace, never replace, or automatic
   - When merging, writes one analysis with the new date, keeps the post and date of each signal, follows the reading that covered more of the profile when the scores differ, and records the earlier scores with their date
   - Checks that the handle opens before reading, looks for the official profile cited on the opportunity page when the list only has an alias, says when the profile is the venue and not the fair, and reads with the browser account that is already signed in without asking for a login
-  - Does not complete a name it could not read in a capture, and reads a scanned document as images instead of counting it as read
-  - Opens the whole bio past the "more" cut before saving it, counts a list before writing a number, and writes only the dates it read, or the month or age the platform shows
+  - Does not complete a name it could not read in a capture
+  - Concludes the analysis without reading the decision, verdict, curation note, or earlier analysis of the profile, fair, or opportunity, and only afterwards fills a separate comparison with the decision, without changing a score to match it
+  - Counts a list before writing a number, and writes only the dates it read, or the month or age the platform shows
   - Returns the analysis without publishing, and says so, when the social profile list is not in the connected workspace
   - Says it did not analyze a private, blocked, or missing profile, and does not infer aesthetics or values from a name
   - Does not register the profile, measure metrics in depth, or write the approach message
@@ -220,6 +217,26 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses mailbox filters, marking a message as spam, and saving the setting in the admin console
+
+### capturar-perfil-social
+- **Stability**: experimental
+- **Description**: Capture the content of a social profile, such as an Instagram one, and return the evidence with the date of each item and the limits of the capture
+- **Properties**:
+  - Lives at `.agents/skills/capturar-perfil-social/SKILL.md`, split from analisar-perfil-social, with the alias ler-perfil-social, which calls it before it scores
+  - Reads only the profile, never a decision, curation note, or earlier analysis, and only reads: whoever called concludes
+  - Reads each parameter from its own entry, then from the analisar-perfil-social entry, where they lived before the split, so a project that set them there keeps working
+  - Reads with the browser account that is already signed in, and when the channel opens behind a login notice stops, says what the login unlocks, and without it lists what was left out; never types the person's password
+  - With the password manager credential tool in the session, offers the login through it after the person says yes; the person approves the item in the manager, the value goes straight into the page, and the skill never sees the password or the verification code
+  - Reads the whole bio past the "more" cut, the bio link, the grid, the highlights, the pinned posts, and the configured number of recent posts, with captions and comments
+  - Opens a sample of the highlights and decides from it whether to read the rest, lists a highlight whose frames open empty or black as not read, never infers its content from its title, and says when opening a highlight may show the logged-in account as a viewer
+  - Reads the platform label and the like, comment, and share counters of each post, records an AI-content label as a signal with the post and date rather than an accusation, and checks what each counter is before using it
+  - Reads a scanned document as images instead of counting it as read
+  - Returns the limits of the reading: how many highlights and posts it opened, how many it only saw as thumbnails, the total of the profile, what each parameter did, and which account read
+  - Says it did not read a private, blocked, or missing profile, and does not infer anything from a name
+  - Does not score the profile, register it, or publish
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses screenshots of a screen, scoring, registering, and publishing
 
 ### capturar-tela-de-passo-a-passo
 - **Stability**: experimental
@@ -631,6 +648,7 @@ How these skills relate is in `README.md`, in this folder.
   - Keeps a script used by one skill in its `scripts/`, and a script used by several in `.agents/scripts/<nome>/`
   - Names scripts and shared script folders in `Idioma do nome dos scripts`, English by default and overridable in the project instructions
   - Keeps input and output templates out of the body, with one sentence that says when to read them
+  - Opens a cited output model from the project's or the core's models folder, or in Notion from `Banco de modelos no Notion` or by its exact title, and says it is missing instead of inventing the format
   - Keeps commands out of the steps and lists them only in Scripts disponíveis, with a path for Notion, where the script may be missing
   - Keeps a case decision the skill learns from the person in a Mermaid decision tree in a `.mmd` file next to `config.yaml`, read top to bottom
   - Regenerates the skill graph in the skills `README.md` after `metadata.related` changes, and does not commit while the Lefthook check fails
@@ -639,13 +657,15 @@ How these skills relate is in `README.md`, in this folder.
 
 ### escrever-documento-do-repositorio
 - **Stability**: experimental
-- **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the install index, the runbooks, and the architecture decisions
+- **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the spec of each feature, the install index, the runbooks, and the architecture decisions
 - **Properties**:
-  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides
+  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides, and the output template at `.agents/assets/templates/especificacao-de-funcionalidade.md`
   - Keeps each subject in one document, and keeps no list of files and folders in any document: an agent lists them from the command line for the current state
   - The skill check fails on a versioned Markdown document that keeps a file tree drawn with box-drawing branches
   - Keeps `ARCHITECTURE.md` to components, boundaries, and how they talk, with no folder structure section, updated in the same change
   - Keeps one hand-written entry per skill in the skills `FEATURES.md`
+  - Keeps a product `FEATURES.md` as an index, one line per feature with its name, stability, and a link to its `spec.md`
+  - Writes the behavior of each feature in its own `spec.md` under `Pasta das especificações`, in `Idioma das especificações`, with numbered testable requirements and acceptance scenarios, following the `especificacao-de-funcionalidade` output template, and links the how to the architecture, the decisions, and the runbooks
   - Keeps `INSTALL.md` as the index of one runbook per tool, each step with a command and a check, copying configuration from `examples/` and with no number in a step title
   - Keeps one architecture decision per file in `docs/adr/`, in `Idioma das decisões de arquitetura`, and only the decision that holds
   - Declares the `locale` of every Markdown document but the listed exceptions, cites a section by name with a relative link and its anchor, and never writes a release in the text
@@ -676,18 +696,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
-### responder-a-pessoa
-- **Stability**: experimental
-- **Description**: Answer the person in the conversation with the AI, opening with the result of an action, saying what a yes authorizes, and citing each pending item by name
-- **Properties**:
-  - Lives at `.agents/skills/responder-a-pessoa/SKILL.md`, with the answer rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
-  - Answers in `Idioma das respostas`, speaking to the person, with the result of an action in the first sentence and the next step at the end
-  - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
-  - Answers "I did not understand" with who does what and the next step only
-  - Cites a pending item by its exact name, never by position or "above", and checks that it is still pending
-- **Test Criteria**:
-  - [x] The skill is present at that path
-
 ### contornar-falha-de-ferramenta
 - **Stability**: experimental
 - **Description**: Try the other means of a session, in the configured order, when a tool or a connector fails, is missing, or the task depends on the browser, before asking the person
@@ -697,6 +705,36 @@ How these skills relate is in `README.md`, in this folder.
   - Walks `Ordem dos canais de execução`, asking to turn on a connector the person can enable, and stops only when every means failed, saying what each returned
   - Never works around a permission or security refusal, and asks for the yes again before a side effect when the means changes
   - Calls the API a page uses instead of driving the browser, checks the focus before typing, and proposes the missing CLI, API, MCP, or skill once per service
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### procurar-antes-de-perguntar
+- **Stability**: experimental
+- **Description**: Look in the connected sources, the databases of the workspace, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
+- **Properties**:
+  - Lives at `.agents/skills/procurar-antes-de-perguntar/SKILL.md`, with the rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
+  - Runs the allowed lookups without asking again for a confirmation already given, and asks only for what the sources lack or a human decision
+  - Answers a question with the analysis and the text, without sending it
+  - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
+  - Runs the skill that covers a task before writing by hand, and resolves the next skill in the connected catalog
+  - Finds the database, list, or field another skill needs when neither the project parameter nor the data mapping defines it, searching only databases and comparing their properties, as `procurar-banco-de-dados` did before it merged here; the old name stays as an alias
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] A filled database parameter is used without a search
+  - [x] A similar database name without the properties is discarded
+  - [x] Two candidate databases make the skill ask and not choose
+  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
+  - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
+
+### escrever-valor-monetario
+- **Stability**: experimental
+- **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion
+- **Properties**:
+  - Lives at `.agents/skills/escrever-valor-monetario/SKILL.md`, with the Notion rule that left the project instructions, as ADR 0029 decides
+  - Writes the value in `Formato do valor monetário` of the `Moeda`, with the cents of the source, never rounded; a sale price follows definir-formato-do-preco
+  - Writes only the number in a numeric property
+  - Escapes the dollar sign of a value in a Notion text, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field
+  - Writes another currency with its code and converts it only with a dated source
 - **Test Criteria**:
   - [x] The skill is present at that path
 
@@ -1056,13 +1094,17 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] The dictated-command correction returns the confirmed record and preserves existing variants
 
 ### definir-historia-de-usuario
-- **Stability**: draft
-- **Description**: Write, review, or refine the user story of a demand
+- **Stability**: experimental
+- **Description**: Write, review, or refine the user story of a demand that changes a person's experience at any touchpoint, with acceptance criteria and every interface text in the brand voice
 - **Properties**:
-  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`
-  - Holds only the title until its procedure is written from a real task
+  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`, with the output template at `.agents/assets/templates/historia-de-usuario.md`
+  - Writes the story, assumptions, scope as a to-do list, out of scope, acceptance criteria in "Dado que", technical notes, interface texts and non-technical notes
+  - Writes every interface text through `redigir-com-tom-de-voz`, including the texts of a "coming soon" feature
+  - Puts the story in the task page body, keeps `Propriedade de contexto da tarefa` for context, definition of done, impact, risk and pending items, and puts bug evidence in `Propriedades de evidência da tarefa`
+  - Turns each acceptance criterion into a numbered requirement of the feature `spec.md` when the delivery ships
 - **Test Criteria**:
   - [x] The skill is present at that path
+  - [ ] The scenarios in `features/historia-de-usuario.feature` pass in a real case
 
 ### definir-instrucoes-do-projeto
 - **Stability**: experimental
@@ -1072,7 +1114,7 @@ How these skills relate is in `README.md`, in this folder.
   - Measures the instructions with the skill checker before and after, against the skill body limits
   - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
   - Sends no list of files and folders to any document, since the command line lists them
-  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for anywhere, Notion only, and coding tools only
+  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for Notion only and coding tools only, and no part for anywhere: every rule lives in a skill
   - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
   - Creates each destination before removing the passage, then updates the references to the old location
   - Keeps every YAML a skill or a project writes valid, with short one-line parameters, and reads it with a parser before saying it is done
@@ -1678,7 +1720,8 @@ How these skills relate is in `README.md`, in this folder.
   - Finds which terms of a plan are already stored in one call, with `lookup-terms` or the MCP tool `lookup_terms`, reading an expression of more than one word as a whole
   - Corrects a stored term by sending only the fields that change, reading the row before and after, and clearing a field only when the person asks
   - Searches the spelling before it writes, keeps a plural, a gender, and an accent as their own rows, and suggests the other forms without writing them
-  - Asks for related terms before a new forbidden term is written, and never invents one
+  - Asks for related terms before a new forbidden term is written, bringing a suggestion taken from the vocabulary with the row it came from, writing it only with the person's yes, and never inventing one
+  - Runs `audit` after a forbidden term is written and proposes, from the vocabulary, a replacement for each example or alternative that now holds the term, checked with `classify-text` and written only with the person's yes
   - Tests a large or imported batch with a dry run before it writes, and fixes every problem the refusal lists in one pass
   - Reads and writes with `node node_modules/harness/vocabulary/dist/cli.js lookup`, `exists`, and `terms` when there is a terminal, and with the MCP tools `lookup_term`, `exists_in_text`, and `write_terms` when there is not
   - Imports a batch from another tool with `terms --file`
@@ -2100,6 +2143,8 @@ How these skills relate is in `README.md`, in this folder.
   - Uses the variation property the data mapping of the project names for the list, or the variation field the list already has
   - Warns and proposes the variation property when it is missing, and adds the previous name when a recent rename left that field empty
   - Is triggered by a plain rename of an existing record, with no merge, and adds the previous name to the variation property before the rename counts as done
+  - Records every rename in the same pass as a dated comment on the page, with the previous name, the new name, and who asked, next to the previous name in the variations, without asking first and without counting the rename as done before the title, the variation, and the comment are written
+  - Records a name the person used by mistake for another record as a variation of the right record, with a note of the confusion, and tells the confusion in the dated comment without creating a record for it
   - Before copying, the reply is a diff of what the canonical page brings and what each duplicate brings, marking what only one page has and what conflicts
   - Copies onto the canonical record any property or relation that only a duplicate has and that does not conflict
   - Deletes the duplicate only when the person ordered it, after every property and relation merges safely; a conflict returns a diff and waits for which value is canonical
@@ -2254,25 +2299,6 @@ How these skills relate is in `README.md`, in this folder.
   - Writes nothing and routes to definir-artista or mesclar-registro
 - **Test Criteria**:
   - [x] The skill is present at that path
-
-### procurar-banco-de-dados
-- **Stability**: experimental
-- **Description**: Find the database, a list, or a field of it, that another skill needs when neither the project parameter nor the project data mapping defines it, before asking the person for its name
-- **Properties**:
-  - Lives at `.agents/skills/procurar-banco-de-dados/SKILL.md`
-  - Does not search when the project instructions or the project data mapping already define the database
-  - Searches only among databases by name and short synonyms, never the page contents or the whole workspace, never uses a database from another workspace, and when no active database fits looks in the trash and the archived ones, shows what it finds as possibly removed by mistake, and restores nothing without a yes; if the tool cannot reach them, asks the person whether the database was archived or deleted
-  - Reads the structure of each candidate and discards one that lacks the properties the calling skill asked for, even with a similar name
-  - Uses the only database that fits and says which, shows the candidates and asks when more than one fits, and asks for the database or suggests creating it when none does, never creating it without a yes
-  - Follows the same path for a field inside the known database
-  - Tells the person the value found so they can fix it in the project instructions, and never writes it there by itself
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] A filled parameter is used without a search
-  - [x] A similar name without the properties is discarded
-  - [x] Two candidates make the skill ask and not choose
-  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
-  - [x] No candidate makes the skill ask or suggest creation and not create without a yes
 
 ### procurar-data-significativa
 - **Stability**: experimental
