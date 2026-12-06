@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.137.0](https://github.com/jimmyandrade/harness/compare/v1.136.0...v1.137.0) (2026-12-06)
+
+
+### Features
+
+* analyze a registered attendance against the project's reference sources ([#1900](https://github.com/jimmyandrade/harness/issues/1900)) ([84b349f](https://github.com/jimmyandrade/harness/commit/84b349fb1cddeb75123995c5efe969f7677bb643))
+* **contornar-falha-de-ferramenta:** ask the person to connect a service that has no way in the session ([#1894](https://github.com/jimmyandrade/harness/issues/1894)) ([3be5eb7](https://github.com/jimmyandrade/harness/commit/3be5eb722ac8933eea6df87d28cb0f5d92d5250c))
+* register spoken attendances with the raw transcript, the audio and a briefing ([#1899](https://github.com/jimmyandrade/harness/issues/1899)) ([c7d6ae5](https://github.com/jimmyandrade/harness/commit/c7d6ae5ba1f4be57b2d88ddabb5105c6617c867f))
+
+
+### Bug Fixes
+
+* **atender-revisao-de-pull-request:** cite the reviewer with the pronouns of the person record ([#1892](https://github.com/jimmyandrade/harness/issues/1892)) ([77506a2](https://github.com/jimmyandrade/harness/commit/77506a2322a5ddb3ddd1aa818c04aaf65c6172c1))
+* **definir-viagem:** leave outbound and return times empty until the organizer confirms setup and event hours ([#1884](https://github.com/jimmyandrade/harness/issues/1884)) ([2842c81](https://github.com/jimmyandrade/harness/commit/2842c819f82e7099fbf9f2b8cf8ce99b646db3ea))
+* **pesquisar-compra:** open the marketplace listings before saying nothing was found ([#1898](https://github.com/jimmyandrade/harness/issues/1898)) ([d63d8f3](https://github.com/jimmyandrade/harness/commit/d63d8f31bff4b599d530527eeec5b5f4f9a1039e))
+* **pesquisar-compra:** save mid-search refusals as requirements and ask the person to log in to a store ([#1891](https://github.com/jimmyandrade/harness/issues/1891)) ([c8dd6cf](https://github.com/jimmyandrade/harness/commit/c8dd6cf8bf13bd16f7e7e888589349a76519f043))
+* **rascunhar-mensagem:** write the delivery area for the recipient's city and treat a missing chat as first contact ([#1890](https://github.com/jimmyandrade/harness/issues/1890)) ([949d5e9](https://github.com/jimmyandrade/harness/commit/949d5e98cf3ea4e58cf0e682c025f78e194240b6))
+
 ## [1.136.0](https://github.com/jimmyandrade/harness/compare/v1.135.0...v1.136.0) (2026-12-06)
 
 
