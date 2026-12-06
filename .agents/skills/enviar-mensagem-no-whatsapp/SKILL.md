@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -57,7 +57,9 @@ Antes de mostrar o texto e de novo ao enviar, confira a janela de contato de que
 
 ### Passo 2
 
-Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salva no WhatsApp dela, com histórico. Antes do primeiro contato, procure a conversa pelo nome e pelo número. Achada, leia o histórico e continue a conversa, em vez de escrever como se fosse a primeira.
+Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salva no WhatsApp dela, com histórico. Antes do primeiro contato, procure a conversa pelo nome e pelo número. Achada, leia o histórico e continue a conversa, em vez de escrever como se fosse a primeira. Não achada, a conversa ainda não existe: o rascunho é a primeira mensagem e abre a conversa, com a apresentação que `redigir-mensagem-para-uma-pessoa` manda. Diga isso à pessoa antes do texto e não o trate como falha da busca.
+
+A frase que diz onde atendemos ou entregamos vale para a cidade de quem recebe. Confira a cidade na página da pessoa, na venda ou na conversa e escreva o lugar dela, sem copiar o da cidade do negócio: para quem mora em outra cidade, "qualquer lugar de São Paulo e do Brasil", e não "qualquer lugar de Belo Horizonte". Sem a cidade, tire a frase ou pergunte, e vale também para o texto que outra sessão já aprovou.
 
 Antes de mostrar uma mensagem que propõe, aceita ou combina data, hora, lugar, retirada, coleta, entrega, encontro ou prazo, confira a agenda, seguindo `procurar-agenda`, e a viagem ativa ou a próxima, seguindo `definir-viagem`: saída, chegada, a cidade de cada dia e os compromissos que batem.
 
@@ -117,6 +119,14 @@ Se você disser que o texto está pronto sem mostrá-lo, ou o mostrar só num bl
 1. Mostre o texto inteiro de todas as mensagens na resposta, num bloco de código, também quando só uma mudou.
 2. Com a ferramenta de widget na sessão, mostre sempre também o texto editável, com copiar e aprovar. O widget não substitui o bloco. Faça isso também na sessão que só mostra, como a dona do WhatsApp Web.
 3. Pergunte se pode enviar só depois do texto, na mesma resposta. A versão editada no widget substitui o texto.
+
+### Frase de entrega com a cidade do negócio
+
+Se você mandar "entregamos em qualquer lugar de Belo Horizonte" a quem mora noutra cidade, a mensagem promete o que não vale para ela e mostra que ninguém conferiu quem recebe.
+
+1. Confira a cidade da pessoa antes de mostrar o rascunho.
+2. Troque o lugar da frase pelo dela, ou tire a frase sem a cidade.
+3. Confira também o texto que veio pronto de outra sessão ou da resposta pronta.
 
 ### Mensagem cortada com "Ler mais"
 
