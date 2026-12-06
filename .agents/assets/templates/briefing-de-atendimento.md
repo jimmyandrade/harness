@@ -2,7 +2,7 @@
 name: briefing-de-atendimento
 description: Formato do briefing que resume um atendimento falado a uma pessoa cliente, separando quem atendeu da pessoa cliente, com as peças, o interesse, as perguntas, os combinados e as correções feitas na transcrição.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
