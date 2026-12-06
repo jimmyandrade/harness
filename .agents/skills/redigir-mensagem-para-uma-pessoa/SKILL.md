@@ -3,10 +3,14 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
+  aliases:
+    - escrever-mensagem-de-conversa
   related:
     - redigir-com-tom-de-voz
     - rascunhar-mensagem
+    - dividir-mensagem
+    - comparar-mensagem-enviada
     - conversar-no-whatsapp
     - definir-negociacao
     - definir-pessoa
@@ -73,9 +77,30 @@ A mensagem não revela contexto interno que a pessoa não precisa saber e que po
 
 ### Passo 8
 
-O texto pronto passa por `redigir-com-tom-de-voz`, para o vocabulário e a classificação, e segue `rascunhar-mensagem` para ser mostrado e enviado.
+A mensagem a quem pode virar parceria, ou a quem a marca quer manter por perto, é uma conversa e não um comunicado. Cada ideia vai numa mensagem curta, que `dividir-mensagem` confere depois, e quem fala pela empresa diz "a gente".
+
+Monte as mensagens na ordem em que uma pessoa falaria:
+
+1. A saudação com o nome da pessoa.
+2. O motivo do horário, em mensagem própria, quando ela sai fora do horário de trabalho: diz o que de fato aconteceu, sem desculpa genérica.
+3. O agradecimento pelo que aconteceu, como a visita ou a compra com a data, e um desejo para a pessoa.
+4. O momento dela, como um fim de ano corrido, reconhecido antes do pedido.
+5. O pedido, que diz o que a gente quer e por que combina, em vez de só perguntar quando ela pode.
+6. A despedida da hora, como "Boa noite" à noite.
+
+Quando a mensagem responde a uma proposta da pessoa, como um convite para um café, abra pela resposta, como "Vamos sim!", antes do agradecimento e do resto.
+
+Cite só o que a conversa e o cadastro confirmam: o encontro, a compra, a data. Sem fonte, a frase sai. Nunca escreva um combinado, uma data ou um encontro que ninguém confirmou.
+
+O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim, e não como afirmação.
+
+Deixe de fora o que a pessoa acabou de dizer, como o valor que ela confirmou. Entra só o que ajuda a pessoa a responder.
 
 ### Passo 9
+
+O texto pronto passa por `redigir-com-tom-de-voz`, para o vocabulário e a classificação, e segue `rascunhar-mensagem` para ser mostrado e enviado. Quem assina pode mandar a própria versão no lugar do rascunho: compare as duas por `comparar-mensagem-enviada` e grave cada diferença.
+
+### Passo 10
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -114,6 +139,36 @@ Se você chamar o contato pelo nome do perfil ou repetir a saudação que já sa
 2. Leia as mensagens nossas de hoje na conversa antes de abrir o texto.
 3. Com saudação já enviada hoje, comece direto pelo assunto.
 
+### Comunicado no lugar de conversa
+
+Se você escrever a mensagem a uma possível parceria num bloco só, com agradecimento de praxe e pergunta seca, ela soa como texto de balcão e quem assina acaba mandando outro por conta própria.
+
+1. Escreva em primeira pessoa, uma ideia por mensagem, na ordem do Passo 8.
+2. Agradeça pelo que a conversa confirma e deixe um desejo.
+3. Reconheça o momento da pessoa e diga o que a gente quer antes de perguntar o dia.
+
+### Combinado inventado
+
+Se você abrir com "como combinamos" ou citar um encontro sem fonte, a pessoa estranha o que nunca houve e perde a confiança no resto.
+
+1. Releia a conversa e o cadastro.
+2. Cite só o que eles confirmam.
+3. Sem fonte, tire a frase e avise antes do sim.
+
+### Afirmação onde cabia pergunta
+
+Se você afirmar a quem vende o que o pagamento cobre, a pessoa responde só "sim" ou corrige em silêncio, e o combinado fica sem a confirmação dela.
+
+1. Escreva o fato como pergunta de confirmação, com "certo?" no fim.
+2. Guarde a resposta dela no registro da conversa.
+
+### Mensagem com o que ninguém pediu
+
+Se você repetir o valor que a pessoa acabou de confirmar, ou contar a agenda da marca a quem só perguntou o dia, a mensagem se alonga e a pergunta se perde.
+
+1. Corte o que a pessoa já disse.
+2. Responda primeiro ao que ela propôs e dê só o dado que ajuda a responder.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -122,6 +177,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, e abriu com um retorno ao que ela disse. Não repetiu o bom dia. Não se apresentou, porque ela já nos conhece.
 
+### Mande o primeiro oi a quem comprou o chaveiro e pode virar parceira, à meia-noite
+
+Escrevi mensagens curtas, uma ideia em cada: a saudação com o nome, o motivo do horário (chegamos em casa da desmontagem), o agradecimento pela compra com a data e o desejo de que o chaveiro leve gente até ela, o fim de ano corrido reconhecido antes do pedido, o pedido com a razão de combinar com a gente e a despedida "Boa noite".
+
 ## Casos-limite
 
 - O pedido vem de outra pessoa do time: a mensagem sai como a `Pessoa que fala`.
@@ -129,12 +188,17 @@ A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
 - A pessoa usa apelido que o cadastro não confirma: use o nome do cadastro e diga isso.
+- O contato só pede um dado: responda curto, sem a ordem do Passo 8.
+- A mensagem avisa um status ou uma recusa: não segue a ordem do Passo 8.
+- O horário passa da meia-noite: a despedida segue a hora do envio.
 
 ## Pegadinhas
 
 - A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
+- O rascunho completo parece mais cuidadoso. Jimmy enviou a uma fornecedora uma versão mais curta, com o fato em pergunta, e a uma cliente respondeu primeiro ao convite e pediu a semana dela antes de contar a nossa.
+- "Obrigado por responder" parece educado. Agradeça pelo que a pessoa fez de verdade, e o agradecimento só fecha com o desejo.
 
 ## Scripts disponíveis
 
