@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.2"
+  version: "0.9.3"
   related:
     - conversar-no-whatsapp
     - definir-negociacao
@@ -91,7 +91,8 @@ Guia e página de afiliado indicam o que olhar, não provam compatibilidade.
 Anote o preço com a loja e a data da consulta. O preço de uma busca ou de um cache pode ser antigo.
 Diga quando o preço veio só da busca. Página esgotada não tem preço.
 O 403 da ferramenta de busca é falha técnica: abra a página no navegador embutido e, se falhar, no Claude in Chrome, e diga qual abriu.
-Captcha e login não se contornam: use o que a busca mostrou, diga que a página não abriu e peça a descrição ou o link, ou pergunte ao vendedor.
+Captcha e login não se contornam, e quem os resolve é a pessoa: peça que ela entre na loja ou resolva o captcha na própria página do navegador embutido, diga qual loja e qual página, e espere o aviso dela para seguir na mesma aba. Não digite senha por ela.
+Se a pessoa não puder agora, use o que a busca mostrou, diga que a página não abriu e peça a descrição ou o link, ou pergunte ao vendedor.
 Abra a página de cada opção e use como link o endereço que o navegador mostrou. Nunca monte um endereço nem aponte para a página inicial da loja. Sem página aberta, a opção vai sem link, e a resposta diz onde ela apareceu.
 De cada equipamento, confirme na página do fabricante ou da loja o que acompanha a caixa, como o rolo e o tamanho dele, a bateria, o aplicativo e os aparelhos compatíveis. O que a página não traz fica como não confirmado, com a pergunta ao vendedor.
 
@@ -170,7 +171,7 @@ Se você citar o preço sem a loja e a data, a pessoa não sabe se ele ainda val
 Se você parar no 403 sem abrir o navegador, o preço vem só da busca. Se insistir após um captcha, a resposta depende de uma página que não abriu.
 
 1. No 403, abra a página no navegador embutido e, se falhar, no Claude in Chrome.
-2. Diante de captcha ou login, pare e diga que a página não abriu.
+2. Diante de captcha ou login, peça à pessoa que entre ou resolva na página do navegador embutido, diga qual loja, e espere o aviso dela. Não siga a pesquisa sem essa loja, nem a deixe de lado sem perguntar.
 3. Peça a descrição ou o link, ou pergunte ao vendedor.
 
 ### Empresa pesquisada sem cadastro
