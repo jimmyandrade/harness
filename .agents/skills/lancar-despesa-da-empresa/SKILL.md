@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.16.3"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -95,7 +95,7 @@ flowchart LR
 
 ### Passo 2
 
-Busque antes de criar, sem pedir autorização para a leitura. Compare recebedor e suas variações de nome, documento ou cobrança, valor, data e meio de pagamento. Um valor igual sozinho não confirma duplicata. Uma nota e um print da mesma transação são evidências de um lançamento, não duas despesas.
+Busque antes de criar e antes de oferecer o lançamento, sem pedir autorização para a leitura: um pagamento que a conversa acabou de mostrar pode já estar na lista, e a resposta que o oferece sem buscar manda a pessoa decidir sobre algo feito. Achado, diga que já está, com o link, e não ofereça. Compare recebedor e suas variações de nome, documento ou cobrança, valor, data e meio de pagamento. Um valor igual sozinho não confirma duplicata. Uma nota e um print da mesma transação são evidências de um lançamento, não duas despesas.
 
 ```mermaid
 flowchart LR
