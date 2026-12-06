@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.9.2"
   related:
     - conversar-no-whatsapp
     - definir-negociacao
@@ -80,6 +80,8 @@ Escreva os requisitos antes das opções. Cada requisito diz de onde veio: do qu
 Procure o requisito do que vai ser comprado e, sem ele, siga `definir-requisito-de-compra` antes de pesquisar empresas e de escrever a qualquer uma: ele entrevista a pessoa, fecha a especificação e a grava como requisito. A compra de um item pronto da empresa tem um requisito só, e o requisito de um item parecido não vale para este.
 
 O requisito que ninguém confirmou fica marcado como não confirmado. Não complete com o que o modelo supõe.
+
+Tudo o que a pessoa diz durante a pesquisa, e não só na entrevista, é requisito: a recusa de uma opção, o material ou a cor que ela descarta, o uso que desgasta o item. Grave-o na página de requisitos de compra no mesmo turno, antes da próxima busca, seguindo `definir-requisito-de-compra`: a restrição com o motivo que ela deu, o que ela aceita no lugar e a data. Sem página do item, crie-a. A busca seguinte já parte do requisito gravado, e a pessoa não repete a recusa.
 
 ### Passo 4
 
@@ -209,6 +211,14 @@ Se você sugerir à pessoa a quantidade que uma empresa aceita como mínimo, pas
 2. Grave o que cada uma respondeu nas notas da página dela, com a data.
 3. A quantidade vem das unidades das peças, como o Passo 6 manda, e a pessoa a confirma: leve a ela esse total e o mínimo de cada empresa.
 
+### Recusa dita na conversa e não gravada
+
+Se você corrigir a busca pela recusa da pessoa, como "pelúcia nunca" ou "branco não", e não gravar a restrição na página de requisitos de compra, a próxima pesquisa, ou outra sessão, traz de novo o que ela já descartou.
+
+1. Grave a restrição no mesmo turno, com o motivo, o que ela aceita no lugar e a data, como o Passo 3 manda.
+2. Sem página do item, crie-a com `definir-requisito-de-compra`.
+3. Só então refaça a busca.
+
 ### Compra feita pela pesquisa
 
 Se você ficar no carrinho ou na tela de pagamento sem a pessoa ter pedido a compra, ela perde a decisão que era dela.
@@ -231,6 +241,10 @@ A entrada que aceita etiqueta veio da ficha de cada fabricante. Recomendo três 
 
 Li o estoque e achei um rolo do mesmo tecido com saldo. Mostrei o saldo e perguntei se ainda quer comprar. Não pesquisei na web antes da resposta.
 
+### tapete redondo de 90 cm para pisar no provador
+
+Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em três meses com pé sujo e que cor clara suja na segunda pisada, e pediu patchwork, shag ou parecido. Gravei a restrição na página de requisitos de compra do tapete, com o motivo, o que ela aceita e a data, e só então refiz a busca.
+
 ## Casos-limite
 
 - O item já existe no estoque ou nos ativos: mostre-o primeiro e pergunte se ainda quer comprar.
@@ -247,6 +261,7 @@ Li o estoque e achei um rolo do mesmo tecido com saldo. Mostrei o saldo e pergun
 
 ## Pegadinhas
 
+- A recusa da pessoa parece só um ajuste da busca. Ela é requisito de uso comercial e vai para a página, com o motivo, porque o item não pode voltar na próxima pesquisa.
 - A empresa descartada parece não merecer cadastro. Ela volta numa próxima compra, e o motivo do descarte nas notas poupa a pesquisa.
 - A busca na web só abre página que apareceu num resultado. Um link que a pessoa colou ou que vem de um registro nosso pode falhar até ser achado numa busca.
 - O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme o código completo e a voltagem antes de recomendar.
