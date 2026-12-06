@@ -21,7 +21,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
-# Os nove parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
+# Os parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
 "Posts recentes a olhar": 12
 "Leitura do feed inteiro": "automático"
 "Limite de posts por varredura": 150
