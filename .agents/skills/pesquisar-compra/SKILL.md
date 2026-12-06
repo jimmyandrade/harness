@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.3"
+  version: "0.9.4"
   related:
     - conversar-no-whatsapp
     - definir-negociacao
@@ -81,7 +81,9 @@ Procure o requisito do que vai ser comprado e, sem ele, siga `definir-requisito-
 
 O requisito que ninguém confirmou fica marcado como não confirmado. Não complete com o que o modelo supõe.
 
-Tudo o que a pessoa diz durante a pesquisa, e não só na entrevista, é requisito: a recusa de uma opção, o material ou a cor que ela descarta, o uso que desgasta o item. Grave-o na página de requisitos de compra no mesmo turno, antes da próxima busca, seguindo `definir-requisito-de-compra`: a restrição com o motivo que ela deu, o que ela aceita no lugar e a data. Sem página do item, crie-a. A busca seguinte já parte do requisito gravado, e a pessoa não repete a recusa.
+Tudo o que a pessoa diz durante a pesquisa, e não só na entrevista, é requisito: a recusa de uma opção, o material ou a cor que ela descarta, a estética da marca, o tamanho que ela aceita, o uso que desgasta o item. Grave-o na página de requisitos de compra no mesmo turno, antes da próxima busca, seguindo `definir-requisito-de-compra`: a restrição com o motivo que ela deu, o que ela aceita no lugar e a data. Sem página do item, crie-a. A busca seguinte já parte do requisito gravado, e a pessoa não repete a recusa.
+
+A página tem de bastar sozinha: quem a lê sem a conversa, como a pessoa que desiste da compra e a retoma depois, ou a mensagem a uma empresa, acha nela todos os requisitos. Antes de cada resposta que traz opções, releia a página contra o que a pessoa disse na conversa. Complete o que faltar, corrija o que mudou, como o título, o contexto e as restrições quando o tamanho muda, e mova para as perguntas em aberto o que ainda falta responder.
 
 ### Passo 4
 
@@ -219,6 +221,7 @@ Se você corrigir a busca pela recusa da pessoa, como "pelúcia nunca" ou "branc
 1. Grave a restrição no mesmo turno, com o motivo, o que ela aceita no lugar e a data, como o Passo 3 manda.
 2. Sem página do item, crie-a com `definir-requisito-de-compra`.
 3. Só então refaça a busca.
+4. Antes de cada resposta com opções, releia a página contra a conversa: título, contexto, restrições e perguntas em aberto não podem ficar com o valor antigo, como o tamanho que a pessoa já mudou.
 
 ### Compra feita pela pesquisa
 
