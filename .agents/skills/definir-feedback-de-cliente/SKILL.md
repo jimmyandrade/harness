@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   aliases:
     - feedback
   related:
@@ -21,6 +21,7 @@ metadata:
     - procurar-antes-de-perguntar
     - procurar-resposta-pronta
     - redigir-com-tom-de-voz
+    - registrar-atendimento
     - rotular-item
 ---
 
@@ -137,6 +138,7 @@ Registrei como interação, ligada ao perfil que mandou, com a data e a hora, e 
 
 ## Casos-limite
 
+- A pessoa cliente falou no atendimento presencial gravado: o atendimento segue `registrar-atendimento`, e o feedback que ela deu entra aqui só como registro à parte.
 - O feedback já existe na lista: atualize e acrescente a nova mensagem, sem criar outro.
 - A mensagem cita várias peças: identifique cada uma antes de diagnosticar.
 - A composição da peça está vazia: diga que não há composição cadastrada, não deduza fibra e não sugira solução que dependa dela.

@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.4"
+  version: "0.9.5"
   related:
     - conversar-no-whatsapp
     - definir-negociacao
@@ -96,6 +96,7 @@ O 403 da ferramenta de busca é falha técnica: abra a página no navegador embu
 Captcha e login não se contornam, e quem os resolve é a pessoa: peça que ela entre na loja ou resolva o captcha na própria página do navegador embutido, diga qual loja e qual página, e espere o aviso dela para seguir na mesma aba. Não digite senha por ela.
 Se a pessoa não puder agora, use o que a busca mostrou, diga que a página não abriu e peça a descrição ou o link, ou pergunte ao vendedor.
 Abra a página de cada opção e use como link o endereço que o navegador mostrou. Nunca monte um endereço nem aponte para a página inicial da loja. Sem página aberta, a opção vai sem link, e a resposta diz onde ela apareceu.
+Antes de dizer que não achou, abra a listagem de cada marketplace que a busca trouxe, como a do Mercado Livre, e leia os anúncios. A resposta separa o que foi lido do que veio só do trecho da busca.
 De cada equipamento, confirme na página do fabricante ou da loja o que acompanha a caixa, como o rolo e o tamanho dele, a bateria, o aplicativo e os aparelhos compatíveis. O que a página não traz fica como não confirmado, com a pergunta ao vendedor.
 
 Para achar empresas que prestam um serviço, a fonte é a listagem local: trabalho acadêmico e diretório do estado só ensinam os sinônimos do serviço. Na cidade do Passo 1, busque o serviço e os sinônimos, quem o faz dentro do próprio negócio e as listagens locais, como o mapa e o diretório do sindicato. Sem empresa achada, faça a próxima busca do Passo 6, sem perguntar se deve seguir.
