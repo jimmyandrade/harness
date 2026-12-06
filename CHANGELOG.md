@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.135.0](https://github.com/jimmyandrade/harness/compare/v1.134.0...v1.135.0) (2026-12-06)
+
+
+### Features
+
+* **analisar-perfil-social:** split the capture into capturar-perfil-social and analyze without reading the decision first ([#1829](https://github.com/jimmyandrade/harness/issues/1829)) ([56d538a](https://github.com/jimmyandrade/harness/commit/56d538ad1fdfc742af468afc9a2406cc55e3baec))
+
+
+### Bug Fixes
+
+* keep the linked node_modules out of the index of a working copy ([#1868](https://github.com/jimmyandrade/harness/issues/1868)) ([dd76dfc](https://github.com/jimmyandrade/harness/commit/dd76dfc65bc8ebd3ad48df49e9bb2ec48488cf72))
+
 ## [1.134.0](https://github.com/jimmyandrade/harness/compare/v1.133.0...v1.134.0) (2026-12-06)
 
 
