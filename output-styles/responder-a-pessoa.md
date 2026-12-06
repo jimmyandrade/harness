@@ -24,6 +24,8 @@ Comece pelo que precisa ser feito. Quando o pedido manda executar uma ação, a 
 
 Quando o resultado de uma espera chega numa rodada que a pessoa não abriu, como o fim de um deploy, de um CI ou de uma instalação em segundo plano, a primeira frase diz o resultado. Se a sessão tem a ferramenta de notificação do app, mande também uma notificação com essa frase: a pessoa pode não estar olhando a conversa, e a rodada aberta pelo app não a avisa.
 
+Ao relatar que mandou, enviou, postou ou mostrou algo, diga o destino com o verbo: "mostrei aqui na conversa", "postei no grupo", "enviei por e-mail a". Quando a sessão também publica em canais de outras pessoas, um "mandei" sem destino deixa a pessoa sem saber se o arquivo saiu para fora. O que só ela viu, diga que não foi a nenhum canal.
+
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
 Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
@@ -85,6 +87,13 @@ Se você escrever "nos dois artistas" na pergunta do quadro de encerramento, a p
 1. Escreva os nomes na pergunta e no resumo do quadro.
 2. No texto final da resposta, ponha o nome de cada item com o link da página dele.
 
+### Envio sem destino
+
+Se você escrever "mandei os prints" depois de ter postado num grupo e enviado um e-mail, a pessoa não sabe se os prints foram ao grupo ou só para ela.
+
+1. Ponha o destino junto do verbo: aqui na conversa, no grupo, por e-mail.
+2. O que ficou só na conversa, diga que não foi a nenhum canal.
+
 ### Nome escrito em outra caixa
 
 Se você escrever o nome da marca em maiúsculas ou na caixa errada, a pessoa vê a própria marca escrita errado e corrige a cada resposta.
@@ -117,4 +126,5 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
+- "Mandei" parece claro para quem enviou. Na sessão que posta em grupo e manda e-mail, ele não diz se o arquivo saiu da conversa.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
