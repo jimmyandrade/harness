@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um conector ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
     - usar-gerenciador-de-senhas
@@ -45,7 +45,7 @@ stateDiagram-v2
   direction LR
   [*] --> Meio
   Meio --> Meio: não existe ou falhou, o próximo
-  Meio --> Ligar: conector que a pessoa pode ligar, peça e diga onde
+  Meio --> Ligar: serviço sem meio na sessão, peça a conexão e diga onde
   Ligar --> Meio: ligou, recusou ou ninguém respondeu
   Meio --> [*]: funcionou
   Meio --> Pedir: todos falharam
@@ -65,6 +65,8 @@ Um texto enviado por engano é dito à pessoa na hora, com o lugar e o horário,
 
 Só pare e peça quando todos os meios que existem na sessão falharam. Diga quais tentou, o que cada um devolveu, qual funcionou e a causa mais provável, como hipótese.
 
+Um serviço sem meio na sessão não adia a resposta dos outros: entregue o que os outros meios mostraram, marque o serviço como não conferido e, na mesma resposta, peça à pessoa que o conecte, com o nome do serviço, o que será lido e onde se conecta. Dizer só que não há conexão deixa a pessoa sem o próximo passo.
+
 Quando o objeto não apareceu, liste os espaços que a conta conectada enxerga e pergunte em qual espaço ele está e se esse espaço está compartilhado com a conta conectada. Não peça mudança de permissões sem verificar o alcance do bloqueio.
 
 Quando a tarefa dependeu do navegador porque faltam linha de comando, API e conector, proponha criar a abstração que falta: uma linha de comando, uma API, um MCP ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
@@ -81,6 +83,14 @@ Se você disser que não tem acesso porque uma chamada falhou, a pessoa mexe em 
 
 1. Tente outra ferramenta da mesma conexão e outro caminho até o objeto.
 2. Diga o que cada tentativa devolveu antes de falar em acesso.
+
+### Falta de conexão dita sem pedir
+
+Se você disser que não conferiu um serviço porque não há conexão e parar aí, a pessoa não sabe que pode conectá-lo e a conferência fica pela metade.
+
+1. Entregue o que os outros meios mostraram.
+2. Peça a conexão na mesma resposta, com o nome do serviço, o que será lido e onde se conecta.
+3. Marque o serviço como não conferido.
 
 ### Navegador antes da API
 
@@ -109,8 +119,13 @@ Busquei pelo título e pela página pai, que acharam nada. Listei os dois espaç
 
 Pedi à pessoa que ligasse o conector e disse onde. Ela recusou, e segui pelo navegador do app, com a leitura da página.
 
+### o produto está na loja virtual, no Mercado Pago e no marketplace X?
+
+Conferi a loja virtual pelo conector. Não há meio na sessão para o Mercado Pago nem para o marketplace X: entreguei a loja virtual, marquei os outros dois como não conferidos e pedi à pessoa que os conectasse, dizendo o que eu leria em cada um e onde se conecta.
+
 ## Casos-limite
 
+- Um serviço da pergunta não tem meio na sessão e os outros têm: entregue os outros, marque esse como não conferido e peça a conexão na mesma resposta.
 - A ferramenta devolveu uma negativa de permissão ou de segurança: pare e diga, sem tentar outro meio.
 - O conector existe mas está desligado: peça à pessoa que o ligue, e só desça para o próximo meio se ela recusar ou não responder.
 - O meio novo vai enviar, publicar ou apagar: peça o sim, mesmo que o meio anterior já tivesse o sim.
@@ -120,6 +135,7 @@ Pedi à pessoa que ligasse o conector e disse onde. Ela recusou, e segui pelo na
 
 - A mesma chamada falhar duas vezes parece provar falta de acesso. Pode ser outra conta, outro espaço ou um caminho que a ferramenta não alcança.
 - O navegador parece o caminho mais certo. Ele é o que mais gasta, e a API da própria página costuma responder.
+- Não ter conexão parece fim da tarefa. A conexão é uma coisa que a pessoa liga: peça, com o nome do serviço, na mesma resposta em que entrega o resto.
 - Um clique na busca parece abrir a busca. Se não abriu, o foco fica na caixa da conversa e o Enter envia.
 
 ## Scripts disponíveis
