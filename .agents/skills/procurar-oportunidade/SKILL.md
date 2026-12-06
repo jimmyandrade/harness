@@ -5,10 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet. A busca semântica na lista de oportunidades usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.3"
   related:
     - criar-oportunidade
     - definir-grupo-de-oportunidades
+    - definir-agenda
     - definir-inscricao
     - identificar-duplicata
     - mesclar-registro
@@ -62,6 +63,8 @@ A resposta descreve a edição só com o que a página e as fontes dizem. A data
 Várias que podem ser a edição: mostre título, data, status atual e link de cada uma, inclusive as possíveis duplicatas. Não escolha. Não responda sim.
 
 Edição achada com data, ou intervalo, anterior a hoje: antes de qualquer alteração, pergunte quais foram aproveitadas e quais foram perdidas, listando cada uma com título, data e status atual. Só depois da resposta, atualize o status de cada uma para o valor da lista que corresponde a aproveitada ou a perdida. Sem resposta, não altere o status. Um intervalo conta como anterior a hoje quando o último dia já passou.
+
+A agenda não espera essa resposta: edição achada, passada ou não, sem evento no Google Agenda ganha o evento por `definir-agenda` na mesma resposta, sem perguntar.
 
 Outra data do mesmo nome é outra edição. Antes de alterar uma edição existente, compare a data da página com a do pedido. Se o pedido se refere a outra data, não atualize a existente: trate como edição nova, e o cadastro dela segue `criar-oportunidade`. Sem data clara no pedido, peça a confirmação da data ou trate como edição nova. Não altere a existente no escuro.
 
@@ -191,7 +194,7 @@ A edição não existia. A sessão passou a se chamar Festival Rota Sul — ter�
 - O comunicado não traz o nome ou a data: pergunte só o que falta.
 - Quem encaminhou o comunicado não é a organização: não grave quem encaminhou como organizador.
 - O dia da semana da fonte não bate com a data: sinalize. Não grave.
-- A edição achada é anterior a hoje: pergunte quais foram aproveitadas e quais foram perdidas antes de mudar o status.
+- A edição achada é anterior a hoje: pergunte quais foram aproveitadas e quais foram perdidas antes de mudar o status. O evento da agenda não espera a resposta.
 - O pedido tem outra data que a da página, com o mesmo nome: é outra edição. Não atualize a existente.
 - A pessoa diz que duas edições parecidas são diferentes: oriente a relação Não confundir com, por `identificar-duplicata` e `mesclar-registro`.
 
