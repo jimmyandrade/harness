@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.7"
+  version: "0.16.8"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -44,7 +44,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Pagamento, taxa, comprovante, custo, investimento, boleto, Pix, fatura ou inscrição paga é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Se a lista de despesas e investimentos não estiver no workspace conectado, pare. Não use a lista de outro workspace. A relação com `definir-ativo-imobilizado` é rastrear o lançamento financeiro que originou a compra ou aquisição do ativo. A página do bem fica naquela habilidade. Não crie a página do ativo aqui.
+Pagamento, taxa, comprovante, custo, investimento, boleto, Pix, fatura ou inscrição paga é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Sem a lista de despesas e investimentos no workspace conectado, pare, sem usar a de outro workspace. A relação com `definir-ativo-imobilizado` é rastrear o lançamento financeiro que originou a compra ou aquisição do ativo. A página do bem e a separação entre ativo e estoque ficam naquela habilidade.
 
 ```mermaid
 flowchart LR
@@ -65,7 +65,7 @@ flowchart LR
   A -->|tipo incerto| C[Confirme no mapeamento ou no contexto antes de chamar]
 ```
 
-Preserve as URLs retornadas. Não transforme o UUID de uma fonte em URL de banco ou página. Um modelo é uma página: seu `parent.url` identifica a fonte, não a URL do banco. Leia o esquema da fonte antes de consultar ou gravar suas propriedades. Confira nele cada nome do mapeamento. Um nome que o esquema não mostra, como um título renomeado, não entra na consulta nem na gravação: ache a equivalente pelo tipo e pela descrição, como a única de tipo título, use o nome do esquema e avise a divergência para corrigir o mapeamento. Sem equivalente seguro, pergunte antes de gravar.
+Preserve as URLs retornadas, sem transformar o UUID de uma fonte em URL de banco ou página. Um modelo é uma página: seu `parent.url` identifica a fonte, não a URL do banco. Antes de consultar ou gravar, confira no esquema da fonte cada nome do mapeamento. Um nome que o esquema não mostra, como um título renomeado, não entra na consulta nem na gravação: ache a equivalente pelo tipo e pela descrição, como a única de tipo título, use o nome do esquema e avise a divergência para corrigir o mapeamento. Sem equivalente seguro, pergunte antes de gravar.
 
 Erro genérico de acesso descreve a chamada que falhou, não prova a causa nem a falta de acesso ao banco. Confira os argumentos e o tipo da entidade, e corrija a chamada só com evidência de incompatibilidade: não repita a mesma chamada, não alterne carregadores por tentativa e não contorne uma negativa real.
 
@@ -99,7 +99,7 @@ flowchart LR
 
 ### Passo 2
 
-Busque antes de criar, sem pedir autorização para a leitura. Compare recebedor e suas variações de nome, documento ou cobrança, valor, data e meio de pagamento. Um valor igual sozinho não confirma duplicata. Uma nota e um print da mesma transação são evidências de um lançamento, não duas despesas.
+Busque antes de criar e antes de oferecer o lançamento, sem pedir autorização para a leitura: o pagamento que a conversa mostrou pode já estar na lista. Achado, diga que já está, com o link, e não ofereça. Compare recebedor e suas variações de nome, documento ou cobrança, valor, data e meio de pagamento. Valor igual sozinho não confirma duplicata. Uma nota e um print da mesma transação são evidências de um lançamento, não duas despesas.
 
 ```mermaid
 flowchart LR
@@ -192,7 +192,7 @@ Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeir
 
 ### Passo 4
 
-Confira o registro salvo, os anexos na propriedade de comprovantes e os vínculos da empresa recebedora, do veículo e da viagem aplicáveis ao gasto. Só remova a pendência de anexo e atualize a conciliação depois de confirmar a gravação das evidências. Entregue a página do lançamento e as pendências, distinguindo o dado que falta de um cadastro ainda não encaminhado. Diga o que foi encontrado, criado ou complementado; não apresente transcrição como lançamento. A página do bem e a separação entre ativo e estoque ficam com `definir-ativo-imobilizado`.
+Confira o registro salvo, os anexos na propriedade de comprovantes e os vínculos da empresa recebedora, do veículo e da viagem aplicáveis ao gasto. Só remova a pendência de anexo e atualize a conciliação depois de confirmar a gravação das evidências. Entregue a página do lançamento e as pendências, distinguindo o dado que falta de um cadastro ainda não encaminhado. Diga o que foi achado, criado ou complementado.
 
 ## Problemas comuns
 
