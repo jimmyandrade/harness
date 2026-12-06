@@ -3,7 +3,7 @@ name: definir-rotina
 description: Cria, revisa e audita rotinas agendadas ou por evento, para rodarem só quando o resultado tem uso. Usada ao pedir, mudar ou auditar uma rotina, ou antes de pedir de novo um resultado que uma rotina já gerou, mesmo sem dizer rotina. Não serve para executar o trabalho da rotina, criar evento na agenda nem medir uma skill.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - acompanhar-fila-de-revisao
     - acompanhar-resposta-no-whatsapp
@@ -82,6 +82,8 @@ Com `perguntar`, ele manda só o aviso, sem chamar a ferramenta.
 A resposta que cria a rotina diz isso. Na próxima conversa com a pessoa, pause as rotinas cuja condição já chegou.
 Rotinas que usam a mesma sessão de navegador, como o WhatsApp Web, viram uma rotina só, que lê todos os itens na mesma execução. Duas execuções no mesmo horário abrem cada uma a própria aba e tomam a conexão uma da outra. No WhatsApp Web, a execução pede a leitura à dona, como `usar-whatsapp-web` manda.
 
+Um envio agendado num canal com sessão dona, como o WhatsApp Web, não sai da execução da rotina. O prompt manda a execução entregar à sessão dona, na hora marcada, o pedido com o destino e o texto inteiro, e a dona mostra o texto e envia só com o sim da pessoa na conversa dela. O sim dado na conversa que criou a rotina não vale para o envio, e a resposta que cria a rotina diz isso.
+
 ### Passo 5
 
 A auditoria é avulsa e procura oportunidades de economia.
@@ -128,6 +130,14 @@ Se você escrever no prompt que a execução agendada pause a si mesma sem dizer
 1. No prompt, siga `Pausar a própria rotina`, com o aviso numa linha quando a pausa falhar ou não for tentada.
 2. Diga à pessoa que ela pausa a rotina pelo nome.
 3. Na próxima conversa, pause as rotinas cuja condição já chegou.
+
+### Rotina que envia sozinha
+
+Se você escrever no prompt que a execução abra o WhatsApp Web e envie o texto aprovado, ela toma a conexão da sessão dona e envia sem o sim que `usar-whatsapp-web` exige.
+
+1. No prompt, a execução só entrega o pedido à sessão dona, com o destino e o texto inteiro.
+2. A dona mostra o texto à pessoa e envia com o sim dela.
+3. A resposta que cria a rotina diz que o sim acontece na conversa da dona, na hora do envio.
 
 ## Exemplos de entrada e saída
 
