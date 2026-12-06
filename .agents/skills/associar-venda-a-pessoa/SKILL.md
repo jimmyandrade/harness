@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - lancar-venda
     - definir-pessoa
@@ -88,6 +88,8 @@ Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no What
 
 Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `rascunhar-mensagem` com a data da venda e envie com o sim da pessoa, pelo contato do negócio que serve ao público dela, que pode ser a integração da loja com o WhatsApp. Ferramenta ou número usado que não consta nas stacks do projeto vira proposta de cadastro, sem travar o envio. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
 
+Procure antes a conversa da pessoa pelo número e pelo nome. Quem comprou no presencial e retirou a compra lá pode não ter conversa digital com o negócio: a busca vazia não é falha, é a etapa dela. A interação digital ainda não começou, e o agradecimento é o primeiro contato, que abre a conversa, com a apresentação que `rascunhar-mensagem` manda. Diga essa etapa e a evidência, como a compra no presencial e a falta de conversa, antes do rascunho. A cidade da pessoa vem da página dela ou da venda, e o texto cita só o lugar dela.
+
 O agradecimento e cada contato da régua só saem dentro da janela de contato da pessoa, como `definir-janela-de-contato` manda, conferida ao rascunhar e de novo na hora do envio. Sem janela na página, vale o `Horário de contato sem janela cadastrada`. Fora do horário, nada sai: o rascunho espera o próximo horário permitido, e o pedido de enviar já, feito de madrugada, não o substitui.
 
 A régua do `Playbook da régua de pós-compra` manda um contato depois da compra a cada prazo dela. Confira na página da pessoa e na conversa quais contatos já saíram e rascunhe o que venceu, do mais atrasado ao mais recente, inclusive de venda antiga. Diga à pessoa cada contato que não saiu, com a data em que venceu. A venda sem telefone e sem conversa não tem o que enviar: diga isso.
@@ -136,6 +138,14 @@ Se você vincular a pessoa e parar na etiqueta, o telefone que a venda coletou f
 1. Cadastre a cliente na loja virtual com o telefone e grave de onde o número veio.
 2. Rascunhe o agradecimento com a resposta pronta e envie com o sim da pessoa.
 3. Confira a régua de pós-compra e diga cada contato atrasado.
+
+### Agradecimento com a cidade do negócio
+
+Se você mandar o agradecimento pronto a quem comprou no presencial e mora noutra cidade, a frase de entrega cita a cidade do negócio, e a primeira mensagem da cliente promete o que não vale para ela.
+
+1. Procure a cidade na página da pessoa e na venda.
+2. Troque o lugar da frase pelo dela, ou tire a frase sem a cidade.
+3. Diga que a conversa não existe e que o agradecimento é o primeiro contato.
 
 ### Contato de pós-compra enviado de madrugada
 
