@@ -186,6 +186,7 @@ flowchart LR
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_artista["procurar-artista"]
+    procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
     procurar_inscricao["procurar-inscricao"]
@@ -624,6 +625,7 @@ flowchart LR
   definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
   definir_empresa --> mesclar_registro
+  definir_empresa --> procurar_cnpj
   definir_empresa --> rotular_item
   definir_estampa --> anexar_arquivo_no_notion
   definir_estampa --> definir_composicao_textil
@@ -768,10 +770,12 @@ flowchart LR
   definir_pagamento_da_inscricao --> rascunhar_mensagem
   definir_pagamento_da_inscricao --> usar_whatsapp_web
   definir_perfil_social --> analisar_perfil_social
+  definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
   definir_perfil_social --> identificar_duplicata
   definir_perfil_social --> mesclar_registro
+  definir_perfil_social --> procurar_cnpj
   definir_pessoa --> conversar_no_whatsapp
   definir_pessoa --> definir_cliente_da_loja
   definir_pessoa --> definir_empresa
@@ -1204,6 +1208,8 @@ flowchart LR
   procurar_antes_de_perguntar --> procurar_tarefa
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
+  procurar_cnpj --> definir_empresa
+  procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
   procurar_data_significativa --> escrever_data
   procurar_email --> analisar_regulamento_da_oportunidade

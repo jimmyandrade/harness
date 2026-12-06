@@ -5,13 +5,15 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - analisar-perfil-social
+    - definir-empresa
     - definir-grafia
     - definir-pessoa
     - identificar-duplicata
     - mesclar-registro
+    - procurar-cnpj
 ---
 
 # Definir perfil social
@@ -64,7 +66,9 @@ Ligue o perfil ao que ele representa. Um perfil que é a conta própria de uma f
 
 Cada perfil entra só no que representa, e uma mesma feira pode ter o perfil da empresa, o da feira e o da edição. Quando o organizador é uma pessoa física, o perfil dela entra só nos da pessoa, e a skill não cria uma empresa para isso. Sem certeza de qual deles é, ligue à página onde o perfil apareceu e diga na resposta qual ligação ficou em aberto.
 
-Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure a organizadora na bio, no link da bio, no regulamento e nos posts do perfil, verifique com `identificar-duplicata` se a pessoa e o perfil dela já existem e cadastre o que faltar: a pessoa com `definir-pessoa` e o perfil dela com esta habilidade, ligado à pessoa. A organização que já está na lista é usada, sem criar outra. O que a fonte não traz, como e-mail, localidade ou empresa, a resposta diz que ficou sem fonte, e a falta não adia o cadastro.
+Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure a organizadora na bio, no link da bio, no regulamento e nos posts do perfil, verifique com `identificar-duplicata` se a pessoa e o perfil dela já existem e cadastre o que faltar: a pessoa com `definir-pessoa` e o perfil dela com esta habilidade, ligado à pessoa. A organização que já está na lista é usada, sem criar outra. O que a fonte não traz, como e-mail ou localidade, a resposta diz que ficou sem fonte, e a falta não adia o cadastro.
+
+A empresa de quem organiza segue `definir-empresa`, que procura o CNPJ com `procurar-cnpj` antes de pedi-lo à pessoa.
 
 Perfil ligado a uma oportunidade, a um grupo de oportunidades, a quem organiza uma delas ou à empresa do local segue `analisar-perfil-social` na mesma resposta, sem perguntar. A análise decide se a oportunidade combina com a marca, e quem cadastra o perfil de uma feira quer essa resposta.
 
