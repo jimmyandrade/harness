@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -34,6 +34,9 @@ Antes de propor um script, decida pelo [Passo 3](#passo-3) se ele é preciso: co
 Script devolve informação, como JSON ou texto. Quem a mostra é o agente, num widget ou num artefato, também a de um trabalho longo em tempo real: o script escreve o estado e o agente o lê e o exibe. Não grave página HTML dentro de um script, nem faça o script servir uma página.
 Tabela que estoura o limite vai para `references/`, com a condição de leitura. "Leia o material se a API não retornar 200" serve.
 Um script acha o projeto pelo `HARNESS_ROOT` ou pela pasta de trabalho, e acha o core pela própria localização. Ele não lê um arquivo do core quando o projeto tem o seu.
+
+Script que roda na página do navegador é JavaScript puro, num arquivo `.js`, com `// @ts-check` no topo e os tipos em comentários JSDoc, sem compilar nem gerar arquivo. Ele instala na página um objeto global com uma função por operação e devolve JSON. Ele chama o site de dentro da página, sem ler nem enviar o cookie da sessão. O teste roda em Node, com um `fetch` ou uma página falsos, e o primeiro reproduz o caso que pediu o script.
+Quando o site muda um nome, um endereço ou um botão, o script guarda o caminho antigo como alternativa e acrescenta o novo, para funcionar nas duas versões.
 
 Os dados de uma skill ficam numa pasta com o nome dela. Numa ferramenta com sistema de arquivos e linha de comando, como o Claude Code ou o Cursor, crie a skill antes de mover os dados dela para o projeto: dado numa pasta que nenhuma skill lê não tem dono, e a regra dele se perde.
 

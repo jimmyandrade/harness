@@ -32,6 +32,7 @@ flowchart LR
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
@@ -299,8 +300,8 @@ flowchart LR
   acompanhar_veiculo --> lancar_despesa_pessoal
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
+  analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
-  analisar_perfil_social --> reconhecer_imagem
   analisar_regulamento_da_oportunidade --> acompanhar_edital
   analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
   analisar_regulamento_da_oportunidade --> anexar_arquivo_no_notion
@@ -356,6 +357,9 @@ flowchart LR
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
   cadastrar_foto_de_moda --> tratar_foto_de_moda
+  capturar_perfil_social --> analisar_perfil_social
+  capturar_perfil_social --> definir_perfil_social
+  capturar_perfil_social --> reconhecer_imagem
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   capturar_tela_de_passo_a_passo --> registrar_evidencia_visual
   classificar_estado_do_termo --> definir_vocabulario
@@ -557,6 +561,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_pessoa
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
+  definir_cliente_da_loja --> procurar_antes_de_perguntar
   definir_codigo_fiscal --> identificar_duplicata
   definir_composicao_textil --> acompanhar_producao_de_produto_fisico
   definir_composicao_textil --> definir_aplicacao_textil
@@ -733,6 +738,7 @@ flowchart LR
   definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
   definir_orcamento_de_fornecedor --> usar_whatsapp_web
   definir_pagamento_da_inscricao --> comentar_em_post
+  definir_pagamento_da_inscricao --> criar_enquete
   definir_pagamento_da_inscricao --> definir_agenda
   definir_pagamento_da_inscricao --> definir_inscricao
   definir_pagamento_da_inscricao --> definir_negociacao
@@ -1017,6 +1023,7 @@ flowchart LR
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
   lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
   lancar_despesa_da_empresa --> reconhecer_imagem
+  lancar_despesa_da_empresa --> registrar_aporte_ou_retirada
   lancar_despesa_pessoal --> anexar_arquivo_no_notion
   lancar_despesa_pessoal --> definir_obrigacao_financeira
   lancar_despesa_pessoal --> escrever_valor_monetario
@@ -1432,6 +1439,7 @@ flowchart LR
   usar_whatsapp_web --> conversar_no_whatsapp
   usar_whatsapp_web --> definir_negociacao
   usar_whatsapp_web --> definir_rotina
+  usar_whatsapp_web --> dividir_mensagem
   usar_whatsapp_web --> escrever_data
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video

@@ -3,7 +3,7 @@ name: criar-copia-de-trabalho
 description: Cria a cópia de trabalho do git, uma worktree ao lado do clone, a partir da branch base atualizada, com a branch nomeada e o que falta ligado ao clone. Usada antes de escrever código, uma habilidade ou uma revisão num repositório quando `Cópia de trabalho` pede worktree. Não serve para remover cópias, instalar dependência nem rodar teste.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -70,7 +70,9 @@ Com o `Passo 2` em "ler o PR de outra pessoa", crie a cópia a partir da cabeça
 Ligue cada um dos `Itens a ligar do clone` que existe no clone e falta na cópia.
 Ligue com link, não copie nem instale.
 Sem o hook de commit, o commit falha. Não use `--no-verify`.
-O link aparece como não rastreado no `git status`: ponha no índice só os arquivos da mudança, por caminho.
+O `.gitignore` com barra no fim, como `node_modules/`, ignora a pasta e não o link, que aparece como não rastreado no `git status`. Depois de ligar, grave o nome de cada item ligado, sem barra no fim, no `info/exclude` do repositório comum, uma vez só, para nenhum `add` amplo pôr o link no commit. O arquivo vale para todas as cópias do clone e não entra no commit. Confira que o link sumiu do `git status`.
+
+Ponha no índice só os arquivos da mudança, por caminho.
 Se o PR vai mudar as dependências, o link de `node_modules` serve a branch errada: diga isso e não instale sem pedido.
 
 ### Passo 6
@@ -133,11 +135,11 @@ Se você criar a cópia na pasta que o app gerencia, a limpeza do app pode remov
 
 ### Link de dependência no commit
 
-Se você adicionar tudo ao índice com um comando amplo, o link de `node_modules` entra no commit, porque o `.gitignore` ignora a pasta e não o link.
+Se você ligar `node_modules` sem gravá-lo no `info/exclude`, um `add` amplo põe o link no commit, porque o `.gitignore` ignora a pasta e não o link. O PR passa a mostrar um arquivo `node_modules` com o caminho do clone da pessoa.
 
-1. Tire o link do índice.
-2. Adicione só os arquivos da mudança, por caminho.
-3. Confira o índice antes de commitar.
+1. Grave cada item ligado no `info/exclude` do repositório comum, pelo `Passo 5`.
+2. Commit já feito: tire o link com `git rm --cached` num commit novo, sem apagar o link da pasta.
+3. Adicione só os arquivos da mudança, por caminho, e confira o índice antes de commitar.
 
 ## Exemplos de entrada e saída
 
@@ -168,7 +170,7 @@ Criei `harness-wt-<nome>` ao lado do clone, numa branch `fix/` a partir da `orig
 - O shell do chat volta para o clone a cada comando. O terminal da pessoa não: fica onde ela deixou.
 - `.husky/_` não é versionado: o instalador o cria. Numa cópia nova, o commit falha com `husky.sh` ausente até o link existir.
 - O link de `node_modules` faz a cópia usar as dependências do clone. Se a branch muda o `package.json` ou o lockfile, essas dependências não servem a mudança.
-- Um `.gitignore` com `node_modules/` ignora a pasta, não o link. O link aparece como `?? node_modules`, e um `add` amplo o põe no commit.
+- Um `.gitignore` com `node_modules/` ignora a pasta, não o link. A regra de só adicionar por caminho parece bastar, mas outra habilidade ou outra sessão pode usar um `add` amplo na mesma cópia: só o `info/exclude` segura o link.
 - A criação da branch por `worktree add` com `origin/<base>` rastreia a base, como o `switch -c`. Sem `--no-track`, o `push` vai para a base.
 - Uma versão de Node da mesma série basta para lint e formatação, mas o CI usa a exata.
 - A limpeza de `.claude/worktrees` é do app. A de uma cópia criada por esta habilidade é de `limpar-copias-de-trabalho`.
@@ -179,6 +181,7 @@ Criei `harness-wt-<nome>` ao lado do clone, numa branch `fix/` a partir da `orig
 - `git -C <clone> worktree list --porcelain`: cópias que já existem, no `Passo 2`.
 - `git -C <clone> worktree add --no-track -b <branch> <pasta> origin/<Branch base>`: cria a cópia no `Passo 4`.
 - `ln -s <clone>/<item> <pasta>/<item>`: liga um item no `Passo 5`, só se existir no clone e faltar na cópia.
+- `E=$(git -C <pasta> rev-parse --path-format=absolute --git-common-dir)/info/exclude; grep -qxF '<item>' "$E" || echo '<item>' >> "$E"`: grava o item ligado no `info/exclude`, no `Passo 5`.
 - `cat <pasta>/.nvmrc` e `source ~/.nvm/nvm.sh && nvm ls --no-colors`: versão pedida e versões instaladas, no `Passo 6`.
 - `git -C <pasta> branch --show-current`: confere a branch da cópia no `Passo 7`.
 

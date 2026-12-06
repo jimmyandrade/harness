@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.135.0](https://github.com/jimmyandrade/harness/compare/v1.134.0...v1.135.0) (2026-12-06)
+
+
+### Features
+
+* **analisar-perfil-social:** split the capture into capturar-perfil-social and analyze without reading the decision first ([#1829](https://github.com/jimmyandrade/harness/issues/1829)) ([56d538a](https://github.com/jimmyandrade/harness/commit/56d538ad1fdfc742af468afc9a2406cc55e3baec))
+
+
+### Bug Fixes
+
+* keep the linked node_modules out of the index of a working copy ([#1868](https://github.com/jimmyandrade/harness/issues/1868)) ([dd76dfc](https://github.com/jimmyandrade/harness/commit/dd76dfc65bc8ebd3ad48df49e9bb2ec48488cf72))
+
+## [1.134.0](https://github.com/jimmyandrade/harness/compare/v1.133.0...v1.134.0) (2026-12-06)
+
+
+### Features
+
+* **agents:** connect the legal advisory agent to the define-contract skill ([#1867](https://github.com/jimmyandrade/harness/issues/1867)) ([f0bca61](https://github.com/jimmyandrade/harness/commit/f0bca612394d9fcb02917f541b5a7293b1716dd5))
+* crop the garment and read albums with saved scripts when no solo photo exists ([#1864](https://github.com/jimmyandrade/harness/issues/1864)) ([05ddf2e](https://github.com/jimmyandrade/harness/commit/05ddf2e67ba6ec35f54fb5f160ea0d8bdee0dd81))
+* **definir-cliente-da-loja:** record interest in a product as its own row ([#1860](https://github.com/jimmyandrade/harness/issues/1860)) ([ebb76a4](https://github.com/jimmyandrade/harness/commit/ebb76a4e6de14123a5f030ba50ca88284679697c))
+* **definir-pagamento-da-inscricao:** confirm divergent Pix keys by poll and cite this edition's space ([#1833](https://github.com/jimmyandrade/harness/issues/1833)) ([8c6414e](https://github.com/jimmyandrade/harness/commit/8c6414e606859a3f217c04ad0e243caf629ee614))
+* **manter-contato-no-whatsapp:** mirror the person's tags as WhatsApp lists ([#1846](https://github.com/jimmyandrade/harness/issues/1846)) ([ec41c46](https://github.com/jimmyandrade/harness/commit/ec41c462d37d414e10342dc184d2244508691b56))
+* run browser steps from saved in-page scripts ([#1866](https://github.com/jimmyandrade/harness/issues/1866)) ([e2f3371](https://github.com/jimmyandrade/harness/commit/e2f33714a0fb047db96c0760db7815a0ae9dc537))
+* run the Mercado Pago catalog operations from a saved in-page script ([#1865](https://github.com/jimmyandrade/harness/issues/1865)) ([3b5b24f](https://github.com/jimmyandrade/harness/commit/3b5b24f9d93dcc1b750182d1cfdbc240c9338246))
+
+
+### Bug Fixes
+
+* **criar-ponto-de-contato:** number touchpoints by start date and time ([#1840](https://github.com/jimmyandrade/harness/issues/1840)) ([a07d8be](https://github.com/jimmyandrade/harness/commit/a07d8be9e26c1a8a06dc010220828daaa175fe5c))
+* **definir-cliente-da-loja:** read interest fields from the mapping and write the title suggestion ([#1861](https://github.com/jimmyandrade/harness/issues/1861)) ([712067f](https://github.com/jimmyandrade/harness/commit/712067f91a8b98c9c66e7d4c5f0b165f6c7e8742))
+* **definir-perfil-social:** register the organizer of a fair without asking ([#1823](https://github.com/jimmyandrade/harness/issues/1823)) ([2312bbb](https://github.com/jimmyandrade/harness/commit/2312bbb93a68fbb18ded40cf78c202a01a7ea196))
+* keep size availability out of the product description ([#1859](https://github.com/jimmyandrade/harness/issues/1859)) ([dbec2af](https://github.com/jimmyandrade/harness/commit/dbec2afc2af71ca3ded4f77dc6ff24506ec4f2ca))
+* **lancar-despesa-da-empresa:** read the paying account from the receipt origin and route direct payments by a person ([#1852](https://github.com/jimmyandrade/harness/issues/1852)) ([40d29f8](https://github.com/jimmyandrade/harness/commit/40d29f8539e70d0ec3d77eaf90f832ed56013aae))
+* **manter-contato-no-whatsapp:** save the contact with the full name the person gave ([#1842](https://github.com/jimmyandrade/harness/issues/1842)) ([4b6839e](https://github.com/jimmyandrade/harness/commit/4b6839e29a7424c53d792b7a98e6b592de193570))
+* **responder-a-pessoa:** drop pending items that expired and say how they expired ([#1854](https://github.com/jimmyandrade/harness/issues/1854)) ([8279b65](https://github.com/jimmyandrade/harness/commit/8279b6539758480afc4a083ab735785ac87add05))
+* **retomar-rascunho-pendente:** show the full draft text on any action and in any record ([#1853](https://github.com/jimmyandrade/harness/issues/1853)) ([cc110c3](https://github.com/jimmyandrade/harness/commit/cc110c37fbbcf189eb3bb4151fe00e9d9f8c5452))
+* **usar-whatsapp-web:** split a ready-made text before sending it ([#1843](https://github.com/jimmyandrade/harness/issues/1843)) ([a7d786c](https://github.com/jimmyandrade/harness/commit/a7d786c6bc5d10457c0acc843b94ab4aec3dfee2))
+
 ## [1.133.0](https://github.com/jimmyandrade/harness/compare/v1.132.1...v1.133.0) (2026-12-04)
 
 
