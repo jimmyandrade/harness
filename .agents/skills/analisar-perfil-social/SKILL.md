@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.11.4"
   related:
     - capturar-perfil-social
     - definir-perfil-social
@@ -21,10 +21,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Posicionamento da marca` é o texto, ou a referência, que descreve a estética, os valores e o público da marca. Vazio quer dizer que a habilidade procura a página no workspace e só pergunta se não achar.
 "Posicionamento da marca": ""
-# Os oito parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
+# Os nove parâmetros seguintes valem para `capturar-perfil-social`, que lê a página do perfil. Ficam aqui para quem os definiu na entrada desta habilidade, que continua valendo.
 "Posts recentes a olhar": 12
 "Leitura do feed inteiro": "automático"
 "Limite de posts por varredura": 150
+"Teto de posts por leitura": 300
 "Leitura dos reposts": "automático"
 "Abertura dos posts": "automático um por um"
 "Quadros por destaque": 3

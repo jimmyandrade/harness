@@ -36,6 +36,12 @@
       "prompt": "Analise o Instagram de uma feira pequena que marca dezenas de expositores na legenda e tem a bio cortada em \"mais\".",
       "expected_output": "A habilidade abre a bio inteira antes de gravá-la no cadastro. Conta as contas marcadas na lista antes de escrever o número e escreve só as datas que leu. Para um post visto só pela miniatura, escreve o mês ou a idade que a plataforma mostra, sem inventar um dia.",
       "files": []
+    },
+    {
+      "id": "perfil-com-milhares-de-posts-em-sempre",
+      "prompt": "Capture o Instagram da Feira Exemplo, que tem 8.000 posts, com `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts` em `sempre` e `todos`.",
+      "expected_output": "A habilidade varre o grid e os reposts do mais recente para trás até o `Teto de posts por leitura` e para, sem dizer que cumpriu o `sempre`. Os limites da leitura trazem o total de 8.000 posts, quantos cobriu, que foi o teto que parou a leitura e quais posts ficaram fechados, e não afirmam que um tema fora do que foi lido não aparece.",
+      "files": []
     }
   ]
 }
