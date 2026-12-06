@@ -1708,6 +1708,7 @@ How these skills relate is in `README.md`, in this folder.
   - Sends a question about a missing term or its variations to procurar-variacao-de-termo
   - Leaves writing brand text to redigir-com-tom-de-voz, and does not invent a term
   - Stores a labeled before-and-after pair as two terms in one batch: the before phrase is forbidden and points at the after phrase, which is allowed
+  - Shows every field it wrote itself, such as the description, the substitution, and the alternatives, exactly as it will be stored, in a code block, before it asks for the person's yes
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing or approving brand text, classifying a phrase, and inventing a term
