@@ -26,8 +26,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de atendimentos": ""
 # `Fontes de referência da análise` é a lista do que serve de critério, cada item com o tipo e o local da fonte. Os tipos são `práticas de venda`, `roteiro de abordagem`, `política`, `tom de voz`, `cadastro de produtos` e `recurso de aprendizado`. Vazio: a habilidade para e pede a lista.
 "Fontes de referência da análise": []
-# `Tempo de resposta aceitável` é o tempo máximo que quem atendeu leva para responder uma pergunta da pessoa cliente. Vazio: a habilidade mede e registra o tempo, sem dar nota por ele.
-"Tempo de resposta aceitável": ""
+# `Tempo de resposta aceitável` é o tempo máximo de resposta de cada canal, como `{"mensagem": "4 horas"}`. Canal sem valor, como o atendimento falado: a habilidade mede e registra o tempo, sem dar nota por ele.
+"Tempo de resposta aceitável": {}
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -44,6 +44,7 @@ Registre onde o briefing e a transcrição divergem.
 ### Passo 2
 
 Leia cada fonte de `Fontes de referência da análise`. Sem a lista, pare e peça: não avalie contra um critério inventado.
+Leia a transcrição da fonte quando ela existir, e não só o resumo da página: o resumo automático pode trazer o que a fala não disse. Quando os dois divergem, vale a transcrição, e a análise diz isso.
 Anote o estado de cada fonte, como rascunho ou verificação vencida. Uma fonte nesse estado vale como prática declarada, e a análise diz isso.
 Quando duas fontes divergem sobre o mesmo ponto, mostre as duas e não escolha uma.
 Leia o cadastro de produtos, quando listado, para conferir preço, tamanho e disponibilidade que a conversa citou.
@@ -61,7 +62,7 @@ Avalie cada critério abaixo contra as fontes. Cite o trecho curto da transcriç
 - o fechamento, o pedido de contato e o retorno combinado.
 
 Quando nenhuma fonte cobre um critério, a leitura é `sem fonte`. Quando a conversa não mostra o ponto, a leitura é `a conversa não mostra`. Não invente a regra nem a fala.
-Dê nota pelo tempo de resposta só com `Tempo de resposta aceitável`. Sem ele, registre o tempo medido.
+Dê nota pelo tempo de resposta só quando o canal do atendimento tem valor em `Tempo de resposta aceitável`. Sem ele, registre o tempo medido.
 
 ### Passo 4
 
@@ -104,11 +105,18 @@ Se você tratar uma página em rascunho ou com verificação vencida como polít
 
 ### Nota pelo tempo sem meta
 
-Se você der nota pelo tempo de resposta sem o projeto definir o limite, a nota usa um número de palestra.
+Se você der nota pelo tempo de resposta sem o projeto definir o limite do canal, a nota usa um número de palestra ou o de outro canal.
 
 1. Meça o tempo pelas pausas da transcrição.
 2. Registre o tempo medido.
-3. Dê nota só com `Tempo de resposta aceitável`.
+3. Dê nota só com o valor do canal em `Tempo de resposta aceitável`.
+
+### Resumo da fonte no lugar da transcrição
+
+Se você usar só o resumo automático de uma aula ou reunião como critério, a análise cobra uma regra que ninguém disse.
+
+1. Leia a transcrição da fonte quando ela existir.
+2. Quando o resumo e a transcrição divergem, use a transcrição e diga a divergência.
 
 ## Exemplos de entrada e saída
 
@@ -131,6 +139,7 @@ Li a transcrição bruta inteira e o briefing, e registrei que o briefing omitia
 - O briefing parece bastar por ser mais curto. Ele é um resumo, e a transcrição bruta é a fonte.
 - Uma fonte de aula ou palestra parece regra da marca. Ela é referência, e só a política da marca manda.
 - O critério que uma fonte traz para outro tipo de venda, como a venda B2B, parece servir sem ajuste. Use como orientação e diga isso.
+- O resumo automático de uma fonte parece fiel. Ele pode atribuir à marca o que o palestrante disse de outro negócio, e a transcrição desfaz isso.
 - A leitura `sem fonte` parece falha da análise. Ela mostra onde a marca ainda não escreveu a regra.
 
 ## Scripts disponíveis

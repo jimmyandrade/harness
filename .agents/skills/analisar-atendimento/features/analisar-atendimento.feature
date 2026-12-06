@@ -37,6 +37,11 @@ Funcionalidade: Analisar atendimento
       Quando a habilidade avalia
       Então ela mostra as duas e não escolhe uma sozinha
 
+    Exemplo: Resumo e transcrição da fonte divergem
+      Dado que o resumo automático de uma fonte diz o que a transcrição dela não diz
+      Quando a habilidade usa a fonte como critério
+      Então ela usa a transcrição e diz a divergência na análise
+
     Exemplo: Fonte em rascunho
       Dado que uma fonte está em rascunho ou com verificação vencida
       Quando a habilidade a usa como critério
@@ -57,7 +62,7 @@ Funcionalidade: Analisar atendimento
     Exemplo: Tempo de resposta
       Dado que a conversa tem pausas entre a pergunta da pessoa cliente e a resposta de quem atendeu
       Quando a habilidade mede o tempo de resposta
-      Então ela registra o tempo medido e só dá nota quando o projeto define o tempo aceitável
+      Então ela registra o tempo medido e só dá nota quando o projeto define o tempo aceitável do canal do atendimento
 
   Regra: a análise entrega orientações para o próximo atendimento
 
