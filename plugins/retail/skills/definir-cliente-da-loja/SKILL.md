@@ -1,10 +1,10 @@
 ---
 name: definir-cliente-da-loja
-description: Use essa habilidade sempre que for achar, criar ou atualizar o cliente de uma pessoa na loja do projeto, física ou virtual, inclusive de quem só demonstrou interesse num produto, como um lead, e ainda não comprou, ou quando chegar o link de um cliente da loja, mesmo sem dizer cliente. NÃO use para cadastrar a pessoa na lista, venda, pedido, produto, tarefa de retorno nem consentimento de marketing.
+description: Use essa habilidade sempre que for achar, criar ou atualizar o cliente de uma pessoa na loja do projeto, física ou virtual, inclusive de quem só demonstrou interesse num produto, como um lead, e ainda não comprou, ou quando chegar o link de um cliente da loja, mesmo sem dizer cliente. NÃO use para cadastrar a pessoa na lista, venda, pedido, produto, tarefa de retorno nem consentimento de marketing que a pessoa não pediu.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -47,7 +47,9 @@ Quem demonstrou interesse e ainda não comprou entra com o `Tipo de público de 
 
 ### Passo 3
 
-Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente no canal, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
+Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente no canal, crie com o nome, o telefone, o e-mail e o idioma. O consentimento de marketing por e-mail só entra quando a pessoa pediu para receber a newsletter, com a data do pedido; sem o pedido, o cliente nasce sem consentimento. Cliente que já existe e pede a newsletter é atualizado com o consentimento, sem ser recriado.
+Sem e-mail, o pedido de newsletter não grava consentimento: peça o e-mail a quem usa a habilidade e diga na resposta que o pedido ficou pendente.
+Canal que a pessoa disse não querer, como o WhatsApp, não recebe consentimento de marketing: grave a recusa em comentário datado na página dela.
 
 O canal que exige um dado que falta, como o e-mail que a API do meio de pagamento pede, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8: confira o número com a pessoa ou na conversa antes de gravar.
@@ -108,6 +110,14 @@ Se você cadastrar o cliente só na loja virtual, a pessoa fica fora do meio de 
 2. Procure e crie o cliente em cada canal da lista.
 3. O canal que pede um dado que falta vira pendência na resposta e comentário datado na página da pessoa.
 
+### Newsletter pedida e não gravada
+
+Se você criar o cliente sem consentimento porque a regra é nunca consentir, a pessoa que pediu a newsletter não a recebe e acha que foi ignorada.
+
+1. Confira se ela pediu para receber a newsletter e se tem e-mail.
+2. Pediu e tem e-mail: grave o consentimento por e-mail com a data do pedido.
+3. Pediu e não tem e-mail: deixe pendente e peça o e-mail.
+
 ### Interesse só no comentário
 
 Se você registrar o interesse num produto só em comentário, a lista de quem espera o produto fica vazia, e ninguém é avisado quando ele fica pronto.
@@ -136,6 +146,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 - A pessoa não deixou telefone nem e-mail: não crie o cliente em nenhum canal. Registre o interesse no banco e em comentário, e diga o que falta.
 - A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
+- A pessoa pediu a newsletter e recusou o WhatsApp: grave só o consentimento por e-mail e registre a recusa do WhatsApp em comentário.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
 - Um canal exige o e-mail e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
 - O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal da lista, e resolva a pendência que o dado destrava.
