@@ -35,6 +35,7 @@ flowchart LR
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
     comentar_em_post["comentar-em-post"]
+    comparar_mensagem_enviada["comparar-mensagem-enviada"]
     completar_despesa_de_compra["completar-despesa-de-compra"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conciliar_recebimento["conciliar-recebimento"]
@@ -339,6 +340,9 @@ flowchart LR
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post
   comentar_em_post --> redigir_com_tom_de_voz
+  comparar_mensagem_enviada --> definir_vocabulario
+  comparar_mensagem_enviada --> enviar_mensagem_no_slack
+  comparar_mensagem_enviada --> redigir_com_tom_de_voz
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
@@ -822,6 +826,7 @@ flowchart LR
   enviar_email --> procurar_email
   enviar_email --> redigir_com_tom_de_voz
   enviar_email --> rotular_item
+  enviar_mensagem_no_slack --> comparar_mensagem_enviada
   enviar_mensagem_no_slack --> definir_agenda
   enviar_mensagem_no_slack --> definir_pessoa
   enviar_mensagem_no_slack --> definir_vocabulario
@@ -1181,6 +1186,7 @@ flowchart LR
   publicar_revisao_de_codigo --> priorizar_itens
   rascunhar_mensagem --> acompanhar_resposta_no_whatsapp
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
+  rascunhar_mensagem --> consultar_responsavel_pela_oportunidade
   rascunhar_mensagem --> conversar_no_whatsapp
   rascunhar_mensagem --> definir_janela_de_contato
   rascunhar_mensagem --> definir_negociacao
