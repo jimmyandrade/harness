@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - lancar-venda
     - definir-pessoa
@@ -14,6 +14,7 @@ metadata:
     - rotular-item
     - evoluir-habilidade
     - procurar-antes-de-perguntar
+    - definir-janela-de-contato
 ---
 
 # Associar venda a pessoa
@@ -31,6 +32,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Playbook da régua de pós-compra": ""
 # `Contatos do negócio com clientes` diz por quais ferramentas e números o negócio fala com clientes, por público quando há mais de um, como o WhatsApp Business no celular, o WhatsApp Web no número do negócio, o Meta Business Suite e a integração da loja com o WhatsApp. Cada ferramenta consta nas stacks do projeto. Vazio, procure nas stacks antes de perguntar.
 "Contatos do negócio com clientes": ""
+# `Horário de contato sem janela cadastrada` é o horário em que o negócio pode mandar o agradecimento e a régua a uma pessoa cliente sem janela de contato na página, como `08:00 a 20:00`. Vazio, procure antes de perguntar.
+"Horário de contato sem janela cadastrada": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -83,6 +86,8 @@ Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no What
 
 Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `rascunhar-mensagem` com a data da venda e envie com o sim da pessoa, pelo contato do negócio que serve ao público dela, que pode ser a integração da loja com o WhatsApp. Ferramenta ou número usado que não consta nas stacks do projeto vira proposta de cadastro, sem travar o envio. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
 
+O agradecimento e cada contato da régua só saem dentro da janela de contato da pessoa, como `definir-janela-de-contato` manda, conferida ao rascunhar e de novo na hora do envio. Sem janela na página, vale o `Horário de contato sem janela cadastrada`. Fora do horário, nada sai: o rascunho espera o próximo horário permitido, e o pedido de enviar já, feito de madrugada, não o substitui.
+
 A régua do `Playbook da régua de pós-compra` manda um contato depois da compra a cada prazo dela. Confira na página da pessoa e na conversa quais contatos já saíram e rascunhe o que venceu, do mais atrasado ao mais recente, inclusive de venda antiga. Diga à pessoa cada contato que não saiu, com a data em que venceu. A venda sem telefone e sem conversa não tem o que enviar: diga isso.
 
 ### Passo 6
@@ -130,6 +135,14 @@ Se você vincular a pessoa e parar na etiqueta, o telefone que a venda coletou f
 2. Rascunhe o agradecimento com a resposta pronta e envie com o sim da pessoa.
 3. Confira a régua de pós-compra e diga cada contato atrasado.
 
+### Contato de pós-compra enviado de madrugada
+
+Se você enviar o agradecimento ou um contato da régua porque a pessoa pediu para mandar, sem conferir o horário, a cliente recebe a mensagem de madrugada.
+
+1. Confira a janela da pessoa, ou o `Horário de contato sem janela cadastrada`, ao rascunhar e na hora do envio.
+2. Fora do horário, deixe o rascunho esperando e diga o próximo horário permitido.
+3. Envie nesse horário, com o sim da pessoa, pelo contato do negócio.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -150,6 +163,7 @@ Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na págin
 
 - A busca acha uma página só, e o nome completo não bate: não vincule. Leia o pagador e pergunte.
 - Cliente, unidade ou conjunto ausente: pare e pergunte. A cliente se cadastra por `definir-pessoa`, e o conjunto e a unidade não se criam aqui.
+- Pedido de enviar o agradecimento ou a régua fora do horário de contato: o rascunho espera o próximo horário permitido. O pedido não muda a janela.
 - Telefone coletado, mesmo sem conversa no WhatsApp: é da pessoa. Cadastre na loja virtual, grave a origem e rascunhe o agradecimento e os contatos vencidos da régua.
 - Venda anônima: a relação com a pessoa fica vazia. Não crie pessoa nem registro genérico para ela.
 - Pessoa jurídica, envio, pedido de nota, prazo, encomenda, sinal ou consignação: identifique a pessoa. Não deixe a venda anônima.
@@ -160,6 +174,7 @@ Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na págin
 
 - O WhatsApp usado para achar a cliente parece o canal da venda. Ele só identifica a pessoa. O ponto de contato vem da pessoa, perguntado antes de criar, e `lancar-venda` o grava.
 - Nome de cliente que parece completo pode ser só o primeiro nome com a cidade errada. A página achada só vale com o nome completo ou outro dado dito.
+- O pedido de mandar já parece valer a qualquer hora. O agradecimento e a régua seguem o horário de contato, e de madrugada o rascunho espera.
 - Venda anônima parece venda sem dado nenhum. Data real, valor, meio de pagamento, ponto de contato e unidades continuam obrigatórios.
 
 ## Scripts disponíveis
