@@ -3,7 +3,7 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - anexar-arquivo-no-whatsapp
     - conversar-no-whatsapp
@@ -44,6 +44,7 @@ Antes de contatar, veja se já houve conversa com ela, seguindo `conversar-no-wh
 
 A primeira mensagem explica o que é o item e para que a pessoa o usa, com o link do anúncio ou da compra quando houver. Uma empresa que não conhece o item não consegue dizer se atende: explique antes de pedir indicação.
 A mensagem já traz o que a empresa vai perguntar: o material, o formato, a medida, a quantidade e o prazo. Antes de enviar, confira nos registros o que já se sabe e pergunte à pessoa só o que falta, como a quantidade, para a empresa não abrir uma segunda rodada de perguntas.
+A mensagem leva como exigência só o que a especificação marca como firme. A cor, o acabamento ou a arte que a pessoa só preferiu entre opções, ou que dependem de uma arte que ela ainda vai mandar, passam antes pela pessoa: pergunte se entram na mensagem e como.
 
 Toda mensagem de cotação traz o CNPJ e o e-mail de quem compra, no fim, para a empresa emitir o orçamento sem perguntar. Leia os dois na página da `Empresa de quem compra`, na lista de empresas do mapeamento de dados do projeto, e nunca os peça à pessoa.
 Só quando a página não tem um dos dois, diga qual falta e peça só esse, depois de procurar no site, no perfil e nas notas fiscais dela.
@@ -118,6 +119,14 @@ Se você usar o mínimo de uma empresa como a quantidade a orçar, a pessoa comp
 
 1. Calcule a quantidade pelas unidades das peças, como o Passo 3 manda.
 2. Pergunte o mínimo a cada empresa e diga o excesso que sobraria.
+
+### Preferência de uma opção levada como exigência
+
+Se você escrever na mensagem a cor ou o acabamento que a pessoa só preferiu entre as opções de uma pesquisa, como "o preto é menos pior", a empresa entende que não há outra cor, e a pessoa trava com uma arte que ainda vai mandar.
+
+1. Leve como exigência só o que a especificação marca como firme.
+2. Antes de redigir, pergunte à pessoa se a cor, o acabamento e a arte entram na mensagem, e leia o que a especificação diz de arte e conteúdo.
+3. O que depende de uma arte que a pessoa ainda vai mandar fica fora como exigência: diga que a arte vem depois e pergunte à empresa qual material aceita estampa.
 
 ## Exemplos de entrada e saída
 
