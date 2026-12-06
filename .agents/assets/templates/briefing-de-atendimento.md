@@ -9,7 +9,7 @@ metadata:
 
 Use este modelo para resumir um atendimento falado, como uma conversa de venda num ponto de contato presencial, depois de transcrito. A habilidade `registrar-atendimento` lê este modelo ao escrever o briefing, e a `analisar-atendimento` o lê junto com a transcrição bruta, que continua guardada inteira.
 
-O briefing é um resumo e não substitui a transcrição. Cada campo traz só o que a conversa mostra, e o que ela não mostra fica como não esclarecido, sem dedução. Quem atendeu é uma pessoa do time e nunca a pessoa cliente, mesmo que a transcrição troque as falas.
+O briefing é um resumo e não substitui a transcrição. Cada campo traz só o que a conversa mostra, e o que ela não mostra fica em aberto, sem dedução. Quem atendeu é uma pessoa do time e nunca a pessoa cliente, mesmo que a transcrição troque as falas.
 
 ## Formato
 
@@ -49,7 +49,7 @@ O briefing é um resumo e não substitui a transcrição. Cada campo traz só o 
 
 - <termo como a transcrição escreveu> → <termo certo>
 
-## Pontos não esclarecidos
+## Pontos em aberto
 
 - <o que a conversa não mostra e faria diferença saber>
 
