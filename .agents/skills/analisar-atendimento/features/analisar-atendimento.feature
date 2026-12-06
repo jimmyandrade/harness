@@ -69,7 +69,7 @@ Funcionalidade: Analisar atendimento
     Exemplo: Orientações
       Dado que a análise terminou
       Quando a habilidade escreve o resultado no modelo de análise
-      Então ela entrega poucas orientações concretas, no tom de voz da marca, para o próximo atendimento
+      Então ela entrega todas as orientações concretas, no tom de voz da marca, agrupadas por prioridade em Deve ter, Deveria ter, Poderia ter e Não terá agora
 
   Regra: a habilidade só analisa
 

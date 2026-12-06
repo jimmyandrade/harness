@@ -304,6 +304,7 @@ flowchart LR
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
   analisar_atendimento --> consultar_vocabulario
+  analisar_atendimento --> priorizar_itens
   analisar_atendimento --> procurar_antes_de_perguntar
   analisar_atendimento --> redigir_com_tom_de_voz
   analisar_atendimento --> registrar_atendimento

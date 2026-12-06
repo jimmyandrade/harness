@@ -4,9 +4,10 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - consultar-vocabulario
+    - priorizar-itens
     - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - registrar-atendimento
@@ -67,7 +68,7 @@ Dê nota pelo tempo de resposta só quando o canal do atendimento tem valor em `
 ### Passo 4
 
 Escreva a análise no modelo de saída `analise-de-atendimento`. Leia o modelo de saída `analise-de-atendimento` quando for gerar a saída.
-Entregue poucas orientações para o próximo atendimento, as que mais pesam no resultado. Escreva-as pela `redigir-com-tom-de-voz`, com os termos conferidos por `consultar-vocabulario`.
+Entregue todas as orientações para o próximo atendimento, sem cortar nenhuma. Classifique-as com `priorizar-itens`, em Deve ter, Deveria ter, Poderia ter e Não terá agora, pelo impacto no resultado da venda. Escreva-as pela `redigir-com-tom-de-voz`, com os termos conferidos por `consultar-vocabulario`.
 Grave a análise no corpo da linha, abaixo do briefing. Uma reanálise vira uma seção nova com a data, sem apagar a anterior.
 
 ### Passo 5
@@ -124,7 +125,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### analise o atendimento da feira de ontem e diga o que fazer no próximo
 
-Li a transcrição bruta inteira e o briefing, e registrei que o briefing omitia uma pergunta sobre o tamanho. Avaliei os sete critérios contra as fontes do projeto, citando o trecho e a fonte de cada um. O pedido de contato ficou como `sem fonte`, e o tempo de resposta foi só medido. Entreguei três orientações para o próximo atendimento, no tom da marca, na seção nova da linha.
+Li a transcrição bruta inteira e o briefing, e registrei que o briefing omitia uma pergunta sobre o tamanho. Avaliei os sete critérios contra as fontes do projeto, citando o trecho e a fonte de cada um. O pedido de contato ficou como `sem fonte`, e o tempo de resposta foi só medido. Entreguei as orientações para o próximo atendimento, agrupadas em Deve ter, Deveria ter e Poderia ter, no tom da marca, na seção nova da linha.
 
 ## Casos-limite
 
