@@ -1,17 +1,19 @@
 ---
 name: procurar-resposta-pronta
-description: Use essa habilidade sempre que chegar uma mensagem de cliente, lead ou parceria por DM, WhatsApp ou Messenger e for hora de responder ou fechar o loop, para achar a resposta pronta que a atende e cadastrar a que falta, mesmo sem dizer resposta pronta. NÃO use para enviar a mensagem, registrar o feedback nem escrever texto de venda ou legenda.
+description: Use essa habilidade sempre que chegar uma mensagem de cliente, lead ou parceria por DM, WhatsApp ou Messenger e for hora de responder ou fechar o loop, para achar a resposta pronta que a atende, cadastrar a que falta e corrigir uma resposta pronta em todos os lugares onde ela fica, mesmo sem dizer resposta pronta. NÃO use para enviar a mensagem, registrar o feedback nem escrever texto de venda ou legenda.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - conversar-no-whatsapp
     - evoluir-habilidade
     - identificar-duplicata
     - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
+    - revisar-respostas-salvas
+    - usar-whatsapp-web
 ---
 
 # Procurar resposta pronta
@@ -56,6 +58,13 @@ Confira se os dois bancos concordam: cópia sem resposta salva, resposta salva s
 Entregue o texto pronto, com os campos como o nome da pessoa ou o evento preenchidos pelo que a conversa e o cadastro dizem. O que não souber, pergunte, sem inventar.
 Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
 
+### Passo 7
+
+A correção de uma resposta pronta, pedida pela pessoa ou vinda de uma revisão do vocabulário, vale em todos os lugares onde o texto fica, no mesmo pedido. Corrija a cópia no banco de copywriting, nos dois campos de texto que ela tiver, e registre a correção como a instrução do projeto manda.
+Depois, procure o mesmo texto em cada lugar: a resposta salva de cada canal no banco, a lista de respostas rápidas de cada canal, como o WhatsApp Business e a caixa de entrada da Página, e o rascunho ou o envio agendado que ainda leva o texto antigo. Leia cada lista como `revisar-respostas-salvas` manda, na ordem do menor custo.
+O pedido de correção é o sim para trocar o texto nas listas dos canais, e só nelas: não cria resposta nova num canal que não a tinha e não envia nada. O WhatsApp Web passa pela sessão dona, como `usar-whatsapp-web` manda.
+A resposta lista cada lugar com o estado: corrigido, já certo, sem essa resposta ou não conferido, com o motivo e o link ou o atalho.
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -88,6 +97,14 @@ Se você cadastrar sem `identificar-duplicata`, o banco ganha uma segunda cópia
 1. Procure por propósito, nome e gatilho nas duas listas.
 2. Use a existente.
 
+### Correção só no banco
+
+Se você corrigir a cópia no banco e parar, o atalho do canal continua mandando o texto antigo, e o termo que a pessoa proibiu volta na próxima conversa.
+
+1. Corrija a cópia no banco.
+2. Procure o texto em cada canal e em cada envio agendado.
+3. Diga o estado de cada lugar, inclusive o que ficou sem conferir.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -100,16 +117,22 @@ Achei a cópia de como comprar no banco, e a resposta salva dela para o Instagra
 
 Redigi a resposta pelo tom de voz, conferi duplicata, cadastrei a cópia como sugestão da IA e a resposta salva no primeiro estado, e devolvi os links e o texto para a pessoa aprovar.
 
+### corrija a resposta pronta de agradecimento
+
+Corrigi os dois campos de texto da cópia, conferi as respostas salvas do banco, pedi à sessão dona do WhatsApp Web a troca do atalho e li as respostas salvas da Página. A resposta listou cada lugar com o estado e o envio agendado que ainda levava o texto antigo.
+
 ## Casos-limite
 
 - A cópia existe só para outro canal: crie a resposta salva para o canal da mensagem, ligada à mesma cópia.
 - A mensagem mistura dois assuntos: procure uma cópia para cada um, ou redija um texto por assunto.
 - A cópia traz um fato que mudou, como data ou preço: não envie o texto sem a pessoa confirmar.
 - Duas cópias atendem igualmente: mostre as duas e deixe a pessoa escolher.
+- O canal não tem a resposta que foi corrigida: diga isso e não crie uma sem pedido.
 
 ## Pegadinhas
 
 - A resposta salva parece o texto da resposta, mas o texto está na cópia: a resposta salva só liga a cópia ao canal e ao gatilho.
+- A resposta salva do banco segue a cópia sozinha, e isso parece corrigir o canal. A lista de respostas rápidas do canal guarda uma cópia do texto, que só muda quando alguém a edita lá.
 - O gatilho parece livre para inventar. Ele segue a regra de formato que o banco descreve na propriedade.
 
 ## Scripts disponíveis
