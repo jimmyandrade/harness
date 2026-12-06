@@ -1219,6 +1219,8 @@ flowchart LR
   procurar_resposta_pronta --> identificar_duplicata
   procurar_resposta_pronta --> procurar_antes_de_perguntar
   procurar_resposta_pronta --> redigir_com_tom_de_voz
+  procurar_resposta_pronta --> revisar_respostas_salvas
+  procurar_resposta_pronta --> usar_whatsapp_web
   procurar_tarefa --> procurar_inscricao
   procurar_variacao_de_termo --> definir_vocabulario
   procurar_venda --> definir_grafia
