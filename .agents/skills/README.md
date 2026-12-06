@@ -556,6 +556,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_pessoa
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
+  definir_cliente_da_loja --> procurar_antes_de_perguntar
   definir_codigo_fiscal --> identificar_duplicata
   definir_composicao_textil --> acompanhar_producao_de_produto_fisico
   definir_composicao_textil --> definir_aplicacao_textil
@@ -732,6 +733,7 @@ flowchart LR
   definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
   definir_orcamento_de_fornecedor --> usar_whatsapp_web
   definir_pagamento_da_inscricao --> comentar_em_post
+  definir_pagamento_da_inscricao --> criar_enquete
   definir_pagamento_da_inscricao --> definir_agenda
   definir_pagamento_da_inscricao --> definir_inscricao
   definir_pagamento_da_inscricao --> definir_negociacao
@@ -1030,6 +1032,7 @@ flowchart LR
   lancar_venda --> lancar_despesa_da_empresa
   lancar_venda --> procurar_antes_de_perguntar
   lancar_venda --> procurar_venda
+  lancar_venda --> publicar_produto_fisico_na_loja_virtual
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> sincronizar_estoque_dos_canais

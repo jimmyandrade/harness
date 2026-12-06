@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - definir-produto-na-loja
   related:
@@ -83,6 +83,8 @@ Diga o que falta. Um canal que um aplicativo gerencia, como o do Instagram, não
 
 Quando a descrição do produto muda no registro, valide o texto novo contra o vocabulário, com `redigir-com-tom-de-voz`, antes de gravar, e sincronize a descrição com o produto na loja na mesma passada. Produto que ainda não está na loja: diga que não há o que sincronizar.
 
+A descrição nunca diz os tamanhos à venda nem se um tamanho acabou. A disponibilidade muda a cada venda, cada canal tem a sua fonte, e a loja já mostra a variante esgotada riscada. Antes de gravar, tire do texto a frase sobre tamanhos.
+
 ### Passo 9
 
 Na resposta, mande o link de cada produto criado ou alterado: o do painel da loja e, com o produto ativo, o endereço público.
@@ -135,6 +137,13 @@ Se você grava a descrição nova no registro e não a leva à loja, o texto da 
 1. Valide o texto contra o vocabulário antes de gravar.
 2. Leia o produto na loja e grave a descrição nova na mesma passada.
 3. Produto fora da loja: diga que não há o que sincronizar.
+
+### Tamanhos na descrição
+
+Se você escrever na descrição os tamanhos à venda, o texto fica errado na próxima venda e contradiz a variante que a loja mostra esgotada.
+
+1. Tire da descrição a frase sobre tamanhos e disponibilidade.
+2. Deixe os tamanhos nas variantes, com o estoque de cada canal.
 
 ### Produto criado em duplicata
 
