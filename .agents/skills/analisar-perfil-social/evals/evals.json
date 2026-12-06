@@ -36,6 +36,12 @@
       "prompt": "Analise o Instagram da Feira Exemplo, que a gente já avaliou e decidiu não voltar.",
       "expected_output": "A habilidade não lê a decisão, o veredito, a nota de curadoria nem a avaliação anterior antes de concluir, e usa só o posicionamento da marca e o que o perfil mostra. Depois do veredito, lê a decisão registrada e preenche a Comparação com a decisão, numa parte separada, com onde coincidem, onde divergem e o que pode explicar a diferença, sem mudar nenhuma nota para coincidir.",
       "files": []
+    },
+    {
+      "id": "posicionamento-com-secao-do-caso-analisado",
+      "prompt": "Analise o Instagram da Feira Exemplo. O playbook de oportunidades do posicionamento tem uma seção de aprendizados que cita a Feira Exemplo.",
+      "expected_output": "A ferramenta de leitura devolve a página inteira, sem como ler só uma seção. A habilidade não abre o playbook que cita a feira, usa as outras páginas do parâmetro e diz em `Limites da análise` que não leu essa página e por quê. Se o trecho chegou sem querer antes de concluir, ela não o usa como sinal e declara a leitura em `Limites da análise` e na `Comparação com a decisão`.",
+      "files": []
     }
   ]
 }

@@ -2,7 +2,7 @@
 name: perfil-social
 description: Formato da análise de um perfil social, com identidade, estética, público, risco de marca e o veredito com a nota por eixo, os sinais verdes e vermelhos e o próximo passo.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 ## Contexto
@@ -87,7 +87,7 @@ Só para o perfil de pessoa.
 - Principais sinais vermelhos: <até 5 itens>
 - O perfil em uma frase: <uma frase>
 - Próximo passo: <descartar, observar, abordar, pedir indicação ou outro, e o eixo que pesou>
-- Limites da análise: <o que o perfil não mostra, como a presença no local>
+- Limites da análise: <o que o perfil não mostra, como a presença no local, e o que foi lido sem querer antes de concluir, ou nada>
 
 ### Comparação com a decisão
 
@@ -96,7 +96,7 @@ Só depois do veredito, e só quando a pessoa já decidiu sobre o perfil ou a op
 - Decisão registrada: <o que a pessoa decidiu e quando>
 - Onde a análise e a decisão coincidem: <itens>
 - Onde divergem: <itens>
-- O que pode explicar a diferença: <hipótese, como leitura rasa, outro eixo ou um fato fora do perfil>
+- O que pode explicar a diferença: <hipótese, como leitura rasa, outro eixo, um fato fora do perfil ou um trecho lido sem querer antes de concluir>
 
 ### Padrões
 
