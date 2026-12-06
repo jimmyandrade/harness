@@ -213,6 +213,7 @@ flowchart LR
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
+    retomar_rascunho_pendente["retomar-rascunho-pendente"]
     revisar_financas["revisar-financas"]
     revisar_habilidade["revisar-habilidade"]
     revisar_inscricoes["revisar-inscricoes"]
@@ -1276,6 +1277,7 @@ flowchart LR
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
+  rascunhar_mensagem --> retomar_rascunho_pendente
   rascunhar_mensagem --> rotular_item
   rascunhar_mensagem --> usar_whatsapp_web
   rascunhar_pedido_de_suporte --> anexar_arquivo_no_whatsapp
@@ -1338,6 +1340,8 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
+  retomar_rascunho_pendente --> conversar_no_whatsapp
+  retomar_rascunho_pendente --> rascunhar_mensagem
   revisar_financas --> definir_lancamento_financeiro
   revisar_financas --> definir_planejamento_financeiro
   revisar_financas --> gerenciar_estoque
