@@ -128,6 +128,7 @@ flowchart LR
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     dividir_mensagem["dividir-mensagem"]
     emitir_documento_oficial["emitir-documento-oficial"]
+    enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     enviar_email["enviar-email"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
@@ -861,6 +862,10 @@ flowchart LR
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> rascunhar_mensagem
+  enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
+  enviar_comprovante_de_pagamento --> enviar_email
+  enviar_comprovante_de_pagamento --> rascunhar_mensagem
+  enviar_comprovante_de_pagamento --> rotular_item
   enviar_email --> acompanhar_retornos_pendentes
   enviar_email --> conversar_no_whatsapp
   enviar_email --> definir_janela_de_contato
@@ -1262,9 +1267,10 @@ flowchart LR
   rascunhar_mensagem --> definir_viagem
   rascunhar_mensagem --> definir_vocabulario
   rascunhar_mensagem --> dividir_mensagem
-  rascunhar_mensagem --> enviar_email
+  rascunhar_mensagem --> enviar_comprovante_de_pagamento
   rascunhar_mensagem --> escrever_data
   rascunhar_mensagem --> escrever_link
+  rascunhar_mensagem --> mencionar_pessoa
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
