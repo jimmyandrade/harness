@@ -4,7 +4,7 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - consultar-vocabulario
     - procurar-antes-de-perguntar
