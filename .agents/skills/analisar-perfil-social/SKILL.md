@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.11.5"
   related:
     - capturar-perfil-social
     - definir-perfil-social
@@ -56,7 +56,7 @@ Um trecho que chegou sem querer antes de concluir não vira sinal: declare-o em 
 
 Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
 
-Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial citado na página da oportunidade e, sem achá-lo, pergunte. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
+Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial na página da oportunidade e na nota do grupo, no post que citou a feira, na busca do próprio canal com a conta logada e na web. Pergunte só se nada disso achar. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
 
 Com `Publicar a análise no perfil social` em `sim`, confira antes de ler o perfil que o `Destino da análise` está ao alcance: a lista existe no workspace conectado e a ferramenta escreve nela. Sem isso, pare e diga, antes de gastar a leitura. A análise não é feita para ficar só na conversa.
 
@@ -123,6 +123,15 @@ Ligue o perfil ao que ele representa, como `definir-perfil-social` manda.
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Perfil da feira pedido à pessoa
+
+Se você parar e perguntar o perfil de uma feira que o grupo não traz, a pessoa responde o que a busca do canal já mostrava, e a análise atrasa.
+
+1. Procure na página da oportunidade e na nota do grupo, no post que citou a feira, na busca do canal com a conta logada e na web.
+2. Achou mais de um perfil: leia o que bate com o nome, a cidade e as datas da feira, e diga na resposta qual escolheu.
+3. Só o perfil do espaço ou da promotora de outra edição apareceu: analise-o, diga que ele não fala desta feira e deixe a ligação em aberto.
+4. Pergunte só se nada achar.
 
 ### Nota única
 
@@ -204,6 +213,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 
 - O perfil é de pessoa: use todas as seções do modelo.
 - O perfil é de feira, evento ou marca: omita o encaixe com o produto e a aproximação.
+- O grupo não traz o perfil da feira: procure nas fontes do Passo 1, na busca do canal e na web antes de perguntar.
 - Mais de um perfil da mesma feira ou pessoa: analise cada um e junte no veredito.
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
@@ -212,6 +222,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 ## Pegadinhas
 
 - A página da pessoa ou da empresa parece o lugar natural da análise. A estética e o público mudam de um canal para outro, então a análise fica na página do perfil de cada canal.
+- O grupo sem perfil parece pedir uma pergunta à pessoa. A busca do canal logado costuma achar o perfil em segundos, e a pergunta fica para quando ela não achar.
 - A estética do feed parece a estética do evento. O perfil mostra a apresentação digital, não a presença no local.
 - Um número de seguidores alto parece bom sinal. A qualidade da conversa nos comentários pesa mais.
 - Um perfil sem post recente parece abandonado. Pode ser um perfil que publica só perto da edição, e a frequência é um sinal, não um veredito.
