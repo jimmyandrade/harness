@@ -68,6 +68,7 @@ flowchart LR
     definir_codigo_fiscal["definir-codigo-fiscal"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_conta_bancaria["definir-conta-bancaria"]
+    definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
     definir_cor["definir-cor"]
     definir_cronograma["definir-cronograma"]
@@ -156,6 +157,7 @@ flowchart LR
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_perfil_social["ler-perfil-social"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -296,6 +298,7 @@ flowchart LR
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
   analisar_perfil_social --> definir_perfil_social
+  analisar_perfil_social --> ler_perfil_social
   analisar_perfil_social --> reconhecer_imagem
   analisar_regulamento_da_oportunidade --> acompanhar_edital
   analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
@@ -556,6 +559,11 @@ flowchart LR
   definir_conta_bancaria --> definir_pessoa
   definir_conta_bancaria --> identificar_duplicata
   definir_conta_bancaria --> lancar_despesa_da_empresa
+  definir_contrato --> cadastrar_foto_de_moda
+  definir_contrato --> criar_ponto_de_contato
+  definir_contrato --> definir_empresa
+  definir_contrato --> definir_pessoa
+  definir_contrato --> procurar_oportunidade
   definir_convidado --> definir_agenda
   definir_convidado --> definir_inscricao
   definir_convidado --> procurar_agenda
@@ -1014,6 +1022,8 @@ flowchart LR
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
+  ler_perfil_social --> analisar_perfil_social
+  ler_perfil_social --> reconhecer_imagem
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
