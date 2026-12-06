@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição no Notion, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.5.6"
+  version: "0.5.7"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -49,6 +49,8 @@ Quando a exigência pede um projeto escrito, o texto vem pronto da produção cu
 Quando a exigência pede um vídeo, o roteiro segue `definir-roteiro-de-video`, com a história da marca lida no cadastro da marca e os critérios que o regulamento dá para a seleção. A gravação fica com a pessoa. Não peça o vídeo como um dado do formulário: prepare o resto, entregue o roteiro e deixe o anexo como pendência, com o prazo.
 
 Um convite da organização por mensagem, que a marca vai aceitar, segue o mesmo caminho antes do rascunho da resposta: confira a agenda nos dias e nos horários do evento e, com reserva «a confirmar» de outra feira nas mesmas datas, siga `definir-reserva` para criar o evento desta e registrar a concorrência nas duas, e garanta a oportunidade cadastrada com os dados, por `procurar-oportunidade` e, sem cadastro, `criar-oportunidade`. Com `Estrutura de exposição a perguntar` preenchida e a estrutura fora do convite, a resposta de aceite pergunta isso à organização.
+
+Convite sem link de formulário nem cadastro: a inscrição se confirma por mensagem. Não ofereça a pergunta: a mensagem à organização, seja convite, aceite ou horário de conversa, já pergunta como ela quer receber a confirmação e os dados da marca.
 
 ### Passo 2
 
@@ -219,6 +221,13 @@ Se você enviar o formulário de um convite que veio por e-mail e não responder
 1. Depois de registrar a inscrição, responda o e-mail do convite, confirmando.
 2. Cole o print da tela de confirmação no corpo, sem pedir o sim.
 3. Rotule a conversa como à espera de retorno.
+
+### Canal de confirmação oferecido em vez de perguntado
+
+Se você deixar a pergunta do canal de confirmação como sugestão, a pessoa precisa pedi-la e a inscrição espera mais uma rodada.
+
+1. Sem formulário, ponha a pergunta no mesmo rascunho da mensagem à organização.
+2. Mostre o rascunho com ela e peça um sim só.
 
 ### Inscrição sem conferir o público
 
