@@ -173,7 +173,7 @@ Viagem passada sem hospedagem, ou com hospedagem sem nome ou de status velho, é
 
 Viagem para um compromisso com montagem, como uma feira, tem a janela de montagem como prazo. Leia o dia e o horário da montagem no manual do organizador, no grupo ou com a organização, antes de propor a saída e a chegada, e avise a pessoa na hora quando a montagem for no dia anterior ao compromisso.
 
-Horário de montagem ou do compromisso que a organização não confirmou, como o da edição anterior, deixa a ida e a volta sem horário, pendentes até a conversa com ela.
+Horário de montagem ou do compromisso que a organização não confirmou, como o da edição anterior, deixa a ida e a volta sem horário até a conversa com ela.
 
 A saída leva folga para imprevisto na estrada: sem ela, a pessoa perde a janela. Sem folga, não decida a saída no mesmo dia nem escolha a janela alternativa por conta própria: mostre à pessoa as janelas, a hora da chegada prevista e a margem, e registre a escolha dela. As janelas de montagem entram no cronograma da viagem, uma linha por janela.
 
@@ -315,7 +315,7 @@ Se você preencher cidade, aeroporto, hotel, horário, transfer ou responsabilid
 Se você planejar a saída sem ler a janela de montagem, ou deixar a chegada colada no fim dela, qualquer atraso na estrada faz a pessoa perder a montagem.
 
 1. Leia a janela de montagem antes de propor a saída e avise se ela for no dia anterior.
-2. Calcule a chegada com folga e mostre a margem.
+2. Calcule a chegada com folga e a margem.
 3. Sem folga, siga o Passo 6.
 
 ### Escolha entre fontes
