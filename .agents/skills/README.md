@@ -24,6 +24,7 @@ flowchart LR
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
+    associar_venda_a_pessoa["associar-venda-a-pessoa"]
     atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
     atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
@@ -157,6 +158,7 @@ flowchart LR
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -315,6 +317,14 @@ flowchart LR
   anexar_arquivo_no_whatsapp --> rascunhar_mensagem
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
+  associar_venda_a_pessoa --> definir_cliente_da_loja
+  associar_venda_a_pessoa --> definir_pessoa
+  associar_venda_a_pessoa --> identificar_duplicata
+  associar_venda_a_pessoa --> lancar_venda
+  associar_venda_a_pessoa --> procurar_antes_de_perguntar
+  associar_venda_a_pessoa --> procurar_resposta_pronta
+  associar_venda_a_pessoa --> rascunhar_mensagem
+  associar_venda_a_pessoa --> rotular_item
   atender_revisao_de_pull_request --> atualizar_branch_do_pull_request
   atender_revisao_de_pull_request --> criar_commit
   atender_revisao_de_pull_request --> criar_pull_request
@@ -631,6 +641,7 @@ flowchart LR
   definir_hospedagem --> definir_pessoa
   definir_hospedagem --> definir_viagem
   definir_hospedagem --> lancar_despesa_da_empresa
+  definir_hospedagem --> ler_pagamentos_da_plataforma
   definir_hospedagem --> procurar_email
   definir_hospedagem --> realizar_compra
   definir_hospedagem --> redigir_com_tom_de_voz
@@ -999,14 +1010,15 @@ flowchart LR
   lancar_despesa_da_empresa --> identificar_duplicata
   lancar_despesa_da_empresa --> identificar_pagamento
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
+  lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
   lancar_despesa_da_empresa --> reconhecer_imagem
   lancar_despesa_pessoal --> anexar_arquivo_no_notion
   lancar_despesa_pessoal --> definir_obrigacao_financeira
   lancar_despesa_pessoal --> escrever_valor_monetario
   lancar_despesa_pessoal --> lancar_despesa_da_empresa
+  lancar_venda --> associar_venda_a_pessoa
   lancar_venda --> conciliar_recebimento
   lancar_venda --> definir_lancamento_financeiro
-  lancar_venda --> definir_pessoa
   lancar_venda --> escrever_link
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
@@ -1015,7 +1027,6 @@ flowchart LR
   lancar_venda --> procurar_venda
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
-  lancar_venda --> rotular_item
   lancar_venda --> sincronizar_estoque_dos_canais
   ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
@@ -1023,6 +1034,11 @@ flowchart LR
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
+  ler_pagamentos_da_plataforma --> anexar_arquivo_no_notion
+  ler_pagamentos_da_plataforma --> definir_hospedagem
+  ler_pagamentos_da_plataforma --> definir_viagem
+  ler_pagamentos_da_plataforma --> identificar_pagamento
+  ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
@@ -1314,6 +1330,7 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
+  responder_a_pessoa --> definir_grafia
   responder_a_pessoa --> escrever_data
   responder_a_pessoa --> escrever_link
   responder_a_pessoa --> rascunhar_mensagem
@@ -1360,6 +1377,8 @@ flowchart LR
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> definir_viagem
   sincronizar_cronograma --> procurar_agenda
+  sincronizar_cronograma --> triar_conversas
+  sincronizar_cronograma --> usar_whatsapp_web
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> gerenciar_estoque
   sincronizar_estoque_dos_canais --> identificar_duplicata

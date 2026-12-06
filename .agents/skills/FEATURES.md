@@ -686,6 +686,7 @@ How these skills relate is in `README.md`, in this folder.
   - Says in the same message what a yes authorizes, marks a deduced value with its origin, and explains a trade term before the question
   - Answers "I did not understand" with who does what and the next step only
   - Cites a pending item by its exact name, never by position or "above", and checks that it is still pending
+  - Writes the name of a brand, company, person, or product with the spelling and letter case the person or the project registry uses, and checks the spelling with definir-grafia when unsure
 - **Test Criteria**:
   - [x] The skill is present at that path
 
@@ -1709,7 +1710,8 @@ How these skills relate is in `README.md`, in this folder.
   - Finds which terms of a plan are already stored in one call, with `lookup-terms` or the MCP tool `lookup_terms`, reading an expression of more than one word as a whole
   - Corrects a stored term by sending only the fields that change, reading the row before and after, and clearing a field only when the person asks
   - Searches the spelling before it writes, keeps a plural, a gender, and an accent as their own rows, and suggests the other forms without writing them
-  - Asks for related terms before a new forbidden term is written, and never invents one
+  - Asks for related terms before a new forbidden term is written, bringing a suggestion taken from the vocabulary with the row it came from, writing it only with the person's yes, and never inventing one
+  - Runs `audit` after a forbidden term is written and proposes, from the vocabulary, a replacement for each example or alternative that now holds the term, checked with `classify-text` and written only with the person's yes
   - Tests a large or imported batch with a dry run before it writes, and fixes every problem the refusal lists in one pass
   - Reads and writes with `node node_modules/harness/vocabulary/dist/cli.js lookup`, `exists`, and `terms` when there is a terminal, and with the MCP tools `lookup_term`, `exists_in_text`, and `write_terms` when there is not
   - Imports a batch from another tool with `terms --file`
@@ -2131,6 +2133,8 @@ How these skills relate is in `README.md`, in this folder.
   - Uses the variation property the data mapping of the project names for the list, or the variation field the list already has
   - Warns and proposes the variation property when it is missing, and adds the previous name when a recent rename left that field empty
   - Is triggered by a plain rename of an existing record, with no merge, and adds the previous name to the variation property before the rename counts as done
+  - Records every rename in the same pass as a dated comment on the page, with the previous name, the new name, and who asked, next to the previous name in the variations, without asking first and without counting the rename as done before the title, the variation, and the comment are written
+  - Records a name the person used by mistake for another record as a variation of the right record, with a note of the confusion, and tells the confusion in the dated comment without creating a record for it
   - Before copying, the reply is a diff of what the canonical page brings and what each duplicate brings, marking what only one page has and what conflicts
   - Copies onto the canonical record any property or relation that only a duplicate has and that does not conflict
   - Deletes the duplicate only when the person ordered it, after every property and relation merges safely; a conflict returns a diff and waits for which value is canonical

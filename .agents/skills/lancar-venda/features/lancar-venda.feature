@@ -196,3 +196,11 @@ Funcionalidade: Lançar venda
       Então troca o nome do produto e o de cada variante pelo nome atual
       E guarda o nome antigo nas variações de nome
       Mas não deixa a troca só no corpo ou no motivo da venda
+
+  Regra: o tamanho vendido precisa de fonte
+
+    Exemplo: Tamanho sem medida
+      Dado que o comprovante não traz o tamanho e a pessoa diz o tamanho pela etiqueta da peça
+      Quando a habilidade vincula a unidade
+      Então grava num comentário datado da venda quem confirmou, o meio e a data
+      E deixa a pendência do tamanho aberta
