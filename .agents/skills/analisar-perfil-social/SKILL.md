@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.5"
+  version: "0.11.6"
   related:
     - capturar-perfil-social
     - definir-perfil-social
@@ -106,6 +106,8 @@ Grave só no `Destino da análise`. Não deixe a análise num arquivo local, num
 
 Depois de gravar, abra a página e confira que o texto está lá. A resposta abre com o link da página. Se não gravou, a primeira linha diz "Não publicada" e o motivo, e o texto vai na resposta para a pessoa guardar.
 
+A resposta traz também o link do que deu origem à análise: a oportunidade ou o grupo de oportunidades da página do canal, e o post ou o perfil de onde o perfil saiu, quando o gatilho foi um post. O link da oportunidade vem da página do perfil ou do grupo. Sem o link do post, diga qual era o post e onde o achou.
+
 Com `sim`, publique sempre, também quando a execução é um teste da skill ou da análise. Quem não quer a publicação define `não` ou diz antes de rodar. Não decida por conta própria deixar de publicar.
 
 Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de concluir a sua e de ler a análise anterior inteira.
@@ -194,6 +196,14 @@ Se você abrir o playbook que cita a feira que vai analisar, a ferramenta devolv
 2. Diga em `Limites da análise` que não leu essa página e por quê.
 3. Se o trecho já chegou, não o use como sinal. Declare a leitura em `Limites da análise` e na `Comparação com a decisão`.
 
+### Gatilho citado sem link
+
+Se você disser que o perfil veio de um post ou de uma oportunidade e não puser o link, a pessoa precisa procurar o que você já tinha aberto.
+
+1. Dê o link da oportunidade ou do grupo no workspace e o do post no canal, junto do link da página do perfil.
+2. Com o gatilho só em texto, busque o link antes de responder.
+3. Sem achar o link do post, diga qual era e onde o viu.
+
 ### Análise anterior coberta pela nova
 
 Se você grava a análise nova sem ler a que a página já tinha, uma leitura rasa pode cobrir uma funda, ou as duas ficam com notas que se contradizem sem explicação.
@@ -218,6 +228,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
 - `Publicar a análise no perfil social` está em `não`: entregue só na resposta.
+- O gatilho foi um post ou uma oportunidade: a resposta leva o link de cada um, e não só o nome.
 
 ## Pegadinhas
 
@@ -225,6 +236,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 - O grupo sem perfil parece pedir uma pergunta à pessoa. A busca do canal logado costuma achar o perfil em segundos, e a pergunta fica para quando ela não achar.
 - A estética do feed parece a estética do evento. O perfil mostra a apresentação digital, não a presença no local.
 - Um número de seguidores alto parece bom sinal. A qualidade da conversa nos comentários pesa mais.
+- Citar o post pelo nome parece bastar para a pessoa. Ela quer abrir o post e a oportunidade com um clique, então o link entra na resposta.
 - Um perfil sem post recente parece abandonado. Pode ser um perfil que publica só perto da edição, e a frequência é um sinal, não um veredito.
 
 ## Scripts disponíveis
