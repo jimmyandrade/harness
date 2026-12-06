@@ -5,10 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.15.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
+    - criar-ponto-de-contato
     - definir-agenda
     - definir-empresa
     - definir-pessoa
@@ -87,7 +88,7 @@ Chave Pix, documento e outro dado sensível ficam de fora. O perfil do tom segue
 
 Ao registrar ou retomar uma negociação comercial, diga em que etapa do funil ela está, por `diagnosticar-funil`.
 
-Registre o comentário datado em cada página relacionada e aplicável, como a da pessoa, a da empresa, a da negociação e a da oportunidade, mesmo quando a mensagem colada não muda nenhuma propriedade. Se faltar identificar uma relação, preserve a evidência no destino seguro e diga a pendência no comentário e na resposta. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz isso.
+Registre o comentário datado em cada página relacionada e aplicável, como a da pessoa, a da empresa, a da negociação, a da oportunidade e a do ponto de contato da edição, mesmo quando a mensagem colada não muda nenhuma propriedade. Se faltar identificar uma relação, preserve a evidência no destino seguro e diga a pendência no comentário e na resposta. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz isso.
 
 Quando o e-mail da empresa diz que o status se acompanha num painel, a pendência segue `acompanhar-retornos-pendentes`, que registra também o painel.
 
