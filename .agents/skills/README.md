@@ -423,6 +423,7 @@ flowchart LR
   consultar_responsavel_pela_oportunidade --> definir_pessoa
   consultar_responsavel_pela_oportunidade --> definir_viagem
   consultar_responsavel_pela_oportunidade --> enviar_email
+  consultar_responsavel_pela_oportunidade --> prospectar_oportunidades
   consultar_responsavel_pela_oportunidade --> rascunhar_mensagem
   consultar_responsavel_pela_oportunidade --> redigir_com_tom_de_voz
   consultar_responsavel_pela_oportunidade --> sincronizar_cronograma
