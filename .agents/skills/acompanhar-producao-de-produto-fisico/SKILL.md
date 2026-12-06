@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.7.1"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -46,6 +46,12 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 "Falta produção": ""
 # Propriedades do banco de unidades.
 "Relação da unidade com a variação": ""
+# `Número da unidade na produção`: o número da unidade dentro da variação. O número de série da unidade sai dele e do nome da variação.
+"Número da unidade na produção": ""
+# `Quem escreve o título da unidade`: `automação` quando uma automação do projeto gera o título e a skill não o escreve. `à mão` quando a skill o escreve, no padrão das unidades do mesmo produto. Vazio: pergunte uma vez e pare.
+"Quem escreve o título da unidade": ""
+# `Detalhe que distingue a peça`: onde fica o detalhe que só aquela peça tem, como uma marca ou um acabamento, para localizá-la.
+"Detalhe que distingue a peça": ""
 # `Etiquetas impressas` e `Etiquetas costuradas` são seleções múltiplas com um tipo de etiqueta por opção.
 "Etiquetas impressas": ""
 "Etiquetas costuradas": ""
@@ -82,6 +88,8 @@ Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
 
+Unidade cadastrada na variante errada se corrige religando-a à variante certa. Com `Quem escreve o título da unidade` em `à mão`, acerte também o título, no padrão das outras unidades do produto. Em `automação`, não o escreva: a automação o gera. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. Com `automação` e o título sem mudar, diga e pergunte, sem escrevê-lo. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+
 ### Passo 3
 
 ```mermaid
@@ -100,6 +108,12 @@ flowchart LR
 
 Some só a quantidade dita. Sem número, a quantidade é 1 só quando a pessoa falou de uma unidade. Caso contrário, pergunte. Não preencha o título da linha: ele é gerado.
 
+Unidade com variação e sem `Número da unidade na produção` não gera número de série, nem título quando a automação o gera. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Sem outra unidade na variação, o número é 1. Nunca repita um número que já existe nela nem renumere a que já tem.
+
+Detalhe que distingue a peça, dito pela pessoa, como uma marca ou um acabamento que só ela tem, ajuda a localizá-la. Confira se ele já está em `Detalhe que distingue a peça` da unidade. Se não estiver, proponha acrescentá-lo e espere o sim. Parâmetro vazio: pergunte onde guardar e pare, sem usar um nome suposto.
+
+Pedido para conferir as unidades de um produto: liste as que têm o título fora do padrão, o gerado pela automação ou o das outras unidades do produto, e as que não têm número, cada uma pelo nome e pela variação, e corrija só o que a pessoa confirmar.
+
 Antes de criar linhas no `Banco de unidades`, compare a quantidade cortada e a produzida da variação com as unidades que já existem ligadas a ela. O número da unidade entra no número de série da etiqueta e do QR, então a próxima numeração só sai dessa conta. Se a quantidade da variação for maior que a de unidades cadastradas, ou menor, pare, mostre a diferença e pergunte antes de numerar. Não renumere unidade que já existe sem o sim da pessoa.
 
 ### Passo 4
@@ -108,7 +122,12 @@ Molde e molde-base são relações do produto. Relacione o registro que já exis
 
 O status do piloto muda só quando a pessoa disser.
 
-A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado.
+A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado, a não ser na troca de uma etiqueta errada, que segue o parágrafo seguinte.
+
+Etiqueta errada, como a aproveitada de outra peça, se troca sem apagar o rastro. Pergunte qual tipo está errado e confirme que a etiqueta certa já está na peça. O tipo que continua existindo na unidade continua marcado depois da troca. Um tipo que ficaria sem etiqueta sai só com o sim da pessoa, e o tipo que a unidade ainda não tem entra como acréscimo normal.
+Escreva um comentário datado na página da unidade com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu, e releia a unidade depois de salvar.
+
+Etiqueta errada ainda na peça não conta como costurada: não marque o tipo enquanto a certa não entrar.
 
 A unidade conta como etiquetada quando todos os tipos de `Etiquetas exigidas` estão em `Etiquetas costuradas`. A etiqueta corre em paralelo e não muda o status da produção.
 
@@ -133,6 +152,39 @@ Se você criar uma tarefa para lembrar de produzir um produto, a produção sai 
 1. Grave na quantidade prevista, na linha do produto e do tamanho.
 2. Não crie tarefa.
 3. Só a entrega que não é o produto segue `definir-tarefa`.
+
+### Unidade corrigida sem rastro
+
+Se você mudar o título ou a variante de uma unidade sem registrar o antes, ninguém sabe depois por que o número de série e a contagem do estoque mudaram.
+
+1. Escreva o comentário datado na página da unidade, com o antes, o depois, o motivo e quem pediu.
+2. Releia a unidade e confira o título e a variante.
+3. Não apague a variante que ficou sem unidade.
+
+### Etiqueta trocada sem rastro
+
+Se você trocar ou tirar um tipo de etiqueta da unidade sem registrar o antes, ninguém sabe depois se a etiqueta que está na peça é a certa.
+
+1. Escreva o comentário datado na página da unidade, com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu.
+2. Tire um tipo só com o sim da pessoa.
+3. Releia a unidade e confira os tipos.
+
+### Detalhe da peça só na conversa
+
+Se você deixar o detalhe que a pessoa contou só na conversa, a peça fica sem esse sinal para ser achada depois.
+
+1. Confira se o detalhe já está no registro da unidade.
+2. Se não estiver, proponha acrescentá-lo e espere o sim.
+3. Releia a unidade depois de salvar.
+
+### Título tratado contra o parâmetro
+
+Se você escrever o título com `Quem escreve o título da unidade` em `automação`, a próxima edição o gera de novo e o texto some ou diverge. Se você o deixar sem escrever em `à mão`, a unidade fica com o título velho.
+
+1. Leia `Quem escreve o título da unidade` antes de mexer no título. Vazio: pergunte uma vez e pare.
+2. `automação`: mude a variante ou o número, releia a unidade e confira se o título acompanhou.
+3. `à mão`: escreva o título no padrão do produto e releia.
+4. Unidade sem número: proponha o número e espere o sim.
 
 ### Unidade sem tamanho
 
@@ -169,6 +221,18 @@ Confirmei o tamanho XGG e relacionei o molde da camisa. Não criei tarefa.
 
 Acrescentei os dois tipos em Etiquetas costuradas da unidade da blusa M. O status da produção ficou como estava.
 
+### troquei a etiqueta de cuidados da unidade, que era de outra peça, e acrescentei a de instruções em texto
+
+Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acrescentei o de instruções em Etiquetas costuradas. Escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, e reli a unidade.
+
+### a calça tem uma faixa dourada na lateral e só existe uma
+
+A unidade não tinha número e era a única da variação, então propus o número 1. O detalhe da faixa não estava no registro, então propus acrescentá-lo em `Detalhe que distingue a peça` e esperei o sim.
+
+### confere as unidades do colete
+
+Listei as unidades com título fora do padrão e as que têm a variação e não têm número, cada uma pelo nome. Propus o próximo número livre de cada variação e esperei o sim antes de gravar.
+
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
 Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de numerar as 10 novas. Não criei nenhuma antes da resposta.
@@ -176,10 +240,12 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 ## Casos-limite
 
 - A quantidade da variação não bate com as unidades cadastradas: pergunte antes de numerar. Não renumere o que existe sem o sim.
+- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, trate o título como `Quem escreve o título da unidade` manda e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
 - Banco de produtos ou de variações e produção fora do workspace conectado: pare.
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
 - Vários tamanhos no mesmo pedido: uma linha por tamanho.
+- A etiqueta de uma unidade está errada e foi trocada: o comentário datado guarda o antes e o depois, e o tipo só sai com o sim da pessoa.
 - A etiqueta é citada sem a unidade, como "etiquetei as blusas": pergunte quais unidades e quais tipos.
 - O pedido é uma entrega que não é o produto: `definir-tarefa`.
 

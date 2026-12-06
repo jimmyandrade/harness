@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.126.2](https://github.com/jimmyandrade/harness/compare/v1.126.1...v1.126.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **levantar-ambiente-do-repositorio:** read the updated base when the clone is behind the remote ([#1762](https://github.com/jimmyandrade/harness/issues/1762)) ([9f7c0c2](https://github.com/jimmyandrade/harness/commit/9f7c0c283f1465436403bd992d8e61d1790e489c))
+* **mesclar-pull-request:** list what stays pending after the merge and the cleanup ([#1775](https://github.com/jimmyandrade/harness/issues/1775)) ([bf65fe5](https://github.com/jimmyandrade/harness/commit/bf65fe5f058b9118e464fbd53c07b470e073331c))
+
+## [1.126.1](https://github.com/jimmyandrade/harness/compare/v1.126.0...v1.126.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sincronizar-estoque-dos-canais:** correct the unit before syncing and keep variants without units ([#1772](https://github.com/jimmyandrade/harness/issues/1772)) ([1df31fc](https://github.com/jimmyandrade/harness/commit/1df31fcc94325475f218547de9075bfb33eca5a6))
+* **sincronizar-estoque-dos-canais:** report that zero quantity pauses the catalogue listing ([#1774](https://github.com/jimmyandrade/harness/issues/1774)) ([fa455f9](https://github.com/jimmyandrade/harness/commit/fa455f91a14c958ff522325d1c9fea638ac88804))
+
+## [1.126.0](https://github.com/jimmyandrade/harness/compare/v1.125.0...v1.126.0) (2026-12-03)
+
+
+### Features
+
+* add the define-contract skill ([#1767](https://github.com/jimmyandrade/harness/issues/1767)) ([075fbf5](https://github.com/jimmyandrade/harness/commit/075fbf506a06c441efa98585f2be56711b9ffc74))
+* **sincronizar-estoque-dos-canais:** add the skill that syncs channel stock from the unit database ([#1771](https://github.com/jimmyandrade/harness/issues/1771)) ([d2cefa9](https://github.com/jimmyandrade/harness/commit/d2cefa9ebe9b940bfcc11e711135c84089b937a9))
+
+
+### Bug Fixes
+
+* **definir-pagamento-da-inscricao:** look for the announcement in the fair's WhatsApp group before the Instagram profile ([#1770](https://github.com/jimmyandrade/harness/issues/1770)) ([998edb5](https://github.com/jimmyandrade/harness/commit/998edb5de057fda701624098c8637d17efad200e))
+
 ## [1.125.0](https://github.com/jimmyandrade/harness/compare/v1.124.0...v1.125.0) (2026-12-02)
 
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.3"
+  version: "0.8.4"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -13,6 +13,7 @@ metadata:
     - definir-formato-do-preco
     - evoluir-habilidade
     - gerenciar-estoque
+    - sincronizar-estoque-dos-canais
     - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
     - escrever-valor-monetario
@@ -149,7 +150,7 @@ Não invente nome de banco nem de propriedade para o que o projeto não definiu:
 
 O preço novo vale em cada canal de `Canais que repetem o preço`, na mesma passada. O preço que vai aos canais é o de etiqueta, o cheio a prazo, e nunca o preço à vista. Antes de gravar, leia o produto em cada canal e mostre o preço que ele tem lá. A loja virtual segue `publicar-produto-fisico-na-loja-virtual`.
 
-Produto que falta num canal é cadastrado nele sempre como produto com variações, uma variação por variante do registro, mesmo quando só uma existe. Cadastre só as variantes que já foram produzidas, com o preço do registro. Não invente custo, estoque nem SKU: o campo que o registro não traz fica vazio, e a resposta diz o que faltou.
+Produto que falta num canal é cadastrado nele sempre como produto com variações, uma variação por variante do registro, mesmo quando só uma existe. Cadastre só as variantes que já foram produzidas, com o preço do registro. Não invente custo nem SKU: o campo que o registro não traz fica vazio, e a resposta diz o que faltou. A quantidade em estoque segue `sincronizar-estoque-dos-canais`.
 
 Todo produto cadastrado num canal leva foto. Use a foto do produto isolado, de frente, do registro de fotos do produto. Sem essa foto no registro, diga que falta.
 
