@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.4.7"
+  version: "0.5.0"
   related:
     - conversar-no-whatsapp
     - definir-empresa
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Salvar contato sem número salvo": "sim"
 # `Padrão do nome do contato` é o formato do nome salvo. O nome é o nome completo, com sobrenome, como a pessoa o passou ou como está na página dela. A organização é a empresa, o evento ou o lugar que liga a pessoa ao negócio.
 "Padrão do nome do contato": "<nome> (<organização>)"
+# `Propriedade das etiquetas do contato` é o nome da propriedade da página da pessoa que guarda as etiquetas dela, como quem já pagou. Cada etiqueta vira uma lista do WhatsApp Business com o mesmo nome. Vazio, não espelha.
+"Propriedade das etiquetas do contato": ""
 ```
 
 ## Instruções
@@ -63,6 +65,7 @@ Celular do Brasil leva o 9 depois do DDD, mesmo quando a conversa antiga mostra 
 Ao abrir uma conversa, antes de redigir a primeira mensagem nossa, confira a lista e faça o que falta: o contato salvo, a pessoa ou a empresa cadastrada, a nota e os rótulos de contexto. Nada disso pede pergunta nem espera o "sim" do rascunho, porque só o envio a terceiros espera. Depois de ler ou enviar, inclusive num envio que outra sessão pediu, confira de novo antes de responder a quem pediu, uma vez:
 - [ ] o rótulo de estado e o de contexto, por `rotular-item`;
 - [ ] o nome do contato;
+- [ ] as etiquetas da pessoa, lidas em `Propriedade das etiquetas do contato`: cada uma tem a lista de mesmo nome aplicada à conversa, e a lista que falta é criada, como `rotular-item` manda, sem perguntar. O WhatsApp pode sugerir o nome, como "Pago", ao criar a lista;
 - [ ] a nota com o link da página;
 - [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, abra e leia inteira a conversa da pessoa nos outros canais, como a DM do Instagram, e diga onde procurou. O que ficou sem resposta vira plano de ação. Com a conversa lida, perfile por `perfilar-tom-de-voz` antes de rascunhar. Só sem conversa, diga que falta;
 - [ ] o que a pessoa perguntou e o canal responde, como se o convite de colaboração de um post deu certo: abra o post, confira o estado e grave o link e a data em comentário da página dela. O texto afirma o que viu, nunca promete conferir;
@@ -124,6 +127,14 @@ Se você salvar "Ana (Casa Azul)" quando a pessoa passou "Ana Souza", o contato 
 2. Salve no `Padrão do nome do contato` com o nome inteiro, como "Ana Souza (Casa Azul)".
 3. Contato já salvo só com o primeiro nome: corrija o nome na mesma rodada e diga que corrigiu.
 
+### Etiqueta da pessoa que não chegou à conversa
+
+Se você deixar a conversa sem a lista de mesmo nome de uma etiqueta que a página da pessoa já tem, como quem pagou, quem filtra a conta comercial não acha a cliente.
+
+1. Leia as etiquetas em `Propriedade das etiquetas do contato`.
+2. Aplique à conversa a lista de cada uma e crie a que falta.
+3. Etiqueta que a pessoa só tem na lista do WhatsApp: acrescente-a à página, por `definir-pessoa`.
+
 ### Contato salvo sem a organização
 
 Se você salvar o número só com o nome, o contato não diz de onde a pessoa vem.
@@ -164,6 +175,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio Duarte (Casa 
 - Salvar o contato parece o fim. Sem o cadastro conferido e a nota gravada, a pessoa não vê o que foi verificado.
 - A leitura de triagem parece só olhar, então deixar o número sem nome parece inofensivo. Abrir a conversa já pede o nome salvo.
 - Senha, código e documento de pessoa nunca entram na nota.
+- A lista de estado e a etiqueta da pessoa parecem a mesma coisa. Estado diz quem age agora e vem de `rotular-item`; a etiqueta da pessoa, como quem pagou, fica na página dela e continua depois que o estado muda.
 - A nota tem um só campo: leia antes e acrescente, nunca substitua.
 - O grupo que a organização criou parece de leitura opcional. Sem a etiqueta de triagem ele fica fora da triagem, e a pessoa só o vê quando cobra.
 

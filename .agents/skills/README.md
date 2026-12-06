@@ -1023,6 +1023,7 @@ flowchart LR
   lancar_venda --> associar_venda_a_pessoa
   lancar_venda --> conciliar_recebimento
   lancar_venda --> definir_lancamento_financeiro
+  lancar_venda --> definir_perfil_social
   lancar_venda --> escrever_link
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
