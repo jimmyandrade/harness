@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
   related:
     - lancar-venda
     - definir-pessoa
@@ -63,6 +63,8 @@ Quando não bate, leia o pagador no meio de pagamento da venda, na ordem de meio
 Quando a pessoa diz que a cliente é outra, a venda não reaproveita a página do homônimo. Cadastre a cliente por `definir-pessoa`, com a localidade dita e o não confundir com ligado ao homônimo, e só então vincule.
 
 Antes de vincular, busque a pessoa cliente com `identificar-duplicata`, pelo nome, pelas variações, pelas notas e pelo nome civil. Sem a página, pare e pergunte. Não crie a pessoa na venda e não escolha entre parecidas.
+
+Antes de mostrar o plano da venda, procure a pessoa cliente também na loja virtual, por `definir-cliente-da-loja`, pelo telefone, pelo e-mail e pelo nome. O plano diz o que já existe, com o link do cliente da loja e o da página, e o pedido vai para o cliente que existe. Sem essa busca, o plano não propõe criar o cliente.
 
 ### Passo 3
 
@@ -172,6 +174,7 @@ Vinculei a pessoa, cadastrei-a na loja virtual com o telefone e gravei na págin
 
 ## Pegadinhas
 
+- A pessoa cliente sem página no projeto parece nova também na loja virtual. Ela pode já ser cliente da loja, cadastrada no caixa: procure lá antes do plano.
 - O WhatsApp usado para achar a cliente parece o canal da venda. Ele só identifica a pessoa. O ponto de contato vem da pessoa, perguntado antes de criar, e `lancar-venda` o grava.
 - Nome de cliente que parece completo pode ser só o primeiro nome com a cidade errada. A página achada só vale com o nome completo ou outro dado dito.
 - O pedido de mandar já parece valer a qualquer hora. O agradecimento e a régua seguem o horário de contato, e de madrugada o rascunho espera.
