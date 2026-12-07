@@ -3,7 +3,7 @@ name: validar-acessibilidade-da-interface
 description: Valida rodando a acessibilidade de uma mudança de interface, com o alto contraste (cores forçadas), a árvore de acessibilidade e o leitor de tela falado, e diz o que foi e o que não foi conferido. Usada quando um PR muda tela, componente ou estilo, ao abrir ou ao revisar, mesmo sem dizer acessibilidade. NÃO serve para escrever o código, escolher cores nem registrar a evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
     - levantar-ambiente-do-repositorio
@@ -48,8 +48,8 @@ Controle sem nome, nome que não diz o que o controle faz e estado que não muda
 ### Passo 4
 
 Com `Leitor de tela falado` em `perguntar`, peça a licença antes e diga o que ela autoriza: o Mac vai falar em voz alta, o teclado e o foco ficam sob controle do teste enquanto ele roda, e uma configuração do sistema, que só a pessoa liga, pode faltar. Sem execução ao lado da pessoa, não rode.
-Com `sim`, ou com o sim da pessoa, rode o VoiceOver no Safari com uma ferramenta que o dirija por script e registre as frases faladas.
-Sem a ferramenta, ou se ela parar por falta de configuração ou de permissão, entregue o roteiro manual: Tab até o controle, ouvir nome, papel e estado, agir, ouvir o novo estado e navegar pelo conteúdo. Peça à pessoa o que ela ouviu.
+Com `sim`, ou com o sim da pessoa, rode o VoiceOver no Safari com a sequência de comandos do script do leitor falado e registre as frases que ele fala.
+Sem o script, ou se ele parar por falta de configuração ou de permissão, entregue o roteiro manual: Tab até o controle, ouvir nome, papel e estado, agir, ouvir o novo estado e navegar pelo conteúdo. Peça à pessoa o que ela ouviu.
 Se a pessoa recusar o roteiro e a permissão, deixe o leitor de tela falado como pendente e diga isso no registro.
 Com `não`, diga que o leitor de tela falado não foi conferido.
 O leitor de tela do Windows (NVDA, JAWS) e os temas de contraste do Windows só se conferem no Windows. Sem isso, diga que não foram conferidos.
@@ -119,16 +119,18 @@ Mudou só a cor de um token e o PR não altera a marcação. Rodei as cores for�
 - Um ícone desenhado por máscara com o fundo em `currentColor` fica da cor da página no modo de cores forçadas e some. A correção costuma ser tirar o ajuste do navegador desse ícone e dar a ele uma cor de sistema.
 - Uma regra de hover que pesa mais que a de foco faz o fundo de hover cobrir o de foco quando o teclado e o mouse estão no mesmo controle. Confira com o ponteiro real.
 - A árvore de acessibilidade não mostra o que é falado, nem a ordem em que o leitor anuncia as mudanças.
-- A ferramenta que dirige o VoiceOver por script exige uma configuração do macOS, o `setup`, e o download das preferências do VoiceOver, o `install`. Cada um pede o sim da pessoa. Sem eles, ela para com "VoiceOver cannot be started".
-- Depois dos dois, o Guidepup 0.41.0 ainda parou ao criar os atalhos na pasta de preferências do VoiceOver, que respondeu "Operation not permitted" até a uma listagem. A causa provável é uma permissão de privacidade do macOS que só a pessoa concede, e não foi confirmada. O leitor falado nunca rodou nesta skill.
+- O script do leitor falado usa o Guidepup, que exige o `setup`, o `install` e a permissão de Acesso Total ao Disco para o app que roda a sessão, cada um com o sim da pessoa. A permissão se desliga depois do teste. Sem elas, o script para com "VoiceOver cannot be started".
+- O comando `next` já cai no controle que tem o foco na página. Não use `interact` num botão: ele entra no texto do botão e anda por palavra.
+- As frases seguem o idioma do sistema. Em português, o botão fechado é "reduzido" e o aberto, "expandido".
 - Ligar o VoiceOver à mão, sem o `setup`, abre a tela de boas-vindas dele, que espera um clique. Não repita a tentativa para ver o erro: leia a causa pelo registro de depuração da ferramenta.
 
 ## Scripts disponíveis
 
 - `scripts/a11y_check.mjs`: abre cada endereço com e sem cores forçadas no Chromium, salva uma captura de cada, lê as cores dos seletores, lista os ícones por máscara que somem contra o fundo e imprime a árvore de acessibilidade em JSON.
 - `scripts/a11y_check.test.mjs`: testa o script com uma página que tem um ícone que some e outro que não.
-- VoiceOver: Cmd+F5 liga e desliga no Mac. Uma ferramenta que o dirija por script, como o Guidepup, registra as frases faladas.
+- `scripts/voiceover_walk.mjs`: abre a página no Safari, liga o VoiceOver, executa uma sequência de comandos (`next`, `act`, `previous`, `nextHeading`, `nextLandmark`) e imprime, em JSON, o que ele falou depois de cada um. Desliga o VoiceOver no fim. O teste dele é a execução com a pessoa ao lado.
+- VoiceOver: Cmd+F5 liga e desliga no Mac, para o roteiro manual.
 
 1. Cores forçadas e árvore: `node <pasta da skill>/scripts/a11y_check.mjs --url <endereço> --selector <css> --playwright <pasta do projeto em que o Playwright resolve>`. Repita `--url` e `--selector` quantas vezes precisar, e use `--out` para a pasta das capturas.
 2. Teste do script: `A11Y_CHECK_PLAYWRIGHT=<pasta do projeto> node --test <pasta da skill>/scripts/a11y_check.test.mjs`.
-3. Leitor de tela falado: VoiceOver no Safari, à mão ou pela ferramenta de script, depois da licença do Passo 4.
+3. Leitor de tela falado, depois da licença do Passo 4: `node <pasta da skill>/scripts/voiceover_walk.mjs --url <endereço> --commands "next,act,act" --guidepup <pasta em que o Guidepup resolve>`. À mão, Cmd+F5.
