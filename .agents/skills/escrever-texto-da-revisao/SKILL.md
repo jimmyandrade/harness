@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.6"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -61,10 +61,18 @@ Conte os comentários inline publicados, nenhum, um ou mais, e use a frase do vo
 - Com `Dizer que a descrição foi lida` em `sim` e a descrição registrada como lida na ficha, o corpo diz isso numa frase, com a redação do vocabulário buscada por `lookup_terms`, nunca de memória. Sem a leitura registrada, não diga. Vale também quando a revisão usou IA: a frase só afirma a leitura e não mexe em `Revelar que a revisão foi automática`.
 - Com `Revelar que a revisão foi automática` em `não`, não mencione automação, ferramenta nem nome de habilidade, e não deixe rodapé de ferramenta.
 - Siga `Abertura da revisão`. O par só entra com `versão curta e versão longa`, também na tradução.
+A versão curta tem de uma a três frases: o resultado da revisão e o que a pessoa precisa fazer, se precisar.
+A versão longa vem em parágrafos separados, um por tema, ou em tópicos, e nunca num bloco só.
+Um corpo que cabe em duas frases fica sem o par.
 - Cada comentário que fala com uma pessoa abre com o `@login` do GitHub dela. Quem mais entra no ponto também leva `@login`. O primeiro nome sozinho não marca a pessoa.
 - Com `Voz em PR aberto por bot` em `nós`, num PR aberto por um bot, nunca escreva "você", "seu" nem @menção ao autor: use a primeira pessoa do plural, "nós", como se o ponto fosse para a discussão do time. Vale no corpo, nos comentários, nas respostas em thread e na tradução. Essa voz não leva `@`.
 - Seja curto. Não escreva frase que uma pessoa não escreveria.
-- Um comentário de revisão é curto e trata do próprio PR. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias com blocos de código, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
+- Um comentário de revisão trata do próprio PR e não passa do que o ponto pede. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
+- Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
+- Nome de passo, variável, parâmetro ou valor de saída vem, na primeira vez, com o que ele é. Um número ou uma saída de comando vem com o que mede e onde saiu, como "no terminal, uma linha por página".
+- Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
+Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, como você viu, o que sugere.
+- Uma sugestão diz o que muda e mostra como fica, no código. Uma ideia em poucas palavras, como "contar fora da ferramenta", não é sugestão.
 
 ### Passo 3
 
@@ -86,6 +94,14 @@ Se você publicar uma aprovação sem achado que não marca quem abriu, não diz
 4. Corrija o comentário já publicado.
 5. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
 
+### Corpo da revisão num parágrafo só
+
+Se você escrever o corpo da revisão num único parágrafo com tudo o que rodou, viu e pede, a pessoa não acha o que importa e deixa de ler.
+
+1. Com `Abertura da revisão` em `versão curta e versão longa`, abra com a versão curta: o resultado e o que ela precisa fazer.
+2. Passe o resto para a versão longa, em parágrafos separados, um por tema, ou em tópicos.
+3. Faça o mesmo na tradução.
+
 ### Texto mostrado sem classificação
 
 Se você mostrar o texto da revisão só com as frases do vocabulário e sem classificar, um termo proibido chega ao pedido de ajuste e a pessoa corrige depois.
@@ -100,6 +116,16 @@ Se você citar arquivo ou função no corpo geral, o ponto perde a linha onde a 
 
 1. Ancore cada ponto de código num comentário inline.
 2. Se nenhuma linha alterada se relaciona, diga isso numa frase no corpo.
+
+### Comentário que só quem rodou entende
+
+Se você escrever o ponto com nomes internos e números soltos, como "o teste é diferente de zero" e "saiu 0, 0, 0", a pessoa não sabe que passo é aquele, que teste é aquele nem onde a saída apareceu, e pergunta o que você quis dizer.
+
+1. Diga onde está o ponto e o que o código faz ali, com o trecho num bloco de código.
+2. Explique cada nome na primeira vez, e diga onde cada número ou saída apareceu e o que mede, também num bloco de código.
+3. Separe em parágrafos curtos: onde está, o que acontece, como você viu, o que sugere.
+4. Mostre a sugestão em código, e não só em palavras.
+5. Comentário já publicado nesse formato confuso é reescrito na mesma thread, sem perguntar.
 
 ### Idioma tirado do corpo do PR
 
@@ -120,6 +146,10 @@ O corpo abriu com o `@login` da Ana, agradeceu a ajuda concreta do PR, disse que
 
 O texto usou "nós" e nenhuma `@menção`, porque `Voz em PR aberto por bot` estava em `nós`. Cada ponto de código ficou num comentário inline, e o corpo não citou arquivo.
 
+### Escreva o comentário sobre o passo que conta comentários e pula quando o resultado não é zero.
+
+O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho num bloco de código. Explicou que a ferramenta roda o filtro a cada página e imprime um número por página, e mostrou a saída vista no terminal em outro bloco. Fechou com a mudança sugerida em código e uma pergunta.
+
 ## Casos-limite
 
 - Não achou o registro da pessoa: use o histórico dela, e depois o idioma padrão.
@@ -133,6 +163,7 @@ O texto usou "nós" e nenhuma `@menção`, porque `Voz em PR aberto por bot` est
 - Uma review sem comentários inline não cobre um ponto de código: ele precisa de uma linha.
 - O corpo não repete o inline. A frase segue a quantidade, sem número.
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
+- Uma saída de comando, como três zeros, parece falar por si. Quem lê não sabe onde ela saiu, o que mede nem por que são três linhas.
 
 ## Scripts disponíveis
 
