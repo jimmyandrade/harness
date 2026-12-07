@@ -3,7 +3,7 @@ name: definir-requisito-de-compra
 description: Fecha e grava a especificação do que vai ser comprado, entrevistando a pessoa com o briefing de especificação, antes de pesquisar empresas e de pedir orçamento. Usada quando a compra de um item ou serviço ainda não tem requisito cadastrado, ou quando a empresa pede dados que a pessoa ainda não definiu. NÃO serve para pesquisar empresas, pedir orçamento nem registrar a compra.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
     - gerenciar-estoque
@@ -20,6 +20,8 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Modo de aprendizado": "perguntar"
+# Nome da propriedade da lista de requisitos de compra que liga um requisito a outro que não é o mesmo item. Sem valor, leia o nome no mapeamento de dados do projeto; sem ele, grave só o aviso no topo da página e diga que a propriedade falta.
+"Propriedade de itens a não confundir": ""
 ```
 
 ## Instruções
@@ -38,6 +40,8 @@ flowchart LR
 ```
 
 Não junte compras diferentes num requisito. A etiqueta de cuidados de uma peça, o serviço de imprimir nela e a etiqueta de marca que a empresa entrega pronta são três compras. O requisito de um item parecido não vale para este.
+
+Quando o item parecido é outro requisito da mesma lista, ligue os dois pela propriedade `Propriedade de itens a não confundir`, nos dois lados, e ponha no topo de cada página um aviso com o link do outro. Ter o mesmo fornecedor, a mesma pessoa de contato ou o mesmo nome comum não faz dos dois o mesmo item. A relação não é simétrica sozinha: preencha a ida e a volta.
 
 ### Passo 2
 
@@ -85,6 +89,14 @@ Se você juntar o item, o serviço sobre ele e o item que a empresa entrega pron
 2. Empresa que entrega o item pronto: um requisito.
 3. Pessoa que fornece o item e compra o trabalho nele: dois requisitos.
 
+### Itens parecidos sem aviso
+
+Se você gravar dois requisitos parecidos e não ligar um ao outro, a próxima pesquisa ou mensagem à empresa mistura as medidas, e a pessoa recebe a opção de um item para a compra do outro.
+
+1. Ao achar ou criar um requisito parecido, ligue os dois pela propriedade `Propriedade de itens a não confundir`, nos dois lados.
+2. Ponha no topo de cada página um aviso com o link do outro e do que os separa.
+3. Atualize o título e o contexto do que mudou de medida, para o nome não servir aos dois.
+
 ### Pergunta repetida
 
 Se você perguntar o que a pessoa já respondeu na conversa, ela repete o que disse e perde a vontade de especificar.
@@ -121,6 +133,10 @@ O requisito de etiqueta interna existia, mas era de outro item. Entrevistei a pe
 
 A dúvida voltou ao requisito. Perguntei à pessoa só o que a especificação não cobria, atualizei o mesmo requisito e a mensagem à empresa saiu com a resposta.
 
+### a pessoa avisa que são dois tapetes, um orgânico do piso da tenda e um redondo do provador
+
+Os dois requisitos já existiam e estavam parecidos. Liguei um ao outro pela propriedade, nos dois lados, pus o aviso no topo de cada página, ajustei o título e o contexto do que mudou de medida e deixei cada pedido à empresa separado.
+
 ## Casos-limite
 
 - O requisito já existe e cobre o item: use-o, complete só o que falta e não entreviste de novo.
@@ -128,12 +144,14 @@ A dúvida voltou ao requisito. Perguntei à pessoa só o que a especificação n
 - A pessoa não quer responder agora: grave o que há, com o estado em andamento, e as perguntas em aberto.
 - A compra é de um bem durável ou de um insumo já em estoque: confira antes o estoque, como `pesquisar-compra` manda, e só então especifique.
 - Uma página ficou sem uso: não a mova sem o sim da pessoa.
+- A lista não tem a propriedade de itens a não confundir: grave o aviso no topo das duas páginas e diga que a propriedade falta. Criá-la na lista é decisão do harness do projeto.
 
 ## Pegadinhas
 
 - Um requisito de item parecido parece cobrir o novo. Ele cobre o que o outro item pede, e a etiqueta de cuidados de uma peça não especifica a etiqueta de marca.
 - O serviço sobre um item parece sempre ter requisito próprio. Só tem quando a pessoa fornece o item. Quando a empresa entrega o item pronto, o requisito é um só.
 - A empresa que pergunta a arte, a quantidade e o acabamento parece pedir pressa. A pergunta mostra que a especificação não estava fechada: volte a ela antes de responder.
+- O mesmo fornecedor parece juntar dois requisitos. O fornecedor é o mesmo, e a compra continua sendo duas: cada uma leva a sua medida, a sua arte e o seu pedido.
 - O modelo de briefing sincroniza com o banco de briefings do Notion. Mudar o modelo no repositório muda lá, e a página de lá não se edita à mão.
 
 ## Scripts disponíveis
