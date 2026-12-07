@@ -3,7 +3,7 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - anexar-arquivo-no-whatsapp
     - conversar-no-whatsapp
@@ -65,6 +65,10 @@ Leia essas contagens nos dados do projeto, seguindo `gerenciar-estoque`, e leve 
 A mensagem diz à empresa só o que ela precisa para orçar e a disponibilidade da pessoa: quando ela pode retirar ou levar. Não conte que a pessoa viaja, onde está nem quando chega.
 Confira a disponibilidade no momento do envio, na viagem de `definir-viagem` e no que a pessoa disse hoje, porque uma frase dita horas antes pode ter deixado de valer.
 
+A cidade de entrega ou de retirada que a mensagem cita vem da viagem ativa ou da próxima, seguindo `definir-viagem`, e, sem viagem, da sede da `Empresa de quem compra`, lida na página dela. Nunca a deduza de uma cidade que apareceu na conversa. Diga à pessoa qual cidade usou e de onde ela veio.
+
+Quem assina a mensagem é quem as instruções do projeto definem como remetente, e não quem opera a sessão. Leia o pronome e o artigo dessa pessoa no cadastro antes de redigir, e flexione as frases de quem fala, como "interessada" ou "interessado". Sem pronome cadastrado, use linguagem neutra.
+
 Uma mensagem enviada com dado errado ou a mais se corrige editando-a, não mandando outra. Se não der, diga à pessoa quais empresas ficaram assim.
 
 ### Passo 5
@@ -120,6 +124,14 @@ Se você usar o mínimo de uma empresa como a quantidade a orçar, a pessoa comp
 1. Calcule a quantidade pelas unidades das peças, como o Passo 3 manda.
 2. Pergunte o mínimo a cada empresa e diga o excesso que sobraria.
 
+### Cidade ou gênero deduzidos na mensagem
+
+Se você escrever a cidade de entrega ou uma frase no feminino ou no masculino sem ler a viagem, a sede e o cadastro de quem assina, a mensagem afirma o que não vale e a empresa orça para o lugar errado.
+
+1. Leia a cidade na viagem ativa ou na próxima e, sem viagem, na sede da `Empresa de quem compra`.
+2. Leia o pronome de quem assina no cadastro e flexione as frases dele.
+3. Diga à pessoa a cidade e a fonte, e marque como deduzido só o que nenhuma fonte deu.
+
 ### Preferência de uma opção levada como exigência
 
 Se você escrever na mensagem a cor ou o acabamento que a pessoa só preferiu entre as opções de uma pesquisa, como "o preto é menos pior", a empresa entende que não há outra cor, e a pessoa trava com uma arte que ainda vai mandar.
@@ -154,6 +166,7 @@ Segui no chat do atendente e mandei só o que faltava. Não repeti o texto no ch
 - A empresa que pergunta o CNPJ e o e-mail mostra que a cotação saiu sem eles. Leve os dois em toda mensagem, lidos da página de quem compra, sem perguntar à pessoa.
 - O mínimo de uma empresa parece o padrão do mercado. Ele vale só para ela e não decide a quantidade da pessoa.
 - Uma frase dita horas antes sobre a disponibilidade pode ter deixado de valer. Confira no momento do envio.
+- A cidade da conversa parece a de entrega, e o nome de quem opera a sessão parece o de quem assina. A cidade vem da viagem ou da sede, e o pronome vem do cadastro de quem assina.
 
 ## Scripts disponíveis
 
