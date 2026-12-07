@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -125,6 +125,8 @@ Pergunte se a pessoa topa e se escreve à organização. Quando a própria organ
 
 A primeira mensagem à organização se apresenta e mostra o que a marca tem que responde ao que a organização diz procurar. Pergunta a disponibilidade, de quem é a iniciativa e quem cuida da curadoria e das inscrições, e não pergunta valor, data específica nem dados de público: o lugar da marca no funil ainda está em aberto. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
 
+A apresentação da marca na primeira mensagem é uma frase só, com o que ela é e de onde vem, como "marca autoral de moda de Belo Horizonte". A frase da marca, como o slogan, não entra: o momento com a organização é o de se apresentar e perguntar, e não o de comunicar a marca.
+
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
 
 ### Passo 8
@@ -243,6 +245,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - Os dias de feira parecem tempo livre. Eles ficam fora da programação registrada.
 - Candidato que combina parece pronto quando está cadastrado. Falta o caminho para participar e quem escreve à organização.
 - O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
+- A frase da marca parece fazer parte de toda apresentação. Na primeira mensagem à organização ela fica de fora, mesmo quando o texto da marca a pede em outros lugares.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
 - A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.
 
