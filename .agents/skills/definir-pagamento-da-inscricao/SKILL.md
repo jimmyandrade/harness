@@ -5,8 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
+    - criar-enquete
     - definir-inscricao
     - definir-negociacao
     - definir-tarefa
@@ -16,6 +17,7 @@ metadata:
     - rascunhar-mensagem
     - comentar-em-post
     - definir-agenda
+    - usar-whatsapp-web
 ---
 
 # Definir pagamento da inscrição
@@ -46,6 +48,10 @@ A vaga se confirma depois do pagamento. Antes dele, a mensagem à organização 
 
 Para confirmar o valor, a mensagem pede que a organização o informe e não repete o valor que a marca calculou, porque o valor dela pode ser outro e a conta da marca soaria como uma exigência. A conta da marca fica para a pessoa conferir contra a resposta.
 
+O espaço que a mensagem cita, como meia baia, baia inteira ou o número da baia, é o que a pessoa escolheu para esta edição. O espaço de uma edição anterior, mesmo registrado, não entra no texto: a organização pode vender outro formato agora. Sem a escolha, pergunte à pessoa antes de rascunhar.
+
+Quando a organização manda dois dados de pagamento diferentes, como duas chaves Pix, a mensagem pede que ela diga qual vale, com uma enquete de resposta única por `criar-enquete`, uma opção por chave, escrita como ela mandou e com o horário da mensagem. Ninguém paga antes da resposta, e a chave marcada ainda passa pela conferência do titular do Passo 3.
+
 Com o prazo de pagamento dentro de `Prazo curto para pagar`, a mensagem não pergunta de desconto nem de outra condição: o desconto que a organização já ofereceu por escrito vale como ela disse, e a mensagem pede só o que falta para pagar. Qualquer dúvida sobre o desconto fica para depois do pagamento, com o comprovante.
 
 ### Passo 3
@@ -64,7 +70,7 @@ Registre o resultado como comentário datado na discussão da página da pessoa 
 
 ### Passo 5
 
-Depois do pagamento e do evento na agenda, procure o post de divulgação da organização no Instagram: a pessoa passa o link, ou você o acha pelo perfil da organização. Com o post, proponha um comentário do perfil da marca nele, para dar visibilidade à marca. Sem post, não proponha nada.
+Depois do pagamento e do evento na agenda, procure o post de divulgação da organização: a pessoa passa o link, ou você o acha. A organização costuma divulgar primeiro no grupo da feira no WhatsApp, que a sessão dona do WhatsApp Web lê por `usar-whatsapp-web`, e depois no perfil dela no Instagram. Leia o grupo antes do perfil e não diga que não achou sem ter olhado os dois. Com o post, proponha um comentário do perfil da marca nele, para dar visibilidade à marca. Sem post, não proponha nada.
 
 Leia o post pelo navegador: o texto, a data, o horário, o local e os comentários que já existem, em tom e tamanho. Use esses dados para completar o evento na agenda, por `definir-agenda`, e o registro do evento, conferindo contra o que já está lá. Dado que diverge do que já está registrado vai à pessoa, não se grava sozinho.
 
@@ -120,6 +126,8 @@ Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data 
 - O prazo de pagamento está dentro de `Prazo curto para pagar`: peça só o que falta para pagar, sem perguntar de desconto.
 - A organização já informou titular e banco por escrito e a tela mostra os mesmos: diga que batem e devolva a decisão à pessoa.
 - A tela de conferência não abre ou pede senha: não digite nada. Diga o que falhou e peça a confirmação à organização.
+- A organização mandou duas chaves Pix diferentes: pergunte qual vale por enquete, uma opção por chave, e não pague antes da resposta.
+- A edição anterior foi de meia baia e a organização agora só vende a baia inteira: a mensagem cita o espaço que a pessoa escolheu agora.
 - A chave é de um CNPJ e o nome da tela é um MEI com o número no nome: é o formato normal desse cadastro. Compare o documento e o banco com o que a organização disse.
 - Não há post de divulgação da organização, ou a pessoa não passou o link e o perfil da organização não o mostra: não proponha comentário.
 
@@ -128,6 +136,7 @@ Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data 
 - Perguntar da reserva ou do desconto parece prudência antes de pagar. A reserva vem do pagamento, e com o prazo curto o desconto já oferecido por escrito vale como foi dito.
 - Consultar a chave parece o primeiro passo de pagar. A tela de conferência só mostra o titular: pagar começa em "Continuar", e quem continua é a pessoa.
 - A busca na internet pelo titular costuma voltar vazia para MEI. A tela de conferência do app de pagamento é a fonte.
+- O perfil da organização no Instagram parece o único lugar da divulgação. O grupo da feira no WhatsApp costuma receber o post antes, e a sessão que não é dona pede a leitura à dona em vez de pular o grupo.
 - O post da organização parece só divulgação. Ele também traz data, horário e local que completam o evento e o registro.
 
 ## Scripts disponíveis

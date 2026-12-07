@@ -26,4 +26,5 @@ metadata:
 - Identificar tendências e oportunidades baseadas em dados;
 - Realizar análises preditivas para auxiliar no planejamento;
 - Trabalhar em conjunto com outras áreas para implementar estratégias baseadas em dados;
-- Avaliar o ROI de diferentes iniciativas e campanhas.
+- Avaliar o ROI de diferentes iniciativas e campanhas;
+- Medir, mês a mês, as sessões, os pedidos e a receita vindos de IA e a visibilidade da marca nas respostas das IAs, com a skill `medir-visibilidade-em-ia`. Entrega o número com o que a fonte não prova e não decide o que mudar em conteúdo nem a meta.

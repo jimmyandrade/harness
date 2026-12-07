@@ -3,7 +3,7 @@ name: mesclar-pull-request
 description: Mescla um pull request aberto na branch base e faz o que vem depois do merge, inclusive quando a pessoa avisa que mesclou. Usada quando a pessoa pede para mesclar, colocar na main ou diz que um PR foi mesclado, mesmo sem dizer merge. Não serve para fechar sem merge, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.6.5"
+  version: "0.6.7"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
@@ -92,6 +92,8 @@ Depois do merge, feito aqui ou avisado pela pessoa, faça tudo isto na mesma res
 - [ ] Se o projeto sincroniza o repositório com outra ferramenta, como as páginas de habilidade no Notion, confira a sincronização. Leia os gatilhos do workflow, como `paths`, e as execuções de todos os workflows no commit mesclado antes de esperar. Mudança fora dos gatilhos não sincroniza: diga isso. Execução concluída: diga o resultado. Em andamento: espere como as instruções do projeto mandam. Execução que o `gh` não mostra: confira pelo navegador.
 - [ ] Com `Comunicar novidade após o merge` em `sim`, siga `comunicar-novidade-do-produto` para o PR.
 - [ ] Siga `limpar-copias-de-trabalho` para a cópia de trabalho e a branch local do PR, com a conferência de cada espaço de trabalho, inclusive a branch remota, na mesma resposta.
+- [ ] Liste o que ficou pendente do mesmo trabalho: o que a conversa deixou para depois, o que a limpeza não tocou, como commit local que nunca subiu, e o passo que o merge liberou. Cada item vai pelo nome exato, com quem faz. Antes de listar, confira na fonte se ele ainda existe. Sem pendência, diga isso.
+- [ ] Termine a resposta sugerindo o próximo passo, tirado dessa lista: o item que destrava mais coisa ou que o merge acabou de liberar, com quem faz. A decisão que cabe à pessoa vai como pergunta.
 
 A tarefa do PR nunca fica no status de antes do merge.
 
@@ -138,6 +140,15 @@ Se você só agradece quando a pessoa diz que mesclou, a tarefa fica no status d
 
 1. Confirme o estado MERGED.
 2. Faça o checklist do Passo 3 inteiro na mesma resposta.
+
+### Merge e limpeza sem as pendências
+
+Se você só confirmar o merge e a limpeza, ou só listar o que falta sem sugerir o próximo passo, a pessoa precisa perguntar o que fazer agora.
+
+1. Feche a resposta com a lista de pendências do Passo 3, item por nome.
+2. Sugira o próximo passo a partir da lista, e não só a liste.
+3. Confira cada uma na fonte antes de repetir.
+4. Sem pendência, escreva que não há e que nada precisa de decisão.
 
 ### Merge com conversa aberta
 

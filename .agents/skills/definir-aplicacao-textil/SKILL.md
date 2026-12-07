@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   aliases:
     - definir-aplicacao
   related:
@@ -14,7 +14,7 @@ metadata:
     - definir-estampa
     - evoluir-habilidade
     - identificar-duplicata
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Definir aplicação têxtil
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Modo de aprendizado": "perguntar"
-# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-banco-de-dados` antes de perguntar.
+# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
 # `Banco de aplicações`: uma página por aplicação, ligada às variantes que a têm.
 "Banco de aplicações": ""
 # `Campo da foto da aplicação`: campo de arquivo que guarda a foto da aplicação.
@@ -42,7 +42,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 A aplicação é da variante. Ela vai por cima de um tecido e muda de uma variante para outra, então não se liga ao produto nem ao tecido. A propriedade da variante é opcional e aceita de 0 a N registros: uma variante sem aplicação é válida.
 
-Os nomes vêm das instruções do projeto. Com `Banco de aplicações` vazio, use `procurar-banco-de-dados`, dizendo que o banco guarda aplicações e que precisa de nome, motivo, técnica e foto. Não mude a estrutura do banco.
+Os nomes vêm das instruções do projeto. Com `Banco de aplicações` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda aplicações e que precisa de nome, motivo, técnica e foto. Não mude a estrutura do banco.
 
 ### Passo 2
 
@@ -54,7 +54,7 @@ Uma flor pode ser a estampa de um tecido ou uma aplicação numa variante, e a a
 
 ### Passo 3
 
-Cadastre a aplicação com o nome, o motivo, a técnica, a foto e as variantes. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da aplicação`. Com o campo vazio, use `procurar-banco-de-dados` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
+Cadastre a aplicação com o nome, o motivo, a técnica, a foto e as variantes. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da aplicação`. Com o campo vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
 
 A aplicação não é tecido e não vira linha de composição de tecido. Se ela vai na etiqueta é decisão do cadastro: pergunte à pessoa e registre a resposta no campo que o mapeamento do projeto define para isso. Sem o campo, sugira criá-lo e não crie sem o sim. Não decida sozinha. Corrigir uma aplicação ligada a mais de uma variante muda todas elas, então avise antes de gravar.
 
@@ -103,7 +103,7 @@ Se você gravar a aplicação sem a foto como se estivesse completa, o cadastro 
 Se você usar um nome de banco que o projeto não definiu, a escrita cai no banco errado.
 
 1. Leia `Banco de aplicações` nas instruções do projeto.
-2. Vazio, use `procurar-banco-de-dados`.
+2. Vazio, use `procurar-antes-de-perguntar`.
 3. Não invente um nome.
 
 ## Exemplos de entrada e saída
@@ -123,7 +123,7 @@ Li o banco pelo nome e pelo motivo. A aplicação existia: reaproveitei e liguei
 - A variante não tem aplicação: deixe vazio. Não exija uma.
 - A aplicação é antiga e não tem foto: não cobre, se for anterior à data de corte.
 - A aplicação serve a mais de uma variante: corrija com aviso, porque a correção vale para todas.
-- Um parâmetro de banco ou de campo está vazio nas instruções do projeto: use `procurar-banco-de-dados`.
+- Um parâmetro de banco ou de campo está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
 
 ## Pegadinhas
 

@@ -4,10 +4,10 @@ description: Anexa um arquivo local a uma página do Notion com a linha de coman
 compatibility: Precisa de terminal e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - evoluir-habilidade
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Anexar arquivo no Notion

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.10.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Business Model Canvas": ""
 # `Playbook de oportunidades` é a página que diz quais oportunidades fazem sentido e quais não.
 "Playbook de oportunidades": ""
+# `Políticas de participação` lista as páginas, além do playbook, que dizem quando a marca participa de uma oportunidade, como a política de viagem e a de custo. Vazio, a habilidade procura no workspace as políticas e os playbooks que tratam de participação.
+"Políticas de participação": []
 # `Localidade-sede` é a localidade usada quando não há viagem ativa nem localidade prioritária.
 "Localidade-sede": ""
 "Janela da viagem ativa": "7 dias"
@@ -48,7 +50,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Leia o `Business Model Canvas` e o `Playbook de oportunidades`.
+Leia o `Business Model Canvas`, o `Playbook de oportunidades` e cada página de `Políticas de participação`.
+
+Sem `Políticas de participação`, procure no workspace conectado as políticas e os playbooks que tratam de participação, de custo, de viagem e de curadoria, e leia todos antes de avaliar. A falta deles não impede a avaliação: a resposta diz que não achou e o que procurou.
+
+Um convite da própria organização, em qualquer canal, como uma mensagem direta que chama a marca para expor, é candidato trazido. A ordem é fixa e não espera a pessoa pedir cada etapa: pesquise, registre a oportunidade e só então rascunhe a resposta.
 
 O retorno da empresa sobre uma participação fica na própria página da edição, quase sempre no bloco de notas de reunião, como uma retrospectiva, com resumo, notas, transcrição e comentários. Antes de avaliar o fit, abra cada edição anterior do mesmo grupo e leia esse bloco inteiro, com a transcrição quando o resumo não diz se valeu a pena. Leia também o retorno do ponto de contato realizado. Sem retorno registrado, diga isso. Não deduza o retorno da decisão humana nem do status.
 
@@ -91,13 +97,13 @@ Leia também a bio dos perfis sociais oficiais do grupo e o evento ou o destaque
 
 ### Passo 5
 
-Para cada candidato, até o `Máximo de candidatos por execução`, compare com o playbook e com o canvas. O que o playbook veta cai fora, com o motivo na resposta. Antes de cadastrar, siga `procurar-oportunidade`: se a edição existe, complemente o que faltar sem criar outra, e outra data do mesmo grupo é outra edição. Se não existe, siga `criar-oportunidade`. A decisão humana não é sua: deixe o valor inicial da lista.
+Para cada candidato, até o `Máximo de candidatos por execução`, compare com o playbook, com cada política de participação e com o canvas. O que o playbook ou uma política veta cai fora, com o motivo na resposta. Antes de cadastrar, siga `procurar-oportunidade`: se a edição existe, complemente o que faltar sem criar outra, e outra data do mesmo grupo é outra edição. Se não existe, siga `criar-oportunidade`. A decisão humana não é sua: deixe o valor inicial da lista.
 
-Grave a leitura de fit de cada candidato que passou nas notas de curadoria da edição, como síntese permanente: o que combina e o que não combina com o playbook, com o canvas e com o retorno das edições anteriores do grupo, sem checklist. Edição que ainda não existe é cadastrada antes, por `criar-oportunidade`. Candidato trazido que o playbook veta: diga o motivo, grave-o nas notas se a edição já existe e não cadastre sem pedido da pessoa.
+Grave a leitura de fit de cada candidato que passou nas notas de curadoria da edição, como síntese permanente: o que combina e o que não combina com o playbook, com as políticas de participação, com o canvas e com o retorno das edições anteriores do grupo, sem checklist. Edição que ainda não existe é cadastrada antes, por `criar-oportunidade`. Candidato trazido que o playbook ou uma política veta: diga o motivo, grave-o nas notas se a edição já existe e não cadastre sem pedido da pessoa.
 
-A avaliação do fit é sua e não espera a pessoa pedir: compare com o posicionamento da marca no canvas e no playbook e grave a leitura nas notas de curadoria da edição no mesmo turno, junto com a curadoria por IA, aprovada, vetada ou aguardando revisão humana. Não pergunte se deve avaliar nem se deve registrar. A pergunta fica para a decisão humana, a participação e o contato.
+A avaliação do fit é sua e não espera a pessoa pedir: compare com o posicionamento da marca no canvas, no playbook e nas políticas de participação e grave a leitura nas notas de curadoria da edição no mesmo turno, junto com a curadoria por IA, aprovada, vetada ou aguardando revisão humana. Não pergunte se deve avaliar nem se deve registrar. A pergunta fica para a decisão humana, a participação e o contato.
 
-Cada critério do playbook, como o custo de participação, a curadoria e o público, é conferido numa fonte antes de a leitura de fit ir às notas. Critério sem evidência fica nas notas como pendência, com o que faltou e o canal para perguntar, e a edição não é marcada como pronta para a decisão humana. Não deixe a lista do que verificar no corpo da edição.
+Cada critério do playbook e das políticas de participação, como o custo de participação, a curadoria e o público, é conferido numa fonte antes de a leitura de fit ir às notas. Critério sem evidência fica nas notas como pendência, com o que faltou e o canal para perguntar, e a edição não é marcada como pronta para a decisão humana. Não deixe a lista do que verificar no corpo da edição.
 
 ### Passo 6
 
@@ -115,7 +121,7 @@ Cada candidato que combina leva também o caminho para participar: o link do edi
 
 Cada trecho do playbook que a resposta cita, como o foco atual ou o prazo mínimo, vem com o que ele quer dizer em palavras simples e com o limite do que a página afirma.
 
-Pergunte se a pessoa topa e se escreve à organização. Com o sim ao contato, o rascunho segue `consultar-responsavel-pela-oportunidade`, e nada é enviado antes do sim ao texto.
+Pergunte se a pessoa topa e se escreve à organização. Quando a própria organização convidou a marca, não pergunte se escreve: depois do registro, rascunhe a resposta no mesmo turno, respondendo ao que ela perguntou, e mostre o texto. Com o sim ao contato, ou com o convite, o rascunho segue `consultar-responsavel-pela-oportunidade`, e nada é enviado antes do sim ao texto.
 
 A primeira mensagem à organização se apresenta e mostra o que a marca tem que responde ao que a organização diz procurar. Pergunta a disponibilidade, de quem é a iniciativa e quem cuida da curadoria e das inscrições, e não pergunta valor, data específica nem dados de público: o lugar da marca no funil ainda está em aberto. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
 
@@ -149,6 +155,14 @@ Se você responder só o que existe sobre uma edição cadastrada e perguntar se
 1. Compare a edição com o canvas e com o playbook na hora.
 2. Grave a leitura nas notas de curadoria e marque a curadoria por IA.
 3. Deixe a decisão humana como está e pergunte só se a pessoa topa participar.
+
+### Resposta antes do registro
+
+Se você rascunhar a resposta ao convite de uma organização antes de pesquisar e de registrar a oportunidade, o texto promete o que as políticas talvez vetem, e a oportunidade fica fora do Notion.
+
+1. Pesquise a organização e a edição e confira cada critério do playbook e das políticas de participação.
+2. Registre a oportunidade por `procurar-oportunidade` e `criar-oportunidade`, com a leitura de fit nas notas de curadoria.
+3. Só então rascunhe a resposta, e envie só com o sim ao texto.
 
 ### Busca sem teto
 
@@ -206,6 +220,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 
 ## Casos-limite
 
+- A organização convidou a marca e a pessoa trouxe a conversa: pesquise, registre a oportunidade, avalie com todas as políticas de participação e só depois rascunhe a resposta.
 - A pessoa trouxe uma feira, um edital ou um evento e quer saber se combina: avalie só esse candidato, sem busca, e grave a leitura nas notas de curadoria.
 - A pessoa pergunta se já prospectamos uma edição que existe sem leitura de fit: avalie e grave agora, sem perguntar.
 - O candidato trazido não tem data ou ano em fonte confiável: pergunte antes de avaliar.
@@ -227,6 +242,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - O resultado mais recente da busca parece o mais importante. A fila é a prioridade do grupo.
 - Os dias de feira parecem tempo livre. Eles ficam fora da programação registrada.
 - Candidato que combina parece pronto quando está cadastrado. Falta o caminho para participar e quem escreve à organização.
+- O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
 - A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.
 

@@ -14,11 +14,11 @@
     "typescript": "7.0.2"
   },
   "name": "harness",
-  "version": "1.124.0",
+  "version": "1.138.0",
   "scripts": {
     "build": "tsc -p vocabulary/tsconfig.build.json",
     "prepare": "npm run build",
-    "test": "node --test \".agents/scripts/**/*.test.ts\" \"vocabulary/api/**/*.test.ts\""
+    "test": "node --test \".agents/scripts/**/*.test.ts\" \".agents/scripts/*/*.test.js\" \".agents/skills/*/scripts/*.test.js\" \"vocabulary/api/**/*.test.ts\""
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "exports": {

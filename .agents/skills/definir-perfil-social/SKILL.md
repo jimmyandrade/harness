@@ -5,13 +5,15 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.12.0"
   related:
     - analisar-perfil-social
+    - definir-empresa
     - definir-grafia
     - definir-pessoa
     - identificar-duplicata
     - mesclar-registro
+    - procurar-cnpj
 ---
 
 # Definir perfil social
@@ -64,6 +66,10 @@ Ligue o perfil ao que ele representa. Um perfil que é a conta própria de uma f
 
 Cada perfil entra só no que representa, e uma mesma feira pode ter o perfil da empresa, o da feira e o da edição. Quando o organizador é uma pessoa física, o perfil dela entra só nos da pessoa, e a skill não cria uma empresa para isso. Sem certeza de qual deles é, ligue à página onde o perfil apareceu e diga na resposta qual ligação ficou em aberto.
 
+Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure a organizadora na bio, no link da bio, no regulamento e nos posts do perfil, verifique com `identificar-duplicata` se a pessoa e o perfil dela já existem e cadastre o que faltar: a pessoa com `definir-pessoa` e o perfil dela com esta habilidade, ligado à pessoa. A organização que já está na lista é usada, sem criar outra. O que a fonte não traz, como e-mail ou localidade, a resposta diz que ficou sem fonte, e a falta não adia o cadastro.
+
+A empresa de quem organiza segue `definir-empresa`, que procura o CNPJ com `procurar-cnpj` antes de pedi-lo à pessoa.
+
 Perfil ligado a uma oportunidade, a um grupo de oportunidades, a quem organiza uma delas ou à empresa do local segue `analisar-perfil-social` na mesma resposta, sem perguntar. A análise decide se a oportunidade combina com a marca, e quem cadastra o perfil de uma feira quer essa resposta.
 
 ## Problemas comuns
@@ -108,6 +114,14 @@ Se você disser que o perfil não tem página e perguntar se a pessoa quer o cad
 2. Ligue ao que ele representa, como o Passo 5 manda.
 3. Perfil de oportunidade, de grupo ou de quem organiza: siga `analisar-perfil-social`.
 
+### Organizadora deixada sem cadastro
+
+Se você cadastrar o perfil da feira e só avisar que a organizadora não está na lista, ou perguntar se a pessoa quer o cadastro dela, a pessoa volta só para dizer sim.
+
+1. Procure a organizadora nas fontes do perfil e verifique com `identificar-duplicata` se a pessoa e o perfil dela existem.
+2. Cadastre o que faltar na mesma resposta, a pessoa com `definir-pessoa` e o perfil ligado a ela.
+3. Diga na resposta o que cadastrou e o que ficou sem fonte.
+
 ### Parecido juntado
 
 Se você tratar o perfil parecido como o mesmo cadastro, dois perfis viram um.
@@ -143,6 +157,7 @@ Liguei os dois em Não confundir com na hora. A variação de nome recebeu a for
 - Só saber se já existe: pare e siga `identificar-duplicata`.
 - O print mostra um perfil ausente: crie esse perfil, grave o que o print mostra e ponha o print nas capturas de tela.
 - A pessoa pergunta se o perfil já está registrado e ele não tem página: cadastre sem perguntar e ligue ao que ele representa.
+- O perfil de feira cita quem organiza e a lista não tem a organizadora: cadastre a pessoa e o perfil dela na mesma resposta, sem perguntar.
 - O perfil só aparece como link no texto de uma oportunidade: está ausente. Cadastre, ligue à oportunidade e siga `analisar-perfil-social`.
 
 ## Pegadinhas
@@ -151,6 +166,7 @@ Liguei os dois em Não confundir com na hora. A variação de nome recebeu a for
 - A URL do website parece o título. Ela fica na URL do perfil.
 - Não confundir com parece um comentário no chat. O vínculo entra na propriedade na hora e a variação separa a busca.
 - O print parece existir só na conversa. É um arquivo no computador, e a skill o sobe para as capturas de tela.
+- A organizadora parece assunto para perguntar depois. Quem cadastra o perfil da feira cadastra também quem organiza, e o que faltar de dado vira aviso na resposta.
 - Um perfil só parece pessoa única. A pessoa relacionada pode estar duplicada na lista de pessoas. Essa checagem fica com `identificar-duplicata`.
 
 ## Scripts disponíveis

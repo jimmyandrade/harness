@@ -54,3 +54,10 @@ Funcionalidade: Produção por unidade e tamanho
       Quando a pessoa pede para cadastrar 10 unidades novas
       Então a resposta mostra a diferença e pergunta antes de numerar
       E nenhuma unidade é criada antes da resposta
+
+  Exemplo: Correção de unidade abre a habilidade e comenta sem pedido
+    Dado que a pessoa pede para corrigir a unidade Kimona Kohaku M #01 porque o tamanho certo é M
+    Quando a skill corrige a unidade
+    Então a unidade é religada à variante M e o título é acertado
+    E um comentário datado com o antes, o depois, o motivo e quem pediu é gravado na mesma passada
+    E a pessoa não precisa pedir o comentário

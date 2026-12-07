@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -16,8 +16,9 @@ metadata:
     - diagnosticar-funil
     - evoluir-habilidade
     - inscrever-na-oportunidade
+    - registrar-atendimento
     - organizar-ponto-de-contato
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
     - procurar-email
     - perfilar-tom-de-voz
     - procurar-oportunidade
@@ -48,7 +49,7 @@ Conversa ligada a um negócio, como cotação, proposta, parceria ou venda, fica
 
 Leia a descrição da lista de negociações no esquema antes de gravar: se ela proíbe o contato com a organização de uma oportunidade, como a de uma feira, esse contato não é negociação. Ele fica na discussão da página da pessoa e na da empresa organizadora, e a inscrição fica na página da inscrição.
 
-Os nomes das listas e das propriedades vêm do mapeamento de dados do projeto, ou dos parâmetros das instruções do projeto onde a ferramenta não lê o mapeamento. Este texto usa os conceitos: negociação, pessoa, empresa, cronograma, inscrição, empresa abordada, pessoa abordada e oportunidade. Se o nome da lista não estiver no mapeamento nem nos parâmetros, use `procurar-banco-de-dados`, dizendo para que serve a lista. Se a lista não estiver no workspace conectado, pare e peça. Não adivinhe o nome.
+Os nomes das listas e das propriedades vêm do mapeamento de dados do projeto, ou dos parâmetros das instruções do projeto onde a ferramenta não lê o mapeamento. Este texto usa os conceitos: negociação, pessoa, empresa, cronograma, inscrição, empresa abordada, pessoa abordada e oportunidade. Se o nome da lista não estiver no mapeamento nem nos parâmetros, use `procurar-antes-de-perguntar`, dizendo para que serve a lista. Se a lista não estiver no workspace conectado, pare e peça. Não adivinhe o nome.
 
 ```mermaid
 flowchart LR
@@ -64,31 +65,33 @@ flowchart LR
 
 ### Passo 2
 
-Com negócio, a negociação é uma por oportunidade, a edição com data. Ache a negociação dessa oportunidade antes de criar outra. Uma edição nova da mesma empresa e da mesma pessoa é negociação nova: ela cita o link da anterior e não herda o histórico, que fica na antiga. Ligue a página à empresa abordada, à pessoa abordada e a uma oportunidade só. Se uma segunda pessoa da mesma empresa falar, confira no schema se a pessoa abordada aceita mais de uma antes de somar. Se não aceitar, pergunte.
+Com negócio, a negociação é uma por oportunidade, a edição com data. Ache a negociação dessa oportunidade antes de criar outra. Uma edição nova da mesma empresa e da mesma pessoa é negociação nova: ela cita o link da anterior e não herda o histórico, que fica na antiga. Ligue a página à empresa abordada, à pessoa abordada e a uma só oportunidade. Se uma segunda pessoa da mesma empresa falar, confira no schema se a pessoa abordada aceita mais de uma antes de somar. Se não aceitar, pergunte.
 
 Negociação que nasceu de uma ata de reunião, com o nome padrão e as propriedades vazias, não está pronta. Complete-a já: o nome diz o que se negocia e com quem, a data de início é a do primeiro contato, e a empresa abordada e a pessoa abordada vêm dos cadastros. O que a ata decidiu vira comentário datado. O que nenhuma fonte diz fica vazio, com aviso.
 
-Outra empresa que passa a cotar o item que a primeira não faz é negociação própria, com a conversa dela. A negociação da primeira registra a mudança.
+Outra empresa que passa a cotar o item que a primeira não faz é negociação própria. A da primeira registra a mudança.
 
-Especificação passada ou combinada numa negociação, como grade, cores, modelagem, quantidade, prazo ou tamanho do lote, vai para a página da negociação no sistema de conhecimento do projeto, em comentário datado, ou na propriedade própria quando existe. A memória do assistente e o histórico da conversa não são onde ela mora: a pessoa e as outras sessões só a acham no sistema de conhecimento. Grave a especificação na mesma resposta em que ela chega, e diga o link do registro.
+Especificação passada ou combinada numa negociação, como grade, cores, modelagem, quantidade, prazo ou tamanho do lote, vai para a página da negociação no sistema de conhecimento do projeto, em comentário datado, ou na propriedade própria quando existe. A memória do assistente e a conversa não a guardam: só o sistema de conhecimento a mostra à pessoa e às outras sessões. Grave-a na mesma resposta em que chega e diga o link.
 
 ### Passo 3
 
-Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma DM do Instagram, sem colar o texto, não peça o texto. Leia a conversa você mesmo, pela `Ordem dos canais de execução`, e passe ao canal seguinte só quando o anterior não existir ou falhar. Sem conector, o navegador do app e a extensão do navegador leem a conversa na conta em que a pessoa já está logada. Peça a colagem só quando nenhum canal ler, e diga o que falhou em cada um.
+Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma DM do Instagram, sem colar o texto, não peça o texto. Leia a conversa você mesmo, pela `Ordem dos canais de execução`, e passe ao canal seguinte só quando o anterior não existir ou falhar. Sem conector, o navegador do app e a extensão leem a conversa na conta já logada. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 
-Grave cada troca como um comentário na discussão da página da negociação, ou da pessoa quando não há negócio, uma por data ou bloco de mensagens. Comece com `Data da mensagem:` e a data, ou `Data do registro:` quando for uma ação do negócio sem mensagem, e diga o canal e quem falou. Resuma os fatos: datas, horários, valores, decisões e pendências. Cite entre aspas só a frase cuja grafia importa, como um horário dito de outro jeito. Antes de gravar, leia os comentários que já existem e não repita a mesma mensagem.
+Grave cada troca como um comentário na discussão da página da negociação, ou da pessoa quando não há negócio, uma por data ou bloco de mensagens. Comece com `Data da mensagem:` e a data, ou `Data do registro:` quando for uma ação do negócio sem mensagem, e diga o canal e quem falou. Resuma os fatos: datas, horários, valores, decisões e pendências. Cite entre aspas só a frase cuja grafia importa, como um horário dito de outro jeito. Antes de gravar, leia os comentários e não repita a mensagem.
+
+Depois de gravar, ou quando outra sessão disser que gravou, leia o texto do comentário com a busca de comentários: a página só mostra quantas discussões existem. Diga que o registro está feito só depois de comparar o comentário com a troca (data, canal, quem falou, texto e pendência).
 
 Não deduza o canal da mensagem. Se a pessoa não o disse e a evidência não deixa claro se veio por Instagram, WhatsApp, e-mail ou outro, pergunte o canal antes do primeiro registro. Antes de concluir, compare o canal e o identificador gravados com a evidência e corrija qualquer dedução.
 
-Com o canal WhatsApp confirmado, veja se o número foi dado. Sem ele, leia-o no WhatsApp Web, por `usar-whatsapp-web`, e só pergunte se nada o traz. Enquanto não houver o número, escreva "número de WhatsApp pendente de confirmação" no comentário, sem preencher o telefone com dado incerto nem reaproveitar outro número.
+Com o canal WhatsApp confirmado, veja se o número foi dado. Sem ele, leia-o no WhatsApp Web, por `usar-whatsapp-web`, e só pergunte se nada o traz. Sem o número, escreva "número de WhatsApp pendente de confirmação" no comentário, sem preencher o telefone com dado incerto nem reaproveitar outro número.
 
-Quando a pessoa entrega o histórico de uma conversa, como uma exportação, um zip, um print ou um texto colado, ela pede também, sem dizer, que tudo o que faz sentido nele fique no Notion, na mesma rodada e sem perguntar. Leia o histórico todo, leia antes os comentários que já existem e grave um comentário datado por data ou bloco de mensagens, com a pendência de cada bloco. Ele entra na página da pessoa e, quando aplicável, na da empresa, da oportunidade ou do grupo.
+Quando a pessoa entrega o histórico de uma conversa, como exportação, zip, print ou texto colado, ela pede também, sem dizer, que tudo o que faz sentido nele fique no Notion, na mesma rodada e sem perguntar. Leia o histórico todo, leia antes os comentários que já existem e grave um comentário datado por data ou bloco de mensagens, com a pendência de cada bloco. Ele entra na página da pessoa e, quando aplicável, na da empresa, da oportunidade ou do grupo.
 
 Chave Pix, documento e outro dado sensível ficam de fora. O perfil do tom segue `perfilar-tom-de-voz`, também na mesma rodada. A resposta diz o que persistiu, com os links, e o que ficou de fora, com o motivo.
 
 Ao registrar ou retomar uma negociação comercial, diga em que etapa do funil ela está, por `diagnosticar-funil`.
 
-Registre o comentário datado em cada página relacionada e aplicável, como a da pessoa, a da empresa, a da negociação, a da oportunidade e a do ponto de contato da edição, mesmo quando a mensagem colada não muda nenhuma propriedade. Se faltar identificar uma relação, preserve a evidência no destino seguro e diga a pendência no comentário e na resposta. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz isso.
+Registre o comentário datado em cada página relacionada, como a da pessoa, da empresa, da negociação, da oportunidade e do ponto da edição, mesmo sem mudar propriedade. Se faltar identificar uma relação, preserve a evidência no destino seguro e diga a pendência no comentário e na resposta. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz.
 
 Quando o e-mail da empresa diz que o status se acompanha num painel, a pendência segue `acompanhar-retornos-pendentes`, que registra também o painel.
 
@@ -110,11 +113,11 @@ Antes de perguntar à pessoa um fato sobre oportunidade, ponto de contato, viage
 - [ ] Página da oportunidade e do ponto de contato
 - [ ] E-mail, com `procurar-email`
 
-Pergunte só o que nenhuma fonte responde e diga quais você consultou. Se duas fontes divergem, mostre as duas com a data de cada uma. Não escolha uma.
+Pergunte só o que nenhuma fonte responde e diga quais consultou. Se duas divergem, mostre as duas com a data de cada uma, sem escolher.
 
-Antes de redigir ou enviar a retomada de um contato, leia nos comentários a data e o canal da troca anterior. A mensagem anterior que a pessoa cola vale com a data que ela tem: "hoje", "agora" e "estamos" eram do dia dela, e o que mudou desde então vem das fontes.
+Antes de redigir ou enviar a retomada de um contato, leia nos comentários a data e o canal da troca anterior. A mensagem anterior colada vale com a data dela: "hoje", "agora" e "estamos" eram do dia dela, e o que mudou desde então vem das fontes.
 
-Não presuma que o contato anterior foi no mesmo canal do atual: confirme o canal antes de escrever. O texto diz o canal certo, como "pelo Instagram", e não "por aqui" quando o canal mudou. Diga como o contato foi achado quando a pessoa contar, como a postagem ou o site, e não invente a origem.
+Não presuma que o contato anterior foi no mesmo canal do atual: confirme o canal antes de escrever. O texto diz o canal certo, como "pelo Instagram", e não "por aqui" quando o canal mudou. Diga como o contato foi achado quando a pessoa contar, sem inventar a origem.
 
 Quando nenhuma fonte tem registro de contato, ou quando a pessoa pede para abordar uma empresa, organização ou pessoa, siga `abordar-contato`. O registro da troca, depois do envio, segue o Passo 3.
 
@@ -138,7 +141,7 @@ Se você pedir o texto de uma DM que a pessoa só avisou que chegou, ela cola o 
 
 1. Leia a conversa pela `Ordem dos canais de execução`: conector, linha de comando, API, navegador do app e extensão do navegador.
 2. Siga com o texto lido: registre a troca como o Passo 3 manda e escreva a resposta por `redigir-com-tom-de-voz`.
-3. Peça a colagem só quando nenhum canal ler, e diga o que falhou em cada um.
+3. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 
 ### Contato retomado no canal errado
 
@@ -254,6 +257,7 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 ## Casos-limite
 
 - A negociação não existe, ou é de outra edição da mesma empresa: busque pela empresa e pela oportunidade antes de criar, e só crie quando há negócio.
+- A conversa é um atendimento falado a uma pessoa cliente, com áudio ou transcrição: não grave aqui, siga `registrar-atendimento`.
 - A conversa é um convite, um agradecimento ou um café, sem negócio: grave na discussão da página da pessoa. Não crie negociação.
 - A lista de negociações proíbe o contato com a organização de feiras: grave a DM e o formulário na discussão da pessoa e da inscrição. Não crie negociação.
 - A pessoa avisa de um contato por um canal sem conector e sem colar o texto: leia a conversa pelo navegador do app e, se não abrir, pela extensão do navegador. Não peça o texto antes.

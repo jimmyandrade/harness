@@ -3,7 +3,7 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.10.4"
+  version: "0.11.0"
   related:
     - rascunhar-mensagem
     - acompanhar-retornos-pendentes
@@ -15,6 +15,7 @@ metadata:
     - evoluir-habilidade
     - rotular-item
     - usar-whatsapp-web
+    - escrever-data
 ---
 
 # Acompanhar resposta no WhatsApp
@@ -58,13 +59,15 @@ Prévia que repete o nosso texto não decide, porque mostra só a última mensag
 
 O mesmo vale para a linha que mudou: o contato escreveu depois da última leitura da rotina, mesmo que a prévia seja uma figurinha, uma reação ou um "ok" e o contador esteja em zero. A prévia mostra só a última mensagem, e as anteriores podem trazer um pedido ou uma pergunta. Peça à dona que abra a conversa, leia tudo desde a nossa última mensagem e liste cada item de ação da nossa parte, como pergunta, pedido, proposta de horário ou documento. Não classifique a mudança como "só uma figurinha" sem ter lido.
 
+Num grupo, a resposta pode vir de qualquer participante, não só de quem a mensagem cita ou menciona: outra pessoa pode responder no lugar dela, perguntar algo novo sobre o assunto ou resolvê-lo. Leia todas as mensagens do grupo desde a nossa e liste cada pergunta, pedido ou aviso, com quem escreveu e o horário. A resposta da pessoa citada não encerra a leitura: a pergunta de outro participante também espera a nossa resposta.
+
 A rotina sabe o nome de cada conversa do filtro. Quando a contagem muda em relação à leitura anterior, compare os nomes e diga quais entraram e quais saíram, abrindo a conversa nova para ler o assunto. Nunca encerre a leitura com "não identifiquei quais são": peça à dona a lista completa dos nomes.
 Antes de qualquer ferramenta do Chrome, leia `usar-whatsapp-web` e liste as sessões. A rotina não é a dona: ela pede a leitura da lista à dona, por mensagem entre sessões, e não abre aba. O prompt da rotina não manda abrir aba nem usar "uma nova".
 Ache a conversa e siga `usar-whatsapp-web` para o resto: o botão do aviso e o QR code são da dona.
 
 ### Passo 3
 
-Quando a resposta chega, a rotina avisa a pessoa, com a data inteira e o dia da semana calculado como a regra do dia da semana manda, e troca `Ação esperada` por `Respondida`, por `rotular-item`. A conversa sai do filtro, e a rotina segue como está.
+Quando a resposta chega, a rotina avisa a pessoa, com a data inteira e o dia da semana calculado como `escrever-data` manda, e troca `Ação esperada` por `Respondida`, por `rotular-item`. A conversa sai do filtro, e a rotina segue como está.
 A conversa que passa de `Dias sem resposta para avisar` sem resposta ganha um aviso, uma vez, e mantém a etiqueta.
 Sem nenhuma conversa na etiqueta, a rotina diz isso em uma linha.
 Conversa cuja última mensagem é nossa e é só uma abertura, como "Oi", mandada sem passar pelo Claude e sem linha no registro, deixa o assunto sem seguimento. A rotina avisa a pessoa, lê o cadastro e o histórico da pessoa ou da empresa, e propõe a mensagem de conteúdo, como `rascunhar-mensagem` manda, para a pessoa dar o sim. Ela não envia sozinha.
@@ -180,6 +183,7 @@ A prévia da linha repetia o nosso texto sobre a montagem. Pedi à dona que abri
 - O QR code aparece na execução: pare e avise que o WhatsApp Web precisa ser conectado.
 - O contato passou de `Dias sem resposta para avisar` sem responder: avise uma vez e mantenha a etiqueta.
 - A mensagem do contato só copia o nosso texto, sem nada novo: não é resposta. Mantenha a etiqueta.
+- Num grupo, a pessoa citada responde e outro participante pergunta outra coisa: avise as duas, com quem escreveu e o horário, e proponha a resposta à pergunta que ficou aberta.
 - A pessoa recusa o acompanhamento: a conversa não leva `Ação esperada` e a mensagem sai dos próximos passos.
 - Nenhuma conversa com a etiqueta: a rotina diz isso em uma linha e termina.
 - O prazo vence hoje e a pessoa já está na sessão: confira a conversa e não pergunte se acompanha.
@@ -194,6 +198,7 @@ A prévia da linha repetia o nosso texto sobre a montagem. Pedi à dona que abri
 - Perguntar se cria a rotina parece deixar a decisão com a pessoa. Quando a conversa segue para outro assunto, a pergunta some e a resposta do contato espera sem ninguém ver.
 - A rotina agendada roda numa sessão nova, sem as abas da sessão anterior, e pede a leitura à dona, como `usar-whatsapp-web` manda, em vez de abrir a própria aba. Um prompt que diz "a aba que já estiver aberta ou uma nova" leva a rotina a abrir a própria: a dona pode ter outro título, como "Sessão centralizada para WhatsApp Web", e a rotina deve achá-la pela lista de sessões.
 - A cópia do nosso texto na mensagem do contato parece resposta pronta. Quem copia costuma intercalar a resposta entre os trechos, ou não responder tudo: leia o que sobra depois de tirar a cópia, pergunta por pergunta.
+- Num grupo, a resposta da pessoa citada parece fechar o acompanhamento. Outro participante pode ter perguntado algo no meio, e essa pergunta fica sem resposta se a leitura parar na primeira.
 - Na lista, "Você:" antes da prévia só aparece em grupo. Na conversa individual, a mensagem que você enviou tem os vistos antes da prévia, e a do contato não tem.
 - A lista mostra o horário só nas mensagens de hoje. De ontem em diante, mostra "Ontem", o dia da semana ou a data, sem a hora.
 - Se a pessoa já abriu a conversa, em qualquer janela, o contador de não lidas some e a rotina não reconhece a resposta por ele: compare o horário da última mensagem do contato com o da sua.

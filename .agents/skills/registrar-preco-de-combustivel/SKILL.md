@@ -4,14 +4,15 @@ description: Registra o preço de combustível visto num posto da estrada, com d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.1.7"
   related:
     - definir-empresa
     - definir-viagem
     - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
+    - escrever-valor-monetario
 ---
 
 # Registrar preço de combustível
@@ -28,7 +29,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-banco-de-dados`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
+O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-antes-de-perguntar`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
 
 ### Passo 2
 
@@ -149,7 +150,7 @@ Não criei a linha: o posto está na contramão e não dá para virar. Avisei qu
 - Dois postos da mesma bandeira e do mesmo preço no mesmo trecho são dois postos, até a pessoa dizer o contrário.
 - O horário do cupom é o do pagamento, não o da leitura da placa de outro posto.
 - A posição lida parece a do posto. Ela está à frente dele, porque o carro não para enquanto a pessoa avisa e a posição é consultada.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

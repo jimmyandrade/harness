@@ -5,13 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-grupo-de-oportunidades
     - definir-local-fisico
     - definir-negociacao
+    - escrever-data
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-oportunidade
@@ -64,14 +65,19 @@ Ligue a oportunidade, uma só, e as demais relações que o mapeamento do ponto 
 Grupo de oportunidade que não veio fica com `definir-grupo-de-oportunidades`. Não invente.
 Não preencha fórmula, rollup nem botão. Não escreva a oportunidade nem o contrato no corpo da página.
 
-O número do título é o maior número que aparece no nome dos pontos da lista mais um. Ponto de um dos `Tipos sem número` fica sem número no título e sem ordem visual. Releia os nomes antes de numerar: a pessoa pode ter renumerado os pontos.
+O número do título segue a ordem do início da execução, com data e hora: o ponto que começa antes tem o número menor, mesmo no mesmo dia. O ponto que começa depois de todos recebe o maior número que aparece no nome dos pontos da lista mais um.
+O ponto que começa antes de um ponto já numerado fica com o número desse ponto, e ele e cada ponto seguinte sobem um, no nome e na ordem visual, sem perguntar. Só pontos com o mesmo início, ou sem horário no mesmo dia, mantêm a ordem de criação. Diga o que renumerou.
+Ponto de um dos `Tipos sem número` fica sem número no título e sem ordem visual. Releia os nomes antes de numerar: a pessoa pode ter renumerado os pontos.
+
+Ponto com o status de cancelado perde o número: o nome fica sem ele e a ordem visual fica vazia, e não deixa lacuna na numeração. Ao cancelar um ponto numerado, tire o número dele e renumere os seguintes, no nome e na ordem visual, sem perguntar. Diga o que renumerou.
+Cada página que o cancelamento ou a renumeração mudou recebe um comentário datado, para a auditoria: o que mudou, de qual número para qual e por quê. O comentário vai na página, nunca no corpo nem numa propriedade, e a resposta diz que ele foi gravado.
 A ordem visual pode estar vazia num ponto antigo, e uma ordenação a põe por último. Leia também os nomes antes de numerar e não repita o número de outro ponto.
 Preencha a ordem visual com o mesmo número do título.
 Preencha o ciclo com o período que contém a data de início da execução, ou a da oportunidade quando o ponto não tem data. O ciclo do trimestre anterior esconde o ponto no trimestre certo.
 Ponto sem ciclo ou sem ordem visual some das visões da lista, que filtram e ordenam por esses campos.
 
 O status começa em Não iniciada, salvo se a pessoa disser outro que a lista já tem.
-Participação confirmada, reserva ou pré-produção citadas nas páginas não mudam o status.
+Com a inscrição confirmada ou a taxa paga e o ponto ainda por começar, o status começa no de pré-produção, quando a lista o tem: a preparação já começou. Uma reserva provisória não muda o status.
 
 O início da execução só entra quando a pessoa disse a data ou quando a oportunidade a traz confirmada. O fim só entra com a data dita.
 Uma reserva provisória não é data confirmada: pergunte, ou deixe vazio e diga que ficou vazio.
@@ -85,7 +91,7 @@ Vale ao criar e ao achar um ponto que já existe.
 
 1. Sem ciclo: preencha o ciclo sem perguntar, pela data de início do ponto ou da oportunidade, e diga o que preencheu. Sem data para escolher, pergunte.
 2. Ordem visual vazia: preencha com o número do nome, quando nenhum outro ponto o usa.
-3. Número repetido no nome: renumere sem perguntar. Fica com o número o ponto mais antigo, e o mais novo recebe o maior número mais um, no nome e na ordem visual. Diga o que renumerou.
+3. Número repetido no nome, ou fora da ordem do início da execução: renumere sem perguntar pela ordem do início, como o Passo 2 manda, no nome e na ordem visual. Diga o que renumerou.
 4. Início da execução vazio: diga isso, com o que falta para preencher. Com o dia e o horário sabidos, grave.
 5. Início em intervalo do dia com ele mesmo e sem horário: troque por data única.
 6. Data já passada com status de fase anterior à execução: pergunte qual status vale. Não escolha sozinha.
@@ -102,7 +108,7 @@ No WhatsApp, leia a conversa desde o início, rolando até a primeira mensagem, 
 
 Mostre o nome, o status e o link do que criou ou corrigiu, com o que preencheu sem perguntar.
 Diga o que ficou vazio e o que depende de uma resposta.
-A data do evento na resposta sai no formato da data com dia da semana. Calcule o dia da semana com a data, o horário e o fuso, como a regra do dia da semana manda, antes de responder. Não copie esse dia para o início da execução.
+A data do evento na resposta sai no formato da data com dia da semana. Calcule o dia da semana com a data, o horário e o fuso, como `escrever-data` manda, antes de responder. Não copie esse dia para o início da execução.
 Não marque a tarefa como concluída.
 Os itens do cronograma de horários, como montagem, início, fim, desmontagem e blocos, ligam sempre à oportunidade e, havendo ponto de contato correspondente, também a ele. A atividade formativa sem ponto de venda liga só à oportunidade.
 Gravar o evento na agenda fica com `organizar-ponto-de-contato`, que segue `definir-agenda`.
@@ -113,18 +119,18 @@ Gravar o evento na agenda fica com `organizar-ponto-de-contato`, que segue `defi
 
 Se você criar o ponto com o status da fase que a oportunidade sugere, ou com a data de uma reserva provisória, a página nasce com um fato que a pessoa não disse.
 
-1. O status começa em Não iniciada, salvo o que a pessoa disser.
+1. O status começa em Não iniciada, ou no de pré-produção com a inscrição confirmada ou a taxa paga, salvo o que a pessoa disser.
 2. O início da execução só entra quando a pessoa disse a data ou a oportunidade a traz confirmada.
 3. Reserva provisória não é data: pergunte, ou deixe vazio e diga que ficou vazio.
 4. Início vazio: diga na resposta. Sem horário, grave só a data, como data única.
 
 ### Ponto criado fora das visões
 
-Se você numerar só pela ordem visual ou deixar o ciclo e a ordem visual vazios, o número se repete e o ponto não aparece na visão por trimestre.
+Se você numerar só pela ordem visual, sem olhar o início dos outros pontos, ou deixar o ciclo e a ordem visual vazios, o número se repete, sai fora da ordem dos eventos e o ponto não aparece na visão por trimestre.
 
-1. Numere pelo maior número nos nomes dos pontos, mais um.
+1. Numere pela ordem do início da execução, com data e hora: quem começa depois de todos recebe o maior número nos nomes mais um, e quem começa antes de um ponto numerado fica com o número dele e empurra os seguintes.
 2. Preencha a ordem visual com esse número e o ciclo do período da data de início.
-3. Ao achar ponto existente sem ciclo, preencha sem perguntar e diga. Número repetido no nome: renumere sem perguntar e diga.
+3. Ao achar ponto existente sem ciclo, preencha sem perguntar e diga. Número repetido ou fora da ordem do início: renumere sem perguntar e diga.
 
 ### Status que ficou para trás
 
@@ -178,7 +184,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### crie a página nos pontos de contato dessa oportunidade
 
 Busquei o pedaço do nome nas duas listas e achei uma oportunidade.
-Numerei o ponto pelo maior número nos nomes mais um e liguei a oportunidade.
+O ponto começava depois de todos, então numerei pelo maior número nos nomes mais um e liguei a oportunidade.
 Preenchi a ordem visual e o ciclo do período da data.
 Deixei o status em Não iniciada e o início vazio, porque a data era só uma reserva provisória.
 Mostrei o nome, o status e o link, disse que o início ficou vazio e perguntei a data.
@@ -190,7 +196,11 @@ Preenchi o ciclo pela data de início e a ordem visual pelo número do nome, e d
 
 ### os dois pontos estão com o número 34
 
-Mantive o número no mais antigo e renumerei o mais novo para o maior número mais um, no nome e na ordem visual. Disse o que mudou.
+Renumerei pela ordem do início: o que começa antes ficou com o 34, e o outro subiu, junto com os pontos seguintes, no nome e na ordem visual. Disse o que mudou.
+
+### a feira de sábado ao meio-dia ficou com número maior que a festa de sábado às 14h
+
+Os dois são no mesmo dia, mas a feira começa antes. Troquei os números no nome e na ordem visual, sem perguntar, e disse o que mudou.
 
 ### em quais baias a gente já ficou nessa feira?
 
@@ -217,7 +227,10 @@ Perguntei qual status vale. Não mudei sozinha.
 ## Pegadinhas
 
 - Existir oportunidade, inscrição, cronograma, local, data ou custo parece provar que houve venda. Não prova: pergunte.
-- Participação confirmada na oportunidade parece pedir um status adiantado. O status de um ponto novo é Não iniciada, salvo o que a pessoa disser.
+- Participação confirmada ou taxa paga parece pedir o status de em andamento. O ponto ainda não começou: o status é o de pré-produção, salvo o que a pessoa disser.
+- O próximo número parece sempre o maior mais um. O número segue o início da execução, com a hora: o ponto que começa antes de outro já numerado fica com o número dele.
+- O ponto cancelado parece manter o número que já tinha. Ele perde o número e o seguinte ocupa o lugar.
+- Renumerar parece só ajustar o nome e a ordem visual. Sem o comentário datado em cada página mudada, a auditoria não vê o que mudou nem por quê.
 - Todo ponto de contato físico parece um pop-up numerado. Um showcase ou uma vitrine é ponto de contato sem ser feira, e não leva número.
 - A ordem visual parece dizer o próximo número. Ela pode estar vazia num ponto antigo. O número vem do nome.
 - O ciclo parece detalhe. Sem ele o ponto some da visão por trimestre.

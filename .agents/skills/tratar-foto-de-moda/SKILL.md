@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.10.0"
   related:
     - cadastrar-foto-de-moda
     - escolher-ferramentas-de-imagem
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Ferramentas de geração de imagem": []
 # `Preparo local da foto` vale `sim` ou `não`. `sim` permite trocar o fundo, limpar e ajustar a foto no computador, com recorte, Apple Vision ou Foundation Models, antes da geração ou no lugar dela. `não` leva toda foto à geração.
 "Preparo local da foto": "sim"
+# `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, procure no banco das fotos o equivalente antes de perguntar.
+"Feedbacks até a aprovação": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -40,7 +42,7 @@ Diga se a foto serve de referência e o que será corrigido. Peça uma foto comp
 
 Antes de gerar, analise as imagens e leia a peça: modelagem, materiais, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. Não invente característica que não aparece na imagem nem foi dita.
 
-Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria.
+Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria. O mesmo vale para etiqueta externa: confirme se a peça tem uma e onde, e o pedido só manda preservar a que foi confirmada.
 
 Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido.
 
@@ -51,6 +53,8 @@ A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem 
 Ferramenta de conversa no navegador, sem API, recebe a foto de referência por arquivo, nunca por um link da conta de quem pediu.
 
 Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
+
+Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, gere mesmo assim e registre a foto como modo automático, sem afirmar qual variante rodou: a geração é dado histórico para comparar os modelos. Ligue-a à combinação mais próxima que o banco tiver e diga nas observações que a variante não foi confirmada.
 
 Entregue as versões lado a lado, na ordem que ela devolveu, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida pode virar aprovada. Marque a escolhida como aprovada e cada versão não escolhida como reprovada, como `escolher-ferramentas-de-imagem` manda: o banco recalcula a nota e a taxa. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
 
@@ -77,6 +81,10 @@ Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o meno
 Remover o manequim de uma peça com gola ou decote exige uma foto do acabamento interno da gola, em flat lay ou em outro arranjo simples. Salve-a como detalhe, com a função dela nas observações, e use-a na geração e na revisão. Sem a foto, não finalize nem aprove. Dispense-a só quando o acabamento já aparece em outra referência, registrando a justificativa.
 
 A boa referência para recriar o produto isolado sem manequim são duas fotos juntas: a peça aberta sobre uma superfície, que mostra o interior da gola e o acabamento e cumpre esta exigência sem foto extra, e a mesma peça no manequim, de frente. Pé ou chão na borda da peça aberta saem na geração, e isso não é pessoa usando.
+
+Sem foto do produto sozinho, e com `Preparo local da foto` em `sim`, recorte a peça de cada foto que a mostra pelo script de recorte, num arquivo novo, e refaça à mão o recorte errado que a folha de comparação mostrar. Os recortes vão à geração como referência, e o pedido diz que a foto do produto sozinho não existe e pede que a geração a crie a partir deles.
+
+O recorte de um look pega pedaço de outra peça por cima, como a barra ou a etiqueta de uma camisa aberta. Antes de gerar, aponte cada detalhe que pode ser de outra peça e pergunte de qual é: resposta que não cita o detalhe não o confirma.
 
 O pedido de geração diz qual foto governa cada detalhe em que as duas diferem, como uma faixa amarrada no manequim e solta na peça aberta: "como na imagem 1" não basta, e o modelo pode escolher a faixa amarrada. Escreva lado esquerdo e direito sempre com os dois pontos de vista, como "lado direito de quem veste, esquerdo da imagem".
 
@@ -122,6 +130,10 @@ Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido de geraç
 
 O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma foto gerada entra na lista das fotos tratadas com status `Precisa revisar`, o tipo e o ângulo, a peça, a ligação às duas mídias brutas usadas como referência, a combinação de modelo e stack que a gerou, uma só por foto, e as observações de fidelidade, que listam o que comparar. Proponha o texto alternativo e só o grave com o sim da pessoa.
 
+Na foto aprovada, registre quantas rodadas de feedback ela precisou até a aprovação, em `Feedbacks até a aprovação`, contando cada pedido de ajuste depois da primeira geração, e zero se a primeira foi a aprovada. O número entra nas estatísticas de qual modelo acerta com menos feedback.
+
+Sem o parâmetro, procure no banco das fotos a propriedade equivalente. Sem ela, pergunte se pode criar a propriedade e crie só com o sim da pessoa. Se ela disser que não, ofereça o comentário da foto como alternativa.
+
 A foto fica `Precisa revisar` até a aprovação explícita da pessoa, e vira `Reprovada` quando a pessoa a recusa ou escolhe outra versão. Sem a propriedade da combinação no registro, diga a limitação e recomende o campo, sem criar propriedade.
 
 Depois da avaliação humana, registre a avaliação como comentário datado na página do produto, na página de cada foto e nas mídias brutas de referência, e as características da peça como comentário do produto.
@@ -130,7 +142,7 @@ A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o res
 
 O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que esta habilidade não edita sozinha.
 
-Nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Fora o caso acima, nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Todo registro de foto que a resposta citar leva o link da página, como `escrever-link` manda.
 
@@ -209,10 +221,13 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - A foto da peça aberta parece boa forma para a versão vestida. Ela dá cor, acabamento e gola, e a forma vem do manequim.
 - Uma ferramenta que falha parece fim da tarefa. As outras seguem gerando, e a pessoa escolhe entre os resultados.
 - Um resultado fiel à primeira vista parece aprovado. Contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
+- A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `crop_garment.py`: recorta a peça num JPEG novo e imprime a caixa e o método. Compila `crop_garment.swift`, num macOS.
+- Em `.agents/scripts/`: `contact-sheet` (folha de comparação), `receive-files` (receptor local) e `google-flow` (envio e download no Google Flow).
 
-1. Não há script para executar.
+1. `python3 -I scripts/crop_garment.py "<foto>" --part lower --out "<recorte.jpg>"`.
+2. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.

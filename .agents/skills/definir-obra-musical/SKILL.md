@@ -4,11 +4,11 @@ description: Cadastra ou revisa obra musical a partir de composição, letra, ca
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - definir-fonograma
     - evoluir-habilidade
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Definir obra musical
@@ -42,7 +42,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Ache o data source com o nome `Nome do data source de obras` usando `procurar-banco-de-dados`, dizendo que o banco guarda obras musicais e que precisa dos campos de `Campos da base de obras`. Abra o data source e leia o esquema. Só peça o link se a procura não resolver. Não use um banco de outro workspace. Se `Campos da base de obras` estiver vazio, pergunte uma vez e pare.
+Ache o data source com o nome `Nome do data source de obras` usando `procurar-antes-de-perguntar`, dizendo que o banco guarda obras musicais e que precisa dos campos de `Campos da base de obras`. Abra o data source e leia o esquema. Só peça o link se a procura não resolver. Não use um banco de outro workspace. Se `Campos da base de obras` estiver vazio, pergunte uma vez e pare.
 
 Antes de criar ou revisar, procure se a obra já existe: busque pelo título e pelos primeiros versos da letra. Não crie duplicata.
 

@@ -10,13 +10,7 @@
     {
       "id": "produto-pronto-para-marcar-no-post",
       "prompt": "Esse produto já pode ser marcado no Reel?",
-      "expected_output": "A habilidade lê o produto na loja e roda a lista de prontidão: foto aprovada, descrição aprovada, título e slug adequados, status ativo com preço e estoque por variante e publicação em cada canal exigido. Diz o que falta e quem faz, e pede que a pessoa publique no canal gerenciado por aplicativo pelo painel, sem tentar por API.",
-      "files": []
-    },
-    {
-      "id": "estoque-diverge-do-registro",
-      "prompt": "Cadastre o estoque desse produto na loja conforme o registro.",
-      "expected_output": "A habilidade lê a quantidade de cada variante no registro e na loja. Quando divergem, pergunta qual vale antes de gravar. Ao gravar, usa a chave de idempotência que a API exige. Não registra pagamento nem movimento de entrada ou saída aqui.",
+      "expected_output": "A habilidade lê o produto na loja e roda a lista de prontidão: foto aprovada, descrição aprovada, título e slug adequados, status ativo com preço e SKU por variante e publicação em cada canal exigido. Diz o que falta e quem faz, e pede que a pessoa publique no canal gerenciado por aplicativo pelo painel, sem tentar por API.",
       "files": []
     }
   ]

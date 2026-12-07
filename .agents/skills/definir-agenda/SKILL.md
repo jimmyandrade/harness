@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.2"
+  version: "0.53.4"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -20,6 +20,7 @@ metadata:
     - procurar-agenda
     - revisar-uso-do-tempo
     - sincronizar-cronograma
+    - escrever-data
 ---
 
 # Definir agenda
@@ -108,7 +109,7 @@ Ao atualizar, leia o evento inteiro e complete o que falta pelo Passo 5, como a 
 Pode trocar o título existente pelo nome canônico mais buscável.
 Só é mantido o que já está completo.
 Não crie duplicata. Na dúvida, mostre o que encontrou e peça confirmação antes de criar outro.
-Pedido com vários momentos: crie todos, inclusive os de data já passada.
+Pedido com vários momentos, ou edição de oportunidade sem evento: crie todos, inclusive os de data já passada, sem perguntar.
 Vários itens citados para a mesma janela, como as roupas de duas origens, são um evento só, salvo se a pessoa pedir separado.
 
 A pessoa diz que o compromisso já está marcado e a busca não o acha: a agenda é que está desatualizada. Isso é pedido para criar. Na mesma resposta, proponha o evento com o que a pessoa disse e peça só o que falta. Não responda só com o que a agenda mostra, como os horários livres e ocupados.
@@ -206,7 +207,7 @@ Confira horário e detalhes do evento na ferramenta de agenda, não pela fala da
 ### Passo 6
 
 A data de evento, compromisso, prazo, viagem, reserva, lançamento, entrega ou outro marco, na resposta, no resumo, na tabela, na descrição ou em outro texto, sai no formato da data com dia da semana.
-Calcule o dia da semana com a data, o horário e o fuso, como a regra do dia da semana manda, antes de escrever.
+Calcule o dia da semana com a data, o horário e o fuso, como `escrever-data` manda, antes de escrever.
 Sem horário ou sem fuso, e se o dia puder mudar, peça. Não invente.
 Intervalo ou vários dias: o dia da semana em cada data.
 Dia incompatível com a data, inclusive o da fonte: sinalize e confirme antes de criar ou alterar. Não grave o marco.
@@ -257,7 +258,7 @@ Se você fechar sem o resumo, sem o estado de cada evento ou sem o fuso, a pesso
 
 Se você escrever a data numérica sem o dia da semana, ou aceitar um dia da semana que não bate com a data, a pessoa lê o marco errado.
 
-1. Calcule o dia como a regra do dia da semana manda, com a data, o horário e o fuso.
+1. Calcule o dia como `escrever-data` manda, com a data, o horário e o fuso.
 2. Escreva no formato da data com dia da semana em cada data.
 3. Se divergir, sinalize e confirme antes de criar ou alterar.
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.4"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -13,8 +13,10 @@ metadata:
     - definir-formato-do-preco
     - evoluir-habilidade
     - gerenciar-estoque
-    - procurar-banco-de-dados
+    - sincronizar-estoque-dos-canais
+    - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
+    - escrever-valor-monetario
 ---
 
 # Registrar preço de produto físico
@@ -30,10 +32,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # Opções: `sempre`, `nunca`, `perguntar` e `automático`. `automático` lê as versões só quando a fonte do histórico não responde. O Notion não garante guardar as versões, então diga até onde chegam.
 "Leitura do histórico de versões da página": "perguntar"
 "Banco de variações": ""
-# Nomes de banco e de registro: o projeto define. Banco vazio: use `procurar-banco-de-dados` antes de perguntar. Registro vazio: pergunte uma vez e não escolha.
+# Nomes de banco e de registro: o projeto define. Banco vazio: use `procurar-antes-de-perguntar` antes de perguntar. Registro vazio: pergunte uma vez e não escolha.
 "Banco de produtos": ""
 "Banco do histórico de preços": ""
-# Banco dos looks, as combinações de peças vendidas como conjunto. Vazio: use `procurar-banco-de-dados` antes de perguntar.
+# Banco dos looks, as combinações de peças vendidas como conjunto. Vazio: use `procurar-antes-de-perguntar` antes de perguntar.
 "Banco de looks": ""
 "Registro de mudança de preço no Shopify": ""
 # Vazios: sem valor, pergunte à pessoa e não escolha.
@@ -51,7 +53,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-banco-de-dados`, dizendo que o banco guarda os produtos e seus preços.
+O produto fica em `Banco de produtos`. Os nomes das propriedades vêm do mapeamento de dados do projeto. `Banco de produtos` vazio: use `procurar-antes-de-perguntar`, dizendo que o banco guarda os produtos e seus preços.
 
 Produto que não aparece no banco não é, por isso, produto que não existe. Um conjunto vendido junto é um look: procure-o em `Banco de looks`, pelo nome, como "Look X" ou "Conjunto X", e pelas variações de nome, antes de dizer que ele falta. Sem achar em nenhuma fonte, diga em quais procurou, sem afirmar que ele não existe, e pergunte à pessoa que opera a sessão antes de perguntar a outra pessoa.
 
@@ -81,7 +83,7 @@ O que for anterior às linhas dessa fonte pode estar no histórico de versões d
 - `perguntar`: quando a fonte não responde, pergunte se lê as versões e espere.
 - `nunca`: não leia as versões.
 
-Leia as versões da página do produto e, quando as variantes têm preços diferentes por outro motivo que o tamanho, as da variante pedida. `Banco de variações` vazio: use `procurar-banco-de-dados`. Não leia as da unidade.
+Leia as versões da página do produto e, quando as variantes têm preços diferentes por outro motivo que o tamanho, as da variante pedida. `Banco de variações` vazio: use `procurar-antes-de-perguntar`. Não leia as da unidade.
 
 O Notion não garante guardar as versões, e o plano limita o prazo, como os cerca de 30 dias vistos num caso. Diga a partir de que data a página tem versões. Pergunte só o que nada respondeu e diga qual fonte consultou.
 
@@ -89,7 +91,7 @@ A loja virtual pode ter uma ferramenta de sugestão de preço por IA. O históri
 
 ### Passo 3
 
-Ao registrar uma mudança de preço de catálogo, acrescente uma linha na fonte do histórico. No banco do Notion, é uma linha em `Banco do histórico de preços`. No Shopify, é o `Registro de mudança de preço no Shopify` do produto. Com `Banco do histórico de preços` vazio, use `procurar-banco-de-dados`. Com o registro do Shopify vazio, pergunte onde acrescentar.
+Ao registrar uma mudança de preço de catálogo, acrescente uma linha na fonte do histórico. No banco do Notion, é uma linha em `Banco do histórico de preços`. No Shopify, é o `Registro de mudança de preço no Shopify` do produto. Com `Banco do histórico de preços` vazio, use `procurar-antes-de-perguntar`. Com o registro do Shopify vazio, pergunte onde acrescentar.
 
 Nunca edite nem apague uma linha antiga: a correção vai numa linha nova.
 
@@ -148,7 +150,7 @@ Não invente nome de banco nem de propriedade para o que o projeto não definiu:
 
 O preço novo vale em cada canal de `Canais que repetem o preço`, na mesma passada. O preço que vai aos canais é o de etiqueta, o cheio a prazo, e nunca o preço à vista. Antes de gravar, leia o produto em cada canal e mostre o preço que ele tem lá. A loja virtual segue `publicar-produto-fisico-na-loja-virtual`.
 
-Produto que falta num canal é cadastrado nele sempre como produto com variações, uma variação por variante do registro, mesmo quando só uma existe. Cadastre só as variantes que já foram produzidas, com o preço do registro. Não invente custo, estoque nem SKU: o campo que o registro não traz fica vazio, e a resposta diz o que faltou.
+Produto que falta num canal é cadastrado nele sempre como produto com variações, uma variação por variante do registro, mesmo quando só uma existe. Cadastre só as variantes que já foram produzidas, com o preço do registro. Não invente custo nem SKU: o campo que o registro não traz fica vazio, e a resposta diz o que faltou. A quantidade em estoque segue `sincronizar-estoque-dos-canais`.
 
 Todo produto cadastrado num canal leva foto. Use a foto do produto isolado, de frente, do registro de fotos do produto. Sem essa foto no registro, diga que falta.
 
@@ -290,7 +292,7 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - A página do produto parece só ter o preço de hoje. As versões do produto e da variação guardam preços antigos que o banco do histórico ainda não tem.
 - O produto com uma variação só parece pedir o cadastro de produto único. O cadastro é sempre com variações, para a variação nova entrar no mesmo produto.
 - O custo na data parece recalculável. Ele é o custo copiado no dia da mudança.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula. Num texto com valor em reais, escreva `R\$ 10,00` e releia o campo depois de gravar. A propriedade numérica não precisa da barra.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
 

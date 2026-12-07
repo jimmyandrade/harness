@@ -4,9 +4,9 @@ description: Registra, no banco de referências do projeto, uma fonte sobre uma 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
     - identificar-duplicata
     - definir-localidade-geografica
     - escrever-link
@@ -29,7 +29,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O banco de referências e o nome de cada propriedade vêm do mapeamento de dados do projeto. Sem o banco, siga `procurar-banco-de-dados` antes de perguntar. Sem o banco na conexão, pare e não diga que a referência não existe.
+O banco de referências e o nome de cada propriedade vêm do mapeamento de dados do projeto. Sem o banco, siga `procurar-antes-de-perguntar` antes de perguntar. Sem o banco na conexão, pare e não diga que a referência não existe.
 
 ### Passo 2
 

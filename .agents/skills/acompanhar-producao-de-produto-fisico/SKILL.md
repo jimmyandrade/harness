@@ -1,11 +1,11 @@
 ---
 name: acompanhar-producao-de-produto-fisico
-description: Use essa habilidade sempre que for lembrar que um produto precisa ser produzido, ou registrar que ele foi cortado ou produzido, por unidade e tamanho, inclusive molde, piloto e etiqueta, mesmo sem dizer produção. NÃO use para criar a tarefa, lançar a venda, mover o estoque de insumo, nem definir o preço.
+description: Use essa habilidade sempre que for lembrar que um produto precisa ser produzido, ou registrar que ele foi cortado ou produzido, ou corrigir o tamanho, a variante, o título ou a etiqueta de uma unidade já cadastrada, por unidade e tamanho, inclusive molde, piloto e etiqueta, mesmo sem dizer produção. NÃO use para criar a tarefa, lançar a venda, mover o estoque de insumo, nem definir o preço.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.5.2"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -14,7 +14,7 @@ metadata:
     - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
-    - procurar-banco-de-dados
+    - procurar-antes-de-perguntar
 ---
 
 # Acompanhar produção de produto físico
@@ -23,7 +23,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
-Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-banco-de-dados`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
+Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-antes-de-perguntar`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
 
 ```yaml
 "Modo de aprendizado": "perguntar"
@@ -63,7 +63,7 @@ A produção fica nos registros do produto, não em tarefa. O produto fica no `B
 
 Cada unidade física é uma linha do `Banco de unidades`, ligada à variação pela `Relação da unidade com a variação`. A etiqueta fica nela.
 
-Banco sem valor: use `procurar-banco-de-dados` para cada um, dizendo para que serve. Não use a lista de outro workspace.
+Banco sem valor: use `procurar-antes-de-perguntar` para cada um, dizendo para que serve. Não use a lista de outro workspace.
 
 ```mermaid
 flowchart LR
@@ -71,6 +71,7 @@ flowchart LR
   Q -->|molde, molde-base ou medida final| T
   Q -->|piloto| P[Atualiza o produto]
   Q -->|etiqueta| U[Atualiza a unidade]
+  Q -->|corrigir tamanho, variante, título ou etiqueta de unidade cadastrada| K[Corrige e comenta com data]
   Q -->|entrega sem produto, como compra ou reunião| D[definir-tarefa]
   Q -->|venda do produto| V[A skill de venda]
   Q -->|tecido, aviamento ou insumo| E[gerenciar-estoque]
@@ -81,6 +82,8 @@ flowchart LR
 Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha, busque com `identificar-duplicata`. Não crie o produto aqui. Se ele não existir, diga e pergunte.
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
+
+Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
 
 ### Passo 3
 
@@ -108,7 +111,14 @@ Molde e molde-base são relações do produto. Relacione o registro que já exis
 
 O status do piloto muda só quando a pessoa disser.
 
-A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado.
+A etiqueta é da unidade, no `Banco de unidades`, e não do produto. Uma unidade pode ter várias etiquetas, uma por tipo. Quando a pessoa disser que imprimiu ou costurou, acrescente o tipo em `Etiquetas impressas` ou em `Etiquetas costuradas` de cada unidade citada. Sem o tipo, pergunte qual foi. Não tire um tipo que já está marcado, a não ser na troca de uma etiqueta errada, que segue o parágrafo seguinte.
+
+Etiqueta errada, como a aproveitada de outra peça, se troca sem apagar o rastro. Pergunte qual tipo está errado e confirme que a etiqueta certa já está na peça. O tipo que continua existindo na unidade continua marcado depois da troca. Um tipo que ficaria sem etiqueta sai só com o sim da pessoa, e o tipo que a unidade ainda não tem entra como acréscimo normal.
+Escreva um comentário datado na página da unidade com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu, e releia a unidade depois de salvar.
+
+Etiqueta errada ainda na peça não conta como costurada: não marque o tipo enquanto a certa não entrar.
+
+Quando a etiqueta traz o tamanho, confira que é o da variante da unidade antes de marcar o tipo como impresso ou costurado, e diga na resposta que conferiu. Sem a conferência, pergunte antes de marcar. Etiqueta com o tamanho de outra variante é etiqueta errada: quem lê a peça pelo tamanho impresso passa a achar que ela é de outra variante, e esse erro contamina estoque e venda.
 
 A unidade conta como etiquetada quando todos os tipos de `Etiquetas exigidas` estão em `Etiquetas costuradas`. A etiqueta corre em paralelo e não muda o status da produção.
 
@@ -133,6 +143,30 @@ Se você criar uma tarefa para lembrar de produzir um produto, a produção sai 
 1. Grave na quantidade prevista, na linha do produto e do tamanho.
 2. Não crie tarefa.
 3. Só a entrega que não é o produto segue `definir-tarefa`.
+
+### Unidade corrigida sem rastro
+
+Se você mudar o título ou a variante de uma unidade sem registrar o antes, ninguém sabe depois por que o número de série e a contagem do estoque mudaram. Corrigir sem abrir esta habilidade, porque o pedido parece só editar um cadastro, deixa a pessoa descobrir a falta ao perguntar por que não há comentário.
+
+1. Escreva o comentário datado na página da unidade, com o antes, o depois, o motivo e quem pediu.
+2. Releia a unidade e confira o título e a variante.
+3. Não apague a variante que ficou sem unidade.
+
+### Etiqueta trocada sem rastro
+
+Se você trocar ou tirar um tipo de etiqueta da unidade sem registrar o antes, ninguém sabe depois se a etiqueta que está na peça é a certa.
+
+1. Escreva o comentário datado na página da unidade, com a etiqueta de antes e de onde veio, a de depois, o motivo e quem pediu.
+2. Tire um tipo só com o sim da pessoa.
+3. Releia a unidade e confira os tipos.
+
+### Etiqueta com o tamanho de outra variante
+
+Se você marcar a etiqueta como costurada sem comparar o tamanho impresso com o da variante, a peça passa a ser lida pelo tamanho errado, e estoque e venda herdam o engano.
+
+1. Compare o tamanho impresso na etiqueta com o da variante da unidade.
+2. Divergiu ou não deu para conferir: não marque e pergunte.
+3. Etiqueta que já está errada na peça segue o tratamento de etiqueta errada, com o comentário datado.
 
 ### Unidade sem tamanho
 
@@ -169,6 +203,14 @@ Confirmei o tamanho XGG e relacionei o molde da camisa. Não criei tarefa.
 
 Acrescentei os dois tipos em Etiquetas costuradas da unidade da blusa M. O status da produção ficou como estava.
 
+### troquei a etiqueta de cuidados da unidade, que era de outra peça, e acrescentei a de instruções em texto
+
+Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acrescentei o de instruções em Etiquetas costuradas. Escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, e reli a unidade.
+
+### corrija a unidade Kimona Kohaku M #01, porque na verdade é M e nunca existiu Kohaku G
+
+Abri esta habilidade antes de editar. Religuei a unidade à variante M, acertei o título e escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, na mesma passada. Reli a unidade e disse que a etiqueta física, se já costurada, precisa de conferência.
+
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
 Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de numerar as 10 novas. Não criei nenhuma antes da resposta.
@@ -176,10 +218,13 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 ## Casos-limite
 
 - A quantidade da variação não bate com as unidades cadastradas: pergunte antes de numerar. Não renumere o que existe sem o sim.
+- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, acerte o título e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
 - Banco de produtos ou de variações e produção fora do workspace conectado: pare.
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
 - Vários tamanhos no mesmo pedido: uma linha por tamanho.
+- A etiqueta de uma unidade está errada e foi trocada: o comentário datado guarda o antes e o depois, e o tipo só sai com o sim da pessoa.
+- A etiqueta traz o tamanho de outra variante: não marque o tipo como costurado e siga a troca de etiqueta errada.
 - A etiqueta é citada sem a unidade, como "etiquetei as blusas": pergunte quais unidades e quais tipos.
 - O pedido é uma entrega que não é o produto: `definir-tarefa`.
 
@@ -188,6 +233,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 - O produto tem o status da produção, mas a quantidade por tamanho fica no banco de variações e produção.
 - Falta de produção, total produzido, total previsto e progresso são fórmulas. Não grave nelas.
 - Numerar a partir da última unidade parece certo. A variação pode ter peça que nunca virou unidade, e o número vai para a etiqueta e o QR.
+- Etiquetar parece conferir o tamanho. A etiqueta pode trazer o tamanho de outra variante, e só a comparação com a variante da unidade mostra isso.
 - Imprimir parece etiquetar. A unidade só conta como etiquetada com os tipos exigidos em `Etiquetas costuradas`.
 
 ## Scripts disponíveis
