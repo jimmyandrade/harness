@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - definir-empresa
     - identificar-duplicata
@@ -62,7 +62,11 @@ Bairro ou distrito não vira localidade quando a lista não tem esse nível. O b
 
 ### Passo 5
 
-Um espaço dentro do local, como sala, palco ou auditório, fica um nível abaixo da empresa. Ele só é gravado quando o mapeamento tem onde guardá-lo. Sem esse lugar, pergunte onde guardar e não escreva o espaço no corpo nem no nome da empresa.
+Um espaço dentro do local, como sala, palco, auditório ou baia, fica um nível abaixo da empresa: é uma página na lista de espaços, ligada à empresa do local pela relação que o mapeamento define. Um espaço não é uma opção de seleção, porque a lista cresce com cada edição e um lugar pode ter dezenas deles.
+
+Cadastre cada espaço que a fonte traz, com o nome como o lugar o escreve e a empresa do local. Quando a pessoa pede todos os espaços de um lugar, como as baias de um mercado, busque a planta ou a lista na fonte e cadastre todos, sem repetir os que já existem, como `identificar-duplicata` manda.
+
+O mapeamento sem a lista de espaços, ou sem a relação com a empresa, não é motivo para criar estrutura nem para escrever o espaço no corpo ou no nome da empresa. Diga a limitação, recomende a lista com a relação e pergunte onde guardar o espaço até lá.
 
 ### Passo 6
 
@@ -139,6 +143,10 @@ O nome do espaço veio, o endereço não. Perguntei o endereço completo antes d
 
 Como o nome do espaço e o endereço estavam confirmados, a `definir-empresa` cadastrou a empresa na mesma resposta, sem perguntar, e vinculei o local. A localidade da empresa e a do local batiam. A resposta trouxe o link do Google Maps com o nome e o endereço.
 
+### cadastre todas as baias do Mercado Exemplo
+
+Busquei a planta do mercado e cadastrei cada baia como página na lista de espaços, ligada à empresa Mercado Exemplo, e pulei as três que já existiam. O ponto de contato liga depois às baias que ocupou.
+
 ### o espaço fica na Rua das Flores, 100, Vila Modelo, Cidade Exemplo, e existe também um município chamado Vila Modelo
 
 Pesquisei o endereço e o CEP: Vila Modelo é um bairro de Cidade Exemplo. Não criei localidade para o bairro. Vinculei à Cidade Exemplo, gravei o bairro no endereço da empresa e escrevi na desambiguação que não é o município de Vila Modelo.
@@ -157,7 +165,8 @@ Aceitei a rua, o bairro e a cidade como endereço e dei ao espaço o nome da rua
 - Duas empresas com o mesmo nome em cidades diferentes: o endereço decide. Sem ele, pergunte.
 - A localidade do local difere da da empresa: registre, mostre os dois e confirme.
 - A cidade não está na lista de localidades: `definir-localidade-geografica`.
-- O mapeamento não tem onde guardar o espaço: pergunte onde guardar.
+- O mapeamento não tem a lista de espaços ou a relação com a empresa do local: diga a limitação, recomende a lista com a relação e pergunte onde guardar até lá. Não crie a estrutura.
+- A pessoa pede todos os espaços de um lugar, como as baias de um mercado: cadastre cada um como página, sem repetir os que já existem.
 - Local online: não há endereço físico nem link do mapa. Diga que não se aplica e não invente um.
 - A empresa do local não existe e o nome do espaço e o endereço vieram da fonte: cadastre pela `definir-empresa`, sem perguntar. Sem o endereço, pergunte.
 
@@ -166,7 +175,7 @@ Aceitei a rua, o bairro e a cidade como endereço e dei ao espaço o nome da rua
 - O número parece obrigatório em todo endereço. Numa feira de rua ele pode não existir.
 - O CEP e o mapa parecem coisa para perguntar à pessoa. A internet responde, e a nota diz a fonte.
 - O nome do evento parece o nome do local. O local é o espaço onde ele acontece.
-- Um local com vários espaços é uma empresa só. Sala, palco e auditório são o nível de baixo.
+- Um local com vários espaços é uma empresa só. Sala, palco, auditório e baia são páginas do nível de baixo, ligadas à empresa, e não opções de um campo de seleção.
 - Empresa nova parece pedir licença. Com o nome do espaço e o endereço confirmados, a habilidade chama a `definir-empresa` na hora. Sem o endereço, ela pergunta.
 - O estado parece uma aproximação aceitável para a cidade. Não é.
 - O nome depois da rua parece sempre uma cidade. Pode ser um bairro, e pode ter o nome de um município. A localidade é a cidade.

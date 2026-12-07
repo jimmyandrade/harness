@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-grupo-de-oportunidades
+    - definir-local-fisico
     - definir-negociacao
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
@@ -89,7 +90,9 @@ Vale ao criar e ao achar um ponto que já existe.
 5. Início em intervalo do dia com ele mesmo e sem horário: troque por data única.
 6. Data já passada com status de fase anterior à execução: pergunte qual status vale. Não escolha sozinha.
 7. Despesa já lançada que cita o evento, pelo nome, pelas datas ou pela viagem, e não tem ponto: ligue ao ponto sem perguntar e diga quais ligou.
-8. Espaço ocupado vazio, como a baia, o estande ou a mesa: procure-o nos comentários, nas notas de reunião e na conversa com a organização, e grave-o na propriedade de espaço que o mapeamento do ponto de contato define, um código por opção. A troca de lugar durante a edição soma os dois espaços, com a troca num comentário datado. Sem a propriedade no mapeamento, pare e peça.
+8. Espaço ocupado vazio, como a baia, o estande ou a mesa: procure-o nos comentários, nas notas de reunião e na conversa com a organização, e ligue o ponto à página de cada espaço, na lista de espaços da empresa do local, pela relação do mapeamento do ponto de contato. O espaço sem página é cadastrado por `definir-local-fisico`, sem perguntar. A troca de lugar liga os dois espaços, com a troca num comentário datado.
+
+Sem a lista de espaços ou a relação no mapeamento, não crie estrutura: diga a limitação, recomende a lista com a relação e grave o espaço no comentário datado até lá.
 
 O que a organização combinou para a edição, como o espaço, o valor, o prazo do pagamento, a troca de lugar e uma restrição como a de arara, fica no ponto de contato da edição, num comentário datado por bloco, na mesma rodada em que é lido, como `definir-negociacao` manda. Assim ninguém precisa reabrir a conversa para saber o que valeu.
 
@@ -134,7 +137,7 @@ Se você deixar o status de fase anterior num ponto cuja data já passou, a list
 
 Se você deixar a baia, o valor e a restrição combinados só na conversa, a próxima pergunta sobre a edição obriga a reabrir o WhatsApp, e o que foi negociado por outro número se perde.
 
-1. Grave o espaço na propriedade de espaço e o combinado num comentário datado do ponto da edição, na mesma rodada.
+1. Ligue o ponto à página do espaço e grave o combinado num comentário datado do ponto da edição, na mesma rodada.
 2. Leia a conversa até a primeira mensagem antes de pedir a exportação.
 3. Diga quais edições ficaram sem fonte e de onde viria cada uma.
 
@@ -191,7 +194,7 @@ Mantive o número no mais antigo e renumerei o mais novo para o maior número ma
 
 ### em quais baias a gente já ficou nessa feira?
 
-Li os pontos de contato do grupo da feira e a conversa com a organização, desde a primeira mensagem. Gravei a baia de cada edição na propriedade de espaço, somando as duas baias de um domingo em que mudamos de lugar, e pus num comentário datado de cada ponto o valor, o pagamento e a restrição de arara. Disse que duas edições foram negociadas por outro número e ficaram sem baia.
+Li os pontos de contato do grupo da feira e a conversa com a organização, desde a primeira mensagem. Liguei cada edição à página da baia, na lista de espaços do Mercado, somando as duas baias de um domingo em que mudamos de lugar, e pus num comentário datado de cada ponto o valor, o pagamento e a restrição de arara. Disse que duas edições foram negociadas por outro número e ficaram sem baia.
 
 ### o evento já passou e o ponto está em pré-produção
 
