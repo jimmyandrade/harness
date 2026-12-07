@@ -65,7 +65,7 @@ Leia essas contagens nos dados do projeto, seguindo `gerenciar-estoque`, e leve 
 A mensagem diz à empresa só o que ela precisa para orçar e a disponibilidade da pessoa: quando ela pode retirar ou levar. Não conte que a pessoa viaja, onde está nem quando chega.
 Confira a disponibilidade no momento do envio, na viagem de `definir-viagem` e no que a pessoa disse hoje, porque uma frase dita horas antes pode ter deixado de valer.
 
-A cidade de entrega ou de retirada que a mensagem cita vem da viagem ativa ou da próxima, seguindo `definir-viagem`, e, sem viagem, da sede da `Empresa de quem compra`, lida na página dela. Nunca a deduza de uma cidade que apareceu na conversa. Diga à pessoa qual cidade usou e de onde ela veio.
+A cidade de entrega por envio é a do endereço de entrega da `Empresa de quem compra`, lido na página dela. A viagem de `definir-viagem` só decide a retirada ou a entrega em mãos, e uma viagem ainda não confirmada não vale sem a pessoa dizer que vai. Nunca deduza a cidade da conversa. Diga à pessoa qual cidade usou e de onde ela veio.
 
 Quem assina a mensagem é quem as instruções do projeto definem como remetente, e não quem opera a sessão. Leia o pronome e o artigo dessa pessoa no cadastro antes de redigir, e flexione as frases de quem fala, como "interessada" ou "interessado". Sem pronome cadastrado, use linguagem neutra.
 
@@ -128,7 +128,7 @@ Se você usar o mínimo de uma empresa como a quantidade a orçar, a pessoa comp
 
 Se você escrever a cidade de entrega ou uma frase no feminino ou no masculino sem ler a viagem, a sede e o cadastro de quem assina, a mensagem afirma o que não vale e a empresa orça para o lugar errado.
 
-1. Leia a cidade na viagem ativa ou na próxima e, sem viagem, na sede da `Empresa de quem compra`.
+1. Leia a cidade no endereço de entrega da `Empresa de quem compra`, e na viagem só para retirada ou entrega em mãos.
 2. Leia o pronome de quem assina no cadastro e flexione as frases dele.
 3. Diga à pessoa a cidade e a fonte, e marque como deduzido só o que nenhuma fonte deu.
 
@@ -166,7 +166,7 @@ Segui no chat do atendente e mandei só o que faltava. Não repeti o texto no ch
 - A empresa que pergunta o CNPJ e o e-mail mostra que a cotação saiu sem eles. Leve os dois em toda mensagem, lidos da página de quem compra, sem perguntar à pessoa.
 - O mínimo de uma empresa parece o padrão do mercado. Ele vale só para ela e não decide a quantidade da pessoa.
 - Uma frase dita horas antes sobre a disponibilidade pode ter deixado de valer. Confira no momento do envio.
-- A cidade da conversa parece a de entrega, e o nome de quem opera a sessão parece o de quem assina. A cidade vem da viagem ou da sede, e o pronome vem do cadastro de quem assina.
+- A cidade da conversa parece a de entrega, e o nome de quem opera a sessão parece o de quem assina. A cidade vem do endereço de entrega da empresa, e o pronome vem do cadastro de quem assina.
 
 ## Scripts disponíveis
 
