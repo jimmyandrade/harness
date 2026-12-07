@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.45.2"
+  version: "0.46.0"
   models:
     - descricao-do-pr
   related:
@@ -17,6 +17,7 @@ metadata:
     - registrar-resultados-da-validacao-na-tarefa
     - rotular-item
     - sincronizar-status-da-tarefa
+    - validar-acessibilidade-da-interface
 ---
 
 # Criar pull request
@@ -121,7 +122,7 @@ Com vários commits de assuntos diferentes, o título diz o que a branch faz com
 Com issue, o pull request e o merge request citam `#<número>` na descrição, na forma do repositório.
 Sem issue, não invente número.
 Se o repositório tiver um template de pull request, siga as seções dele e marque as caixas conforme o que foi feito.
-Se a mudança altera o que uma pessoa vê, como tela, componente, estilo ou texto da interface, siga `registrar-evidencia-visual` antes de abrir ou de tirar o PR do rascunho.
+Se a mudança altera o que uma pessoa vê, como tela, componente, estilo ou texto da interface, siga `registrar-evidencia-visual` e `validar-acessibilidade-da-interface` antes de abrir ou de tirar o PR do rascunho.
 A seção do modelo que mostra o resultado leva a imagem ou o vídeo, e uma tabela de antes e depois só com texto não conta.
 Título, imagem e legenda de cada captura, o texto mostrado, todos os temas possíveis do projeto e os navegadores testados seguem `registrar-evidencia-visual`.
 Na seção de testes de navegador, marque só o que foi aberto.
@@ -144,7 +145,6 @@ Com `Rotular o PR` em `sim`, siga `rotular-item` para o PR, com a escolha abaixo
 O rótulo é o do tipo do commit: `fix` usa o de bug e `docs` o de documentação. A extensão do arquivo não escolhe o rótulo.
 Sem o rótulo do tipo, não abra o PR.
 Quando o merge depende de algo fora do PR, como uma credencial, outro PR ou um passo de uma pessoa, escolha também o `Rótulo de PR bloqueado`, e a descrição diz o que falta. Quando o bloqueio sai, siga `rotular-item` para tirá-lo e atualize a descrição.
-Mande o link na resposta.
 
 ### Passo 7
 

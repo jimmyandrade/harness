@@ -236,6 +236,7 @@ flowchart LR
     triar_conversas["triar-conversas"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+    validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
     validar_layout_de_feira["validar-layout-de-feira"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
     verificar_origem_do_link["verificar-origem-do-link"]
@@ -531,6 +532,7 @@ flowchart LR
   criar_pull_request --> registrar_resultados_da_validacao_na_tarefa
   criar_pull_request --> rotular_item
   criar_pull_request --> sincronizar_status_da_tarefa
+  criar_pull_request --> validar_acessibilidade_da_interface
   definir_agenda --> convidar_para_evento
   definir_agenda --> definir_agenda_de_popstar
   definir_agenda --> definir_convidado
@@ -1300,6 +1302,7 @@ flowchart LR
   publicar_revisao_de_codigo --> escrever_texto_da_revisao
   publicar_revisao_de_codigo --> levantar_contexto_do_pull_request
   publicar_revisao_de_codigo --> priorizar_itens
+  publicar_revisao_de_codigo --> validar_acessibilidade_da_interface
   rascunhar_mensagem --> acompanhar_resposta_no_whatsapp
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
   rascunhar_mensagem --> conversar_no_whatsapp
@@ -1490,6 +1493,8 @@ flowchart LR
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
+  validar_acessibilidade_da_interface --> levantar_ambiente_do_repositorio
+  validar_acessibilidade_da_interface --> registrar_resultados_da_validacao_na_tarefa
   validar_layout_de_feira --> anexar_arquivo_no_notion
   validar_layout_de_feira --> conversar_no_whatsapp
   validar_layout_de_feira --> definir_ativo_imobilizado
