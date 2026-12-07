@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.3"
+  version: "0.26.4"
   aliases:
     - post-code-review
   related:
@@ -64,6 +64,8 @@ Peça o número ou o link do pull request. Confira o estado dele agora, mesmo qu
 ### Passo 2
 
 Chame `levantar-contexto-do-pull-request` e use a ficha dele: convenções, comentários existentes, card e conversas, propósito e trabalho parecido. Não refaça a leitura. Quando a ficha traz o refinamento técnico, confronte o PR com o que ficou decidido e em aberto: uma decisão que o PR contraria, ou uma dúvida em aberto que ele resolve sem discutir, vira ponto da revisão, em forma de pergunta.
+
+Procure a conversa em que o autor pediu a revisão, nas fontes de conversa, e leia a thread inteira antes de revisar, também quando a ficha não a traz e quando o PR veio de um link solto. Ela diz o que o autor pediu para olhar, quem já se ofereceu para revisar e o contexto que muda a pergunta que você faz. Guarde o link dela para o aviso do Passo 12. Sem achar, diga onde procurou.
 
 Siga `Check em andamento` com um check pendente: com `esperar`, diga qual e espere terminar; com `passar para o próximo`, diga qual e devolva o PR a quem chamou como esperando checks, sem revisar; com `não esperar`, revise já. Um check que falhou não impede a revisão, mas leia o registro dele antes de perguntar.
 
@@ -145,7 +147,7 @@ Limpe sempre, mesmo se algo falhou antes. Apague o comentário de início e reti
 
 Devolva a quem chamou o link da review e de cada comentário publicado, como manda `escrever-link`, e um resumo dos achados por prioridade, sem repetir o inline, com o nível de detalhe usado, quantos Poderia ter ficaram de fora, o que foi rodado, e o idioma escolhido com a base dele.
 
-Depois de publicar, procure a conversa em que o autor pediu a revisão, nas fontes de conversa, e prepare o aviso de status na thread dela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem achar a thread, diga onde procurou.
+Depois de publicar, use a thread do pedido que o Passo 2 achou e prepare o aviso de status nela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem a thread, diga onde procurou.
 
 ### Passo 13
 
@@ -165,9 +167,17 @@ Se você revisar um PR sem conferir o estado agora, a revisão chega depois do m
 
 Se você publicar a revisão e só oferecer procurar a thread do pedido, o autor fica sem aviso e a pessoa tem de pedir de novo.
 
-1. Procure a thread no Passo 12, sem perguntar.
+1. Use a thread que o Passo 2 achou, sem perguntar.
 2. Prepare o rascunho do aviso, com o link da thread.
 3. Sem achar, diga onde procurou.
+
+### Thread do pedido lida só depois de publicar
+
+Se você procurar a thread do pedido só para o aviso, depois de publicar, o autor ou outra pessoa pode ter dito ali o que muda a revisão, como quem já ia revisar ou a regra que o PR segue, e o comentário sai sem isso.
+
+1. Procure e leia a thread no Passo 2, antes de revisar.
+2. Use o que ela diz para calibrar a pergunta, sem repetir o que já foi respondido.
+3. Guarde o link para o aviso do Passo 12.
 
 ### Confirmação pedida de novo
 
