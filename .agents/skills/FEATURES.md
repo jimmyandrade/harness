@@ -511,7 +511,7 @@ How these skills relate is in `README.md`, in this folder.
   - Writes the start only from a date the person said or the opportunity confirms, treats a provisional reservation as no date, saves the date and time when the opening time is known, saves a single date when there is no time, and says when the start stayed empty
   - Fills a missing cycle and an empty visual order without asking, renumbers a repeated number without asking, and asks which status applies when the date has passed and the status is from an earlier phase
   - Links without asking the already-launched expenses that cite the event but have no touchpoint, and says which ones
-  - Writes the occupied space, such as the stall, in the space property of the touchpoint, adds both spaces when the place changed during the edition, and stops to ask when the data mapping has no such property
+  - Links the touchpoint to the page of each occupied space, such as the stall, in the space list of the venue company, registers a missing space through definir-local-fisico, links both spaces when the place changed during the edition, and states the limitation instead of creating structure when the data mapping has no such list
   - Records on the touchpoint of the edition, in a dated comment, what the organization agreed, such as space, price, payment deadline, and a rule like no clothing rack, in the same round it is read, so nobody has to reopen the chat
   - Reads the WhatsApp chat up to its first message before calling the history incomplete, asks for an export only of what WhatsApp Web does not show, and says which editions have no source
   - Writes the event date in replies with the weekday, formatted from the YAML mapping under Parâmetros de configuração
@@ -926,7 +926,7 @@ How these skills relate is in `README.md`, in this folder.
   - Searches the venue company by name and spellings, asks before registering a missing one through definir-empresa, and only then links it
   - Validates the locality of the place against the locality of the company, and records and confirms a conflict before writing
   - Sends a city that is missing from the locality list to definir-localidade-geografica, and never uses the state as an approximation
-  - Keeps a room, stage, or auditorium one level below the company, only where the mapping has a place for it, and asks otherwise
+  - Keeps a room, stage, auditorium, or stall as a page in the space list linked to the venue company, never as a select option, registers every space the source lists without repeating existing ones, and states the limitation and asks where to keep it when the mapping has no such list
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering the company itself, the city, state, or country, the trip, the calendar, and the opportunity
