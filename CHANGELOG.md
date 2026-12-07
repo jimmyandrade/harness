@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.138.0](https://github.com/jimmyandrade/harness/compare/v1.137.0...v1.138.0) (2026-12-07)
+
+
+### Features
+
+* **auditar-publicacao-do-produto:** audit in which sales channels a product is published ([#1895](https://github.com/jimmyandrade/harness/issues/1895)) ([b76181a](https://github.com/jimmyandrade/harness/commit/b76181a4b92cd6cf29f1364f02180c45f26d01cc))
+* **procurar-cnpj:** find a company's CNPJ by name and confirm it by number ([#1906](https://github.com/jimmyandrade/harness/issues/1906)) ([d96f450](https://github.com/jimmyandrade/harness/commit/d96f4506fb204c6456cf777dfcfa764724124e7c))
+
+
+### Bug Fixes
+
+* **analisar-atendimento:** try the notes write through the MCP, the API and then the browsers ([#1905](https://github.com/jimmyandrade/harness/issues/1905)) ([f4f1310](https://github.com/jimmyandrade/harness/commit/f4f131092866ed331800378b6180f41e1730eb2c))
+* **analisar-atendimento:** write the analysis in the meeting note's notes section ([#1904](https://github.com/jimmyandrade/harness/issues/1904)) ([5186c7c](https://github.com/jimmyandrade/harness/commit/5186c7c0d78361a83e58b609be5f553b66361ef6))
+* **definir-negociacao:** read the comment text before saying the record is done ([#1913](https://github.com/jimmyandrade/harness/issues/1913)) ([7273eb0](https://github.com/jimmyandrade/harness/commit/7273eb07b0c3095507cf51b5277bf54df01d8ac6))
+* **formatar-texto-no-navegador:** check the editor focus and the whole text before sending ([#1902](https://github.com/jimmyandrade/harness/issues/1902)) ([77f1730](https://github.com/jimmyandrade/harness/commit/77f1730cb122720217d424f315e9e284450e1e71))
+* open store pages without asking and read the device model from the assets list ([#1912](https://github.com/jimmyandrade/harness/issues/1912)) ([946faf8](https://github.com/jimmyandrade/harness/commit/946faf8c51a7c995de03981fdc3cdadb701c5278))
+* **pedir-cotacao-ao-fornecedor:** read the delivery city and the sender's pronoun before writing ([#1916](https://github.com/jimmyandrade/harness/issues/1916)) ([39a4b9c](https://github.com/jimmyandrade/harness/commit/39a4b9cd887f2201f42566445cf404d49abba661))
+* **prospectar-oportunidades:** research, register the opportunity and only then draft the reply to an invitation, checking every participation policy ([#1907](https://github.com/jimmyandrade/harness/issues/1907)) ([3f0b1fc](https://github.com/jimmyandrade/harness/commit/3f0b1fcc9dc14a138cdb94868499c2d48a9044d6))
+* **publicar-revisao-de-codigo:** look up an existing task or PR before asking the author whether one exists ([#1919](https://github.com/jimmyandrade/harness/issues/1919)) ([f7d9f79](https://github.com/jimmyandrade/harness/commit/f7d9f79b17d4913257e09fd1492c6a2009d019b0))
+* **redigir-mensagem-para-uma-pessoa:** sign as who talked to the contact and confirm the number first ([#1911](https://github.com/jimmyandrade/harness/issues/1911)) ([9915141](https://github.com/jimmyandrade/harness/commit/9915141d0f5b1ba28c9f31cfd01ebafc119a9061))
+* **usar-gerenciador-de-senhas:** fill the login with the password manager when a link the person sent lands on a login screen ([#1909](https://github.com/jimmyandrade/harness/issues/1909)) ([003b09e](https://github.com/jimmyandrade/harness/commit/003b09efe228ca493f269b71b3a69e713094ca9c))
+
 ## [1.137.0](https://github.com/jimmyandrade/harness/compare/v1.136.0...v1.137.0) (2026-12-06)
 
 
