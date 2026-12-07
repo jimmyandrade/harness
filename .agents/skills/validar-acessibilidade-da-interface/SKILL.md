@@ -3,7 +3,7 @@ name: validar-acessibilidade-da-interface
 description: Valida rodando a acessibilidade de uma mudança de interface, com o alto contraste (forced-colors), a árvore de acessibilidade e o leitor de tela falado, e diz o que foi e o que não foi conferido. Usada quando um PR muda tela, componente ou estilo, ao abrir ou ao revisar, mesmo sem dizer acessibilidade. NÃO serve para escrever o código, escolher cores nem registrar a evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
     - levantar-ambiente-do-repositorio
@@ -49,6 +49,8 @@ Controle sem nome, nome que não diz o que o controle faz e estado que não muda
 
 Com `Leitor de tela falado` em `perguntar`, peça a licença antes e diga o que ela autoriza: o Mac vai falar em voz alta, o teclado e o foco ficam sob controle do teste enquanto ele roda, e uma configuração do sistema, que só a pessoa liga, pode faltar. Sem execução ao lado da pessoa, não rode.
 Com `sim`, ou com o sim da pessoa, rode o VoiceOver no Safari com a sequência de comandos do script do leitor falado e registre as frases que ele fala.
+A sequência cobre o cursor do VoiceOver, com próximo item e ativar, e o teclado: Tab até o controle, o nome, o papel e o estado falados, Enter ou Espaço para ativar, o novo estado falado e o corpo alcançado depois.
+O teclado faz parte da conferência. Sem ele, o leitor de tela falado não está conferido, e a resposta diz que falta o teclado, não que passou.
 Sem o script, ou se ele parar por falta de configuração ou de permissão, entregue o roteiro manual: Tab até o controle, ouvir nome, papel e estado, agir, ouvir o novo estado e navegar pelo conteúdo. Peça à pessoa o que ela ouviu.
 Se a pessoa recusar o roteiro e a permissão, deixe o leitor de tela falado como pendente e diga isso no registro.
 Antes de dizer que o leitor não chegou a um elemento, repita a sequência em dois controles: a mesma story já aberta e uma página comum, sem o componente, com a mesma marcação. Só atribua o resultado ao componente quando o controle chega e ele não.
@@ -121,6 +123,8 @@ Mudou só a cor de um token e o PR não altera a marcação. Rodei o forced-colo
 - Uma regra de hover que pesa mais que a de foco faz o fundo de hover cobrir o de foco quando o teclado e o mouse estão no mesmo controle. Confira com o ponteiro real.
 - A árvore de acessibilidade não mostra o que é falado, nem a ordem em que o leitor anuncia as mudanças.
 - O script do leitor falado usa o Guidepup, que exige o `setup`, o `install` e a permissão de Acesso Total ao Disco para o app que roda a sessão, cada um com o sim da pessoa. A permissão se desliga depois do teste. Sem elas, o script para com "VoiceOver cannot be started".
+- No Safari, o Tab só para em campos de texto e listas, a menos que a preferência de Tab em todos os itens da página esteja ligada. Sem ela, o Tab só leva o foco para dentro da página e o Enter não ativa o botão. A preferência é da pessoa: peça o sim antes de ligá-la e devolva como estava.
+- No Chrome, o VoiceOver acionado pelo script ficou em "conteúdo da Internet" e não leu os elementos da página. O Safari é o navegador do teste.
 - O comando `next` já cai no controle que tem o foco na página. Não use `interact` num botão: ele entra no texto do botão e anda por palavra.
 - No VoiceOver do Safari, um corpo com o papel de região rotulado pelo botão, aberto na hora, não é alcançado pelo `next`: o cursor fica no botão. Com o corpo já aberto, com `aria-label` no lugar do rótulo pelo botão, ou sem o papel de região, ele é alcançado. A página mínima com essa marcação reproduz o caso, então o comportamento não é só do componente.
 - Uma rodada em que o cursor começa na barra de abas do Safari não prova nada: repita antes de concluir.
@@ -131,9 +135,9 @@ Mudou só a cor de um token e o PR não altera a marcação. Rodei o forced-colo
 
 - `scripts/a11y_check.mjs`: abre cada endereço com e sem forced-colors no Chromium, salva uma captura de cada, lê as cores dos seletores, lista os ícones por máscara que somem contra o fundo e imprime a árvore de acessibilidade em JSON.
 - `scripts/a11y_check.test.mjs`: testa o script com uma página que tem um ícone que some e outro que não.
-- `scripts/voiceover_walk.mjs`: abre a página no Safari, liga o VoiceOver, executa uma sequência de comandos (`next`, `act`, `previous`, `nextHeading`, `nextLandmark`) e imprime, em JSON, o que ele falou depois de cada um. Desliga o VoiceOver no fim. O teste dele é a execução com a pessoa ao lado.
+- `scripts/voiceover_walk.mjs`: abre a página no Safari, liga o VoiceOver, executa uma sequência de comandos (`next`, `act`, `previous`, `nextHeading`, `nextLandmark`, `press:Tab`, `press:Enter`) e imprime, em JSON, o que ele falou depois de cada um. Desliga o VoiceOver no fim. O teste dele é a execução com a pessoa ao lado.
 - VoiceOver: Cmd+F5 liga e desliga no Mac, para o roteiro manual.
 
 1. forced-colors e árvore: `node <pasta da skill>/scripts/a11y_check.mjs --url <endereço> --selector <css> --playwright <pasta do projeto em que o Playwright resolve>`. Repita `--url` e `--selector` quantas vezes precisar, e use `--out` para a pasta das capturas.
 2. Teste do script: `A11Y_CHECK_PLAYWRIGHT=<pasta do projeto> node --test <pasta da skill>/scripts/a11y_check.test.mjs`.
-3. Leitor de tela falado, depois da licença do Passo 4: `node <pasta da skill>/scripts/voiceover_walk.mjs --url <endereço> --commands "next,act,act" --guidepup <pasta em que o Guidepup resolve>`. À mão, Cmd+F5.
+3. Leitor de tela falado, depois da licença do Passo 4: `node <pasta da skill>/scripts/voiceover_walk.mjs --url <endereço> --commands "next,act,act,press:Tab,press:Enter" [--browser <navegador>] --guidepup <pasta em que o Guidepup resolve>`. À mão, Cmd+F5.
