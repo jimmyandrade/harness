@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -61,6 +61,9 @@ Conte os comentários inline publicados, nenhum, um ou mais, e use a frase do vo
 - Com `Dizer que a descrição foi lida` em `sim` e a descrição registrada como lida na ficha, o corpo diz isso numa frase, com a redação do vocabulário buscada por `lookup_terms`, nunca de memória. Sem a leitura registrada, não diga. Vale também quando a revisão usou IA: a frase só afirma a leitura e não mexe em `Revelar que a revisão foi automática`.
 - Com `Revelar que a revisão foi automática` em `não`, não mencione automação, ferramenta nem nome de habilidade, e não deixe rodapé de ferramenta.
 - Siga `Abertura da revisão`. O par só entra com `versão curta e versão longa`, também na tradução.
+A versão curta tem de uma a três frases: o resultado da revisão e o que a pessoa precisa fazer, se precisar.
+A versão longa vem em parágrafos separados, um por tema, ou em tópicos, e nunca num bloco só.
+Um corpo que cabe em duas frases fica sem o par.
 - Cada comentário que fala com uma pessoa abre com o `@login` do GitHub dela. Quem mais entra no ponto também leva `@login`. O primeiro nome sozinho não marca a pessoa.
 - Com `Voz em PR aberto por bot` em `nós`, num PR aberto por um bot, nunca escreva "você", "seu" nem @menção ao autor: use a primeira pessoa do plural, "nós", como se o ponto fosse para a discussão do time. Vale no corpo, nos comentários, nas respostas em thread e na tradução. Essa voz não leva `@`.
 - Seja curto. Não escreva frase que uma pessoa não escreveria.
@@ -85,6 +88,14 @@ Se você publicar uma aprovação sem achado que não marca quem abriu, não diz
 3. A frase de idioma fica num PS no fim, com a redação do vocabulário, e segue a quantidade.
 4. Corrija o comentário já publicado.
 5. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
+
+### Corpo da revisão num parágrafo só
+
+Se você escrever o corpo da revisão num único parágrafo com tudo o que rodou, viu e pede, a pessoa não acha o que importa e deixa de ler.
+
+1. Com `Abertura da revisão` em `versão curta e versão longa`, abra com a versão curta: o resultado e o que ela precisa fazer.
+2. Passe o resto para a versão longa, em parágrafos separados, um por tema, ou em tópicos.
+3. Faça o mesmo na tradução.
 
 ### Texto mostrado sem classificação
 
