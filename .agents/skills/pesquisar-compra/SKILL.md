@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.5"
+  version: "0.9.6"
   related:
     - conversar-no-whatsapp
     - definir-negociacao
@@ -37,7 +37,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Entenda o que a pessoa precisa comprar e para que vai usar. O uso decide os requisitos, e o requisito decide a opção.
-Use o que a pessoa já disse. Pergunte, uma vez, só o que muda a recomendação: o uso, o orçamento, a voltagem ou o prazo.
+Use o que a pessoa já disse. Pergunte, uma vez, só o que muda a recomendação e que o Passo 2 não responde: o uso, o orçamento, a voltagem ou o prazo.
 Não pare numa pergunta que a pesquisa responde. Comece e leve a dúvida junto com as primeiras opções. A especificação do que vai ser comprado é a exceção: sem ela, o Passo 3 manda parar e entrevistar a pessoa antes de pesquisar empresas.
 Quando o pedido cita um lugar que pode ter mais de um alcance, como um nome que é ao mesmo tempo o da cidade e o do estado, confirme com a pessoa o alcance antes de pesquisar e antes de cadastrar. Diga o que entendeu e espere a resposta. Esta é a pergunta que a pesquisa não responde, então ela vem antes das primeiras opções.
 
@@ -70,6 +70,7 @@ Se a lista não estiver no workspace conectado, diga qual faltou e siga com as o
 Um bem ou um saldo que já serve responde a pergunta: mostre o que achou e pergunte se a pessoa ainda quer comprar.
 Uma compra anterior vale como fonte do requisito. O insumo que já foi comprado diz o que o equipamento precisa aguentar.
 Não conclua onde o insumo está, nem se a pessoa o tem, por uma frase solta: confira a compra anterior e o estoque e, na dúvida, pergunte.
+Item que se encaixa num aparelho que já temos, como o suporte de um tablet, tem o modelo desse aparelho, com número e tamanho, como requisito, lido na lista de ativos imobilizados antes de perguntar. Pergunte só sem o aparelho na lista ou com mais de um, nomeando os que achou.
 O comprovante da compra anterior diz o vendedor, como o recebedor do pagamento. Guarde o nome para o Passo 4.
 Um insumo que está nas despesas e falta no estoque fica no fim da resposta, com a sugestão de `gerenciar-estoque`. Não grave.
 
@@ -95,7 +96,7 @@ Diga quando o preço veio só da busca. Página esgotada não tem preço.
 O 403 da ferramenta de busca é falha técnica: abra a página no navegador embutido e, se falhar, no Claude in Chrome, e diga qual abriu.
 Captcha e login não se contornam, e quem os resolve é a pessoa: peça que ela entre na loja ou resolva o captcha na própria página do navegador embutido, diga qual loja e qual página, e espere o aviso dela para seguir na mesma aba. Não digite senha por ela.
 Se a pessoa não puder agora, use o que a busca mostrou, diga que a página não abriu e peça a descrição ou o link, ou pergunte ao vendedor.
-Abra a página de cada opção e use como link o endereço que o navegador mostrou. Nunca monte um endereço nem aponte para a página inicial da loja. Sem página aberta, a opção vai sem link, e a resposta diz onde ela apareceu.
+Abra a página de cada opção e use como link o endereço que o navegador mostrou. Nunca monte um endereço nem aponte para a página inicial da loja. Abrir é parte da pesquisa, no mesmo turno e antes da resposta, sem pedir licença. Sem página aberta, a opção vai sem link, e a resposta diz onde ela apareceu e por que não abriu.
 Antes de dizer que não achou, abra a listagem de cada marketplace que a busca trouxe, como a do Mercado Livre, e leia os anúncios. A resposta separa o que foi lido do que veio só do trecho da busca.
 De cada equipamento, confirme na página do fabricante ou da loja o que acompanha a caixa, como o rolo e o tamanho dele, a bateria, o aplicativo e os aparelhos compatíveis. O que a página não traz fica como não confirmado, com a pergunta ao vendedor.
 
@@ -147,9 +148,9 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ### Pesquisa sem olhar o que já temos
 
-Se você for direto à web, a resposta recomenda comprar algo que já está no estoque ou nos bens.
+Se você for direto à web, a resposta recomenda comprar algo que já está no estoque ou nos bens, ou pergunta o que a lista de ativos já tem.
 
-1. Leia despesas, estoque, ativos, requisitos de compra e custos pelo Passo 2.
+1. Leia despesas, estoque, ativos, requisitos de compra e custos pelo Passo 2, inclusive o modelo do aparelho a que o item se encaixa.
 2. Mostre o que já serve antes de qualquer opção.
 3. Pergunte se a pessoa ainda quer comprar.
 
@@ -171,9 +172,9 @@ Se você citar o preço sem a loja e a data, a pessoa não sabe se ele ainda val
 
 ### Loja que não abre
 
-Se você parar no 403 sem abrir o navegador, o preço vem só da busca. Se insistir após um captcha, a resposta depende de uma página que não abriu.
+Se você parar no 403, ou oferecer abrir as páginas depois, o preço vem só da busca. Se insistir após um captcha, a resposta depende de uma página que não abriu.
 
-1. No 403, abra a página no navegador embutido e, se falhar, no Claude in Chrome.
+1. Abra a página de cada opção antes de responder, sem pedir licença. No 403, abra no navegador embutido e, se falhar, no Claude in Chrome.
 2. Diante de captcha ou login, peça à pessoa que entre ou resolva na página do navegador embutido, diga qual loja, e espere o aviso dela. Não siga a pesquisa sem essa loja, nem a deixe de lado sem perguntar.
 3. Peça a descrição ou o link, ou pergunte ao vendedor.
 
@@ -266,13 +267,9 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 
 ## Pegadinhas
 
-- A recusa da pessoa parece só um ajuste da busca. Ela é requisito de uso comercial e vai para a página, com o motivo, porque o item não pode voltar na próxima pesquisa.
-- A empresa descartada parece não merecer cadastro. Ela volta numa próxima compra, e o motivo do descarte nas notas poupa a pesquisa.
 - A busca na web só abre página que apareceu num resultado. Um link que a pessoa colou ou que vem de um registro nosso pode falhar até ser achado numa busca.
 - O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme o código completo e a voltagem antes de recomendar.
-- Uma oferta de loja pode ser antiga. A data da página ou a da oferta fica na resposta.
-- A lista de despesas guarda o que foi pago, não a ficha do que foi comprado. A compatibilidade vem do fabricante.
-- O vendedor do insumo raramente cita modelo de equipamento. Ele diz a tecnologia, como "só laser". O fabricante do equipamento diz se aceita aquele tipo de mídia e por qual entrada.
+- O vendedor do insumo diz a tecnologia, como "só laser", e raramente o modelo do equipamento. A compatibilidade vem da ficha do fabricante, não das despesas.
 - A ficha de outro vendedor do mesmo insumo, como a gramatura, não vale para o insumo comprado. Marque como não confirmado.
 - A cidade vizinha parece parte da cidade. Guarulhos não é São Paulo, e Contagem e Betim não são Belo Horizonte: a região metropolitana só entra depois que a cidade não deu resultado.
 
