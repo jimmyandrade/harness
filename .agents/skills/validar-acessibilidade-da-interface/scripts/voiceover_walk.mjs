@@ -3,7 +3,9 @@
 // VoiceOver said after each one as JSON. VoiceOver speaks out loud and the keyboard is under the
 // test while it runs, so only run it after the person agreed. It always turns VoiceOver off at the end.
 // Usage: node voiceover_walk.mjs --url <url> --commands "next,act,next,previous,act" [--browser "Google Chrome"] [--guidepup <folder>]
-// Commands: next, previous, act, nextHeading, nextLandmark, nextLink, interact, stopInteracting, press:<key>
+// Commands: next, previous, act, nextHeading, nextLandmark, nextLink, interact, stopInteracting, press:<key>,
+// tabuntil:<text> (presses Tab up to 20 times until what VoiceOver says or reads holds the text).
+// Keys are only sent while the browser is the frontmost app; otherwise the run stops with an error.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -25,8 +27,30 @@ const require = createRequire(path.join(path.resolve(args.guidepup), 'noop.js'))
 const { voiceOver, macOSActivate } = require('@guidepup/guidepup');
 const result = { url: args.url, steps: [] };
 
+function frontmostApp() {
+  return execFileSync('osascript', ['-e', 'tell application "System Events" to get name of first process whose frontmost is true'], { encoding: 'utf8' }).trim();
+}
+
+async function sendKey(key) {
+  await macOSActivate(args.browser);
+  await sleep(300);
+  const front = frontmostApp();
+  if (!front.toLowerCase().includes(args.browser.toLowerCase().replace('google ', ''))) throw new Error(`Refusing to send ${key}: the frontmost app is ${front}, not ${args.browser}`);
+  await voiceOver.press(key);
+}
+
 async function run(command) {
-  if (command.startsWith('press:')) return voiceOver.press(command.slice(6));
+  if (command.startsWith('tabuntil:')) {
+    const target = command.slice(9).toLowerCase();
+    for (let i = 0; i < 20; i++) {
+      await sendKey('Tab');
+      await sleep(700);
+      const heard = `${await voiceOver.lastSpokenPhrase()} ${await voiceOver.itemText()}`.toLowerCase();
+      if (heard.includes(target)) return;
+    }
+    throw new Error(`tabuntil: did not reach "${target}" in 20 Tab presses`);
+  }
+  if (command.startsWith('press:')) return sendKey(command.slice(6));
   if (typeof voiceOver[command] !== 'function') throw new Error(`Unknown command: ${command}`);
   return voiceOver[command]();
 }
