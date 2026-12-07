@@ -297,6 +297,7 @@ flowchart LR
   anexar_arquivo_no_notion --> procurar_antes_de_perguntar
   anexar_arquivo_no_whatsapp --> conversar_no_whatsapp
   anexar_arquivo_no_whatsapp --> rascunhar_mensagem
+  anexar_arquivo_no_whatsapp --> realizar_compra
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
   atender_revisao_de_pull_request --> atualizar_branch_do_pull_request
@@ -1124,6 +1125,7 @@ flowchart LR
   rascunhar_pedido_de_suporte --> rascunhar_mensagem
   rascunhar_pedido_de_suporte --> redigir_com_tom_de_voz
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
+  realizar_compra --> anexar_arquivo_no_whatsapp
   realizar_compra --> conversar_no_whatsapp
   realizar_compra --> definir_ativo_imobilizado
   realizar_compra --> definir_negociacao
