@@ -3,7 +3,7 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.2.0"
   related:
     - anexar-arquivo-no-whatsapp
     - conversar-no-whatsapp
@@ -45,6 +45,8 @@ Antes de contatar, veja se já houve conversa com ela, seguindo `conversar-no-wh
 A primeira mensagem explica o que é o item e para que a pessoa o usa, com o link do anúncio ou da compra quando houver. Uma empresa que não conhece o item não consegue dizer se atende: explique antes de pedir indicação.
 A mensagem já traz o que a empresa vai perguntar: o material, o formato, a medida, a quantidade e o prazo. Antes de enviar, confira nos registros o que já se sabe e pergunte à pessoa só o que falta, como a quantidade, para a empresa não abrir uma segunda rodada de perguntas.
 A mensagem leva como exigência só o que a especificação marca como firme. A cor, o acabamento ou a arte que a pessoa só preferiu entre opções, ou que dependem de uma arte que ela ainda vai mandar, passam antes pela pessoa: pergunte se entram na mensagem e como.
+
+Uma empresa que já fez este item para a marca, como a que consta nas despesas, no estoque ou numa conversa anterior, não recebe a pergunta se faz ou se atende. Pergunte só o que mudou, como horário, disponibilidade ou prazo, e não proponha à pessoa uma pergunta que esse histórico já responde.
 
 Toda mensagem de cotação traz o CNPJ e o e-mail de quem compra, no fim, para a empresa emitir o orçamento sem perguntar. Leia os dois na página da `Empresa de quem compra`, na lista de empresas do mapeamento de dados do projeto, e nunca os peça à pessoa.
 Só quando a página não tem um dos dois, diga qual falta e peça só esse, depois de procurar no site, no perfil e nas notas fiscais dela.
