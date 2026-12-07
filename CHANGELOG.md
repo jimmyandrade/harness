@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.139.0](https://github.com/jimmyandrade/harness/compare/v1.138.0...v1.139.0) (2026-12-07)
+
+
+### Features
+
+* **definir-hospedagem:** read history before reviewing, check pending review and cancellation policy, reuse the known address ([#1926](https://github.com/jimmyandrade/harness/issues/1926)) ([aeb2bf0](https://github.com/jimmyandrade/harness/commit/aeb2bf00e3b8b577891176319d596e52270ef02a))
+
+
+### Bug Fixes
+
+* **escrever-texto-da-revisao:** split a long review body into a short version and a long version in separate paragraphs ([#1922](https://github.com/jimmyandrade/harness/issues/1922)) ([95f553b](https://github.com/jimmyandrade/harness/commit/95f553b2d7a22acce3223730a9384e8cbc5ece16))
+* **publicar-revisao-de-codigo:** read the request thread before reviewing, not only to warn afterwards ([#1923](https://github.com/jimmyandrade/harness/issues/1923)) ([1ef067c](https://github.com/jimmyandrade/harness/commit/1ef067cda546b7a3ef3cc30fdaa7c4b9545938f0))
+
 ## [1.138.0](https://github.com/jimmyandrade/harness/compare/v1.137.0...v1.138.0) (2026-12-07)
 
 
