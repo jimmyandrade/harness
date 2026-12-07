@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - redigir-com-tom-de-voz
     - rascunhar-mensagem
@@ -31,11 +31,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Mensagem para uma pessoa sai de uma pessoa, nunca da empresa: pessoas falam com pessoas. Quem fala é a `Pessoa que fala`, e o pedido de outra pessoa do time endereça a mensagem como se fosse dela. A mensagem nunca abre com "aqui é a empresa".
 
+Quando a conversa anterior com quem recebe foi de uma pessoa do time, na mensagem que ela mandou ou no encontro que o registro mostra, a mensagem sai no nome dessa pessoa, e não da `Pessoa que fala`. Quem conheceu o contato fala por si, em primeira pessoa: o texto nunca conta a conversa dela em terceira pessoa, como "o Fulano conversou com você". Sem registro de quem conversou, pergunte antes de assinar.
+
 Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <empresa>", com o nome de quem fala. Para quem já conhece a empresa, que já conversou conosco ou nos convidou, o melhor é não se apresentar e abrir pelo assunto. Se for preciso dizer quem fala, diga a pessoa e depois a empresa.
 
 ### Passo 2
 
 Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alguém do time mandou à mão, leia a conversa, com `conversar-no-whatsapp`, `definir-negociacao` ou o canal dela. Continue de onde ela parou, no mesmo fluxo, sem se apresentar de novo nem recomeçar o assunto.
+
+Quando a conversa só tem uma mensagem nossa, sem resposta, ou o número não é confirmado como o da pessoa, a abertura confirma o número antes de qualquer pedido: diga o nome, lembre quando vocês se falaram e pergunte se esse ainda é o telefone dela, com o nome completo. O pedido vem depois, na mesma mensagem, chamando-a pelo primeiro nome. Quem receber o texto sem ser ela entende a pergunta e não vê o assunto como se fosse dele.
 
 Leia também as mensagens nossas de hoje: a saudação do período sai uma vez por dia em cada conversa. Se uma mensagem nossa já saudou hoje, a seguinte começa direto, sem bom dia, boa tarde nem boa noite.
 
@@ -88,6 +92,15 @@ Se você abrir como a empresa ("aqui é a empresa") ou ignorar a conversa que j�
 1. Escreva como a `Pessoa que fala`, e como a pessoa do pedido quando o pedido vem de outra.
 2. Leia a conversa antes de rascunhar e continue de onde ela parou.
 3. Apresente-se só quando a pessoa ainda não sabe quem escreve.
+4. Assine com quem conversou com ela antes, quando o registro mostra isso.
+
+### Número que ainda não é da pessoa
+
+Se você abrir o pedido para um número que não respondeu nunca, ou que ninguém confirmou, e contar a conversa antiga em terceira pessoa, o texto soa estranho para ela e expõe o assunto a quem não é ela.
+
+1. Abra dizendo quem escreve e quando vocês se falaram, em primeira pessoa.
+2. Pergunte se esse ainda é o telefone dela, com o nome completo.
+3. Só então, na mesma mensagem, faça o pedido, chamando-a pelo primeiro nome.
 
 ### Destinatária sem perfil de tom
 
@@ -118,13 +131,18 @@ Se você chamar o contato pelo nome do perfil ou repetir a saudação que já sa
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
+### Escreva à Ana Souza, que só recebeu um "oi" do Caio em 29/09/2026 e nunca respondeu.
+
+A mensagem saiu no nome do Caio, que a conheceu. Abriu com "Oi, Ana! Aqui é o Caio, da empresa. A gente se falou em 29 de setembro. Esse ainda é o telefone da Ana Souza?" e só depois, em "Ana, queria te pedir uma ajuda", veio o pedido. Não disse "o Caio conversou com a Ana".
+
 ### Responda a mensagem dela. Ela abriu com "Oieee, meu querido!" e já saudamos hoje.
 
 A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, e abriu com um retorno ao que ela disse. Não repetiu o bom dia. Não se apresentou, porque ela já nos conhece.
 
 ## Casos-limite
 
-- O pedido vem de outra pessoa do time: a mensagem sai como a `Pessoa que fala`.
+- O pedido vem de outra pessoa do time: a mensagem sai como a `Pessoa que fala`, salvo quando outra pessoa do time já conversou com quem recebe: aí sai no nome dela.
+- O número nunca respondeu ou não está confirmado: a abertura pergunta se é o telefone da pessoa, e o pedido vem depois.
 - Sem perfil de tom: rascunhe com o rapport das últimas mensagens e diga que o perfil falta.
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
@@ -132,6 +150,7 @@ A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma
 
 ## Pegadinhas
 
+- Quem pede o texto parece ser quem assina. Se outra pessoa do time conheceu o contato, a mensagem sai no nome dela, em primeira pessoa, mesmo que o pedido venha de quem opera a sessão.
 - A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
