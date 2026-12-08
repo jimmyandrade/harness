@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem, da cotação que decide a data até o que ela pede depois da reserva, como nome e documento dos hóspedes, veículo e chegada, e a resposta a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para ler a reserva, registrar a viagem nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.32.0"
+  version: "0.33.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -62,9 +62,9 @@ Hotel responde por e-mail ou WhatsApp, com `procurar-email` ou `conversar-no-wha
 
 Junte só o que a hospedagem pediu: a viagem e a hospedagem no Notion, o cadastro de cada pessoa e o que `acompanhar-veiculo` usa.
 
-Quem viaja vem das pessoas da viagem ou dos hóspedes da hospedagem, e o veículo vem dos veículos da viagem, nas propriedades que o mapeamento de dados do projeto indica.
+Quem viaja vem das pessoas da viagem ou dos hóspedes da hospedagem, e o veículo, dos veículos da viagem, nas propriedades que o mapeamento indica.
 
-Sem a lista de quem viaja, pergunte, sem supor pelo histórico de outra viagem.
+Sem a lista de quem viaja, pergunte, sem supor pelo histórico.
 
 O nome de cada hóspede é o nome completo do cadastro, que em quem tem nome social é o nome social: a pessoa se cadastra na hospedagem com ele e é tratada por ele.
 Com `Nome civil na resposta` em `não`, o nome civil de registro não vai na resposta nem na confirmação, e nenhuma mensagem trata a pessoa por ele. Com `sim`, ele entra entre parênteses só onde o documento o exige, e o tratamento segue o nome social.
@@ -104,27 +104,29 @@ Quando a hospedagem pede dado de hóspedes já cadastrados na hospedagem do Noti
 
 ### Passo 4
 
-Com o sim, envie pelo canal em que o pedido chegou e confira na conversa que a mensagem saiu. Sem acesso ao canal, entregue o texto e diga onde colar.
+Com o sim, envie pelo canal do pedido e confira que a mensagem saiu. Sem acesso ao canal, entregue o texto e diga onde colar.
 Depois de um registro em formulário do anfitrião, capture a tela da conclusão e anexe-a na conversa da reserva, com o texto que diz o que a pessoa preencheu fora do padrão e pede a confirmação do recebimento. Envie o texto só depois do anexo.
 
-Registre na hospedagem o envio e quando, sem repetir o documento nem a placa. Se ela prometeu algo em troca, como liberar a vaga, registre na viagem o combinado e o prazo.
+Registre na hospedagem o envio e quando, sem documento nem placa. Se ela prometeu algo em troca, como liberar a vaga, registre na viagem o combinado e o prazo.
 
 ### Passo 5
 
 Toda reserva com canal de mensagens do anfitrião entra no acompanhamento no mesmo turno, sem perguntar, por `acompanhar-retornos-pendentes`.
 Não crie rotina para a reserva: etiquete a conversa do e-mail como aguardando retorno e acrescente uma linha ao registro das pendências.
 
-A hospedagem manda o que falta, como a senha de acesso, perto do check-in: não espere ela escrever primeiro.
+A hospedagem manda o que falta, como a senha, perto do check-in: não espere.
 
-Antes de perguntar ao anfitrião sobre acesso e garagem, leia a conversa da reserva, a mensagem automática de boas-vindas dele e o cadastro da estadia anterior com ele, e não pergunte o que já foi respondido ou combinado.
+Antes de perguntar sobre acesso e garagem, leia a conversa da reserva, a mensagem de boas-vindas e o cadastro da estadia anterior, e não repita o que já foi respondido.
 
 Do que falta, pergunte os dias e os horários da garagem de parceiro, se é preciso interfonar e se há outra opção quando fecha cedo. Compare a resposta com a hora mais tarde em que a pessoa volta e registre-a.
 
-Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com os dois horários explícitos, junto das perguntas que a chegada tarde torna necessárias, como se o acesso já cadastrado basta ou se o primeiro acesso passa pela portaria, e se o check-in nesse horário é possível. Agradeça de novo a gentileza anterior, se houve.
+Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com os dois horários e pergunte o que a chegada tarde torna necessário: se o acesso já cadastrado basta, se o primeiro acesso passa pela portaria e se o check-in nesse horário é possível. Agradeça de novo a gentileza anterior, se houve.
 
-A rotina do canal avisa a pessoa a cada mensagem nova. A senha nunca vai no aviso nem no Notion: o aviso só diz que ela chegou e onde ver.
+O que a mensagem de boas-vindas pede, como dado dos hóspedes e do veículo, vai nessa mesma mensagem, pelo Passo 3. Toda mensagem com dado termina pedindo que o anfitrião confirme que recebeu e que o check-in está certo.
 
-Pergunta da hospedagem sem ordem de resposta fica como rascunho, sem enviar, e o envio segue o Passo 3.
+A rotina do canal avisa a pessoa a cada mensagem nova. A senha nunca vai no aviso nem no Notion: o aviso diz só onde ver.
+
+Pergunta sem ordem de resposta fica como rascunho, e o envio segue o Passo 3.
 
 Registre em quantos minutos cada resposta veio, para saber quando conferir.
 
@@ -244,7 +246,7 @@ Se você enviar documento ou placa sem mostrá-los, a pessoa não decide o que s
 
 ### Rascunho no lugar do envio
 
-Se você devolver só o rascunho de um texto ditado, o anfitrião fica sem resposta.
+Se você devolver só o rascunho de um texto ditado, o anfitrião não responde.
 
 1. Texto ditado, sem dado pessoal: envie pelo canal da reserva e confira que saiu.
 2. Dado de hóspede cadastrado: monte o rascunho pronto e a pessoa digita o documento.
@@ -255,7 +257,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### o anfitrião pediu, na conversa da reserva, o nome do segundo hóspede, o CPF de ambos e os dados do carro
 
-A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se vão de carro. Com as respostas, montei o rascunho, mostrei o CPF de cada um e a placa e esperei o sim. Com ele, enviei, conferi que saiu e registrei o envio, sem repetir os documentos.
+A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se vão de carro. Com as respostas, montei o rascunho com o CPF de cada um e a placa e esperei o sim. Com ele, enviei, pedi a confirmação do recebimento e registrei o envio, sem os documentos.
 
 ### a pessoa dita uma exigência nova no meio da cotação
 
@@ -263,8 +265,8 @@ Levei a exigência à política por `definir-politica`, só então a apliquei e 
 
 ## Casos-limite
 
-- A hospedagem pede um dado que o cadastro não tem e a pessoa não sabe: avise a pessoa, não envie a resposta pela metade e registre a pendência na viagem.
-- A pessoa já respondeu à mão: leia a conversa e registre o envio, sem repetir os dados.
+- A hospedagem pede um dado que o cadastro não tem e a pessoa não sabe: avise, não envie pela metade e registre a pendência na viagem.
+- A pessoa já respondeu à mão: leia a conversa e registre o envio.
 - Nenhuma política achada: pergunte uma vez onde ela está.
 - A pessoa pede uma candidata recusada antes: apresente-a com o motivo e registre a nova decisão, com quem decidiu e quando.
 - O pedido é só uma pergunta de confirmação, sem dado pessoal: responda sem o modelo.
