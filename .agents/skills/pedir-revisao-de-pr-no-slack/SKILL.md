@@ -3,7 +3,7 @@ name: pedir-revisao-de-pr-no-slack
 description: Redige o pedido de revisão de um pull request para o canal do time no Slack e entrega o rascunho com o link da thread, usando enviar-mensagem-no-slack. Usada quando o PR está pronto e a organização pede revisão pelo Slack, ou quando a pessoa pede apoio para revisar. Não serve para revisar o PR nem para outra mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.9.4"
+  version: "0.9.5"
   related:
     - criar-pull-request
     - enviar-mensagem-no-slack
@@ -69,11 +69,12 @@ Um follow-up de um pedido sem resposta, em post novo ou na thread, repete o que 
 
 Redija o pedido com `enviar-mensagem-no-slack`, em um dos três formatos:
 
-- Pedido completo, num post novo: título com o contexto, a abertura de pedido de apoio do vocabulário, a linha do PR, a linha do card e `cc.` com as menções de `Quem acompanha`.
-- Pedido curto, num post novo: título curto, uma frase de pedido, a linha do PR e a linha do card, sem PS. O contexto vai numa resposta na própria thread, logo depois, num parágrafo: o que é, a causa e o que já foi validado, sem repetir o link.
+- Pedido curto, num post novo, o padrão: título curto, uma frase de pedido, a linha do PR e a linha do card, sem PS, sem parágrafo de contexto e sem resposta de contexto na thread. O que o PR faz, o motivo e o que foi validado ficam na descrição do PR e no card, que quem revisa abre pelo link.
+- Pedido da primeira parte de uma pilha de PRs de que os outros dependem: o pedido curto com uma ou duas frases antes do pedido, que dizem o que muda para quem usa e quem depende dele. A segunda parte em diante volta ao pedido curto.
+- Pedido com `cc.`: o pedido curto com `cc.` e as menções de `Quem acompanha`, só quando a pessoa pede.
 - Nova rodada, depois de ajustar os comentários, em resposta na thread, sem título e sem PS, nesta ordem: o link do PR, o que ele corrige, o contexto e o alcance, a menção de quem tinha comentado dizendo que já ajustou, e o pedido ao grupo.
 
-O título carrega o contexto, o link do PR, o link do card e, ao fim, a menção de quem acompanha, e o corpo não repete o que o título e o PR já dizem. As frases do pedido vêm do vocabulário. Cada link vai no identificador, e o PR e o card seguem `Linha do PR` e `Linha do card`.
+O título é curto: a chave do card e o nome do que o PR entrega. A mensagem não repete o que a descrição do PR já diz. As frases do pedido vêm do vocabulário. Cada link vai no identificador, e o PR e o card seguem `Linha do PR` e `Linha do card`.
 O pedido leva o preview do PR, que o projeto publica enquanto o PR está aberto, numa linha própria.
 O link nunca aponta para a raiz do Storybook publicado, porque a raiz não mostra o que o PR muda.
 Ele aponta para as stories que o PR acrescenta ou muda, um link curto por story com o nome dela, e, sem story específica, para a página de docs do componente alterado.
@@ -160,13 +161,21 @@ Se você juntar dois PRs num pedido, quem revisa não sabe qual abrir primeiro n
 1. Escreva uma mensagem por PR.
 2. Cite o outro PR com link no corpo, quando eles se relacionam.
 
+### Contexto que já está na descrição do PR
+
+Se você escrever na mensagem o que o PR faz, por que existe e o que ainda não aparece, quem pede repete o que a descrição já diz, e a mensagem vira um segundo texto para manter.
+
+1. Leia a descrição do PR e o card no Passo 1 e confira que o contexto está lá. Se faltar, complete a descrição, não a mensagem.
+2. Redija o pedido curto: título, frase de pedido, linha do PR e linha do card.
+3. Só a primeira parte de uma pilha, de que os outros PRs dependem, leva uma ou duas frases de contexto antes do pedido.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### peça revisão do PR 120 no Slack
 
-O PR 120 está aberto, fora do rascunho, com o card PAY-45. O canal não tem thread sobre ele. Redigi um pedido curto num post novo, com o link do PR e do card, a linha do preview com um link por story que o PR acrescentou, e o contexto numa resposta na própria thread. O rascunho está no chat, com o link do canal. Não enviei: espero o seu sim.
+O PR 120 está aberto, fora do rascunho, com o card PAY-45. O canal não tem thread sobre ele. Redigi um pedido curto num post novo, com a frase de pedido, o link do PR e do card e a linha do preview com um link por story que o PR acrescentou. O que o PR faz ficou na descrição dele, não na mensagem. O rascunho está no chat, com o link do canal. Não enviei: espero o seu sim.
 
 ### peça revisão do PR 121, que ajustei depois dos comentários da Ana
 
@@ -178,6 +187,7 @@ O PR 121 já tem uma thread no canal. Redigi uma nova rodada em resposta nela, c
 - O card não existe e `Exigir card` é `sim`: siga `preparar-tarefa-do-pull-request` antes.
 - Dois PRs do mesmo problema: duas mensagens, cada uma com o link da outra, e a segunda como resposta na thread da primeira, se a primeira já foi postada. Fora do `Horário de trabalho`, as duas ficam agendadas, cada uma como post novo.
 - O PR muda um componente sem acrescentar nem mudar story: o preview aponta para a página de docs dele.
+- O PR é a segunda parte, ou uma parte seguinte, de uma pilha: pedido curto, sem contexto. Só a primeira parte leva as frases de contexto.
 - O canal não está configurado: pergunte uma vez em qual canal pedir e pare.
 - O canal é compartilhado com outra organização e o Slack recusa o rascunho: entregue o texto pronto, como diz `enviar-mensagem-no-slack`.
 
@@ -187,6 +197,7 @@ O PR 121 já tem uma thread no canal. Redigi uma nova rodada em resposta nela, c
 - Um pedido por mensagem direta parece resolvido, mas ninguém mais vê. Oriente a usar o canal.
 - Um PR sem o rótulo de pronto parece pronto pelo estado. Confira o rótulo quando o projeto o usa.
 - A thread de um PR já revisado parece pedir um post novo. É uma nova rodada na thread.
+- Explicar o PR na mensagem parece ajudar quem revisa. A descrição do PR já faz isso, e o pedido só aponta para ela.
 - Um follow-up parece só um lembrete do prazo. Ele continua dizendo o que o PR faz.
 - O endereço do preview parece o link certo. A raiz do Storybook publicado não mostra o que o PR muda: aponte para a story ou para a docs.
 - Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
