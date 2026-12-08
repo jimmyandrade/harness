@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.140.1](https://github.com/jimmyandrade/harness/compare/v1.140.0...v1.140.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **redigir-com-tom-de-voz:** present the brand from its narrative, not its business category ([#1948](https://github.com/jimmyandrade/harness/issues/1948)) ([c0ea5fa](https://github.com/jimmyandrade/harness/commit/c0ea5fa096c201d4259b724a8fc4a2cb975bdf21))
+
 ## [1.140.0](https://github.com/jimmyandrade/harness/compare/v1.139.2...v1.140.0) (2026-12-08)
 
 
