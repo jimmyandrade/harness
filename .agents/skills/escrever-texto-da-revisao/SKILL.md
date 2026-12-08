@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.1.7"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -73,6 +73,8 @@ Um corpo que cabe em duas frases fica sem o par.
 - Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
 Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, como você viu, o que sugere.
 - Uma sugestão diz o que muda e mostra como fica, no código. Uma ideia em poucas palavras, como "contar fora da ferramenta", não é sugestão.
+- O texto conta o que foi conferido e o que se viu, não como a conferência foi montada. Diga "no celular, o último card termina a 16px da borda", e não "montei uma página para testar".
+- O texto nunca diz que não rodou, não abriu ou não comparou algo que a revisão devia rodar, abrir ou comparar. Faça antes de escrever. Se uma ferramenta falhou depois de tentar de verdade, diga o que falhou e o que fica por conferir.
 
 ### Passo 3
 
@@ -127,6 +129,14 @@ Se você escrever o ponto com nomes internos e números soltos, como "o teste é
 4. Mostre a sugestão em código, e não só em palavras.
 5. Comentário já publicado nesse formato confuso é reescrito na mesma thread, sem perguntar.
 
+### Texto que conta o preparo ou a falta
+
+Se você escrever "montei uma página para testar" ou "não rodei o Storybook", a pessoa estranha o método e entende que a revisão ficou pela metade.
+
+1. Rode, abra ou compare o que a revisão pede antes de escrever.
+2. Escreva só o que foi conferido e o resultado, com os valores.
+3. Se uma ferramenta falhou depois de tentar de verdade, diga o que falhou e o que fica por conferir.
+
 ### Idioma tirado do corpo do PR
 
 Se você usar o idioma do corpo do PR sem perfilar a pessoa, a revisão sai no idioma errado.
@@ -164,6 +174,7 @@ O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho nu
 - O corpo não repete o inline. A frase segue a quantidade, sem número.
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
 - Uma saída de comando, como três zeros, parece falar por si. Quem lê não sabe onde ela saiu, o que mede nem por que são três linhas.
+- Dizer que não rodou algo parece honestidade. Numa revisão, é o trabalho que ficou por fazer: rode e conte o resultado.
 
 ## Scripts disponíveis
 
