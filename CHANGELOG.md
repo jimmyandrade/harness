@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.140.5](https://github.com/jimmyandrade/harness/compare/v1.140.4...v1.140.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* **enviar-mensagem-no-slack:** reread the destination before redrafting a message ([#1965](https://github.com/jimmyandrade/harness/issues/1965)) ([7d665e4](https://github.com/jimmyandrade/harness/commit/7d665e4a6473b126624db50f6d637727fb23ecb0))
+* **escrever-valor-monetario:** resolve the currency of a dollar sign without a code from a parameter and never ask the contact ([#1963](https://github.com/jimmyandrade/harness/issues/1963)) ([56578d1](https://github.com/jimmyandrade/harness/commit/56578d12742629955cfac6b2e57bd5c06e4e9220))
+* **whatsapp:** transcribe the contact's audio before drafting a reply ([#1962](https://github.com/jimmyandrade/harness/issues/1962)) ([2626082](https://github.com/jimmyandrade/harness/commit/262608264578e60ef9da03821f402f2c1f798950))
+
 ## [1.140.4](https://github.com/jimmyandrade/harness/compare/v1.140.3...v1.140.4) (2026-12-08)
 
 
