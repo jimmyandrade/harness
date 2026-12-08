@@ -678,6 +678,7 @@ flowchart LR
   definir_hospedagem --> definir_empresa
   definir_hospedagem --> definir_perfil_social
   definir_hospedagem --> definir_pessoa
+  definir_hospedagem --> definir_politica
   definir_hospedagem --> definir_viagem
   definir_hospedagem --> lancar_despesa_da_empresa
   definir_hospedagem --> ler_pagamentos_da_plataforma
