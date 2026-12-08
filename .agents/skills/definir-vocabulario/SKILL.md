@@ -3,7 +3,7 @@ name: definir-vocabulario
 description: Use essa habilidade sempre que for cadastrar ou atualizar um ou mais termos do vocabulário do tom de voz, mesmo sem dizer glossário, lote ou estado. NÃO use para escrever, revisar ou aprovar o texto da marca, classificar uma frase, perguntar quais variações de gênero, número ou grafia foram cadastradas, nem inventar um termo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.38.1"
+  version: "0.39.0"
   related:
     - classificar-estado-do-termo
     - definir-empresa
@@ -69,6 +69,8 @@ Cadastrar o que ainda não está usa `insert`. Corrigir o que já está usa `upd
 ### Passo 4
 
 Valide o plano com `validar-plano-de-vocabulario`. Passe `Categorias`, `Validação dos campos` e `Domínio do e-mail de quem decide`. Validação falha: corrija e valide de novo. Não grave.
+
+Quando o plano traz um campo que você redigiu, como `description`, `substitution` ou `alternatives`, mostre cada campo exatamente como será gravado, num bloco de código, e espere o sim. Nomear o campo em prosa ou dizer "a descrição acima" não mostra o texto.
 
 ### Passo 5
 
