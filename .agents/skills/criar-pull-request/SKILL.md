@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.45.2"
+  version: "0.46.0"
   models:
     - descricao-do-pr
   related:
@@ -70,8 +70,7 @@ Leia o `CONTRIBUTING.md` e o `AGENTS.md` do repositório e siga o que eles dizem
 Com `Fatiar por subtarefa` em `não`, a mesma pergunta de revisão fica no mesmo pull request. Siga `fatiar-pull-request`.
 Com `sim`, abra um PR por subtarefa. Um PR que depende de outro segue `PR que depende de outro`.
 Antes de criar a branch, confira se a demanda tem uma tarefa no rastreador do projeto, quando o projeto usa um.
-Sem tarefa, sugira criá-la antes do PR e espere a resposta: a chave entra no nome da branch e no título do PR conforme a convenção do repositório.
-Se o PR já está aberto sem tarefa, diga isso e proponha criá-la depois.
+Sem tarefa, sugira criá-la antes do PR e espere a resposta: a chave entra no nome da branch e no título do PR conforme a convenção do repositório. Com o PR já aberto sem tarefa, diga isso e proponha criá-la depois.
 
 Antes de criar a branch, busque a `Branch base` de novo, no mesmo comando que a cria. Um fetch anterior da mesma sessão não conta. Crie a branch a partir dessa base, sem rastrear a base. Se a branch atual já for a `Branch base`, faça isso antes de qualquer commit.
 
@@ -138,6 +137,8 @@ Com o PR ainda aberto no GitHub, quando a evidência muda (um teste passou ou fa
 Com `Atribuição da sessão` em `sim`, termine com a linha de atribuição da sessão.
 Com `não`, não ponha linha de ferramenta ou de modelo, e remova a que o PR já tiver na mesma edição.
 
+Nenhum PR leva link de conversa, de projeto ou de sessão do Claude, qualquer que seja `Atribuição da sessão`. Procure `claude.ai` na descrição antes de abrir e a cada edição, e tire o link e o comentário `claude-projects-attribution`.
+
 Com `Atribuir o PR a quem abre` em `sim`, o comando que abre o PR, em `Scripts disponíveis`, já leva a pessoa atribuída. Um PR que já estava aberto sem pessoa atribuída a recebe antes de qualquer outra edição.
 
 Com `Rotular o PR` em `sim`, siga `rotular-item` para o PR, com a escolha abaixo e `Criar rótulo se nenhum servir` no lugar de `Criar rótulo que falta`.
@@ -171,7 +172,6 @@ Com `Criar pull request ao terminar` em `rascunho`, o padrão, a branch está no
 Com `sim`, o pull request está aberto pronto e a resposta leva o link.
 Com `não` e sem pedido de publicação, o estado do pull request é que ele não está aberto.
 Diga se esta habilidade foi chamada.
-Não escreva que ela ficou para este pedido, nem para depois.
 
 ### Passo 10
 
@@ -247,10 +247,6 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### Faça o PR pra corrigir isso
 
 Branch `fix/…` a partir da base, testes e build no commit, commit em `Idioma da mensagem de commit`, push com a credencial do `gh`, PR aberto e o link na resposta. Sem merge, porque a pessoa não pediu.
-
-### O código mudou e o título ficou no texto antigo
-
-O push levou vários commits. Conferi o título e a descrição uma vez, depois do push, e atualizei os dois antes de responder.
 
 ### Só coloca isso na main
 
