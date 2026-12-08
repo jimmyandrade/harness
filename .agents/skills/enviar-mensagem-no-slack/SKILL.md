@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -169,6 +169,10 @@ Crie o rascunho no Slack. Antes, conte os que você já criou nesse canal nesta 
 Com o limite atingido, avise e entregue o texto pronto para colar, com o link da thread, e diga que a menção colada vira texto puro e precisa ser digitada de novo no compositor. Se o Slack recusar o rascunho, como num canal compartilhado com outra organização, entregue o texto pronto do mesmo jeito.
 Com `Entrega dos rascunhos` em `artefato`, a página dos rascunhos pendentes segue `rascunhar-mensagem`.
 
+Antes de juntar, refazer ou propor de novo um rascunho que você já entregou, releia a thread ou o canal de destino.
+A pessoa pode ter enviado o rascunho sozinha, e o texto novo repetiria o que já saiu.
+Mensagem já enviada sai do texto novo, e a resposta diz quando ela saiu, com o link.
+
 ### Passo 6
 
 Envie só com a autorização explícita da pessoa a esse texto e a esse destino. O sim vale para uma mensagem: outra mensagem pede outro sim. Nunca envie nem agende por conta própria: com agendamento, o sim vale para esse texto e esse horário. Nunca mande fora do horário que a pessoa deu.
@@ -236,6 +240,7 @@ Li a thread inteira e achei a mensagem da Ana. Resolvi a menção dela pelo ID d
 ## Pegadinhas
 
 - A busca de pessoa por e-mail completo pode não achar ninguém. Procure pelo nome.
+- Um rascunho entregue parece continuar pendente até você enviá-lo. A pessoa envia pelo próprio Slack, e só a thread diz se ele já saiu.
 
 ## Scripts disponíveis
 
