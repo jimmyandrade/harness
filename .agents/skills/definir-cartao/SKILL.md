@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - completar-despesa-de-compra
     - definir-conta-bancaria
@@ -47,6 +47,10 @@ flowchart LR
 Antes de dizer que a lista de cartões não existe, abra a que a pessoa indicou e procure pelo nome com as variações, como cartão, cartões e cartão de crédito. Uma busca por uma palavra não acha a lista de outro nome. Só peça o endereço depois de tentar essas buscas.
 
 Antes de criar, busque o cartão pelo final, pela bandeira, pelo banco e pelo titular. O mesmo cartão volta a ser usado, e um cartão de outra pessoa com o mesmo final é outro cartão. Resultado ambíguo: pergunte antes de criar ou ligar.
+
+Quando a pessoa cita um final que a lista não tem, procure antes um cartão do mesmo titular, do mesmo banco e da mesma conta, sem perguntar o que a lista já responde. Um cartão virtual, ou a segunda via, tem final próprio e pode ser do mesmo crédito de um cartão que já existe. Cadastre-o como cartão à parte, com o titular, a conta e a bandeira do cartão irmão marcados como deduzidos até a pessoa confirmar, e diga na observação de cada um que ele não se confunde com o outro.
+
+Os dois cartões do mesmo crédito se ligam pela propriedade de desambiguação que o mapeamento de dados do projeto indica, o `Não confundir com`, em cada lado. Sem essa propriedade na lista, avise, recomende criá-la e não a crie antes do sim da pessoa. Até lá, a observação de cada cartão faz o papel dela.
 
 ### Passo 3
 
@@ -92,6 +96,14 @@ Se você marcar como pessoa jurídica o cartão de pessoa física que pagou a co
 2. Diga na observação que ele é usado em compras da empresa.
 3. Mantenha o gasto como da empresa.
 
+### Final virtual tomado pelo físico
+
+Se você gravar o gasto no cartão que a lista já tem quando a pessoa pagou no virtual, a fatura e o histórico apontam o final errado.
+
+1. Use o final que a pessoa disse, não o do cartão que a lista já tem.
+2. Cadastre o final que falta como cartão à parte, ligado ao irmão pela propriedade de desambiguação.
+3. Sem a propriedade, recomende-a e escreva a distinção na observação dos dois.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -99,6 +111,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### a máquina foi paga no Visa final 1234 de um banco, no cartão da pessoa titular
 
 Busquei o cartão pelo final, pela bandeira e pelo titular, e não achei. Cadastrei com a pessoa titular, a conta de pessoa física do mesmo banco e a observação de que o cartão é usado em compras da empresa. Liguei a despesa ao cartão e conferi o vínculo nos dois lados.
+
+### paguei no final 8033, que é o cartão virtual do mesmo crédito do final 8025
+
+Busquei o final 8033 e não achei. Achei o 8025, do mesmo titular, do mesmo banco e da mesma conta, e cadastrei o 8033 como cartão à parte, com titular, conta e bandeira deduzidos do 8025. A observação de cada um diz que não se confunde com o outro, e recomendei criar a propriedade de desambiguação, que a lista não tinha.
 
 ### a lista de cartões não existe
 
@@ -112,10 +128,13 @@ Abri o endereço que a pessoa mandou e achei a lista com o nome "Cartões". Cada
 - A empresa ainda não tem cartão de pessoa jurídica: não crie um. Os gastos pagos em cartão de pessoa física ficam ligados a ele.
 - A conta do titular não está cadastrada: siga `definir-conta-bancaria` e volte.
 
+- O mesmo crédito tem dois finais, um físico e um virtual: são dois cartões, ligados pela propriedade de desambiguação.
+
 ## Pegadinhas
 
 - Uma busca por "cartão" parece cobrir a lista de cartões. O banco pode se chamar "Cartões", e a busca por uma palavra não o acha.
 - O banco e o titular parecem identificar a conta do cartão. Eles indicam uma candidata.
+- O final que a lista não tem parece cartão novo de outro crédito. O cartão virtual e a segunda via têm final próprio e o mesmo crédito do irmão.
 - O cartão de pessoa física parece tornar o gasto pessoal. O gasto continua da empresa.
 
 ## Scripts disponíveis
