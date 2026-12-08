@@ -1312,6 +1312,7 @@ flowchart LR
   publicar_revisao_de_codigo --> escrever_texto_da_revisao
   publicar_revisao_de_codigo --> levantar_contexto_do_pull_request
   publicar_revisao_de_codigo --> priorizar_itens
+  publicar_revisao_de_codigo --> usar_gerenciador_de_senhas
   rascunhar_mensagem --> acompanhar_resposta_no_whatsapp
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
   rascunhar_mensagem --> conversar_no_whatsapp
