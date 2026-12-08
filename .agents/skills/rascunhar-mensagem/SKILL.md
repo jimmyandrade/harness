@@ -25,6 +25,7 @@ metadata:
     - retomar-rascunho-pendente
     - redigir-com-tom-de-voz
     - rotular-item
+    - transcrever-audio-e-video
     - usar-whatsapp-web
     - definir-janela-de-contato
     - escrever-data
@@ -54,7 +55,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A leitura da conversa é de `conversar-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, volte a ela.
+A leitura da conversa é de `conversar-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, ou com áudio sem transcrição, volte a ela: não rascunhe nem peça que ele escreva.
 
 O destino do rascunho é quem mandou a mensagem respondida, na conversa que a pessoa indicou. Diga "para X, na conversa Y" antes do texto.
 
