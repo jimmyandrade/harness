@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -145,7 +145,7 @@ Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, sig
 
 Depois do envio, atualize os rótulos de cada conversa em que enviou, e rotule a do e-mail do comprovante. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram.
 
-Depois de cada envio, e depois de cada resposta lida, registre a troca em comentário datado na discussão da página do assunto, seguindo `definir-negociacao`, na mesma rodada e sem perguntar. Nunca grave a conversa no corpo da página nem nas notas.
+Depois de cada envio, e depois de cada resposta lida, registre a troca em comentário datado na discussão da página do assunto, seguindo `definir-negociacao`, na mesma rodada, sem perguntar se a pessoa quer o registro. Diga na resposta o que registrou, com o link da página, e o que não registrou e por quê. Nunca grave a conversa no corpo da página nem nas notas.
 
 ### Passo 5
 
@@ -234,6 +234,13 @@ Se você perguntar à organização se o e-mail que ela mandou para o pagamento 
 1. Use o e-mail que a organização mandou, inclusive uma chave Pix em forma de e-mail.
 2. Diga na mensagem para onde o comprovante vai.
 3. Pergunte só quando a conversa e o cadastro não trazem nenhum e-mail.
+
+### Registro que espera pergunta
+
+Se você enviar a mensagem e perguntar se a pessoa quer registrar a troca, a negociação fica sem o que foi enviado e a pessoa tem de pedir o que o Passo 4 já manda.
+
+1. Registre a troca na mesma rodada do envio, sem perguntar, e também a resposta lida do contato.
+2. Diga na resposta o que registrou, com o link, e o que não registrou e por quê.
 
 ## Exemplos de entrada e saída
 
