@@ -1,23 +1,20 @@
 ---
 name: definir-hospedagem
-description: Define a hospedagem de uma viagem, da cotação que decide a data até o que ela pede depois da reserva, como nome e documento dos hóspedes, veículo e chegada, e a resposta a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para ler a reserva, registrar a viagem nem redigir no tom da marca.
+description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.32.0"
+  version: "0.33.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
     - acompanhar-veiculo
+    - cotar-hospedagem
     - conversar-no-whatsapp
-    - definir-empresa
-    - definir-perfil-social
     - definir-pessoa
     - definir-politica
     - acompanhar-retornos-pendentes
     - definir-viagem
     - evoluir-habilidade
-    - lancar-despesa-da-empresa
-    - ler-pagamentos-da-plataforma
     - procurar-email
     - realizar-compra
     - redigir-com-tom-de-voz
@@ -32,8 +29,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Nome civil na resposta` é `não`, que manda só o nome completo do cadastro, ou `sim`, que acrescenta o nome civil de registro entre parênteses.
 "Nome civil na resposta": "não"
 "Modo de aprendizado": "perguntar"
-# `Política de viagem` é o link da página da política de viagem do negócio, que guarda os critérios de hospedagem. Vazio, a habilidade a procura no workspace conectado e, sem achá-la, pergunta uma vez onde ela está.
-"Política de viagem": ""
 ```
 
 ## Instruções
@@ -43,14 +38,14 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```mermaid
 flowchart LR
   Q{O pedido é?} -->|responder o que a hospedagem pediu| E[Esta habilidade]
-  Q -->|cotar antes de decidir a data da viagem| E
+  Q -->|cotar ou comparar candidatas antes de reservar| C[cotar-hospedagem]
   Q -->|agradecer ou avisar quem hospeda| E
   Q -->|achar nome, endereço ou código da reserva| V[definir-viagem]
   Q -->|escrever o texto no tom da marca| R[redigir-com-tom-de-voz]
   Q -->|cadastrar o hóspede| P[definir-pessoa]
 ```
 
-Esta habilidade cuida da hospedagem, da cotação até o pedido de dados depois da reserva. Achar a reserva e ligar a hospedagem à viagem segue `definir-viagem`. A reserva feita à mão não deixa rastro no Notion.
+Esta habilidade cuida da hospedagem depois da escolha: o registro, o estado e o pedido de dados depois da reserva. Cotar e comparar candidatas antes de reservar segue `cotar-hospedagem`. Achar a reserva e ligar a hospedagem à viagem segue `definir-viagem`. A reserva feita à mão não deixa rastro no Notion.
 
 Procure o pedido antes de perguntar: na conversa da plataforma, no e-mail da reserva e no WhatsApp ou e-mail do hotel.
 
@@ -122,6 +117,8 @@ Do que falta, pergunte os dias e os horários da garagem de parceiro, se é prec
 
 Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com os dois horários explícitos, junto das perguntas que a chegada tarde torna necessárias, como se o acesso já cadastrado basta ou se o primeiro acesso passa pela portaria, e se o check-in nesse horário é possível. Agradeça de novo a gentileza anterior, se houve.
 
+O que a mensagem de boas-vindas pede, como dado dos hóspedes e do veículo, vai nessa mesma mensagem, pelo Passo 3. Toda mensagem com dado termina pedindo que o anfitrião confirme que recebeu e que o check-in está certo.
+
 A rotina do canal avisa a pessoa a cada mensagem nova. A senha nunca vai no aviso nem no Notion: o aviso só diz que ela chegou e onde ver.
 
 Pergunta da hospedagem sem ordem de resposta fica como rascunho, sem enviar, e o envio segue o Passo 3.
@@ -135,54 +132,12 @@ Uma hospedagem nova nasce do modelo de hospedagem do banco, cujo aviso no topo r
 As propriedades da hospedagem seguem o `registro-da-hospedagem`.
 Uma viagem pode ter várias hospedagens, cada uma com o seu registro. Viagem longa com poucas noites cadastradas é lacuna: pergunte onde ficou nas outras.
 
-Antes de decidir a data de uma viagem, cote a hospedagem das datas candidatas: cada opção é uma hospedagem em cotação, ligada à viagem, e a data sai da comparação.
-
-Antes de buscar, leia a política de viagem: os critérios de hospedagem são fatos do negócio e vivem nela e no cadastro de quem viaja, não aqui. Com `Política de viagem` vazio, procure a política no workspace conectado. Sem achá-la, pergunte uma vez onde ela está, em vez de buscar sem critérios.
-
-Exigência nova que a pessoa dita durante a busca vai primeiro para a política, por `definir-politica`, e só então se aplica. Necessidade de quem viaja vai para o cadastro dela, por `definir-pessoa`.
-
-As datas candidatas vêm das preferências de viagem: leia os dias para não viajar e os preferenciais da localidade, e os melhores dias de cada pessoa que viaja, nas propriedades que o mapeamento de dados do projeto indica. Data que cai num dia a evitar não é candidata. Sem essas propriedades no mapeamento, diga a limitação e pergunte os dias. Siga também as regras gerais da política já lida, como a antecedência e o dia da volta.
-
-Leia também no cadastro de cada pessoa que viaja as necessidades e as preferências, como cama, climatização e sensibilidades, e pergunte uma vez só o que nem o cadastro nem a política dizem, como o transporte e a cama desta viagem. De carro, a hospedagem precisa de estacionamento e o veículo entra na viagem.
-
-O teto por noite é o da política ou, sem ele, o que a pessoa disser. Sem os dois, não pergunte: use o maior valor por noite das hospedagens anteriores da mesma localidade, lido nas propriedades de preço e de noites que o mapeamento de dados do projeto indica, e diga que o teto veio do histórico. Sem histórico da localidade ou sem essas propriedades no mapeamento, diga a limitação e pergunte o teto.
-Busque pelo endereço exato do compromisso, não pelo bairro, e anote a distância de cada candidata até o local. Filtre a busca pelo que a política, o cadastro e a pessoa pedem. Candidata que quebra uma cláusula da política ou o que o cadastro exige não entra na tabela, e segue o registro da recusa abaixo.
-
-Classifique cada candidata lendo primeiro as avaliações mais baixas, não as mais relevantes.
-
-Leia cada avaliação baixa inteira, abrindo o "Mostrar mais", porque a queixa costuma vir no fim, depois dos elogios. Uma de 4★ ou 3★ pode trazer o problema e vale tanto quanto uma de 1★. Nunca declare "sem queixa" por trecho cortado. Leia também a resposta do anfitrião a cada avaliação baixa: culpar o hóspede, ignorar a queixa ou colar texto de IA é risco.
-
-Guarde toda candidata lida na sessão, sem esperar pedido, no formato do `registro-da-hospedagem`. A que não atende um critério da política é gravada como reprovada, com o motivo na propriedade de motivo, dito pela cláusula da política que ela quebra, ou pela decisão da pessoa, com quem decidiu e quando. Esse registro é o histórico de recusas.
-
 O estado da hospedagem é uma máquina de estados, e a habilidade lê o nome de cada opção no mapeamento de dados do projeto; sem o nome, pare e peça. Os estados são: em cotação, em análise, em espera, aprovada, reserva pedida, reservada e os finais reprovada, cancelada e concluída. Aprovada diz que a pessoa gostou da hospedagem, não que decidiu reservar nela.
 
-As transições: a habilidade cria a candidata em cotação e a passa a em análise ao ler as avaliações. A pessoa a aprova, a deixa em espera ou a reprova; a habilidade também a reprova quando ela quebra uma cláusula da política.
+As transições até a decisão são de `cotar-hospedagem`: ela cria a candidata em cotação, a passa a em análise ao ler as avaliações e a reprova quando quebra uma cláusula da política. A pessoa a aprova, a deixa em espera ou a reprova.
 
 Só a pessoa decide reservar: a habilidade registra o pedido enviado como reserva pedida e, com a confirmação da plataforma ou do hotel, como reservada. Reservada vira concluída depois do check-out. Cancelada é só a reserva efetuada e depois cancelada; a recusada antes de reservar é reprovada, com o motivo. De toda hospedagem usada, guarde o link do anúncio na própria hospedagem, para a pessoa poder voltar a ela.
 
-Cadastre o anfitrião de toda candidata lida: o perfil da plataforma, por `definir-perfil-social`, com o ID como chave, ligado à hospedagem. A pessoa, por `definir-pessoa`, só entra com nome e sobrenome. Anfitrião empresa liga o perfil à empresa, por `definir-empresa`. Anfitrião conhecido: diga que é o mesmo e o que já se sabe dele.
-
-Confira na página de comodidades de cada candidata, uma a uma, se o que a política e o cadastro tratam como necessidade existe e não aparece como indisponível: o filtro da busca não garante, e a candidata que passou no filtro pode listar a comodidade como indisponível. Avaliação que relata um problema que a política ou o cadastro tratam como motivo de recusa reprova a candidata, pela cláusula que ela quebra.
-
-Com poucas avaliações, leia todas, diga que a evidência é pouca e confira o anfitrião novo nos outros anúncios dele.  Reprove a que cair numa regra da política ou numa sensibilidade de quem viaja, lida no cadastro de cada pessoa.
-
-Toda vez que citar uma hospedagem, na tabela ou no texto, cite-a como link, e todo link leva as datas da viagem e o número de hóspedes já preenchidos, como `?check_in=AAAA-MM-DD&check_out=AAAA-MM-DD&adults=N` no Airbnb, para a pessoa abrir o preço e a disponibilidade do período. Sem esse formato, mostre o link simples e avise que as datas não vêm.
-
-O preço de uma candidata é o total lido na página do anúncio, não no cartão da busca; com desconto, cite o total e o original. Com duas ou mais candidatas vivas, ofereça o `comparativo-de-hospedagens`.
-
-Na falta de candidata boa, ou antes de buscar, procure entre as hospedagens anteriores da localidade a avaliada como voltaria e compare, lado a lado, diária, distância em km até o compromisso e avaliação.
-
-Quem volta a uma hospedagem em que já ficou tem o endereço exato registrado. Antes de medir a distância por um ponto aproximado, leia o endereço do cadastro da anterior, o e-mail ou o evento de agenda do check-in e, se faltar, a página da reserva. Grave o endereço também na hospedagem nova.
-
-Antes de reservar de novo no mesmo anúncio ou anfitrião, confira se há avaliação pendente dele, em Viagens e nas Mensagens. Havendo, avalie antes, pelo Passo 7.
-
-Antes de reservar, leia a política de cancelamento na página do anúncio e diga-a à pessoa junto do total.
-
-O preço de uma hospedagem anterior vem da despesa dela, ligada à viagem: some as despesas de hospedagem da viagem e divida pelas noites. Sem ela, leia valor, noites e taxas com `ler-pagamentos-da-plataforma` e registre-a por `lancar-despesa-da-empresa`, com o recibo.
-
-Antes de sugerir onde ficar, leia a avaliação e o motivo de todas as hospedagens anteriores, de qualquer lugar, porque um incidente de uma cidade vale para as outras. A avaliada como evitar não é sugerida, e a avaliada como talvez vem com o motivo.
-
-Antes de apresentar uma candidata, procure nas hospedagens já cadastradas o mesmo anúncio, o mesmo anfitrião ou o mesmo estabelecimento. Havendo recusa anterior, mostre o motivo registrado e não a proponha de novo sem a pessoa pedir.
 A avaliação tem o motivo, o dia e quem avaliou, cada um na sua propriedade. Grave quando a pessoa a disser, com o nome de quem decidiu. A casa de um parente segue a mesma regra.
 Incidente que a pessoa conta é motivo da avaliação da hospedagem em que aconteceu: pergunte qual foi se não souber, e não o deixe só numa política, porque as avaliações são a fonte que guia a busca seguinte. O critério que o incidente ensina vai à política do negócio, por `definir-politica`.
 Avaliação no Notion que a pessoa não fez fica pendente: não a preencha por ela. A avaliação pública segue o Passo 7.
@@ -220,14 +175,6 @@ Se você deixar a conversa para a pessoa abrir, a senha ou a exigência fica sem
 
 1. Etiquete a conversa e acrescente a linha ao registro, sem criar rotina.
 
-### Busca sem a política
-
-Se você buscar sem ler a política, a candidata recusada volta.
-
-1. Leia a política antes de buscar e procure o histórico de recusas.
-2. Leve a exigência nova à política, por `definir-politica`, antes de aplicá-la.
-3. Grave a recusa com o motivo.
-
 ### Dado inventado
 
 Se você preencher quem viaja com a pessoa da última viagem ou completar um documento, a hospedagem libera o acesso à pessoa errada.
@@ -255,18 +202,12 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### o anfitrião pediu, na conversa da reserva, o nome do segundo hóspede, o CPF de ambos e os dados do carro
 
-A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se vão de carro. Com as respostas, montei o rascunho, mostrei o CPF de cada um e a placa e esperei o sim. Com ele, enviei, conferi que saiu e registrei o envio, sem repetir os documentos.
-
-### a pessoa dita uma exigência nova no meio da cotação
-
-Levei a exigência à política por `definir-politica`, só então a apliquei e gravei como reprovadas, com o motivo, as candidatas que a quebram. Uma reprovada antes não foi proposta de novo.
+A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se vão de carro. Com as respostas, montei o rascunho, mostrei o CPF de cada um e a placa e esperei o sim. Com ele, enviei, pedi a confirmação do recebimento e registrei o envio, sem repetir os documentos.
 
 ## Casos-limite
 
 - A hospedagem pede um dado que o cadastro não tem e a pessoa não sabe: avise a pessoa, não envie a resposta pela metade e registre a pendência na viagem.
 - A pessoa já respondeu à mão: leia a conversa e registre o envio, sem repetir os dados.
-- Nenhuma política achada: pergunte uma vez onde ela está.
-- A pessoa pede uma candidata recusada antes: apresente-a com o motivo e registre a nova decisão, com quem decidiu e quando.
 - O pedido é só uma pergunta de confirmação, sem dado pessoal: responda sem o modelo.
 
 ## Pegadinhas
@@ -277,7 +218,6 @@ Levei a exigência à política por `definir-politica`, só então a apliquei e 
 - O nome civil de quem tem nome social só sai como `Nome civil na resposta` manda, ou se a pessoa pedir.
 - O pedido de documento some com a tradução automática: leia o original.
 - Dado sensível não vira memória, nota nem comentário: fica no cadastro e na resposta enviada.
-- A exigência dita no meio da busca parece valer só para esta conversa. É critério do negócio: vai à política.
 - A candidata recusada antes de reservar parece cancelada. Cancelada é só a reserva efetuada; a recusada é reprovada.
 
 

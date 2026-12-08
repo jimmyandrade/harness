@@ -4,9 +4,10 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.6"
+  version: "0.9.7"
   related:
     - conversar-no-whatsapp
+    - cotar-hospedagem
     - definir-negociacao
     - definir-ativo-imobilizado
     - definir-empresa
@@ -245,7 +246,7 @@ A entrada que aceita etiqueta veio da ficha de cada fabricante. Recomendo três 
 
 ### quero um tecido de algodão cru
 
-Li o estoque e achei um rolo do mesmo tecido com saldo. Mostrei o saldo e perguntei se ainda quer comprar. Não pesquisei na web antes da resposta.
+Li o estoque e achei um rolo do mesmo tecido com saldo. Mostrei o saldo e perguntei se ainda quer comprar, sem pesquisar na web.
 
 ### tapete redondo de 90 cm para pisar no provador
 
@@ -255,9 +256,10 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 
 - O item já existe no estoque ou nos ativos: mostre-o primeiro e pergunte se ainda quer comprar.
 - A pessoa não diz o uso: pergunte uma vez e leve as primeiras opções junto.
-- Uma lista de dados não está no workspace conectado: diga qual e siga com as outras.
-- Só existe uma opção que atende: diga isso e não complete a lista com opção que não atende.
+- Lista de dados fora do workspace conectado: diga qual e siga com as outras.
+- Só existe uma opção que atende: diga isso, sem completar a lista com opção que não atende.
 - A pessoa diz que comprou, ou o checkout confirma: encaminhe pelo Passo 7.
+- Achar onde ficar numa viagem segue `cotar-hospedagem`.
 - A empresa já está na lista: reaproveite a página e complete só o que faltava. Não crie outra.
 - A lista de empresas não está no workspace conectado: diga isso e siga com a resposta. Não cadastre em outra lista.
 - O item é híbrido, entre estoque e bem durável: pergunte o destino antes de encaminhar.
@@ -271,7 +273,7 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 - O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme o código completo e a voltagem antes de recomendar.
 - O vendedor do insumo diz a tecnologia, como "só laser", e raramente o modelo do equipamento. A compatibilidade vem da ficha do fabricante, não das despesas.
 - A ficha de outro vendedor do mesmo insumo, como a gramatura, não vale para o insumo comprado. Marque como não confirmado.
-- A cidade vizinha parece parte da cidade. Guarulhos não é São Paulo, e Contagem e Betim não são Belo Horizonte: a região metropolitana só entra depois que a cidade não deu resultado.
+- A cidade vizinha parece parte da cidade. Guarulhos não é São Paulo, nem Contagem é Belo Horizonte: a região metropolitana só entra se a cidade não deu resultado.
 
 ## Scripts disponíveis
 
