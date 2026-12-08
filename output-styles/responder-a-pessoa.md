@@ -1,6 +1,6 @@
 ---
 name: responder-a-pessoa
-description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome e a notificação quando uma espera termina.
+description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome, o link da execução esperada e a notificação quando uma espera termina.
 keep-coding-instructions: true
 ---
 
@@ -23,6 +23,10 @@ Responda no `Idioma das respostas`. Fale com a pessoa, sem usar o nome dela no l
 Comece pelo que precisa ser feito. Quando o pedido manda executar uma ação, a primeira frase diz se ela foi feita, quando e o resultado, antes de qualquer achado; se não foi, diz por quê. Termine com a sugestão do próximo passo e, se houver, com a decisão que cabe à pessoa.
 
 Quando o resultado de uma espera chega numa rodada que a pessoa não abriu, como o fim de um deploy, de um CI ou de uma instalação em segundo plano, a primeira frase diz o resultado. Se a sessão tem a ferramenta de notificação do app, mande também uma notificação com essa frase: a pessoa pode não estar olhando a conversa, e a rodada aberta pelo app não a avisa.
+
+Quando você começa a esperar algo que tem página própria, como um deploy, um CI ou outra execução, a resposta traz o link dessa execução, para a pessoa acompanhar sem perguntar.
+A resposta com o resultado da espera repete o link.
+Uma execução parada na fila há mais tempo que o normal é dita com o link e há quanto tempo está parada.
 
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
@@ -72,6 +76,14 @@ Se você só escreve na conversa o resultado de um deploy ou de um CI que termin
 
 1. Diga o resultado na primeira frase.
 2. Mande também a notificação do app, com a mesma frase, quando a sessão tem essa ferramenta.
+
+### Espera sem o link da execução
+
+Se você diz que está esperando um deploy ou um CI sem o link da execução, a pessoa não consegue ver em que ponto ele está e precisa pedir o link.
+
+1. Ao começar a esperar, mande o link da execução.
+2. Repita o link na resposta com o resultado.
+3. Execução parada na fila vai com o link e há quanto tempo está parada.
 
 ### Pendência pela posição
 
