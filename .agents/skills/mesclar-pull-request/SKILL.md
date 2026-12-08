@@ -3,13 +3,14 @@ name: mesclar-pull-request
 description: Mescla um pull request aberto na branch base e faz o que vem depois do merge, inclusive quando a pessoa avisa que mesclou. Usada quando a pessoa pede para mesclar, colocar na main ou diz que um PR foi mesclado, mesmo sem dizer merge. Não serve para fechar sem merge, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.6.7"
+  version: "0.7.0"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
     - comunicar-novidade-do-produto
     - criar-pull-request
     - definir-issue-do-github
+    - enviar-mensagem-no-slack
     - evoluir-habilidade
     - fatiar-pull-request
     - fechar-pull-request
@@ -90,6 +91,8 @@ Depois do merge, feito aqui ou avisado pela pessoa, faça tudo isto na mesma res
 - [ ] Para cada tarefa achada, siga `sincronizar-status-da-tarefa`.
 - [ ] Se não achar nenhuma, escreva na resposta que o PR não tem tarefa ligada e onde você procurou. A pessoa decide se liga uma tarefa ou se o PR não precisa de uma.
 - [ ] Se o projeto sincroniza o repositório com outra ferramenta, como as páginas de habilidade no Notion, confira a sincronização. Leia os gatilhos do workflow, como `paths`, e as execuções de todos os workflows no commit mesclado antes de esperar. Mudança fora dos gatilhos não sincroniza: diga isso. Execução concluída: diga o resultado. Em andamento: espere como as instruções do projeto mandam. Execução que o `gh` não mostra: confira pelo navegador.
+- [ ] Se alguém espera a mudança para testar, como quem pediu a validação, o aviso do merge vai na conversa do pedido, por `enviar-mensagem-no-slack`, com o link da execução do deploy no ambiente de teste. Quem recebe acompanha o deploy sem perguntar. Sem deploy disparado, o aviso diz isso.
+  O link é o da execução, como `/actions/runs/<id>`, nunca o do PR, e fica no texto que nomeia o deploy. O número do PR no mesmo aviso fica sem link ou com o link do PR, para não parecer que é o deploy. O rascunho mostrado à pessoa traz o endereço de cada link, para ela conferir antes do sim.
 - [ ] Com `Comunicar novidade após o merge` em `sim`, siga `comunicar-novidade-do-produto` para o PR.
 - [ ] Siga `limpar-copias-de-trabalho` para a cópia de trabalho e a branch local do PR, com a conferência de cada espaço de trabalho, inclusive a branch remota, na mesma resposta.
 - [ ] Liste o que ficou pendente do mesmo trabalho: o que a conversa deixou para depois, o que a limpeza não tocou, como commit local que nunca subiu, e o passo que o merge liberou. Cada item vai pelo nome exato, com quem faz. Antes de listar, confira na fonte se ele ainda existe. Sem pendência, diga isso.

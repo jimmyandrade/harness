@@ -1132,6 +1132,7 @@ flowchart LR
   mesclar_pull_request --> comunicar_novidade_do_produto
   mesclar_pull_request --> criar_pull_request
   mesclar_pull_request --> definir_issue_do_github
+  mesclar_pull_request --> enviar_mensagem_no_slack
   mesclar_pull_request --> fatiar_pull_request
   mesclar_pull_request --> fechar_pull_request
   mesclar_pull_request --> limpar_copias_de_trabalho
