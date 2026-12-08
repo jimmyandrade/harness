@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.139.1](https://github.com/jimmyandrade/harness/compare/v1.139.0...v1.139.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **criar-pull-request:** never put a link to a Claude conversation in a PR ([#1930](https://github.com/jimmyandrade/harness/issues/1930)) ([d352971](https://github.com/jimmyandrade/harness/commit/d352971d886945e2d786ad9c9119d9a08a72caea))
+* **definir-vocabulario:** show the text of the plan in a code block before asking for the yes ([#1889](https://github.com/jimmyandrade/harness/issues/1889)) ([2f8ea35](https://github.com/jimmyandrade/harness/commit/2f8ea3573c17873d92d5c0625256ae3d9243b5cf)), closes [#1888](https://github.com/jimmyandrade/harness/issues/1888)
+
 ## [1.139.0](https://github.com/jimmyandrade/harness/compare/v1.138.0...v1.139.0) (2026-12-07)
 
 
