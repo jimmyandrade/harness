@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.33.0"
+  version: "0.33.1"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -137,6 +137,8 @@ O estado da hospedagem é uma máquina de estados, e a habilidade lê o nome de 
 As transições até a decisão são de `cotar-hospedagem`: ela cria a candidata em cotação, a passa a em análise ao ler as avaliações e a reprova quando quebra uma cláusula da política. A pessoa a aprova, a deixa em espera ou a reprova.
 
 Só a pessoa decide reservar: a habilidade registra o pedido enviado como reserva pedida e, com a confirmação da plataforma ou do hotel, como reservada. Reservada vira concluída depois do check-out. Cancelada é só a reserva efetuada e depois cancelada; a recusada antes de reservar é reprovada, com o motivo. De toda hospedagem usada, guarde o link do anúncio na própria hospedagem, para a pessoa poder voltar a ela.
+
+A data da reserva tem propriedade própria na hospedagem, lida no mapeamento de dados do projeto, e o complemento do endereço nunca a guarda. Sem a propriedade, diga a limitação e recomende-a, sem gravar a data noutro campo e sem criar a propriedade sem a autorização da pessoa.
 
 A avaliação tem o motivo, o dia e quem avaliou, cada um na sua propriedade. Grave quando a pessoa a disser, com o nome de quem decidiu. A casa de um parente segue a mesma regra.
 Incidente que a pessoa conta é motivo da avaliação da hospedagem em que aconteceu: pergunte qual foi se não souber, e não o deixe só numa política, porque as avaliações são a fonte que guia a busca seguinte. O critério que o incidente ensina vai à política do negócio, por `definir-politica`.
