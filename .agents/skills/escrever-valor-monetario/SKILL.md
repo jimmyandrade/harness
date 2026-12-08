@@ -1,9 +1,9 @@
 ---
 name: escrever-valor-monetario
-description: Escreve um valor em dinheiro em qualquer texto, resposta, tabela ou propriedade, no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion. Usada sempre que um texto ou um registro traz um valor em reais ou em outra moeda, mesmo sem dizer formato. NÃO serve para decidir o preço de venda, calcular o valor nem converter a moeda sem fonte.
+description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.3"
   related:
     - definir-formato-do-preco
     - evoluir-habilidade
@@ -19,6 +19,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Moeda": "BRL"
 # `Formato do valor monetário` é o formato de um valor na `Moeda`, com o símbolo, o separador de milhar e o de centavos.
 "Formato do valor monetário": "R$ 1.234,56"
+# `Moeda do cifrão sem sigla` é o código ISO da moeda que um cifrão sem sigla, lido de um texto, quer dizer, quando nenhuma fonte do projeto traz a moeda.
+"Moeda do cifrão sem sigla": "BRL"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -45,7 +47,16 @@ Todo texto gravado no Notion, numa propriedade ou no corpo, escreve o cifrão co
 
 ### Passo 3
 
-Um valor em outra moeda leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
+Um valor lido de um texto, com cifrão e sem sigla, como "$100,00", tem a moeda resolvida nesta ordem, e a primeira que existir vale:
+
+1. O que a pessoa que opera a sessão já disse, como a moeda dita na conversa com ela.
+2. A moeda de negociação do grupo da oportunidade, quando o projeto guarda essa informação. A lista e a propriedade vêm do mapeamento de dados do projeto ou dos parâmetros do harness de negócio. Isso cobre a oportunidade de outro país.
+3. A `Moeda do cifrão sem sigla`.
+4. Só quando há pista de outra moeda, como "US$", "USD" ou "dólar", e nada acima a resolve, pergunte à pessoa que opera a sessão.
+
+Nunca pergunte a moeda a quem mandou o valor. Escreva o valor com a moeda resolvida e diga qual foi a fonte dela.
+
+Um valor em outra moeda, já confirmada, leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
 
 ### Passo 4
 
@@ -74,6 +85,14 @@ Se você arredondar o valor de um comprovante, o fechamento não bate com o extr
 1. Escreva os centavos da fonte.
 2. Arredonde só o preço de venda, como `definir-formato-do-preco` manda.
 
+### Cifrão lido como dólar ou perguntado ao contato
+
+Se você ler "$100,00" e registrar dólares por palpite, o valor sai errado. Se perguntar a moeda ao contato, a pessoa já tinha respondido e a mensagem sai com uma dúvida que ela não tem.
+
+1. Resolva a moeda na ordem do Passo 3: a fala da pessoa, a moeda do grupo da oportunidade e a `Moeda do cifrão sem sigla`.
+2. Só pergunte quando há pista de outra moeda e nada resolve.
+3. Pergunte à pessoa que opera a sessão, nunca ao contato.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -86,18 +105,24 @@ Gravei "a taxa vai de R\$ 150,00 a R\$ 300,00" no texto da negociação e reli a
 
 Gravei 62.87 na propriedade numérica do valor e escrevi "R\$ 62,87" na descrição.
 
+### a organização mandou "garanta a vaga com $100,00"
+
+O projeto não guarda a moeda do grupo da oportunidade e não há pista de outra moeda. Registrei o valor na `Moeda do cifrão sem sigla`, disse que foi essa a fonte e não perguntei a moeda à organização.
+
 ## Casos-limite
 
 - O texto tem um só cifrão no Notion: a barra continua, para o próximo valor não fechar uma fórmula.
 - O valor vai num bloco de código no Notion: o Notion não lê fórmula ali, e a barra apareceria no texto.
 - A fonte não traz os centavos: escreva ",00".
 - A moeda do valor não é a do projeto: escreva o código dela e não converta sem fonte.
+- O valor vem com cifrão e sem sigla: a moeda sai da ordem do Passo 3 e não se pergunta ao contato. A oportunidade de outro país tem a moeda do grupo, quando o projeto a guarda.
 
 ## Pegadinhas
 
 - Um texto com valores em reais parece seguro para colar no Notion. Dois cifrões na mesma linha viram uma fórmula.
 - Uma propriedade numérica parece aceitar o valor como ele é escrito. Ela quer o número cru.
 - Um valor redondo parece mais limpo. O valor de um comprovante tem os centavos dele.
+- O cifrão sozinho parece dólar ou real. Nenhum dos dois vale por palpite: a moeda vem da ordem do Passo 3, e só a dúvida que ela não resolve vai à pessoa, nunca ao contato.
 
 ## Scripts disponíveis
 

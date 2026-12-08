@@ -782,6 +782,7 @@ flowchart LR
   definir_pagamento_da_inscricao --> definir_negociacao
   definir_pagamento_da_inscricao --> definir_tarefa
   definir_pagamento_da_inscricao --> enviar_email
+  definir_pagamento_da_inscricao --> escrever_valor_monetario
   definir_pagamento_da_inscricao --> lancar_despesa_da_empresa
   definir_pagamento_da_inscricao --> procurar_email
   definir_pagamento_da_inscricao --> rascunhar_mensagem
@@ -1059,6 +1060,7 @@ flowchart LR
   lancar_despesa_da_empresa --> definir_grafia
   lancar_despesa_da_empresa --> definir_lancamento_financeiro
   lancar_despesa_da_empresa --> definir_prestacao_de_contas
+  lancar_despesa_da_empresa --> escrever_valor_monetario
   lancar_despesa_da_empresa --> identificar_duplicata
   lancar_despesa_da_empresa --> identificar_pagamento
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
