@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - criar-enquete
     - definir-inscricao
@@ -49,7 +49,7 @@ A vaga se confirma depois do pagamento. Antes dele, a mensagem à organização 
 
 Para confirmar o valor, a mensagem pede que a organização o informe e não repete o valor que a marca calculou, porque o valor dela pode ser outro e a conta da marca soaria como uma exigência. A conta da marca fica para a pessoa conferir contra a resposta.
 
-Um valor da organização com cifrão e sem sigla, como "$100,00", é em reais, e a moeda não se pergunta à organização, como `escrever-valor-monetario` manda.
+A moeda de um valor da organização com cifrão e sem sigla, como "$100,00", vem da ordem de `escrever-valor-monetario` e não se pergunta à organização.
 
 O espaço que a mensagem cita, como meia baia, baia inteira ou o número da baia, é o que a pessoa escolheu para esta edição. O espaço de uma edição anterior, mesmo registrado, não entra no texto: a organização pode vender outro formato agora. Sem a escolha, pergunte à pessoa antes de rascunhar.
 
