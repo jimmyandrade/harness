@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.6"
+  version: "0.26.7"
   aliases:
     - post-code-review
   related:
@@ -110,6 +110,7 @@ Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
 - Aplique a `Prioridade por tema`: o achado de um tema listado ganha a categoria dada. Um achado de acessibilidade, com o valor padrão, é Deve ter e leva sugestão de código.
 - Teste novo ou alterado confere a convenção de testes que o repositório define, só nas linhas tocadas.
 - Com `Validar rodando o comportamento` em `sim`, num PR que muda fluxo de interface ou comportamento observável, rode o comportamento na cópia ou no ambiente do PR, e não conclua só pela leitura do código.
+- Num PR que muda um elemento interativo, compare com o design cada estado, como o normal, o hover, o foco, o pressionado e o desabilitado, em cada tema, no componente rodando. Estado sem desenho vira pergunta ao autor, e foco sem indicador visível é achado de acessibilidade.
 - Com `Cobertura integrada em comportamento crítico` em `sim`, num PR que muda comportamento crítico, confira se há cobertura integrada ou de ponta a ponta dos cenários afetados e sinalize quando faltar, mesmo com os testes unitários passando.
 - Com `Tamanho de PR que pede divisão` preenchido, um PR acima desse tamanho é sinalizado ao autor, com a sugestão de dividir em partes menores quando fizer sentido, antes da revisão ponto a ponto.
 
@@ -284,6 +285,7 @@ Rodei a revisão e achei bloqueio. Não aprovei. Avisei que ainda não dá para 
 - A `code-review` devolve categoria e confiança. Ambas são dado de trabalho, nunca texto.
 - Um comentário que toca o mesmo trecho mas aponta outro problema não é um achado repetido.
 - Publicar sem a fonte que pediu login parece destravar a revisão. A análise sai incompleta: o login é da pessoa, e a revisão espera por ele.
+- Conferir o tamanho e as cores do estado normal parece bastar. O hover e o foco também estão no design, e o foco é o que quem usa teclado vê.
 - Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar, mesmo com `Ler o texto antes de publicar` em `sim`.
 - O clone da pessoa pode ter alterações não salvas. Nunca as guarde nem as mova.
 - Um check pendente não é um check que falhou.
