@@ -31,7 +31,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "Respondida": ""
   "Concluída": ""
   "Sem fit": ""
-# `Etiquetas de contexto` lista os assuntos pelo caminho do e-mail, como `Áreas/Feiras`. Só entram categorias que valem sem fato: nunca uma oportunidade, uma edição, uma empresa ou uma pessoa específica.
+# `Etiquetas de contexto` lista os assuntos pelo caminho do e-mail, como `Áreas/Feiras`. Guarda só categorias, nunca um fato: o rótulo de uma oportunidade, de uma edição, de uma empresa ou de uma pessoa específica se cria e se aplica no sistema, mas não se guarda aqui.
 "Etiquetas de contexto": []
 "Modo de aprendizado": "perguntar"
 ```
@@ -71,7 +71,7 @@ O contexto nomeia o assunto da conversa, nunca um balde que caberia em toda conv
 Quem a pessoa é para a marca, como fã, parceira ou fornecedora, fica no cadastro dela, e o rótulo diz do que a conversa trata.
 
 Um contexto de `Etiquetas de contexto` que serve ao assunto e ainda não existe no sistema entra do mesmo jeito: é criado e aplicado na mesma rodada, sem perguntar se a pessoa quer. Se o caminho dele não começa por uma raiz do esquema BASB de `organizar-emails`, crie-o sob a raiz que serve ao assunto, como `Recursos` para o que é referência, com o mesmo último nível, e a resposta propõe corrigir o parâmetro.
-A resposta diz o rótulo criado. Só um assunto que vale sem fato, como uma área ou um recurso, é proposto para `Etiquetas de contexto`. O rótulo de uma oportunidade, de uma edição, de uma empresa ou de uma pessoa fica só no sistema, e o parâmetro não o recebe.
+A resposta diz o rótulo criado. Um rótulo que nomeia um fato, como uma oportunidade, uma edição, uma empresa ou uma pessoa, é criado e aplicado do mesmo jeito, mas nunca é proposto para `Etiquetas de contexto`, porque fato não se guarda nas instruções do projeto. Só uma categoria, como uma área ou um recurso, é proposta.
 
 Uma conversa que já tem os rótulos certos fica como está. Trocar o estado tira só o rótulo de estado anterior: os rótulos de contexto e os de outra estrutura, como a BASB do e-mail, ficam. Sem `Etiquetas de status` nas instruções do projeto, ou sem uma ferramenta que rotule o canal na sessão, diga quais conversas ficaram sem rótulo e por quê.
 
@@ -187,7 +187,7 @@ Se você aplicar só o estado porque nenhum contexto de `Etiquetas de contexto` 
 
 1. Escolha o assunto pelo esquema BASB de `organizar-emails`, que diz o lugar do rótulo.
 2. Crie o rótulo que falta e aplique na mesma rodada, sem perguntar.
-3. Diga na resposta o rótulo criado. Proponha acrescentá-lo a `Etiquetas de contexto` só quando é um assunto que vale sem fato.
+3. Diga na resposta o rótulo criado. Proponha acrescentá-lo a `Etiquetas de contexto` só quando é uma categoria, e nunca quando nomeia um fato.
 
 ### Rótulo sem filtro
 
@@ -226,7 +226,7 @@ Tirei `blocked` do PR e mantive `enhancement`. A leitura de volta mostrou só `e
 
 ### A fornecedora de uma máquina confirma por e-mail a devolução, e a caixa não tem rótulo dela
 
-`organizar-emails` passou o assunto como operação da fornecedora, pelo esquema BASB. Criei o rótulo dela na área, separado do aviso da conta, e o rótulo de estado de concluída, que também faltava, e apliquei os dois na mesma rodada. Devolvi a proposta de filtro por remetente exato, com a aplicação ao histórico. A resposta disse o que criei e propôs acrescentar o rótulo a `Etiquetas de contexto`, porque a área da fornecedora vale sem fato.
+`organizar-emails` passou o assunto como operação da fornecedora, pelo esquema BASB. Criei o rótulo dela na área, separado do aviso da conta, e o rótulo de estado de concluída, que também faltava, e apliquei os dois na mesma rodada. Devolvi a proposta de filtro por remetente exato, com a aplicação ao histórico. A resposta disse o que criei e propôs acrescentar o rótulo a `Etiquetas de contexto`, porque a área da fornecedora é uma categoria, e não um fato.
 
 ### Mensagem enviada a um contato no WhatsApp
 
@@ -244,7 +244,7 @@ Tirei `blocked` do PR e mantive `enhancement`. A leitura de volta mostrou só `e
 
 - Um contexto cadastrado nas instruções do projeto parece existir no sistema. Confira os rótulos: se ele falta, crie e aplique na mesma rodada, sem oferecer, e sob uma raiz BASB.
 - `Etiquetas de contexto` curta parece o limite dos assuntos. Ela só lista o que o projeto já escolheu: um assunto novo vira rótulo novo.
-- Um rótulo recém-criado parece pedir um lugar no parâmetro. O de uma oportunidade, de uma edição, de uma empresa ou de uma pessoa é fato, e o parâmetro só lista o que vale sem fato.
+- Um rótulo recém-criado parece pedir um lugar no parâmetro. O de uma oportunidade, de uma edição, de uma empresa ou de uma pessoa nomeia um fato: o rótulo se cria e se aplica, mas o fato fica no sistema, e o parâmetro só guarda categorias.
 - Um rótulo com outra grafia parece outro rótulo. Se o sentido é o mesmo, ele serve.
 - `Criar rótulo que falta` em `não` parece barrar também o rótulo de estado. O rótulo de estado que a lista de origem exige é criado nos dois casos.
 - Uma seção da descrição que avisa o estado parece bastar. Quem filtra a lista só vê o rótulo.
