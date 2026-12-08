@@ -2,12 +2,12 @@
 name: registro-da-hospedagem
 description: Formato do texto que fica no registro de uma hospedagem candidata ou usada, com o link com datas, o preço, a nota, as avaliações baixas lidas, o anfitrião, o que falta confirmar e o estado da triagem.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 ## Contexto
 
-Use este modelo para o texto livre que acompanha a hospedagem no banco de dados, tanto a candidata de uma cotação quanto a que a pessoa usou. A habilidade `definir-hospedagem` lê este modelo quando grava o registro. O texto serve para a próxima busca não reler a plataforma.
+Use este modelo para o texto livre que acompanha a hospedagem no banco de dados, tanto a candidata de uma cotação quanto a que a pessoa usou. As habilidades `cotar-hospedagem` e `definir-hospedagem` leem este modelo quando gravam o registro. O texto serve para a próxima busca não reler a plataforma.
 
 ## Formato
 
