@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - evoluir-habilidade
     - identificar-duplicata
@@ -39,6 +39,9 @@ Lista que só se lê no celular ou numa sessão que a habilidade não alcança f
 ### Passo 3
 
 Confira cada texto, do banco e do canal, no vocabulário da marca, por `redigir-com-tom-de-voz`. Liste os termos proibidos ou desaconselhados que cada um traz e diga se o texto mistura idiomas.
+A conferência usa a classificação completa do servidor de vocabulário (`classify_text`), nunca uma lista de termos que o agente lembra: a lista de memória deixa passar termos que o servidor reprova.
+O nível de um termo muda com a etiqueta do canal. Classifique cada texto do canal com a etiqueta dele e sem ela, e aponte o termo que só reprova numa das duas.
+A resposta do classificador é longa. Divida os textos em lotes de cerca de dez, um subagente por lote, e peça que cada um grave o resultado de cada texto. Servidor que não responde: diga que o vocabulário ficou sem conferir.
 Confira o que o banco diz de cada resposta salva: estado disponível para uso sem canal, gatilho com sublinhado, hífen ou espaço, e gatilho diferente entre o sugerido pela IA e o da pessoa. O formato do gatilho vem da descrição da propriedade.
 
 ### Passo 4
@@ -54,7 +57,7 @@ A lista do canal pode ser compartilhada por mais de um canal do banco, como Inst
 
 ### Passo 5
 
-Devolva o relatório agrupado por tipo de achado, com o link de cada item do banco, o nome e o gatilho de cada resposta do canal, e o que ficou sem conferir. Termine com o próximo passo sugerido.
+Devolva o relatório agrupado por tipo de achado, com o link de cada item do banco, o nome e o gatilho de cada resposta do canal, o que ficou sem conferir e a versão do servidor de vocabulário usada. Termine com o próximo passo sugerido.
 Não edite, não apague, não junte nem grave no canal. Ofereça cada ajuste e espere a pessoa pedir.
 Uma tarefa que vai cadastrar cópia ou resposta salva nova lê antes a lista do canal, e não só o banco: o propósito pode já existir lá, como manda `procurar-resposta-pronta`.
 
@@ -69,6 +72,14 @@ Se você comparar só o banco com o vocabulário, a resposta que o canal guarda 
 1. Leia a lista de cada canal que o projeto nomeia.
 2. Compare os dois lados.
 3. Diga o que ficou sem conferir.
+
+### Vocabulário de memória
+
+Se você conferir o vocabulário com uma lista de termos que o agente lembra, o relatório diz que poucos textos reprovam e a pessoa descobre o resto ao usar a resposta.
+
+1. Classifique cada texto pelo servidor, com e sem a etiqueta do canal.
+2. Faça em lotes, um subagente por lote.
+3. Sem o servidor, diga que o vocabulário não foi conferido.
 
 ### Canal presumido
 
@@ -98,7 +109,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### revise as respostas salvas
 
-Li as cópias e as respostas salvas do banco e a lista de cada canal. Devolvi o relatório com as respostas que só existem no canal, as que o banco marca como disponíveis e o canal não tem, os gatilhos fora do formato, os termos reprovados e o canal que ficou sem conferir.
+Li as cópias e as respostas salvas do banco e a lista de cada canal. Devolvi o relatório com as respostas que só existem no canal, as que o banco marca como disponíveis e o canal não tem, os gatilhos fora do formato, os termos reprovados pela classificação do servidor, com a versão dele, e o canal que ficou sem conferir.
 
 ### vou cadastrar uma resposta salva para uma DM de "clicou sem querer"
 
@@ -110,6 +121,7 @@ Antes de cadastrar, li a lista do canal e achei uma resposta com o mesmo propós
 - A lista do canal é a mesma para dois canais do banco: diga isso e confira uma vez.
 - O texto do canal está em outro idioma que o da marca: aponte o idioma e não confira o vocabulário como se fosse o da marca.
 - O banco não tem resposta marcada como disponível: o relatório diz isso e lista só o que está no canal.
+- O servidor de vocabulário não responde: o vocabulário fica sem conferir e o relatório diz isso. Não complete com termos de memória.
 - A pessoa pede para corrigir um achado: siga a habilidade da tarefa, como `procurar-resposta-pronta`, e não esta.
 
 ## Pegadinhas
@@ -118,6 +130,8 @@ Antes de cadastrar, li a lista do canal e achei uma resposta com o mesmo propós
 - A lista de respostas salvas de uma Página parece de um canal só. Ela vale para todos os canais da Página.
 - O seletor do canal parece só de leitura. Clicar numa resposta a insere no compositor.
 - A página de automações do canal parece listar as respostas salvas. Ela lista outra coisa, como as respostas por palavra-chave.
+
+- Os termos que o agente conhece parecem a lista do vocabulário. O servidor reprova mais termos, e o nível muda com a etiqueta do canal.
 
 ## Scripts disponíveis
 
