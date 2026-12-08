@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.140.4](https://github.com/jimmyandrade/harness/compare/v1.140.3...v1.140.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **publicar-produto-fisico-no-mercado-pago:** keep the registry name when the catalog changes only the casing of the title ([#1732](https://github.com/jimmyandrade/harness/issues/1732)) ([722ff6c](https://github.com/jimmyandrade/harness/commit/722ff6c470c72ba6b1b937cd20864e08a68e4a04))
+* **revisar-respostas-salvas:** check vocabulary with the full server classification ([#1728](https://github.com/jimmyandrade/harness/issues/1728)) ([c469e44](https://github.com/jimmyandrade/harness/commit/c469e4445e36cdbb02476f50aa87a4d7a9ad7669))
+* **whatsapp:** log sent messages without asking and check the screenshot for media ([#1961](https://github.com/jimmyandrade/harness/issues/1961)) ([f00a9eb](https://github.com/jimmyandrade/harness/commit/f00a9eb4d88636bd92f190e275a74da096e8a5c5))
+
 ## [1.140.3](https://github.com/jimmyandrade/harness/compare/v1.140.2...v1.140.3) (2026-12-08)
 
 
