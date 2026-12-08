@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.5"
+  version: "0.48.0"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -94,6 +94,8 @@ Extraia quem pediu, o que pediu, para quem, a data e o horário de cada mensagem
 Para cada pendência, diga de qual lado ela está e há quanto tempo espera, da última mensagem até agora: a pessoa que usa a habilidade espera o contato, ou o contato espera a pessoa. O tempo de espera acompanha a conversa e não avalia ninguém. Não guarde o tempo de resposta de alguém num perfil nem no vocabulário.
 
 Pedido ou prazo dirigido à marca, lido numa conversa, num grupo, num e-mail ou num áudio, como enviar material, pagar ou confirmar presença, é conferido antes do resumo na tarefa, no cronograma da oportunidade e na agenda. O que não consta, quem leu registra na hora, sem esperar a cobrança: a tarefa por `definir-tarefa` ou a etapa por `definir-cronograma`, com o prazo e a fonte (quem disse, onde e quando), e a data na agenda por `definir-agenda` quando o prazo tem data. Pedido sem prazo também entra, com o prazo vazio.
+
+Indicação do contato, como o perfil de uma feira, de um evento, de uma loja ou de um edital que ele manda por link, com ou sem comentário, é oportunidade de prospecção. Ela abre a resposta, antes de qualquer outro achado e mesmo que a pessoa só tenha pedido outra coisa: cada indicação pelo nome, com o link, o que o contato disse dela e o horário. Avalie cada uma por `prospectar-oportunidades`, ou diga que a avaliação está pendente e pergunte se a pessoa quer que ela rode.
 
 O mesmo resumo diz o que pediram, até quando e se o prazo já passou. Em grupo, liste pelo nome as marcas ou pessoas cobradas e diga se a marca está entre elas. A oferta de vaga segue o Passo 4.
 
@@ -203,6 +205,14 @@ Se você ler ou enviar sem rotular, a conversa some do filtro de estado.
 2. Rótulo que falta: crie, sem esperar o sim.
 3. No fim da rodada, rotule as que ficaram sem, inclusive as anteriores.
 
+### Indicação lida e não contada
+
+Se você ler uma conversa aberta por outro motivo, como esperar uma resposta ou conferir um envio, e deixar passar os links de feiras ou lojas que o contato mandou, a pessoa descobre depois, e a oportunidade esfria.
+
+1. Procure indicações em toda conversa lida, também na que você abriu só para conferir outra coisa.
+2. Abra a resposta com cada indicação pelo nome, com o link e o comentário do contato, antes do resto.
+3. Avalie por `prospectar-oportunidades` ou pergunte se a pessoa quer a avaliação. Não deixe a indicação só na conversa.
+
 ### Prazo dito só na conversa
 
 Se você resumir a cobrança do grupo e deixar o prazo na conversa, nenhum registro o mostra e a marca perde a entrega, como as imagens de um card de divulgação cobradas "até hoje" pela primeira vez na manhã do prazo.
@@ -241,6 +251,7 @@ Se você responder que não achou a conversa de um telefone e que ela pode estar
 - Duas conversas com o mesmo nome: mostre as duas e pergunte qual é.
 - O pedido está num grupo: leia só as mensagens do assunto, com quem escreveu cada uma.
 - O telefone não tem conversa na lista: abra pelo número só para ler, procure a pessoa e a origem do número, e não atribua a ausência ao telefone pessoal de alguém da equipe.
+- O contato manda só links de perfis de feiras ou lojas, sem pedir nada: é indicação de prospecção. Conte à pessoa na primeira linha da resposta, com o nome e o link de cada uma.
 - Um nome novo aparece no chat de uma empresa: é uma colega dela, não da equipe de quem usa a habilidade. Registre-a e siga.
 
 ## Pegadinhas
