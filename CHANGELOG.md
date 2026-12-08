@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.140.2](https://github.com/jimmyandrade/harness/compare/v1.140.1...v1.140.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **definir-hospedagem:** keep the reservation date out of the address complement ([#1952](https://github.com/jimmyandrade/harness/issues/1952)) ([8f6e303](https://github.com/jimmyandrade/harness/commit/8f6e30395d074b9bfdf7a9a99b6e55ceccd060a0))
+* **publicar-produto-fisico-no-mercado-pago:** rename a product only on the family screen and warn the catalog drops brand casing ([#1956](https://github.com/jimmyandrade/harness/issues/1956)) ([17e950b](https://github.com/jimmyandrade/harness/commit/17e950b139550a1100fb82577c13fc47b3fada59))
+* **publicar-revisao-de-codigo:** wait for the login a review source asks for ([#1954](https://github.com/jimmyandrade/harness/issues/1954)) ([f2f8620](https://github.com/jimmyandrade/harness/commit/f2f862038fb56c1ef33f7c6c973aa7d7c1826536))
+* **rotular-item:** never store fact labels in the context labels parameter ([#1950](https://github.com/jimmyandrade/harness/issues/1950)) ([ba2e964](https://github.com/jimmyandrade/harness/commit/ba2e96450828d17a9ec9b8de19f5f5cea81d98c8))
+
 ## [1.140.1](https://github.com/jimmyandrade/harness/compare/v1.140.0...v1.140.1) (2026-12-08)
 
 
