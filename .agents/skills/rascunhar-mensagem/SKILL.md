@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.3"
+  version: "0.6.4"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -25,6 +25,7 @@ metadata:
     - retomar-rascunho-pendente
     - redigir-com-tom-de-voz
     - rotular-item
+    - transcrever-audio-e-video
     - usar-whatsapp-web
     - definir-janela-de-contato
     - escrever-data
@@ -54,7 +55,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A leitura da conversa é de `conversar-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, volte a ela.
+A leitura da conversa é de `conversar-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, ou com áudio sem transcrição, volte a ela.
 
 O destino do rascunho é quem mandou a mensagem respondida, na conversa que a pessoa indicou. Diga "para X, na conversa Y" antes do texto.
 
