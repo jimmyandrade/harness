@@ -77,7 +77,9 @@ test("prepare refuses an unknown kind", async () => {
 });
 
 test("checkPreview of a document needs the file name", async () => {
-  assert.equal((await load({ text: "receipt.pdf\nEnviar" }).api.checkPreview("document", "receipt.pdf")).ok, true);
+  const shown = await load({ text: "receipt.pdf\n1 página\nEnviar" }).api.checkPreview("document", "receipt.pdf");
+  assert.equal(shown.ok, true);
+  assert.equal(shown.pages, "1 página");
   assert.equal((await load({ text: "Enviar" }).api.checkPreview("document", "receipt.pdf")).ok, false);
 });
 
@@ -92,7 +94,9 @@ test("checkPreview of a photo needs the caption field", async () => {
 
 test("checkSent fails on a sticker and passes on a document with the file name", async () => {
   assert.equal((await load({ rows: [{ text: "", marks: ["Figurinha"] }] }).api.checkSent("photo", "a.png")).ok, false);
-  assert.equal((await load({ rows: [{ text: "receipt.pdf 52 KB" }] }).api.checkSent("document", "receipt.pdf")).ok, true);
+  const sent = await load({ rows: [{ text: "receipt.pdf 1 página PDF 52 KB" }] }).api.checkSent("document", "receipt.pdf");
+  assert.equal(sent.ok, true);
+  assert.equal(sent.size, "52 KB");
   assert.equal((await load({ rows: [] }).api.checkSent("document", "receipt.pdf")).ok, false);
 });
 

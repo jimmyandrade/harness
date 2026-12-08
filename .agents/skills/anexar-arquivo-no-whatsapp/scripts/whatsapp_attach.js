@@ -6,6 +6,9 @@
 //   // click Send only when preview.ok, then:
 //   const sent = await waAttach.checkSent("document", "receipt.pdf")
 //   waAttach.restore()
+// WhatsApp Web keeps only one permanent file input, the sticker one (accept "image/*"). The Document and
+// Photos and videos inputs are created when their menu item is clicked and destroyed right after, so
+// `prepare` hooks the click, keeps the new input in `window.__waInputs` and puts it in the body.
 // The input is chosen from the Attach menu by the label of the item and checked by its `accept`,
 // never by position or by a remembered reference. The sticker input is never used.
 
@@ -120,7 +123,9 @@
     );
     if (STICKER.test(text) && !text.includes(fileName)) return { ok: false, reason: "the preview looks like a sticker" };
     if (kind === "document") {
-      return text.includes(fileName) ? { ok: true, kind } : { ok: false, reason: `the preview does not show the file name ${fileName}` };
+      if (!text.includes(fileName)) return { ok: false, reason: `the preview does not show the file name ${fileName}` };
+      const pages = text.match(/(\d+)\s*(p[áa]ginas?|pages?)/i);
+      return { ok: true, kind, pages: pages ? pages[0] : null };
     }
     return caption ? { ok: true, kind } : { ok: false, reason: "the preview has no caption field, so it is a sticker" };
   }
@@ -140,7 +145,8 @@
     const marks = `${last.innerText || ""} ${[...last.querySelectorAll("[aria-label], img[alt]")].map((e) => `${e.getAttribute("aria-label") || ""} ${e.getAttribute("alt") || ""}`).join(" ")}`;
     if (STICKER.test(marks)) return { ok: false, reason: "the sent message is a sticker" };
     if (kind === "document" && !marks.includes(fileName)) return { ok: false, reason: `the sent message does not show ${fileName}` };
-    return { ok: true, kind };
+    const size = marks.match(/\d+([.,]\d+)?\s*(KB|MB|GB|B)\b/i);
+    return { ok: true, kind, size: size ? size[0] : null };
   }
 
   /** Puts the click back and removes the captured inputs. */

@@ -3,7 +3,7 @@ name: anexar-arquivo-no-whatsapp
 description: Anexa e envia o arquivo original já aprovado pelo WhatsApp Web, nunca um print dele, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
@@ -49,18 +49,20 @@ A pergunta do sim diz o que será anexado, pelo nome exato, e que o dado interno
 
 ### Passo 2
 
-O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada de arquivo que existe na página é a da Nova figurinha: mandar por ela envia uma figurinha. As entradas de Documento e de Fotos e vídeos só nascem ao clicar no item, e o seletor nativo não se opera pela automação. O script faz essa escolha pelo nome do item do menu e confere a entrada pelo `accept`, nunca por posição nem por uma referência decorada. Documento serve para PDF e outros arquivos, e Fotos e vídeos para a foto.
+O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada de arquivo que existe na página é a da Nova figurinha: mandar por ela envia uma figurinha. As entradas de Documento e de Fotos e vídeos só nascem ao clicar no item, e o seletor nativo não se opera pela automação.
+
+Elas são criadas quando o item do menu é clicado e destruídas em seguida, então `find` não as acha antes. O script faz essa escolha pelo nome do item do menu, guarda a entrada nova e a confere pelo `accept`, nunca por posição nem por uma referência decorada. A referência da entrada de figurinha, achada antes, não serve. Documento serve para PDF e outros arquivos, e Fotos e vídeos para a foto.
 
 - [ ] Abra o destino e confira o nome dele no cabeçalho.
 - [ ] Carregue o script na aba e rode `prepare` com o tipo, `document` ou `photo`. Se devolver `ok: false`, pare sem enviar e diga o motivo.
 - [ ] Mande o caminho do arquivo original à entrada que o `prepare` devolveu, com `file_upload`.
-- [ ] Rode `checkPreview` com o tipo e o nome do arquivo. Documento mostra o nome do arquivo. Foto tem o campo de legenda, e sem ele é figurinha. Se devolver `ok: false`, feche a pré-visualização no X e não envie.
+- [ ] Rode `checkPreview` com o tipo e o nome do arquivo. Documento mostra o nome do arquivo e o número de páginas, nunca uma imagem solta. Foto tem o campo de legenda, e sem ele é figurinha. Se devolver `ok: false`, feche a pré-visualização no X e não envie.
 - [ ] Envie.
-- [ ] Rode `checkSent` e `restore`. Releia também a lista de conversas: a prévia diz "Foto" ou o nome do documento, nunca "Figurinha".
+- [ ] Rode `restore` e `checkSent`, e confira a bolha: o nome, o tipo e o tamanho. Releia também a lista de conversas: a prévia diz "Foto" ou o nome do documento, nunca "Figurinha".
 
 Sem o script, siga o mesmo caminho à mão: escolha o item pelo nome no menu, confira o `accept` da entrada (documento aceita qualquer arquivo e foto aceita vídeo, e a da figurinha só imagem) e as duas conferências de pré-visualização e de envio. Copiar o arquivo para a área de transferência e colar no campo de mensagem também serve para um documento: no macOS, `osascript -e 'set the clipboard to (POSIX file "<caminho>")'` copia o arquivo, e `cmd+v` abre a pré-visualização.
 
-O arquivo precisa estar numa pasta que a sessão lê, como a pasta da sessão. A entrada de figurinhas recusa o PDF com "o arquivo não é compatível".
+O arquivo precisa estar numa pasta que a sessão lê, como a pasta da sessão. Um PDF baixado do navegador fica em Downloads, com o nome que o navegador deu, como `receipt (2).pdf`: confira o nome real do arquivo antes de enviar. A entrada de figurinhas recusa o PDF com "o arquivo não é compatível".
 
 ### Passo 3
 
@@ -162,7 +164,7 @@ Se o print que o terceiro pediu mostra valor, conta, CPF ou cartão, enviá-lo e
 
 ## Scripts disponíveis
 
-- `scripts/whatsapp_attach.js`: roda na aba do WhatsApp Web e instala `waAttach`. `prepare(tipo)` abre o menu Anexar, escolhe o item Documento ou Fotos e vídeos pelo nome, nunca o da figurinha, e confere o `accept` da entrada. Devolve o seletor da entrada. `checkPreview(tipo, nome)` confere a pré-visualização, `checkSent(tipo, nome)` confere que a bolha enviada não é figurinha, e `restore()` desfaz a captura. Cada função devolve `ok` e, quando falha, o `reason`. O envio e o clique em Enviar ficam com o agente. O teste é `scripts/whatsapp_attach.test.js`, em Node.
+- `scripts/whatsapp_attach.js`: roda na aba do WhatsApp Web e instala `waAttach`. `prepare(tipo)` abre o menu Anexar, escolhe o item Documento ou Fotos e vídeos pelo nome, nunca o da figurinha, e confere o `accept` da entrada. Devolve o seletor da entrada. `checkPreview(tipo, nome)` confere a pré-visualização, `checkSent(tipo, nome)` confere que a bolha enviada não é figurinha e devolve o tamanho, e `restore()` desfaz a captura. Cada função devolve `ok` e, quando falha, o `reason`. O envio e o clique em Enviar ficam com o agente. O teste é `scripts/whatsapp_attach.test.js`, em Node.
 
 1. Mande o conteúdo de `scripts/whatsapp_attach.js` à aba do WhatsApp Web pela ferramenta de JavaScript do Chrome, uma vez por página.
 2. Rode `waAttach.prepare`, envie o arquivo à entrada devolvida com `file_upload`, rode `checkPreview`, envie, rode `checkSent` e `restore`.
