@@ -4,12 +4,13 @@ description: Leva até a tela final o pedido de compra que a pessoa mandou fazer
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - conversar-no-whatsapp
     - definir-ativo-imobilizado
     - completar-despesa-de-compra
     - definir-negociacao
+    - definir-pagamento-da-inscricao
     - definir-rotina
     - evoluir-habilidade
     - gerenciar-estoque
@@ -57,7 +58,7 @@ Antes de pagar, peça o sim da pessoa a três coisas juntas: o item, o total e o
 
 Depois de finalizar, confira a confirmação do site e diga o número do pedido, o total pago, o endereço e a data de entrega. Sem confirmação visível, diga que o pagamento não foi confirmado e não repita a compra.
 
-A página de pagamento que pede número do cartão, código de segurança ou captcha é da pessoa: pare nela, diga o total e o parcelamento que a página mostra e peça que ela pague. Quando ela avisar que pagou, recarregue a mesma página: a confirmação é o saldo zerado e a data de recebimento que a plataforma mostra, e não o aviso dela.
+A página de pagamento que pede número do cartão, código de segurança ou captcha é da pessoa: pare nela, diga o total e o parcelamento que a página mostra e peça que ela pague. Num pagamento por Pix, `definir-pagamento-da-inscricao` manda os dados do pagamento na mesma mensagem. Quando ela avisar que pagou, recarregue a mesma página: a confirmação é o saldo zerado e a data de recebimento que a plataforma mostra, e não o aviso dela.
 
 ### Passo 5
 

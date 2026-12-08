@@ -1343,6 +1343,7 @@ flowchart LR
   realizar_compra --> conversar_no_whatsapp
   realizar_compra --> definir_ativo_imobilizado
   realizar_compra --> definir_negociacao
+  realizar_compra --> definir_pagamento_da_inscricao
   realizar_compra --> definir_rotina
   realizar_compra --> gerenciar_estoque
   realizar_compra --> lancar_despesa_da_empresa
