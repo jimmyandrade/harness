@@ -4,11 +4,12 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.2.3"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
     - anexar-arquivo-no-notion
+    - cotar-hospedagem
     - definir-hospedagem
     - definir-viagem
     - evoluir-habilidade
@@ -86,7 +87,7 @@ O lançamento segue `lancar-despesa-da-empresa`.
 
 Entregue uma linha por pagamento: ID do recibo, data, valor, forma, parcelas, referência, período do pagamento e o que ficou como "não lido".
 Diga em qual conta e em qual plataforma a leitura foi feita.
-A hospedagem e a despesa são gravadas por quem chamou esta habilidade, como `definir-hospedagem` e `lancar-despesa-da-empresa` mandam.
+A hospedagem e a despesa são gravadas por quem chamou esta habilidade, como `cotar-hospedagem`, `definir-hospedagem` e `lancar-despesa-da-empresa` mandam.
 
 Plataforma que ainda não tem caminho aqui: leia pela mesma sequência, a partir da lista de pagamentos da conta, e proponha acrescentar o caminho dela por `evoluir-habilidade`.
 

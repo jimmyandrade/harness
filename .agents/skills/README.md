@@ -51,6 +51,7 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     conversar_no_whatsapp["conversar-no-whatsapp"]
     convidar_para_evento["convidar-para-evento"]
+    cotar_hospedagem["cotar-hospedagem"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
@@ -471,6 +472,16 @@ flowchart LR
   convidar_para_evento --> definir_pessoa
   convidar_para_evento --> rascunhar_mensagem
   convidar_para_evento --> redigir_com_tom_de_voz
+  cotar_hospedagem --> definir_empresa
+  cotar_hospedagem --> definir_hospedagem
+  cotar_hospedagem --> definir_perfil_social
+  cotar_hospedagem --> definir_pessoa
+  cotar_hospedagem --> definir_politica
+  cotar_hospedagem --> definir_viagem
+  cotar_hospedagem --> lancar_despesa_da_empresa
+  cotar_hospedagem --> ler_pagamentos_da_plataforma
+  cotar_hospedagem --> pesquisar_compra
+  cotar_hospedagem --> realizar_compra
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
@@ -675,12 +686,10 @@ flowchart LR
   definir_hospedagem --> acompanhar_retornos_pendentes
   definir_hospedagem --> acompanhar_veiculo
   definir_hospedagem --> conversar_no_whatsapp
-  definir_hospedagem --> definir_empresa
-  definir_hospedagem --> definir_perfil_social
+  definir_hospedagem --> cotar_hospedagem
   definir_hospedagem --> definir_pessoa
+  definir_hospedagem --> definir_politica
   definir_hospedagem --> definir_viagem
-  definir_hospedagem --> lancar_despesa_da_empresa
-  definir_hospedagem --> ler_pagamentos_da_plataforma
   definir_hospedagem --> procurar_email
   definir_hospedagem --> realizar_compra
   definir_hospedagem --> redigir_com_tom_de_voz
@@ -1079,6 +1088,7 @@ flowchart LR
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
   ler_pagamentos_da_plataforma --> anexar_arquivo_no_notion
+  ler_pagamentos_da_plataforma --> cotar_hospedagem
   ler_pagamentos_da_plataforma --> definir_hospedagem
   ler_pagamentos_da_plataforma --> definir_viagem
   ler_pagamentos_da_plataforma --> identificar_pagamento
@@ -1177,6 +1187,7 @@ flowchart LR
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
   perfilar_tom_de_voz --> rotular_item
   pesquisar_compra --> conversar_no_whatsapp
+  pesquisar_compra --> cotar_hospedagem
   pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
   pesquisar_compra --> definir_negociacao

@@ -2,12 +2,12 @@
 name: comparativo-de-hospedagens
 description: Formato do comparativo entre hospedagens candidatas, com uma coluna por candidata, as linhas de preço, cama, comodidades, estacionamento, avaliação, risco, anfitrião, distância e o que falta, e a leitura final.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
 
-Use este modelo quando duas ou mais candidatas seguem vivas e a pessoa precisa decidir. A habilidade `definir-hospedagem` lê este modelo quando monta a saída. A tabela ajuda a equilibrar preço, distância e avaliação, e deixa à vista o que ainda falta confirmar.
+Use este modelo quando duas ou mais candidatas seguem vivas e a pessoa precisa decidir. A habilidade `cotar-hospedagem` lê este modelo quando monta a saída. A tabela ajuda a equilibrar preço, distância e avaliação, e deixa à vista o que ainda falta confirmar.
 
 ## Formato
 
