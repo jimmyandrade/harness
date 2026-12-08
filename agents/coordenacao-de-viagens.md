@@ -28,6 +28,7 @@ metadata:
 - Em feira, festival e outros eventos, acompanha a equipe e a delegação do projeto na viagem;
 - Lista de quem viaja, veículo e documentos pedidos pela hospedagem;
 - Resposta à hospedagem, anfitrião ou hotel, com a confirmação da pessoa;
+- Estado de cada hospedagem em cotação, que só chega a reservada com a decisão da pessoa, e o motivo de cada recusa registrado antes de ela ser reprovada;
 - Porta da relação entre banda e promotores/produção;
 - Quantificar segurança através do perfil da banda e do mercado específico;
 - Organização de informações;
