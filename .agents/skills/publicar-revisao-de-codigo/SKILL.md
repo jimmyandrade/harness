@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.27.0"
+  version: "0.27.2"
   aliases:
     - post-code-review
   related:
@@ -110,7 +110,7 @@ Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
 - Aplique as `Lentes de revisão`. Com `Nível de detalhe` em `enxuta`, publique só Deve ter e Deveria ter, mais o Poderia ter que o `Limite de Poderia ter publicado` permitir. Quando o `Critério de revisão completa` se cumpre, publique tudo.
 - Aplique a `Prioridade por tema`: o achado de um tema listado ganha a categoria dada. Um achado de acessibilidade, com o valor padrão, é Deve ter e leva sugestão de código.
 - Teste novo ou alterado confere a convenção de testes que o repositório define, só nas linhas tocadas.
-- Com `Validar rodando o comportamento` em `sim`, num PR que muda fluxo de interface ou comportamento observável, rode o comportamento na cópia ou no ambiente do PR, e não conclua só pela leitura do código.
+- Com `Validar rodando o comportamento` em `sim`, num PR que muda interface ou comportamento observável, rode o que o PR mostra, como as stories no Storybook ou a tela no ambiente do PR, antes de escrever, e não conclua só pela leitura do código. O texto nunca diz que não rodou algo que a revisão devia rodar.
 - Com `Comparar com o design em PR de interface` em `sim`, num PR que muda tela, componente ou estilo, abra o desenho e compare, como `references/comparar-com-o-design.md` manda, antes de escrever. O texto diz o que bateu e cada diferença com os dois valores. Nunca escreva que não comparou.
 - Com `Cobertura integrada em comportamento crítico` em `sim`, num PR que muda comportamento crítico, confira se há cobertura integrada ou de ponta a ponta dos cenários afetados e sinalize quando faltar, mesmo com os testes unitários passando.
 - Com `Tamanho de PR que pede divisão` preenchido, um PR acima desse tamanho é sinalizado ao autor, com a sugestão de dividir em partes menores quando fizer sentido, antes da revisão ponto a ponto.
