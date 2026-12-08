@@ -1333,6 +1333,7 @@ flowchart LR
   rascunhar_mensagem --> redigir_com_tom_de_voz
   rascunhar_mensagem --> retomar_rascunho_pendente
   rascunhar_mensagem --> rotular_item
+  rascunhar_mensagem --> transcrever_audio_e_video
   rascunhar_mensagem --> usar_whatsapp_web
   rascunhar_pedido_de_suporte --> anexar_arquivo_no_whatsapp
   rascunhar_pedido_de_suporte --> rascunhar_mensagem

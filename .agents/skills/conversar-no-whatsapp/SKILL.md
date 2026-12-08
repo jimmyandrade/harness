@@ -3,7 +3,7 @@ name: conversar-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.6"
+  version: "0.47.7"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -85,7 +85,9 @@ Uma conversa com mensagens não lidas segue `Não lidas antes de enviar`. Com `l
 
 Todo anexo da conversa, como áudio, vídeo com fala, documento técnico e imagem, é aberto e lido na mesma rodada, em qualquer tarefa e sem esperar pedido, como `ler-anexo-da-conversa` manda.
 
-O texto que uma leitura por script ou pela árvore da página devolve traz só as frases: áudio, imagem, mensagem encaminhada, figurinha, documento e vídeo ficam de fora ou aparecem sem conteúdo. Antes de dizer que não há áudio, imagem ou arquivo, e antes de rascunhar, confira a captura da conversa aberta, do fim até a última mensagem lida, e liste cada anexo com autor, horário e duração. O que a sessão não conseguiu abrir ou ouvir fica dito como não lido, com o motivo, e entra no resumo como pendência.
+O texto que uma leitura por script ou pela árvore da página devolve traz só as frases: áudio, imagem, mensagem encaminhada, figurinha, documento e vídeo ficam de fora ou aparecem sem conteúdo. Antes de dizer que não há áudio, imagem ou arquivo, e antes de rascunhar, confira a captura da conversa aberta, do fim até a última mensagem lida, e liste cada anexo com autor, horário e duração.
+
+Todo áudio que o contato mandou é baixado e transcrito nessa mesma leitura, por `transcrever-audio-e-video`, sem perguntar, e o texto inteiro vai à pessoa antes de qualquer rascunho. "Não ouvido" só vale depois de a transcrição falhar: diga o motivo e ponha o áudio no resumo como pendência. Sem a transcrição, a leitura não entrega rascunho nem pede ao contato que escreva em vez de mandar áudio. O anexo que não é áudio e não abriu fica dito como não lido, com o motivo, e entra no resumo como pendência.
 
 Se o canal não mostrar o histórico inteiro, diga que ele pode estar incompleto; no WhatsApp Web, siga `usar-whatsapp-web`. Procure noutro lugar só se a pessoa pedir.
 
@@ -207,11 +209,12 @@ Se você ler ou enviar sem rotular, a conversa some do filtro de estado.
 
 ### Mídia que a leitura de texto não mostra
 
-Se você disser "sem áudio nem arquivo" por ter lido só o texto que o script devolveu, a pessoa decide sem saber que o contato mandou um áudio ou uma imagem, e o rascunho ignora o que ele pediu.
+Se você disser "sem áudio nem arquivo" por ter lido só o texto que o script devolveu, ou rascunhar sem transcrever o áudio do contato, a pessoa decide sem saber o que ele disse e o rascunho ignora o que ele pediu.
 
 1. Confira a captura da conversa aberta, do fim até a última mensagem lida, antes de dizer que não há mídia e antes de rascunhar.
 2. Liste cada áudio, imagem, encaminhada, figurinha, documento e vídeo, com autor, horário e duração.
-3. O que não foi aberto ou ouvido fica como não lido, com o motivo. Um rascunho aprovado antes dessa conferência volta à pessoa, e nada sai sem o sim ao texto refeito.
+3. Baixe e transcreva cada áudio por `transcrever-audio-e-video` e mostre o texto inteiro à pessoa. Só o que a transcrição não conseguiu, ou o anexo que não abriu, fica como não lido, com o motivo.
+4. Um rascunho feito antes dessa conferência, aprovado ou não, volta à pessoa, e nada sai sem o sim ao texto refeito.
 
 ### Prazo dito só na conversa
 
@@ -239,7 +242,7 @@ Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atr
 
 ### a leitura por script trouxe só um "Oi" e um código, e a captura mostra um áudio e uma imagem encaminhada
 
-Disse que a leitura de texto estava incompleta e listei o áudio de 0:37 e a imagem encaminhada, cada um com autor e horário. Avisei que o áudio não foi ouvido, pus essa pendência no resumo e refiz o rascunho, que ignorava os dois.
+Disse que a leitura de texto estava incompleta e listei o áudio de 0:37 e a imagem encaminhada, cada um com autor e horário. Baixei e transcrevi o áudio, mostrei o texto inteiro à pessoa e só então refiz o rascunho, que ignorava os dois e pedia ao contato que escrevesse.
 
 ### Número sem conversa explicado por outra conta
 
@@ -262,7 +265,7 @@ Se você responder que não achou a conversa de um telefone e que ela pode estar
 - Uma mensagem num grupo parece ser da pessoa que costuma falar pela organização. O remetente é o que o canal mostra naquela mensagem: confira o nome ou o número antes de atribuí-la.
 - O texto que a leitura devolve parece dizer quem falou. Ele só traz as frases. Antes de atribuir uma fala ou um dado, como onde alguém trabalhou, confira o lado da bolha na captura: a verde, à direita, é nossa, e a cinza, à esquerda, é do contato.
 - Um nome que a pessoa que usa a habilidade nunca citou parece alguém de dentro. Num chat de empresa, é quase sempre outra pessoa que atende por ela: confira a marca do remetente.
-- Uma conversa que o texto lido mostra com poucas mensagens parece completa. Áudio, imagem e encaminhada não entram nesse texto: só a captura os mostra.
+- Uma conversa que o texto lido mostra com poucas mensagens parece completa. Áudio, imagem e encaminhada não entram nesse texto: só a captura os mostra. O áudio parece pedir que o contato escreva: antes disso se transcreve.
 - Uma resposta sem data nem valor parece não confirmar nada. O que ela afirma está confirmado, e só o que ela omite é pendência.
 
 
