@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.33.0"
+  version: "0.33.1"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Público` é o público padrão. Vazio, o pedido informa. Se o pedido nomeia outro público, vale o do pedido. As regras de voz ficam nesta habilidade e no vocabulário. Um playbook antigo não é uma segunda fonte: a regra dele entra aqui ou no vocabulário.
 "Público": ""
+# `Fontes da apresentação da marca` são as páginas ou os textos com a narrativa da marca: quem a representa e como a fonte descreve essa pessoa, o conceito de cada coleção ou linha e os valores que a marca defende. Vazio quer dizer que a habilidade procura essa narrativa no workspace antes de escrever e só pergunta se não achar.
+"Fontes da apresentação da marca": []
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -100,6 +102,10 @@ Assunto, prévia, cabeçalho ou chamada inicial de e-mail, quando a pessoa prova
 ### Passo 4
 
 Cliente, peça, oportunidade e histórico comercial vêm da fonte que a pessoa indicar. Sem essa consulta, pare. Não assuma o dado na copy.
+
+Texto que apresenta a marca a quem ainda não a conhece, como abordagem, inscrição, mensagem direta ou apresentação, nasce da narrativa da marca, não do tipo de negócio. Leia as `Fontes da apresentação da marca` antes de redigir: quem representa a marca, como a fonte a descreve, o conceito da coleção ou da linha que toca o assunto e os valores que a marca defende. Cruze isso com o que o destinatário faz ou defende, e o texto nomeia, em poucas frases, o ponto em que as duas narrativas se encontram, com o dado da fonte.
+
+Traço pessoal de quem representa a marca, como identidade ou ancestralidade, entra com as palavras que a fonte usa, nunca deduzido. Descrever a marca só pela categoria, como "marca que vende em feiras", não vale.
 
 ### Passo 5
 
@@ -183,6 +189,14 @@ Se você preencher cliente, peça, oportunidade ou histórico comercial de memó
 2. Sem ela, pare.
 3. Não assuma o dado.
 
+### Marca reduzida à categoria
+
+Se você apresentar a marca só pelo tipo de negócio, como "marca que vende em feiras", quem lê não vê o que liga a marca a ela, e a marca parece mais uma barraca.
+
+1. Leia as `Fontes da apresentação da marca` antes de redigir. Sem elas, procure a narrativa no workspace e, sem achar, pare e peça.
+2. Escreva quem representa a marca, o conceito da coleção ou da linha e o valor que encontra o do destinatário, cada um com o dado da fonte.
+3. O fato de apoio, como a venda em feiras, entra depois da narrativa, nunca no lugar dela.
+
 ### Formato de conteúdo alterado
 
 Se você alterar o formato de conteúdo que a pessoa apontou, o formato muda junto com a copy.
@@ -239,15 +253,21 @@ O assunto ficou curto, pessoal e específico. Sem verbo no imperativo. O gancho 
 
 O título ficou específico, com o nome canônico que a fonte já tinha. Não virou anúncio. Horário e convidado ficaram fora do título.
 
+### Escreva a mensagem que apresenta a marca a um festival de arte.
+
+Li as fontes da narrativa da marca antes de redigir. A mensagem trouxe quem representa a marca, como a fonte a descreve, o conceito da coleção e o valor que o festival também defende, cada um com o dado da fonte. A venda em feiras ficou como fato de apoio, depois da narrativa. Classifiquei o texto inteiro no vocabulário.
+
 ## Casos-limite
 
 - O pedido altera um formato de conteúdo: pare. A copy não muda esse formato.
+- O texto apresenta a marca e nenhuma fonte de narrativa existe no workspace: pare e peça a fonte. Não apresente a marca só pela categoria.
 - Título só «Reservado», «Evento», «Reunião» ou «Feira»: leve o nome canônico. Provisório pode abrir com «Reservado para» ou «A confirmar».
 - A grafia ainda não foi conferida: pare. Use a grafia que a pessoa ou as instruções do projeto já fecharam. Não grave a forma do pedido.
 - O rascunho tem uma expressão de mais de uma palavra, como o nome do produto: `classify_text` a devolve em `expressions`, fora de `words`. Leia as duas listas, classifique o texto inteiro e consulte a expressão inteira com `lookup_terms`. `case_matches` falso é grafia errada, mesmo com nível `allowed`.
 
 ## Pegadinhas
 
+- Descrever o negócio parece apresentar a marca. A categoria diz o que a marca vende, e a narrativa diz por que o destinatário se importaria. A apresentação leva as duas, com a narrativa primeiro.
 - Texto fluido parece aprovado. Sem contexto, canal, público, fonte da marca, vocabulário e intenção, a copy espera.
 - Pontuação e diminutivo parecem neutros. Os que o vocabulário proíbe saem quando enfraquecem desejo, clareza, personalidade ou potência comercial.
 - Uma frase cadastrada parece valer para qualquer texto. A fala em primeira pessoa de uma pessoa só entra no texto dela.
