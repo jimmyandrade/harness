@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -76,11 +76,13 @@ A listagem devolve 50 itens por página: peça as seguintes com `{"pagination":{
 
 A descrição é do produto e não da variante: a leitura e o `PUT` da variante não a mudam, e a de um produto já criado se muda pela tela de dados básicos da família.
 
+O nome do produto também é da família: o `PUT` da variante aceita o `title` sem erro e a leitura seguinte o devolve como estava. Um produto já criado se renomeia só pela tela de dados básicos da família. O painel bloqueia `eval` na página da família, e cada salvamento recarrega a página e apaga o `mpCatalog`: carregue o script na página da lista e, depois de salvar, releia pelo `GET` direto.
+
 Um `PUT` com o corpo lido e a edição da descrição pela tela da família apagaram o SKU de uma variante. Um `PUT` sem `quantity`, feito só para trocar a foto, desligou o controle de estoque: a variante pausada sem estoque voltou ativa e sem quantidade. Envie o SKU e a quantidade lida junto, ou grave o campo pela tela, e releia o SKU, a quantidade e o status depois de qualquer edição.
 
 Uma variação nova num produto que já existe entra pela tela, com Adicionar valores no atributo Tamanho e depois Adicionar dados em cada variação, e o campo de preço da tela só aceita o valor digitado.
 
-O catálogo normaliza o título: o nome "aGue’i" voltou como "Aguei", sem o apóstrofo e com a maiúscula no começo. O cadastro com variações manteve as quebras de parágrafo da descrição. Releia o título e a descrição e diga o que foi gravado.
+O catálogo normaliza o título: o nome "aGue’i" voltou como "Aguei", sem o apóstrofo e com a maiúscula no começo, e "Short rIo-Azul" voltou como "Short Rio-azul", com maiúscula só no começo de cada palavra separada por espaço, minúscula depois do hífen e sem a caixa de marca no meio da palavra. A tela mostra o nome digitado logo depois de salvar, e a leitura depois de recarregar traz o normalizado. O cadastro com variações manteve as quebras de parágrafo da descrição. Releia o título e a descrição, diga o que foi gravado e avise que a caixa de marca no meio da palavra não se mantém no catálogo.
 
 ### Passo 5
 
@@ -195,7 +197,8 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 - A lista de preços parece o lugar do preço à vista. Com os preços sincronizados, ela segue o preço base na mesma proporção, e o final combinado se perde.
 - O painel parece ter API pública para o catálogo. A documentação pública não traz um endpoint de produtos, e o painel usa endpoints do próprio domínio.
 - A descrição do produto único perdeu a quebra de parágrafo, e a do cadastro com variações a manteve.
-- O título volta normalizado: o apóstrofo some e a maiúscula muda.
+- O título volta normalizado: o apóstrofo some e a maiúscula muda, até a de marca no meio da palavra, e a tela mostra o digitado até a página recarregar.
+- Renomear pelo `PUT` da variante parece funcionar, porque ele responde sem erro. O título volta o mesmo, e o nome só muda pela tela da família.
 - A categoria não vem pronta: a pessoa cria as categorias no painel.
 - A resposta 201 da criação parece sucesso. O sucesso está no campo `status` do corpo.
 - A lista parece devolver o catálogo inteiro. Ela devolve 50 itens por página.
