@@ -2,7 +2,7 @@
 name: registro-da-hospedagem
 description: Formato do texto que fica no registro de uma hospedagem candidata ou usada, com o link com datas, o preço, a nota, as avaliações baixas lidas, o anfitrião, o que falta confirmar e o estado da triagem.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -13,7 +13,7 @@ Use este modelo para o texto livre que acompanha a hospedagem no banco de dados,
 
 Em um parágrafo por tema, nesta ordem:
 
-- Estado e data: <triagem, descartada com o motivo, em espera, aprovada, pedido de reserva enviado com o código, usada>, com a data.
+- Estado e data: <em cotação, em análise, em espera, aprovada, reserva pedida, reservada com o código, ou um final: reprovada com o motivo, cancelada, concluída>, com a data. Cancelada só vale para a reserva efetuada e depois cancelada.
 - Link: <o link do anúncio com as datas e os hóspedes; sem datas quando a estadia já passou>.
 - Preço e nota: <total do período, diária média, nota e número de avaliações, com a faixa de estrelas>.
 - O que tem: <cama, ar-condicionado, estacionamento e o horário, e o que mais pesa para quem viaja>.
