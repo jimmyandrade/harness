@@ -3,12 +3,13 @@ name: fatiar-pull-request
 description: Corta a demanda em um rascunho por pergunta de revisão, empilha esses rascunhos e liga a pilha no GitHub. Usada quando a mesma demanda junta a chave, o componente e o lugar em que ele aparece, ou quando PRs abertos dependem uns dos outros. NÃO serve para commits da mesma pergunta nem para mesclar.
 metadata:
   author: jimmyandrade
-  version: "0.6.3"
+  version: "0.7.0"
   related:
     - criar-pull-request
     - criar-commit
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
+    - fechar-pull-request
     - mesclar-pull-request
     - evoluir-habilidade
 ---
@@ -26,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Cópia de trabalho": "worktree"
 # `PR que depende de outro`: `sempre` põe na pilha todo PR aberto da pessoa no repositório, menos o de release, na ordem de abertura, dependam ou não. Vazio empilha só o que depende de outro.
 "PR que depende de outro": ""
+# `PR espelho para testar a pilha`: `sim` abre sem perguntar, `perguntar` pergunta antes e `não` nunca abre. O espelho é um PR de rascunho com a mesma branch do degrau de cima e a `main` como base, para o repositório rodar o pipeline e o preview que só roda contra a `main`.
+"PR espelho para testar a pilha": "perguntar"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -76,6 +79,11 @@ Com `PR que depende de outro` em `sempre`, todo PR aberto seu no repositório, m
 O PR de release, como o do Release Please, nunca entra na pilha, nem com `sempre`: ele fica fora, com a base na `main`.
 A pilha é uma cadeia: cada PR abre contra a branch do de baixo, e há um PR por degrau.
 Um PR irmão, que abre contra a mesma branch de outro, não cabe na cadeia.
+
+Se o pipeline ou o preview do repositório só roda contra a `main`, o degrau de cima não os tem.
+Siga `PR espelho para testar a pilha`: com `sim`, abra o espelho; com `perguntar`, pergunte antes; com `não`, diga que o degrau de cima não os tem e proponha testar a pilha na máquina da pessoa.
+O espelho usa a mesma branch do degrau de cima e a `main` como base, então um push na branch atualiza os dois PRs, e não há código para copiar.
+Abra o espelho em rascunho, com `do not merge` no título, e feche-o com `fechar-pull-request` quando o resultado do pipeline estiver registrado no PR real, sem apagar a branch.
 
 Cada degrau passa nos testes sozinho e tem uma descrição curta.
 Mudança minúscula não vira degrau: entra no PR vizinho.
@@ -166,6 +174,14 @@ Se você ligar o PR de release à pilha, o `link` troca a base dele e o merge da
 2. Leia a base dele depois do `link`: continua a `main`.
 3. Ele se mescla à parte, depois dos outros.
 
+### PR espelho aberto sem a escolha da pessoa
+
+Se você abrir, ou recusar abrir, um PR espelho sem ler `PR espelho para testar a pilha`, a pessoa perde a escolha de testar a pilha com o preview do repositório.
+
+1. Leia o valor: `sim` abre, `perguntar` pergunta, `não` nunca abre.
+2. Abra o espelho em rascunho, com a mesma branch do degrau de cima e a `main` como base, e `do not merge` no título.
+3. Feche-o com o resultado do pipeline registrado no PR real, sem apagar a branch.
+
 ### Degrau pequeno demais
 
 Se você fizer um degrau de uma mudança minúscula, ou de uma camada que não funciona sozinha, a pilha ganha um PR que ninguém consegue julgar nem reverter sem os outros.
@@ -215,6 +231,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - Um PR da pilha ainda é rascunho: o merge da pilha recusa rascunho, e tirar do rascunho é decisão da pessoa.
 - Há um PR de release aberto: ele fica fora da pilha, com a base na `main`, também com `PR que depende de outro` em `sempre`.
 - A pessoa quer na pilha um PR irmão de outro: o `link` muda a base dele, então atualize-o com a branch de baixo e valide antes de enviar.
+- A pessoa quer o preview da pilha inteira e o repositório só o roda contra a `main`: siga `PR espelho para testar a pilha`. Com `não`, proponha testar na máquina dela.
 
 ## Pegadinhas
 
@@ -229,6 +246,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - "Todo PR aberto" parece incluir o de release. Ele nunca entra na pilha.
 - `gh stack view` parece mostrar a pilha ligada com `link`. Sem estado local, ele diz que a branch não faz parte da pilha.
 - O nome da branch local parece não importar. O commit de merge feito numa cópia de trabalho leva esse nome na mensagem, então dê à branch local o nome da de destino.
+- Um PR espelho parece duplicar o código em dois PRs. Ele usa a mesma branch, então o código é um só, e um push atualiza os dois.
 
 ## Scripts disponíveis
 
