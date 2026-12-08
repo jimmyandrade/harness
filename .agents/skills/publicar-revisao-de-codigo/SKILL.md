@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.2"
+  version: "0.26.4"
   aliases:
     - post-code-review
   related:
@@ -65,6 +65,8 @@ Peça o número ou o link do pull request. Confira o estado dele agora, mesmo qu
 
 Chame `levantar-contexto-do-pull-request` e use a ficha dele: convenções, comentários existentes, card e conversas, propósito e trabalho parecido. Não refaça a leitura. Quando a ficha traz o refinamento técnico, confronte o PR com o que ficou decidido e em aberto: uma decisão que o PR contraria, ou uma dúvida em aberto que ele resolve sem discutir, vira ponto da revisão, em forma de pergunta.
 
+Procure a conversa em que o autor pediu a revisão, nas fontes de conversa, e leia a thread inteira antes de revisar, também quando a ficha não a traz e quando o PR veio de um link solto. Ela diz o que o autor pediu para olhar, quem já se ofereceu para revisar e o contexto que muda a pergunta que você faz. Guarde o link dela para o aviso do Passo 12. Sem achar, diga onde procurou.
+
 Siga `Check em andamento` com um check pendente: com `esperar`, diga qual e espere terminar; com `passar para o próximo`, diga qual e devolva o PR a quem chamou como esperando checks, sem revisar; com `não esperar`, revise já. Um check que falhou não impede a revisão, mas leia o registro dele antes de perguntar.
 
 ### Passo 3
@@ -98,6 +100,9 @@ Chame `priorizar-itens` com os achados e junte o resultado com a ficha:
 - Um achado que coincide com um comentário já existente e ainda aberto vira resposta na thread dele, com o complemento ou um reforço curto. Não abre comentário novo, e não descarta o achado em silêncio. Em thread que o autor encerrou, ou já resolvida, não responda.
 - Antes de perguntar ao autor, verifique sozinho o que der: o comportamento no ambiente do PR, o que a dependência ou outro serviço devolve, o dado de um monitor. O comentário traz o que foi rodado e o que apareceu, e pergunta só o que está fora do alcance ou é decisão do autor.
 - Não escreva que não conseguiu verificar antes de tentar o caminho alternativo. Um timeout no ambiente do PR pede conferir se a VPN está conectada, e a pessoa conecta. O comportamento de um framework se testa dentro dele. O que um serviço repassa se confirma no código dele e na telemetria.
+- Uma pergunta ao autor sobre se existe uma tarefa, uma issue ou um PR de outra equipe, como o follow-up que ele deixou na descrição, se responde procurando antes, no rastreador de tarefas do projeto e nos repositórios do outro time.
+Com o item achado, o comentário o cita com o link e diz o que ele cobre e o que não cobre, conferido pelo escopo e pelos arquivos dele.
+Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
 - Um achado fora do escopo do PR, como a versão de uma dependência com aviso de segurança, não vira pedido ao autor: diga à pessoa que ele merece uma tarefa à parte.
 - Um achado fraco, sem cenário concreto de falha, vira pergunta que espera resposta, tratada como importante. Nunca como "não bloqueia".
 - Aplique as `Lentes de revisão`. Com `Nível de detalhe` em `enxuta`, publique só Deve ter e Deveria ter, mais o Poderia ter que o `Limite de Poderia ter publicado` permitir. Quando o `Critério de revisão completa` se cumpre, publique tudo.
@@ -142,7 +147,7 @@ Limpe sempre, mesmo se algo falhou antes. Apague o comentário de início e reti
 
 Devolva a quem chamou o link da review e de cada comentário publicado, como manda `escrever-link`, e um resumo dos achados por prioridade, sem repetir o inline, com o nível de detalhe usado, quantos Poderia ter ficaram de fora, o que foi rodado, e o idioma escolhido com a base dele.
 
-Depois de publicar, procure a conversa em que o autor pediu a revisão, nas fontes de conversa, e prepare o aviso de status na thread dela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem achar a thread, diga onde procurou.
+Depois de publicar, use a thread do pedido que o Passo 2 achou e prepare o aviso de status nela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem a thread, diga onde procurou.
 
 ### Passo 13
 
@@ -162,9 +167,17 @@ Se você revisar um PR sem conferir o estado agora, a revisão chega depois do m
 
 Se você publicar a revisão e só oferecer procurar a thread do pedido, o autor fica sem aviso e a pessoa tem de pedir de novo.
 
-1. Procure a thread no Passo 12, sem perguntar.
+1. Use a thread que o Passo 2 achou, sem perguntar.
 2. Prepare o rascunho do aviso, com o link da thread.
 3. Sem achar, diga onde procurou.
+
+### Thread do pedido lida só depois de publicar
+
+Se você procurar a thread do pedido só para o aviso, depois de publicar, o autor ou outra pessoa pode ter dito ali o que muda a revisão, como quem já ia revisar ou a regra que o PR segue, e o comentário sai sem isso.
+
+1. Procure e leia a thread no Passo 2, antes de revisar.
+2. Use o que ela diz para calibrar a pergunta, sem repetir o que já foi respondido.
+3. Guarde o link para o aviso do Passo 12.
 
 ### Confirmação pedida de novo
 
@@ -195,6 +208,14 @@ Se você pedir a prova visual antes de olhar o corpo, os comentários e os check
 
 1. Procure em todos os lugares do Passo 8.
 2. Peça só se não achar nada, e sem bloquear.
+
+### Pergunta sobre tarefa sem procurar
+
+Se você perguntar ao autor se já existe uma tarefa ou um PR de outra equipe sem procurar antes, ele responde o que a busca já mostraria, e a revisão sai menos completa.
+
+1. Procure no rastreador de tarefas e nos repositórios do outro time, como o Passo 6 manda.
+2. Cite o item achado com o link, e diga o que ele cobre e o que não cobre.
+3. Sem achar, diga onde procurou e pergunte se vale abrir uma tarefa.
 
 ### Achado fraco rebaixado
 
@@ -264,6 +285,7 @@ Rodei a revisão e achei bloqueio. Não aprovei. Avisei que ainda não dá para 
 - Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar, mesmo com `Ler o texto antes de publicar` em `sim`.
 - O clone da pessoa pode ter alterações não salvas. Nunca as guarde nem as mova.
 - Um check pendente não é um check que falhou.
+- Uma tarefa concluída com título parecido não prova que cobre o ponto. Confira o escopo e os arquivos dela antes de dizer que o ponto está resolvido ou em aberto.
 - O diff lido pelo `gh` e a medida da descrição parecem bastar. Sem a cópia e sem rodar, a revisão só repete o autor.
 
 ## Scripts disponíveis

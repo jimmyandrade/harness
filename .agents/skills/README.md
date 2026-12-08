@@ -20,6 +20,7 @@ flowchart LR
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
     acompanhar_veiculo["acompanhar-veiculo"]
+    analisar_atendimento["analisar-atendimento"]
     analisar_perfil_social["analisar-perfil-social"]
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
@@ -28,6 +29,7 @@ flowchart LR
     atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
     atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
+    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     auditar_tarefas["auditar-tarefas"]
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
@@ -185,6 +187,7 @@ flowchart LR
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_artista["procurar-artista"]
+    procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
     procurar_inscricao["procurar-inscricao"]
@@ -209,6 +212,7 @@ flowchart LR
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
+    registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
@@ -301,6 +305,11 @@ flowchart LR
   acompanhar_veiculo --> lancar_despesa_pessoal
   acompanhar_veiculo --> organizar_emails
   acompanhar_veiculo --> sincronizar_cronograma
+  analisar_atendimento --> consultar_vocabulario
+  analisar_atendimento --> priorizar_itens
+  analisar_atendimento --> procurar_antes_de_perguntar
+  analisar_atendimento --> redigir_com_tom_de_voz
+  analisar_atendimento --> registrar_atendimento
   analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
   analisar_regulamento_da_oportunidade --> acompanhar_edital
@@ -337,6 +346,7 @@ flowchart LR
   atender_revisao_de_pull_request --> fechar_pull_request
   atender_revisao_de_pull_request --> levantar_ambiente_do_repositorio
   atender_revisao_de_pull_request --> levantar_contexto_do_pull_request
+  atender_revisao_de_pull_request --> mencionar_pessoa
   atender_revisao_de_pull_request --> mesclar_pull_request
   atender_revisao_de_pull_request --> preparar_tarefa_do_pull_request
   atender_revisao_de_pull_request --> priorizar_itens
@@ -347,6 +357,13 @@ flowchart LR
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
+  auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
+  auditar_publicacao_do_produto --> definir_grafia
+  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
+  auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
+  auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
+  auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
   auditar_tarefas --> definir_tarefa
   avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
   avaliar_atualizacoes_de_dependencia --> criar_commit
@@ -570,6 +587,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
   definir_cliente_da_loja --> procurar_antes_de_perguntar
+  definir_cliente_da_loja --> registrar_atendimento
   definir_codigo_fiscal --> identificar_duplicata
   definir_composicao_textil --> acompanhar_producao_de_produto_fisico
   definir_composicao_textil --> definir_aplicacao_textil
@@ -615,6 +633,7 @@ flowchart LR
   definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
   definir_empresa --> mesclar_registro
+  definir_empresa --> procurar_cnpj
   definir_empresa --> rotular_item
   definir_estampa --> anexar_arquivo_no_notion
   definir_estampa --> definir_composicao_textil
@@ -632,6 +651,7 @@ flowchart LR
   definir_feedback_de_cliente --> procurar_antes_de_perguntar
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
+  definir_feedback_de_cliente --> registrar_atendimento
   definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
@@ -724,6 +744,7 @@ flowchart LR
   definir_negociacao --> procurar_email
   definir_negociacao --> procurar_oportunidade
   definir_negociacao --> redigir_com_tom_de_voz
+  definir_negociacao --> registrar_atendimento
   definir_negociacao --> rotular_item
   definir_negociacao --> sincronizar_cronograma
   definir_negociacao --> usar_whatsapp_web
@@ -757,10 +778,12 @@ flowchart LR
   definir_pagamento_da_inscricao --> rascunhar_mensagem
   definir_pagamento_da_inscricao --> usar_whatsapp_web
   definir_perfil_social --> analisar_perfil_social
+  definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
   definir_perfil_social --> identificar_duplicata
   definir_perfil_social --> mesclar_registro
+  definir_perfil_social --> procurar_cnpj
   definir_pessoa --> conversar_no_whatsapp
   definir_pessoa --> definir_cliente_da_loja
   definir_pessoa --> definir_empresa
@@ -1193,6 +1216,8 @@ flowchart LR
   procurar_antes_de_perguntar --> procurar_tarefa
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
+  procurar_cnpj --> definir_empresa
+  procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
   procurar_data_significativa --> escrever_data
   procurar_email --> analisar_regulamento_da_oportunidade
@@ -1332,6 +1357,15 @@ flowchart LR
   registrar_aporte_ou_retirada --> escrever_valor_monetario
   registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
   registrar_aporte_ou_retirada --> lancar_venda
+  registrar_atendimento --> anexar_arquivo_no_notion
+  registrar_atendimento --> consultar_vocabulario
+  registrar_atendimento --> definir_cliente_da_loja
+  registrar_atendimento --> definir_feedback_de_cliente
+  registrar_atendimento --> definir_negociacao
+  registrar_atendimento --> definir_pessoa
+  registrar_atendimento --> procurar_antes_de_perguntar
+  registrar_atendimento --> procurar_venda
+  registrar_atendimento --> transcrever_audio_e_video
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
@@ -1420,6 +1454,7 @@ flowchart LR
   transcrever_audio_e_video --> conversar_no_whatsapp
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
+  transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
   tratar_foto_de_moda --> cadastrar_foto_de_moda
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem

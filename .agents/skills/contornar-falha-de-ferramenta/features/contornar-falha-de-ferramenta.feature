@@ -27,3 +27,14 @@ Funcionalidade: Contornar falha de ferramenta
       Quando a habilidade vai digitar
       Então ela confere o foco antes
       E não aperta Enter sem essa conferência
+
+  Regra: o serviço sem conexão vira um pedido
+
+    Exemplo: Um serviço sem meio entre vários
+      Dado que a pergunta cita três serviços
+      E que a sessão tem meio de ler só um deles
+      Quando a habilidade responde
+      Então ela entrega o serviço conferido
+      E marca os outros dois como não conferidos
+      E pede à pessoa que os conecte, com o nome de cada um e o que será lido
+      Mas não termina dizendo só que não tem conexão

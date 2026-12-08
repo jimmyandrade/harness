@@ -1,0 +1,123 @@
+---
+name: auditar-publicacao-do-produto
+description: Audita em quais canais de venda um produto físico está publicado, comparando o registro de publicações do projeto com o que cada canal mostra, e propõe o que registrar. Usada quando a pessoa pergunta se um produto está num canal ou em quais canais está, mesmo sem dizer publicado. NÃO serve para publicar, corrigir, registrar preço nem sincronizar estoque.
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources
+compatibility: Precisa de internet.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - contornar-falha-de-ferramenta
+    - definir-grafia
+    - evoluir-habilidade
+    - procurar-antes-de-perguntar
+    - publicar-produto-fisico-na-loja-virtual
+    - publicar-produto-fisico-no-mercado-pago
+    - registrar-preco-de-produto-fisico
+    - sincronizar-estoque-dos-canais
+---
+
+# Auditar publicação do produto
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Banco de publicações de produto` guarda uma página por produto e canal, com o status e o link do produto no canal. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga produto, canal de venda e status. Os nomes das propriedades vêm do mapeamento de dados do projeto.
+"Banco de publicações de produto": ""
+# `Canais de venda` lista os canais em que todo produto deve estar. Vazio, vale a lista de canais que o banco de publicações traz.
+"Canais de venda": []
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Ache a página do produto no registro de produtos. Use o nome que a pessoa deu, as variações de nome e o nome antigo, porque um canal pode mostrar um nome que o registro já trocou. Siga `definir-grafia` na dúvida de escrita.
+Sem identificação segura, pergunte qual produto é antes de conferir qualquer canal.
+
+### Passo 2
+
+Leia as publicações ligadas ao produto em `Banco de publicações de produto`. Cada página diz o canal, o status e o link do produto naquele canal. O produto de origem manda nos dados: o registro de publicações só diz onde ele deveria estar.
+Um status de publicado sem link é uma falha do registro, e a resposta diz isso. Um canal de `Canais de venda` sem página no banco entra como sem registro.
+
+### Passo 3
+
+Antes de conferir, liste os canais e o meio de leitura que a sessão tem para cada um, na ordem de `contornar-falha-de-ferramenta`. Um canal sem meio na sessão não encerra a auditoria: confira os outros e, na mesma resposta, peça à pessoa que conecte o canal que faltou, dizendo o nome dele, o que será lido e onde se conecta. A resposta nunca diz só "não consegui conferir".
+
+### Passo 4
+
+Em cada canal com meio, confira se o produto existe, se está ativo e visível, com qual nome, qual preço de venda e quais variantes. Compare com o produto de origem e com o link do registro.
+Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
+
+### Passo 5
+
+Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço ou tamanho entra na linha, com o valor de cada lado.
+Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico-no-mercado-pago`, e o preço segue `registrar-preco-de-produto-fisico`.
+O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
+
+### Passo 6
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Não consegui conferir
+
+Se você disser que não conferiu um canal porque não há conexão e não pedir a conexão, a pessoa tem de descobrir sozinha o que fazer.
+
+1. Entregue o que os outros canais mostraram.
+2. Peça a conexão na mesma resposta, com o nome do canal e o que será lido.
+3. Marque o canal como não conferido na tabela.
+
+### Registro tomado como prova
+
+Se você responder que o produto está num canal só porque o registro diz publicado, o produto pode ter saído do canal ou nunca ter entrado.
+
+1. Confira o canal na fonte.
+2. Sem meio para conferir, diga registrado sem conferir.
+
+### Divergência tomada como ausência
+
+Se você disser que o produto não está no canal porque o nome ou o preço não bate, a pessoa publica de novo um produto que já existe.
+
+1. Procure pelo nome antigo e pelas variações de nome.
+2. Mostre o nome e o preço dos dois lados.
+3. Deixe a decisão de corrigir com a pessoa.
+
+### Gravação sem sim
+
+Se você criar ou mudar a página do registro por conta própria, o registro passa a mostrar o que ninguém confirmou.
+
+1. Proponha a página, com o canal, o status e o link.
+2. Grave com o sim da pessoa.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### o Kimono Aurora está na loja virtual, no Mercado Pago e no marketplace X?
+
+Achei o produto e as três publicações no banco. Conferi a loja virtual, que mostra o produto ativo com o nome antigo e preço de R$ 338,00 contra R$ 450,00 do registro. Não tenho conexão com o Mercado Pago nem com o marketplace X, então pedi que a pessoa os conecte, dizendo o que seria lido, e os marquei como registrados sem conferir.
+
+## Casos-limite
+
+- O produto tem uma variante só, de tamanho único, e o registro tem uma grade: mostre as duas e não diga que o canal está certo.
+- O canal da plataforma tem nome parecido com outro canal: diga o nome exato do canal conferido e não conclua sobre o parecido.
+- O banco de publicações está vazio para o produto: diga que não há registro, confira os canais e proponha as páginas.
+- O produto tem páginas repetidas para o mesmo canal: mostre todas e não escolha.
+- O banco de publicações não está no workspace conectado: pare e peça. Não use outro banco.
+
+## Pegadinhas
+
+- O nome do canal na plataforma parece ser o canal de vendas do serviço de mesmo nome. Um canal chamado só pelo nome da rede social não prova que o produto está na loja dela.
+- Estar numa lista de produtos do canal parece estar à venda. O produto pode estar em rascunho ou fora da vitrine.
+- O status de publicado no registro exige o link do produto no canal, mesmo quando o dado diverge.
+- O preço do canal diferente do registro parece produto errado. Pode ser preço antigo que ninguém atualizou no canal.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.
