@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.7"
+  version: "0.1.8"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -56,13 +56,14 @@ O agradecimento é por uma ajuda concreta deste PR, nunca por algo trivial, como
 Conte os comentários inline publicados, nenhum, um ou mais, e use a frase do vocabulário dessa quantidade. A de idioma fica num PS no fim, com a redação do vocabulário buscada por `lookup_terms`, nunca de memória. Sem frase para essa quantidade, não invente. PR aberto por bot não leva `@`.
 
 - Com `Postura dos comentários` em `pergunta`, não declare erro confirmado e não dê ordem: separe o fato da decisão e termine em pergunta.
-- Todo ponto sobre uma linha de código vai inline, ancorado na linha do diff mais próxima. O corpo geral não cita arquivo, função nem chamada. Só fica no corpo o que não é sobre linha.
+- Todo ponto que tem uma linha no diff, ou uma linha próxima dele, vai inline, ancorado nessa linha. O corpo geral fica curto: o resultado do que foi rodado e comparado e o que não tem linha, como a imagem do resultado. Ele não cita arquivo, função nem chamada.
+- Quando o corpo diz que quer entender N pontos, lista os N numerados, um por linha, e cada um diz o ponto em uma frase ou aponta o comentário inline. Os pontos nunca vão todos num parágrafo só.
 - Escreva em palavras, não pelo rótulo: com `Rótulo de prioridade no texto` em `não`, o nome da categoria nunca aparece.
 - Com `Dizer que a descrição foi lida` em `sim` e a descrição registrada como lida na ficha, o corpo diz isso numa frase, com a redação do vocabulário buscada por `lookup_terms`, nunca de memória. Sem a leitura registrada, não diga. Vale também quando a revisão usou IA: a frase só afirma a leitura e não mexe em `Revelar que a revisão foi automática`.
 - Com `Revelar que a revisão foi automática` em `não`, não mencione automação, ferramenta nem nome de habilidade, e não deixe rodapé de ferramenta.
 - Siga `Abertura da revisão`. O par só entra com `versão curta e versão longa`, também na tradução.
 A versão curta tem de uma a três frases: o resultado da revisão e o que a pessoa precisa fazer, se precisar.
-A versão longa vem em parágrafos separados, um por tema, ou em tópicos, e nunca num bloco só.
+A versão longa vem em parágrafos separados, um por tema, e os pontos a responder vão numerados, um por linha, nunca num bloco só.
 Um corpo que cabe em duas frases fica sem o par.
 - Cada comentário que fala com uma pessoa abre com o `@login` do GitHub dela. Quem mais entra no ponto também leva `@login`. O primeiro nome sozinho não marca a pessoa.
 - Com `Voz em PR aberto por bot` em `nós`, num PR aberto por um bot, nunca escreva "você", "seu" nem @menção ao autor: use a primeira pessoa do plural, "nós", como se o ponto fosse para a discussão do time. Vale no corpo, nos comentários, nas respostas em thread e na tradução. Essa voz não leva `@`.
@@ -101,7 +102,7 @@ Se você publicar uma aprovação sem achado que não marca quem abriu, não diz
 Se você escrever o corpo da revisão num único parágrafo com tudo o que rodou, viu e pede, a pessoa não acha o que importa e deixa de ler.
 
 1. Com `Abertura da revisão` em `versão curta e versão longa`, abra com a versão curta: o resultado e o que ela precisa fazer.
-2. Passe o resto para a versão longa, em parágrafos separados, um por tema, ou em tópicos.
+2. Passe o resto para a versão longa, em parágrafos separados, um por tema, com os pontos a responder numerados, um por linha. O que tem linha no diff sai do corpo e vira comentário inline.
 3. Faça o mesmo na tradução.
 
 ### Texto mostrado sem classificação
@@ -174,6 +175,7 @@ O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho nu
 - O corpo não repete o inline. A frase segue a quantidade, sem número.
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
 - Uma saída de comando, como três zeros, parece falar por si. Quem lê não sabe onde ela saiu, o que mede nem por que são três linhas.
+- Dizer "quatro pontos" e listá-los num parágrafo só parece resumir. A pessoa precisa achar cada ponto para responder: numere.
 - Dizer que não rodou algo parece honestidade. Numa revisão, é o trabalho que ficou por fazer: rode e conte o resultado.
 
 ## Scripts disponíveis
