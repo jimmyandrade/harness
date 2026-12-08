@@ -1805,6 +1805,7 @@ How these skills relate is in `README.md`, in this folder.
   - Takes the project instructions as a target too: feedback on the agent's behavior edits them in the format of `definir-instrucoes-do-projeto` and raises `metadata.version`, without evals or features of their own
   - Raises the version by the kind of change, and treats a rename as a breaking change, with `!`, a `BREAKING CHANGE:` footer, and every previous name in metadata.aliases
   - Reads the skill-md output model before editing a SKILL.md
+  - Proposes, to validate a change, a case taken from a request or a record of the person, never one built from a session title or other data seen in passing, and asks for one when there is none
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description says it changes a skill on request or from feedback, and refuses testing, creating the first version, only checking whether the description triggers, only reviewing, and writing the skill page in Notion

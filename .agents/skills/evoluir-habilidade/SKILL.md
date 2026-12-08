@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.38.0"
+  version: "0.38.1"
   related:
     - criar-commit
     - criar-habilidade
@@ -65,7 +65,7 @@ Antes de cada commit e de cada push numa branch que já teve PR, inclusive a seg
 
 No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `criar-pull-request`. Não pergunte se a pessoa quer a lição em um commit. `Criar pull request ao terminar` decide a abertura: `rascunho` abre em rascunho, `sim` abre pronto, `não` não publica e a resposta diz o nome da branch.
 
-Depois, proponha um caso real. Sem execução, a mudança não conta como validada.
+Depois, proponha um caso real, de um pedido ou registro da pessoa, nunca montado com um título de sessão ou dado visto de passagem. Sem caso real, peça um. Sem execução, a mudança não conta como validada.
 
 Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0029): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
 
@@ -243,7 +243,7 @@ A skill mudou no repositório de origem e o pull request saiu no mesmo turno, em
 - O pedido é testar a skill: use `testar-habilidade`. O resultado volta aqui e edita a skill validada no repositório de origem, na mesma conversa.
 - O pedido é saber se um prompt dispara a skill: use `descrever-habilidade-ou-schema`.
 - O pedido é só revisar, sem executar: use `revisar-habilidade`.
-- O pedido muda uma regra, um passo, o formato do texto ou o diff: edite já, suba a versão, abra o pull request conforme `Criar pull request ao terminar` e proponha um caso real. Não pergunte se a pessoa quer o commit. Não grave Gherkin de passo, formato ou diff.
+- O pedido muda uma regra, um passo, o formato do texto ou o diff: siga o Passo 1, sem perguntar se a pessoa quer o commit. Não grave Gherkin de passo, formato ou diff.
 - O pedido chega por uma cópia, sincronizada ou instalada por dependência ou plugin: não edite a cópia. A escrita segue `criar-commit` e `criar-pull-request` no repositório de origem.
 - A cópia não tem o repositório de origem nem conexão que escreva nele: não peça o repositório. Entregue a mudança pronta, por skill e passo, para a sessão com o repositório de origem.
 - O pedido é só o tamanho ou o tempo: use `medir-habilidade`. Não edite a skill.
