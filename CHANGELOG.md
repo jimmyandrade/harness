@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.140.3](https://github.com/jimmyandrade/harness/compare/v1.140.2...v1.140.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **publicar-revisao-de-codigo:** always measure on the phone too ([#1958](https://github.com/jimmyandrade/harness/issues/1958)) ([d912eca](https://github.com/jimmyandrade/harness/commit/d912eca1910a1e948b670d531116c8b4184a7847))
+* **publicar-revisao-de-codigo:** compare every interactive state and both scroll ends with the design ([#1955](https://github.com/jimmyandrade/harness/issues/1955)) ([a074e78](https://github.com/jimmyandrade/harness/commit/a074e78dd14561fd4e2e610bf8a4da04a577d4ed))
+
 ## [1.140.2](https://github.com/jimmyandrade/harness/compare/v1.140.1...v1.140.2) (2026-12-08)
 
 
