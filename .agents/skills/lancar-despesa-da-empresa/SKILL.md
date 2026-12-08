@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.16.3"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -19,6 +19,7 @@ metadata:
     - definir-grafia
     - definir-lancamento-financeiro
     - definir-prestacao-de-contas
+    - escrever-valor-monetario
     - identificar-duplicata
     - identificar-pagamento
     - lancar-despesa-pessoal
@@ -182,7 +183,7 @@ Ao complementar, mantenha as evidências e os dados confirmados já gravados, e 
 
 Todo comprovante fica no Notion antes de ir por e-mail ou mensagem: primeiro grave, depois envie, e o anexo sai do arquivo da despesa.
 
-Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeira, o câmbio, a data e a fonte do câmbio, e o valor convertido na `Moeda`. Sem o câmbio na evidência, pergunte. Não invente o câmbio.
+Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeira, o câmbio, a data e a fonte do câmbio, e o valor convertido na `Moeda`. Sem o câmbio na evidência, pergunte. Não invente o câmbio. Um valor lido com cifrão e sem sigla de um texto do Brasil é em reais, como `escrever-valor-monetario` manda.
 
 ### Passo 4
 

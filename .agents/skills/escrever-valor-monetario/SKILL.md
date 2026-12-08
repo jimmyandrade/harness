@@ -1,9 +1,9 @@
 ---
 name: escrever-valor-monetario
-description: Escreve um valor em dinheiro em qualquer texto, resposta, tabela ou propriedade, no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion. Usada sempre que um texto ou um registro traz um valor em reais ou em outra moeda, mesmo sem dizer formato. NÃO serve para decidir o preço de venda, calcular o valor nem converter a moeda sem fonte.
+description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-formato-do-preco
     - evoluir-habilidade
@@ -45,7 +45,11 @@ Todo texto gravado no Notion, numa propriedade ou no corpo, escreve o cifrão co
 
 ### Passo 3
 
-Um valor em outra moeda leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
+Um valor lido de um texto em português do Brasil, com cifrão e sem sigla, como "$100,00", é um valor em reais: quem escreve no Brasil usa o cifrão para o real e quase nunca escreve "R$". A moeda só é outra quando o contexto mostra, como "US$", "USD", "dólar" ou uma organização de outro país.
+
+Quando o projeto guarda a moeda de cobrança de quem cobra, ela vale antes de perguntar. Sem esse dado, e com a dúvida mudando uma decisão ou um pagamento, pergunte a quem escreveu o valor qual é a moeda. Escreva o valor com a moeda que a fonte confirmou. Sem a confirmação, escreva em reais com a ressalva "cifrão sem sigla, lido como reais".
+
+Um valor em outra moeda, já confirmada, leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
 
 ### Passo 4
 
@@ -74,6 +78,14 @@ Se você arredondar o valor de um comprovante, o fechamento não bate com o extr
 1. Escreva os centavos da fonte.
 2. Arredonde só o preço de venda, como `definir-formato-do-preco` manda.
 
+### Cifrão lido como dólar
+
+Se você ler "$100,00" numa mensagem de quem escreve em português do Brasil e registrar 100 dólares, o valor sai errado e o pagamento pode ser decidido sobre a moeda errada.
+
+1. Leia o cifrão sem sigla como reais, salvo pista de outra moeda no contexto.
+2. Com a dúvida mudando uma decisão ou um pagamento, pergunte a quem escreveu qual é a moeda.
+3. Escreva o valor com a moeda que a fonte confirmou.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -86,18 +98,24 @@ Gravei "a taxa vai de R\$ 150,00 a R\$ 300,00" no texto da negociação e reli a
 
 Gravei 62.87 na propriedade numérica do valor e escrevi "R\$ 62,87" na descrição.
 
+### a organização mandou "garanta a vaga com $100,00"
+
+O texto estava em português do Brasil e sem pista de outra moeda. Registrei "R\$ 100,00" com a ressalva "cifrão sem sigla, lido como reais" e, antes de pagar, perguntei à organização se eram reais.
+
 ## Casos-limite
 
 - O texto tem um só cifrão no Notion: a barra continua, para o próximo valor não fechar uma fórmula.
 - O valor vai num bloco de código no Notion: o Notion não lê fórmula ali, e a barra apareceria no texto.
 - A fonte não traz os centavos: escreva ",00".
 - A moeda do valor não é a do projeto: escreva o código dela e não converta sem fonte.
+- O valor vem num texto em português do Brasil com cifrão e sem sigla: é em reais, salvo pista de outra moeda. Pergunte a moeda só quando a dúvida muda uma decisão ou um pagamento.
 
 ## Pegadinhas
 
 - Um texto com valores em reais parece seguro para colar no Notion. Dois cifrões na mesma linha viram uma fórmula.
 - Uma propriedade numérica parece aceitar o valor como ele é escrito. Ela quer o número cru.
 - Um valor redondo parece mais limpo. O valor de um comprovante tem os centavos dele.
+- O cifrão sozinho parece dólar. Quem escreve no Brasil o usa para o real, então o valor é em reais até uma pista mostrar outra moeda.
 
 ## Scripts disponíveis
 
