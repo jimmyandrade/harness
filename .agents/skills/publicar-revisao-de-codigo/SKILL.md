@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.4"
+  version: "0.27.0"
   aliases:
     - post-code-review
   related:
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Prioridade por tema` liga um tema do achado a uma categoria, como acessibilidade a Deve ter ou desvio da convenção de testes a Deveria ter.
 "Prioridade por tema": "acessibilidade: Deve ter, com sugestão de código"
 "Prova visual em PR de interface": "sim"
+# `Comparar com o design em PR de interface` é `sim` ou `não`: com `sim`, a revisão de um PR que muda tela, componente ou estilo abre o desenho e o compara com o que o código renderiza antes de escrever o texto.
+"Comparar com o design em PR de interface": "sim"
 "Validar rodando o comportamento": "sim"
 "Cobertura integrada em comportamento crítico": "não"
 "Tamanho de PR que pede divisão": ""
@@ -109,6 +111,7 @@ Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
 - Aplique a `Prioridade por tema`: o achado de um tema listado ganha a categoria dada. Um achado de acessibilidade, com o valor padrão, é Deve ter e leva sugestão de código.
 - Teste novo ou alterado confere a convenção de testes que o repositório define, só nas linhas tocadas.
 - Com `Validar rodando o comportamento` em `sim`, num PR que muda fluxo de interface ou comportamento observável, rode o comportamento na cópia ou no ambiente do PR, e não conclua só pela leitura do código.
+- Com `Comparar com o design em PR de interface` em `sim`, num PR que muda tela, componente ou estilo, abra o desenho e compare, como `references/comparar-com-o-design.md` manda, antes de escrever. O texto diz o que bateu e cada diferença com os dois valores. Nunca escreva que não comparou.
 - Com `Cobertura integrada em comportamento crítico` em `sim`, num PR que muda comportamento crítico, confira se há cobertura integrada ou de ponta a ponta dos cenários afetados e sinalize quando faltar, mesmo com os testes unitários passando.
 - Com `Tamanho de PR que pede divisão` preenchido, um PR acima desse tamanho é sinalizado ao autor, com a sugestão de dividir em partes menores quando fizer sentido, antes da revisão ponto a ponto.
 
@@ -209,6 +212,14 @@ Se você pedir a prova visual antes de olhar o corpo, os comentários e os check
 1. Procure em todos os lugares do Passo 8.
 2. Peça só se não achar nada, e sem bloquear.
 
+### Revisão de tela sem o desenho
+
+Se você revisar um PR de tela só pelo código e pela descrição, e escrever que não comparou com o desenho, o autor entrega uma diferença de medida que a revisão devia ter achado.
+
+1. Abra o desenho antes de escrever, como o Passo 6 manda.
+2. Compare por tamanho de tela e por tema, com o valor que cada token resolve.
+3. Diga o que bateu e cada diferença com os dois valores.
+
 ### Pergunta sobre tarefa sem procurar
 
 Se você perguntar ao autor se já existe uma tarefa ou um PR de outra equipe sem procurar antes, ele responde o que a busca já mostraria, e a revisão sai menos completa.
@@ -287,6 +298,7 @@ Rodei a revisão e achei bloqueio. Não aprovei. Avisei que ainda não dá para 
 - Um check pendente não é um check que falhou.
 - Uma tarefa concluída com título parecido não prova que cobre o ponto. Confira o escopo e os arquivos dela antes de dizer que o ponto está resolvido ou em aberto.
 - O diff lido pelo `gh` e a medida da descrição parecem bastar. Sem a cópia e sem rodar, a revisão só repete o autor.
+- A descrição do PR e a tarefa parecem dizer a medida certa. O desenho vale mais, e o nome do token no código pode esconder outro tamanho.
 
 ## Scripts disponíveis
 
