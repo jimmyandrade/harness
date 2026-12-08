@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.33.1"
+  version: "0.34.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -138,7 +138,7 @@ As transições até a decisão são de `cotar-hospedagem`: ela cria a candidata
 
 Só a pessoa decide reservar: a habilidade registra o pedido enviado como reserva pedida e, com a confirmação da plataforma ou do hotel, como reservada. Reservada vira concluída depois do check-out. Cancelada é só a reserva efetuada e depois cancelada; a recusada antes de reservar é reprovada, com o motivo. De toda hospedagem usada, guarde o link do anúncio na própria hospedagem, para a pessoa poder voltar a ela.
 
-A data da reserva tem propriedade própria na hospedagem, lida no mapeamento de dados do projeto, e o complemento do endereço nunca a guarda. Sem a propriedade, diga a limitação e recomende-a, sem gravar a data noutro campo e sem criar a propriedade sem a autorização da pessoa.
+A política de reembolso é dado estruturado, não texto. A data da reserva, até quando o reembolso é integral, até quando é parcial e o percentual do parcial vão nas propriedades da seção de política de reembolso da hospedagem, lidas no mapeamento de dados do projeto, e o complemento do endereço nunca guarda nenhum deles. A hora que a plataforma não mostra fica vazia, nunca estimada, e a situação do cancelamento é calculada, não digitada. Sem a propriedade, diga a limitação e recomende-a, sem gravar noutro campo e sem criar a propriedade sem a autorização da pessoa.
 
 A avaliação tem o motivo, o dia e quem avaliou, cada um na sua propriedade. Grave quando a pessoa a disser, com o nome de quem decidiu. A casa de um parente segue a mesma regra.
 Incidente que a pessoa conta é motivo da avaliação da hospedagem em que aconteceu: pergunte qual foi se não souber, e não o deixe só numa política, porque as avaliações são a fonte que guia a busca seguinte. O critério que o incidente ensina vai à política do negócio, por `definir-politica`.

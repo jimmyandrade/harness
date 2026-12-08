@@ -2,7 +2,7 @@
 name: registro-da-hospedagem
 description: Formato do texto que fica no registro de uma hospedagem candidata ou usada, com o link com datas, o preço, a nota, as avaliações baixas lidas, o anfitrião, o que falta confirmar e o estado da triagem.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 ## Contexto
@@ -22,7 +22,7 @@ Em um parágrafo por tema, nesta ordem:
 - Distância: <em km até o compromisso, medida ou estimada>.
 - Falta confirmar: <o que só o anfitrião responde>.
 
-O complemento do endereço guarda só o complemento do endereço. As propriedades da hospedagem ficam preenchidas: o check-in e o check-out com data e hora, os hóspedes, o anfitrião quando se sabe quem é, e o endereço.
+O complemento do endereço guarda só o complemento do endereço. As propriedades da hospedagem ficam preenchidas: o check-in e o check-out com data e hora, os hóspedes, o anfitrião quando se sabe quem é, o endereço e a política de reembolso, com a data da reserva, até quando o reembolso é integral e parcial e o percentual do parcial.
 
 ## Estilo
 
