@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.140.0](https://github.com/jimmyandrade/harness/compare/v1.139.2...v1.140.0) (2026-12-08)
+
+
+### Features
+
+* **cotar-hospedagem:** split the lodging quote out of definir-hospedagem ([#1947](https://github.com/jimmyandrade/harness/issues/1947)) ([fe15c48](https://github.com/jimmyandrade/harness/commit/fe15c4812e57f72467ac4f76491a63556f2fc954)), closes [#1946](https://github.com/jimmyandrade/harness/issues/1946)
+* **definir-hospedagem:** read the business travel policy before searching and keep a history of refusals ([#1942](https://github.com/jimmyandrade/harness/issues/1942)) ([2c5df23](https://github.com/jimmyandrade/harness/commit/2c5df23a73faa77c705cdcee66542058e2ae1850))
+
 ## [1.139.2](https://github.com/jimmyandrade/harness/compare/v1.139.1...v1.139.2) (2026-12-08)
 
 
