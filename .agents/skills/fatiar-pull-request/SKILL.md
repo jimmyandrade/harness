@@ -3,7 +3,7 @@ name: fatiar-pull-request
 description: Corta a demanda em um rascunho por pergunta de revisão, empilha esses rascunhos e liga a pilha no GitHub. Usada quando a mesma demanda junta a chave, o componente e o lugar em que ele aparece, ou quando PRs abertos dependem uns dos outros. NÃO serve para commits da mesma pergunta nem para mesclar.
 metadata:
   author: jimmyandrade
-  version: "0.6.3"
+  version: "0.6.4"
   related:
     - criar-pull-request
     - criar-commit
@@ -76,6 +76,10 @@ Com `PR que depende de outro` em `sempre`, todo PR aberto seu no repositório, m
 O PR de release, como o do Release Please, nunca entra na pilha, nem com `sempre`: ele fica fora, com a base na `main`.
 A pilha é uma cadeia: cada PR abre contra a branch do de baixo, e há um PR por degrau.
 Um PR irmão, que abre contra a mesma branch de outro, não cabe na cadeia.
+
+Para testar a pilha inteira, não abra um PR de teste a partir da mesma branch com a base na `main`.
+Um PR espelho tem o código duplicado: a alteração feita nele não volta ao PR real, e a pessoa passa a manter os dois.
+Se o pipeline ou o preview do repositório só roda contra a `main`, o degrau de cima não os tem: diga isso à pessoa e proponha testar a pilha na máquina dela, sem criar outro PR.
 
 Cada degrau passa nos testes sozinho e tem uma descrição curta.
 Mudança minúscula não vira degrau: entra no PR vizinho.
@@ -166,6 +170,14 @@ Se você ligar o PR de release à pilha, o `link` troca a base dele e o merge da
 2. Leia a base dele depois do `link`: continua a `main`.
 3. Ele se mescla à parte, depois dos outros.
 
+### PR espelho para testar a pilha
+
+Se você abrir um PR de rascunho da mesma branch do degrau de cima, com a base na `main`, só para rodar o pipeline, o código passa a existir em dois PRs. Uma alteração feita no espelho não chega ao PR real, e a pessoa acaba mantendo os dois.
+
+1. Não abra o PR espelho nem o recomende como boa prática.
+2. Diga o que o degrau de cima não roda, como o preview, porque o repositório só roda contra a `main`.
+3. Proponha testar a pilha na máquina da pessoa, com a branch do degrau de cima.
+
 ### Degrau pequeno demais
 
 Se você fizer um degrau de uma mudança minúscula, ou de uma camada que não funciona sozinha, a pilha ganha um PR que ninguém consegue julgar nem reverter sem os outros.
@@ -215,6 +227,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - Um PR da pilha ainda é rascunho: o merge da pilha recusa rascunho, e tirar do rascunho é decisão da pessoa.
 - Há um PR de release aberto: ele fica fora da pilha, com a base na `main`, também com `PR que depende de outro` em `sempre`.
 - A pessoa quer na pilha um PR irmão de outro: o `link` muda a base dele, então atualize-o com a branch de baixo e valide antes de enviar.
+- A pessoa quer o preview da pilha inteira e o repositório só o roda contra a `main`: diga que o degrau de cima não o tem e proponha testar na máquina dela. Não abra um PR espelho.
 
 ## Pegadinhas
 
@@ -229,6 +242,7 @@ Atualizei com a branch do terceiro, mantive as stories dos dois lados e rodei bu
 - "Todo PR aberto" parece incluir o de release. Ele nunca entra na pilha.
 - `gh stack view` parece mostrar a pilha ligada com `link`. Sem estado local, ele diz que a branch não faz parte da pilha.
 - O nome da branch local parece não importar. O commit de merge feito numa cópia de trabalho leva esse nome na mensagem, então dê à branch local o nome da de destino.
+- Um PR descartável da mesma branch com a base na `main` parece o jeito de rodar o pipeline da pilha. Ele duplica o código em dois PRs, e a alteração feita no errado não volta ao certo.
 
 ## Scripts disponíveis
 
