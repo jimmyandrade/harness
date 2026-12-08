@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto, a divisão e o comprovante conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.6.3"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -68,7 +68,7 @@ Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salv
 
 A frase que diz onde atendemos ou entregamos vale para a cidade de quem recebe. Confira a cidade na página da pessoa, na venda ou na conversa e escreva o lugar dela, sem copiar o da cidade do negócio: para quem mora em outra cidade, "qualquer lugar de São Paulo e do Brasil", e não "qualquer lugar de Belo Horizonte". Sem a cidade, tire a frase ou pergunte, e vale também para o texto que outra sessão já aprovou.
 
-Antes de rascunhar, leia a conversa de destino desde a última mensagem lida, como `conversar-no-whatsapp` manda, e confira cada pergunta do rascunho contra ela inteira, inclusive a mensagem citada. A pergunta já respondida sai, mesmo quando outra fonte mais antiga diverge: mostre a divergência à pessoa, não ao contato. Sai também a que o site ou o cadastro da empresa já responde, como o horário de funcionamento.
+Antes de rascunhar, leia a conversa de destino desde a última mensagem lida, como `conversar-no-whatsapp` manda, e confira cada pergunta do rascunho contra ela inteira, inclusive a mensagem citada. A pergunta já respondida, pelo contato ou pela pessoa na conversa da sessão, sai, mesmo quando outra fonte mais antiga diverge: mostre a divergência à pessoa, não ao contato. Sai também a que o site ou o cadastro da empresa já responde, como o horário de funcionamento.
 
 Tire o que já foi dito ou confirmado, inclusive o que ele contou de si, sem listar de volta, e diga antes o que o texto acrescenta. O dado que ele traz sem pergunta nossa e vai na mensagem, como a chave de pagamento, entra como confirmação, não como pergunta. Se tudo já foi dito, não rascunhe e diga isso.
 

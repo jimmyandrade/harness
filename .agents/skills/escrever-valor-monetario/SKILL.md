@@ -3,7 +3,7 @@ name: escrever-valor-monetario
 description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-formato-do-preco
     - evoluir-habilidade
@@ -45,9 +45,9 @@ Todo texto gravado no Notion, numa propriedade ou no corpo, escreve o cifrão co
 
 ### Passo 3
 
-Um valor lido de um texto em português do Brasil, com cifrão e sem sigla, como "$100,00", é um valor em reais: quem escreve no Brasil usa o cifrão para o real e quase nunca escreve "R$". A moeda só é outra quando o contexto mostra, como "US$", "USD", "dólar" ou uma organização de outro país.
+Um valor lido de um texto escrito no Brasil, com cifrão e sem sigla, como "$100,00", é em reais: quem escreve no Brasil usa o cifrão para o real e quase nunca escreve "R$". Não pergunte a moeda a quem mandou o valor.
 
-Quando o projeto guarda a moeda de cobrança de quem cobra, ela vale antes de perguntar. Sem esse dado, e com a dúvida mudando uma decisão ou um pagamento, pergunte a quem escreveu o valor qual é a moeda. Escreva o valor com a moeda que a fonte confirmou. Sem a confirmação, escreva em reais com a ressalva "cifrão sem sigla, lido como reais".
+A moeda só entra em dúvida quando há pista de outra moeda, como "US$", "USD", "dólar" ou uma organização de outro país, e nem a pessoa que opera a sessão nem uma fonte do projeto, como a conversa com ela ou o cadastro de quem cobra, traz a moeda. Aí pergunte à pessoa que opera a sessão, nunca ao contato, qual é a moeda, e escreva o valor com a que ela confirmar.
 
 Um valor em outra moeda, já confirmada, leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
 
@@ -78,13 +78,13 @@ Se você arredondar o valor de um comprovante, o fechamento não bate com o extr
 1. Escreva os centavos da fonte.
 2. Arredonde só o preço de venda, como `definir-formato-do-preco` manda.
 
-### Cifrão lido como dólar
+### Cifrão lido como dólar ou perguntado ao contato
 
-Se você ler "$100,00" numa mensagem de quem escreve em português do Brasil e registrar 100 dólares, o valor sai errado e o pagamento pode ser decidido sobre a moeda errada.
+Se você ler "$100,00" numa mensagem escrita no Brasil e registrar 100 dólares, o valor sai errado. Se perguntar a moeda ao contato, a pessoa já tinha respondido e a mensagem sai com uma dúvida que ela não tem.
 
-1. Leia o cifrão sem sigla como reais, salvo pista de outra moeda no contexto.
-2. Com a dúvida mudando uma decisão ou um pagamento, pergunte a quem escreveu qual é a moeda.
-3. Escreva o valor com a moeda que a fonte confirmou.
+1. Leia o cifrão sem sigla, escrito no Brasil, como reais.
+2. Só pergunte a moeda quando há pista de outra moeda e nem a pessoa nem uma fonte do projeto a traz.
+3. Pergunte à pessoa que opera a sessão, nunca ao contato.
 
 ## Exemplos de entrada e saída
 
@@ -100,7 +100,7 @@ Gravei 62.87 na propriedade numérica do valor e escrevi "R\$ 62,87" na descriç
 
 ### a organização mandou "garanta a vaga com $100,00"
 
-O texto estava em português do Brasil e sem pista de outra moeda. Registrei "R\$ 100,00" com a ressalva "cifrão sem sigla, lido como reais" e, antes de pagar, perguntei à organização se eram reais.
+O texto estava escrito no Brasil e sem pista de outra moeda. Registrei "R\$ 100,00" e não perguntei a moeda à organização.
 
 ## Casos-limite
 
@@ -108,14 +108,14 @@ O texto estava em português do Brasil e sem pista de outra moeda. Registrei "R\
 - O valor vai num bloco de código no Notion: o Notion não lê fórmula ali, e a barra apareceria no texto.
 - A fonte não traz os centavos: escreva ",00".
 - A moeda do valor não é a do projeto: escreva o código dela e não converta sem fonte.
-- O valor vem num texto em português do Brasil com cifrão e sem sigla: é em reais, salvo pista de outra moeda. Pergunte a moeda só quando a dúvida muda uma decisão ou um pagamento.
+- O valor vem num texto escrito no Brasil com cifrão e sem sigla: é em reais, e a moeda não se pergunta ao contato. Com pista de outra moeda e sem a moeda na fala da pessoa nem no cadastro, pergunte à pessoa que opera a sessão.
 
 ## Pegadinhas
 
 - Um texto com valores em reais parece seguro para colar no Notion. Dois cifrões na mesma linha viram uma fórmula.
 - Uma propriedade numérica parece aceitar o valor como ele é escrito. Ela quer o número cru.
 - Um valor redondo parece mais limpo. O valor de um comprovante tem os centavos dele.
-- O cifrão sozinho parece dólar. Quem escreve no Brasil o usa para o real, então o valor é em reais até uma pista mostrar outra moeda.
+- O cifrão sozinho parece dólar. Quem escreve no Brasil o usa para o real, então o valor é em reais, sem pergunta ao contato, e só uma pista de outra moeda abre a dúvida, que vai à pessoa.
 
 ## Scripts disponíveis
 
