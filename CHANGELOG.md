@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.139.2](https://github.com/jimmyandrade/harness/compare/v1.139.1...v1.139.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **fatiar-pull-request:** let the person choose whether to open a mirror pull request ([#1941](https://github.com/jimmyandrade/harness/issues/1941)) ([2fe1275](https://github.com/jimmyandrade/harness/commit/2fe1275b291c2858598fef7b67f3537cecbadbb3))
+* **fatiar-pull-request:** never open a mirror pull request to test a stack ([#1936](https://github.com/jimmyandrade/harness/issues/1936)) ([b4aaec3](https://github.com/jimmyandrade/harness/commit/b4aaec3b2242ac0dcae0b382b34aa9e8f903b3a7))
+* **fechar-pull-request:** keep the branch when another open pull request uses it ([#1939](https://github.com/jimmyandrade/harness/issues/1939)) ([1da473e](https://github.com/jimmyandrade/harness/commit/1da473ef1edfeb5b688fda64af3864c60d6bbaee))
+
 ## [1.139.1](https://github.com/jimmyandrade/harness/compare/v1.139.0...v1.139.1) (2026-12-08)
 
 

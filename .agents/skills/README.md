@@ -963,6 +963,7 @@ flowchart LR
   fatiar_pull_request --> atualizar_branch_do_pull_request
   fatiar_pull_request --> criar_commit
   fatiar_pull_request --> criar_pull_request
+  fatiar_pull_request --> fechar_pull_request
   fatiar_pull_request --> mesclar_pull_request
   fazer_fechamento --> consultar_responsavel_pela_oportunidade
   fazer_fechamento --> criar_ponto_de_contato
