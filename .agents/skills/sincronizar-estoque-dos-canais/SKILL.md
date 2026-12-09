@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.1"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -33,9 +33,11 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 # `Propriedade do tipo da unidade` separa a unidade de venda da de piloto. `Tipos que não contam como estoque` lista os valores dela que ficam fora da contagem.
 "Propriedade do tipo da unidade": ""
 "Tipos que não contam como estoque": []
-# `Relação da unidade com a variante` liga a unidade à variante, e `Propriedade do SKU da variante` liga a variante aos canais.
+# `Relação da unidade com a variante` liga a unidade à variante, e `Propriedade do SKU da variante` liga a variante aos canais: é uma propriedade de texto gravada, nunca uma fórmula.
 "Relação da unidade com a variante": ""
 "Propriedade do SKU da variante": ""
+# `Propriedade da sugestão do SKU` é a fórmula que monta uma sugestão de SKU, como a partir do produto, da composição e do tamanho. Vazia, o projeto não tem sugestão.
+"Propriedade da sugestão do SKU": ""
 # `Local do estoque na loja virtual` é o local da loja que recebe a quantidade. Vazio, pergunte uma vez.
 "Local do estoque na loja virtual": ""
 "Modo de aprendizado": "perguntar"
@@ -56,6 +58,14 @@ Se a pessoa disser que o banco contradiz a realidade, como uma peça que existe 
 ### Passo 2
 
 Ache cada variante nos canais pelo SKU. Sem SKU, procure pelo nome e pelas variações de nome, com `identificar-duplicata`, e diga que o SKU falta. Variante que não está no canal não é criada aqui: a publicação segue `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico-no-mercado-pago`.
+
+O SKU que liga a variante aos canais é o texto gravado em `Propriedade do SKU da variante`. O valor de uma fórmula muda quando o código do produto, a coleção ou a composição mudam, e o canal fica com um SKU que o registro não repete mais. Se a propriedade for uma fórmula, diga isso e não sincronize essas variantes até a pessoa gravar o valor como texto, copiando o que cada canal já tem. A `Propriedade da sugestão do SKU` é só sugestão: mostre-a ao lado do SKU gravado quando divergirem, e nunca a grave no canal nem sobre o texto gravado sem o sim.
+
+SKU válido tem só letras maiúsculas ASCII, números e hífen, sem segmento vazio. Fica fora do plano, com o motivo dito, a variante cujo SKU começa ou termina em hífen, repete o hífen, tem acento ou espaço, ou é igual ao de uma variante de outro produto. SKU incompleto costuma vir de sugestão a que falta um dado do produto, como a composição: diga qual dado falta.
+
+SKU gravado que difere do que o canal tem não se sobrescreve em nenhum dos lados: mostre os dois, com o produto, a variante e o canal. Antes de chamar de erro, procure pelo nome e pelas variações de nome: o canal pode guardar o nome antigo de um produto renomeado. Produtos de nomes parecidos continuam sendo produtos diferentes, mesmo com o mesmo SKU: o mesmo SKU em dois produtos é um conflito a corrigir no registro, e não motivo para juntá-los.
+
+O tamanho da variante no canal usa o nome do tamanho do registro, sem tradução, por extenso ou abreviado de outro jeito. Grafia diferente entra no plano como divergência de tamanho. Trocar o nome do tamanho no canal segue as habilidades de publicação.
 
 Leia a quantidade de cada canal antes de gravar e monte o plano: variante, SKU, quantidade do banco, quantidade de cada canal e a diferença. Mostre o plano e espere o sim, porque a gravação é em lote e sobrescreve o número do canal.
 
@@ -89,7 +99,7 @@ Venda cobrada na maquininha ou pedido da loja pode não baixar a quantidade do c
 
 ### Passo 6
 
-Na resposta, mostre a tabela do Passo 2 com o antes e o depois de cada canal e o link de cada variante no banco, na loja e na lista de produtos do painel do Mercado Pago. Diga o que ficou de fora e por quê: unidade sem variante, variante sem SKU, variante que não está no canal e variante prevista.
+Na resposta, mostre a tabela do Passo 2 com o antes e o depois de cada canal e o link de cada variante no banco, na loja e na lista de produtos do painel do Mercado Pago. Diga o que ficou de fora e por quê: unidade sem variante, variante sem SKU, variante com SKU inválido ou divergente, variante que não está no canal e variante prevista. Mostre à parte cada divergência de tamanho entre o registro e o canal.
 
 ### Passo 7
 
@@ -125,6 +135,22 @@ Se você enviar ao catálogo o corpo lido sem o SKU, a variante perde a ligaçã
 1. Envie o SKU junto com a quantidade.
 2. Releia o SKU depois de gravar.
 
+### SKU que muda sozinho
+
+Se você ligar a variante ao canal por um SKU calculado por fórmula, uma mudança de código, de coleção ou de composição do produto troca o SKU no registro, e a variante some do canal sem aviso.
+
+1. Confira se `Propriedade do SKU da variante` é texto gravado.
+2. Sendo fórmula, não sincronize e peça a gravação do valor como texto, copiado do canal.
+3. Mostre a sugestão ao lado do SKU gravado, sem gravá-la.
+
+### SKU inválido sincronizado
+
+Se você aceitar um SKU que começa em hífen, tem acento ou repete o de outro produto, a variante se liga ao produto errado ou a nenhum.
+
+1. Deixe a variante fora do plano e diga o motivo.
+2. Diga qual dado falta no registro, como a composição.
+3. Dois produtos com o mesmo SKU são um conflito do registro: não os junte.
+
 ### Variante prevista tratada como esgotada
 
 Se você disser que uma variante prevista está esgotada, a pessoa conclui que ela vendeu tudo, e ela ainda não foi produzida.
@@ -153,6 +179,8 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - A pessoa diz que uma unidade está na variante errada: corrija a unidade antes de sincronizar.
 - A unidade não tem variante: fica fora da contagem, e a resposta diz quantas são.
 - A variante não tem SKU no canal: procure por nome e variações de nome e diga que falta o SKU.
+- O SKU do registro difere do SKU do canal: mostre os dois e não grave em nenhum lado.
+- O canal escreve o tamanho de outro jeito que o registro, traduzido ou por extenso: é divergência de tamanho, que entra no plano sem bloquear a quantidade.
 - A variante não está no canal: não crie aqui, aponte a skill de publicação.
 - A loja tem mais de um local e o parâmetro está vazio: pergunte qual recebe a quantidade.
 - O pedido é de insumo, como tecido ou aviamento: use `gerenciar-estoque`.
@@ -170,6 +198,8 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - A API de estoque da loja exige uma chave de idempotência em cada gravação. Sem ela, a chamada falha.
 - O catálogo do Mercado Pago não acompanha a loja virtual nem o banco. O número dele só muda quando alguém grava.
 - O `PUT` do catálogo com o corpo lido pode apagar o SKU. A quantidade vai com o SKU junto.
+- Uma propriedade chamada SKU parece guardar o SKU. Pode ser uma fórmula que o recalcula, e só o texto gravado é estável.
+- O mesmo SKU em dois produtos parece prova de que são o mesmo produto. É um conflito do registro, e cada produto mantém o próprio cadastro.
 - A gravação de quantidade absoluta apaga uma venda que entrou entre a leitura e a gravação. Releia a quantidade do canal logo antes de gravar.
 
 ## Scripts disponíveis
