@@ -3,7 +3,7 @@ name: registrar-evidencia-visual
 description: Registra o que a pessoa passa a ver quando um trabalho termina, no pull request e no card. Usada quando a entrega muda a tela, no Storybook, no ambiente local, na pré-produção ou na produção, mesmo sem dizer print. NÃO serve para mudança sem percepção visual, para medir performance, para ler texto de imagem nem para mandar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.16.1"
+  version: "0.16.2"
   models:
     - evidencia-visual-do-pr
   related:
@@ -263,6 +263,7 @@ Se você abrir o pull request com a seção de imagens vazia e deixar a confirma
 1. Mostre o conjunto e peça o sim antes de abrir o pull request.
 2. Depois do sim, suba as imagens pelo caminho que gasta menos: API, depois conector, depois o navegador logado. Não anuncie isso como pendência.
 3. Se nenhum caminho funcionou, deixe em rascunho e diga na mesma resposta o que impediu, como o login que falta no navegador.
+4. Com as imagens na descrição, o PR está pronto para pedir revisão: diga isso na primeira frase. Não o devolva ao rascunho nem pergunte se deve voltar por um bloqueio só de merge, como um congelamento, e confira o estado com `gh pr view --json isDraft` antes de afirmar qual é.
 
 ### Captura com a tela coberta
 
@@ -271,14 +272,6 @@ Se você guardar a captura com o aviso de cookies, um cartão de promoção ou u
 1. Olhe a imagem inteira antes de guardar.
 2. Feche o elemento pelo botão, procurando pelo seletor, que pode nascer só depois da rolagem, e confira que saiu.
 3. Refaça as duas capturas. A legenda não conserta uma tela coberta.
-
-### Imagem encostada no texto
-
-Se você pôr a imagem logo abaixo do título e logo acima da legenda, sem linha em branco, a descrição fica confusa e não mostra o que cada captura prova.
-
-1. Dê um título a cada captura, agrupado por superfície.
-2. Separe título, imagem e legenda em itálico com uma linha em branco.
-3. Não use `figure` nem `figcaption` no GitHub: ele remove as tags e a legenda vira texto colado à imagem.
 
 ## Exemplos de entrada e saída
 
