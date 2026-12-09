@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.141.0](https://github.com/jimmyandrade/harness/compare/v1.140.5...v1.141.0) (2026-12-09)
+
+
+### Features
+
+* **mesclar-pull-request:** send the deploy run link to whoever waits to test ([#1970](https://github.com/jimmyandrade/harness/issues/1970)) ([eef7e99](https://github.com/jimmyandrade/harness/commit/eef7e99967609d8c5a9003aeed11b24a5cc12ac2))
+
+
+### Bug Fixes
+
+* **levantar-contexto-do-pull-request:** always check whether the review threads are resolved ([#1972](https://github.com/jimmyandrade/harness/issues/1972)) ([ec42158](https://github.com/jimmyandrade/harness/commit/ec4215867d02fd2aa68056a11f5702643d574f33))
+* **responder-a-pessoa:** send the run link when waiting on a deploy or CI ([#1968](https://github.com/jimmyandrade/harness/issues/1968)) ([9a60438](https://github.com/jimmyandrade/harness/commit/9a6043817177d954089dac695f781ba58e5fee26))
+
 ## [1.140.5](https://github.com/jimmyandrade/harness/compare/v1.140.4...v1.140.5) (2026-12-08)
 
 
