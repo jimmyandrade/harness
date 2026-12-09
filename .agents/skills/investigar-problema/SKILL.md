@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.4.9"
+  version: "0.4.10"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -92,6 +92,7 @@ Sem resultado no repositório aberto, amplie sem perguntar: os outros repositór
 Diga o que cada busca devolveu e quais repositórios foram descartados, e abra o arquivo achado antes de afirmar que ele é o ponto do relato.
 O limite que fala do ambiente em que algo roda, como o sistema, a arquitetura ou a versão, tem fonte própria: os registros das execuções reais, como o job de integração contínua, o nome do executor e o log do build. Leia-os antes de listar o limite.
 Uma reprodução num exemplo mínimo prova o mecanismo, não o ambiente real. Diga o que ela cobre e rode no ambiente real o que estiver ao seu alcance.
+Numa documentação oficial, a busca só acha a página: abra a página inteira e responda pelo texto dela, não pelo resumo da busca.
 Quando o código que reporta o erro já manda campos específicos, como o ponto da falha, o módulo e o status, e o monitor agrupa por um campo genérico, a causa do ruído está na definição do monitor e da métrica que ele lê.
 Leia as duas antes de propor mudar o erro, porque a métrica gerada pode ter só algumas quebras.
 Quando não achar o autor de um erro, deixe-o como hipótese, com os indícios que você viu e o que o repositório não tem. Não proponha descartá-lo nem corrigi-lo antes de confirmar.
