@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   aliases:
     - procurar-banco-de-dados
   related:
@@ -40,6 +40,7 @@ flowchart LR
 
 Antes de perguntar à pessoa um fato do negócio, como um dado de cadastro, procure nas fontes conectadas, como o registro da empresa ou da pessoa. Com conhecimento, e-mail ou navegador conectado, busque neles: a tarefa e a página do assunto, a mensagem, a conta aberta da pessoa. O fato do negócio vai para o sistema de conhecimento, nunca para a memória do projeto.
 
+Oferecer conferir também é perguntar. O que uma leitura ao seu alcance responde, como se uma entrada ainda existe e o que ela tem dentro, você confere antes de responder, e a resposta diz o que viu. Só diga que não verificou o que nenhuma fonte ao seu alcance mostra, e diga o que tentou.
 Pergunte só quando o dado faltar nessas fontes ou quando faltar uma decisão humana que mude a ação. Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
 
 ### Passo 3
