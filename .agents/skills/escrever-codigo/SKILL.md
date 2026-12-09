@@ -3,7 +3,7 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -48,6 +48,10 @@ Toda escolha de convenção que o código pede, como o nome de uma constante, de
 Antes de escolher, procure a regra nas instruções do projeto, nas habilidades e nos guias do repositório, e leia a que achar.
 Sem regra escrita, copie um arquivo vizinho do mesmo tipo.
 Diga na resposta de onde veio cada escolha, como "UPPER_CASE, do guia de nomes do repositório" ou "copiado do vizinho".
+
+Quando a pessoa pergunta quem mexeu no código, ou quem escreveu um trecho, rode `git blame` nas linhas que a mudança lê ou altera, e não só `git log` nos arquivos.
+Rode o blame na versão da base, porque na cópia de trabalho as linhas já editadas aparecem como suas.
+Diga o autor, a data e o commit de cada linha, e diga também quem só passou pelo arquivo.
 
 ### Passo 2
 
@@ -104,6 +108,14 @@ Se você nomear uma constante ou um arquivo pelo que costuma usar, sem conferir 
 2. Sem regra escrita, copie um vizinho do mesmo tipo.
 3. Diga na resposta de onde veio a escolha.
 
+### Autoria pelo log do arquivo
+
+Se você responder quem mexeu no código só com o `git log` do arquivo, a lista traz quem passou por ele, e não quem escreveu a linha que a mudança altera.
+
+1. Rode `git blame` nas linhas que a mudança lê ou altera, na versão da base.
+2. Diga o autor, a data e o commit de cada linha.
+3. Se também listar quem passou pelo arquivo, separe as duas listas.
+
 ### Comentário que repete o código
 
 Se você comentar o que a linha já diz, o comentário envelhece e engana.
@@ -159,6 +171,10 @@ Troquei cada cor e cada espaço pelo token do projeto.
 O fundo do item fechado, `#1f1f21` no desenho, não tinha token, e o mais próximo era um cinza bem mais escuro.
 Parei e disse isso, com a variável do desenho e os três caminhos. A pessoa escolheu pedir o token novo e usar o mais próximo até ele chegar, e o pull request registrou a escolha e a pendência.
 
+### Quem mexeu nesses arquivos?
+
+Rodei o `git blame` na versão da base, nas linhas que a mudança troca. Cada linha saiu com autor, data e commit, e a resposta separou quem escreveu a linha de quem só passou pelo arquivo.
+
 ### Ajuste o formatador de moeda
 
 Mudei a função sem comentário novo. Um `eslint-disable-next-line` com o motivo ficou como comentário de linha, porque a regra não se aplica a esse caso.
@@ -185,6 +201,7 @@ Mudei a função sem comentário novo. Um `eslint-disable-next-line` com o motiv
 - O nome que você usa sempre parece o certo. Acertar por hábito não prova que o repositório tem essa regra, e a pessoa pergunta de onde veio.
 - Reutilizar a worktree aberta parece mais rápido. Com `Cópia de trabalho` em `workspace` ou `worktree`, a tarefa abre uma cópia nova e ela fica no fim.
 - O código pronto parece o fim do pedido de implementar. O fim é o link do pull request.
+- O `git log` do arquivo parece responder quem mexeu. Ele lista quem passou pelo arquivo, e só o `git blame` diz quem escreveu cada linha.
 
 ## Scripts disponíveis
 
