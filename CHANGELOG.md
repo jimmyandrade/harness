@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.141.1](https://github.com/jimmyandrade/harness/compare/v1.141.0...v1.141.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **procurar-antes-de-perguntar:** check what a read can answer instead of offering to check ([#1975](https://github.com/jimmyandrade/harness/issues/1975)) ([c102108](https://github.com/jimmyandrade/harness/commit/c102108c7fb39406092c9c0e0ba64b12fc2169ec))
+* **sincronizar-status-da-tarefa:** keep a task in review when its pull request goes back to draft ([#1973](https://github.com/jimmyandrade/harness/issues/1973)) ([6b55f2a](https://github.com/jimmyandrade/harness/commit/6b55f2a43e1492738a3473861c1600ccd3bfa62d))
+
 ## [1.141.0](https://github.com/jimmyandrade/harness/compare/v1.140.5...v1.141.0) (2026-12-09)
 
 
