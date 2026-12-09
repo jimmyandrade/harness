@@ -2,16 +2,16 @@
 name: relato-de-status-da-tarefa
 description: Formato do relato de status das tarefas, com o placar, uma tabela por bloco e a correção de um relato anterior errado.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
 
-Use este modelo para escrever o relato do panorama de tarefas, com ou sem status pedido. A habilidade `sincronizar-status-da-tarefa` lê este modelo no Passo 5, depois de montar os blocos.
+Use este modelo para escrever o relato de status de tarefas, venha ele de uma habilidade ou de outra rotina, com ou sem status pedido. A habilidade `sincronizar-status-da-tarefa` lê este modelo no Passo 5, depois de montar os blocos.
 
 ## Formato
 
-### Relato do que a habilidade fez
+### Relato do que foi feito
 
 - <status final>: <chave, link da tarefa e link do PR, montados do status que o retorno trouxe>
 - Não feitas: <o motivo e o status real>
