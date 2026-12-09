@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.142.0](https://github.com/jimmyandrade/harness/compare/v1.141.1...v1.142.0) (2026-12-09)
+
+
+### Features
+
+* keep the SKU as stored text, reject invalid SKUs and use the register's size names in the channels ([#1980](https://github.com/jimmyandrade/harness/issues/1980)) ([8379002](https://github.com/jimmyandrade/harness/commit/83790029c2bf05abd3c10bb6a39221881d3df560))
+
+
+### Bug Fixes
+
+* **investigar-problema:** open the whole documentation page instead of answering from the search summary ([#1978](https://github.com/jimmyandrade/harness/issues/1978)) ([e42ac55](https://github.com/jimmyandrade/harness/commit/e42ac55a87199e1867069092a7b54c9c38699f03))
+* **lancar-despesa-da-empresa:** search the person's email for the receipt before asking what a payment bought ([#1971](https://github.com/jimmyandrade/harness/issues/1971)) ([6201937](https://github.com/jimmyandrade/harness/commit/6201937373b147fcdf680a1df408e06920e46a80))
+* **registrar-evidencia-visual:** a pull request with the images is ready for review, not back to draft ([#1976](https://github.com/jimmyandrade/harness/issues/1976)) ([683a9e0](https://github.com/jimmyandrade/harness/commit/683a9e060cd637684bf12e49d0bfe2688da8a59c))
+
 ## [1.141.1](https://github.com/jimmyandrade/harness/compare/v1.141.0...v1.141.1) (2026-12-09)
 
 
