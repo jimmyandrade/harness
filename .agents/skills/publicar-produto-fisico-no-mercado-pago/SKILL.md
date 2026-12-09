@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.9.1"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -47,7 +47,7 @@ O formato é sempre o cadastro com variações, mesmo para um produto de uma var
 
 O nome do produto é o do registro, sem o tamanho. O tamanho entra como o atributo da variação, e o catálogo compõe o título de cada variante com o nome e o valor, como "Colete Asa Curta 16-bit P". Cada variante do registro que tem unidade em estoque é uma variação, com o SKU, o preço e o custo dela. O estoque de cada variação e o caso da variante prevista seguem `sincronizar-estoque-dos-canais`. O cadastro aceita até 3 atributos entre tamanho, peso, cor, sabor, voltagem, material e personalizado.
 
-O valor do tamanho é o nome do tamanho no registro, sem tradução nem complemento: P, e não Pequeno. Variante do registro sem tamanho não vira variação: peça o tamanho. Valor de tamanho já cadastrado em outra grafia é divergência: mostre e mude só depois do sim.
+O valor do tamanho é o nome do tamanho no registro, sem tradução, por extenso nem complemento. Variante do registro sem tamanho não vira variação: peça o tamanho. Valor de tamanho já cadastrado em outra grafia é divergência: mostre e mude só depois do sim.
 
 Cadastro por planilha e por XML também existem e não foram exploradas.
 
@@ -163,7 +163,7 @@ Se você mudar o preço com o corpo que leu, ou a descrição pela tela da famí
 
 ### Tamanho traduzido no catálogo
 
-Se você cadastrar o valor do tamanho como Pequeno ou G (Grande), o catálogo compõe o título da variante com um tamanho que o registro não tem.
+Se você cadastrar o valor do tamanho traduzido ou por extenso, o catálogo compõe o título da variante com um tamanho que o registro não tem.
 
 1. Use o nome do tamanho do registro como o valor do atributo.
 2. Valor já cadastrado em outra grafia: mostre a divergência e mude só com o sim.

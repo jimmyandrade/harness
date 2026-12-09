@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   aliases:
     - definir-produto-na-loja
   related:
@@ -55,7 +55,7 @@ Cada endereço anterior continua valendo. Quando o slug troca de novo, aponte di
 
 Cada eixo de variação, como o tamanho, é uma opção do produto. Preço e SKU de cada variante seguem o registro.
 
-O valor do tamanho na loja é o nome do tamanho no registro, sem tradução nem complemento: P, e não Pequeno; G, e não G (Grande); o tamanho único leva o nome que o registro dá a ele. Variante do registro sem tamanho não se publica: peça o tamanho e diga qual variante falta.
+O valor do tamanho na loja é o nome do tamanho no registro, sem tradução, por extenso nem complemento. O tamanho único leva o nome que o registro dá a ele. Variante do registro sem tamanho não se publica: peça o tamanho e diga qual variante falta.
 
 Valor de tamanho em outra grafia na loja é divergência: mostre cada valor e o que o registro diz, e renomeie só depois do sim, porque o valor renomeado vale para todas as variantes que o usam. Tamanho que o registro tem e a opção da loja ainda não tem, como um tamanho fora da grade comum, entra como valor novo da opção, com o nome do registro.
 
@@ -131,7 +131,7 @@ Se você publicar ou corrigir o produto e deixar uma variante sem SKU, a loja e 
 
 ### Tamanho traduzido na loja
 
-Se você publicar com Pequeno ou G (Grande) onde o registro diz P e G, o mesmo tamanho aparece com grafias diferentes entre os canais, e ninguém sabe se P e Pequeno são a mesma variante.
+Se você publicar o tamanho traduzido ou por extenso, o mesmo tamanho aparece com grafias diferentes entre os canais, e ninguém sabe se as duas grafias são a mesma variante.
 
 1. Use o nome do tamanho do registro, sem tradução.
 2. Valor já publicado em outra grafia: mostre a divergência e renomeie só com o sim.
@@ -202,6 +202,10 @@ Conferi o Passo 7: o produto não tinha foto aprovada nem descrição aprovada. 
 
 Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei com o redirecionamento do antigo e confirmei o endereço novo. O título curto da loja ficou como divergência para a pessoa decidir.
 
+### o registro diz P e G, e a loja tem Pequeno e G (Grande)
+
+Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as variantes que usam cada um, e propus renomear. Esperei o sim, porque o valor renomeado vale para todas as variantes que o usam. Depois de renomear, reli as variantes e disse o que mudou.
+
 ## Casos-limite
 
 - O registro não tem slug: derive do nome completo e mostre antes de gravar.
@@ -213,7 +217,7 @@ Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei com o r
 - O nome da loja não bate com o título do registro: procure nas Variações de nome e pelo SKU antes de dizer que o produto não existe.
 - A variante da loja não tem SKU: grave o do registro, e sem SKU válido no registro pergunte.
 - O SKU da loja difere do SKU do registro: mostre os dois, com o produto e a variante, e não grave em nenhum lado. Procure antes pelas variações de nome, porque o produto pode ter sido renomeado.
-- A loja usa Pequeno, G (Grande) ou Tamanho único: mostre a divergência com o nome do tamanho do registro e renomeie só com o sim.
+- A loja usa outra grafia do tamanho, traduzida ou por extenso: mostre a divergência com o nome do tamanho do registro e renomeie só com o sim.
 
 ## Pegadinhas
 

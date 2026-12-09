@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -65,7 +65,7 @@ SKU válido tem só letras maiúsculas ASCII, números e hífen, sem segmento va
 
 SKU gravado que difere do que o canal tem não se sobrescreve em nenhum dos lados: mostre os dois, com o produto, a variante e o canal. Antes de chamar de erro, procure pelo nome e pelas variações de nome: o canal pode guardar o nome antigo de um produto renomeado. Produtos de nomes parecidos continuam sendo produtos diferentes, mesmo com o mesmo SKU: o mesmo SKU em dois produtos é um conflito a corrigir no registro, e não motivo para juntá-los.
 
-O tamanho da variante no canal usa o nome do tamanho do registro, sem tradução: o registro diz P, e o canal não diz Pequeno. Grafia diferente entra no plano como divergência de tamanho. Trocar o nome do tamanho no canal segue as habilidades de publicação.
+O tamanho da variante no canal usa o nome do tamanho do registro, sem tradução, por extenso ou abreviado de outro jeito. Grafia diferente entra no plano como divergência de tamanho. Trocar o nome do tamanho no canal segue as habilidades de publicação.
 
 Leia a quantidade de cada canal antes de gravar e monte o plano: variante, SKU, quantidade do banco, quantidade de cada canal e a diferença. Mostre o plano e espere o sim, porque a gravação é em lote e sobrescreve o número do canal.
 
@@ -180,7 +180,7 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - A unidade não tem variante: fica fora da contagem, e a resposta diz quantas são.
 - A variante não tem SKU no canal: procure por nome e variações de nome e diga que falta o SKU.
 - O SKU do registro difere do SKU do canal: mostre os dois e não grave em nenhum lado.
-- O canal escreve o tamanho de outro jeito que o registro, como Pequeno no lugar de P: é divergência de tamanho, que entra no plano sem bloquear a quantidade.
+- O canal escreve o tamanho de outro jeito que o registro, traduzido ou por extenso: é divergência de tamanho, que entra no plano sem bloquear a quantidade.
 - A variante não está no canal: não crie aqui, aponte a skill de publicação.
 - A loja tem mais de um local e o parâmetro está vazio: pergunte qual recebe a quantidade.
 - O pedido é de insumo, como tecido ou aviamento: use `gerenciar-estoque`.
