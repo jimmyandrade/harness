@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.9.0"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
@@ -46,6 +46,8 @@ O catálogo guarda cópia da foto. Foto trocada na fonte depois não chega ao ca
 O formato é sempre o cadastro com variações, mesmo para um produto de uma variante só, para que uma variação nova entre depois sem refazer o produto. O produto único nunca se usa: ele não vira produto com variações, e o catálogo recusa um SKU repetido, então refazer pede excluir o produto único antes, com o sim da pessoa.
 
 O nome do produto é o do registro, sem o tamanho. O tamanho entra como o atributo da variação, e o catálogo compõe o título de cada variante com o nome e o valor, como "Colete Asa Curta 16-bit P". Cada variante do registro que tem unidade em estoque é uma variação, com o SKU, o preço e o custo dela. O estoque de cada variação e o caso da variante prevista seguem `sincronizar-estoque-dos-canais`. O cadastro aceita até 3 atributos entre tamanho, peso, cor, sabor, voltagem, material e personalizado.
+
+O valor do tamanho é o nome do tamanho no registro, sem tradução nem complemento: P, e não Pequeno. Variante do registro sem tamanho não vira variação: peça o tamanho. Valor de tamanho já cadastrado em outra grafia é divergência: mostre e mude só depois do sim.
 
 Cadastro por planilha e por XML também existem e não foram exploradas.
 
@@ -90,7 +92,7 @@ O cadastro com variações manteve as quebras de parágrafo da descrição. Rele
 
 Antes de criar, liste o catálogo e procure o SKU do produto. Achou: é atualização, mostre a diferença campo a campo e grave só o que a pessoa pediu. Não achou: crie, com variações. O catálogo recusa um SKU repetido, e nunca se cria um segundo produto com o mesmo SKU.
 
-O SKU do registro só vale quando é de uma variante só: o mesmo SKU em variantes de produtos diferentes, como dois produtos com o mesmo código, o catálogo recusa ou mistura. Nesse caso grave a variação sem SKU e diga qual é o conflito, para a pessoa corrigir no registro.
+O SKU do registro só vale quando é de uma variante só: o mesmo SKU em variantes de produtos diferentes, como dois produtos com o mesmo código, o catálogo recusa ou mistura. Nesse caso grave a variação sem SKU e diga qual é o conflito, para a pessoa corrigir no registro. O mesmo vale para o SKU incompleto, que começa ou termina em hífen, e para o que tem acento ou espaço. O SKU vem do texto gravado na variante do registro, nunca da fórmula que o sugere. O catálogo que já tem um SKU diferente do registro não é sobrescrito em silêncio: mostre os dois, depois de procurar pelas variações de nome.
 
 O preço do catálogo é o preço de etiqueta, o cheio a prazo, e nunca o preço à vista que a equipe dá na hora. Quando o registro, a loja virtual e o que a pessoa disse divergem, pergunte qual vale antes de gravar. Mudança de preço segue `registrar-preco-de-produto-fisico`.
 
@@ -159,6 +161,14 @@ Se você mudar o preço com o corpo que leu, ou a descrição pela tela da famí
 1. Envie o SKU junto, ou grave pela tela.
 2. Releia o SKU depois de gravar.
 
+### Tamanho traduzido no catálogo
+
+Se você cadastrar o valor do tamanho como Pequeno ou G (Grande), o catálogo compõe o título da variante com um tamanho que o registro não tem.
+
+1. Use o nome do tamanho do registro como o valor do atributo.
+2. Valor já cadastrado em outra grafia: mostre a divergência e mude só com o sim.
+3. Variante sem tamanho no registro não entra: peça o tamanho.
+
 ### Preço escolhido em silêncio
 
 Se você grava o primeiro preço que achou, a maquininha cobra um valor que a pessoa não decidiu.
@@ -189,6 +199,8 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 - Um produto único já existe com o SKU: exclua-o antes, com o sim da pessoa, porque o catálogo recusa o SKU repetido.
 - A variante está prevista no registro e não foi produzida: não entra no catálogo, a menos que a pessoa peça. A quantidade segue `sincronizar-estoque-dos-canais`.
 - O mesmo SKU aparece em produtos diferentes do registro: grave sem SKU e diga o conflito.
+- O SKU do registro é incompleto, como "-G", ou tem acento ou espaço: grave sem SKU e diga qual dado falta no registro.
+- O SKU do catálogo difere do registro: mostre os dois e não grave em nenhum lado.
 - O produto ainda não está no catálogo quando o preço muda: diga e pergunte se o lança, com o preço de etiqueta.
 
 ## Pegadinhas

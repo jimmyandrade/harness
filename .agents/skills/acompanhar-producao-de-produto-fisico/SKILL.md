@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.6.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -82,6 +82,8 @@ flowchart LR
 Ache o produto pelo nome e pelas `Variações de nome`. Antes de criar uma linha, busque com `identificar-duplicata`. Não crie o produto aqui. Se ele não existir, diga e pergunte.
 
 Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não estimativa de tarefa. Se vier mais de um, confirme todos. Se faltar algum, pergunte antes de gravar. Molde, molde-base e medida final também pedem cada tamanho.
+
+Toda variação tem tamanho, escolhido entre os tamanhos que o projeto cadastrou. Variação sem tamanho, como a que o título mostra só o nome do produto, fica sem SKU válido e fora do estoque e dos canais: pergunte o tamanho dela e grave-o na variação, sem deduzi-lo pelo título, pelo SKU nem pelas variações de nome. Tamanho que o projeto não cadastrou, como um tamanho maior que a grade, é cadastrado antes, com o sim da pessoa.
 
 Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
 
@@ -175,6 +177,14 @@ Se você gravar a unidade sem o tamanho, ela não cai em nenhuma linha e o SKU p
 1. Pergunte cada tamanho, como XGG.
 2. Grave só depois da resposta.
 
+### Variação sem tamanho
+
+Se você deixar uma variação sem tamanho, o SKU dela sai sem o sufixo, a unidade não cai em nenhuma linha de tamanho e os canais não a encontram.
+
+1. Pergunte o tamanho, sem deduzi-lo pelo título ou pelo SKU.
+2. Grave-o na variação e releia.
+3. Tamanho fora dos cadastrados: peça o sim para cadastrá-lo antes.
+
 ### Numeração sem conferir a variação
 
 Se você numerar as unidades novas pelas linhas do `Banco de unidades` sem olhar a quantidade cortada e a produzida da variação, uma peça que nunca foi cadastrada fica de fora e o número do QR sai errado.
@@ -223,6 +233,8 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
 - Vários tamanhos no mesmo pedido: uma linha por tamanho.
+- Uma variação já cadastrada não tem tamanho: pergunte o tamanho e grave na variação.
+- O tamanho pedido não está entre os cadastrados do projeto: cadastre-o com o sim da pessoa antes de ligar a variação.
 - A etiqueta de uma unidade está errada e foi trocada: o comentário datado guarda o antes e o depois, e o tipo só sai com o sim da pessoa.
 - A etiqueta traz o tamanho de outra variante: não marque o tipo como costurado e siga a troca de etiqueta errada.
 - A etiqueta é citada sem a unidade, como "etiquetei as blusas": pergunte quais unidades e quais tipos.

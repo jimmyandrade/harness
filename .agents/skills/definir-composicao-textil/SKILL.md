@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.6.0"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -60,7 +60,9 @@ flowchart LR
 
 ### Passo 2
 
-Cada produto tem uma linha só na `Parte canônica`, porque as fórmulas do produto leem a primeira que acham. Com `Parte canônica` vazia, pergunte qual é antes de gravar. Na dupla face, a face que fica para fora no uso principal é a canônica e a outra vai no verso. Pergunte qual é antes de gravar e avise que o prefixo do SKU pode mudar.
+Cada produto tem uma linha só na `Parte canônica`, porque as fórmulas do produto leem a primeira que acham. Com `Parte canônica` vazia, pergunte qual é antes de gravar. Na dupla face, a face que fica para fora no uso principal é a canônica e a outra vai no verso. Pergunte qual é antes de gravar e avise que a sugestão de SKU pode mudar. O SKU já gravado na variante e publicado nos canais não muda por causa da composição.
+
+Produto sem linha na `Parte canônica`, ou com tecido ainda coringa, deixa a sugestão de SKU de todas as variantes dele incompleta, sem o prefixo da fibra. Diga quais produtos estão assim: sem a composição cadastrada, as variantes deles não têm SKU válido para os canais.
 
 A linha aponta para o tecido real em `definir-tecido`. Um tecido genérico, como "100% CO", é coringa: use só quando a pessoa não souber o tecido, e diga que ficou genérico. Um tecido que falta é cadastrado por `definir-tecido` antes da linha.
 
@@ -97,6 +99,14 @@ Se você gravar as duas faces de um produto dupla face na `Parte canônica`, a c
 
 1. Pergunte qual face fica para fora.
 2. A outra vai no verso.
+
+### Composição que falta deixa o SKU sem prefixo
+
+Se você cadastrar o produto e deixar a composição para depois, a sugestão de SKU das variantes sai sem a fibra, começando em hífen, e os canais não conseguem achar a variante.
+
+1. Cadastre a linha da `Parte canônica` assim que o tecido da frente for conhecido.
+2. Sem o tecido, diga que as variantes ficam sem SKU válido.
+3. Não preencha o prefixo à mão para contornar.
 
 ### Produto renomeado com linhas antigas
 
@@ -145,6 +155,7 @@ frente em um tecido de 100% CO, uma linha de recorte em uma malha e outra em out
 
 - "Composição" tem três sentidos perto um do outro. Os materiais do produto são as partes, cada uma num material. A composição de fibras é o que cada tecido é feito. A composição têxtil é o texto da etiqueta, montado a partir dos dois.
 - As fórmulas do produto pegam a primeira linha da `Parte canônica`. Duas linhas ali dão um SKU que depende da ordem.
+- A composição parece só um texto de etiqueta. Ela alimenta o prefixo da sugestão de SKU, e uma variante de produto sem composição fica sem SKU válido.
 - O banco pode exigir uma linha na `Parte canônica`. Uma frente toda em recortes leva um tecido na canônica e os outros nos recortes.
 - Elastano aparece como PUE nas linhas de fibra.
 - Duas malhas parecidas do mesmo fornecedor podem ter os nomes trocados pela pessoa. A ficha técnica decide.

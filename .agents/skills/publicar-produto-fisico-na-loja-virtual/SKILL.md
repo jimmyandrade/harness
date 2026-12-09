@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   aliases:
     - definir-produto-na-loja
   related:
@@ -55,7 +55,13 @@ Cada endereço anterior continua valendo. Quando o slug troca de novo, aponte di
 
 Cada eixo de variação, como o tamanho, é uma opção do produto. Preço e SKU de cada variante seguem o registro.
 
-Toda variante leva SKU, vindo da variante do registro, em cada lançamento e em cada correção. Variante sem SKU na loja é pendência: corrija na hora e diga o que gravou. Preço novo ou mudança de preço seguem `registrar-preco-de-produto-fisico`.
+O valor do tamanho na loja é o nome do tamanho no registro, sem tradução nem complemento: P, e não Pequeno; G, e não G (Grande); o tamanho único leva o nome que o registro dá a ele. Variante do registro sem tamanho não se publica: peça o tamanho e diga qual variante falta.
+
+Valor de tamanho em outra grafia na loja é divergência: mostre cada valor e o que o registro diz, e renomeie só depois do sim, porque o valor renomeado vale para todas as variantes que o usam. Tamanho que o registro tem e a opção da loja ainda não tem, como um tamanho fora da grade comum, entra como valor novo da opção, com o nome do registro.
+
+Toda variante leva SKU, o texto gravado na variante do registro, em cada lançamento e em cada correção. Variante sem SKU na loja é pendência: corrija na hora e diga o que gravou. SKU incompleto, com acento ou espaço, ou igual ao de uma variante de outro produto não é SKU: trate como sem SKU, não grave e diga o que falta no registro. SKU da loja que difere do registro não se sobrescreve em silêncio: mostre os dois. O SKU de uma variante já publicada não muda por mudança de nome, de coleção ou de composição do produto.
+
+Preço novo ou mudança de preço seguem `registrar-preco-de-produto-fisico`.
 
 ### Passo 5
 
@@ -123,6 +129,22 @@ Se você publicar ou corrigir o produto e deixar uma variante sem SKU, a loja e 
 1. Leia o SKU da variante no registro e grave na variante da loja.
 2. Releia a variante e diga o que gravou.
 
+### Tamanho traduzido na loja
+
+Se você publicar com Pequeno ou G (Grande) onde o registro diz P e G, o mesmo tamanho aparece com grafias diferentes entre os canais, e ninguém sabe se P e Pequeno são a mesma variante.
+
+1. Use o nome do tamanho do registro, sem tradução.
+2. Valor já publicado em outra grafia: mostre a divergência e renomeie só com o sim.
+3. Variante sem tamanho no registro não se publica: peça o tamanho.
+
+### SKU inválido gravado na loja
+
+Se você gravar na loja um SKU que começa em hífen, tem acento ou repete o de outro produto, a variante se liga ao registro errado ou a nenhum.
+
+1. Trate o SKU inválido como sem SKU e diga o que falta no registro, como a composição.
+2. Não grave a sugestão de SKU do registro como se fosse o SKU.
+3. SKU diferente já na loja: mostre os dois, sem sobrescrever.
+
 ### Produto marcado sem estar pronto
 
 Se você disser que o produto pode ser marcado no post sem conferir o Passo 7, a marcação falha na hora da publicação.
@@ -189,11 +211,14 @@ Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei com o r
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe o atributo na descrição e diga qual ficou fora.
 - O nome da loja não bate com o título do registro: procure nas Variações de nome e pelo SKU antes de dizer que o produto não existe.
-- A variante da loja não tem SKU: grave o do registro, e sem SKU no registro pergunte.
+- A variante da loja não tem SKU: grave o do registro, e sem SKU válido no registro pergunte.
+- O SKU da loja difere do SKU do registro: mostre os dois, com o produto e a variante, e não grave em nenhum lado. Procure antes pelas variações de nome, porque o produto pode ter sido renomeado.
+- A loja usa Pequeno, G (Grande) ou Tamanho único: mostre a divergência com o nome do tamanho do registro e renomeie só com o sim.
 
 ## Pegadinhas
 
 - A loja aceita variante sem SKU e não acusa erro. O SKU é o que liga a variante ao registro.
+- A loja aceita qualquer texto como valor de tamanho. Um valor traduzido ou com complemento cria um tamanho que o registro não tem.
 - Um produto pode estar na loja sem estar à venda: o status não ativo o esconde, e a marcação em post exige o produto ativo e publicado no canal.
 - O canal do Instagram é gerenciado por aplicativo: a publicação por API não acusa erro, mas também não o publica.
 - O nome do canal de venda pelo campo antigo de nome está obsoleto: leia o título do catálogo.
