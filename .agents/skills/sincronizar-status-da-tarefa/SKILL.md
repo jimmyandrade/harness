@@ -4,7 +4,9 @@ description: Sincroniza o status de tarefas, cards ou issues com o estado do pul
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.11.4"
+  models:
+    - relato-de-status-da-tarefa
   related:
     - criar-commit
     - criar-pull-request
@@ -79,10 +81,14 @@ flowchart LR
   A{Estado do PR} -->|mesclado| B[Status do PR mesclado]
   A -->|aberto e pronto| C[Status do PR aberto e pronto]
   A -->|etiqueta de bloqueio| G[Status do PR bloqueado]
-  A -->|rascunho| D[Status do PR em rascunho]
+  A -->|rascunho| D[Status do PR em rascunho, se a tarefa ainda não chegou à revisão]
   A -->|fechado sem mesclar| E[Não muda e vai para decidir]
   A -->|sem PR| F[Não muda]
 ```
+
+A tarefa que já está no `Status do PR aberto e pronto` fica nele quando o PR volta ao rascunho ou quando alguém pede alteração, e não retorna ao `Status do PR em rascunho`.
+No lugar de mudar o status, grave na tarefa um comentário dizendo que há ajuste pedido ou em andamento, com o link do PR, para mostrar que a tarefa está viva e explicar a demora a quem medir o tempo dela.
+Esse comentário entra no plano, e a regra de editar o comentário que já existe sobre o assunto vale para ele.
 
 Não mude o status da tarefa quando o PR cita outra chave, quando o PR foi fechado sem mesclar ou quando o destino depende de julgamento, como tarefa-mãe com filhas, atualização de versão ou PR ligado só pelo assunto sem confirmação.
 Liste essas tarefas com o motivo, para a pessoa decidir.
@@ -119,7 +125,7 @@ Chamada negada ou com erro para a execução daquela tarefa. Anote "não feito" 
 
 Antes de relatar, releia o status das tarefas que tiveram negação ou erro. Conte a lista final, uma tarefa por vez. A soma das partes bate com o total.
 
-Relate em blocos: um por status final, com a chave, o link da tarefa e o link do PR, montados do status que o retorno trouxe. Depois, as "não feitas", com o motivo e o status real. Depois, as "não mexi", com o motivo. Diga as ligações feitas só pelo assunto.
+Relate em blocos, como o modelo `relato-de-status-da-tarefa` manda, e diga as ligações feitas só pelo assunto.
 Panorama sem status pedido usa os blocos: aberta com PR aberto, aberta com PR mesclado, aberta sem PR e fechada.
 Panorama por status usa só os três blocos abaixo.
 No panorama por status, leia de cada PR o estado, o rascunho, a decisão de revisão, as revisões pedidas, os checks e os conflitos, e some uma linha por tarefa a um destes três blocos, pela primeira pergunta que bater.
@@ -140,11 +146,9 @@ flowchart LR
 `Esperando revisão de outras pessoas` leva o PR pronto que aguarda quem revisa, com os nomes pedidos.
 `Eu faço` leva o que a habilidade faz depois do sim: gravar a ligação e corrigir o status.
 O status que não bate vira correção sugerida, com o status lido, o status que o PR indica e o motivo. Por exemplo, tarefa concluída com PR ainda aberto, ou em revisão com PR mesclado.
+Tarefa em revisão com o PR em rascunho ou com alteração pedida não é divergência.
 Nenhuma correção se aplica sem a confirmação da pessoa. Com o sim, siga os Passos 3 e 4.
-O relato, nos dois panoramas, abre com um placar, uma linha por bloco com a contagem, e segue com uma tabela por bloco.
-A tabela tem o link da tarefa, o título curto, o link do PR e uma última coluna: as etiquetas nos blocos do panorama sem status, uma frase com o motivo nos três do panorama por status.
-Número sem título não se reconhece: nunca liste só os números.
-Se um relato anterior desta conversa trouxe estado ou número errado, a primeira frase corrige: o que foi dito e o que é o certo.
+O relato dos dois panoramas segue o modelo de saída `relato-de-status-da-tarefa`.
 
 ### Passo 6
 
@@ -261,7 +265,7 @@ A pessoa pede o que está em revisão. Quatro tarefas: ABC-1 tem o PR aprovado e
 - A negação pode ter vindo de uma transição do meio. O status real fica antes do que parece, então releia antes de repetir.
 - O resultado de uma busca grande pode vir em arquivo, às vezes como lista direta sem objeto em volta. Confira o formato antes de filtrar.
 - Uma transição devolve a tarefa inteira. O status novo está no campo de status desse retorno.
-- A tarefa fica em "em andamento" quando o PR está em rascunho, mesmo que ele esteja aberto.
+- A tarefa fica em "em andamento" quando o PR está em rascunho e ela ainda não chegou à revisão. Se já está em revisão, continua nela, com um comentário sobre o ajuste.
 - A habilidade parece servir só quando a pessoa pede a varredura. Ela também roda depois de um commit ou de uma mudança no estado do pull request.
 - O lugar das tarefas parece fixo. Ele muda de um negócio para outro e fica em `Consulta das tarefas`.
 - A busca pela chave parece achar o pull request feito sem citar a tarefa. Parta desse pull request e compare o assunto com as tarefas abertas.
