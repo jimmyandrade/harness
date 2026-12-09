@@ -1065,6 +1065,7 @@ flowchart LR
   lancar_despesa_da_empresa --> identificar_pagamento
   lancar_despesa_da_empresa --> lancar_despesa_pessoal
   lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
+  lancar_despesa_da_empresa --> procurar_email
   lancar_despesa_da_empresa --> reconhecer_imagem
   lancar_despesa_da_empresa --> registrar_aporte_ou_retirada
   lancar_despesa_pessoal --> anexar_arquivo_no_notion

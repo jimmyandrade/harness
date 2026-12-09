@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.4"
+  version: "0.16.5"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -24,6 +24,7 @@ metadata:
     - identificar-pagamento
     - lancar-despesa-pessoal
     - ler-pagamentos-da-plataforma
+    - procurar-email
     - reconhecer-imagem
     - registrar-aporte-ou-retirada
 ---
@@ -128,7 +129,9 @@ Antes de qualquer gravação, confira e marque este checklist com o que a evidê
 - [ ] Nomes de pessoa ou empresa usados no lançamento conferidos no cadastro.
 - [ ] Busca de duplicata concluída antes de criar.
 
-O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Dizer apenas “despesa pessoal” ou “despesa da empresa” só confirma a natureza. Consulte o contexto e os registros relacionados; reúna as perguntas que faltam, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
+O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Dizer apenas “despesa pessoal” ou “despesa da empresa” só confirma a natureza.
+
+Antes de perguntar, procure o produto e a finalidade no contexto, nos registros relacionados e no e-mail da pessoa, por `procurar-email`: a recebedora costuma mandar recibo, fatura ou nota, e o cadastro dela guarda o e-mail de origem. Reúna as perguntas que a busca não respondeu, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
 
 Quem pagou é quem arcou com o dinheiro, não o titular da conta. Um débito da empresa pode sair do dinheiro de outra pessoa que só passou pela conta, como a venda dela numa maquininha da empresa. Quando essa pessoa aceitou arcar com o débito, grave-a como pessoa pagadora e conte nas observações de onde veio o dinheiro. Sem esse aceite, pergunte: o valor é uma dívida com ela.
 
@@ -204,8 +207,9 @@ Se você registrar o nome do comando de voz sem conferir o cadastro, a despesa p
 Se você gravar só com recebedor, valor e data, a despesa entra sem saber o que foi comprado nem como categorizá-la.
 
 1. Confira o checklist antes de gravar, inclusive ao complementar um registro.
-2. Pergunte o produto ou serviço, a finalidade e os dados de classificação ainda ausentes.
-3. Espere a resposta e atualize o mesmo lançamento, preservando o comprovante e sem duplicar.
+2. Procure o produto ou serviço e a finalidade no e-mail da pessoa, por `procurar-email`, e nos registros relacionados.
+3. Pergunte só o que a busca não respondeu, como a finalidade e os dados de classificação ainda ausentes.
+4. Espere a resposta e atualize o mesmo lançamento, preservando o comprovante e sem duplicar.
 
 ### Discrepância tratada como erro de digitação
 
@@ -269,7 +273,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - A lista de despesas e investimentos não está no workspace conectado: pare. Não use a lista de outro workspace.
 - O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`. Não crie o ativo aqui.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
-- Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: pergunte e aguarde antes de gravar.
+- Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
 - Venda ou frase mista: `definir-lancamento-financeiro`. Não grave a venda aqui.
 - A pessoa informa um valor diferente do que a evidência mostra: grave o da evidência e aponte a diferença. Não troque pelo valor informado.
 
@@ -278,6 +282,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - Rastrear o lançamento parece criar o ativo. O lançamento fica aqui. A página do bem fica em `definir-ativo-imobilizado`.
 - Venda recebida na hora parece este gasto. A frase mista começa em `definir-lancamento-financeiro`.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
+- Perguntar o produto parece o próximo passo depois do print de um Pix. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
 - Nota fiscal e print de cartão podem ser o mesmo gasto. Dois arquivos não são duas despesas.
 - Uma tela pode dizer "Crédito" como modalidade do cartão, não como entrada de receita.
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
