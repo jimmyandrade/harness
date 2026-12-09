@@ -3,7 +3,7 @@ name: levantar-contexto-do-pull-request
 description: Levanta o contexto de um pull request antes de revisar, responder ou ajustar. Cobre o estado, as convenções do repositório, os comentários já feitos, o card e as conversas ligados, o propósito e o trabalho parecido. Usada em PR de outra pessoa e no seu. Não serve para revisar o diff nem publicar texto.
 metadata:
   author: jimmyandrade
-  version: "0.10.2"
+  version: "0.11.0"
   related:
     - criar-pull-request
     - definir-registro-de-reuniao
@@ -76,6 +76,7 @@ Liste a pasta `.github` antes de concluir que o repositório não tem convençõ
 ### Passo 3
 
 Leia tudo o que já foi dito no PR, de qualquer pessoa e de qualquer bot, inclusive o seu: as threads de revisão com o estado de cada uma (resolvida, desatualizada), as respostas, o corpo de cada revisão e os comentários gerais. Para cada ponto, diga quem falou por último, se o autor respondeu e se ainda está aberto.
+Confira sempre se cada thread de revisão está resolvida, também no PR já mesclado, e diga quantas seguem abertas e onde. Sem essa leitura, não diga que o PR está sem pendência.
 
 Abra cada comentário de outra pessoa, inclusive a resposta dentro de uma thread, e leia quem disse o quê. Contar os comentários sem abrir não basta.
 O que já foi dito não se repete. Se alguém levantou o mesmo ponto e ele está aberto, quem chamou responde na thread dele.
