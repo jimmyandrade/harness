@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.5"
+  version: "0.16.6"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -73,6 +73,8 @@ Uma leitura bem-sucedida prova a leitura desse recurso, não a escrita. Com a fo
 
 Quando a pessoa disser que o gasto saiu de uma conta de pagamento, como o Mercado Pago, ou de uma plataforma que cobra, como o Airbnb, ou faltar valor, data, hora, recebedor ou comprovante, leia o extrato ou a página de pagamentos antes de perguntar e de deixar a data vazia: abra o detalhe e baixe o comprovante como `conciliar-recebimento` faz com a venda. Lançar do extrato ou pagar pela conta já autoriza baixar o comprovante, sem pedir sim.
 
+Um pagamento que pode ter quitado mais de uma cobrança da mesma recebedora se concilia lendo os e-mails dela do período, por `procurar-email`, numa linha do tempo de data, fatura e valor. O e-mail não diz qual cobrança cada pagamento quitou: confira na página de transações da plataforma. Sem isso, a ligação é dedução.
+
 A sessão de navegador da pessoa vale como acesso. Só deixe o pagamento pendente depois de abrir a página e não achar a cobrança, e diga isso.
 
 Pagamento de plataforma, como o Airbnb: leia a lista e o recibo de cada pagamento por `ler-pagamentos-da-plataforma`.
@@ -131,7 +133,7 @@ Antes de qualquer gravação, confira e marque este checklist com o que a evidê
 
 O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Dizer apenas “despesa pessoal” ou “despesa da empresa” só confirma a natureza.
 
-Antes de perguntar, procure o produto e a finalidade no contexto, nos registros relacionados e no e-mail da pessoa, por `procurar-email`: a recebedora costuma mandar recibo, fatura ou nota, e o cadastro dela guarda o e-mail de origem. Reúna as perguntas que a busca não respondeu, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
+Antes de perguntar, procure o produto e a finalidade no contexto, nos registros relacionados e no e-mail da pessoa, por `procurar-email`: a recebedora costuma mandar recibo, fatura ou nota. Reúna as perguntas que a busca não respondeu, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
 
 Quem pagou é quem arcou com o dinheiro, não o titular da conta. Um débito da empresa pode sair do dinheiro de outra pessoa que só passou pela conta, como a venda dela numa maquininha da empresa. Quando essa pessoa aceitou arcar com o débito, grave-a como pessoa pagadora e conte nas observações de onde veio o dinheiro. Sem esse aceite, pergunte: o valor é uma dívida com ela.
 
