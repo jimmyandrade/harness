@@ -1,10 +1,10 @@
 ---
 name: procurar-antes-de-perguntar
-description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma confirmação ou onde está algo, quando outra habilidade precisar de um banco, lista ou campo que o projeto não define, ou antes de fazer uma tarefa à mão, mesmo sem dizer procurar. NÃO use para ler ou gravar registros, achar um registro dentro de um banco nem criar o banco sem o sim.
+description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma confirmação ou onde está algo, quando outra habilidade precisar de um banco, lista ou campo que o projeto não define, antes de fazer uma tarefa à mão, ou antes de repetir num comentário uma lista da tarefa, mesmo sem dizer procurar. NÃO use para ler ou gravar registros, achar um registro dentro de um banco nem criar o banco sem o sim.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   aliases:
     - procurar-banco-de-dados
   related:
@@ -41,6 +41,11 @@ flowchart LR
 Antes de perguntar à pessoa um fato do negócio, como um dado de cadastro, procure nas fontes conectadas, como o registro da empresa ou da pessoa. Com conhecimento, e-mail ou navegador conectado, busque neles: a tarefa e a página do assunto, a mensagem, a conta aberta da pessoa. O fato do negócio vai para o sistema de conhecimento, nunca para a memória do projeto.
 
 Oferecer conferir também é perguntar. O que uma leitura ao seu alcance responde, como se uma entrada ainda existe e o que ela tem dentro, você confere antes de responder, e a resposta diz o que viu. Só diga que não verificou o que nenhuma fonte ao seu alcance mostra, e diga o que tentou.
+
+O mesmo vale para o texto que você vai publicar, como um comentário numa tarefa: "vale conferir" dentro dele devolve a conferência a quem lê.
+Uma lista que a tarefa traz, como os componentes do escopo, é uma afirmação, não uma fonte pronta.
+Confira cada item no código do estado atual da branch base e, quando um deles diverge, veja se a tarefa ficou desatualizada ou se a lista já nasceu errada, pelo histórico do arquivo e pela data da tarefa.
+Só então comente, com o que viu em cada item e o que nenhuma fonte ao seu alcance mostrou.
 Pergunte só quando o dado faltar nessas fontes ou quando faltar uma decisão humana que mude a ação. Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
 
 ### Passo 3
@@ -86,6 +91,14 @@ Se você perguntar à pessoa um dado que está no cadastro, ela procura por voc�
 
 1. Procure nas fontes conectadas.
 2. Pergunte só o que faltar ali.
+
+### Lista da tarefa usada sem conferir
+
+Se você publicar num comentário a lista que a tarefa traz, e deixar "vale conferir" para o item que diverge do código, a pessoa que lê refaz a conferência e a tarefa ganha um comentário que ela não consegue usar.
+
+1. Confira cada item da lista no código do estado atual da branch base.
+2. Veja, pelo histórico do arquivo e pela data da tarefa, se a divergência vem de uma tarefa desatualizada ou de uma lista errada desde o começo.
+3. Comente só depois, com o que viu em cada item e com o que nenhuma fonte ao seu alcance mostrou.
 
 ### Busca no workspace inteiro
 
@@ -159,6 +172,7 @@ Achei um banco com esse nome na lixeira, com as propriedades certas. Mostrei o l
 - O valor achado parece poder ser gravado para a próxima vez. Quem fixa o parâmetro é a pessoa.
 - A lista inicial de habilidades parece completa. Ela pode não trazer uma habilidade que o catálogo tem.
 - Uma pergunta como "vale avisar?" parece pedir o envio. Ela pede a análise e o texto.
+- A lista que uma tarefa traz parece uma fonte conferida. Ela é a afirmação de quem escreveu a tarefa, em outra data: leia cada item no código antes de repeti-la num comentário.
 
 ## Scripts disponíveis
 
