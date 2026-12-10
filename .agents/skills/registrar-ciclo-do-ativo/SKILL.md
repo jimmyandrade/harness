@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - definir-ativo-imobilizado
     - identificar-duplicata
@@ -41,14 +41,16 @@ Ache o bem que já existe com `identificar-duplicata`. Use o nome, o modelo, a m
 
 ### Passo 3
 
-Empréstimo e parceria entram nas parcerias e empréstimos. Depreciação usa a data de compra e o preço pago. Não crie propriedade de depreciação e não invente o método. Estado, manutenção, conserto, baixa, descarte, venda, perda e troca usam a propriedade estruturada que já existir. Sem ela, anote nas observações patrimoniais e sugira a propriedade. Não crie antes do sim. Não crie propriedade de status. Não apague a página. Sem evidência financeira, não crie despesa. Com comprovante do conserto ou da baixa, o pagamento segue `lancar-despesa-da-empresa`.
+Empréstimo e parceria entram nas parcerias e empréstimos. Depreciação usa a data de compra e o preço pago. Não crie propriedade de depreciação e não invente o método. Estado, manutenção, conserto, baixa, descarte, venda, perda e troca usam a propriedade estruturada que já existir. Sem ela, anote nas observações patrimoniais e recomende a propriedade. Não crie antes do sim. Não apague a página.
+
+A propriedade recomendada para o estado do bem tem as opções em uso, em manutenção, emprestado e baixado, e a da baixa tem a data e o motivo. O estado usa o termo contábil baixado, do CPC 27. O motivo usa as palavras que a pessoa entende: quebrou, vendido, doado, descartado, perdido. Sem evidência financeira, não crie despesa. Com comprovante do conserto ou da baixa, o pagamento segue `lancar-despesa-da-empresa`.
 
 ```mermaid
 flowchart LR
   R{O fato é?} -->|empréstimo ou parceria| P[As parcerias e empréstimos]
   R -->|depreciação| C[A data de compra e o preço pago]
   R -->|tem propriedade| U[Use a propriedade]
-  R -->|não tem| O[Anote e sugira]
+  R -->|não tem| O[Anote e recomende]
   R -->|há pagamento| D[lancar-despesa-da-empresa]
 ```
 
@@ -76,7 +78,7 @@ Se você apagar a página na baixa, na venda, no descarte, na perda ou na troca,
 
 1. Anote o fato nas observações patrimoniais quando não houver propriedade.
 2. Não apague a página.
-3. Não crie propriedade de status.
+3. Não crie a propriedade antes do sim.
 
 ### Ciclo que vira despesa
 
@@ -92,7 +94,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### dê baixa nesta máquina
 
-Anotei a baixa nas observações patrimoniais. Não apaguei a página. Não criei propriedade de status.
+Anotei a baixa nas observações patrimoniais e recomendei a propriedade de estado e a de baixa. Não apaguei a página. Não criei a propriedade antes do sim.
 
 ### essa máquina foi emprestada
 
@@ -112,7 +114,7 @@ Anotei o conserto nas observações patrimoniais. Não criei despesa.
 - O bem ainda não existe: `definir-ativo-imobilizado`. Não crie a página aqui.
 - Empréstimo ou parceria: As parcerias e empréstimos.
 - Depreciação: A data de compra e o preço pago. Não crie propriedade nem invente o método.
-- Sem propriedade adequada: As observações patrimoniais, e sugira a propriedade. Não crie antes do sim. Não crie propriedade de status.
+- Sem propriedade adequada: As observações patrimoniais, e recomende a propriedade de estado e a de baixa. Não crie antes do sim.
 - Baixa, descarte, venda, perda ou troca: anote. Não apague a página.
 - Sem evidência financeira: não crie despesa. Com comprovante, `lancar-despesa-da-empresa`.
 
@@ -121,7 +123,7 @@ Anotei o conserto nas observações patrimoniais. Não criei despesa.
 - Baixa parece página nova. O registro fica no bem que já existe.
 - Depreciação parece campo novo. A data de compra e o preço pago já estão no bem.
 - Conserto parece despesa. Sem comprovante, é ciclo do bem. Com comprovante, o pagamento segue `lancar-despesa-da-empresa`.
-- Sugerir uma propriedade parece criá-la. A criação espera o sim.
+- Recomendar uma propriedade parece criá-la. A criação espera o sim.
 
 ## Scripts disponíveis
 
