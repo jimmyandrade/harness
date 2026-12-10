@@ -640,6 +640,7 @@ flowchart LR
   definir_data_significativa --> escrever_data
   definir_data_significativa --> procurar_data_significativa
   definir_empresa --> definir_grafia
+  definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
   definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
