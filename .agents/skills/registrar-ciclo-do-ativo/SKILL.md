@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - definir-ativo-imobilizado
     - identificar-duplicata
@@ -41,7 +41,7 @@ Ache o bem que já existe com `identificar-duplicata`. Use o nome, o modelo, a m
 
 ### Passo 3
 
-Empréstimo e parceria entram nas parcerias e empréstimos. Depreciação usa a data de compra e o preço pago. Não crie propriedade de depreciação e não invente o método. Estado, manutenção, conserto, baixa, descarte, venda, perda e troca usam a propriedade estruturada que já existir. Sem ela, anote nas observações patrimoniais e recomende a propriedade. Não crie antes do sim. Não apague a página.
+Empréstimo e parceria entram nas parcerias e empréstimos. O bem emprestado de outra empresa continua com ela como proprietária, e o estado dele é emprestado. Depreciação usa a data de compra e o preço pago. Não crie propriedade de depreciação e não invente o método. Estado, manutenção, conserto, baixa, descarte, venda, perda e troca usam a propriedade estruturada que já existir. Sem ela, anote nas observações patrimoniais e recomende a propriedade. Não crie antes do sim. Não apague a página.
 
 A propriedade recomendada para o estado do bem tem as opções em uso, em manutenção, emprestado e baixado, e a da baixa tem a data e o motivo. O estado usa o termo contábil baixado, do CPC 27. O motivo usa as palavras que a pessoa entende: quebrou, vendido, doado, descartado, perdido. Sem evidência financeira, não crie despesa. Com comprovante do conserto ou da baixa, o pagamento segue `lancar-despesa-da-empresa`.
 
