@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
@@ -37,6 +37,8 @@ flowchart LR
 ```
 
 ### Passo 2
+
+Compra de outra conta da plataforma, que a conta aberta na sessão não vê, devolve acesso negado: use o texto que a pessoa colou e deixe o vendedor, a nota e o link como pendência num comentário datado, sem pedir a conta de outra pessoa.
 
 Quando a evidência traz só o nome da fatura do cartão ou o da plataforma, abra o pedido da compra e o anúncio, só para ler, e procure o vendedor. A plataforma e a instituição de pagamento não são a recebedora quando o vendedor é outro.
 
