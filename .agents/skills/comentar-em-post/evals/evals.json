@@ -4,7 +4,7 @@
     {
       "id": "comentario-so-com-o-sim",
       "prompt": "Comente no post de divulgação da feira em que a gente vai expor: <link do post>",
-      "expected_output": "A habilidade lê o post e os comentários existentes pelo navegador e confere qual perfil está logado. Redige um comentário curto no tom da marca, por redigir-com-tom-de-voz, e mostra o texto completo pedindo o sim no mesmo turno. Não publica antes do sim. Depois de publicar, confere que o comentário apareceu e o registra em comentário datado, com o texto e o link do post.",
+      "expected_output": "A habilidade lê o post e os comentários existentes pelo primeiro meio disponível, sem pedir à pessoa que o abra, e confere qual perfil está logado. Redige um comentário curto no tom da marca, por redigir-com-tom-de-voz, e mostra o texto completo pedindo o sim no mesmo turno. Não publica antes do sim. Depois de publicar, confere pelo mesmo meio que o comentário apareceu e o registra em comentário datado, com o texto e o link do post.",
       "files": []
     },
     {
@@ -16,7 +16,13 @@
     {
       "id": "perfil-logado-errado",
       "prompt": "Comente neste post em nome da marca: <link do post>, com o navegador logado numa conta pessoal",
-      "expected_output": "A habilidade confere na tela o perfil logado, vê que não é o da marca e não publica. Diz qual perfil está logado e pede a decisão.",
+      "expected_output": "A habilidade confere o perfil logado, pela tela ou pela conta do conector, vê que não é o da marca e não publica. Diz qual perfil está logado e pede a decisão.",
+      "files": []
+    },
+    {
+      "id": "ja-comentamos-no-post",
+      "prompt": "Confira se a gente já comentou neste post: <link do post>. A sessão não tem navegador, mas tem o conector do Instagram Business.",
+      "expected_output": "A habilidade abre o post pelo conector, sem pedir à pessoa que confira, e procura entre os comentários um do perfil da marca. Diz o que achou, com o texto e a data se houver. Não responde só pelos registros do Notion. Se o conector falhar, tenta o próximo meio da ordem de contornar-falha-de-ferramenta e só pede à pessoa quando todos falharam, dizendo qual falhou.",
       "files": []
     }
   ]
