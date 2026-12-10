@@ -926,6 +926,30 @@ How these skills relate is in `README.md`, in this folder.
   - [x] A color without an official name keeps the name empty
   - [x] A missing color is created with the company and the number before the link is made
 
+### definir-aviamento
+- **Stability**: experimental
+- **Description**: Catalog a trim, link it to the products that use it, and propose or look up the expense of buying it
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-aviamento/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.8
+  - Treats the trims database as the source of truth, and links a product to the trim through the `Usado em` relation, never as loose text in the product page
+  - Looks the trim up first, including its name variations, links an existing one, creates a missing one with the minimum before linking it, and asks for confirmation when two records match
+  - Keeps the short description free of any measure, and moves a measure it finds there into the millimeter properties
+  - Writes only the width, height, and depth in millimeters as whole numbers, and never edits the centimeter and `Medidas` formulas
+  - Fills the company that designed the trim and the producing company as separate properties, accepts the same company in both, and fills only the one it confirmed
+  - Writes the name variations as a bulleted list with each term in quotes, separated by semicolons, ending with a period
+  - Looks up or proposes the expense of buying the trim through the company expense skill, and sends the stock balance of a consumable trim to the stock skill
+  - Keeps the cost trace in the product cost database when the trim weighs on the cost, without replacing the trims relation
+  - Calls the duplicate, company, person, spelling, color, and stock skills
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] An existing trim is linked and not created again
+  - [x] A missing trim is created with the minimum before the link is made
+  - [x] A measure in the short description moves to the millimeter properties
+  - [x] The formula properties are never written
+  - [x] The design company and the producing company are filled as separate roles
+  - [x] The name variations follow the quoted bullet list format
+  - [x] The expense is looked up or proposed through the company expense skill, never created alone
+
 ### definir-data-significativa
 - **Stability**: experimental
 - **Description**: Register, review, or alter a record in the list of significant dates
