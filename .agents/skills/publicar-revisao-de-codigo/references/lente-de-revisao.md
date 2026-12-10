@@ -39,6 +39,15 @@ Perguntas que a revisão faz ao código, no próprio PR ou no de outra pessoa. E
 - Uma media query, uma container query, `:has`, uma unidade de viewport dinâmica ou outra propriedade nativa faz o mesmo?
 - A propriedade nova do CSS já é validada nos navegadores que o projeto suporta? Se for, ela troca a lógica em JavaScript?
 
+## Migração de componente e tema
+
+- A mudança troca um componente de biblioteca por marcação própria, ou deixa uma ponte, como variáveis de CSS, `!important` ou um invólucro, só para a biblioteca antiga aceitar o estilo novo? Se a ponte ficou, a descrição diz por quê.
+- O tema vive no componente, por uma condição de tema e pelos tokens, ou quem usa o componente passa uma variante (`light`, `dark`, `isDark`, `theme`) só para trocar cor? A variante repete o que o tema já decide?
+- A posição de cada filho foi medida antes e depois, como o ícone e o espaço nas bordas, e não só as cores e os tamanhos?
+- Um componente interativo, como um acordeão, um menu ou um diálogo, segue o padrão de acessibilidade do tipo, com papel, estado, relação entre o botão e o painel e foco por teclado? Existe teste disso?
+- O teste de unidade confere uma cor ou outro valor de estilo, que a história e a evidência visual já cobrem, ou confere comportamento?
+- A história do tema roda dentro do componente pai que aplica o tema, e não dentro de um invólucro com cor própria?
+
 ## Rolagem, camadas e posição fixa
 
 - A mudança mexe em rolagem, em camada de fundo, em bloqueio da rolagem da página ou em posição fixa?
