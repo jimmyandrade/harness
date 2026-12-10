@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for elaborar, cadastrar, revisar ou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - contratos
   related:
@@ -80,6 +80,8 @@ A lista de empresas é a fonte da verdade de quem contrata: nome, CNPJ ou Pix, e
 
 A minuta traz as partes, o objeto, as obrigações, a contrapartida, o uso de imagem, os prazos e as assinaturas, coerentes com a relação confirmada. A minuta criada sem a confirmação das partes leva a observação de que depende dela, e a pessoa confirma antes de a minuta seguir. Com a confirmação, a observação é reescrita para dizer quem confirmou e quando.
 
+Quando o contrato envolve uma obra, como uma foto, confirme quem é a pessoa autora e se a empresa tem licença escrita dela. A autora pessoa física precisa autorizar por escrito antes do termo com a outra parte.
+
 Os dados de cada parte vêm do cadastro: razão social, CNPJ, sede e pessoas signatárias da lista de empresas, e nome, CPF e contato da lista de pessoas. Preencha o que o cadastro responde e não pergunte. A razão social que a lista de empresas não tem vai nas notas da empresa, e a resposta recomenda o campo, sem criar a propriedade. O que nenhum cadastro responde, como o nome civil e os dados da pessoa autorizante, a própria pessoa informa: peça pelo canal que já existe com ela, seguindo `redigir-mensagem-para-uma-pessoa` e `rascunhar-mensagem`, e nunca envie sem o sim da pessoa.
 
 Depois de gravar, releia o corpo inteiro da página e confira cada lacuna, cada marcador e cada dado preenchido contra o cadastro. O Notion pode estragar um marcador como `[***]` na gravação.
@@ -95,6 +97,8 @@ Num contrato já guardado com o vínculo explícito, atualize a propriedade e ti
 ### Passo 7
 
 Minuta que ninguém revisou segue para o `Agente de revisão jurídica`, que devolve o parecer, e ela não sai para assinatura sem essa revisão ou a de uma pessoa advogada. Só o sim da pessoa move a situação para o envio.
+
+O parecer traz a redação proposta de cada cláusula. Depois que a pessoa decide, aplique na minuta a redação proposta, deixe como `[a decidir]` só o campo que é decisão dela, com a recomendação ao lado, e releia o corpo inteiro. A pessoa pode pedir uma redação genérica no lugar de um nome de ferramenta ou de empresa: o jurídico escreve o texto de modo que valha para qualquer uma, sem afirmar o que não se prova.
 
 ### Passo 8
 

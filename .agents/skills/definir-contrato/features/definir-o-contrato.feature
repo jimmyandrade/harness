@@ -52,3 +52,9 @@ Funcionalidade: Definir o contrato com as partes confirmadas
     Quando a habilidade chega ao fim da elaboração
     Então ela delega a revisão ao agente de revisão jurídica
     E a minuta não sai para assinatura sem essa revisão
+
+  Cenário: Autoria da obra
+    Dado que o termo autoriza o uso de fotos feitas por uma pessoa física
+    Quando a habilidade elabora a minuta
+    Então ela confirma quem é a autora das fotos
+    E exige a licença escrita da autora antes do termo com a outra parte
