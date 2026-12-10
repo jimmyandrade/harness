@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -60,7 +60,7 @@ flowchart LR
 
 Antes de criar ou atualizar, busque o bem durável no Notion com `identificar-duplicata`. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro.
 
-O SKU segue a chave `SKU`. O fornecedor é a página na empresa proprietária. A foto fica nas fotos. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento.
+A empresa proprietária é a dona do bem. A vendedora é a recebedora do lançamento. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento.
 
 O pedido de cadastro autoriza criar sem achado e complementar com achado. Achado compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar e de trocar o que diverge. Não escolha o canônico. Dois registros do mesmo bem seguem `mesclar-registro` só depois do sim. Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa não cria outra página.
 
@@ -155,7 +155,7 @@ Se você criar ou atualizar o bem sem lançamento confiável e sem pedir os dado
 
 Se você gravar a fornecedora na marca, a empresa deixa de ser a página na lista de empresas.
 
-1. A empresa proprietária recebe a página que já existe.
+1. A fornecedora fica como recebedora do lançamento.
 2. A marca permanece a lista fechada do ativo.
 3. Sem a empresa, passe para `definir-empresa`. Não crie a empresa aqui.
 
@@ -225,11 +225,11 @@ Busquei no Notion com `identificar-duplicata` antes de atualizar. A máquina já
 
 ### cadastre a fornecedora dessa máquina
 
-A fornecedora foi consultada, cadastrada ou reconciliada em `definir-empresa`. A empresa proprietária apontou essa página. A marca fechada do ativo permaneceu a lista.
+A fornecedora foi consultada, cadastrada ou reconciliada em `definir-empresa`. A recebedora do lançamento apontou essa página. A marca fechada do ativo permaneceu a lista.
 
 ### cadastre essa arara como ativo. A marca veio escrita com um erro.
 
-A marca ficou a da lista fechada, com a grafia certa. A empresa proprietária apontou a página na lista de empresas. O lançamento que já existia entrou nos lançamentos de custo e investimento. O SKU ficou sem hífen.
+A marca ficou a da lista fechada, com a grafia certa. A empresa proprietária é a que usa o bem. O lançamento que já existia entrou nos lançamentos de custo e investimento. O SKU ficou sem hífen.
 
 ### essa compra de tecido vai para ativo ou estoque?
 
@@ -301,7 +301,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - Título ligeiramente diferente no comprovante parece outro bem. Não é. Não crie a duplicata.
 - A foto do comprovante parece leitura desta habilidade. Imagem fica com `reconhecer-imagem`.
 - O responsável parece a empresa que recebeu o pagamento. O responsável é a pessoa que comprou o bem, quando ela está nomeada.
-- A marca parece a fornecedora. A marca é a lista fechada do ativo. Fornecedor, fabricante, marca-empresa e proprietária ficam em `definir-empresa`, e a página entra na empresa proprietária.
+- A marca parece a fornecedora. A marca é a lista fechada do ativo. Fornecedor, fabricante, marca-empresa e proprietária ficam em `definir-empresa`, e a página entra na recebedora do lançamento.
 - A quantidade no ativo parece saldo de estoque. No ativo, a quantidade é das unidades identificáveis. O saldo que se esgota fica na lista de estoque.
 - Linha, botão, etiqueta, embalagem e material administrativo parecem bem durável. Vão para a lista de estoque, em `gerenciar-estoque`. Compra por investimento não muda o destino.
 - Tesoura que desgasta e pode ser consertada parece decisão pronta. Peça confirmação.
