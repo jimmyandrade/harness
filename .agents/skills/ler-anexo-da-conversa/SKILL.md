@@ -3,10 +3,12 @@ name: ler-anexo-da-conversa
 description: Abre cada anexo de uma conversa, como áudio, vídeo com fala, PDF e foto, e o entrega a quem sabe lê-lo, gravando o resultado no registro e no cadastro do assunto. Usada ao ler uma conversa que tem anexo, mesmo só para registrar. Não serve para achar a conversa, transcrever um arquivo local nem ler o texto de uma imagem solta.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - conversar-no-whatsapp
     - definir-tecido
+    - identificar-pagamento
+    - lancar-despesa-da-empresa
     - reconhecer-imagem
     - transcrever-audio-e-video
     - triar-conversas
@@ -53,7 +55,19 @@ Extraia os dados e grave-os no cadastro que a skill do assunto manda, como `defi
 
 Quando a lista de preços cita um item que a pessoa encomendou, pergunte a situação do pedido, como a cor, o pagamento e a chegada, e grave-a na página do item, como `definir-tecido` manda.
 
+O comprovante de pagamento que aparece na conversa, enviado por nós ou pelo contato, é conferido na mesma leitura, sem perguntar e sem esperar pedido. Compare o valor, a data e o horário, o ID da transação e quem recebeu, com o CNPJ ou o CPF e a instituição, com o combinado na conversa, com a despesa que já existe e com o cadastro da recebedora. Busque a despesa pelo ID da transação antes de lançar outra e complete a que achar, como `lancar-despesa-da-empresa` manda.
+
+Diga o resultado na primeira frase da resposta: o que bate e o que não bate. Não peça licença para conferir, nem o sim para o que a conferência já responde, como o CNPJ da recebedora, que `identificar-pagamento` resolve no cadastro e no registro público. O sim continua valendo para enviar uma mensagem e para pagar.
+
 ## Problemas comuns
+
+### Comprovante visto e não conferido
+
+Se você disser que o comprovante apareceu na conversa e perguntar se pode conferi-lo, a pessoa responde o óbvio e a despesa fica sem a checagem do valor, do ID e da recebedora.
+
+1. Abra o comprovante na mesma leitura e compare valor, data, horário, ID e recebedora com o combinado, a despesa e o cadastro.
+2. Diga o que bate e o que não bate, sem pedir permissão para conferir.
+3. Enviar mensagem e pagar seguem o sim da pessoa.
 
 ### Anexo do contato listado sem abrir
 
@@ -90,6 +104,10 @@ Transcrevi o áudio na mesma rodada, sem perguntar, pelos dois motores. O coment
 
 Baixei e li os três PDFs na mesma leitura, sem a pessoa pedir. Cadastrei cada tecido por `definir-tecido`, com a ficha no campo de arquivo, e avisei que o código da etiqueta de um deles não bate com o da lista de preços. A lista citava um tecido que a pessoa encomendou, e perguntei se ele já foi pago e se já chegou, para gravar na página dele.
 
+### a equipe mandou à organizadora da feira o comprovante de R$ 500,00 da inscrição, às 16:01, e a despesa já estava lançada
+
+Abri o comprovante na mesma leitura, sem perguntar. Valor, data, horário, ID da transação e o CNPJ da recebedora batiam com a despesa e com o cadastro da empresa. Disse isso na primeira frase e não criei outra despesa.
+
 ## Casos-limite
 
 - A exportação traz o áudio como arquivo, ou a conversa colada só cita o áudio: transcreva o arquivo; se a exportação veio sem mídia, diga que o áudio não veio e peça o arquivo.
@@ -98,6 +116,7 @@ Baixei e li os três PDFs na mesma leitura, sem a pessoa pedir. Cadastrei cada t
 ## Pegadinhas
 
 - Um anexo listado com nome e tamanho parece uma leitura feita. Sem abrir o conteúdo, o dado do documento não chegou ao cadastro e a pessoa tem de cobrar.
+- Perguntar se pode conferir o comprovante parece cuidado. O comprovante da própria empresa se abre e se confere sem pedir: o que pede sim é enviar e pagar.
 - Um PDF parece só texto. A etiqueta e a tabela de preços costumam estar em imagem dentro dele.
 
 ## Scripts disponíveis
