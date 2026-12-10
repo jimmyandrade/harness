@@ -3,7 +3,7 @@ name: rotular-item
 description: Aplica, troca e tira rótulos, etiquetas e tags de organização num item, como pull request, issue, e-mail, conversa ou página, pela escolha da habilidade de origem, sem duplicar rótulo nem mexer no de uma ferramenta. Usada quando outra habilidade rotula um item, lê ou responde uma conversa, ou o estado do item muda. Não serve para decidir o assunto do item, hashtags nem categorias de conteúdo.
 metadata:
   author: jimmyandrade
-  version: "0.9.6"
+  version: "0.10.0"
   related:
     - criar-pull-request
     - definir-filtro-de-email
@@ -69,6 +69,8 @@ O rótulo que falta entra pelo Passo 3: é criado e aplicado na mesma rodada, se
 
 O contexto nomeia o assunto da conversa, nunca um balde que caberia em toda conversa, como "Relacionamentos" ou "Contatos": toda conversa é parte de uma relação.
 Quem a pessoa é para a marca, como fã, parceira ou fornecedora, fica no cadastro dela, e o rótulo diz do que a conversa trata.
+
+Um mesmo aviso que vai a várias pessoas, uma conversa por vez, como a troca de um contato ou a saída de alguém do time, é o assunto dessas conversas. O contexto nomeia o aviso e entra em cada conversa logo depois do envio, também quando a pessoa diz que enviou à mão: o filtro da lista mostra quem já foi avisado, e quem falta é quem não está nela.
 
 Um contexto de `Etiquetas de contexto` que serve ao assunto e ainda não existe no sistema entra do mesmo jeito: é criado e aplicado na mesma rodada, sem perguntar se a pessoa quer. Se o caminho dele não começa por uma raiz do esquema BASB de `organizar-emails`, crie-o sob a raiz que serve ao assunto, como `Recursos` para o que é referência, com o mesmo último nível, e a resposta propõe corrigir o parâmetro.
 A resposta diz o rótulo criado. Um rótulo que nomeia um fato, como uma oportunidade, uma edição, uma empresa ou uma pessoa, é criado e aplicado do mesmo jeito, mas nunca é proposto para `Etiquetas de contexto`, porque fato não se guarda nas instruções do projeto. Só uma categoria, como uma área ou um recurso, é proposta.
@@ -231,6 +233,10 @@ Tirei `blocked` do PR e mantive `enhancement`. A leitura de volta mostrou só `e
 ### Mensagem enviada a um contato no WhatsApp
 
 `conversar-no-whatsapp` enviou a pergunta sobre as datas e passou a conversa com o contato agindo agora e o contexto das feiras. Apliquei a lista de ação esperada e a lista das feiras pelo Adicionar à lista. A leitura de volta mostrou as duas.
+
+### Enviei pra Ana o aviso de que saí do time
+
+A pessoa enviou à mão o aviso da saída e queria ver quem já tinha recebido. Criei a lista do aviso, apliquei à conversa da Ana e li de volta. A resposta disse que cada próximo aviso enviado entra na mesma lista.
 
 ## Casos-limite
 
