@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.11.2"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -117,7 +117,7 @@ Toda conversa enviada ou recebida, por WhatsApp, e-mail, reunião ou outro canal
 
 ### Passo 3
 
-Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório, como a cidade, e o que não vai em cada campo, como o telefone fixo no campo do WhatsApp ou o telefone nas notas. Uma propriedade obrigatória sem dado exato recebe o que a fonte sustenta, e a resposta diz que foi inferido. Cidade ausente: `definir-localidade-geografica`. A negociação já cadastrada com a empresa liga-se à empresa nos negócios em que ela foi abordada.
+Antes de gravar, leia a descrição de cada propriedade no esquema da lista: ela diz o que é obrigatório, como a cidade, e o que não vai em cada campo, como o telefone fixo no campo do WhatsApp ou o telefone nas notas. Uma propriedade obrigatória sem dado exato recebe o que a fonte sustenta, e diz o que foi inferido. Cidade ausente: `definir-localidade-geografica`. A negociação já cadastrada com a empresa liga-se à empresa nos negócios em que ela foi abordada.
 
 Quando houver pessoa identificada, relacione-a nas pessoas responsáveis. Os donos são outra relação e não substituem essa. No tipo de público, acrescente a opção de fornecedor quando fizer sentido. Não apague os valores que já estão. Com pessoa vinculada, abra o registro dela e confira as empresas relacionadas. Se a empresa já apareceu, pare. Se não apareceu, relacione. As notas qualificam o papel, o contexto, a pendência ou a certeza. Telefone, WhatsApp e endereço não entram na nota.
 
