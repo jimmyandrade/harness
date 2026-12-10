@@ -40,7 +40,7 @@ flowchart LR
 
 Quando a evidência traz só o nome da fatura do cartão ou o da plataforma, abra o pedido da compra e o anúncio, só para ler, e procure o vendedor. A plataforma e a instituição de pagamento não são a recebedora quando o vendedor é outro.
 
-Uma compra de marketplace pode ter mais de um envio, cada um com o seu vendedor e a sua nota fiscal. Leia o vendedor e a nota de cada envio, e não só os do checkout: a despesa liga uma recebedora por emitente, e cada bem comprado leva a do envio dele.
+Uma compra de marketplace pode ter mais de um envio, cada um com o seu vendedor e a sua nota fiscal. Leia o vendedor e a nota de cada envio, e não só os do checkout: a despesa liga uma recebedora por emitente, e cada bem comprado leva a do envio dele. Quando a relação da recebedora aceita uma só empresa, não mude a lista: ligue a do maior valor e registre as outras num comentário datado, com o motivo.
 
 A nota fiscal do pedido traz a razão social e o CNPJ de quem emitiu. Com eles, siga `definir-empresa` para cadastrar a recebedora e ligue-a à despesa. Sem a nota, deixe a recebedora como pendência e diga o que a resolve. Uma verificação de segurança do site não se contorna: espere que passe sozinha e, se não passar, peça à pessoa que a conclua.
 
@@ -82,7 +82,7 @@ Se você vincular a despesa à plataforma da compra porque o nome dela está no 
 Se você ligar uma só recebedora à compra porque o checkout mostra um vendedor, o bem de outro envio fica com a fornecedora errada.
 
 1. Abra a página de cada envio e leia o vendedor e a nota fiscal dele.
-2. Cadastre cada emitente com `definir-empresa` e ligue as recebedoras à despesa.
+2. Cadastre cada emitente com `definir-empresa` e ligue as recebedoras à despesa. A relação que aceita uma só empresa fica com uma, e as outras vão num comentário datado.
 3. Sem a nota de um envio, deixe a recebedora dele como pendência e registre num comentário datado o que a resolve.
 
 ### Nota fiscal pedida à pessoa
