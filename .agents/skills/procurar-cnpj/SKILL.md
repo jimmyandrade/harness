@@ -4,8 +4,9 @@ description: Acha o CNPJ de uma empresa ou de um MEI pelo nome no registro públ
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
+    - completar-despesa-de-compra
     - definir-empresa
     - definir-perfil-social
     - evoluir-habilidade
@@ -36,6 +37,8 @@ Procure pelo nome da empresa e pelo nome fantasia. Quando quem responde pela emp
 
 A busca segue a `Ordem dos canais de execução` das instruções do projeto: o conector ou a linha de comando de CNPJ que a sessão tiver, depois cada API de `APIs de busca de CNPJ por nome` cuja chave existe e, por último, o navegador, em cada página de `Sites de busca de CNPJ por nome`. Um meio que responde com erro ou sem a chave passa para o seguinte.
 
+A busca é pelo vendedor de uma compra de marketplace: o nome que a loja mostra, como o de uma loja oficial, não é a razão social, e a página da loja nem sempre traz o CNPJ. O meio seguinte é a nota fiscal do pedido, que traz a razão social e o CNPJ do emitente e segue `completar-despesa-de-compra`. O site de busca que pede verificação de conexão não se contorna.
+
 ### Passo 3
 
 Cada CNPJ achado se confirma pelo número na primeira API de `APIs de consulta de CNPJ` que responde, porque o texto de uma lista não é o registro. Compare a razão social, a situação e a UF com o que se procurava. Não devolva um CNPJ sem essa confirmação.
@@ -57,6 +60,14 @@ Se você disser que não sabe se a empresa tem CNPJ e pedir o número à pessoa,
 1. Procure pelo nome da empresa, pelo nome fantasia e, para um MEI, pelo nome da pessoa: conector ou linha de comando, depois as APIs de busca com chave e, por último, os sites no navegador.
 2. Confirme cada CNPJ pelo número numa API de consulta.
 3. Sem resultado, diga onde procurou e se a busca foi completa, e só então peça o CNPJ.
+
+### Nome de loja tratado como razão social
+
+Se você buscar o nome de exibição de uma loja de marketplace e tomar o primeiro resultado como a empresa, um homônimo entra no cadastro.
+
+1. Leia a razão social e o CNPJ na nota fiscal do pedido, com `completar-despesa-de-compra`.
+2. Confirme o número numa API de consulta.
+3. Sem a nota, diga que não confirmou e qual meio resolve: a nota, a chave da API de busca ou o CNPJ informado pela pessoa.
 
 ### CNPJ de uma lista
 
@@ -82,6 +93,7 @@ A chave da API de busca não existe na sessão, então a pulei e abri o site de 
 
 - A pessoa já informou o CNPJ: não procure, só confirme pelo número se for usá-lo.
 - Vários CNPJs batem com o nome: devolva os candidatos com a UF e a situação, sem escolher um.
+- O vendedor é uma loja de marketplace e só o nome de exibição é conhecido: leia o emitente na nota fiscal do pedido.
 - Todas as APIs de consulta falham: diga que não confirmou e não devolva o CNPJ como certo.
 - A organizadora é pessoa física: procure um MEI pelo nome dela e não crie empresa para isso.
 
@@ -89,6 +101,7 @@ A chave da API de busca não existe na sessão, então a pulei e abri o site de 
 
 - A busca por nome parece pública. Na API de busca padrão ela exige chave, e sem a chave devolve 401. A consulta pelo número é gratuita.
 - O site de busca pode responder com uma verificação de conexão no lugar dos resultados. Abra a página no navegador da pessoa para ela passar e não contorne a verificação.
+- O nome de uma loja oficial parece a razão social. É o nome de exibição, e a razão social está na nota fiscal.
 - Uma lista de nome comum pode ter mais páginas do que o site mostra. Busca incompleta não prova que a empresa não existe.
 
 ## Scripts disponíveis

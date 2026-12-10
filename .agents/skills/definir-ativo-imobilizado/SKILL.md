@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.3"
+  version: "0.13.4"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -83,9 +83,19 @@ flowchart LR
   E -->|não há| N[Não invente]
 ```
 
-Ao criar ou atualizar um bem comprado ou adquirido, relacione o lançamento correspondente nos lançamentos de custo e investimento, quando a propriedade existir. Sem ela, pare. Não crie a propriedade. O preço pago e a data de compra saem dele. O fornecedor é a página da empresa proprietária. O comprovante financeiro fica nesse lançamento. O responsável é quem comprou, quando nomeada. Sem valor, data ou responsável, pare. Não invente esses três. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. A origem não está resolvida. O pagamento continua em `lancar-despesa-da-empresa`.
+Ao criar ou atualizar um bem comprado ou adquirido, relacione o lançamento correspondente nos lançamentos de custo e investimento, quando a propriedade existir. Sem ela, pare. Não crie a propriedade. O preço pago e a data de compra saem dele. O comprovante financeiro fica nesse lançamento.
 
-Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento. O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria. Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de consulta, cadastro ou reconciliação, seguem `definir-empresa`. A empresa proprietária é uma página que já existe. Não crie a empresa aqui. A marca é a lista fechada. Não grave a empresa nesse campo. A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`. As observações patrimoniais recebem só o que não tem propriedade adequada e não substituem categoria, empresa nem lançamento. O corpo guarda contexto, decisão, pendência e o que não tem propriedade. Não copie no corpo o que já está na propriedade. Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+O fornecedor é a empresa proprietária do vendedor do envio desse bem, e não a recebedora do lançamento quando o envio é outro. O responsável é quem comprou, quando nomeada. Sem valor, data ou responsável, pare. Não invente esses três. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. O pagamento continua nela.
+
+Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento. O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria.
+
+Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de consulta, cadastro ou reconciliação, seguem `definir-empresa`. A empresa proprietária é uma página que já existe. Não crie a empresa aqui. A marca é a lista fechada. Não grave a empresa nesse campo.
+
+A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`.
+
+As observações patrimoniais recebem só o que não tem propriedade adequada e não substituem categoria, empresa nem lançamento. O corpo guarda só o que não tem propriedade. Histórico, decisão e pendência vão em comentário datado. Não copie no corpo o que já está na propriedade.
+
+Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
 
 ## Problemas comuns
 
@@ -183,7 +193,7 @@ Se você colar o comprovante financeiro no corpo do ativo, a evidência sai do l
 
 1. Foto do item fica nas fotos. O link do produto fica no link do produto.
 2. Comprovante financeiro fica no lançamento na lista de despesas e investimentos.
-3. O corpo guarda contexto, decisão, pendência e o que não tem propriedade.
+3. O corpo guarda só o que não tem propriedade. O histórico vai em comentário datado.
 
 ### SKU com hífen
 
@@ -272,7 +282,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - "Temos algum bem hoje?": registro atual em `identificar-duplicata`. Dúvida entre dia e bem: pergunte. Não escolha. Não crie página.
 - Criar ou atualizar: busque no Notion com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
 - Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa: não crie outra página.
-- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O corpo guarda contexto, decisão, pendência e o que não tem propriedade. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O corpo guarda só o que não tem propriedade; histórico e pendência vão em comentário. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
 - A categoria do investimento não existe: pare e pergunte. Não crie a categoria.
 - Fornecedor, fabricante, marca ou empresa proprietária precisa de consulta, cadastro ou reconciliação: `definir-empresa`. Não crie a empresa aqui. A marca fechada do ativo não é essa empresa.
 - Criar ou atualizar o bem comprado: ligue os lançamentos de custo e investimento quando a propriedade existir. Preserve o preço pago, a data de compra, fornecedor e a evidência usada.

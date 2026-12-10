@@ -1232,6 +1232,7 @@ flowchart LR
   procurar_antes_de_perguntar --> procurar_tarefa
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
+  procurar_cnpj --> completar_despesa_de_compra
   procurar_cnpj --> definir_empresa
   procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
