@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
@@ -44,7 +44,7 @@ A nota fiscal do pedido traz a razão social e o CNPJ de quem emitiu. Com eles, 
 
 ### Passo 3
 
-Compra com nota fiscal: baixe o PDF e o XML da nota sem pedir o sim, e anexe os dois com `anexar-arquivo-no-notion`. A nota fica no arquivo da despesa, junto com os comprovantes que já estão.
+Compra com nota fiscal: baixe o PDF e o XML da nota sem pedir o sim, e anexe os dois com `anexar-arquivo-no-notion`. A nota fica no arquivo da despesa, junto com os comprovantes que já estão. Comprovante que não abre ou não sobe segue `lancar-despesa-da-empresa`: diga o motivo e não marque como anexado.
 
 Compare o destinatário da nota com a pessoa ou a empresa que comprou. Quando a nota sai em nome de pessoa física numa compra da empresa, diga isso na resposta e grave na observação da despesa. É um fato do cadastro, não uma orientação fiscal.
 
