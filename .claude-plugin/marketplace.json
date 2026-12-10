@@ -3,6 +3,13 @@
   "owner": { "name": "Jimmy Andrade", "url": "https://github.com/jimmyandrade" },
   "description": "Skills shared by every project. Business plugins live in their own harness repositories.",
   "plugins": [
-    { "name": "core", "source": "." }
+    { "name": "core", "source": "." },
+    {
+      "name": "fashion",
+      "source": "./plugins/fashion",
+      "description": "Skills for the fashion area, such as trims.",
+      "strict": false,
+      "skills": ["./skills/"]
+    }
   ]
 }
