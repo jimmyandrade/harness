@@ -4,13 +4,15 @@ description: Use essa habilidade sempre que for elaborar, cadastrar, revisar ou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   aliases:
     - contratos
   related:
     - definir-empresa
     - definir-pessoa
     - criar-ponto-de-contato
+    - redigir-mensagem-para-uma-pessoa
+    - rascunhar-mensagem
     - procurar-oportunidade
     - cadastrar-foto-de-moda
     - evoluir-habilidade
@@ -26,11 +28,17 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Lista de contratos": ""
 "Propriedade de situação do contrato": ""
 "Propriedade do ponto de contato": ""
+# `Propriedade das pessoas do contrato`, `Propriedade das peças do contrato` e `Propriedade dos looks do contrato` são as relações com quem assina ou autoriza, com as peças e com os looks a que o contrato se refere.
+"Propriedade das pessoas do contrato": ""
+"Propriedade das peças do contrato": ""
+"Propriedade dos looks do contrato": ""
 # `Lista de pontos de contato` é a feira ou o evento a que o contrato se liga. `Lista de pessoas`, `Lista de empresas` e `Lista de oportunidades` são as fontes de quem assina e de quem contrata.
 "Lista de pontos de contato": ""
 "Lista de pessoas": ""
 "Lista de empresas": ""
 "Lista de oportunidades": ""
+# `Agente de revisão jurídica` revisa a minuta quando o projeto não tem pessoa advogada.
+"Agente de revisão jurídica": "assessoria-juridica"
 # `Categoria de custo da inscrição` é a categoria dos pagamentos de taxa de inscrição em feira, usada como evidência de quem contrata.
 "Categoria de custo da inscrição": ""
 "Modo de aprendizado": "perguntar"
@@ -49,6 +57,7 @@ A minuta nasce na lista no primeiro rascunho, com a situação de rascunho, e nu
 Antes de elaborar ou alterar uma minuta, confirme quem é a contratante e quem é a contratada. Não assuma os papéis pelo nome do arquivo, pelo título nem por quem pediu o documento.
 
 Identifique a relação, que muda as cláusulas:
+- a pessoa autoriza a empresa a usar a imagem dela, como a modelo de um termo de autorização de imagem;
 - a empresa contrata uma influenciadora;
 - a feira contrata uma influenciadora;
 - a empresa é contratada pela feira para contatar influenciadoras;
@@ -69,15 +78,25 @@ A lista de empresas é a fonte da verdade de quem contrata: nome, CNPJ ou Pix, e
 
 ### Passo 5
 
-A minuta traz as partes, o objeto, as obrigações, a contrapartida, o uso de imagem, os prazos e as assinaturas, coerentes com a relação confirmada. A minuta criada sem a confirmação das partes leva a observação de que depende dela, e a pessoa confirma antes de a minuta seguir.
+A minuta traz as partes, o objeto, as obrigações, a contrapartida, o uso de imagem, os prazos e as assinaturas, coerentes com a relação confirmada. A minuta criada sem a confirmação das partes leva a observação de que depende dela, e a pessoa confirma antes de a minuta seguir. Com a confirmação, a observação é reescrita para dizer quem confirmou e quando.
+
+Os dados de cada parte vêm do cadastro: razão social, CNPJ, sede e pessoas signatárias da lista de empresas, e nome, CPF e contato da lista de pessoas. Preencha o que o cadastro responde e não pergunte. A razão social que a lista de empresas não tem vai nas notas da empresa, e a resposta recomenda o campo, sem criar a propriedade. O que nenhum cadastro responde, como o nome civil e os dados da pessoa autorizante, a própria pessoa informa: peça pelo canal que já existe com ela, seguindo `redigir-mensagem-para-uma-pessoa` e `rascunhar-mensagem`, e nunca envie sem o sim da pessoa.
+
+Depois de gravar, releia o corpo inteiro da página e confira cada lacuna, cada marcador e cada dado preenchido contra o cadastro. O Notion pode estragar um marcador como `[***]` na gravação.
 
 ### Passo 6
 
 Preencha a propriedade do ponto de contato com o registro da lista de pontos de contato, pela relação estruturada, que vale mais que o texto do corpo. Ponto inexistente ou ambíguo: sinalize e não escolha.
 
+Preencha também as propriedades das pessoas, das peças e dos looks do contrato, pela relação estruturada, e não pelas observações do corpo. Sem a relação no banco, diga a limitação, recomende o campo e registre o vínculo nas observações até lá, sem criar a propriedade.
+
 Num contrato já guardado com o vínculo explícito, atualize a propriedade e tire do corpo só a linha que repete esse vínculo. Preserve o resto: informações contratuais, evidências, contexto operacional, arquivo anexado, validação, partes, valores, prazos e dados adicionais da mesma seção.
 
 ### Passo 7
+
+Minuta que ninguém revisou segue para o `Agente de revisão jurídica`, que devolve o parecer, e ela não sai para assinatura sem essa revisão ou a de uma pessoa advogada. Só o sim da pessoa move a situação para o envio.
+
+### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -96,6 +115,20 @@ Se você fechar a contratante pelo pagamento da inscrição sem confirmar, a min
 
 1. Escreva a inferência como hipótese, com a evidência.
 2. Peça a confirmação antes de fechar.
+
+### Corpo gravado e não conferido
+
+Se você gravar os dados da minuta e não reler o corpo, um marcador estragado ou uma lacuna esquecida segue para a revisão.
+
+1. Releia o corpo inteiro depois de cada gravação.
+2. Confira cada dado contra o cadastro e corrija o que o Notion alterou.
+
+### Dado do cadastro perguntado
+
+Se você perguntar a razão social, o CNPJ ou o CPF que a lista de empresas ou a de pessoas já tem, a pessoa responde o que estava no Notion.
+
+1. Leia a empresa e a pessoa antes de perguntar.
+2. Pergunte só o que nenhum cadastro responde.
 
 ### Contrato só em arquivo
 
@@ -125,8 +158,9 @@ O contrato "Cessão temporária de espaço — Feira X — 11/07/2026" tinha o v
 
 ## Casos-limite
 
-- Termo de autorização de imagem de uma modelo: a pessoa autorizante vem da lista de pessoas, a minuta nasce na lista com a situação de rascunho, e a foto dela não se usa antes da assinatura, como `cadastrar-foto-de-moda` manda.
-- A lista não tem relação para a pessoa autorizante nem para a peça: diga a limitação e recomende o campo, sem criar propriedade.
+- Termo de autorização de imagem de uma modelo: a pessoa autorizante vem da lista de pessoas e fica na relação das pessoas do contrato, a minuta nasce na lista com a situação de rascunho, e a foto dela não se usa antes da assinatura, como `cadastrar-foto-de-moda` manda.
+- A lista não tem relação para a pessoa autorizante, a peça ou o look: diga a limitação, recomende o campo e registre o vínculo nas observações até lá, sem criar a propriedade.
+- Faltam o nome civil e os dados da pessoa autorizante: peça a ela pelo canal que já existe, com o texto no tom de voz e o sim da pessoa antes do envio.
 - Dois pontos de contato casam: liste e pergunte.
 - A empresa citada não está na lista de empresas: siga `definir-empresa`.
 
