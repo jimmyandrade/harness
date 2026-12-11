@@ -3,7 +3,7 @@ name: levantar-contexto-do-pull-request
 description: Levanta o contexto de um pull request antes de revisar, responder ou ajustar. Cobre o estado, as convenções do repositório, os comentários já feitos, o card e as conversas ligados, o propósito e o trabalho parecido. Usada em PR de outra pessoa e no seu. Não serve para revisar o diff nem publicar texto.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - criar-pull-request
     - definir-registro-de-reuniao
@@ -80,6 +80,11 @@ Confira sempre se cada thread de revisão está resolvida, também no PR já mes
 
 Abra cada comentário de outra pessoa, inclusive a resposta dentro de uma thread, e leia quem disse o quê. Contar os comentários sem abrir não basta.
 O que já foi dito não se repete. Se alguém levantou o mesmo ponto e ele está aberto, quem chamou responde na thread dele.
+
+Quando a resposta do autor sustenta a decisão com um caso real de produção, como uma página de produto, uma tela ou um número, abra esse caso em produção, no navegador, antes de entregar a ficha, e diga o que viu.
+Sem link, procure o caso pelo nome no próprio site.
+Se não achar, a ficha diz que não achou e onde procurou, e pede o link ao autor.
+A ficha nunca dá o argumento por válido nem por falso sem ter visto o caso.
 
 ### Passo 4
 
@@ -179,6 +184,14 @@ Se você ler só as threads de revisão, perde o resumo que um bot publica no co
 1. Leia as threads, os corpos das revisões e os comentários gerais.
 2. Inclua o que você mesmo disse antes.
 
+### Argumento de produção aceito sem ver
+
+Se você repetir na ficha que "em produção já é assim" porque o autor disse, quem revisa responde ou aprova em cima de um dado que ninguém viu.
+
+1. Abra o caso em produção, no navegador, antes de entregar a ficha.
+2. Sem link e sem achar o caso pela busca do site, diga isso e peça o link ao autor.
+3. Só então a ficha diz se o argumento se confirma.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -195,6 +208,10 @@ O PR é seu e está aberto. Há quatro comentários: dois de pessoas, um de bot,
 
 O PR 258 é de outro assunto. Busquei o 285, o 528, o 582, o 825 e o 852, e só o 825 trata da exportação de relatórios. A ficha abre dizendo que o número veio trocado e que o contexto é do PR 825.
 
+### Levante o contexto do PR em que a Ana diz que a lista já quebra em produção
+
+Na thread, a Ana sustenta a decisão com uma página de produto de produção, sem link. Busquei o produto pelo nome no site e não achei. A ficha diz onde procurei e pede o link, sem dar o argumento por válido nem por falso.
+
 ## Casos-limite
 
 - O PR não cita card nem conversa: entregue a ficha com "Não achei" e peça o card, se faltar.
@@ -205,6 +222,7 @@ O PR 258 é de outro assunto. Busquei o 285, o 528, o 582, o 825 e o 852, e só 
 - O PR está sem rótulo e nenhum do repositório serve: sugira o mais próximo ou um novo e pergunte antes de propor o merge. Não crie o rótulo sem a resposta.
 - O PR já tem rótulo: não troque nem acrescente.
 - Mais de uma permutação trata do assunto, ou nenhuma: mostre as candidatas com o título e pergunte. Não escolha.
+- O autor cita um caso de produção sem link e a busca do site não o acha: a ficha diz onde procurou e pede o link, sem confirmar nem contestar o argumento.
 
 ## Pegadinhas
 
@@ -216,6 +234,7 @@ O PR 258 é de outro assunto. Busquei o 285, o 528, o 582, o 825 e o 852, e só 
 - O mesmo assunto pode estar numa conversa pública e numa privada. Cite só a pública.
 - O número parece certo porque o item existe. Um item existente de outro assunto é o sinal de que os dígitos podem estar trocados.
 - Um PR de bot, como o que configura uma ferramenta de dependências, costuma vir sem tipo no título e sem rótulo. O tipo segue o que a mudança faz.
+- "Em produção já é assim" parece um fato do PR. É a palavra do autor até alguém abrir o caso.
 
 ## Scripts disponíveis
 
