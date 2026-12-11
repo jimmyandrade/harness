@@ -1,15 +1,16 @@
 ---
 name: realizar-compra
-description: Leva até a tela final o pedido de compra que a pessoa mandou fazer, decide com ela os extras do checkout, como seguro, e finaliza só com o sim dela ao item, ao total e ao pagamento. Vale para o link de pagamento da fornecedora. Usada ao comprar um item já escolhido ou pagar um link, mesmo sem dizer checkout. Não serve para pesquisar opções nem registrar a compra paga.
+description: Leva até a tela final o pedido de compra que a pessoa mandou fazer, decide os extras do checkout e finaliza só com o sim dela ao item, ao total e ao pagamento. Vale para link de pagamento e boleto de frete, e depois manda o comprovante a quem cobrou. Usada ao comprar ou pagar, mesmo sem dizer checkout. Não serve para pesquisar opções nem registrar a compra paga.
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - conversar-no-whatsapp
     - definir-ativo-imobilizado
     - completar-despesa-de-compra
     - definir-negociacao
+    - anexar-arquivo-no-whatsapp
     - definir-rotina
     - evoluir-habilidade
     - gerenciar-estoque
@@ -63,6 +64,10 @@ A página de pagamento que pede número do cartão, código de segurança ou cap
 
 Com o pagamento confirmado pelo site, registre a despesa no mesmo turno, sem perguntar, seguindo `lancar-despesa-da-empresa`. Capture as telas da revisão, do seguro e da confirmação enquanto estão abertas e anexe todas como evidência.
 
+Pagamento confirmado de um boleto ou de uma cobrança que uma pessoa de fora mandou, como o frete de uma transportadora, fecha a conversa no mesmo turno, sem perguntar: o pedido de pagar já é o sim a mandar o comprovante a quem cobrou. Vá com `anexar-arquivo-no-whatsapp`, em PDF, junto do que quem cobrou esperava receber, como a confirmação do endereço de entrega.
+
+Quando a mercadoria do frete vem de uma fornecedora com quem a conversa do pedido corre, as pessoas dela que a conversa e os registros mostram recebem o mesmo comprovante, a título de conhecimento, com um texto curto que diz que o frete foi pago. Abra o comprovante antes e confira que ele não mostra dado interno além do pagamento. Cada texto passa por `redigir-com-tom-de-voz`, e cada troca entra no registro por `definir-negociacao` na mesma rodada.
+
 O insumo vai para `gerenciar-estoque` e o bem durável para `definir-ativo-imobilizado` quando chegarem, como o Passo 7 de `pesquisar-compra` manda: o item pago e ainda a caminho não é imobilizado. Diga à pessoa que o bem espera a entrega.
 
 Compra com entrega futura ganha, no mesmo turno, uma rotina que acompanha a entrega, seguindo `definir-rotina`: ao confirmar a entrega ela cria o ativo, avisa a pessoa e se pausa. A rotina também pede a nota fiscal ao vendedor, porque o chat do marketplace só abre depois do recebimento. O pedido da nota é texto da marca e passa por `redigir-com-tom-de-voz` antes de ir para a rotina.
@@ -94,6 +99,14 @@ Se você perguntar se deve registrar a despesa de uma compra que o site confirmo
 1. Registre a despesa no mesmo turno da confirmação.
 2. Anexe as telas do checkout como evidência.
 3. Deixe o bem durável para a entrega.
+
+### Comprovante esperando um sim que já foi dado
+
+Se você pagar o boleto que a pessoa mandou pagar e perguntar se pode enviar o comprovante a quem cobrou, ou esquecer a fornecedora da mercadoria, a transportadora segue sem liberar a carga e a fornecedora não sabe que o frete saiu.
+
+1. Envie o comprovante a quem cobrou no mesmo turno do pagamento, com o que ela pediu na conversa.
+2. Avise, a título de conhecimento, as pessoas da fornecedora da mercadoria.
+3. Registre cada troca e a despesa na mesma rodada.
 
 ### Pagamento sem o sim ao total
 
@@ -134,6 +147,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Abri a fatura e li quem recebe, o total e as 4 parcelas sem juros que a conversa combinou. A fatura não listava os itens: procurei nas conversas com as duas vendedoras e nos registros, e perguntei só o que faltava. A página pedia número do cartão e captcha: parei e pedi que a pessoa pagasse. Quando ela avisou, recarreguei a página e vi o saldo zerado e a data de recebimento. Registrei a despesa com a tela como comprovante e deixei o cartão e a conta pendentes.
 
+### pague o boleto do frete que a transportadora mandou pela conversa
+
+Li o boleto na conversa, conferi beneficiária, valor e vencimento na tela de revisão e paguei com o saldo da conta depois do sim da pessoa. No mesmo turno enviei à transportadora o comprovante em PDF com o endereço de entrega que ela pedira, enviei o mesmo comprovante a duas pessoas da fornecedora do tecido, a título de conhecimento, lancei a despesa e registrei as três trocas.
+
 ### realize a compra desta impressora, entrega amanhã na minha casa
 
 Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, entrega no dia seguinte e total. O checkout ofereceu seguro: deixei a tela das opções à frente e abri a enquete com cada plano e o preço. A nota estava no nome de outra pessoa, e avisei. Perguntei o meio de pagamento e finalizei só depois do sim ao item, ao total e ao meio.
@@ -146,6 +163,7 @@ Abri o anúncio e conferi o item e o preço. Fui até a revisão: endereço, ent
 - A oferta tem hora limite: diga o prazo, e não pague para ganhar tempo sem o sim.
 - A confirmação não aparece: não repita a compra, diga que não foi confirmada.
 - O link de pagamento chegou pela conversa e a fatura não lista os itens: procure nas conversas com a fornecedora e nos registros, e pergunte só o que faltar.
+- O boleto é de frete e a mercadoria vem de uma fornecedora: o comprovante vai também às pessoas dela que a conversa do pedido mostra, a título de conhecimento.
 - A pessoa avisa que pagou: confira na própria página de pagamento antes de registrar a despesa.
 
 ## Pegadinhas

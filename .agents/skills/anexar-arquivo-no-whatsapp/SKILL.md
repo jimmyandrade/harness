@@ -1,14 +1,15 @@
 ---
 name: anexar-arquivo-no-whatsapp
-description: Anexa e envia um arquivo já aprovado pelo WhatsApp Web, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento. Não serve para redigir o texto, escolher o destino nem enviar só texto.
+description: Anexa e envia um arquivo já aprovado pelo WhatsApp Web, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento, e depois de um pagamento que ela mandou fazer. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
     - conversar-no-whatsapp
     - rascunhar-mensagem
+    - realizar-compra
     - evoluir-habilidade
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
@@ -34,7 +35,7 @@ flowchart LR
   Q -->|escrever o texto da marca| R[redigir-com-tom-de-voz]
 ```
 
-Quem chama já tem o destino, o arquivo e o sim da pessoa a essa imagem e a esse destino. Sem o sim, não envie.
+Quem chama já tem o destino, o arquivo e o sim da pessoa a essa imagem e a esse destino. Sem o sim, não envie. A exceção é o comprovante de um pagamento que a própria pessoa mandou fazer: o pedido de pagar já é o sim a mandá-lo a quem cobrou, e `realizar-compra` manda enviá-lo no mesmo turno, também a título de conhecimento à fornecedora da mercadoria.
 O acesso ao WhatsApp Web segue `usar-whatsapp-web`: a mesma aba, o aviso de outra janela, o QR code e a sessão dona. O anexo e os scripts de captura e restauração são desta habilidade.
 Antes de anexar, confira no cabeçalho o nome do destino: a aba pode estar noutra conversa. Use PNG ou JPEG. Converta o WebP antes, por exemplo com `sips -s format png <arquivo> --out <pasta da sessão>/<nome>.png`.
 
@@ -62,9 +63,11 @@ O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada 
 
 Documento e foto, sem o script de captura: copie o arquivo para a área de transferência do computador e cole no campo de mensagem do destino. No macOS, `osascript -e 'set the clipboard to (POSIX file "<caminho>")'` copia o arquivo, e `cmd+v` no campo abre a pré-visualização com o campo de legenda.
 
+Sem acesso à área de transferência, o PDF também entra pelo campo de mensagem sem o seletor: envie o arquivo com `file_upload` à entrada que existe, feche a pré-visualização que abrir e descarte a seleção, e cole um arquivo novo no campo com o JavaScript do Chrome: `new File([arquivo], nome, {type: 'application/pdf'})` dentro de um `DataTransfer` num `ClipboardEvent('paste')` disparado no campo de mensagem. Faça um `File` novo a cada colagem: reutilizar o mesmo objeto numa segunda conversa falhou com "o arquivo não é compatível".
+
 O arquivo precisa estar numa pasta que a sessão lê, como a pasta da sessão. Este caminho serve de primeira escolha para um PDF, que a entrada de figurinhas recusa com "o arquivo não é compatível".
 
-Confira a pré-visualização, digite a legenda no campo dela e envie. A conferência da lista de conversas do fim do Passo 2 vale igual.
+Confira a pré-visualização, clique no campo de legenda, digite a legenda e confira que ela entrou ali e que não sobrou texto solto no campo de mensagem. Depois envie. A conferência da lista de conversas do fim do Passo 2 vale igual.
 
 ### Passo 3
 
