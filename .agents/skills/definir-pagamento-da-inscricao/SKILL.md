@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet e, para conferir o titular, do app de pagamento da empresa aberto no navegador.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.5.4"
   related:
     - criar-enquete
     - definir-inscricao
@@ -61,6 +61,8 @@ Com o prazo de pagamento dentro de `Prazo curto para pagar`, a mensagem não per
 
 A pessoa só paga depois de conferir o titular da chave. Com a chave Pix em mãos, consulte o nome do titular, o documento e o banco na tela de conferência do app de pagamento da empresa, sem pagar. Pare nessa tela: não confirme valor, não digite senha e feche a aba. Diga à pessoa o que a tela mostrou.
 
+Todo aviso, pergunta ou pendência que depende de a pessoa pagar, como "você já pagou ou vai pagar?", leva na mesma mensagem tudo o que ela precisa para pagar sem procurar: a chave Pix inteira como veio da fonte, com o tipo da chave e o favorecido quando a fonte os diz, o valor exato, para quem é, o motivo e o link da conversa de onde a chave veio. A chave aparece só na conversa com a pessoa que paga: comentário do Notion, memória, commit e pull request levam a chave mascarada ou nem a citam.
+
 Compare o titular e o banco com o nome da organização e com o que ela informou. Se não batem, ou se a organização não os informou, peça a ela a confirmação do nome do titular e do banco antes do pagamento, e só então devolva a decisão à pessoa. Pagar é sempre a decisão e o ato da pessoa.
 
 ### Passo 4
@@ -97,6 +99,13 @@ Se você pedir o sim para baixar o comprovante, ou enviá-lo só pelo WhatsApp, 
 2. Envie pelo WhatsApp e por e-mail, com o e-mail montado no `Design system do e-mail`.
 3. Registre o envio dos dois canais no Notion.
 
+### Cobrança de pagamento sem os dados
+
+Se você perguntar "você já pagou ou vai pagar?" sem a chave, o valor, o favorecido e o link da conversa, a pessoa precisa pedi-los e procurar na conversa antes de pagar.
+
+1. Ponha na mesma mensagem a chave inteira como veio, o tipo e o favorecido quando a fonte os diz, o valor, para quem, o motivo e o link da conversa.
+2. Mostre a chave só a quem paga, e mascare-a em comentário, memória, commit e pull request.
+
 ### Pagamento sem conferir o titular
 
 Se você entregar a chave Pix sem o titular e o banco, a pessoa paga a um nome que não reconhece e descobre o erro depois.
@@ -120,6 +129,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Consultei a chave na tela de conferência do app de pagamento, sem pagar. O titular era uma pessoa física com um nome diferente do da organização, e o banco não tinha sido informado. Disse isso à pessoa, registrei a consulta na discussão da página da organização e propus pedir à organização o nome do titular e o banco antes do pagamento.
 
+### a pessoa precisa pagar o sinal e você vai perguntar se ela já pagou
+
+Escrevi na mesma mensagem a chave Pix inteira, o tipo e o favorecido que a organização informou, o valor exato, para quem é, que era o sinal da vaga, e o link da conversa onde a organização mandou a chave. No comentário do Notion registrei só o pagamento, com a chave mascarada.
+
 ### A taxa da feira foi paga, o evento está na agenda e a pessoa passou o link do post de divulgação da organização.
 
 Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data e o horário contra o evento e completei o local que faltava. Passei o comentário da marca a `comentar-em-post`, com o link do post.
@@ -132,11 +145,14 @@ Li o post pelo navegador: o texto, a data, o horário e o local. Conferi a data 
 - A organização mandou duas chaves Pix diferentes: pergunte qual vale por enquete, uma opção por chave, e não pague antes da resposta.
 - A edição anterior foi de meia baia e a organização agora só vende a baia inteira: a mensagem cita o espaço que a pessoa escolheu agora.
 - A chave é de um CNPJ e o nome da tela é um MEI com o número no nome: é o formato normal desse cadastro. Compare o documento e o banco com o que a organização disse.
+- A pessoa pergunta o que falta para pagar: responda com os mesmos dados da cobrança, sem pedir que ela os procure.
+- A fonte não diz o tipo da chave nem o favorecido: mostre a chave como veio e diga que a fonte não os traz.
 - Não há post de divulgação da organização, ou a pessoa não passou o link e o perfil da organização não o mostra: não proponha comentário.
 
 ## Pegadinhas
 
 - Perguntar da reserva ou do desconto parece prudência antes de pagar. A reserva vem do pagamento, e com o prazo curto o desconto já oferecido por escrito vale como foi dito.
+- Perguntar se a pessoa já pagou parece curto e educado. Sem a chave e o valor na mesma mensagem, a pergunta a faz procurar o que a sessão já tinha.
 - Consultar a chave parece o primeiro passo de pagar. A tela de conferência só mostra o titular: pagar começa em "Continuar", e quem continua é a pessoa.
 - A busca na internet pelo titular costuma voltar vazia para MEI. A tela de conferência do app de pagamento é a fonte.
 - O perfil da organização no Instagram parece o único lugar da divulgação. O grupo da feira no WhatsApp costuma receber o post antes, e a sessão que não é dona pede a leitura à dona em vez de pular o grupo.
