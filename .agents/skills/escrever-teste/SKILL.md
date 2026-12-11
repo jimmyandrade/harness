@@ -3,7 +3,7 @@ name: escrever-teste
 description: Escreve ou altera testes de unidade antes do código, em TDD, só para a lógica do próprio projeto, seguindo a convenção de testes do projeto, com o Better Specs como padrão. Usada quando uma mudança precisa de teste novo, quando um teste existente muda ou quando uma revisão pede um teste. Não serve para rodar a suíte inteira nem refatorar testes antigos.
 metadata:
   author: jimmyandrade
-  version: "0.10.2"
+  version: "0.10.3"
   related:
     - criar-commit
     - escrever-codigo
@@ -45,6 +45,8 @@ Teste só a lógica que o projeto escreveu, como um parser, uma regra de elegibi
 Não teste texto fixo, como uma mensagem de interface ou um arquivo de tradução, nem a saída de uma biblioteca de terceiros, como o plural que o `intl-messageformat` formata.
 Esse teste repete a biblioteca e quebra quando alguém só troca o texto.
 Quando o código chama a biblioteca, troque-a por um mock e teste o que o projeto faz com o resultado.
+Não confira cor, espaço nem outro valor de estilo num teste de unidade quando o projeto tem história e evidência visual: o teste confere o comportamento.
+Um componente interativo, como um acordeão, um menu ou um diálogo, ganha teste do que a tecnologia assistiva lê: o papel, o estado, a relação entre o botão e o painel e o que fica fora da árvore de acessibilidade quando está fechado.
 
 Escreva os títulos e a estrutura pela `Convenção de testes`. Com o Better Specs:
 
@@ -106,6 +108,14 @@ Se você testar o texto de uma tradução ou o resultado que uma biblioteca de t
 1. Apague o teste que só confere o texto.
 2. Troque a biblioteca por um mock e teste o que o código do projeto faz com o resultado.
 3. Se não sobrar lógica do projeto, não escreva o teste.
+
+### Teste de valor de estilo
+
+Se você conferir uma cor ou um espaço num teste de unidade, o teste falha a cada ajuste do desenho e repete o que a história mostra.
+
+1. Apague a conferência do valor de estilo.
+2. Cubra a aparência com a história e a evidência visual.
+3. Teste o comportamento e o que a tecnologia assistiva lê.
 
 ### Título com "should"
 

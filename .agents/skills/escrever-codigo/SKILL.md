@@ -3,7 +3,7 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   related:
     - criar-commit
     - criar-pull-request
@@ -63,6 +63,9 @@ O valor que o desenho pede e não tem token não é gravado em silêncio: pare e
 Proponha as saídas: usar o token mais próximo, pedir o token novo a quem cuida do sistema de design, ou gravar o valor fixo com um comentário e a pendência declarada.
 Siga a escolha da pessoa e registre-a na descrição do pull request.
 
+Quando o sistema de estilos tem condição e tokens de tema, o tema vive dentro do componente.
+Quem usa o componente não passa uma variante só para trocar cor, como `light`, `dark`, `isDark` ou `theme`, e o componente não ganha uma ponte de variáveis de CSS para um tema que o sistema já resolve.
+
 ### Passo 4
 
 Organize o código para que cada mudança futura aconteça num lugar só.
@@ -73,6 +76,11 @@ Checagens que se acumulam, como recusas de uma validação, viram uma lista de f
 ### Passo 5
 
 Antes de criar um componente, siga `Antes de criar um componente`: leia o desenho de origem, e chame as habilidades do repositório para criar componentes, na ordem dada, em vez de refazer o passo a passo à mão. Sem habilidade do repositório, siga o componente mais parecido que já existe.
+
+Ao migrar um componente que já existe de uma biblioteca para o sistema de estilos do projeto, escreva a marcação própria no padrão de acessibilidade do tipo e não deixe uma ponte para a biblioteca antiga, como variáveis de CSS, `!important` ou um invólucro.
+Se a biblioteca antiga precisa ficar, diga por quê e pergunte antes.
+Antes e depois, meça a posição e o tamanho de cada filho, como o ícone e o espaço nas bordas, em cada largura que o componente tem.
+Só as cores e os tamanhos iguais não provam que a tela é a mesma: o componente antigo pode ter um espaço escondido, como um recuo ao lado do ícone, que a marcação nova não repete.
 
 ### Passo 6
 
@@ -141,6 +149,14 @@ Se você montar o componente sem chamar a habilidade do repositório, ele sai se
 1. Leia o desenho de origem.
 2. Chame as habilidades do repositório na ordem dada.
 
+### Migração comparada só pelo estilo
+
+Se você migrar um componente e comparar só os estilos computados, cada propriedade confere e o ícone ainda muda de lugar, porque o espaço escondido do componente antigo se perdeu.
+
+1. Meça antes e depois a posição e o tamanho de cada filho, em cada largura.
+2. Compare a distância do ícone e do texto até cada borda.
+3. Diga na resposta o que mediu e o que mudou.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -185,6 +201,8 @@ Mudei a função sem comentário novo. Um `eslint-disable-next-line` com o motiv
 - O nome que você usa sempre parece o certo. Acertar por hábito não prova que o repositório tem essa regra, e a pessoa pergunta de onde veio.
 - Reutilizar a worktree aberta parece mais rápido. Com `Cópia de trabalho` em `workspace` ou `worktree`, a tarefa abre uma cópia nova e ela fica no fim.
 - O código pronto parece o fim do pedido de implementar. O fim é o link do pull request.
+
+- Os estilos computados iguais parecem provar a mesma tela. A posição de cada filho pode ter mudado, como o ícone que encosta na borda quando o recuo escondido do componente antigo some.
 
 ## Scripts disponíveis
 
