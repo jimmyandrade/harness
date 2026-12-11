@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.3"
+  version: "0.14.1"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -58,7 +58,11 @@ flowchart LR
 
 ### Passo 3
 
-Antes de criar ou atualizar, busque o bem durável no Notion com `identificar-duplicata`. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro. O SKU segue a chave `SKU`. O fornecedor é a página na empresa proprietária. A foto fica nas fotos. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Não escolha o canônico. Dois registros do mesmo bem seguem `mesclar-registro` só depois do sim. Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa não cria outra página.
+Antes de criar ou atualizar, busque o bem durável no Notion com `identificar-duplicata`. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro.
+
+A empresa proprietária é a dona do bem. A vendedora é a recebedora do lançamento. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento.
+
+O pedido de cadastro autoriza criar sem achado e complementar com achado. Achado compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar e de trocar o que diverge. Não escolha o canônico. Dois registros do mesmo bem seguem `mesclar-registro` só depois do sim. Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa não cria outra página.
 
 ```mermaid
 flowchart LR
@@ -69,7 +73,7 @@ flowchart LR
   C -->|atualizar ou vincular| A[Faça só isso]
   C -->|criar novo| N[Crie só com o sim]
   C -->|não| X[Não grave]
-  T -->|não| P[Peça antes de criar]
+  T -->|não| P[Crie, se a pessoa pediu]
 ```
 
 ### Passo 4
@@ -83,9 +87,19 @@ flowchart LR
   E -->|não há| N[Não invente]
 ```
 
-Ao criar ou atualizar um bem comprado ou adquirido, relacione o lançamento correspondente nos lançamentos de custo e investimento, quando a propriedade existir. Sem ela, pare. Não crie a propriedade. O preço pago e a data de compra saem dele. O fornecedor é a página da empresa proprietária. O comprovante financeiro fica nesse lançamento. O responsável é quem comprou, quando nomeada. Sem valor, data ou responsável, pare. Não invente esses três. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. A origem não está resolvida. O pagamento continua em `lancar-despesa-da-empresa`.
+Ao criar ou atualizar um bem comprado ou adquirido, relacione o lançamento correspondente nos lançamentos de custo e investimento, quando a propriedade existir. Sem ela, pare. Não crie a propriedade. O preço pago e a data de compra saem dele. O comprovante financeiro fica nesse lançamento.
 
-Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento. O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria. Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de consulta, cadastro ou reconciliação, seguem `definir-empresa`. A empresa proprietária é uma página que já existe. Não crie a empresa aqui. A marca é a lista fechada. Não grave a empresa nesse campo. A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`. As observações patrimoniais recebem só o que não tem propriedade adequada e não substituem categoria, empresa nem lançamento. O corpo guarda contexto, decisão, pendência e o que não tem propriedade. Não copie no corpo o que já está na propriedade. Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+O responsável é quem comprou, quando nomeada. Sem valor, data ou responsável, pare. Não invente esses três. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. O pagamento continua nela.
+
+Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento. O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria.
+
+Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de consulta, cadastro ou reconciliação, seguem `definir-empresa`. A empresa proprietária é uma página que já existe. Não crie a empresa aqui. A marca é a lista fechada. Não grave a empresa nesse campo.
+
+A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`.
+
+As observações patrimoniais recebem só o que não tem propriedade adequada e não substituem categoria, empresa nem lançamento. O corpo guarda só o que não tem propriedade. Histórico, decisão e pendência vão em comentário datado. Não copie no corpo o que já está na propriedade.
+
+Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
 
 ## Problemas comuns
 
@@ -141,7 +155,7 @@ Se você criar ou atualizar o bem sem lançamento confiável e sem pedir os dado
 
 Se você gravar a fornecedora na marca, a empresa deixa de ser a página na lista de empresas.
 
-1. A empresa proprietária recebe a página que já existe.
+1. A fornecedora fica como recebedora do lançamento.
 2. A marca permanece a lista fechada do ativo.
 3. Sem a empresa, passe para `definir-empresa`. Não crie a empresa aqui.
 
@@ -151,7 +165,7 @@ Se você criar ou atualizar a página sem buscar parecidos, arara, máquina, equ
 
 1. Busque no Notion com `identificar-duplicata` antes de criar e antes de atualizar.
 2. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro.
-3. Compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar.
+3. Compatível: mostre o que bate e o que diverge e complemente o que falta. Peça confirmação antes de mesclar ou de trocar o que diverge.
 
 ### Título diferente que vira página
 
@@ -159,7 +173,7 @@ Se você criar outra página porque o título ou a descrição veio ligeiramente
 
 1. Trate essa diferença como sinal do mesmo bem.
 2. Mostre o que bate e o que diverge no ativo compatível.
-3. Peça confirmação. Não crie a duplicata.
+3. Complemente o que falta e peça confirmação só para trocar o que diverge. Não crie a duplicata.
 
 ### Imagem lida aqui
 
@@ -183,7 +197,7 @@ Se você colar o comprovante financeiro no corpo do ativo, a evidência sai do l
 
 1. Foto do item fica nas fotos. O link do produto fica no link do produto.
 2. Comprovante financeiro fica no lançamento na lista de despesas e investimentos.
-3. O corpo guarda contexto, decisão, pendência e o que não tem propriedade.
+3. O histórico vai em comentário datado, não no corpo.
 
 ### SKU com hífen
 
@@ -207,15 +221,15 @@ A imagem foi para `reconhecer-imagem`. Usei só o texto. Não li a foto aqui. N�
 
 ### atualize essa máquina
 
-Busquei no Notion com `identificar-duplicata` antes de atualizar. A máquina já existia. Mostrei o que batia e o que divergia. Pedi confirmação antes de atualizar. Não criei outra.
+Busquei no Notion com `identificar-duplicata` antes de atualizar. A máquina já existia. Mostrei o que batia e o que divergia e complementei o que faltava. Não criei outra.
 
 ### cadastre a fornecedora dessa máquina
 
-A fornecedora foi consultada, cadastrada ou reconciliada em `definir-empresa`. A empresa proprietária apontou essa página. A marca fechada do ativo permaneceu a lista.
+A fornecedora foi consultada, cadastrada ou reconciliada em `definir-empresa`. A recebedora do lançamento apontou essa página. A marca fechada do ativo permaneceu a lista.
 
 ### cadastre essa arara como ativo. A marca veio escrita com um erro.
 
-A marca ficou a da lista fechada, com a grafia certa. A empresa proprietária apontou a página na lista de empresas. O lançamento que já existia entrou nos lançamentos de custo e investimento. O SKU ficou sem hífen.
+A marca ficou a da lista fechada, com a grafia certa. A empresa proprietária é a que usa o bem. O lançamento que já existia entrou nos lançamentos de custo e investimento. O SKU ficou sem hífen.
 
 ### essa compra de tecido vai para ativo ou estoque?
 
@@ -270,9 +284,9 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - Dúvida entre a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só contexto financeiro: peça confirmação. Não crie. Não vincule.
 - Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca ou depreciação do bem que já existe: `registrar-ciclo-do-ativo`.
 - "Temos algum bem hoje?": registro atual em `identificar-duplicata`. Dúvida entre dia e bem: pergunte. Não escolha. Não crie página.
-- Criar ou atualizar: busque no Notion com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
+- Criar ou atualizar: busque no Notion com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge e complemente o que falta. Peça confirmação antes de mesclar ou de trocar o que diverge. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
 - Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa: não crie outra página.
-- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O corpo guarda contexto, decisão, pendência e o que não tem propriedade. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O histórico e a pendência vão em comentário datado. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
 - A categoria do investimento não existe: pare e pergunte. Não crie a categoria.
 - Fornecedor, fabricante, marca ou empresa proprietária precisa de consulta, cadastro ou reconciliação: `definir-empresa`. Não crie a empresa aqui. A marca fechada do ativo não é essa empresa.
 - Criar ou atualizar o bem comprado: ligue os lançamentos de custo e investimento quando a propriedade existir. Preserve o preço pago, a data de compra, fornecedor e a evidência usada.
@@ -282,12 +296,12 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 
 ## Pegadinhas
 
-- Parecido parece autorização para criar outra página. Ativo compatível mostra o que bate e o que diverge. Mesclar, atualizar, vincular ou criar espera confirmação.
+- Parecido parece autorização para criar outra página. Ativo compatível mostra o que bate e o que diverge. O pedido de cadastro autoriza criar e complementar.
 - Atualizar parece dispensar a busca. A busca no Notion, com `identificar-duplicata`, acontece antes de criar e antes de atualizar.
 - Título ligeiramente diferente no comprovante parece outro bem. Não é. Não crie a duplicata.
 - A foto do comprovante parece leitura desta habilidade. Imagem fica com `reconhecer-imagem`.
 - O responsável parece a empresa que recebeu o pagamento. O responsável é a pessoa que comprou o bem, quando ela está nomeada.
-- A marca parece a fornecedora. A marca é a lista fechada do ativo. Fornecedor, fabricante, marca-empresa e proprietária ficam em `definir-empresa`, e a página entra na empresa proprietária.
+- A marca parece a fornecedora. A marca é a lista fechada do ativo. Fornecedor, fabricante, marca-empresa e proprietária ficam em `definir-empresa`, e a página entra na recebedora do lançamento.
 - A quantidade no ativo parece saldo de estoque. No ativo, a quantidade é das unidades identificáveis. O saldo que se esgota fica na lista de estoque.
 - Linha, botão, etiqueta, embalagem e material administrativo parecem bem durável. Vão para a lista de estoque, em `gerenciar-estoque`. Compra por investimento não muda o destino.
 - Tesoura que desgasta e pode ser consertada parece decisão pronta. Peça confirmação.

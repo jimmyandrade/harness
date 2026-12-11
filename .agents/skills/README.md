@@ -640,6 +640,7 @@ flowchart LR
   definir_data_significativa --> escrever_data
   definir_data_significativa --> procurar_data_significativa
   definir_empresa --> definir_grafia
+  definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
   definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
@@ -1232,6 +1233,7 @@ flowchart LR
   procurar_antes_de_perguntar --> procurar_tarefa
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
+  procurar_cnpj --> completar_despesa_de_compra
   procurar_cnpj --> definir_empresa
   procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
