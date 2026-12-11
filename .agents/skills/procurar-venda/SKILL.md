@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - definir-grafia
     - evoluir-habilidade
@@ -54,6 +54,8 @@ Use todo critério que a pessoa deu, ou que a habilidade que chamou passou. Um s
 - Número do pedido, link do pedido e identificador da transação: são três dados. Busque cada um na propriedade dele, pelo valor exato.
 - Valor: compare com o valor pago pelos produtos, com o valor com frete e com o valor recebido, e diga com qual bateu.
 
+Toda venda tem ponto de contato: não existe receita sem um ponto de contato associado. Ao procurar por data, período ou valor, leia antes as datas dos pontos de contato, como a feira, o evento e a loja virtual, e use-as para achar a venda: ela cai dentro das datas de um ponto. Um período sem ponto de contato ativo não tem receita esperada, e uma venda sem ponto, ou fora das datas dele, é divergência a mostrar.
+
 ### Passo 3
 
 Carregue o esquema da fonte de dados antes de consultar e use as propriedades que ele traz. Faça a consulta direta com todos os critérios juntos. A busca semântica serve só para achar a página de uma pessoa, de um produto ou de um ponto pelo nome. Não busque no workspace inteiro.
@@ -65,6 +67,8 @@ Com mais de um critério e nenhuma venda que bata com todos, consulte de novo co
 Leia cada página achada. Para cada venda, mostre o link da página, o pedido, a data e a hora no fuso da pessoa, o valor, o status do pagamento, a pessoa cliente, as variantes e as unidades ligadas. Com mais de uma venda, use uma tabela, uma linha por venda.
 
 Um dado vazio na página sai como vazio. Não invente e não complete com o que a pessoa contou. Um valor calculado sai como a página mostra.
+
+Mostre também o ponto de contato de cada venda, com as datas dele. A venda sem ponto de contato, ou com data fora das datas do ponto, sai marcada como divergência, e esta habilidade não a corrige.
 
 ### Passo 5
 
@@ -125,6 +129,14 @@ Se você disser só que não achou quando uma venda bate com o dia e diverge no 
 2. Mostre a venda que bate em parte, com o que bate e o que diverge.
 3. Não diga que ela é a venda pedida.
 
+### Período buscado sem olhar os pontos de contato
+
+Se você procurar a receita de um período sem ler as datas dos pontos de contato, a venda que cai fora delas passa por normal, e a que falta num ponto ativo ninguém percebe.
+
+1. Leia as datas dos pontos de contato do período antes de consultar as vendas.
+2. Busque as vendas dentro dessas datas e mostre o ponto de contato de cada uma.
+3. Venda sem ponto, ou fora das datas dele, entra como divergência. Período sem ponto ativo não tem receita esperada.
+
 ### Nome de banco inventado
 
 Se você escolher um banco ou uma propriedade que o projeto não definiu, a busca lê a lista errada e diz que a venda não existe.
@@ -149,6 +161,10 @@ Achei a página da pessoa, busquei também a forma Ana Sousa e mostrei as três 
 
 Não achei venda de 19/11/2026 com R$ 250,00 no valor pago, no valor com frete nem no valor recebido. Mostrei a única venda desse dia, de R$ 230,00, e disse que o dia bate e o valor diverge. Não criei a venda.
 
+### temos receita em dezembro?
+
+Li as datas dos pontos de contato de dezembro e busquei as vendas dentro delas. Mostrei cada venda com o ponto de contato e as datas dele, e marquei como divergência a única venda sem ponto. Os dias sem ponto de contato ativo ficaram sem receita esperada.
+
 ### já lançamos o pedido 1042?
 
 Duas páginas têm o pedido 1042. Mostrei as duas, com a data, o valor e a cliente de cada uma, e não escolhi.
@@ -161,6 +177,8 @@ Duas páginas têm o pedido 1042. Mostrei as duas, com a data, o valor e a clien
 - A página da pessoa, do produto ou do ponto não existe: diga isso e que, por esse critério, não há venda ligada. Não cadastre.
 - Duas páginas da mesma pessoa: busque as vendas das duas e diga que há duas páginas.
 - A venda existe sem pedido, sem pessoa cliente ou sem unidade: mostre e diga o que está vazio.
+- A venda existe sem ponto de contato, ou com data fora das datas dele: mostre como divergência. Não existe receita sem ponto de contato associado.
+- O período não tem nenhum ponto de contato com data dentro dele: diga que não há receita esperada e busque mesmo assim, para mostrar a venda que apareceu sem ponto.
 - O pedido da loja chegou depois da venda real: a data buscada é a da venda. Sem resultado, busque também pela data do lançamento na loja e diga qual das duas bateu.
 - O banco de vendas não está no workspace conectado: pare. Não use outra lista.
 - O pedido é completar ou corrigir a venda achada: siga `lancar-venda`.
@@ -173,6 +191,7 @@ Duas páginas têm o pedido 1042. Mostrei as duas, com a data, o valor e a clien
 - A venda parece ter o produto no título. O produto e a variante estão nas unidades ligadas.
 - Não achar parece provar que a venda não existe. Ela pode estar com outro valor, outra data ou sem a pessoa cliente: a busca por um critério só mostra.
 - A venda achada com um campo vazio parece pedir o preenchimento. Esta habilidade não escreve.
+- A data da venda parece bastar para achá-la. A receita só existe dentro das datas de um ponto de contato: leia essas datas antes e use-as na busca.
 
 ## Scripts disponíveis
 
