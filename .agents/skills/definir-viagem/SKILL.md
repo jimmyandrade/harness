@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.3"
+  version: "0.7.4"
   related:
     - acompanhar-veiculo
     - definir-agenda
@@ -116,7 +116,7 @@ Com o link ou o código da reserva e sem nome ou endereço, leia a reserva antes
 No navegador, a página que pede login abre na aba em que a pessoa entrou.
 Não entre por ela nem use senha.
 
-Grave o código da reserva, o endereço, o anfitrião, o check-in, o checkout e a regra de cancelamento na hospedagem.
+Grave o código da reserva, o endereço, o anfitrião, o check-in, o checkout e a política de reembolso na hospedagem.
 
 ```mermaid
 flowchart LR
