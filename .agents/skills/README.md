@@ -1086,6 +1086,8 @@ flowchart LR
   lancar_venda --> sincronizar_estoque_dos_canais
   ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
+  ler_anexo_da_conversa --> identificar_pagamento
+  ler_anexo_da_conversa --> lancar_despesa_da_empresa
   ler_anexo_da_conversa --> reconhecer_imagem
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
