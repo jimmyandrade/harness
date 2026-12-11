@@ -2,7 +2,7 @@
 name: analise-de-atendimento
 description: Formato da análise de um atendimento falado, com a nota por critério, a evidência da transcrição, a fonte de cada critério, as divergências e as orientações para o próximo atendimento.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 ## Contexto
@@ -13,7 +13,7 @@ A análise diz o que a conversa mostra e o que as fontes pedem. O que a conversa
 
 ## Formato
 
-# Análise do atendimento: <peça ou assunto principal>
+# Análise do atendimento: <produto ou assunto principal>
 
 **Atendimento:** <link da linha do atendimento>
 **Data da análise:** <data>
@@ -63,6 +63,6 @@ A análise diz o que a conversa mostra e o que as fontes pedem. O que a conversa
 
 ## Estilo
 
-Escreva no idioma das respostas do projeto, com a marca e as peças como o cadastro as grafa. Cite a transcrição em trechos curtos, nunca a conversa inteira. Não dê nota numérica nem compare quem atendeu com outra pessoa.
+Escreva no idioma das respostas do projeto, com a marca e os produtos como o cadastro os grafa. Cite a transcrição em trechos curtos, nunca a conversa inteira. Não dê nota numérica nem compare quem atendeu com outra pessoa.
 
 Cada orientação é uma ação que quem atendeu pode fazer no próximo atendimento, sem repreensão. Entregue todas, sem cortar nenhuma, agrupadas pela prioridade que `priorizar-itens` dá pelo impacto no resultado da venda, com uma frase de motivo em cada uma. Uma categoria sem orientação sai do texto. Escreva-as no tom de voz da marca.

@@ -1,8 +1,8 @@
 ---
 name: briefing-de-atendimento
-description: Formato do briefing que resume um atendimento falado a uma pessoa cliente, separando quem atendeu da pessoa cliente, com as peças, o interesse, as perguntas, os combinados e as correções feitas na transcrição.
+description: Formato do briefing que resume um atendimento falado a uma pessoa cliente, separando quem atendeu da pessoa cliente, com os produtos, o interesse, as perguntas, os combinados e as correções feitas na transcrição.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 ## Contexto
@@ -13,7 +13,7 @@ O briefing é um resumo e não substitui a transcrição. Cada campo traz só o 
 
 ## Formato
 
-# Atendimento: <peça ou assunto principal>
+# Atendimento: <produto ou assunto principal>
 
 **Data e hora:** <data e hora do atendimento>
 **Ponto de contato:** <feira, loja ou local, ou "não informado">
@@ -23,13 +23,13 @@ O briefing é um resumo e não substitui a transcrição. Cada campo traz só o 
 **Aviso de gravação:** <dado | não dado | não confirmado>
 **Resultado:** <vendeu | não vendeu | vai pensar | retorno combinado | não mostrado pela conversa>
 
-## Peças apresentadas
+## Produtos apresentados
 
-- <nome da peça no cadastro de produtos>: <preço, tamanho ou condição dita na conversa>
+- <nome do produto no cadastro de produtos>: <preço, tamanho ou condição dita na conversa>
 
 ## Interesse
 
-- <peça em que a pessoa cliente demonstrou interesse e como demonstrou, ou "nenhum demonstrado">
+- <produto em que a pessoa cliente demonstrou interesse e como demonstrou, ou "nenhum demonstrado">
 
 ## Perguntas e objeções da pessoa cliente
 
@@ -55,7 +55,7 @@ O briefing é um resumo e não substitui a transcrição. Cada campo traz só o 
 
 ## Estilo
 
-Escreva no idioma das respostas do projeto, com o nome da marca e das peças como o cadastro os grafa. Cada campo do cabeçalho cabe numa linha. Não dê nota nem opinião sobre a abordagem: o briefing diz o que aconteceu, e a avaliação é da análise.
+Escreva no idioma das respostas do projeto, com o nome da marca e dos produtos como o cadastro os grafa. Cada campo do cabeçalho cabe numa linha. Não dê nota nem opinião sobre a abordagem: o briefing diz o que aconteceu, e a avaliação é da análise.
 
 Em `O que quem atendeu disse, na ordem`, descreva o que foi dito sem copiar a transcrição. Não cite a transcrição inteira nem uma fala longa, porque a transcrição bruta já está guardada.
 
