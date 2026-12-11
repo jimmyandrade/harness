@@ -616,6 +616,8 @@ flowchart LR
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
   definir_contrato --> procurar_oportunidade
+  definir_contrato --> rascunhar_mensagem
+  definir_contrato --> redigir_mensagem_para_uma_pessoa
   definir_convidado --> definir_agenda
   definir_convidado --> definir_inscricao
   definir_convidado --> procurar_agenda
