@@ -385,9 +385,11 @@ flowchart LR
   classificar_estado_do_termo --> gravar_termos_no_vocabulario
   classificar_estado_do_termo --> validar_plano_de_vocabulario
   classificar_melhoria_tecnica --> priorizar_itens
+  comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post
   comentar_em_post --> redigir_com_tom_de_voz
+  comentar_em_post --> usar_gerenciador_de_senhas
   comparar_mensagem_enviada --> definir_vocabulario
   comparar_mensagem_enviada --> enviar_mensagem_no_slack
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
