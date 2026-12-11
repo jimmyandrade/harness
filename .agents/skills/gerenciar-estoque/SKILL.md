@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.3.0"
   related:
     - definir-ativo-imobilizado
     - definir-lancamento-financeiro
@@ -48,6 +48,8 @@ Antes de criar outro item, busque com `identificar-duplicata`. Provável: mostre
 ### Passo 4
 
 O efeito no caixa segue `definir-lancamento-financeiro`. A despesa relacionada aponta o lançamento que já existe. Sem ele, não invente o pagamento. Não grave o pagamento aqui. Não crie a categoria de custo. Reposição sem a quantidade que a pessoa quer comprar: informe o saldo e pergunte. Não invente o quanto repor.
+
+Item que chegou junto de outra compra, como o rolo de etiquetas que vem com a impressora, entra no estoque ligado ao lançamento que já existe, sem novo pagamento e sem criar despesa. O custo do item vem de um valor de referência que a pessoa dá, como o preço do rolo avulso. Sem ele, pergunte; não divida o valor da compra por conta própria.
 
 ## Problemas comuns
 
@@ -95,6 +97,7 @@ Informei o saldo. A quantidade a comprar não estava dita. Perguntei. Não inven
 
 - Lote e volume parecem unidade do saldo. A chave `Unidades do saldo` aceita metro, unidade, pacote, rolo e kit.
 - A quantidade adquirida parece o saldo. Ela é a quantidade comprada. O disponível é o saldo atual.
+- Todo item de estoque parece ter a própria compra. O que veio junto de outra compra aponta para o lançamento dela e não cria despesa.
 - Compra de estoque parece incluir o pagamento. O dinheiro segue `definir-lancamento-financeiro`.
 
 ## Scripts disponíveis

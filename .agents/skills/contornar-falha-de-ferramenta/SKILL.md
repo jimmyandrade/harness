@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um conector ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
     - usar-gerenciador-de-senhas
@@ -51,6 +51,8 @@ stateDiagram-v2
   Meio --> Pedir: todos falharam
 ```
 
+Arquivo ou anexo que não baixa, como o comprovante de uma página do Notion, tem meios próprios, nesta ordem: as ferramentas de download do conector, que geram um link novo; o arquivo que a pessoa já mandou na conversa; a cópia no computador da pessoa; o navegador. O link assinado de um anexo expira em minutos, e o comando de rede da sessão só alcança os domínios permitidos. Um 403 no link, vindo desse comando, aponta para isso, não para arquivo ausente.
+
 Uma negativa de permissão ou de segurança não é falha técnica, e nenhum outro meio a contorna. Uma ação com efeito fora, como enviar, publicar ou apagar, pede o sim da pessoa mesmo quando o meio muda.
 
 ### Passo 3
@@ -63,7 +65,7 @@ Um texto enviado por engano é dito à pessoa na hora, com o lugar e o horário,
 
 ### Passo 4
 
-Só pare e peça quando todos os meios que existem na sessão falharam. Diga quais tentou, o que cada um devolveu, qual funcionou e a causa mais provável, como hipótese.
+Só pare e peça quando todos os meios que existem na sessão falharam. Diga quais tentou, o que cada um devolveu, qual funcionou e a causa mais provável, como hipótese. Nunca diga só que não conseguiu abrir ou ler: o motivo vai junto, mesmo quando a tarefa segue sem o arquivo, e a resposta marca o que ficou sem conferir.
 
 Um serviço sem meio na sessão não adia a resposta dos outros: entregue o que os outros meios mostraram, marque o serviço como não conferido e, na mesma resposta, peça à pessoa que o conecte, com o nome do serviço, o que será lido e onde se conecta. Dizer só que não há conexão deixa a pessoa sem o próximo passo.
 
@@ -136,6 +138,7 @@ Conferi a loja virtual pelo conector. Não há meio na sessão para o Mercado Pa
 - A mesma chamada falhar duas vezes parece provar falta de acesso. Pode ser outra conta, outro espaço ou um caminho que a ferramenta não alcança.
 - O navegador parece o caminho mais certo. Ele é o que mais gasta, e a API da própria página costuma responder.
 - Não ter conexão parece fim da tarefa. A conexão é uma coisa que a pessoa liga: peça, com o nome do serviço, na mesma resposta em que entrega o resto.
+- O link de um anexo parece durar. Ele expira em minutos, e o 403 de um download pelo comando de rede não prova que o arquivo sumiu: peça o link novo ao conector.
 - Um clique na busca parece abrir a busca. Se não abriu, o foco fica na caixa da conversa e o Enter envia.
 
 ## Scripts disponíveis

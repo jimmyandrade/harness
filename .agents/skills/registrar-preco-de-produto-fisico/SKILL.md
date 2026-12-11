@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.4"
+  version: "0.9.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -85,7 +85,7 @@ O que for anterior às linhas dessa fonte pode estar no histórico de versões d
 
 Leia as versões da página do produto e, quando as variantes têm preços diferentes por outro motivo que o tamanho, as da variante pedida. `Banco de variações` vazio: use `procurar-antes-de-perguntar`. Não leia as da unidade.
 
-O Notion não garante guardar as versões, e o plano limita o prazo, como os cerca de 30 dias vistos num caso. Diga a partir de que data a página tem versões. Pergunte só o que nada respondeu e diga qual fonte consultou.
+O Notion limita o prazo das versões. Diga a partir de que data a página tem versões. Pergunte só o que nada respondeu e diga qual fonte consultou.
 
 A loja virtual pode ter uma ferramenta de sugestão de preço por IA. O histórico de publicações dela mostra, por produto, o preço antigo, o preço novo, a data e hora e o tipo, como redução. Ele só se lê no painel da loja, porque não há API, e alcança mudanças que as versões da página já não guardam. Leia-o quando a fonte do histórico não responde e a loja usa a ferramenta.
 
@@ -95,6 +95,8 @@ Ao registrar uma mudança de preço de catálogo, acrescente uma linha na fonte 
 
 Nunca edite nem apague uma linha antiga: a correção vai numa linha nova.
 
+Grave também a definição de preço e de custo num comentário datado na página do produto ou da variante, sem a pessoa pedir. O corpo não leva histórico. Histórico achado no corpo: copie para comentários datados, confira e só então peça para limpar o corpo.
+
 Produto sem nenhuma linha no histórico: antes de registrar a mudança, acrescente a linha de carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
 
 Sem fonte para o que veio antes, não invente preço nem data: a carga inicial leva o preço atual e a data da fonte, e a resposta diz que o histórico anterior não existe. Uma mudança mais antiga que uma fonte mostrar depois, como a publicação da ferramenta de sugestão, entra como linha própria, na ordem da vigência.
@@ -103,11 +105,11 @@ A remarcação publicada pela ferramenta de sugestão entra com a data e hora da
 
 Campos da linha, ligados às propriedades pelo mapeamento de dados do projeto:
 
-- o produto, as variantes que a mudança cobre, e o canal, varejo ou atacado. Variantes que só diferem pelo tamanho têm sempre o mesmo preço e entram na mesma linha;
+- o produto, as variantes que a mudança cobre e o canal, varejo ou atacado. O preço vigente fica na variante quando o mapeamento tem a propriedade nela, e só no produto quando não tem. Variantes de mesmo preço, como as de tamanho, entram na mesma linha, ainda que o custo difira;
 - o motivo, obrigatório, e quem decidiu, obrigatório;
-- o preço anterior e o novo;
+- o preço anterior e o novo, à vista e a prazo, cada um na sua propriedade mapeada. Sem a propriedade do a prazo, pare e recomende o campo; nunca grave o a prazo no campo do à vista;
 - a vigência, a partir de que data;
-- o custo na data, copiado no dia e nunca recalculado;
+- o custo da variante na data, copiado no dia e nunca recalculado;
 - o preço de comparação, que não passa do menor preço praticado nos 30 dias anteriores à redução.
 
 A justificativa da linha leva o racional do Passo 6, inclusive o cálculo das taxas quando o preço de etiqueta sai do à vista.
@@ -144,7 +146,6 @@ Quando o preço de etiqueta sai do preço à vista, a justificativa traz o cálc
 
 Onde registrar o preço de um ponto de venda é `Destino do preço de um ponto de venda`. Com ele vazio, pergunte à pessoa onde registrar e não escolha. `Fonte do estoque por local` vazia também se pergunta.
 
-Não invente nome de banco nem de propriedade para o que o projeto não definiu: nenhum nome de banco entra nesta skill.
 
 ### Passo 8
 
@@ -156,7 +157,7 @@ Todo produto cadastrado num canal leva foto. Use a foto do produto isolado, de f
 
 Envie a foto pela ferramenta de envio de arquivo do navegador, com o caminho do arquivo, numa sessão que tem o arquivo e o navegador no mesmo computador. Sem essa ferramenta na sessão, abra uma no computador da pessoa antes de desistir. Não preencha o campo de arquivo com script na página: a checagem de permissões bloqueia. Só sem nenhum desses meios, entregue a foto à pessoa e diga onde clicar.
 
-Depois de salvar, releia o nome no canal. Um canal pode trocar as maiúsculas, como "beRá" por "Berá", e recusar o nome que só difere nelas, dizendo que ele já existe. Tente a correção uma vez, no produto que agrupa as variações, e releia depois de recarregar a página. Se o canal voltar a trocar, deixe o nome dele e diga isso na resposta. Não use nome provisório para contornar.
+Depois de salvar, releia o nome no canal: ele pode trocar maiúsculas e recusar o nome que só difere nelas. Tente a correção uma vez, no produto que agrupa as variações, e releia depois de recarregar. Se o canal voltar a trocar, deixe o nome dele e diga isso na resposta, sem nome provisório.
 
 A resposta diz, por canal, o preço antes e depois, ou que o produto foi cadastrado.
 

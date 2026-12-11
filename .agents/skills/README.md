@@ -1054,6 +1054,7 @@ flowchart LR
   lancar_despesa_da_empresa --> anexar_arquivo_no_notion
   lancar_despesa_da_empresa --> completar_despesa_de_compra
   lancar_despesa_da_empresa --> conciliar_recebimento
+  lancar_despesa_da_empresa --> contornar_falha_de_ferramenta
   lancar_despesa_da_empresa --> definir_ativo_imobilizado
   lancar_despesa_da_empresa --> definir_cartao
   lancar_despesa_da_empresa --> definir_empresa
@@ -1350,6 +1351,7 @@ flowchart LR
   realizar_compra --> lancar_despesa_da_empresa
   realizar_compra --> pesquisar_compra
   realizar_compra --> redigir_com_tom_de_voz
+  reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> criar_oportunidade
   reconhecer_imagem --> definir_grafia
   reconhecer_imagem --> definir_inscricao
