@@ -5,9 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.5"
+  version: "0.6.0"
   related:
     - anexar-arquivo-no-notion
+    - definir-grafia
     - definir-obrigacao-financeira
     - evoluir-habilidade
     - lancar-despesa-da-empresa
@@ -73,6 +74,14 @@ Não deixe o comprovante só no chat nem num arquivo temporário.
 
 Todo comprovante fica no Notion antes de ir por e-mail ou mensagem: primeiro grave, depois envie.
 
+Comprovante de Pix para um prestador que fatura, como a tag de pedágio, não traz a fatura: ache-a no portal do prestador, no navegador da pessoa, pelo valor pago e pela data, e leia a fatura e a nota fiscal. O portal e a nota podem divergir: o valor original é o da nota fiscal e o valor pago é o do comprovante. Uma diferença que nenhum documento explica fica dita na descrição como não explicada e entra nas pendências. Não a grave como juros nem como multa.
+
+O selo de situação do portal, como vencida, pode não ter mudado depois do pagamento: não o use como prova de que a cobrança segue em aberto.
+
+Quando a pessoa que pagou não é a que deve, grave quem pagou em `Pago por`, separado de quem deve, e diga que o reembolso entre elas está pendente. A obrigação de reembolso existente muda só com o sim da pessoa.
+
+A lista pessoal ou da empresa segue o histórico da obrigação: uma despesa do mesmo contrato já lançada numa lista decide onde esta entra. Se a fatura traz passagens de viagem da empresa, diga que a finalidade de cada passagem está pendente, sem trocar de lista sozinho.
+
 A lista sem essa propriedade é limitação do banco: diga isso e recomende uma propriedade de arquivos.
 A propriedade só é criada com a autorização da pessoa, e ela passa a ser regra da lista.
 
@@ -84,7 +93,7 @@ Ao citar uma fatura vencida ou a vencer, diga o vencimento e o valor. Sem o valo
 
 ### Passo 5
 
-Confira a página salva e entregue a despesa, a obrigação ligada e as pendências. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Confira a página salva e o anexo lido de volta. Ligue a despesa à obrigação, nos dois lados, somando à lista de despesas dela sem apagar as que já estão, e atualize a próxima ação da obrigação com o que mudou. Entregue a despesa, a obrigação ligada e as pendências. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -110,6 +119,14 @@ Se você lançar o gasto pessoal de uma pessoa sócia na lista da empresa, a con
 
 1. Lance na lista de despesas da pessoa.
 2. Pergunte a finalidade quando ela não estiver clara.
+
+### Diferença entre o pago e a nota tratada como multa
+
+Se você gravar a diferença entre o comprovante e a nota fiscal como juros ou multa sem documento que a separe, o registro afirma um fato que ninguém provou.
+
+1. Grave o valor original da nota fiscal e o valor pago do comprovante.
+2. Diga na descrição que a diferença não foi explicada e ponha a confirmação com o prestador nas pendências.
+3. Preencha juros ou multa só quando um documento os separar.
 
 ### Fatura marcada como paga
 
@@ -141,6 +158,9 @@ Lancei como despesa avulsa, sem obrigação, com o valor e a data de pagamento d
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - Ser sócia da empresa parece tornar o gasto da empresa. A finalidade decide.
 - Fatura com vencimento parece despesa paga. Sem comprovante, ela segue em aberto.
+- O Pix parece completo sem a fatura. Ele só prova o valor e a data: a composição está no portal do prestador.
+- O total do portal parece o valor original. A nota fiscal é a fonte do original, e o portal pode somar encargos que ela não tem.
+- Quem aparece como origem do Pix parece uma pessoa estranha ao caso. O comprovante traz o nome civil: confira no cadastro, por `definir-grafia`, antes de dizer quem pagou.
 - O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
