@@ -1,9 +1,9 @@
 ---
 name: anexar-arquivo-no-whatsapp
-description: Anexa e envia um arquivo já aprovado pelo WhatsApp Web, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento. Não serve para redigir o texto, escolher o destino nem enviar só texto.
+description: Anexa e envia o arquivo original já aprovado pelo WhatsApp Web, nunca um print dele, imagem como foto e nunca como figurinha, ou documento, numa conversa, num grupo ou num canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, um convite com imagem, uma postagem ou um documento. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.1"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
@@ -35,7 +35,8 @@ flowchart LR
 ```
 
 Quem chama já tem o destino, o arquivo e o sim da pessoa a essa imagem e a esse destino. Sem o sim, não envie.
-O acesso ao WhatsApp Web segue `usar-whatsapp-web`: a mesma aba, o aviso de outra janela, o QR code e a sessão dona. O anexo e os scripts de captura e restauração são desta habilidade.
+O acesso ao WhatsApp Web segue `usar-whatsapp-web`: a mesma aba, o aviso de outra janela, o QR code e a sessão dona. O anexo e o script que o faz são desta habilidade.
+O que se envia é o arquivo original, como o PDF do comprovante ou a imagem, nunca um print do visualizador, que leva a barra dele junto e perde a nitidez. Com o arquivo fora do disco, só o baixe depois do sim da pessoa, que diz o nome, a origem e o tamanho dele.
 Antes de anexar, confira no cabeçalho o nome do destino: a aba pode estar noutra conversa. Use PNG ou JPEG. Converta o WebP antes, por exemplo com `sips -s format png <arquivo> --out <pasta da sessão>/<nome>.png`.
 
 A um terceiro, como um fornecedor, vai só o que ele pediu e que é do interesse dele. O comprovante do pagamento que a empresa fez a esse terceiro, pelo serviço dele, é do interesse dele. O comprovante de uma despesa interna, como o de uma corrida de entrega paga pela empresa a outro prestador, é controle financeiro: nunca vai ao terceiro que só pediu outra coisa. O mesmo vale para lançamento de despesa, nota e print interno. O arquivo que a pessoa manda para lançar uma despesa vai só ao registro da despesa, e só vai ao terceiro se ela pedir.
@@ -48,23 +49,20 @@ A pergunta do sim diz o que será anexado, pelo nome exato, e que o dado interno
 
 ### Passo 2
 
-O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada de arquivo que existe na página é a da Nova figurinha: mandar por ela envia uma figurinha. A entrada de Fotos e vídeos só nasce ao clicar nessa opção, e o seletor nativo não se opera pela automação. Por isso o script de captura roda antes do clique.
+O menu Anexar tem Documento, Fotos e vídeos e Nova figurinha. A única entrada de arquivo que existe na página é a da Nova figurinha: mandar por ela envia uma figurinha. As entradas de Documento e de Fotos e vídeos só nascem ao clicar no item, e o seletor nativo não se opera pela automação.
 
-- [ ] Abra o destino e o menu Anexar.
-- [ ] Rode o script de captura.
-- [ ] Clique em Fotos e vídeos, ou em Documento para um documento.
-- [ ] Confira a entrada capturada: `data-wa-captured` preenchido e, para foto, `accept` com `video`. A que já existia, só com `image/*`, é a da figurinha: não use.
-- [ ] Ache o novo `file-input` com `find` ou `read_page` e envie o arquivo a ele com `file_upload`.
-- [ ] Confira a pré-visualização. Foto tem o campo de legenda e o botão de mais. Sem legenda é figurinha: feche no X e recomece.
+Elas são criadas quando o item do menu é clicado e destruídas em seguida, então `find` não as acha antes. O script faz essa escolha pelo nome do item do menu, guarda a entrada nova e a confere pelo `accept`, nunca por posição nem por uma referência decorada. A referência da entrada de figurinha, achada antes, não serve. Documento serve para PDF e outros arquivos, e Fotos e vídeos para a foto.
+
+- [ ] Abra o destino e confira o nome dele no cabeçalho.
+- [ ] Carregue o script na aba e rode `prepare` com o tipo, `document` ou `photo`. Se devolver `ok: false`, pare sem enviar e diga o motivo.
+- [ ] Mande o caminho do arquivo original à entrada que o `prepare` devolveu, com `file_upload`.
+- [ ] Rode `checkPreview` com o tipo e o nome do arquivo. Documento mostra o nome do arquivo e o número de páginas, nunca uma imagem solta. Foto tem o campo de legenda, e sem ele é figurinha. Se devolver `ok: false`, feche a pré-visualização no X e não envie.
 - [ ] Envie.
-- [ ] Rode o script de restauração.
-- [ ] Releia a lista de conversas: a prévia da linha diz "Foto" ou o nome do documento, nunca "Figurinha".
+- [ ] Rode `restore` e `checkSent`, e confira a bolha: o nome, o tipo e o tamanho. Releia também a lista de conversas: a prévia diz "Foto" ou o nome do documento, nunca "Figurinha".
 
-Documento e foto, sem o script de captura: copie o arquivo para a área de transferência do computador e cole no campo de mensagem do destino. No macOS, `osascript -e 'set the clipboard to (POSIX file "<caminho>")'` copia o arquivo, e `cmd+v` no campo abre a pré-visualização com o campo de legenda.
+Sem o script, siga o mesmo caminho à mão: escolha o item pelo nome no menu, confira o `accept` da entrada (documento aceita qualquer arquivo e foto aceita vídeo, e a da figurinha só imagem) e as duas conferências de pré-visualização e de envio. Copiar o arquivo para a área de transferência e colar no campo de mensagem também serve para um documento: no macOS, `osascript -e 'set the clipboard to (POSIX file "<caminho>")'` copia o arquivo, e `cmd+v` abre a pré-visualização.
 
-O arquivo precisa estar numa pasta que a sessão lê, como a pasta da sessão. Este caminho serve de primeira escolha para um PDF, que a entrada de figurinhas recusa com "o arquivo não é compatível".
-
-Confira a pré-visualização, digite a legenda no campo dela e envie. A conferência da lista de conversas do fim do Passo 2 vale igual.
+O arquivo precisa estar numa pasta que a sessão lê, como a pasta da sessão. Um PDF baixado do navegador fica em Downloads, com o nome que o navegador deu, como `receipt (2).pdf`: confira o nome real do arquivo antes de enviar. A entrada de figurinhas recusa o PDF com "o arquivo não é compatível".
 
 ### Passo 3
 
@@ -90,11 +88,26 @@ Se você enviar o arquivo à única entrada de arquivo da página, sem capturar 
 2. Confira a pré-visualização: sem legenda, feche e recomece.
 3. Depois do envio, leia a prévia da lista. Se disser "Figurinha", siga o Passo 4.
 
+### Print do visualizador enviado no lugar do arquivo
+
+Se você tirar um print do PDF aberto e o enviar, a mensagem leva a barra do visualizador, o texto sai ilegível e o destino não recebe o comprovante de verdade.
+
+1. Envie o arquivo original, o PDF ou a imagem, do disco.
+2. Sem o arquivo no disco, peça o sim da pessoa para baixá-lo, dizendo o nome, a origem e o tamanho.
+
+### Campo de arquivo escolhido por tentativa
+
+Se você escolher a entrada de arquivo por uma referência ou por chute, pode cair na da figurinha, e a pessoa só descobre depois do envio.
+
+1. Escolha pelo item do menu, com o `prepare`, e confira o `accept`.
+2. Rode `checkPreview` antes e `checkSent` depois do envio.
+3. Falha em qualquer conferência para o envio.
+
 ### Página deixada com o clique alterado
 
-Se você não rodar o script de restauração, o clique de qualquer entrada de arquivo continua alterado na aba.
+Se você não rodar o `restore`, o clique de qualquer entrada de arquivo continua alterado na aba.
 
-1. Rode o script de restauração depois do envio, também quando cancelar.
+1. Rode o `restore` depois do envio, também quando cancelar.
 
 ## Exemplos de entrada e saída
 
@@ -102,7 +115,11 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### mande o comprovante do Pix ao Caio, depois do sim da pessoa
 
-Converti o WebP para PNG, capturei a entrada de Fotos e vídeos, enviei o arquivo, vi a legenda na pré-visualização e enviei. A lista do Caio passou a dizer "Foto". Restaurei a aba.
+Converti o WebP para PNG e rodei o `prepare` para foto, que devolveu a entrada com vídeo no `accept`. Enviei o arquivo original, o `checkPreview` achou o campo de legenda e enviei. O `checkSent` passou e a lista do Caio disse "Foto". Restaurei a aba.
+
+### mande o PDF do comprovante, e o visualizador dele está aberto no navegador
+
+Não tirei print da tela. Usei o PDF da pasta da sessão, rodei o `prepare` para documento e enviei o arquivo. O `checkPreview` mostrou o nome do PDF, e o `checkSent` confirmou que a bolha não era figurinha.
 
 ### a gráfica pede o nome do motorista e o print da corrida, e a pessoa manda o comprovante bancário da corrida
 
@@ -129,6 +146,8 @@ Se o print que o terceiro pediu mostra valor, conta, CPF ou cartão, enviá-lo e
 
 ## Casos-limite
 
+- O arquivo só existe na tela do visualizador, sem cópia no disco: não tire print. Peça o sim para baixá-lo, com nome, origem e tamanho.
+- O `prepare` devolve `ok: false`, ou uma conferência falha: não envie e diga o motivo.
 - Documento: o PDF colado da área de transferência foi enviado de ponta a ponta. Vídeo e áudio sem teste de ponta a ponta: diga isso à pessoa antes de enviar.
 - Mais de um arquivo: a entrada de foto aceita vários, e cada arquivo é uma imagem do mesmo envio.
 - Status e figurinha de propósito: não são esta habilidade.
@@ -136,6 +155,8 @@ Se o print que o terceiro pediu mostra valor, conta, CPF ou cartão, enviá-lo e
 ## Pegadinhas
 
 - A imagem enviada pela entrada que já existe na página vira figurinha, mesmo com a pré-visualização aberta. O campo de legenda é o que diferencia.
+- Um print do PDF parece o mesmo comprovante. É outra imagem, com a barra do visualizador, e o arquivo original é o que vale.
+- Uma entrada de arquivo achada pela referência parece a certa. Só o item do menu e o `accept` dizem qual é.
 - O menu de anexos fica aberto atrás da pré-visualização, e o botão de enviar continua funcionando.
 - O botão "Usar nesta janela" derruba a conexão da janela da pessoa. Avise ao terminar.
 - "O print da corrida" e "o comprovante da corrida" parecem a mesma coisa. Um é o que o terceiro pediu, o outro é controle interno, e só o primeiro sai.
@@ -143,28 +164,8 @@ Se o print que o terceiro pediu mostra valor, conta, CPF ou cartão, enviá-lo e
 
 ## Scripts disponíveis
 
-- Captura, antes de clicar em Fotos e vídeos. Faz o WhatsApp entregar a entrada de arquivo que ele cria ao clicar:
+- `scripts/whatsapp_attach.js`: roda na aba do WhatsApp Web e instala `waAttach`. `prepare(tipo)` abre o menu Anexar, escolhe o item Documento ou Fotos e vídeos pelo nome, nunca o da figurinha, e confere o `accept` da entrada. Devolve o seletor da entrada. `checkPreview(tipo, nome)` confere a pré-visualização, `checkSent(tipo, nome)` confere que a bolha enviada não é figurinha e devolve o tamanho, e `restore()` desfaz a captura. Cada função devolve `ok` e, quando falha, o `reason`. O envio e o clique em Enviar ficam com o agente. O teste é `scripts/whatsapp_attach.test.js`, em Node.
 
-```js
-window.__waInputs = [];
-window.__origClick = window.__origClick || HTMLInputElement.prototype.click;
-HTMLInputElement.prototype.click = function () {
-  if (this.type === 'file') {
-    this.setAttribute('data-wa-captured', String(window.__waInputs.length));
-    this.style.display = 'none';
-    document.body.appendChild(this);
-    window.__waInputs.push(this);
-    return;
-  }
-  return window.__origClick.call(this);
-};
-```
-
-- Restauração, depois do envio:
-
-```js
-HTMLInputElement.prototype.click = window.__origClick;
-document.querySelectorAll('input[data-wa-captured]').forEach(e => e.remove());
-```
-
-1. Rode cada script com a ferramenta de JavaScript do Chrome, na aba do WhatsApp Web.
+1. Mande o conteúdo de `scripts/whatsapp_attach.js` à aba do WhatsApp Web pela ferramenta de JavaScript do Chrome, uma vez por página.
+2. Rode `waAttach.prepare`, envie o arquivo à entrada devolvida com `file_upload`, rode `checkPreview`, envie, rode `checkSent` e `restore`.
+3. Para testar, rode `node --test` na pasta `scripts/`.
