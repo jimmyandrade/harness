@@ -3,7 +3,7 @@ name: publicar-resposta-de-revisao
 description: Publica a resposta a uma revisão recebida, de pessoa ou de bot, de preferência num comentário inline. Marca o login e, com a leitura antes de publicar desligada, publica sem pedir confirmação. NÃO serve para aplicar a sugestão no código nem para revisar o PR de outra pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.5.2"
   related:
     - atender-revisao-de-pull-request
     - definir-pessoa
@@ -57,6 +57,10 @@ Ela cita o commit pelo SHA curto linkado, como `[`abc1234`](URL do commit)`, ou 
 A resposta a outra pessoa abre com o login do GitHub dela em `@login`, seguindo `mencionar-pessoa`, que também decide o pronome, trata do ponto que ela escreveu, retoma a ideia dela e diz o que mudou, e nunca é uma fórmula colada. Quem mais entra no ponto também leva `@login`. O primeiro nome sozinho não marca a pessoa. Bot não leva `@`. Self review não marca quem está respondendo. Com `Rótulo de prioridade no texto` em `não`, o nome da categoria nunca aparece.
 
 Com `Linkar as fontes da explicação` em `sim`, a resposta que explica ou defende uma escolha, como uma exceção, uma recusa ou um motivo, linka a fonte de cada afirmação. A fonte do código é o link do trecho no commit atual do PR, com o SHA e as linhas, e a de uma regra é o documento, a decisão de arquitetura ou a conversa onde ela está. Uma afirmação sem fonte que você leu vira inferência, e a resposta diz isso. Não explique de memória.
+
+Quando o comentário que você responde sustenta o argumento com um caso real de produção, como uma página de produto, uma tela ou um número, abra esse caso em produção, no navegador, antes de escrever, e a resposta diz o que você viu.
+Sem link, procure o caso pelo nome no próprio site.
+Se não achar, a resposta diz onde você procurou e pede o link, sem aceitar nem contestar o argumento.
 
 ### Passo 2
 
@@ -153,6 +157,14 @@ Se você responder de novo uma thread que já tem a sua resposta encerrando o po
 2. Uma thread já resolvida cuja última fala é de quem revisou ainda pede resposta.
 3. Responda essa, sem reabri-la.
 
+### Argumento de produção respondido sem ver
+
+Se você responder a um argumento que cita um caso de produção sem abri-lo, a resposta aceita ou rebate um dado que ninguém conferiu.
+
+1. Abra o caso em produção, no navegador, antes de escrever.
+2. Sem link e sem achar o caso pela busca do site, diga onde procurou e peça o link.
+3. Só então diga se o argumento se confirma.
+
 ### Thread resolvida sem fechar o laço
 
 Se você resolver sem dizer onde o ponto ficou, quem revisou não sabe se foi neste commit.
@@ -195,6 +207,7 @@ A revisão só tinha corpo. A resposta saiu num comentário inline na linha que 
 - A página aberta parece mostrar que a resposta continua no idioma antigo. O texto que vale é o gravado na thread. Diga a primeira frase dele.
 - Uma lembrança de conversa anterior parece a preferência de idioma da pessoa. Só o registro dela vale, e ele pode mandar um idioma só, sem tradução.
 - Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
+- "Em produção já é assim" parece um fato da thread. É a palavra de quem escreveu até alguém abrir o caso.
 
 ## Scripts disponíveis
 
