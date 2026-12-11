@@ -3,8 +3,9 @@ name: consultar-responsavel-pela-oportunidade
 description: Pergunta ao responsável por uma oportunidade o que o regulamento não diz e a logística exige, pelos canais dele, e grava a resposta na oportunidade, no ponto de contato e nas notas do grupo. Usada quando a análise do regulamento deixa uma lacuna. NÃO serve para ler o regulamento, redigir no tom da marca nem acompanhar resposta já pedida.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.2.3"
   related:
+    - prospectar-oportunidades
     - rascunhar-mensagem
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -48,6 +49,8 @@ Sem o responsável identificado, pergunte à pessoa quem é. Não escreva ao pri
 Leia a conversa de cada canal antes de escrever, e tire a pergunta que a organização já respondeu, no grupo ou no manual.
 O grupo de expositores costuma ser um canal só de comunicados da organização, em que a marca não escreve. A pergunta de uma marca vai no e-mail ou na conversa individual com o responsável.
 Quando a conversa com o responsável é nova, a mensagem abre com a marca se apresentando, antes de qualquer pergunta, na primeira pessoa de quem a representa, como a `Página de apresentação da marca` manda: quem é, o que faz e o que liga a marca à causa ou ao público da organização, sem exagerar. Um pedido direto, sem apresentação, não gera interesse em quem não conhece a marca.
+
+Quando a oportunidade vem de `prospectar-oportunidades`, a apresentação leva também o posicionamento e o ticket médio que o Passo 7 dela manda.
 
 Reúna as lacunas numa mensagem por canal, em lista numerada, uma pergunta curta e concreta por item.
 O prazo da resposta vem uma vez, no fim, na frase cuidadosa do vocabulário, nunca como cobrança.

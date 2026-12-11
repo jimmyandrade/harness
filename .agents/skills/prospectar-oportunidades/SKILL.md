@@ -5,14 +5,18 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.1"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
     - criar-oportunidade
     - definir-cronograma
+    - definir-empresa
     - definir-grupo-de-oportunidades
     - definir-inscricao
+    - definir-local-fisico
+    - definir-localidade-geografica
+    - definir-perfil-social
     - definir-rotina
     - definir-tarefa
     - definir-viagem
@@ -33,6 +37,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Business Model Canvas": ""
 # `Playbook de oportunidades` é a página que diz quais oportunidades fazem sentido e quais não.
 "Playbook de oportunidades": ""
+# `Posicionamento da marca` diz o que a marca é e o que ela não é, nas palavras que ela usa ao se apresentar a uma organização. A primeira mensagem o repete. Vazio, pergunte.
+"Posicionamento da marca": ""
+# `Fonte do ticket médio` diz onde ler o menor preço, o ticket médio por produto e o ticket médio por venda, como o banco de vendas. Vazio, pergunte.
+"Fonte do ticket médio": ""
 # `Políticas de participação` lista as páginas, além do playbook, que dizem quando a marca participa de uma oportunidade, como a política de viagem e a de custo. Vazio, a habilidade procura no workspace as políticas e os playbooks que tratam de participação.
 "Políticas de participação": []
 # `Localidade-sede` é a localidade usada quando não há viagem ativa nem localidade prioritária.
@@ -103,6 +111,8 @@ Grave a leitura de fit de cada candidato que passou nas notas de curadoria da ed
 
 A avaliação do fit é sua e não espera a pessoa pedir: compare com o posicionamento da marca no canvas, no playbook e nas políticas de participação e grave a leitura nas notas de curadoria da edição no mesmo turno, junto com a curadoria por IA, aprovada, vetada ou aguardando revisão humana. Não pergunte se deve avaliar nem se deve registrar. A pergunta fica para a decisão humana, a participação e o contato.
 
+O registro vai até o fim no mesmo turno. A organização, o perfil social dela, o local e a localidade que a fonte já traz são cadastrados por `definir-empresa`, `definir-perfil-social`, `definir-local-fisico` e `definir-localidade-geografica` e ligados à edição e ao grupo. Não pergunte se deve cadastrar nem ofereça o cadastro: pergunte só o dado que a fonte não traz, como o endereço que falta.
+
 Cada critério do playbook e das políticas de participação, como o custo de participação, a curadoria e o público, é conferido numa fonte antes de a leitura de fit ir às notas. Critério sem evidência fica nas notas como pendência, com o que faltou e o canal para perguntar, e a edição não é marcada como pronta para a decisão humana. Não deixe a lista do que verificar no corpo da edição.
 
 ### Passo 6
@@ -123,7 +133,11 @@ Cada trecho do playbook que a resposta cita, como o foco atual ou o prazo mínim
 
 Pergunte se a pessoa topa e se escreve à organização. Quando a própria organização convidou a marca, não pergunte se escreve: depois do registro, rascunhe a resposta no mesmo turno, respondendo ao que ela perguntou, e mostre o texto. Com o sim ao contato, ou com o convite, o rascunho segue `consultar-responsavel-pela-oportunidade`, e nada é enviado antes do sim ao texto.
 
-A primeira mensagem à organização se apresenta e mostra o que a marca tem que responde ao que a organização diz procurar. Pergunta a disponibilidade, de quem é a iniciativa e quem cuida da curadoria e das inscrições, e não pergunta valor, data específica nem dados de público: o lugar da marca no funil ainda está em aberto. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
+A primeira mensagem à organização se apresenta e mostra o que a marca tem que responde ao que a organização diz procurar.
+
+Ela diz o `Posicionamento da marca` e o ticket médio, lido da `Fonte do ticket médio`, com o menor preço, o ticket médio por produto e o ticket médio por venda. O ticket diz à organização, sem rodeio, o público que a marca procura. Sem o posicionamento ou a fonte, pergunte à pessoa antes de escrever. Valor que a fonte não confirma não entra no texto.
+
+Ela pergunta a disponibilidade, de quem é a iniciativa, quem cuida da curadoria e das inscrições, se a organização recebe marcas desse posicionamento e como o público as recebe. A marca só investe onde o público é qualificado para o ticket dela, e essa pergunta é como ela descobre. Não pergunta o valor da participação. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
 
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
 
@@ -163,6 +177,22 @@ Se você rascunhar a resposta ao convite de uma organização antes de pesquisar
 1. Pesquise a organização e a edição e confira cada critério do playbook e das políticas de participação.
 2. Registre a oportunidade por `procurar-oportunidade` e `criar-oportunidade`, com a leitura de fit nas notas de curadoria.
 3. Só então rascunhe a resposta, e envie só com o sim ao texto.
+
+### Cadastro oferecido em vez de feito
+
+Se você registrar a edição e oferecer à pessoa o cadastro da organização, do perfil social, do local e da localidade, ela precisa autorizar o que já era do fluxo e o registro fica pela metade.
+
+1. Cadastre cada um com a habilidade dele e ligue à edição e ao grupo, no mesmo turno.
+2. Pergunte só o dado que a fonte não traz.
+3. Valor que ficou sem cadastro entra na resposta com o motivo, e não como oferta.
+
+### Primeira mensagem sem posicionamento nem ticket
+
+Se você escrever a primeira mensagem sem o posicionamento e o ticket médio da marca, a organização a confunde com outro tipo de marca, e a marca investe numa oportunidade cujo público não compra o ticket dela.
+
+1. Leia o `Posicionamento da marca` e o ticket médio na `Fonte do ticket médio`.
+2. Escreva os dois no texto e pergunte como o público recebe marcas desse posicionamento.
+3. Sem uma das fontes, pergunte à pessoa. Não invente valor.
 
 ### Busca sem teto
 
@@ -243,6 +273,8 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - Os dias de feira parecem tempo livre. Eles ficam fora da programação registrada.
 - Candidato que combina parece pronto quando está cadastrado. Falta o caminho para participar e quem escreve à organização.
 - O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
+- Oferecer o cadastro da organização, do perfil e do local parece cuidado. É pergunta que a pessoa já respondeu ao pedir o registro.
+- O ticket médio parece dado que se guarda para a negociação. Na primeira mensagem ele filtra: a organização vê o público que a marca procura, e a marca vê se o público é dela.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
 - A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.
 
