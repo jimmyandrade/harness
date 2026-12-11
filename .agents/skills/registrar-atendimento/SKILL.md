@@ -4,7 +4,7 @@ description: Registra um atendimento falado a uma pessoa cliente, com a transcri
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - anexar-arquivo-no-notion
     - consultar-vocabulario
@@ -12,6 +12,7 @@ metadata:
     - definir-feedback-de-cliente
     - definir-negociacao
     - definir-pessoa
+    - identificar-duplicata
     - procurar-antes-de-perguntar
     - procurar-venda
     - transcrever-audio-e-video
@@ -65,6 +66,10 @@ Se a fala não decide, pergunte e não escreva o briefing.
 Corrija a marca pela `consultar-vocabulario` e cada peça pelo cadastro de produtos, por `procurar-antes-de-perguntar`. Uma peça que o cadastro não tem não é inventada: confira com a pessoa.
 A correção vale só no briefing. A transcrição bruta continua como saiu.
 
+Quando a pessoa que atendeu descreve uma peça sem dizer o nome, como "o colete de fundo preto com um pássaro", ache o produto no cadastro e confirme com ela que é esse. Confirmado, grave a descrição dela nas variações de nome do produto, para a próxima busca achar a peça pelas características.
+Grave também, nas variações de nome, cada grafia com que a transcrição escreveu o nome falado, como a que ouviu "jacaré" para "iacaRé", e a pronúncia que a pessoa contar, como o h falado com som de R.
+Leia as variações antes de gravar: acrescente ao que já está, sem repetir uma variação nem apagar outra. O nome da propriedade vem do mapeamento de dados do projeto, como `identificar-duplicata` manda. Produto não confirmado não recebe nada.
+
 ### Passo 4
 
 Escreva o briefing no modelo de saída `briefing-de-atendimento`. Leia o modelo de saída `briefing-de-atendimento` quando for gerar a saída.
@@ -110,6 +115,14 @@ Se você escrever o nome que a transcrição ouviu, a peça não existe no cadas
 1. Procure o nome mais próximo no cadastro de produtos.
 2. Confira com a pessoa e liste a troca nas correções do briefing.
 
+### Descrição e grafia que não chegam ao cadastro
+
+Se você achar o produto pela descrição ou pela grafia que a transcrição escreveu e não gravar isso nas variações de nome dele, a próxima conversa descreve a mesma peça e a busca não a acha.
+
+1. Com o produto confirmado pela pessoa, grave a descrição dela e cada grafia ouvida nas variações de nome.
+2. Leia as variações antes e acrescente, sem repetir nem apagar.
+3. Sem confirmação, não grave.
+
 ### Aviso de gravação presumido
 
 Se você marcar o aviso porque a pessoa gravou, a linha afirma um consentimento que ninguém confirmou.
@@ -137,6 +150,7 @@ Atualizei a linha que a nota já era, com a transcrição bruta guardada e o áu
 
 - A ferramenta de notas escreve um resumo com campos de reunião, como tarefas da sprint. Esse resumo não vale como briefing e não se edita.
 - A transcrição erra o nome da marca e atribui as falas à voz errada. O briefing corrige os dois, e a transcrição bruta guarda como saiu.
+- A grafia errada que a transcrição deu a uma peça parece lixo a descartar. É a forma como a próxima transcrição vai escrever a peça, então vai para as variações de nome do produto.
 - Gravar a conversa pede aviso e consentimento da pessoa cliente. O `Aviso de gravação` é a frase do projeto, e esta skill não a escreve.
 
 ## Scripts disponíveis
