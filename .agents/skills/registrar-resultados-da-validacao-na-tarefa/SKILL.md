@@ -3,7 +3,7 @@ name: registrar-resultados-da-validacao-na-tarefa
 description: Registra na tarefa, num comentário só, os resultados da validação de cada etapa (local, preview do PR, pré-produção e produção), com o endereço do ambiente, para comprovar que foi testada. Usada quando a tarefa muda de etapa ou um teste novo roda, mesmo sem dizer comentar. Não serve para escrever a descrição, mudar o status nem registrar evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.2.3"
   aliases:
     - registrar-validacao-na-tarefa
   related:
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Etapas": ["Local", "Preview do PR", "Pré-produção", "Produção"]
 # `Validações por etapa` lista o que se valida e se registra em cada etapa.
 "Validações por etapa": ["testes unitários", "testes ponta a ponta", "evidência visual"]
+# `Navegadores da validação` lista os navegadores em que a conferência se repete, em toda etapa depois da local.
+"Navegadores da validação": ["Chrome", "Firefox", "Safari"]
 # `Destinos do endereço do ambiente` lista onde o endereço do ambiente da etapa entra, em toda etapa depois da local.
 "Destinos do endereço do ambiente": ["tarefa", "mensagem do Slack", "issue do GitHub", "descrição do PR"]
 "Modo de aprendizado": "perguntar"
@@ -59,6 +61,22 @@ A evidência visual segue `registrar-evidencia-visual`.
 Cada resultado diz onde foi visto, com a pasta, a branch e o ambiente, como, quando e o que apareceu.
 Escreva só o que você viu ou rodou. Hipótese e inferência saem marcadas como tais, com a frase "indício, não prova".
 Antes de dizer onde ou quando um teste de CI roda, leia o gatilho do workflow.
+
+Valide no ambiente da etapa toda instância do que mudou, e não uma amostra.
+Antes de abrir qualquer uma, liste as páginas, telas ou componentes que usam o código alterado, e escreva "X de Y" com essa lista no comentário.
+Meça cada instância pelo que se vê, como o tamanho e a posição de cada elemento e as cores, e não só pelo que o código diz.
+
+Compare cada medida com a versão anterior, no ambiente que roda a base, como a produção ou o preview da base.
+O comentário diz o que mudou de propósito e o que mudou sem querer.
+Uma diferença que aparece em todas as instâncias pode vir do jeito de medir: antes de relatá-la, confira nas duas versões o elemento que você mediu.
+
+Repita a conferência em cada navegador de `Navegadores da validação` e diga a versão de cada um.
+Só entra como testado o navegador que abriu: o WebKit do Playwright não é o Safari, e o Safari de verdade pede a automação remota ligada pela pessoa.
+O navegador que não abre vai na última seção, com a causa e o que se tentou.
+
+Repita também com cada sobreposição da página aberta e fechada, como as `Sobreposições a fechar` de `registrar-evidencia-visual`.
+Antes de dizer qual sobreposição existe, leia o texto e o elemento dela.
+Se a que o pedido cita não aparece, diga isso e teste a que aparece, com o nome certo.
 
 ### Passo 3
 
@@ -162,6 +180,38 @@ Se você escrever "todos passam" sem contar as validações esperadas, a contage
 2. Conte quantas foram vistas passando e quantas dependem de uma execução que ainda não houve.
 3. Escreva "X de Y", e não "todos".
 
+### Amostra no lugar de todas as instâncias
+
+Se você medir uma página e escrever que o resto é igual, o comentário afirma o que ninguém abriu, e uma página com outra estrutura pode estar quebrada.
+
+1. Liste todas as instâncias antes de abrir a primeira.
+2. Meça cada uma e escreva "X de Y".
+3. A que não abriu vai na última seção.
+
+### Sobreposição com o nome errado
+
+Se você escrever que testou com o aviso de cookies sem ter lido o elemento, o que você viu pode ser outra sobreposição, como um banner de promoção, e o aviso nunca foi testado.
+
+1. Leia o texto e o elemento da sobreposição antes de nomeá-la.
+2. Se o aviso pedido não aparece em nenhum navegador, diga isso.
+3. Teste a sobreposição que existe, com o nome dela.
+
+### Navegador dado como testado sem abrir
+
+Se você escrever que testou em Firefox e Safari porque o Chrome abriu, ou porque o WebKit abriu, o comentário comprova um navegador que ninguém abriu.
+
+1. Abra cada navegador de `Navegadores da validação` e leia a versão.
+2. O WebKit do Playwright não é o Safari.
+3. O que não abriu vai na última seção, com a causa.
+
+### Diferença que vem do jeito de medir
+
+Se você relatar uma diferença que aparece em todas as instâncias sem conferir o elemento medido, o relato descreve a medição e não a mudança, como o tamanho do botão no lugar do tamanho do texto dentro dele.
+
+1. Confira nas duas versões qual elemento a medição leu.
+2. Meça de novo e só então relate.
+3. Diga o que mudou na medição.
+
 ### Gatilho de CI de memória
 
 Se você disser onde ou quando um teste roda sem ler o gatilho do workflow, o comentário afirma um portão que não existe.
@@ -192,6 +242,7 @@ A etapa é a pré-produção, e não a do preview. Rodei os mesmos testes ponta 
 - A conferência exigiu uma conta de teste: diga "com a conta de teste", sem escrever login nem senha.
 - A validação cria dados de verdade, como uma conta, numa etapa com dados reais: deixe na última seção como não conferida, com o motivo, até a pessoa rodar.
 - O projeto não publica preview nem tem pré-produção: diga isso, valide as etapas que existem e não invente endereço.
+- A versão anterior não está em nenhum ambiente que você alcance: diga isso e compare só com as medidas que já existirem.
 
 ## Pegadinhas
 
@@ -200,6 +251,9 @@ A etapa é a pré-produção, e não a do preview. Rodei os mesmos testes ponta 
 - O mesmo teste pode passar numa pasta e falhar noutra. O comentário sem a pasta não distingue.
 - Um teste de CI que roda só depois do merge não é conferência de antes do merge.
 - O endereço que vale é o da etapa atual. O da etapa anterior fica na seção dela, e não substitui o novo nos destinos.
+- Uma página medida parece valer pelas outras. Cada página tem a própria estrutura e o próprio conteúdo, e só a medida de cada uma conta.
+- O que o pedido chama de banner de cookies pode não existir no ambiente. Leia o elemento antes de dar nome a ele.
+- Um navegador que falha ao abrir parece um erro do teste. É um resultado: entra na última seção, com a causa.
 
 ## Scripts disponíveis
 
