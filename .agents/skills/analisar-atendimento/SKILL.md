@@ -4,7 +4,7 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
     - consultar-vocabulario
     - priorizar-itens
@@ -57,7 +57,7 @@ Avalie cada critério abaixo contra as fontes. Cite o trecho curto da transcriç
 - a abordagem e a abertura da conversa;
 - as perguntas de quem atendeu à pessoa cliente;
 - a ordem das informações e quanto foi dito de cada vez;
-- como cada peça foi apresentada;
+- como cada produto foi apresentado;
 - as respostas às perguntas e às objeções;
 - o tempo de resposta, medido pelas pausas da transcrição;
 - o fechamento, o pedido de contato e o retorno combinado.
