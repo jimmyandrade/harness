@@ -3,7 +3,7 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
   related:
     - evoluir-habilidade
     - procurar-antes-de-perguntar
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Leia o `Banco dos modelos por stack`. Sem o banco, ou com menos de duas linhas, não há o que ranquear: use a ferramenta de imagem que a sessão tiver, diga qual e pare. O mesmo modelo em stacks diferentes são combinações diferentes, cada uma com a própria linha.
 
+Um modelo novo que a ferramenta lança, ou que substitui outro, é uma combinação nova: ela ganha linha própria, com zero fotos avaliadas, e gera até alcançar o `Mínimo de fotos avaliadas`. A linha do modelo substituído fica, com as fotos e o status, porque ela é o denominador da taxa. Ela sai da geração só quando a ferramenta aposenta o modelo, na data que a documentação diz, e a decisão de arquivar a linha é da pessoa, nunca apagá-la. O desempenho do modelo antigo não vale para o novo.
+
 ### Passo 2
 
 Ordene as combinações pela taxa de aprovação, da maior para a menor, e em empate pela nota. A nota, as avaliadas, as geradas e a taxa são calculadas pelo banco a partir do status das fotos ligadas a cada linha: leia e nunca grave. Se o banco não tem esses campos, diga a limitação e recomende cada um, sem criar propriedade.
@@ -42,6 +44,12 @@ Ordene as combinações pela taxa de aprovação, da maior para a menor, e em em
 Escolha quem gera. Gera toda combinação com menos fotos avaliadas que o `Mínimo de fotos avaliadas`, porque a taxa dela ainda não vale. Das que já têm o mínimo, geram as de taxa igual ou acima da `Taxa mínima de aprovação` e as que a pessoa pedir pelo nome, mesmo abaixo dela. Some o custo por imagem de cada uma.
 
 Quando a ferramenta mostra o custo na tela antes de gerar, leia esse valor antes de cada geração, pelo meio mais leve que as instruções do projeto mandam, e some o que a tela mostra. Se ele difere do custo por imagem do banco, diga a diferença e atualize essa propriedade, que é dado de entrada e não é calculada pelo banco.
+
+Uma ferramenta pode limitar por cota diária de imagens por modelo e por plano, em vez de cobrar crédito, como o Google Flow: a geração custa zero crédito e a cota é o limite. Nesse caso, leia o plano da pessoa e a cota do modelo e do recurso (geração nativa em 1K ou 2K, ampliação), some as gerações da rodada com as que já correram no dia, e diga quanto da cota sobra. Um recurso que o plano não tem, como a geração nativa em 2K sem plano pago ou a ampliação em 8K fora do plano mais alto, tira a combinação dessa resolução, não da rodada: gere no que o plano oferece e diga a diferença.
+
+Registre a fonte e a data do limite, que muda, e confira na tela.
+
+No Help Center de dez/2026, o Nano Banana 3 do Flow dá 20 imagens por dia sem plano, 150 no Plus e no Pro e 600 no Ultra em 1K, 75 e 300 em 2K nativo nos planos pagos, e 50 por dia de 8K só no Ultra, partindo de um 2K nativo; o Nano Banana Pro, só do Ultra, é aposentado em 22/12/2026.
 
 Se a soma passar do `Teto de crédito por foto`, diga isso antes de gerar, proponha tirar primeiro as de pior posição e peça à pessoa que escolha quais ficam. Não gaste crédito sem dizer o custo.
 
@@ -94,6 +102,20 @@ Se você marcar como reprovada a foto que ainda espera revisão, a taxa cai sem 
 1. Só a foto aprovada ou reprovada conta como avaliada.
 2. A que espera revisão fica como está até a resposta da pessoa.
 
+### Modelo novo tratado como o antigo
+
+Se você herdar a taxa do modelo substituído para o modelo novo, ou apagar a linha antiga, o ranking mistura desempenhos diferentes e o denominador some.
+
+1. Dê ao modelo novo uma linha própria, com zero avaliadas, que gera até o mínimo.
+2. Mantenha a linha antiga e as fotos dela, e tire-a da geração só na data da aposentadoria.
+
+### Cota de plano contada como crédito
+
+Se você somar só crédito numa ferramenta que limita por cota diária, a soma dá zero e a rodada para no meio.
+
+1. Leia a cota do plano da pessoa por modelo e por recurso.
+2. Diga quanto sobra antes de gerar, e gere na resolução que o plano oferece.
+
 ### Custo do banco desatualizado
 
 Se você somar o custo do banco sem olhar o que a ferramenta mostra antes de gerar, a soma usa um valor velho e o aviso do teto sai errado.
@@ -128,6 +150,7 @@ O banco tinha quatro combinações. Uma tinha duas fotos avaliadas, abaixo do m�
 
 - Sem o banco, ou com uma só combinação: use a ferramenta da sessão, diga qual e não ranqueie.
 - Todas as combinações com o mínimo de fotos avaliadas ficam abaixo da `Taxa mínima de aprovação`: gere nas duas melhores e converse com a pessoa sobre as ferramentas.
+- O modelo de uma combinação é aposentado pela ferramenta: a combinação sai da geração na data dela, a linha e as fotos ficam, e o modelo que o substitui entra como linha nova.
 - Uma combinação nova entra no banco: ela tem zero fotos avaliadas e gera até alcançar o mínimo.
 - A pessoa pede uma combinação abaixo da taxa mínima: ela gera, e a escolha dela vale para a taxa como a de qualquer outra.
 - O banco não tem a nota ou a taxa: diga a limitação, recomende a propriedade e ordene só pelo que existe.

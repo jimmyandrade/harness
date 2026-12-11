@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - definir-foto-de-moda
   related:
@@ -67,6 +67,14 @@ Cada registro é uma cena ou finalidade. Reúna as originais só quando têm a m
 
 Prancha, board, mockup e imagem conceitual entram como referência, nunca como foto final. Não crie registro só com nome de arquivo ou texto alternativo legado: o registro existe quando há ao menos uma imagem, ou quando a pessoa pede um pendente.
 
+Uma edição feita na própria ferramenta de imagem, como tirar um objeto da cena, recolorir ou mover, não cria registro de cena: é uma versão nova da mesma foto, que a ferramenta guarda no histórico dela. Registre a edição no comentário do Passo 9, com a data, o objeto, a ação, a ferramenta e o resultado da revisão, e conte-a como uma rodada de feedback da foto.
+
+A extração de um objeto como PNG com fundo transparente, que gera um arquivo novo, vira uma foto de produto isolado ligada à mesma peça e à mesma origem, com `transparente` no nome do arquivo e o fundo dito nas observações.
+
+Cada camada de uma extração por camadas é um arquivo derivado: fica anexada ao registro da foto de origem, com `camada` e a ordem no nome, e só ganha registro próprio se virar uma foto final com cena e finalidade.
+
+Uma ampliação não cria registro: grave a resolução do arquivo nas observações. Em todas, a combinação de modelo e stack que gerou o arquivo é a da foto de origem, e a edição não muda a combinação nem cria uma segunda.
+
 ### Passo 5
 
 Nenhuma imagem útil se perde. Antes de tirar uma imagem de um registro errado, salve-a em outro registro adequado. Pergunte antes de apagar qualquer arquivo.
@@ -113,7 +121,8 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
-- [ ] O histórico está nos comentários.
+- [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
+- [ ] Um PNG com fundo transparente tem o fundo dito nas observações e `transparente` no nome, depois de conferido o canal alfa.
 - [ ] O produto com álbum tem o link gravado, e a resposta diz quantas fotos o álbum tem, quantas têm equivalente nas mídias brutas e quais faltam.
 - [ ] Cada registro que a resposta cita, inclusive os de um lote, leva o link da página, como `escrever-link` manda.
 
