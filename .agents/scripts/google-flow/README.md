@@ -12,8 +12,11 @@ Installs `gFlow` in a Google Flow project page, so a skill that generates images
 - `applyEdits()`: clicks "Apply 1 change" or "Apply N changes" in the image editor. Selecting the object (a click or a dragged box) and choosing the action ("Remove background", "Extract", "Recolor", "Remove") stay with the browser tool and `clickByText`.
 - `chooseDownloadSize(size)`: clicks the size, such as "2K", in the Download menu. A size the image already has is not listed.
 
-Not validated on the real screen: the selectors are by visible text, taken from the Help Center ("Create & edit images in Google Flow", Dec 2026), and no one has yet run the model menu, the editor or the Download menu with them. Run them once on a project page and fix the labels the screen shows before relying on them. "Extract" and "Remove background" run at once and cannot be batched with other edits; the editor batches up to 5 edits.
+Validated on 2026-12-11 on a Flow project page whose account language was Brazilian Portuguese, in view-only steps (nothing was generated, edited or downloaded):
 
-Flow blocks scripts loaded from outside the page (Trusted Types), so send the content of `google_flow.js` through the browser tool's JavaScript call, once per page. Do not get around the site's policy. The prompt is typed with the browser tool, because the prompt box ignores text set from a script.
-
-Test: `node --test .agents/scripts/google-flow/google_flow.test.js`.
+- The screen follows the account's language ("Imagem", "Vídeo", "Selecionar", "Extrair", "Cor", "Remover", "Concluir"), so pass the labels the screen shows, never the English ones from the Help Center.
+- Buttons carry an icon ligature name and the model names an emoji, so `findByText` ignores both and also reads `aria-label`.
+- Model: the prompt box has a settings chip ("<model> <ratio> x1"); it opens a panel with a model menu button, whose items (`role="menuitem"`) list the models the plan offers. `selectModel` switched Nano Banana 3 → 2.1 → 3 there.
+- Download: the image page's download button (aria-label "Baixar mídia") opens items like "1K Tamanho original (1K)", "2K Aprimorada" and a disabled "4K Aprimorada" on a plan without 4K. `chooseDownloadSize("2K")` finds the 2K item and skips a disabled one. The click itself was not run, because it downloads a file.
+- Editor: the selection tool ("Selecionar") highlights objects pelo nome do objeto; selecting one shows buttons "Editar", "Extrair", "Cor" and "Remover" and the box "Descreva as mudanças para: <object>". The apply button's label appeared only after queuing an edit, which was not run: `applyEdits` takes the label's pattern, and its Portuguese text is unconfirmed.
+- Not found: a separate "Remover fundo" button (the Help Center names it); the 2K choice for a new generation (the settings panel showed only the aspect ratio, the model, a reasoning level and the credit cost, plus a "See every detail in 2K" banner).

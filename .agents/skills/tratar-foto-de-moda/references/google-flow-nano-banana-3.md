@@ -43,8 +43,18 @@ Leia este material quando a geração ou a edição rodar no Google Flow com o N
 - No menu da imagem, `Download` e o tamanho. Baixe e confira a largura do arquivo (`minWidth` no script).
 - Só amplie a foto já aprovada e só quando a pessoa pedir o tamanho, nunca na geração de teste.
 
-## Não confirmado na documentação
+## Na tela (11/12/2026, conta em português do Brasil)
 
-- Os nomes exatos dos botões do editor e dos itens de menu além dos citados acima.
+A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help Center.
+
+- O menu de modelos listou Nano Banana 2 Lite, 2.1 e 3, sem o Pro, e o Nano Banana 3 já era o padrão do prompt. O painel do chip de configurações tem `Imagem` e `Vídeo`, a proporção, o modelo, o `Nível de raciocínio` (`x1` a `x4`) e o custo ("A geração vai usar 0 créditos").
+- O botão de download da imagem (`Baixar mídia`) lista `1K Tamanho original (1K)`, `2K Aprimorada` e `4K Aprimorada`, esta desabilitada num plano sem 4K.
+- O editor abre pelo botão `Selecionar`, que destaca objetos pelo nome do objeto; ao selecionar um, aparecem `Editar`, `Extrair`, `Cor` e `Remover` e a caixa "Descreva as mudanças para: <objeto>". Também há `Cortar`, `Editar`, `Animar`, `Mostrar histórico` e `Concluir`.
+- O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram; nada foi gerado, editado nem baixado.
+
+## Não confirmado na documentação nem na tela
+
+- O rótulo do botão que aplica as edições (só aparece depois de enfileirar uma) e um botão `Remover fundo` separado.
+- A escolha de 2K na geração nova: o painel do prompt não mostrou essa opção.
 - Quais são as oito ferramentas novas do Flow, além da extração de camadas e do editor de SVG.
 - Se o mesmo pedido de fundo transparente funciona nas três proporções do Flow.

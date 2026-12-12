@@ -10,7 +10,7 @@
 //   gFlow.checkReferences(files)                     throws above 14 references
 //   await gFlow.selectModel("<model name>", ["<name now shown>", ...])
 //   await gFlow.clickByText("<label>")               any button, menu item or option, such as an editor action
-//   await gFlow.applyEdits()                         the "Apply 1 change" / "Apply N changes" button
+//   await gFlow.applyEdits(/<apply label pattern>/) the editor's apply button (default: English "Apply N changes")
 //   await gFlow.chooseDownloadSize("2K")             after the image menu's "Download" entry
 // Typing the prompt stays with the browser tool: the prompt box ignores text set from a script.
 
@@ -28,7 +28,18 @@
   let fileInput = null;
 
   const sleep = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const normalize = (/** @type {string | null | undefined} */ text) => (text ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  // Buttons show an icon font's ligature name ("image", "arrow_drop_down") and an emoji before the label: both are noise.
+  const ICONS = 'mat-icon, .google-symbols, .material-symbols-outlined, [aria-hidden="true"]';
+  const normalize = (/** @type {string | null | undefined} */ text) =>
+    (text ?? "").replace(/\s+/g, " ").trim().toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+
+  /** The visible label of an element, without its icon ligatures. @param {any} element */
+  function labelOf(element) {
+    if (typeof element.cloneNode !== "function") return element.textContent ?? "";
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll(ICONS).forEach((/** @type {any} */ icon) => icon.remove());
+    return copy.textContent ?? "";
+  }
 
   /**
    * Throws when more files than a prompt accepts are about to be uploaded as references.
@@ -40,61 +51,86 @@
   }
 
   /**
-   * The first visible button, menu item or option whose visible text (or aria-label) is `text` or matches it.
+   * The first visible element whose label (icons and emoji ignored) or aria-label is `text`, or matches it.
+   * With `contains`, a label that only includes `text` also counts, as the prompt box chip "Model name x1".
    * @param {string | RegExp} text
+   * @param {{contains?: boolean, selector?: string}} [options]
    */
-  function findByText(text) {
+  function findByText(text, { contains = false, selector = CLICKABLE } = {}) {
     const wanted = typeof text === "string" ? normalize(text) : text;
     const matches = (/** @type {string} */ candidate) =>
-      typeof wanted === "string" ? normalize(candidate) === wanted : wanted.test(candidate.trim());
-    const all = /** @type {any[]} */ ([...window.document.querySelectorAll(CLICKABLE)]);
-    return all.find((el) => !el.hidden && (matches(el.textContent ?? "") || matches(el.getAttribute?.("aria-label") ?? ""))) ?? null;
+      typeof wanted === "string"
+        ? contains ? normalize(candidate).includes(wanted) : normalize(candidate) === wanted
+        : wanted.test(candidate.trim());
+    const all = /** @type {any[]} */ ([...window.document.querySelectorAll(selector)]);
+    return all.find((el) => !el.hidden && !el.disabled && el.getAttribute?.("aria-disabled") !== "true" && (matches(labelOf(el)) || matches(el.getAttribute?.("aria-label") ?? ""))) ?? null;
   }
 
   /**
    * Clicks the element found by findByText, waiting for it to render.
    * @param {string | RegExp} text
-   * @param {{timeout?: number, interval?: number}} [options]
+   * @param {{timeout?: number, interval?: number, contains?: boolean, selector?: string}} [options]
    */
-  async function clickByText(text, { timeout = 5000, interval = 200 } = {}) {
+  async function clickByText(text, { timeout = 5000, interval = 200, ...find } = {}) {
     const end = Date.now() + timeout;
     while (Date.now() < end) {
-      const element = findByText(text);
+      const element = findByText(text, find);
       if (element) {
         element.click();
-        return String(element.textContent ?? "").trim();
+        return labelOf(element).trim();
       }
       await sleep(interval);
     }
     throw new Error(`no clickable element with text ${text}`);
   }
 
+  const MENU = '[aria-haspopup="menu"]';
+
   /**
-   * Picks the image model in the prompt box. `shownNames` are the names the model button can show now, read from
-   * the screen by the caller, never assumed; the target may be among them. The button that shows one of them
-   * opens the menu, and `model` is clicked there. A button that already shows `model` means nothing to do.
+   * Picks the image model in the prompt box. `shownNames` are the model names the screen can show now, read
+   * from the screen by the caller, never assumed; the target may be among them. It opens the prompt box's
+   * settings chip (the one that shows the model), then the model menu, and clicks `model`. Nothing to do
+   * when the menu button already shows `model`.
    * @param {string} model
    * @param {string[]} shownNames
    */
   async function selectModel(model, shownNames) {
-    const opener = shownNames.find((name) => findByText(name));
-    if (!opener) throw new Error(`model button not found: none of ${JSON.stringify(shownNames)} is on the screen`);
-    if (normalize(opener) === normalize(model)) return "already selected";
-    await clickByText(opener);
-    return clickByText(model);
-  }
-
-  /** The "Apply 1 change" or "Apply N changes" button of the image editor, clicked. */
-  function applyEdits() {
-    return clickByText(/^apply \d+ changes?$/i);
+    const menuButton = () => {
+      for (const name of shownNames) {
+        const found = findByText(name, { contains: true, selector: MENU });
+        if (found) return found;
+      }
+      return null;
+    };
+    if (!menuButton()) {
+      const chip = shownNames.find((name) => findByText(name, { contains: true }));
+      if (!chip) throw new Error(`model button not found: none of ${JSON.stringify(shownNames)} is on the screen`);
+      await clickByText(chip, { contains: true });
+      await sleep(400);
+    }
+    const button = menuButton();
+    if (!button) throw new Error("model menu button not found after opening the settings");
+    if (normalize(labelOf(button)) === normalize(model)) return "already selected";
+    button.click();
+    return clickByText(model, { selector: '[role="menuitem"]' });
   }
 
   /**
-   * Chooses the target size in the Download menu, such as "2K". A size the image already has is not listed.
-   * @param {string} size
+   * The editor's apply button, clicked: "Apply 1 change" or "Apply N changes" in English. The screen follows the
+   * account's language, so pass the label's pattern for another one.
+   * @param {RegExp} [label]
+   */
+  function applyEdits(label = /^apply \d+ changes?$/i) {
+    return clickByText(label);
+  }
+
+  /**
+   * Chooses the target size in the Download menu, whose items read like "2K Aprimorada" or "1K Tamanho original (1K)".
+   * A size the image already has is the original and is not offered again; a size the plan lacks is disabled.
+   * @param {string} size such as "2K"
    */
   function chooseDownloadSize(size) {
-    return clickByText(size);
+    return clickByText(new RegExp(`^${size}\\b`, "i"), { selector: '[role="menuitem"]' });
   }
 
   /**

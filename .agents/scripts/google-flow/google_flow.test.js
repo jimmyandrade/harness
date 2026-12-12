@@ -26,7 +26,7 @@ function load({ images = [], fetchRoute = () => new Response("ok"), buttons = []
   const appended = [];
   const document = {
     images: images.map((image) => ({ complete: true, ...image })),
-    querySelectorAll: () => buttons,
+    querySelectorAll: (/** @type {string} */ selector) => buttons.filter((b) => !selector.includes('haspopup') || b.menu),
     body: { appendChild: (/** @type {any} */ node) => { node.isConnected = true; appended.push(node); } },
   };
   const window = {
@@ -117,7 +117,7 @@ test("waitForNewImage gives up after the timeout", async () => {
 });
 
 /** @param {string} text @param {string[]} log */
-const button = (text, log) => ({ textContent: ` ${text} `, hidden: false, getAttribute: () => null, click: () => log.push(text) });
+const button = (text, log, menu = false) => ({ textContent: ` ${text} `, hidden: false, menu, getAttribute: () => null, click: () => log.push(text) });
 
 test("checkReferences accepts 14 files and rejects 15", () => {
   const { flow } = load();
@@ -142,18 +142,40 @@ test("clickByText gives up when nothing matches", async () => {
   await assert.rejects(flow.clickByText("Missing", { timeout: 30, interval: 10 }), /no clickable element/);
 });
 
-test("selectModel opens the menu through the current model and clicks the target", async () => {
+test("labels ignore the emoji and the icon names around them", async () => {
   const log = /** @type {string[]} */ ([]);
-  const { flow } = load({ buttons: [button("Model A", log), button("Model B", log)] });
+  const { flow } = load({ buttons: [button("🍌 Nano Banana 3", log)] });
+
+  await flow.clickByText("nano banana 3");
+
+  assert.deepEqual(log, ["🍌 Nano Banana 3"]);
+});
+
+test("selectModel opens the model menu and clicks the target", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({
+    buttons: [button("Model A", log, true), button("Model B", log)],
+  });
 
   await flow.selectModel("Model B", ["Model A"]);
 
   assert.deepEqual(log, ["Model A", "Model B"]);
 });
 
-test("selectModel does nothing when the target is already shown", async () => {
+test("selectModel opens the settings chip first when the menu button is not on the screen", async () => {
   const log = /** @type {string[]} */ ([]);
-  const { flow } = load({ buttons: [button("Model B", log)] });
+  const buttons = /** @type {any[]} */ ([button("Model A x1", log)]);
+  buttons[0].click = () => { log.push("chip"); buttons.push(button("Model A", log, true), button("Model B", log)); };
+  const { flow } = load({ buttons });
+
+  await flow.selectModel("Model B", ["Model A"]);
+
+  assert.deepEqual(log, ["chip", "Model A", "Model B"]);
+});
+
+test("selectModel does nothing when the menu button already shows the target", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [button("🍌 Model B", log, true)] });
 
   assert.equal(await flow.selectModel("Model B", ["Model A", "Model B"]), "already selected");
   assert.deepEqual(log, []);
@@ -174,6 +196,23 @@ test("applyEdits clicks Apply 1 change and Apply 3 changes, not other buttons", 
 
     assert.deepEqual(log, [label]);
   }
+});
+
+test("findByText skips a disabled item", () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [{ ...button("4K Aprimorada", log), disabled: true }] });
+
+  assert.equal(flow.findByText(/^4K\b/), null);
+});
+
+test("chooseDownloadSize clicks the menu item that starts with the size", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const items = ["1K Tamanho original (1K)", "2K Aprimorada", "4K Aprimorada"].map((t) => ({ ...button(t, log), getAttribute: () => null }));
+  const { flow } = load({ buttons: [button("Baixar", log), ...items] });
+
+  await flow.chooseDownloadSize("2K");
+
+  assert.deepEqual(log, ["2K Aprimorada"]);
 });
 
 test("download reports minimum width and real transparency", async () => {
