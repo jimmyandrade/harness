@@ -50,11 +50,14 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - O menu de modelos listou Nano Banana 2 Lite, 2.1 e 3, sem o Pro, e o Nano Banana 3 já era o padrão do prompt. O painel do chip de configurações tem `Imagem` e `Vídeo`, a proporção, o modelo, o `Nível de raciocínio` (`x1` a `x4`) e o custo ("A geração vai usar 0 créditos").
 - O botão de download da imagem (`Baixar mídia`) lista `1K Tamanho original (1K)`, `2K Aprimorada` e `4K Aprimorada`, esta desabilitada num plano sem 4K.
 - O editor abre pelo botão `Selecionar`, que destaca objetos pelo nome do objeto; ao selecionar um, aparecem `Editar`, `Extrair`, `Cor` e `Remover` e a caixa "Descreva as mudanças para: <objeto>". Também há `Cortar`, `Editar`, `Animar`, `Mostrar histórico` e `Concluir`.
-- O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram; nada foi gerado, editado nem baixado.
+- Edição real num projeto de teste: com o objeto selecionado, `Remover` enfileira um chip "Remover <objeto>" e o botão `Implementar 1 mudança` aplica. O clique por script não aplicou, o clique real do mouse aplicou; a edição levou cerca de 40 s, tirou só o objeto e manteve o fundo transparente.
+- Um pedido com "transparent background PNG" gerou transparência real (pixels não opacos no arquivo de prévia).
+- Na página de edição as imagens do DOM são prévias de 384×512, então `largestImage` e `download` do script não acham a foto cheia. O arquivo cheio sai pelo menu de download, que salva no navegador e ainda não foi validado (exige o sim da pessoa para baixar).
+- O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
 
 ## Não confirmado na documentação nem na tela
 
-- O rótulo do botão que aplica as edições (só aparece depois de enfileirar uma) e um botão `Remover fundo` separado.
+- Um botão `Remover fundo` separado e o comportamento de `Extrair`, que não rodei.
 - A escolha de 2K na geração nova: o painel do prompt não mostrou essa opção.
 - Quais são as oito ferramentas novas do Flow, além da extração de camadas e do editor de SVG.
 - Se o mesmo pedido de fundo transparente funciona nas três proporções do Flow.
