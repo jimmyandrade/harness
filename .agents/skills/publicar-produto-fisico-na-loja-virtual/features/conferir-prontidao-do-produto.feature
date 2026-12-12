@@ -19,3 +19,12 @@ Funcionalidade: Conferir a prontidão do produto
       Quando a pessoa pede para ativar o produto
       Então o produto continua em rascunho e fora dos canais
       E a resposta diz o que falta e quem faz cada item
+
+  Regra: o limite de fotos vem do banco dos canais de venda
+
+    Exemplo: Mais fotos aprovadas que o limite do canal
+      Dado que o banco dos canais de venda registra o limite de fotos da loja
+      E o produto tem mais fotos aprovadas que esse limite
+      Quando a habilidade envia as fotos
+      Então envia até o limite, a principal antes, e diz quais usou
+      Mas não presume o limite a partir de outra habilidade

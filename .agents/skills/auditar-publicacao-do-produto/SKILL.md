@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -27,6 +27,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de publicações de produto": ""
 # `Canais de venda` lista os canais em que todo produto deve estar. Vazio, vale a lista de canais que o banco de publicações traz.
 "Canais de venda": []
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+"Banco dos canais de venda": ""
+# `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
+"Propriedade do limite de fotos do canal": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -49,11 +53,12 @@ Antes de conferir, liste os canais e o meio de leitura que a sessão tem para ca
 ### Passo 4
 
 Em cada canal com meio, confira se o produto existe, se está ativo e visível, com qual nome, qual preço de venda e quais variantes. Compare com o produto de origem e com o link do registro.
+Confira também as fotos: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
 ### Passo 5
 
-Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço ou tamanho entra na linha, com o valor de cada lado.
+Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado.
 Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico-no-mercado-pago`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 
@@ -86,6 +91,14 @@ Se você disser que o produto não está no canal porque o nome ou o preço não
 2. Mostre o nome e o preço dos dois lados.
 3. Deixe a decisão de corrigir com a pessoa.
 
+### Limite de fotos presumido
+
+Se você disser que as fotos de um canal estão certas por um número que lembra, aceita um excesso ou rejeita o que cabia.
+
+1. Leia o limite de fotos do canal no banco dos canais de venda.
+2. Compare com a contagem de fotos que o canal mostrou.
+3. Sem limite registrado, diga que falta e recomende o campo.
+
 ### Gravação sem sim
 
 Se você criar ou mudar a página do registro por conta própria, o registro passa a mostrar o que ninguém confirmou.
@@ -107,6 +120,8 @@ Achei o produto e as três publicações no banco. Conferi a loja virtual, que m
 - O canal da plataforma tem nome parecido com outro canal: diga o nome exato do canal conferido e não conclua sobre o parecido.
 - O banco de publicações está vazio para o produto: diga que não há registro, confira os canais e proponha as páginas.
 - O produto tem páginas repetidas para o mesmo canal: mostre todas e não escolha.
+- O canal tem mais fotos que o limite de fotos do canal: mostre a contagem e o limite e não escolha quais tirar.
+- O banco dos canais de venda não tem a página do canal ou o limite dele: diga que o limite falta, recomende o campo e não presuma.
 - O banco de publicações não está no workspace conectado: pare e peça. Não use outro banco.
 
 ## Pegadinhas
@@ -114,6 +129,7 @@ Achei o produto e as três publicações no banco. Conferi a loja virtual, que m
 - O nome do canal na plataforma parece ser o canal de vendas do serviço de mesmo nome. Um canal chamado só pelo nome da rede social não prova que o produto está na loja dela.
 - Estar numa lista de produtos do canal parece estar à venda. O produto pode estar em rascunho ou fora da vitrine.
 - O status de publicado no registro exige o link do produto no canal, mesmo quando o dado diverge.
+- O canal que aceita várias fotos parece aceitar quantas houver. O limite é registrado por canal, e a contagem acima dele é divergência.
 - O preço do canal diferente do registro parece produto errado. Pode ser preço antigo que ninguém atualizou no canal.
 
 ## Scripts disponíveis

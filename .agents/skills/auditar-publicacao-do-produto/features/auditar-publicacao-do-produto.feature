@@ -34,3 +34,17 @@ Funcionalidade: Auditar publicação do produto
       Quando a habilidade termina a auditoria
       Então ela propõe a página, com o canal, o status e o link
       E grava só com o sim da pessoa
+
+  Regra: o limite de fotos vem do banco dos canais de venda
+
+    Exemplo: Canal com mais fotos que o limite
+      Dado que o banco dos canais de venda registra o limite de fotos do canal
+      E o canal mostra mais fotos do produto que esse limite
+      Quando a habilidade audita o produto
+      Então ela mostra a contagem e o limite na linha do canal
+      Mas não presume o limite nem escolhe quais fotos tirar
+
+    Exemplo: Canal sem limite registrado
+      Dado que o canal não tem limite de fotos registrado
+      Quando a habilidade audita o produto
+      Então ela diz que o limite falta e recomenda o campo
