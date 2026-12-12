@@ -1,18 +1,8 @@
 // @ts-check
 // Runs inside a Google Flow project page, with the person's session.
 // Send this file once per page (or load it from receive_files.py); it installs `window.gFlow`.
-//   gFlow.prepareUpload()   then click "Fazer upload de mídia" and give the files to the input with id
-//                           claude-file-input, through the browser tool that uploads files
-//   const before = gFlow.largestImage()?.src   then type the prompt and send it
-//   await gFlow.waitForNewImage(before)
-//   await gFlow.download("peca-produto-isolado-frente-flow-d.jpg", "http://127.0.0.1:8765", {minSide: 2000})
-// Model, editor and download-size steps click by visible text, so the labels come from the caller:
-//   gFlow.checkReferences(files)                     throws above 14 references
-//   await gFlow.selectModel("<model name>", ["<name now shown>", ...])
-//   await gFlow.clickByText("<label>")               any button, menu item or option, such as an editor action
-//   await gFlow.applyEdits(/<apply label pattern>/) the editor's apply button (default: English "Apply N changes")
-//   await gFlow.chooseDownloadSize("2K")             after the image menu's "Download" entry
-// Typing the prompt stays with the browser tool: the prompt box ignores text set from a script.
+// Each function documents its use with an @example. Typing the prompt stays with the browser tool:
+// the prompt box ignores text set from a script.
 
 (() => {
   // Unbound, the browser's fetch throws "Illegal invocation".
@@ -44,6 +34,7 @@
   /**
    * Throws when more files than a prompt accepts are about to be uploaded as references.
    * @param {{length: number}} files
+   * @example gFlow.checkReferences(files); // throws above 14
    */
   function checkReferences(files) {
     if (files.length > MAX_REFERENCES) throw new Error(`${files.length} references: a prompt takes up to ${MAX_REFERENCES}`);
@@ -55,6 +46,7 @@
    * With `contains`, a label that only includes `text` also counts, as the prompt box chip "Model name x1".
    * @param {string | RegExp} text
    * @param {{contains?: boolean, selector?: string}} [options]
+   * @example gFlow.findByText("<label>");
    */
   function findByText(text, { contains = false, selector = CLICKABLE } = {}) {
     const wanted = typeof text === "string" ? normalize(text) : text;
@@ -70,6 +62,7 @@
    * Clicks the element found by findByText, waiting for it to render.
    * @param {string | RegExp} text
    * @param {{timeout?: number, interval?: number, contains?: boolean, selector?: string}} [options]
+   * @example await gFlow.clickByText("<label>"); // any button, menu item or option, such as an editor action
    */
   async function clickByText(text, { timeout = 5000, interval = 200, ...find } = {}) {
     const end = Date.now() + timeout;
@@ -93,6 +86,7 @@
    * when the menu button already shows `model`.
    * @param {string} model
    * @param {string[]} shownNames
+   * @example await gFlow.selectModel("<model name>", ["<name now shown>", "<model name>"]);
    */
   async function selectModel(model, shownNames) {
     const menuButton = () => {
@@ -119,6 +113,7 @@
    * The editor's apply button, clicked: "Apply 1 change" or "Apply N changes" in English. The screen follows the
    * account's language, so pass the label's pattern for another one.
    * @param {RegExp} [label]
+   * @example await gFlow.applyEdits(/^<apply label pattern>$/i); // click it with a real pointer if the script click does nothing
    */
   function applyEdits(label = /^apply \d+ changes?$/i) {
     return clickByText(label);
@@ -128,6 +123,7 @@
    * Chooses the target size in the Download menu, whose items read like "2K Aprimorada" or "1K Tamanho original (1K)".
    * A size the image already has is the original and is not offered again; a size the plan lacks is disabled.
    * @param {string} size such as "2K"
+   * @example await gFlow.chooseDownloadSize("2K"); // after opening the image's download menu
    */
   function chooseDownloadSize(size) {
     return clickByText(new RegExp(`^${size}\\b`, "i"), { selector: '[role="menuitem"]' });
@@ -150,6 +146,7 @@
   /**
    * Keeps the native file picker closed: a click on a file input only exposes the input, with the id
    * claude-file-input, so the browser tool can give it the files. Safe to call more than once.
+   * @example gFlow.prepareUpload(); // then click the upload button and give the files to #claude-file-input
    */
   function prepareUpload() {
     const prototype = window.HTMLInputElement.prototype;
@@ -188,6 +185,8 @@
    * Waits until a full image with another address than `previous` has loaded.
    * @param {string | undefined} previous
    * @param {{timeout?: number, interval?: number}} [options]
+   * @example const before = gFlow.largestImage()?.src; // type the prompt and send it, then:
+   *   await gFlow.waitForNewImage(before);
    */
   async function waitForNewImage(previous, { timeout = 180000, interval = 2000 } = {}) {
     const end = Date.now() + timeout;
@@ -206,6 +205,7 @@
    * @param {{minSide?: number, checkAlpha?: boolean}} [options] `minSide` reports whether the longest side is at least
    *   that long (2000 for a 2K result: a 3:4 image at 2K is 1728 x 2304, so the width alone would fail);
    *   `checkAlpha` reports whether the PNG has real transparency.
+   * @example await gFlow.download("piece-isolated-front.png", "http://127.0.0.1:8765", {minSide: 2000, checkAlpha: true});
    */
   async function download(name, receiver, { minSide = 0, checkAlpha = false } = {}) {
     const image = largestImage();
