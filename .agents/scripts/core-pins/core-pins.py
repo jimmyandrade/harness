@@ -5,7 +5,7 @@ The project is HARNESS_ROOT, or the working directory when it is unset.
 A pin is a tag of jimmyandrade/harness in one of the places the Renovate preset moves:
 - package.json and package-lock.json: the harness dependency, github:jimmyandrade/harness#<tag>;
 - .github/workflows/: each `uses: jimmyandrade/harness/...@<tag>`;
-- .claude-plugin/marketplace.json and .claude/settings.json: a `github` or `url` source of the core
+- .claude-plugin/marketplace.json and .claude/settings.json: a `github`, `url` or `git-subdir` source of the core
   with a `ref`, as default.json matches it.
 The pin in package.json is the reference, because it installs the scripts that run this check.
 Without it, the first pin found is. Exits 1 when a pin names another tag, and reports each one at
@@ -34,6 +34,11 @@ PLUGIN_PINS = (
     re.compile(r"\"source\":\s*\"github\",\s*\"repo\":\s*\"" + re.escape(CORE) + r"\",\s*\"ref\":\s*\"(?P<tag>v[^\"]+)\""),
     re.compile(
         r"\"source\":\s*\"url\",\s*\"url\":\s*\"https://github\.com/" + re.escape(CORE) + r"\.git\",\s*\"ref\":\s*\"(?P<tag>v[^\"]+)\""
+    ),
+    re.compile(
+        r"\"source\":\s*\"git-subdir\",\s*\"url\":\s*\"https://github\.com/"
+        + re.escape(CORE)
+        + r"\.git\",\s*\"path\":\s*\"[^\"]+\",\s*\"ref\":\s*\"(?P<tag>v[^\"]+)\""
     ),
 )
 
