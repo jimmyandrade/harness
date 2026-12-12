@@ -3,7 +3,7 @@ name: procurar-pedido-de-revisao
 description: Acha os pull requests que alguém pediu para a pessoa revisar, na conversa do time e no GitHub, sem repetir um já visto. Marca os que não estão prontos, abre nova rodada num PR já revisado e propõe a pergunta de acompanhamento de um PR em andamento. Não serve para revisar nem para enviar mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.0"
   related:
     - acompanhar-fila-de-revisao
     - definir-pessoa
@@ -18,13 +18,15 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível, depois nas instruções de usuário. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Um valor vazio não impõe regra.
 ```yaml
 "Organização do GitHub": ""
-# `Fontes de pedido de revisão` lista, em ordem, o que varrer: `conversa`, `pedidos no GitHub`, `autores acompanhados`, `repositórios acompanhados` e `anúncios de bot`.
+# `Fontes de pedido de revisão` lista, em ordem, o que varrer: `conversa`, `pedidos no GitHub`, `autores acompanhados`, `repositórios acompanhados`, `buscas do GitHub` e `anúncios de bot`.
 "Fontes de pedido de revisão": "conversa, pedidos no GitHub"
 "Canais lidos direto": ""
 "Canais ignorados": ""
 "Canais de anúncio de bot": ""
 "Autores acompanhados": ""
 "Repositórios acompanhados": ""
+# `Buscas do GitHub acompanhadas` lista buscas de PR, cada uma como a pessoa a salvou numa visão do GitHub, com o repositório e os filtros dela. O endereço da visão não se lê pela API: o parâmetro guarda a busca.
+"Buscas do GitHub acompanhadas": ""
 "Autores ignorados": ""
 # `Regras de relevância por repositório` diz, por repositório ou padrão de nome, se vale revisar: sempre, nunca, ou só com condição (por exemplo, só com pedido na conversa que marque a pessoa ou um dos `Grupos da pessoa`).
 "Regras de relevância por repositório": ""
@@ -72,6 +74,7 @@ Varra o GitHub pelas fontes pedidas:
 - **Pedidos no GitHub:** os PRs abertos em que a pessoa, ou uma das `Equipes que valem como a pessoa`, foi pedida como revisora. Um pedido individual conta como pedido explícito. Um pedido só de time passa pelo Passo 6, porque costuma ser adicionado sozinho.
 - **Autores acompanhados:** os PRs abertos de cada autor, com o login no registro da pessoa, via `definir-pessoa`. Se o login não estiver registrado, não adivinhe: pergunte uma vez.
 - **Repositórios acompanhados:** todo PR aberto do repositório, de qualquer autor e de qualquer data. Repositório arquivado nunca entra.
+- **Buscas do GitHub:** os PRs abertos que cada uma das `Buscas do GitHub acompanhadas` devolve, rodada pela linha de comando com um filtro por argumento. A busca é o recorte que a pessoa salvou, como "ainda não revisei": todo PR que ela devolve é candidato, de qualquer autor.
 
 Ignore os PRs dos `Autores ignorados`, em qualquer fonte, e não diga o motivo em lugar nenhum.
 
@@ -92,6 +95,7 @@ Confira o estado de cada candidato agora. Um PR já mesclado ou fechado não ent
 ### Passo 6
 
 Aplique o gate de pronto para revisão. Um PR não está pronto quando é rascunho, tem um dos `Marcadores de trabalho em andamento`, tem uma das `Etiquetas de não pronto`, ou está sem a `Etiqueta de pronto para revisão` num dos `Repositórios que exigem a etiqueta`.
+O PR que veio só de uma das `Buscas do GitHub acompanhadas` não precisa da etiqueta, porque a busca já é o recorte de pronto da pessoa. Rascunho, marcador e etiqueta de não pronto continuam valendo para ele.
 
 - Um PR que não está pronto não é revisado nem enfileirado como pronto. Se veio só do GitHub, fica em acompanhamento e entra quando a condição deixar de valer.
 - Se veio com um pedido explícito na conversa, marque-o como esperando confirmação e proponha uma pergunta única na thread do pedido, marcando quem abriu: o PR está pronto para revisão? Não discuta código.
@@ -166,6 +170,7 @@ O PR do Caio está aberto e foi revisado na semana passada. Ele pediu uma nova r
 - Nenhum registro de PRs conhecidos: leia só esta execução e diga que não reconhece o que já viu.
 - Uma fonte exige acesso que você não tem: diga qual e siga com as outras.
 - O pedido individual no GitHub é mais recente que a última review: nova rodada.
+- Um PR que só uma busca acompanhada devolve, num repositório que exige a etiqueta, e que está sem ela: entra, porque a busca é o recorte de pronto da pessoa. Se for rascunho ou tiver marcador, não entra.
 - Um PR sem pedido num repositório acompanhado, e sem a etiqueta onde ela é exigida: acompanhe e proponha uma pergunta única na conversa do anúncio, se houver.
 - O PR é do próprio usuário: não entra aqui. É assunto de quem atende a revisão recebida.
 - Um PR em andamento tem um pedido individual no GitHub: o pedido vale mais que o marcador, e ele entra na fila.
@@ -174,6 +179,7 @@ O PR do Caio está aberto e foi revisado na semana passada. Ele pediu uma nova r
 
 - O pedido a um time pode ser adicionado sozinho, sem a pessoa estar pronta. Passa pelo gate, e o individual não.
 - A busca por link de PR não traz mensagem de bot, e por isso os canais de anúncio são lidos à parte.
+- O endereço de uma visão salva do GitHub parece ler-se pela API. Não se lê: a busca dela vai em `Buscas do GitHub acompanhadas`, e a linha de comando a roda sem abrir o navegador.
 - Dia de ausência inteira da pessoa pode contar como dia útil nos intervalos, se as instruções do projeto disserem.
 - Um PR aberto antes da regra de acompanhamento existir também é candidato.
 - O anúncio de um bot guarda a conversa do PR, mas não é prova de que alguém pediu revisão.
