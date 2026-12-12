@@ -4,13 +4,14 @@ description: Cadastra e atualiza um produto físico no catálogo do Mercado Pago
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.10.0"
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-loja-virtual
     - sincronizar-estoque-dos-canais
     - lancar-venda
     - identificar-duplicata
+    - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
 
@@ -22,6 +23,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual. O catálogo não guarda a foto original: ela é copiada de lá, nunca baixada e subida à mão.
 "Fonte da verdade das fotos": ""
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+"Banco dos canais de venda": ""
+# `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
+"Propriedade do limite de fotos do canal": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -31,13 +36,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 O registro de produtos do projeto manda: nome, descrição, preço, custo e SKU saem dele, e o catálogo do Mercado Pago é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU. Produto sem custo no registro entra com o custo vazio, e a resposta diz que falta.
 
-O catálogo pede, de cada produto: nome (até 60 caracteres, obrigatório), descrição (até 2500), preço de venda (obrigatório), unidade de medida (unidade, metro, litro ou quilograma), custo, SKU, código de barras (GTIN), categoria, estoque atual e alerta de estoque mínimo. Aceita uma foto só.
+O catálogo pede, de cada produto: nome (até 60 caracteres, obrigatório), descrição (até 2500), preço de venda (obrigatório), unidade de medida (unidade, metro, litro ou quilograma), custo, SKU, código de barras (GTIN), categoria, estoque atual e alerta de estoque mínimo. A quantidade de fotos que ele aceita vem do limite de fotos do canal, lido no Passo 2.
 
 Diga ao fim o que o registro não tem e o catálogo aceita, como o GTIN, o alerta de estoque mínimo e a categoria. Não crie propriedade no registro para isso: informe a limitação e recomende o campo.
 
 ### Passo 2
 
-A foto vem de `Fonte da verdade das fotos`. O catálogo aceita uma foto por produto, em jpeg, png, jpg ou webp, e não aceita mais de uma. Com várias fotos na fonte, use a principal e diga qual usou. Sem foto na fonte, cadastre sem foto e diga que falta.
+A foto vem de `Fonte da verdade das fotos`. O catálogo aceita fotos em jpeg, png, jpg ou webp.
+
+Antes de enviar foto, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do catálogo do Mercado Pago em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior, porque o limite é do canal e muda. Com mais fotos aprovadas na fonte que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, não presuma: pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
 
 O catálogo guarda cópia da foto. Foto trocada na fonte depois não chega ao catálogo sozinha: diga isso e regrave a foto quando a pessoa pedir.
 
@@ -117,7 +124,15 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 Se você baixar a foto, abrir o seletor de arquivos e subir de novo, a pessoa tem trabalho que a fonte de verdade já resolvia.
 
 1. Copie a foto direto da fonte para o catálogo, pelo endpoint de envio.
-2. Diga qual foto usou quando a fonte tem várias.
+2. Diga quais fotos usou quando a fonte tem mais que o limite de fotos do canal.
+
+### Limite de fotos presumido
+
+Se você enviar fotos pelo número que lembra ou que a skill já disse, o canal recusa as que passam do limite ou fica com menos fotos do que aceitava.
+
+1. Leia o limite de fotos do canal no banco dos canais de venda antes de cada envio.
+2. Com mais fotos aprovadas que o limite, envie a principal e as seguintes até o limite, e diga quais usou.
+3. Sem limite registrado, pergunte uma vez ou diga que falta, e recomende o campo.
 
 ### Produto achado só pelo título
 
@@ -186,11 +201,12 @@ Listei o catálogo, que tinha 5 produtos, e montei o corpo de cada produto que f
 
 ### lance o Colete Asa Curta 16-bit P no Mercado Pago, com a foto do Shopify
 
-Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e criei, com variações, o produto "Colete Asa Curta 16-bit" com a variação de tamanho P, com a descrição, o preço, o custo e o SKU, e reli a variante. A quantidade ficou para `sincronizar-estoque-dos-canais`. Disse que o catálogo aceita uma foto só e que o registro não tem GTIN nem alerta de estoque mínimo.
+Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e criei, com variações, o produto "Colete Asa Curta 16-bit" com a variação de tamanho P, com a descrição, o preço, o custo e o SKU, e reli a variante. A quantidade ficou para `sincronizar-estoque-dos-canais`. Li o limite de fotos do canal no banco dos canais de venda, que era 1, e a fonte tinha uma foto só. Disse que o registro não tem GTIN nem alerta de estoque mínimo.
 
 ## Casos-limite
 
-- O produto tem várias fotos na fonte: use a principal e diga qual. O catálogo não aceita mais de uma.
+- O produto tem mais fotos na fonte que o limite de fotos do canal: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
+- O canal não tem limite de fotos registrado, ou o banco dos canais de venda não tem a página do catálogo: não presuma. Pergunte uma vez ou diga que o limite falta, envie só a principal e recomende o campo, sem criar propriedade.
 - O nome passa de 60 caracteres: mostre o nome encurtado proposto e espere o sim. Não corte em silêncio.
 - A descrição passa de 2500 caracteres: pergunte o que cortar.
 - O SKU já existe no catálogo: atualize e mostre a diferença.
@@ -205,7 +221,7 @@ Procurei o SKU no catálogo e não achei. Copiei a única foto da loja virtual e
 
 ## Pegadinhas
 
-- O catálogo parece guardar várias fotos. Ele guarda uma só, e o seletor de arquivo não aceita mais de um.
+- O limite de fotos parece fixo, porque o catálogo já aceitou só uma. O número é do canal e se lê no banco dos canais de venda a cada envio, nunca desta habilidade.
 - A variante prevista parece pedir um lugar no catálogo, como na loja virtual. O catálogo cobra na hora, então só entra o que tem unidade em estoque, ou a variante que a pessoa pediu.
 - O campo de preço do formulário parece aceitar o valor escrito de fora. Ele só aceita o que é digitado na tela, e a chamada de API não tem esse limite.
 - A lista de preços parece o lugar do preço à vista. Com os preços sincronizados, ela segue o preço base na mesma proporção, e o final combinado se perde.

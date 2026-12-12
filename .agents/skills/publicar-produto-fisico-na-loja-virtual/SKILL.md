@@ -3,13 +3,14 @@ name: publicar-produto-fisico-na-loja-virtual
 description: Publica e corrige um produto físico na loja virtual, com título, slug, descrição, variantes e prontidão para venda e marcação em post. Usada quando o produto vai à loja virtual ou precisa de correção lá, mesmo sem dizer loja. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque, vender no ponto de venda físico nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   aliases:
     - definir-produto-na-loja
   related:
     - registrar-preco-de-produto-fisico
     - sincronizar-estoque-dos-canais
     - identificar-duplicata
+    - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - evoluir-habilidade
 ---
@@ -22,6 +23,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Canais exigidos` lista os canais de venda onde o produto precisa estar publicado para ser marcado num post. Vazio, nenhum canal é exigido.
 "Canais exigidos": []
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+"Banco dos canais de venda": ""
+# `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
+"Propriedade do limite de fotos do canal": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -75,13 +80,15 @@ Os atributos do produto no registro, como cuidados, características e comprimen
 
 O produto está pronto para venda e para marcação num post quando:
 
-- [ ] Tem ao menos uma foto aprovada pela pessoa.
+- [ ] Tem ao menos uma foto aprovada pela pessoa, e a quantidade enviada à loja não passa do limite de fotos do canal.
 - [ ] A descrição foi aprovada pela pessoa. Sugestão da IA não aprovada não é gravada.
 - [ ] O título e o slug passaram pelos Passos 2 e 3.
 - [ ] O status está ativo, e cada variante tem preço e SKU, com o estoque gravado por `sincronizar-estoque-dos-canais`.
 - [ ] O produto está publicado em cada canal de `Canais exigidos`.
 
 A lista vale também quando a pessoa pede para ativar ou publicar. Com item faltando, não ative nem publique em canal: o produto fica em rascunho. Complete antes o que o registro já tem, como título, preço, SKU, tipo, atributos e a descrição aprovada, e diga o que falta e quem faz. Ative quando a lista estiver completa.
+
+Antes de enviar fotos à loja, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página da loja virtual em `Banco dos canais de venda`. Não presuma o número: ele é do canal e muda. Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, não presuma: pergunte uma vez ou diga que o limite falta, e envie só a principal.
 
 Diga o que falta. Um canal que um aplicativo gerencia, como o do Instagram, não publica por API: peça à pessoa que o faça no painel da loja e avise que a sincronização com a rede leva tempo.
 
@@ -190,6 +197,14 @@ Se você disser que criou ou alterou um produto sem mandar o link, a pessoa prec
 1. Mande o link do painel de cada produto.
 2. Com o produto ativo, mande também o endereço público.
 
+### Limite de fotos presumido
+
+Se você enviar fotos pelo número que lembra ou que a skill já disse, o canal recusa as que passam do limite ou fica com menos fotos do que aceitava.
+
+1. Leia o limite de fotos do canal no banco dos canais de venda antes de cada envio.
+2. Com mais fotos aprovadas que o limite, envie a principal e as seguintes até o limite, e diga quais usou.
+3. Sem limite registrado, pergunte uma vez ou diga que falta, e recomende o campo.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -213,6 +228,8 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - O produto não tem foto, ou outro item do Passo 7 falta: deixe em rascunho e diga o que falta. Vale também quando a pessoa pediu para ativar.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
+- O produto tem mais fotos aprovadas que o limite de fotos do canal: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
+- O canal não tem limite de fotos registrado: não presuma. Pergunte uma vez ou diga que o limite falta, envie só a principal e recomende o campo, sem criar propriedade.
 - A categoria não aceita um atributo do registro: deixe o atributo na descrição e diga qual ficou fora.
 - O nome da loja não bate com o título do registro: procure nas Variações de nome e pelo SKU antes de dizer que o produto não existe.
 - A variante da loja não tem SKU: grave o do registro, e sem SKU válido no registro pergunte.
@@ -227,6 +244,7 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 - O canal do Instagram é gerenciado por aplicativo: a publicação por API não acusa erro, mas também não o publica.
 - O nome do canal de venda pelo campo antigo de nome está obsoleto: leia o título do catálogo.
 
+- A loja aceitar várias fotos parece valer para todo canal. O limite é de cada canal e se lê no banco dos canais de venda, nunca de outra skill nem da memória.
 - A busca pelo título exato parece bastar. A mesma peça pode estar na loja com outro nome, outra grafia ou só no conjunto: busque também pelas palavras do nome e pelo tipo.
 - O campo de atributo com o mesmo nome parece valer para toda categoria. Cada categoria aceita só os seus: a gravação de um campo de outra categoria falha.
 

@@ -12,11 +12,18 @@ Funcionalidade: Publicar um produto do registro no catálogo do Mercado Pago
       Então copia a foto da fonte para o catálogo
       Mas não pede que a pessoa baixe e suba a foto à mão
 
-    Exemplo: Várias fotos na fonte
-      Dado que a fonte tem mais de uma foto do produto
-      Quando a habilidade escolhe a foto
-      Então usa a principal e diz qual usou
-      E diz que o catálogo aceita uma foto só
+    Exemplo: Mais fotos na fonte que o limite do canal
+      Dado que o banco dos canais de venda registra o limite de fotos do catálogo
+      E a fonte tem mais fotos do produto que esse limite
+      Quando a habilidade escolhe as fotos
+      Então envia até o limite, a principal antes, e diz quais usou
+      Mas não presume o limite a partir do texto da habilidade
+
+    Exemplo: Canal sem limite de fotos registrado
+      Dado que o canal não tem limite de fotos registrado
+      Quando a habilidade vai enviar a foto
+      Então pergunta uma vez ou diz que o limite falta e envia só a principal
+      E recomenda o campo, sem criar propriedade
 
   Regra: o registro tem os dados que o catálogo pede
 

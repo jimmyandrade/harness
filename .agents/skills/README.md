@@ -1297,11 +1297,13 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
   publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
+  publicar_produto_fisico_na_loja_virtual --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_na_loja_virtual --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_no_mercado_pago --> identificar_duplicata
   publicar_produto_fisico_no_mercado_pago --> lancar_venda
+  publicar_produto_fisico_no_mercado_pago --> procurar_antes_de_perguntar
   publicar_produto_fisico_no_mercado_pago --> publicar_produto_fisico_na_loja_virtual
   publicar_produto_fisico_no_mercado_pago --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_no_mercado_pago --> sincronizar_estoque_dos_canais
