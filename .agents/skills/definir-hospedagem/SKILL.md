@@ -3,11 +3,12 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.34.0"
+  version: "0.34.1"
   aliases:
     - responder-pedido-da-hospedagem
   related:
     - acompanhar-veiculo
+    - anexar-arquivo
     - cotar-hospedagem
     - conversar-no-whatsapp
     - definir-pessoa
