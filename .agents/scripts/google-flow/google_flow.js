@@ -1,25 +1,32 @@
 // @ts-check
-// Runs inside a Google Flow project page, with the person's session.
-// Send this file once per page (or load it from receive_files.py); it installs `window.gFlow`.
-// Each function documents its use with an @example. Typing the prompt stays with the browser tool:
-// the prompt box ignores text set from a script.
+/**
+ * @file Runs inside a Google Flow project page, with the person's session.
+ * Send this file once per page (or load it from receive_files.py); it installs `window.gFlow`.
+ * Each function documents its use with an @example. Typing the prompt stays with the browser tool:
+ * the prompt box ignores text set from a script.
+ */
 
 (() => {
-  // Unbound, the browser's fetch throws "Illegal invocation".
+  /** The page's fetch, bound: unbound, the browser throws "Illegal invocation". */
   const fetch = window.fetch.bind(window);
+  /** Width in pixels above which an image is the full result and not a thumbnail. */
   const FULL_WIDTH = 520;
+  /** File extensions that match each image type. */
   const EXTENSIONS = { "image/jpeg": ["jpg", "jpeg"], "image/png": ["png"], "image/webp": ["webp"] };
 
-  // Help Center: a prompt takes up to 14 reference images.
+  /** Most reference images a prompt takes, per the Help Center. */
   const MAX_REFERENCES = 14;
+  /** Elements that findByText looks through. */
   const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="option"], [role="tab"], li';
 
   /** @type {any} */
   let fileInput = null;
 
+  /** Waits `ms` milliseconds. */
   const sleep = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  // Buttons show an icon font's ligature name ("image", "arrow_drop_down") and an emoji before the label: both are noise.
+  /** Icon elements, whose font ligature names ("image", "arrow_drop_down") are noise in a button's text. */
   const ICONS = 'mat-icon, .google-symbols, .material-symbols-outlined, [aria-hidden="true"]';
+  /** Lowercases and trims a label, dropping the emoji or symbols around it. */
   const normalize = (/** @type {string | null | undefined} */ text) =>
     (text ?? "").replace(/\s+/g, " ").trim().toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
 
@@ -77,6 +84,7 @@
     throw new Error(`no clickable element with text ${text}`);
   }
 
+  /** Buttons that open a menu. */
   const MENU = '[aria-haspopup="menu"]';
 
   /**
@@ -223,7 +231,7 @@
       width: image.naturalWidth,
       height: image.naturalHeight,
       status: posted.status,
-      // A PNG saved as .jpg broke a later step once: rename or convert when this is false.
+      /** False when the name's extension does not match the real type, as a PNG saved as .jpg: rename or convert. */
       typeMatches: expected.includes(extension),
       meetsMinSide: Math.max(image.naturalWidth, image.naturalHeight) >= minSide,
       ...(checkAlpha ? { transparent: await hasTransparency(blob) } : {}),
