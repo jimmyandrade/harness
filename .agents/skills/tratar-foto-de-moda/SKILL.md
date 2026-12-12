@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - cadastrar-foto-de-moda
     - escolher-ferramentas-de-imagem
@@ -51,6 +51,8 @@ Leia também o feedback das gerações anteriores da mesma ferramenta e do mesmo
 A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem subir arquivo à parte. Um link temporário de arquivo, como o que o Notion devolve e que vale 1 hora, serve se a geração rodar logo. Mostre à pessoa o custo em créditos de cada geração e rode só com o sim dela. Resolução e raciocínio alto podem custar mais que a estimativa inicial, e um plano gratuito pode barrar a segunda ou a terceira geração.
 
 Ferramenta de conversa no navegador, sem API, recebe a foto de referência por arquivo, nunca por um link da conta de quem pediu.
+
+No Flow (Nano Banana 3), leia `references/google-flow-nano-banana-3.md` antes de gerar ou tirar objeto da cena.
 
 Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
 
@@ -219,7 +221,6 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
 - Um recorte limpo sobre branco parece sempre bastar, ou nunca servir. Basta numa foto boa, e nas outras ele é matéria-prima da geração até passar na revisão do Passo 9.
 - A foto da peça aberta parece boa forma para a versão vestida. Ela dá cor, acabamento e gola, e a forma vem do manequim.
-- Uma ferramenta que falha parece fim da tarefa. As outras seguem gerando, e a pessoa escolhe entre os resultados.
 - Um resultado fiel à primeira vista parece aprovado. Contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
@@ -227,7 +228,7 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 ## Scripts disponíveis
 
 - `crop_garment.py`: recorta a peça num JPEG novo e imprime a caixa e o método. Compila `crop_garment.swift`, num macOS.
-- Em `.agents/scripts/`: `contact-sheet` (folha de comparação), `receive-files` (receptor local) e `google-flow` (envio e download no Google Flow).
+- Em `.agents/scripts/`: `contact-sheet` (folha de comparação), `receive-files` (receptor local) e `google-flow` (Google Flow).
 
 1. `python3 -I scripts/crop_garment.py "<foto>" --part lower --out "<recorte.jpg>"`.
 2. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.

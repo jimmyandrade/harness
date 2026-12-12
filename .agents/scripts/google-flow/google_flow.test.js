@@ -7,8 +7,8 @@ import vm from "node:vm";
 const source = readFileSync(new URL("./google_flow.js", import.meta.url), "utf8");
 const plain = (/** @type {unknown} */ value) => JSON.parse(JSON.stringify(value));
 
-/** @param {{images?: {src: string, naturalWidth: number, naturalHeight: number, complete?: boolean}[], fetchRoute?: (url: string) => Response}} page */
-function load({ images = [], fetchRoute = () => new Response("ok") } = {}) {
+/** @param {{images?: {src: string, naturalWidth: number, naturalHeight: number, complete?: boolean}[], fetchRoute?: (url: string) => Response, buttons?: any[], pixels?: Uint8ClampedArray | null}} page */
+function load({ images = [], fetchRoute = () => new Response("ok"), buttons = [], pixels = null } = {}) {
   /** @type {{url: string, init?: RequestInit}[]} */
   const calls = [];
   const opened = [];
@@ -26,11 +26,18 @@ function load({ images = [], fetchRoute = () => new Response("ok") } = {}) {
   const appended = [];
   const document = {
     images: images.map((image) => ({ complete: true, ...image })),
+    querySelectorAll: (/** @type {string} */ selector) => buttons.filter((b) => !selector.includes('haspopup') || b.menu),
     body: { appendChild: (/** @type {any} */ node) => { node.isConnected = true; appended.push(node); } },
   };
   const window = {
     document,
     HTMLInputElement,
+    createImageBitmap: async () => ({ width: 1, height: 1 }),
+    OffscreenCanvas: class {
+      getContext() {
+        return { drawImage() {}, getImageData: () => ({ data: pixels ?? new Uint8ClampedArray([0, 0, 0, 255]) }) };
+      }
+    },
     fetch: async (/** @type {string} */ url, /** @type {RequestInit} */ init) => {
       calls.push({ url, init });
       return fetchRoute(url);
@@ -88,7 +95,7 @@ test("download posts the full image and flags a name that does not match its typ
   assert.equal(calls[0].init?.credentials, "include");
   assert.equal(calls[1].url, "http://127.0.0.1:8765/short-flow-d.jpg");
   assert.deepEqual(plain(result), {
-    name: "short-flow-d.jpg", type: "image/png", size: 3, width: 896, height: 1200, status: 200, typeMatches: false,
+    name: "short-flow-d.jpg", type: "image/png", size: 3, width: 896, height: 1200, status: 200, typeMatches: false, meetsMinSide: true,
   });
 });
 
@@ -107,4 +114,117 @@ test("waitForNewImage gives up after the timeout", async () => {
   const { flow } = load({ images: [{ src: "old", naturalWidth: 896, naturalHeight: 1200 }] });
 
   await assert.rejects(flow.waitForNewImage("old", { timeout: 50, interval: 10 }), /no new image/);
+});
+
+/** @param {string} text @param {string[]} log */
+const button = (text, log, menu = false) => ({ textContent: ` ${text} `, hidden: false, menu, getAttribute: () => null, click: () => log.push(text) });
+
+test("checkReferences accepts 14 files and rejects 15", () => {
+  const { flow } = load();
+
+  assert.equal(flow.MAX_REFERENCES, 14);
+  assert.equal(flow.checkReferences(new Array(14)), 14);
+  assert.throws(() => flow.checkReferences(new Array(15)), /up to 14/);
+});
+
+test("clickByText clicks the visible element with that text, ignoring case and spacing", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [button("Download", log), button("Extract", log)] });
+
+  await flow.clickByText("extract");
+
+  assert.deepEqual(log, ["Extract"]);
+});
+
+test("clickByText gives up when nothing matches", async () => {
+  const { flow } = load({ buttons: [] });
+
+  await assert.rejects(flow.clickByText("Missing", { timeout: 30, interval: 10 }), /no clickable element/);
+});
+
+test("labels ignore the emoji and the icon names around them", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [button("🍌 Nano Banana 3", log)] });
+
+  await flow.clickByText("nano banana 3");
+
+  assert.deepEqual(log, ["🍌 Nano Banana 3"]);
+});
+
+test("selectModel opens the model menu and clicks the target", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({
+    buttons: [button("Model A", log, true), button("Model B", log)],
+  });
+
+  await flow.selectModel("Model B", ["Model A"]);
+
+  assert.deepEqual(log, ["Model A", "Model B"]);
+});
+
+test("selectModel opens the settings chip first when the menu button is not on the screen", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const buttons = /** @type {any[]} */ ([button("Model A x1", log)]);
+  buttons[0].click = () => { log.push("chip"); buttons.push(button("Model A", log, true), button("Model B", log)); };
+  const { flow } = load({ buttons });
+
+  await flow.selectModel("Model B", ["Model A"]);
+
+  assert.deepEqual(log, ["chip", "Model A", "Model B"]);
+});
+
+test("selectModel does nothing when the menu button already shows the target", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [button("🍌 Model B", log, true)] });
+
+  assert.equal(await flow.selectModel("Model B", ["Model A", "Model B"]), "already selected");
+  assert.deepEqual(log, []);
+});
+
+test("selectModel fails when no known model button is on the screen", async () => {
+  const { flow } = load({ buttons: [] });
+
+  await assert.rejects(flow.selectModel("Model B", ["Model A"]), /model button not found/);
+});
+
+test("applyEdits clicks Apply 1 change and Apply 3 changes, not other buttons", async () => {
+  for (const label of ["Apply 1 change", "Apply 3 changes"]) {
+    const log = /** @type {string[]} */ ([]);
+    const { flow } = load({ buttons: [button("Apply filter", log), button(label, log)] });
+
+    await flow.applyEdits();
+
+    assert.deepEqual(log, [label]);
+  }
+});
+
+test("findByText skips a disabled item", () => {
+  const log = /** @type {string[]} */ ([]);
+  const { flow } = load({ buttons: [{ ...button("4K Aprimorada", log), disabled: true }] });
+
+  assert.equal(flow.findByText(/^4K\b/), null);
+});
+
+test("chooseDownloadSize clicks the menu item that starts with the size", async () => {
+  const log = /** @type {string[]} */ ([]);
+  const items = ["1K Tamanho original (1K)", "2K Aprimorada", "4K Aprimorada"].map((t) => ({ ...button(t, log), getAttribute: () => null }));
+  const { flow } = load({ buttons: [button("Baixar", log), ...items] });
+
+  await flow.chooseDownloadSize("2K");
+
+  assert.deepEqual(log, ["2K Aprimorada"]);
+});
+
+test("download reports minimum side and real transparency", async () => {
+  const route = (/** @type {string} */ url) =>
+    url.startsWith("http://127.0.0.1") ? new Response("ok") : new Response(new Blob(["png"], { type: "image/png" }));
+  const images = [{ src: "https://flow/img", naturalWidth: 2048, naturalHeight: 2048 }];
+
+  const clear = await load({ images, fetchRoute: route, pixels: new Uint8ClampedArray([0, 0, 0, 0]) }).flow.download(
+    "peca-flow.png", "http://127.0.0.1:8765", { minSide: 2000, checkAlpha: true });
+  const opaque = await load({ images, fetchRoute: route }).flow.download(
+    "peca-flow.png", "http://127.0.0.1:8765", { minSide: 4000, checkAlpha: true });
+
+  assert.deepEqual([clear.meetsMinSide, clear.transparent, clear.typeMatches], [true, true, true]);
+  assert.deepEqual([opaque.meetsMinSide, opaque.transparent], [false, false]);
 });
