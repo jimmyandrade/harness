@@ -38,6 +38,12 @@ MARKETPLACE = (
     '    { "name": "core", "source": { "source": "url", "url": "https://github.com/jimmyandrade/harness.git", "ref": "%s" } }\n'
     "  ]\n}\n"
 )
+SUBDIR = (
+    '{\n  "plugins": [\n'
+    '    { "name": "fashion", "source": { "source": "git-subdir", "url": "https://github.com/jimmyandrade/harness.git", '
+    '"path": "plugins/fashion", "ref": "%s" } }\n'
+    "  ]\n}\n"
+)
 SETTINGS = (
     '{\n  "extraKnownMarketplaces": {\n    "harness": {\n'
     '      "source": {\n        "source": "github",\n        "repo": "jimmyandrade/harness",\n        "ref": "%s"\n      }\n'
@@ -86,6 +92,25 @@ class CorePinsTest(unittest.TestCase):
     def test_matching_pins_pass(self) -> None:
         self.project()
         self.assertEqual(pins.check(self.root), [])
+
+    def test_a_git_subdir_plugin_source_is_a_pin(self) -> None:
+        self.project()
+        self.write(".claude-plugin/marketplace.json", SUBDIR % "v1.1.0")
+        findings = pins.check(self.root)
+        self.assertEqual([(f.file.as_posix(), f.line) for f in findings], [(".claude-plugin/marketplace.json", 3)])
+
+    def test_renovate_reads_a_git_subdir_plugin_source(self) -> None:
+        import json
+        import re
+
+        preset = json.loads((CORE / "default.json").read_text(encoding="utf-8"))
+        manager = next(m for m in preset["customManagers"] if "marketplace" in m["managerFilePatterns"][0])
+        found = []
+        for pattern in manager["matchStrings"]:
+            match = re.search(pattern.replace("(?<", "(?P<"), SUBDIR % "v1.2.0")
+            if match:
+                found.append((match["depName"], match["currentValue"]))
+        self.assertEqual(found, [("jimmyandrade/harness", "v1.2.0")])
 
     def test_a_stale_marketplace_fails_at_its_line(self) -> None:
         self.project(marketplace="v1.1.0")

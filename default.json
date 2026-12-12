@@ -36,12 +36,13 @@
   ],
   "customManagers": [
     {
-      "description": "Plugin sources pinned in a Claude Code marketplace, which Codex also reads, or in the Claude Code project settings.",
+      "description": "Plugin sources pinned in a Claude Code marketplace, which Codex also reads, or in the Claude Code project settings: github, url and git-subdir sources.",
       "customType": "regex",
       "managerFilePatterns": ["/(^|\/)\\.claude-plugin\/marketplace\\.json$/", "/(^|\/)\\.claude\/settings\\.json$/"],
       "matchStrings": [
         "\"source\":\\s*\"github\",\\s*\"repo\":\\s*\"(?<depName>[^\"]+)\",\\s*\"ref\":\\s*\"(?<currentValue>v[^\"]+)\"",
-        "\"source\":\\s*\"url\",\\s*\"url\":\\s*\"https://github\\.com/(?<depName>[^\"]+)\\.git\",\\s*\"ref\":\\s*\"(?<currentValue>v[^\"]+)\""
+        "\"source\":\\s*\"url\",\\s*\"url\":\\s*\"https://github\\.com/(?<depName>[^\"]+)\\.git\",\\s*\"ref\":\\s*\"(?<currentValue>v[^\"]+)\"",
+        "\"source\":\\s*\"git-subdir\",\\s*\"url\":\\s*\"https://github\\.com/(?<depName>[^\"]+)\\.git\",\\s*\"path\":\\s*\"[^\"]+\",\\s*\"ref\":\\s*\"(?<currentValue>v[^\"]+)\""
       ],
       "datasourceTemplate": "github-tags"
     }
