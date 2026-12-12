@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.143.0](https://github.com/jimmyandrade/harness/compare/v1.142.0...v1.143.0) (2026-12-12)
+
+
+### Features
+
+* **definir-aviamento:** add the trims skill in a new fashion plugin ([#1993](https://github.com/jimmyandrade/harness/issues/1993)) ([34ee657](https://github.com/jimmyandrade/harness/commit/34ee6579dd5b2f2ce853578b52fdc52a60077f36))
+* **rotular-item:** label every conversation that got the same notice ([#1987](https://github.com/jimmyandrade/harness/issues/1987)) ([e9ca824](https://github.com/jimmyandrade/harness/commit/e9ca824a5393fe288c50b2bb38edeb115adad3f1))
+* **skills:** support Nano Banana 3 in the Google Flow image skills ([#2002](https://github.com/jimmyandrade/harness/issues/2002)) ([5717eeb](https://github.com/jimmyandrade/harness/commit/5717eebe015df9a0d92c8ccdcf50601010c65bd4))
+
+
+### Bug Fixes
+
+* make the reply open with what the person must do and the exact path ([#1997](https://github.com/jimmyandrade/harness/issues/1997)) ([9939cc4](https://github.com/jimmyandrade/harness/commit/9939cc4decec55c130e9eb6eeef56504ff5fa1d7))
+* **skills:** check the production case an author cites before replying to it ([#1999](https://github.com/jimmyandrade/harness/issues/1999)) ([b6ccff8](https://github.com/jimmyandrade/harness/commit/b6ccff8efd48cf7e119ae6f8a1aed687d24434a8))
+
 ## [1.142.0](https://github.com/jimmyandrade/harness/compare/v1.141.1...v1.142.0) (2026-12-09)
 
 
