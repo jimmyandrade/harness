@@ -5,7 +5,7 @@
 //                           claude-file-input, through the browser tool that uploads files
 //   const before = gFlow.largestImage()?.src   then type the prompt and send it
 //   await gFlow.waitForNewImage(before)
-//   await gFlow.download("peca-produto-isolado-frente-flow-d.jpg", "http://127.0.0.1:8765", {minWidth: 2000})
+//   await gFlow.download("peca-produto-isolado-frente-flow-d.jpg", "http://127.0.0.1:8765", {minSide: 2000})
 // Model, editor and download-size steps click by visible text, so the labels come from the caller:
 //   gFlow.checkReferences(files)                     throws above 14 references
 //   await gFlow.selectModel("<model name>", ["<name now shown>", ...])
@@ -203,10 +203,11 @@
    * Reads the full image with the session and posts it to the local receiver under `name`.
    * @param {string} name
    * @param {string} receiver such as http://127.0.0.1:8765
-   * @param {{minWidth?: number, checkAlpha?: boolean}} [options] `minWidth` reports whether the file is at least that wide
-   *   (2000 for a native 2K result); `checkAlpha` reports whether the PNG has real transparency.
+   * @param {{minSide?: number, checkAlpha?: boolean}} [options] `minSide` reports whether the longest side is at least
+   *   that long (2000 for a 2K result: a 3:4 image at 2K is 1728 x 2304, so the width alone would fail);
+   *   `checkAlpha` reports whether the PNG has real transparency.
    */
-  async function download(name, receiver, { minWidth = 0, checkAlpha = false } = {}) {
+  async function download(name, receiver, { minSide = 0, checkAlpha = false } = {}) {
     const image = largestImage();
     if (!image) throw new Error("no full image on the page: open the result first");
     const answer = await fetch(image.src, { credentials: "include" });
@@ -224,7 +225,7 @@
       status: posted.status,
       // A PNG saved as .jpg broke a later step once: rename or convert when this is false.
       typeMatches: expected.includes(extension),
-      meetsMinWidth: image.naturalWidth >= minWidth,
+      meetsMinSide: Math.max(image.naturalWidth, image.naturalHeight) >= minSide,
       ...(checkAlpha ? { transparent: await hasTransparency(blob) } : {}),
     };
   }

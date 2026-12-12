@@ -95,7 +95,7 @@ test("download posts the full image and flags a name that does not match its typ
   assert.equal(calls[0].init?.credentials, "include");
   assert.equal(calls[1].url, "http://127.0.0.1:8765/short-flow-d.jpg");
   assert.deepEqual(plain(result), {
-    name: "short-flow-d.jpg", type: "image/png", size: 3, width: 896, height: 1200, status: 200, typeMatches: false, meetsMinWidth: true,
+    name: "short-flow-d.jpg", type: "image/png", size: 3, width: 896, height: 1200, status: 200, typeMatches: false, meetsMinSide: true,
   });
 });
 
@@ -215,16 +215,16 @@ test("chooseDownloadSize clicks the menu item that starts with the size", async 
   assert.deepEqual(log, ["2K Aprimorada"]);
 });
 
-test("download reports minimum width and real transparency", async () => {
+test("download reports minimum side and real transparency", async () => {
   const route = (/** @type {string} */ url) =>
     url.startsWith("http://127.0.0.1") ? new Response("ok") : new Response(new Blob(["png"], { type: "image/png" }));
   const images = [{ src: "https://flow/img", naturalWidth: 2048, naturalHeight: 2048 }];
 
   const clear = await load({ images, fetchRoute: route, pixels: new Uint8ClampedArray([0, 0, 0, 0]) }).flow.download(
-    "peca-flow.png", "http://127.0.0.1:8765", { minWidth: 2000, checkAlpha: true });
+    "peca-flow.png", "http://127.0.0.1:8765", { minSide: 2000, checkAlpha: true });
   const opaque = await load({ images, fetchRoute: route }).flow.download(
-    "peca-flow.png", "http://127.0.0.1:8765", { minWidth: 4000, checkAlpha: true });
+    "peca-flow.png", "http://127.0.0.1:8765", { minSide: 4000, checkAlpha: true });
 
-  assert.deepEqual([clear.meetsMinWidth, clear.transparent, clear.typeMatches], [true, true, true]);
-  assert.deepEqual([opaque.meetsMinWidth, opaque.transparent], [false, false]);
+  assert.deepEqual([clear.meetsMinSide, clear.transparent, clear.typeMatches], [true, true, true]);
+  assert.deepEqual([opaque.meetsMinSide, opaque.transparent], [false, false]);
 });

@@ -40,7 +40,7 @@ Leia este material quando a geração ou a edição rodar no Google Flow com o N
 
 ## Ampliação e download
 
-- No menu da imagem, `Download` e o tamanho. Baixe e confira a largura do arquivo (`minWidth` no script).
+- No menu da imagem, `Download` e o tamanho. Baixe e confira o maior lado do arquivo (`minSide` no script).
 - Só amplie a foto já aprovada e só quando a pessoa pedir o tamanho, nunca na geração de teste.
 
 ## Na tela (11/12/2026, conta em português do Brasil)
@@ -52,7 +52,8 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - O editor abre pelo botão `Selecionar`, que destaca objetos pelo nome do objeto; ao selecionar um, aparecem `Editar`, `Extrair`, `Cor` e `Remover` e a caixa "Descreva as mudanças para: <objeto>". Também há `Cortar`, `Editar`, `Animar`, `Mostrar histórico` e `Concluir`.
 - Edição real num projeto de teste: com o objeto selecionado, `Remover` enfileira um chip "Remover <objeto>" e o botão `Implementar 1 mudança` aplica. O clique por script não aplicou, o clique real do mouse aplicou; a edição levou cerca de 40 s, tirou só o objeto e manteve o fundo transparente.
 - Um pedido com "transparent background PNG" gerou transparência real (pixels não opacos no arquivo de prévia).
-- Na página de edição as imagens do DOM são prévias de 384×512, então `largestImage` e `download` do script não acham a foto cheia. O arquivo cheio sai pelo menu de download, que salva no navegador e ainda não foi validado (exige o sim da pessoa para baixar).
+- Download validado num projeto de teste: `1K Tamanho original (1K)` salvou um PNG RGBA de 864 × 1152 (proporção 3:4), e `2K Aprimorada`, depois de um aviso "Aumentando a resolução da imagem" de cerca de 20 s, um PNG RGBA de 1728 × 2304 (o lado maior passa de 2000, a largura não). Em ambos cerca de 53% dos pixels são transparentes, então a transparência sobrevive à edição e à ampliação. O arquivo vai para a pasta de downloads do navegador como `<título>_<id>.png` e `<título>_<id>_2K.png`.
+- Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
 - O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
 
 ## Não confirmado na documentação nem na tela
