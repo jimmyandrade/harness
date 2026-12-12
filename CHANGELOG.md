@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.144.0](https://github.com/jimmyandrade/harness/compare/v1.143.0...v1.144.0) (2026-12-12)
+
+
+### Features
+
+* **renovate:** move the ref of a git-subdir plugin source ([#2003](https://github.com/jimmyandrade/harness/issues/2003)) ([c04317a](https://github.com/jimmyandrade/harness/commit/c04317a6a2df2432270085d0f917dcb5b6b9abd6))
+
 ## [1.143.0](https://github.com/jimmyandrade/harness/compare/v1.142.0...v1.143.0) (2026-12-12)
 
 
