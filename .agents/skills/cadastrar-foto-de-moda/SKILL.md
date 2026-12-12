@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   aliases:
     - definir-foto-de-moda
   related:
@@ -35,23 +35,17 @@ A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos 
 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
 
-Quando outro trabalho precisa das fotos de um produto, como um material para um terceiro, procure antes na lista de fotos de moda e nos campos de foto do produto, tratada e bruta. Se estão vazios, diga na hora que o produto não tem foto no cadastro e qual é a fonte provável, como o álbum da marca num serviço de fotos, e peça à pessoa o link do álbum ou os arquivos. Não tente abrir um serviço que a sessão não alcança, por conector ou pelo navegador com a sessão da pessoa, e não comece o material sem foto nem invente uma.
+Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `references/album-do-produto.md`: confira antes o cadastro e as mídias brutas, grave o link do álbum, diga quantas fotos faltam pelo nome do arquivo e cadastre só depois do sim para baixar. Sem foto no cadastro, não comece o material nem invente uma.
 
-Quando o produto tem um álbum de fotos, seja o link no registro do produto ou um link que a pessoa passa, grave o link no campo do álbum do produto e confira o álbum contra as mídias brutas do produto, sem esperar o material pedir. Liste as fotos do álbum e as mídias brutas já cadastradas do produto, e compare por nome de arquivo ou por conteúdo, sem baixar o que já existe.
-
-No navegador, o script do álbum lista as fotos da página da frente, rolando até o fim, e baixa cada uma em tamanho cheio para o receptor local, com a extensão do tipo real. A sessão fica na página.
-
-Diga à pessoa quantas fotos o álbum tem, quantas já têm equivalente nas mídias brutas e quais faltam, pelo nome do arquivo. Cadastre a que falta como mídia bruta, ligada ao produto, só depois do sim da pessoa para baixar os arquivos, que diz o nome, a origem e o tamanho de cada um.
-
-Esse sim autoriza o lote inteiro: nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência nem volta à pessoa como pergunta. Sem conector nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
+Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo e, para a peça, o material e a pessoa, do registro, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência, e só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem conector nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
 Para enviar o arquivo ao Notion e criar a página da mídia, use o envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
 
-Quando a página do álbum não permite contar as fotos sem rolar, conte pelo script do álbum, que rola a página. Sem ele, peça a contagem à pessoa e diga que ela pode estar incompleta.
-
 ### Passo 2
 
-Leia cada arquivo com a leitura por script, que devolve a orientação, a data, o tamanho como a pessoa vê e a leitura do Vision, e gera uma miniatura já na orientação certa. Num lote, abra as miniaturas numeradas em vez dos originais, para não confundir foto girada com foto deitada. Abra e analise cada arquivo antes de responder ou gravar tipo, ângulo, cena, nome, texto alternativo ou observações. Nome de arquivo, título, fórmula, propriedade legada e classificação anterior não bastam. A leitura visual vence o metadado herdado, e a inconsistência vai para a pessoa antes de aprovar.
+Leia cada arquivo com a leitura por script, que devolve a orientação, a data, o tamanho como a pessoa vê e a leitura do Vision, e gera uma miniatura já na orientação certa. Num lote, abra as miniaturas numeradas em vez dos originais, para não confundir foto girada com foto deitada. Abra e analise cada arquivo antes de responder ou gravar tipo, ângulo, cena, nome, texto alternativo ou observações. Nome de arquivo, título, fórmula, propriedade legada e classificação anterior não bastam.
+
+Para tipo, ângulo e cena, a leitura visual vence o metadado herdado, e a inconsistência vai para a pessoa antes de aprovar. O nome e o material de cada peça vêm do registro do produto e do que a pessoa disse, não da imagem.
 
 Sem conseguir abrir um arquivo, diga isso, não afirme com certeza e deixe o status em `Precisa revisar`.
 
@@ -93,11 +87,17 @@ Antes de dizer que a foto foi salva, confira as relações dos dois lados: a fot
 
 O título do registro é o nome do arquivo, sem extensão, em minúsculas, sem acento e com hífens, como `jaqueta-vestido-detalhe-close`. Normalize a sugestão de título antes de usá-la e corrija na hora um título em formato humano, sem esperar o pedido. Sem certeza, grave um nome provisório e `Precisa revisar`.
 
-O texto alternativo descreve só aquela imagem e os elementos visíveis nela. Quando a peça é renomeada, revise o nome do arquivo, o texto alternativo e as observações de todas as fotos dela, sem mexer nos arquivos. Antes de aprovar, o título não tem extensão, maiúscula, acento, espaço nem pontuação decorativa.
+O texto alternativo descreve só aquela imagem e os elementos visíveis nela.
 
-Uma foto sem texto alternativo recebe uma proposta, sem esperar o pedido. Numa sessão local num macOS 27 ou superior, gere o rascunho com o script de rascunho local, que usa a leitura do Vision e o modelo do Foundation Models com a imagem anexada, e dê a peça, o tipo e o ângulo do registro como contexto. Fora disso, ou quando o script diz que o rascunho local não está disponível, escreva a proposta a partir da imagem aberta e diga isso.
+Cada peça visível é nomeada com o nome e o material do registro, inclusive a de outro produto da marca por baixo ou por cima, e o material nunca vem só da imagem: renda não vira crochê. Peça que o registro não identifica: pergunte antes de gravar, em vez de chutar.
 
-O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e corrija antes de mostrar. Mostre a proposta ao lado do link do registro e só grave o texto com o sim da pessoa. Numa mídia bruta cadastrada de um álbum, o sim ao cadastro, ou ao texto de uma foto do lote, autoriza o lote todo: grave o texto de cada uma sem perguntar de novo.
+Com pessoa modelo, o texto e as observações de fidelidade descrevem as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis. Sem fonte, pergunte, e não invente.
+
+Quando a peça é renomeada, revise o nome do arquivo, o texto alternativo e as observações de todas as fotos dela, sem mexer nos arquivos. Antes de aprovar, o título não tem extensão, maiúscula, acento, espaço nem pontuação decorativa.
+
+Uma foto sem texto alternativo recebe uma proposta, sem esperar o pedido. Numa sessão local num macOS 27 ou superior, gere o rascunho com o script de rascunho local, que usa a leitura do Vision e o modelo do Foundation Models com a imagem anexada, e dê como contexto a peça com o material do registro, o tipo, o ângulo e, com pessoa, as características dela. Fora disso, ou quando o script diz que o rascunho local não está disponível, escreva a proposta a partir da imagem aberta e diga isso.
+
+O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e contra o registro, e corrija antes de mostrar, em especial o material das peças e as características da pessoa. Mostre a proposta ao lado do link do registro e só grave o texto com o sim da pessoa. Numa mídia bruta cadastrada de um álbum, o sim ao cadastro, ou ao texto de uma foto do lote, autoriza o lote todo: grave o texto de cada uma sem perguntar de novo.
 
 ### Passo 8
 
@@ -117,6 +117,7 @@ Valide antes de responder. Corrija e repita até passar.
 
 - [ ] Cada imagem foi aberta e analisada, ou a limitação foi dita.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
+- [ ] O texto alternativo traz o nome e o material do registro de cada peça visível e, com pessoa, as características autorizadas.
 - [ ] Cada foto sem texto alternativo tem uma proposta conferida contra a imagem, ainda não gravada sem o sim. Numa mídia bruta de um álbum com o cadastro autorizado, o texto já está gravado, junto com o tipo e o ângulo.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
@@ -162,19 +163,25 @@ Se você escrever a cronologia nas observações, o estado atual se perde no di�
 
 ### Rascunho local gravado sem conferir
 
-Se você gravar o texto alternativo que o modelo local devolveu, a foto fica com manga, cor ou enquadramento que a imagem não mostra.
+Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor ou material que a imagem não mostra.
 
 1. Abra a imagem e confira cada afirmação do rascunho.
-2. Corrija o que a imagem contradiz e troque "peça" pelo nome da peça.
+2. Corrija o que a imagem contradiz, troque "peça" pelo nome da peça e o material que o modelo deduziu pelo do registro.
 3. Mostre a proposta e grave só com o sim da pessoa.
+
+### Material ou característica chutados
+
+Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda vira crochê e o cabelo sai inventado.
+
+1. Leia nome e material no registro e as características no cadastro da pessoa.
+2. Sem fonte, pergunte antes de gravar.
 
 ### Foto procurada só depois do material
 
-Se você começar um material com fotos de produto sem olhar os campos de foto do cadastro, a falta só aparece no meio do trabalho.
+Se você começar um material sem olhar os campos de foto do cadastro, a falta só aparece no meio do trabalho.
 
 1. Confira a lista de fotos de moda e os campos de foto do produto antes de começar.
-2. Com os campos vazios, diga a fonte provável e peça o link do álbum ou os arquivos.
-3. Não tente acessar um serviço sem conector.
+2. Com os campos vazios, siga `references/album-do-produto.md`.
 
 ### Mídia bruta cadastrada em branco
 
@@ -182,15 +189,14 @@ Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo
 
 1. Leia cada arquivo pela miniatura na orientação certa.
 2. Preencha os três na mesma execução, porque o sim do cadastro vale para o lote.
-3. Peça só o que a imagem não mostra, como uma peça ou uma pessoa que você não consegue identificar.
+3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar.
 
 ### Álbum do produto sem equivalente no cadastro
 
-Se você confiar que o produto tem as fotos porque existe um álbum, o cadastro fica sem mídia bruta e a falta só aparece no meio de outro trabalho.
+Se você confiar que o produto tem as fotos porque existe um álbum, a falta só aparece no meio de outro trabalho.
 
-1. Grave o link do álbum no campo do álbum do produto.
-2. Compare as fotos do álbum com as mídias brutas do produto e diga quantas faltam, pelo nome do arquivo.
-3. Cadastre as que faltam só depois do sim para baixar os arquivos, e nunca no campo da tratada.
+1. Siga `references/album-do-produto.md`.
+2. Cadastre as que faltam só depois do sim, e nunca no campo da tratada.
 
 ## Exemplos de entrada e saída
 
@@ -217,6 +223,7 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
 - A foto mistura peça dobrada e aberta: dois registros.
+- Falta no registro uma peça visível ou o material dela, ou no cadastro uma característica da pessoa: pergunte antes de gravar, também num lote de álbum.
 - A pessoa quer separar por ângulo dentro da mesma cena: separe, porque ela pediu.
 - Existe campo de arquivo no look com foto antiga: avise que a fonte é o registro de foto, migre e pergunte antes de limpar.
 
@@ -225,15 +232,15 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
-- Um título em formato humano parece inofensivo. Ele quebra a busca e o nome do arquivo.
 
 - Uma mídia bruta cadastrada sem tipo, ângulo e texto alternativo parece um cuidado para depois. O sim do cadastro já autorizou os três, e deixar em branco é pendência inventada.
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 - Um álbum com fotos parece um cadastro completo. Só as mídias brutas ligadas ao produto contam, e a comparação por nome de arquivo ou por conteúdo diz quais faltam.
 
-- O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga e troca o enquadramento, e só a imagem aberta decide.
-- A leitura local falha em silêncio dentro de um sandbox e devolve rótulos vazios. Rode o script fora dele antes de concluir que a imagem não tem o que ler.
-- O filtro do modelo local recusa uma foto de roupa comum de vez em quando. A recusa não diz nada sobre a foto: siga pela imagem aberta.
+- O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
+- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
+- A leitura local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
+- O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
 
 ## Scripts disponíveis
 
