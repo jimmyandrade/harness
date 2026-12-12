@@ -640,6 +640,7 @@ flowchart LR
   definir_grupo_de_oportunidades --> triar_conversas
   definir_hospedagem --> acompanhar_retornos_pendentes
   definir_hospedagem --> acompanhar_veiculo
+  definir_hospedagem --> anexar_arquivo
   definir_hospedagem --> conversar_no_whatsapp
   definir_hospedagem --> definir_empresa
   definir_hospedagem --> definir_perfil_social
