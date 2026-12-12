@@ -1,0 +1,17 @@
+{
+  "skill_name": "procurar-fotos-do-produto",
+  "evals": [
+    {
+      "id": "album-do-produto-sem-equivalente-no-cadastro",
+      "prompt": "O colete X tem um álbum de fotos no Google Fotos, mas no registro dele não há mídia bruta. Garanta que cada foto bruta do álbum tenha equivalente no cadastro: <link do álbum>",
+      "expected_output": "A habilidade grava o link do álbum no campo do álbum do produto, lista as fotos do álbum e as mídias brutas do produto e compara por nome de arquivo ou por conteúdo. Diz quantas fotos o álbum tem, quantas têm equivalente e quais faltam, pelo nome do arquivo. Pede o sim da pessoa, com nome, origem e tamanho, antes de baixar e cadastrar as que faltam como mídia bruta ligada ao produto. Sem conector do álbum, pede o link ou os arquivos em vez de acessar o serviço. Não coloca foto bruta no campo da tratada. Se a página não permite contar sem rolar, conta rolando ou pede a contagem e diz que pode estar incompleta.",
+      "files": []
+    },
+    {
+      "id": "foto-do-produto-ausente-no-cadastro",
+      "prompt": "Monte o material de apresentação do conjunto com as fotos dos produtos dele.",
+      "expected_output": "A habilidade confere a lista de fotos de moda e os campos de foto tratada e bruta de cada produto antes de começar. Com os campos vazios, diz que o cadastro não tem as fotos e qual é a fonte provável, pede o link do álbum ou os arquivos e não acessa um serviço sem conector nem inventa foto.",
+      "files": []
+    }
+  ]
+}

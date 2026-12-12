@@ -191,6 +191,7 @@ flowchart LR
     procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
+    procurar_fotos_do_produto["procurar-fotos-do-produto"]
     procurar_inscricao["procurar-inscricao"]
     procurar_oportunidade["procurar-oportunidade"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
@@ -375,6 +376,7 @@ flowchart LR
   bloquear_remetente_de_spam --> procurar_email
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
+  cadastrar_foto_de_moda --> procurar_fotos_do_produto
   cadastrar_foto_de_moda --> tratar_foto_de_moda
   capturar_perfil_social --> analisar_perfil_social
   capturar_perfil_social --> definir_perfil_social
@@ -1242,6 +1244,9 @@ flowchart LR
   procurar_email --> procurar_inscricao
   procurar_email --> redigir_com_tom_de_voz
   procurar_email --> rotular_item
+  procurar_fotos_do_produto --> cadastrar_foto_de_moda
+  procurar_fotos_do_produto --> escrever_link
+  procurar_fotos_do_produto --> tratar_foto_de_moda
   procurar_inscricao --> acompanhar_edital
   procurar_inscricao --> conversar_no_whatsapp
   procurar_inscricao --> definir_grafia
@@ -1479,6 +1484,7 @@ flowchart LR
   tratar_foto_de_moda --> cadastrar_foto_de_moda
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link
+  tratar_foto_de_moda --> procurar_fotos_do_produto
   triar_conversas --> conversar_no_whatsapp
   triar_conversas --> criar_oportunidade
   triar_conversas --> definir_grupo_de_oportunidades
