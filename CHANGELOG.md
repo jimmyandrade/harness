@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.145.0](https://github.com/jimmyandrade/harness/compare/v1.144.0...v1.145.0) (2026-12-12)
+
+
+### Features
+
+* **skills:** read the photo limit of a sales channel from the channels database ([#2005](https://github.com/jimmyandrade/harness/issues/2005)) ([efea4dc](https://github.com/jimmyandrade/harness/commit/efea4dcd8a406e439d8d2230a3954bd8dce1363f))
+
 ## [1.144.0](https://github.com/jimmyandrade/harness/compare/v1.143.0...v1.144.0) (2026-12-12)
 
 
