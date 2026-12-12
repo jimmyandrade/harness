@@ -4,11 +4,12 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   aliases:
     - definir-foto-de-moda
   related:
     - tratar-foto-de-moda
+    - procurar-fotos-do-produto
     - definir-pessoa
     - escrever-link
     - evoluir-habilidade
@@ -35,7 +36,7 @@ A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos 
 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
 
-Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `references/album-do-produto.md`: confira antes o cadastro e as mídias brutas, grave o link do álbum, diga quantas fotos faltam pelo nome do arquivo e cadastre só depois do sim para baixar. Sem foto no cadastro, não comece o material nem invente uma.
+Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`, que procura no cadastro, confere o álbum contra as mídias brutas e pede o sim antes de baixar. O download e o cadastro de cada mídia bruta seguem esta habilidade.
 
 Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo e, para a peça, o material e a pessoa, do registro, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência, e só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem conector nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
@@ -124,7 +125,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
 - [ ] Um PNG com fundo transparente tem o fundo dito nas observações e `transparente` no nome, depois de conferido o canal alfa.
-- [ ] O produto com álbum tem o link gravado, e a resposta diz quantas fotos o álbum tem, quantas têm equivalente nas mídias brutas e quais faltam.
+- [ ] O produto com álbum segue `procurar-fotos-do-produto`, e só depois do sim as mídias que faltam entram como brutas, nunca no campo da tratada.
 - [ ] Cada registro que a resposta cita, inclusive os de um lote, leva o link da página, como `escrever-link` manda.
 
 ### Passo 11
@@ -176,13 +177,6 @@ Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda v
 1. Leia nome e material no registro e as características no cadastro da pessoa.
 2. Sem fonte, pergunte antes de gravar.
 
-### Foto procurada só depois do material
-
-Se você começar um material sem olhar os campos de foto do cadastro, a falta só aparece no meio do trabalho.
-
-1. Confira a lista de fotos de moda e os campos de foto do produto antes de começar.
-2. Com os campos vazios, siga `references/album-do-produto.md`.
-
 ### Mídia bruta cadastrada em branco
 
 Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo, a pessoa recebe um lote para preencher à mão.
@@ -190,13 +184,6 @@ Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo
 1. Leia cada arquivo pela miniatura na orientação certa.
 2. Preencha os três na mesma execução, porque o sim do cadastro vale para o lote.
 3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar.
-
-### Álbum do produto sem equivalente no cadastro
-
-Se você confiar que o produto tem as fotos porque existe um álbum, a falta só aparece no meio de outro trabalho.
-
-1. Siga `references/album-do-produto.md`.
-2. Cadastre as que faltam só depois do sim, e nunca no campo da tratada.
 
 ## Exemplos de entrada e saída
 
@@ -210,15 +197,8 @@ Abri as três. Criei dois registros: um da peça isolada com as duas originais e
 
 Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o ângulo do registro como contexto. O rascunho do boné dizia "manga curta", e a imagem mostrava só o boné e a camiseta: corrigi. Mostrei cada proposta com o link do registro e não gravei nenhuma antes do sim.
 
-### o colete X tem um álbum de fotos, mas o registro não tem mídia bruta
-
-Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm equivalente nas mídias brutas, e faltam as 12, de `colete-x-frente-01` a `colete-x-detalhe-12`. Para cadastrá-las como mídia bruta do colete preciso baixar os 12 arquivos do álbum, e peço o seu sim com o nome, a origem e o tamanho de cada um. A foto tratada ficou vazia.
-
 ## Casos-limite
 
-- Um material precisa de fotos de produtos e os campos de foto estão vazios: diga a fonte provável, peça o link do álbum ou os arquivos e não acesse um serviço sem conector.
-- O produto tem um álbum e nenhuma mídia bruta cadastrada, ou só parte: grave o link do álbum, diga quantas fotos faltam pelo nome do arquivo e cadastre só depois do sim para baixar.
-- A página do álbum não deixa contar as fotos sem rolar: peça a contagem ou conte rolando, e diga que ela pode estar incompleta.
 - A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
@@ -235,7 +215,6 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 
 - Uma mídia bruta cadastrada sem tipo, ângulo e texto alternativo parece um cuidado para depois. O sim do cadastro já autorizou os três, e deixar em branco é pendência inventada.
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
-- Um álbum com fotos parece um cadastro completo. Só as mídias brutas ligadas ao produto contam, e a comparação por nome de arquivo ou por conteúdo diz quais faltam.
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
