@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.12.0"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Cadastrar, atualizar, validar ou consolidar uma empresa na lista de empresas é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de empresas do mapeamento de dados do projeto. O nome de cada propriedade e as opções vêm desse mapeamento.
 
-Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, a desambiguação, que diz o que um nome ou parte dele não é, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, o CNAE principal e os CNAEs secundários, a desambiguação, que diz o que um nome ou parte dele não é, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
 
 Quando uma pessoa ou outra empresa indica esta empresa, ou esta empresa indica uma pessoa ou outra empresa, a indicação liga as duas páginas por relação, e o comentário não substitui a relação. Use a relação de indicação que o mapeamento de dados tem. Sem relação para o par, não crie propriedade: diga a limitação e recomende o campo na resposta, e registre quem indicou nas notas até lá.
 
@@ -80,6 +80,8 @@ Cadastro enviado que espera a aprovação da fornecedora não fica esperando a p
 Quando a lista exige a cidade da empresa e ninguém a informou, pesquise na internet, no site oficial e em fontes confiáveis, antes de usar uma localidade mais ampla. Empresa com uma só sede ou um só endereço: relacione essa cidade. Empresa que atua em várias cidades, com unidades ou escritórios regionais e sem unidade na `Praça prioritária do endereço`: relacione a localidade mais ampla que as cobre, como o país, e diga nas notas que é de propósito e quais fontes mostraram as unidades.
 
 O site, o CNPJ e o WhatsApp da empresa que as fontes respondem entram na mesma rodada do cadastro, sem avisar a pessoa antes. Pesquise o site e o perfil social oficial, o link da bio do perfil, o convite, o formulário e, para o CNPJ, `procurar-cnpj`. Grave o que achou e diga as fontes. Só o que a busca não respondeu vira pendência, com o motivo e o que a resolve, como o contrato. Não liste como pendência o que ninguém tentou achar.
+
+O CNAE principal e os CNAEs secundários entram na mesma rodada, lidos da consulta pública do CNPJ ou do certificado de MEI da empresa, com o código e a descrição como a fonte os escreve, e a fonte vai nas notas. O mesmo código que o certificado repete para ocupações diferentes entra uma vez. Sem a propriedade de CNAE na lista, diga a limitação e recomende o campo, como o Passo 1 manda: o CNAE não vai para o corpo nem para as notas.
 
 A inscrição estadual vale por UF e tem dígito verificador. Antes de gravá-la na empresa ou de usá-la num formulário, confirme o número, pelo CNPJ, na consulta pública do cadastro de contribuintes da UF do endereço, como o Sintegra da UF.
 
@@ -245,12 +247,10 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 
 - A pessoa não lembra o nome da empresa e dá só pistas: guarde as pistas, procure por elas e só cadastre quando o nome vier. Não invente o nome.
 - A lista não tem a propriedade de pistas de memória: avise e proponha. Não ponha as pistas na nota nem na variação de grafia.
-- A cidade da empresa não foi informada: pesquise na internet antes de usar uma localidade mais ampla, como o Passo 2 manda. Várias cidades sem unidade na praça prioritária: localidade mais ampla, com o motivo nas notas.
 - A empresa tem mais de um endereço e `Praça prioritária do endereço` está vazia: grave o que a fonte mais forte sustenta e diga que não há praça prioritária. Não invente uma.
 - A exigência de contato segue o flowchart do Passo 2. Não invente o nome nem confunda contato operacional com dono.
 - Cadastro mínimo de recebedora: registre como pendência o que faltar, salvo o contato numa compra pontual, e devolva a página para vincular o pagamento. Não dê a validação comercial por concluída.
 - A pessoa já existe: aponte o registro. Não crie outra.
-- A inscrição estadual gravada é recusada pelo formulário: consulte a fonte da UF antes de reenviar. Se a fonte diverge, corrija o registro. Se confirma, mantenha o registro e leve a recusa à pessoa.
 - Donos preenchidos não autorizam presumir quem é o contato operacional. Preserve as relações existentes.
 
 ## Pegadinhas
@@ -258,12 +258,10 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 - Ter recebido uma compra não torna o estabelecimento um relacionamento comercial continuado. O contato nominal não é requisito universal do cadastro.
 
 - O endereço que a busca mostra primeiro parece o canônico. Com `Praça prioritária do endereço`, vale o da praça, quando confirmado.
-- A cidade desconhecida parece pedir o país direto. Pesquise antes, e deixe o motivo nas notas quando a empresa atua em várias cidades.
-- Os donos parecem a pessoa responsável. É outra relação. A pessoa responsável fica nas pessoas responsáveis.
 - Quem verifica parece o contato da fornecedora. É um usuário do workspace, não uma página da lista de pessoas.
 - As pessoas responsáveis parecem preencher as empresas relacionadas. São relações diferentes. Confira a pessoa. Se a empresa não apareceu, relacione.
-- A nota com o nome da pessoa parece o vínculo. A nota não substitui as pessoas responsáveis.
 
+- O CNAE parece detalhe de nota. Ele tem propriedade própria, lida da fonte oficial, e quem usa o regime ou a atividade da empresa, como a contabilidade, lê dali.
 - A nota com a pista parece lugar da memória. A pista tem propriedade própria, e a nota qualifica o papel, o contexto, a pendência ou a certeza.
 - A inscrição estadual gravada parece confiável, e a recusa do formulário parece provar que está errada. Nenhuma das duas prova: só a consulta da UF do endereço decide.
 - O nome errado parece descartável depois da correção. Ele fica nas variações de grafia, porque a pessoa e as conversas antigas ainda o usam.
