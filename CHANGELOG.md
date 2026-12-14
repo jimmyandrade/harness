@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.145.0](https://github.com/jimmyandrade/harness/compare/v1.144.0...v1.145.0) (2026-12-14)
+
+
+### Features
+
+* **skills:** read the photo limit of a sales channel from the channels database ([#2005](https://github.com/jimmyandrade/harness/issues/2005)) ([efea4dc](https://github.com/jimmyandrade/harness/commit/efea4dcd8a406e439d8d2230a3954bd8dce1363f))
+
+
+### Bug Fixes
+
+* **tratar-foto-de-moda:** name garments from the record and move the album procedure to its own skill ([#2007](https://github.com/jimmyandrade/harness/issues/2007)) ([c417aa6](https://github.com/jimmyandrade/harness/commit/c417aa6961c18e0933cd2bd48af1182159d37d50))
+
 ## [1.144.0](https://github.com/jimmyandrade/harness/compare/v1.143.0...v1.144.0) (2026-12-12)
 
 
