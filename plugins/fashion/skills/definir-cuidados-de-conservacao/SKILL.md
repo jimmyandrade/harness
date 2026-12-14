@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
@@ -29,7 +29,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Agente de norma ou lei` confirma o sentido de um símbolo ou uma regra do regulamento, com o item e a fonte. Vazio, a dúvida volta à pessoa como ponto em aberto.
 "Agente de norma ou lei": "core:assessoria-juridica"
 # Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
-# `Banco de variantes`: a variante tem uma propriedade por processo de cuidado e a fonte de cada um.
+# `Onde gravar os cuidados` é `variante` ou `tecido e aplicação`. Com `variante`, a variante tem uma propriedade por processo de cuidado. Com `tecido e aplicação`, o cuidado fica no tecido e na aplicação, e o da variante é calculado das partes, com o padrão do projeto no processo que nenhuma parte define.
+"Onde gravar os cuidados": "variante"
+# `Banco de variantes`: com `variante` em `Onde gravar os cuidados`, a variante tem uma propriedade por processo de cuidado e a fonte de cada um.
 "Banco de variantes": ""
 ```
 
@@ -37,7 +39,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O cuidado da etiqueta é da variante, não do tecido. Ache a variante pelo nome e pelas variações de nome, e leia as linhas de materiais dela, como `definir-composicao-textil` as grava, as aplicações, como `definir-aplicacao-textil` as liga, e os cuidados já gravados. Com `Banco de variantes` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda uma propriedade por processo de cuidado. Banco fora do workspace conectado: pare.
+O cuidado da etiqueta é da variante, não do tecido. Ache a variante pelo nome e pelas variações de nome, e leia as linhas de materiais dela, como `definir-composicao-textil` as grava, as aplicações, como `definir-aplicacao-textil` as liga, e os cuidados já gravados, na variante ou nas partes, conforme `Onde gravar os cuidados`.
+
+Com `tecido e aplicação`, a variante não guarda cuidado: não crie nem sugira propriedade de cuidado nela. Com `Banco de variantes` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda uma propriedade por processo de cuidado. Banco fora do workspace conectado: pare.
 
 ### Passo 2
 
@@ -61,9 +65,9 @@ Use os símbolos da `Edição da NBR NM ISO 3758`. Quando ela é diferente da `E
 
 ### Passo 5
 
-Mostre os cinco processos com o símbolo, o texto quando houver, a parte que limitou e o link da fonte, e diga a edição que usou. Grave na variante e dê o link dela. Correção pedida é gravada, não só comentada.
+Mostre os cinco processos com o símbolo, o texto quando houver, a parte que limitou e o link da fonte, e diga a edição que usou. Com `variante` em `Onde gravar os cuidados`, grave na variante e dê o link dela. Com `tecido e aplicação`, grave no tecido e na aplicação os cuidados da ficha de cada um, dê o link de cada página e diga qual processo da variante veio do padrão do projeto. Correção pedida é gravada, não só comentada.
 
-Na revisão em lote, como recriar as etiquetas pela edição nova, monte antes um plano com cada variante cujos cuidados mudam, o que muda e por quê, confira o plano contra as fichas e grave só depois do sim da pessoa. Entregue a lista das variantes que mudaram, para recriar as etiquetas. A impressão fica fora desta habilidade.
+Na revisão em lote, como recriar as etiquetas pela edição nova, monte antes um plano com cada variante cujos cuidados mudam, o que muda e por quê. Com `tecido e aplicação`, o plano lista também os tecidos e as aplicações que vão ser gravados e separa as variantes que só ganham a ficha como fonte, sem mudar o resultado. Depois, confira o plano contra as fichas e grave só depois do sim da pessoa. Entregue a lista das variantes que mudaram, para recriar as etiquetas. A impressão fica fora desta habilidade.
 
 ### Passo 6
 
@@ -77,6 +81,13 @@ Se você copiar o cuidado do tecido da frente como o da peça, o forro ou o bord
 
 1. Leia os cuidados de todas as partes e aplicações.
 2. Em cada processo, fique com o mais brando e diga qual parte limitou.
+
+### Propriedade de cuidado criada na variante
+
+Se você cria uma propriedade de cuidado na variante quando o projeto grava os cuidados no tecido e na aplicação, o mesmo cuidado passa a ter duas fontes, e uma delas fica velha na próxima troca de tecido.
+
+1. Leia `Onde gravar os cuidados`.
+2. Com `tecido e aplicação`, grave nas partes e calcule o da variante.
 
 ### Lavagem proibida sem alternativa
 

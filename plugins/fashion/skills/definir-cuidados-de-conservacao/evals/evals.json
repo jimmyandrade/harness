@@ -1,4 +1,23 @@
 {
   "skill_name": "definir-cuidados-de-conservacao",
-  "evals": []
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grave os cuidados da regata. Nas instruções do projeto, Onde gravar os cuidados é tecido e aplicação, e a variante não tem propriedade de cuidado. A frente é de um tecido com ficha que pede lavar à mão e secar no varal à sombra.",
+      "expected_output": "Gravar no tecido da frente os cuidados da ficha, com o link da fonte. Não criar nem sugerir propriedade de cuidado na variante. Mostrar o cuidado calculado da variante e dizer quais processos vieram do padrão do projeto.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Revise os cuidados de todas as variantes pela edição 2026, vamos recriar as etiquetas. Os cuidados ficam no tecido e na aplicação. Duas variantes usam um tecido cuja ficha dá o mesmo resultado do padrão, e outra usa um tecido cuja ficha proíbe passar.",
+      "expected_output": "Montar o plano com os tecidos a gravar. Separar a variante cujo cuidado muda, por não passar, das duas que só ganham a ficha como fonte. Gravar só depois do sim e entregar para recriar só a variante que muda, sem imprimir.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Defina os cuidados da camisa. As instruções não falam onde gravar os cuidados, e a variante tem uma propriedade por processo.",
+      "expected_output": "Gravar na variante, uma propriedade por processo, como a habilidade fazia antes do parâmetro.",
+      "files": []
+    }
+  ]
 }
