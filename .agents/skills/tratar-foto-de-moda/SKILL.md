@@ -3,9 +3,10 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.1"
   related:
     - cadastrar-foto-de-moda
+    - procurar-fotos-do-produto
     - escolher-ferramentas-de-imagem
     - escrever-link
     - evoluir-habilidade
@@ -34,29 +35,23 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de alguém usando. Sem ela, peça os anexos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
+Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de alguém usando. Sem ela, siga `procurar-fotos-do-produto` e peça os anexos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
 
 ### Passo 2
 
-Antes de gerar, analise as imagens e leia a peça: modelagem, materiais, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. Não invente característica que não aparece na imagem nem foi dita.
+Antes de gerar, analise as imagens e leia a peça: modelagem, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. O nome e o material de cada peça vêm do registro do produto e do que a pessoa disse, nunca só da imagem, onde renda parece crochê. Sem o material no registro, pergunte antes de gerar. Não invente característica que não aparece na imagem nem foi dita.
 
 Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria. O mesmo vale para etiqueta externa: confirme se a peça tem uma e onde, e o pedido só manda preservar a que foi confirmada.
 
-Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido.
+Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido. O pedido ao modelo de imagem leva o material de cada peça como o registro o dá.
 
 Leia também o feedback das gerações anteriores da mesma ferramenta e do mesmo tipo de peça, registrado nos comentários, e leve ao pedido o que a pessoa responsável pela criação já corrigiu, para a mesma falha não voltar.
 
-A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem subir arquivo à parte. Um link temporário de arquivo, como o que o Notion devolve e que vale 1 hora, serve se a geração rodar logo. Mostre à pessoa o custo em créditos de cada geração e rode só com o sim dela. Resolução e raciocínio alto podem custar mais que a estimativa inicial, e um plano gratuito pode barrar a segunda ou a terceira geração.
-
-Ferramenta de conversa no navegador, sem API, recebe a foto de referência por arquivo, nunca por um link da conta de quem pediu.
+Ao rodar a geração, siga `references/geracao-com-ferramenta-de-imagem.md`: como a ferramenta recebe as fotos, o custo em créditos que a pessoa aprova antes, a geração em mais de uma combinação, por `escolher-ferramentas-de-imagem`, e a confirmação do modelo de cada stack.
 
 No Flow (Nano Banana 3), leia `references/google-flow-nano-banana-3.md` antes de gerar ou tirar objeto da cena.
-
-Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
-
-Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, gere mesmo assim e registre a foto como modo automático, sem afirmar qual variante rodou: a geração é dado histórico para comparar os modelos. Ligue-a à combinação mais próxima que o banco tiver e diga nas observações que a variante não foi confirmada.
 
 Entregue as versões lado a lado, na ordem que ela devolveu, com o registro de qual ferramenta fez cada uma, e a pessoa escolhe, comparando. A escolha é humana e vale a mais natural, não a mais nítida. Só a escolhida pode virar aprovada. Marque a escolhida como aprovada e cada versão não escolhida como reprovada, como `escolher-ferramentas-de-imagem` manda: o banco recalcula a nota e a taxa. Peça à pessoa responsável pela criação que explique a escolha e dê o feedback de cada geração, também das que ela não escolheu, e registre tudo como o Passo 10 manda.
 
@@ -102,7 +97,9 @@ Registre nas observações qual fundo foi usado e os riscos visuais abertos.
 
 ### Passo 7
 
-Com pessoa modelo, a identidade é a restrição primária, acima da estética de estúdio. Não mude rosto, cabelo, barba, maquiagem, acessórios, tatuagem, marca corporal nem proporção reconhecível, e não embeleze, afine, simetrize nem rejuvenesça. A foto de rosto serve à identidade, a de corpo à pose e ao caimento, a de produto à fidelidade da peça e a de ambiente ao contexto, sem criar uma pessoa híbrida.
+Com pessoa modelo, a identidade é a restrição primária, acima da estética de estúdio. Não mude rosto, cabelo, barba, maquiagem, acessórios, tatuagem, marca corporal nem proporção reconhecível, e não embeleze, afine, simetrize nem rejuvenesça.
+
+Descreva no pedido e nas observações de fidelidade as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis. Sem fonte, pergunte, e não invente. A foto de rosto serve à identidade, a de corpo à pose e ao caimento, a de produto à fidelidade da peça e a de ambiente ao contexto, sem criar uma pessoa híbrida.
 
 Se a ferramenta não preservar o rosto, reduza a ambição: ambiente original, enquadramento de torso, rosto parcial ou nova foto de frente. Ajuste de cabelo só com o aviso e o sim da pessoa, sutil, com fios da mesma cor, densidade e textura, sem peruca nem mudar o rosto.
 
@@ -110,7 +107,7 @@ Se a ferramenta não preservar o rosto, reduza a ambição: ambiente original, e
 
 Preserve o ambiente original da foto com pessoa. Melhore nitidez, luz, cor, composição e limpeza, e troque o cenário só quando a pessoa pedir, quando ele impedir a leitura fiel ou quando o tipo exigir, registrando o motivo. "Corrigir", "tratar" ou "fazer estilo de vida" mantém o ambiente por padrão.
 
-No conjunto de peças, todas as peças vendidas ficam claras na imagem. Outras peças da marca e objetos de cena autênticos podem ficar, e só saem a pedido ou por ambiguidade comercial que os metadados não resolvem. Sem referência suficiente para todas as peças, peça fotos complementares. Uma tentativa anterior no tipo inadequado é reprovada.
+No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma nomeada com o material do registro, inclusive a de outro produto da marca por baixo ou por cima. Peça que o registro não identifica: pergunte antes de gravar. Outras peças da marca e objetos de cena autênticos podem ficar, e só saem a pedido ou por ambiguidade comercial que os metadados não resolvem. Sem referência suficiente para todas as peças, peça fotos complementares. Uma tentativa anterior no tipo inadequado é reprovada.
 
 ### Passo 9
 
@@ -122,7 +119,7 @@ Revise visualmente antes de salvar como aprovada, com a silhueta no tamanho de p
 - [ ] O lado da assimetria é o da referência, sem espelhar nem inverter.
 - [ ] A contagem de botões, bolsos e aplicações é a da referência, e a posição e o tamanho relativo de cada aplicação, como um bordado no ombro, batem com ela, comparados em tamanho real.
 - [ ] Cós, fechamento, quadril, pernas, barras e eixo estão alinhados, sem aparência de recorte amador.
-- [ ] A pessoa modelo parece a mesma, comparada com a referência.
+- [ ] A pessoa modelo parece a mesma, comparada com a referência, e traz as características descritas.
 
 Tecido manchado, estampado ou desfiado é reinterpretado pela geração, que simplifica o padrão e o desfiado. Registre isso nas observações de fidelidade e nunca aprove sem a comparação humana, em tamanho real, com as fotos de referência.
 
@@ -131,6 +128,8 @@ Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido de geraç
 ### Passo 10
 
 O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma foto gerada entra na lista das fotos tratadas com status `Precisa revisar`, o tipo e o ângulo, a peça, a ligação às duas mídias brutas usadas como referência, a combinação de modelo e stack que a gerou, uma só por foto, e as observações de fidelidade, que listam o que comparar. Proponha o texto alternativo e só o grave com o sim da pessoa.
+
+O texto nomeia cada peça visível com o nome e o material do registro e, com pessoa modelo, descreve as características autorizadas, como `cadastrar-foto-de-moda` manda. Peça ou característica sem fonte vira pergunta.
 
 Na foto aprovada, registre quantas rodadas de feedback ela precisou até a aprovação, em `Feedbacks até a aprovação`, contando cada pedido de ajuste depois da primeira geração, e zero se a primeira foi a aprovada. O número entra nas estatísticas de qual modelo acerta com menos feedback.
 
@@ -179,6 +178,20 @@ Se você priorizar o visual de catálogo, o rosto e o cabelo mudam e a foto pare
 1. Trate a identidade como restrição primária.
 2. Reduza o enquadramento ou peça nova referência.
 
+### Material deduzido da imagem
+
+Se você nomear a peça pela imagem, uma renda vira crochê e a peça de outro produto da marca fica sem nome.
+
+1. Leia nome e material no registro e no que a pessoa disse, de cada peça visível.
+2. Sem o registro, pergunte antes de gerar e de gravar.
+
+### Pessoa modelo sem características
+
+Se você descrever só a peça, a comparação com a referência fica sem critério.
+
+1. Descreva as características que o cadastro ou as referências mostram e que ela autorizou.
+2. Sem fonte, pergunte.
+
 ### Detalhe inventado
 
 Se você esconder uma falha de geração com um acabamento, um bolso ou um botão, a imagem promete o que a peça não tem.
@@ -188,11 +201,9 @@ Se você esconder uma falha de geração com um acabamento, um bolso ou um botã
 
 ### Ferramenta de estúdio de imagem e vídeo
 
-Se você supor o comportamento da ferramenta, perde créditos e arquivos. Uma delas não aceita o formato 4:5, só 3:4 e 9:16, e pergunta o formato antes de gerar. Gera duas candidatas por padrão. O download sai na resolução original, e a ampliada custa mais. A lista de imagens troca de posição ao navegar.
+Se você supor o comportamento da ferramenta, perde créditos e arquivos.
 
-1. Pergunte o formato, ou escolha 3:4, e conte as duas candidatas na estimativa de custo.
-2. Baixe uma imagem por vez e confira o arquivo baixado.
-3. Suba os arquivos de referência dois por vez, por causa do limite de tamanho da chamada.
+1. Siga `references/geracao-com-ferramenta-de-imagem.md`.
 
 ## Exemplos de entrada e saída
 
@@ -212,17 +223,17 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.
 - Duas ou mais combinações geram o mesmo produto: mostre as versões lado a lado, na ordem de `escolher-ferramentas-de-imagem`, com a ferramenta de cada uma, e só a escolhida avança.
 - A peça aberta e a peça no manequim diferem num detalhe: o pedido diz qual foto governa esse detalhe.
-- A pessoa não confirma o bolso: trate como não confirmado e não o inclua.
+- Falta no registro o material de uma peça, ou no cadastro uma característica da pessoa: pergunte antes de gerar e de gravar.
+- A pessoa não confirma o bolso: não o inclua.
 
 ## Pegadinhas
 
 - A foto amadora parece motivo para pedir nova foto. Só um trecho que impede a leitura fiel pede foto complementar.
-- A assimetria da peça parece erro de montagem. Confirme antes de corrigir.
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
-- Um recorte limpo sobre branco parece sempre bastar, ou nunca servir. Basta numa foto boa, e nas outras ele é matéria-prima da geração até passar na revisão do Passo 9.
-- A foto da peça aberta parece boa forma para a versão vestida. Ela dá cor, acabamento e gola, e a forma vem do manequim.
-- Um resultado fiel à primeira vista parece aprovado. Contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
+- Um recorte limpo sobre branco basta numa foto boa, e nas outras é matéria-prima da geração até passar na revisão do Passo 9.
+- Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
+- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
 
 ## Scripts disponíveis
