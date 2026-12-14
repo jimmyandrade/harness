@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.25.1"
+  version: "0.25.2"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -325,7 +325,7 @@ As ofertas recebem a etiqueta do credor e saem da entrada por filtro dos remeten
 - Empresa de cobrança escreve em nome do credor com assunto alarmante, como "seu CPF foi notificado", e o corpo traz só uma proposta de acordo.
 - Uma fatura de cartão no rotativo pode ter pagamento mínimo igual ao total.
 - A ação em lote pode falhar só em parte e devolver sucesso no conjunto. A leitura de volta mostra o que faltou.
-- A `Consulta de e-mails sem etiqueta` pode voltar vazia no conector do Gmail e mostrar conversas no navegador. Zero no conector não prova que não há conversa sem etiqueta: repita a busca no navegador, na conta de `Contas`.
+- A `Consulta de e-mails sem etiqueta` pode voltar vazia no conector do Gmail e mostrar conversas no navegador. Zero no conector não prova que não há conversa sem etiqueta. Repita com `THREAD_VIEW_IDS_ONLY`, que traz os identificadores mesmo com e-mails omitidos, e etiquete por eles. Vazia, repita no navegador, na conta de `Contas`.
 - A contagem do navegador pode ser de mensagens e não de conversas, e o contador da barra lateral pode não ser esse número. Conte as linhas listadas.
 
 ## Scripts disponíveis
