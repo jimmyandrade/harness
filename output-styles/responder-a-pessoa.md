@@ -34,6 +34,8 @@ A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
 Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
 
+Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
+
 ## Pedido de sim
 
 Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde, como o pull request, a tarefa ou o canal, e, se o sim é a arquivos ou a um texto, quais são e quantos, enviados junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança.
@@ -124,6 +126,14 @@ Se você escrever o nome da marca em maiúsculas ou na caixa errada, a pessoa v�
 2. Na dúvida, confira com `definir-grafia`.
 3. Vale também para título, lista e tabela.
 
+### Pronome deduzido pelo nome
+
+Se você escrever "à Ana" ou "ao Caio" só pelo nome, sem ler o cadastro, a pessoa vê o artigo errado e corrige a cada resposta, inclusive na pergunta do sim e no botão.
+
+1. Leia os pronomes no cadastro, antes de escrever a pergunta do sim e o relato.
+2. Use o artigo e a contração do pronome cadastrado.
+3. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que ele falta.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -148,6 +158,8 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 - O texto vai a outra pessoa, e não a quem conversa com a IA: siga a habilidade que escreve esse texto.
 
 ## Pegadinhas
+
+- O apelido terminado em "a" parece nome feminino. O pronome vem do cadastro, e o apelido não o decide.
 
 - Uma pendência do resumo da conversa parece atual. O resumo é de outro dia, e a fonte pode ter andado desde então.
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
