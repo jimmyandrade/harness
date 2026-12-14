@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.14"
+  version: "0.8.15"
   related:
     - rotular-item
     - transcrever-audio-e-video
@@ -17,6 +17,8 @@ metadata:
     - manter-contato-no-whatsapp
     - triar-conversas
     - escrever-data
+  models:
+    - brief-da-dona-do-whatsapp-web
 ---
 
 # Usar o WhatsApp Web
@@ -84,12 +86,7 @@ Com `Notas de comunicação no contato` em `sim`, a dona grava no campo de notas
 
 Quando o contexto da dona está perto de lotar, ela avisa a pessoa antes, para dar tempo de abrir a sessão seguinte: diga o que a sessão ainda faz e peça para abrir a nova.
 
-A dona nova é uma sessão nova, aberta com um brief completo, porque ela não herda a conversa. O brief diz:
-- a aba é uma só, no Claude in Chrome, no grupo que a sessão já tem, e a dona nova a abre depois de listar as abas;
-- só a dona envia, e o sim da pessoa vale na conversa da própria dona, nunca em outra sessão;
-- as outras sessões pedem leitura por mensagem entre sessões;
-- a mensagem enviada se edita por 15 minutos: a dona usa esse prazo para corrigir um texto errado;
-- a lista de pendências herdada: o que a dona anterior esperava, como resposta de contato, envio com sim já dado e atendimento aberto.
+A dona nova é uma sessão nova, aberta com um brief completo, porque ela não herda a conversa. O brief segue o modelo de saída `brief-da-dona-do-whatsapp-web`.
 
 Com `não`, cada sessão abre a própria aba, uma só.
 
