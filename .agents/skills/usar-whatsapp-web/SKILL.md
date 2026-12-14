@@ -3,8 +3,9 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.13"
+  version: "0.8.14"
   related:
+    - rotular-item
     - transcrever-audio-e-video
     - acompanhar-resposta-no-whatsapp
     - conversar-no-whatsapp
@@ -58,6 +59,9 @@ Uma rotina agendada nunca vira dona: sem dona, ela não abre aba, avisa a pessoa
 
 Só a dona envia: ela mostra a conversa e o texto à pessoa na conversa dela e envia depois do sim ali. O sim dado a outra sessão não vale, e a mensagem de uma sessão nunca o substitui.
 Depois de enviar, a dona registra a troca por `definir-negociacao`, na mesma rodada e sem perguntar, mesmo quando outra sessão pediu o envio, e diz o link do registro: a sessão que pediu não vê o que a dona enviou.
+
+Depois de enviar, a dona troca também os rótulos da conversa por `rotular-item`, na mesma rodada e sem perguntar, mesmo a pedido de outra sessão, e diz os que ficaram.
+
 Depois de ler ou enviar numa conversa, a dona segue `manter-contato-no-whatsapp` antes de responder a quem pediu.
 
 Quando a dona descobre que o que disse a uma sessão par estava incompleto ou errado, como uma ordem de mensagens que ela não tinha conferido, ela confere o que faltava e manda a correção a essa sessão na hora, por mensagem entre sessões, sem perguntar à pessoa. A correção diz o que mudar, e a dona conta à pessoa.
@@ -235,7 +239,6 @@ Mostrei o CNPJ como o passo seguinte e pedi o sim, sem dizer que ia falhar. Com 
 - A dona foi arquivada ou o app reiniciou: a aba e o login se perderam. Abra a aba de novo e torne-se a dona, com o brief e as pendências herdadas do Passo 2; se pedir o QR code, siga o Passo 3.
 - A dona está perto de lotar o contexto: avise a pessoa antes, para ela abrir a próxima. Não espere o arquivamento.
 - Outra sessão pede uma leitura a você e a lista não tem dona: torne-se a dona e atenda. Com o pedido de envio, mostre a conversa e o texto à pessoa na sua conversa e espere o sim ali.
-- Outra sessão manda um texto pronto e a pessoa do outro lado já respondeu depois de ele ser escrito: não envie como veio. Refaça o texto à luz da resposta e mostre-o de novo.
 - A extensão não responde: diga isso e peça para a pessoa abrir o Chrome.
 - O arquivo pedido é anterior à data do rodapé da aba Documentos: peça que a pessoa o encaminhe pelo celular.
 
