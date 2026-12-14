@@ -950,6 +950,27 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The name variations follow the quoted bullet list format
   - [x] The expense is looked up or proposed through the company expense skill, never created alone
 
+### definir-cuidados-de-conservacao
+- **Stability**: experimental
+- **Description**: Define, correct, and review the care instructions on the label of a textile product variant by NBR NM ISO 3758, with the washing, bleaching, drying, ironing, and professional care symbols
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-cuidados-de-conservacao/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Treats the care as belonging to the variant, not the fabric, and reads the care of every fabric and appliqué of the variant from the supplier sheet, with the source link, never from memory
+  - Asks the supplier for a missing care through the fabric skill and records no care for that variant until the sheet arrives
+  - Builds one care for the product as a whole, keeping in each process the gentlest limit among the parts, and says which part limited each process
+  - Writes the five processes in the order the technical regulation requires, and applies its rules: professional cleaning when washing is not allowed, natural drying when tumble drying is not, and "produto descartável" when nothing is allowed
+  - Uses the symbols of the edition in `Edição da NBR NM ISO 3758`, 2026 by default, and adds the matching text to each symbol missing from `Edição citada pelo regulamento técnico`, 2013 by default
+  - Sends a doubt about a symbol or a regulation rule to the agent in `Agente de norma ou lei`
+  - Reviews in batch through a plan validated against the sheets, writes only after the person's yes, and hands over the variants whose care changed so their labels can be recreated, without printing any
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] Two fabrics with different care give one care, with the part that limited each process
+  - [x] Washing not allowed brings professional cleaning, and tumble drying not allowed brings natural drying
+  - [x] A fabric without care on its sheet makes the skill ask the supplier and record no invented care
+  - [x] A symbol that exists only in the newer edition gets its matching text
+  - [x] The answer names the edition used and the source of each care
+  - [x] The batch review shows a plan, writes after the yes, and lists the variants that changed
+
 ### definir-data-significativa
 - **Stability**: experimental
 - **Description**: Register, review, or alter a record in the list of significant dates

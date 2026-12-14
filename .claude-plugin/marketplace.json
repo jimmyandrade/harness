@@ -7,7 +7,7 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills for the fashion area, such as trims.",
+      "description": "Skills for the fashion area, such as trims and care labels.",
       "strict": false,
       "skills": ["./skills/"]
     }
