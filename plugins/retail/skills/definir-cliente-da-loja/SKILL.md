@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -37,7 +37,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Ache o cliente em cada canal de `Canais com cadastro de clientes`, ou só na loja do projeto, física ou virtual, quando a lista está vazia, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
 Cliente não é só quem comprou: quem passou na loja física, num ponto de contato ou no site, demonstrou interesse e pediu retorno, ou disse que volta depois, também é cliente.
-Use o meio que as instruções do projeto ordenam para a loja: linha de comando, API, MCP e, por último, o navegador.
+Use os meios da loja na `Ordem dos canais de execução` das instruções do projeto: conector, MCP, linha de comando, API e, por último, o navegador.
 
 ### Passo 2
 

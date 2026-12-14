@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.4"
+  version: "0.14.5"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -37,7 +37,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Modo de aprendizado` diz se a habilidade pergunta antes de evoluir ou evolui sozinha.
 "Modo de aprendizado": "perguntar"
 # `Ordem dos canais de execução` é a ordem em que a habilidade tenta ler ou enviar uma mensagem ou fazer uma inscrição. Passa ao canal seguinte só quando o anterior não existe ou falha.
-"Ordem dos canais de execução": ["conector", "linha de comando", "API", "navegador do app", "extensão do navegador"]
+"Ordem dos canais de execução": ["conector", "MCP", "linha de comando", "API", "navegador do app", "extensão do navegador"]
 ```
 
 ## Instruções
@@ -138,7 +138,7 @@ Se você perguntar um horário ou combinado sem ler a negociação, a pessoa rep
 
 Se você pedir o texto de uma DM que a pessoa só avisou que chegou, ela cola o que a conta dela já mostra e o contato espera. Falta de conector não é falta de canal.
 
-1. Leia a conversa pela `Ordem dos canais de execução`: conector, linha de comando, API, navegador do app e extensão do navegador.
+1. Leia a conversa pela `Ordem dos canais de execução`.
 2. Siga com o texto lido: registre a troca como o Passo 3 manda e escreva a resposta por `redigir-com-tom-de-voz`.
 3. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 

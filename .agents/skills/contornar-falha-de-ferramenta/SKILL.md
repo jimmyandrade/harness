@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um conector ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
     - usar-gerenciador-de-senhas
@@ -15,12 +15,12 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Ordem dos canais de execução` é a ordem em que os meios são tentados, do que gasta menos para o que gasta mais.
+# `Ordem dos canais de execução` é a ordem em que os meios são tentados, do que gasta menos para o que gasta mais. `MCP` inclui o servidor MCP oficial do serviço, mesmo ainda não instalado.
 "Ordem dos canais de execução":
   - "conector"
+  - "MCP"
   - "linha de comando"
   - "API"
-  - "MCP"
   - "navegador do app"
   - "extensão do navegador"
 "Modo de aprendizado": "perguntar"
@@ -39,6 +39,8 @@ Distinga a restrição explícita das instruções, a busca sem resultado e o er
 ### Passo 2
 
 Uma ferramenta ou um conector que falha, está fora do ar ou não existe na sessão não encerra a tarefa. Tente cada meio na `Ordem dos canais de execução` antes de pedir o dado à pessoa ou de dizer que não consegue.
+
+Sem conector, procure na documentação do serviço um servidor MCP oficial antes da linha de comando. Achado, proponha ligá-lo e diga quais ferramentas dele servem à tarefa.
 
 ```mermaid
 stateDiagram-v2
@@ -69,7 +71,7 @@ Um serviço sem meio na sessão não adia a resposta dos outros: entregue o que 
 
 Quando o objeto não apareceu, liste os espaços que a conta conectada enxerga e pergunte em qual espaço ele está e se esse espaço está compartilhado com a conta conectada. Não peça mudança de permissões sem verificar o alcance do bloqueio.
 
-Quando a tarefa dependeu do navegador porque faltam linha de comando, API e conector, proponha criar a abstração que falta: uma linha de comando, uma API, um MCP ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
+Quando a tarefa dependeu do navegador porque faltam conector, MCP, linha de comando e API, proponha criar a abstração que falta: um MCP, uma linha de comando, uma API ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
 
 ### Passo 5
 
