@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.16"
+  version: "0.8.17"
   related:
     - rotular-item
     - transcrever-audio-e-video
@@ -18,7 +18,7 @@ metadata:
     - triar-conversas
     - escrever-data
   models:
-    - brief-da-dona-do-whatsapp-web
+    - passagem-de-turno-do-whatsapp
 ---
 
 # Usar o WhatsApp Web
@@ -88,7 +88,7 @@ Com `Notas de comunicação no contato` em `sim`, a dona grava no campo de notas
 
 Quando o contexto da dona está perto de lotar, ela avisa a pessoa antes, para dar tempo de abrir a sessão seguinte: diga o que a sessão ainda faz e peça para abrir a nova.
 
-A dona nova é uma sessão nova, aberta com um brief completo, porque ela não herda a conversa. O brief segue o modelo de saída `brief-da-dona-do-whatsapp-web`.
+A dona nova é uma sessão nova, aberta com a passagem de turno, porque ela não herda a conversa. A passagem segue o modelo de saída `passagem-de-turno-do-whatsapp`.
 
 Com `não`, cada sessão abre a própria aba, uma só.
 
@@ -169,7 +169,7 @@ Se você assumir o título ao mesmo tempo que outra sessão, a lista mostra duas
 Se você, sendo a dona, encher o contexto sem avisar a pessoa, a sessão é arquivada no meio do trabalho, a aba e o login se perdem e as pendências ficam sem dono.
 
 1. Avise a pessoa antes de lotar, com o que está pendente.
-2. Peça uma sessão nova com o brief que o Passo 2 lista.
+2. Peça uma sessão nova com a passagem de turno que o Passo 2 cita.
 3. A dona nova lista as abas, abre uma só e assume o título.
 
 ### Pedido recusado por não ser a dona
@@ -235,7 +235,7 @@ Mostrei o CNPJ como o passo seguinte e pedi o sim, sem dizer que ia falhar. Com 
 ## Casos-limite
 
 - O robô oferece várias opções de menu e a pessoa quer esgotá-las: tente uma de cada vez, na ordem que ela disser, e relate cada resposta. Só se envia o que o sim cobre.
-- A dona foi arquivada ou o app reiniciou: a aba e o login se perderam. Abra a aba de novo e torne-se a dona, com o brief e as pendências herdadas do Passo 2; se pedir o QR code, siga o Passo 3.
+- A dona foi arquivada ou o app reiniciou: a aba e o login se perderam. Abra a aba de novo e torne-se a dona, com a passagem de turno do Passo 2; se pedir o QR code, siga o Passo 3.
 - A dona está perto de lotar o contexto: avise a pessoa antes, para ela abrir a próxima. Não espere o arquivamento.
 - Outra sessão pede uma leitura a você e a lista não tem dona: torne-se a dona e atenda. Com o pedido de envio, mostre a conversa e o texto à pessoa na sua conversa e espere o sim ali.
 - A extensão não responde: diga isso e peça para a pessoa abrir o Chrome.
@@ -243,7 +243,7 @@ Mostrei o CNPJ como o passo seguinte e pedi o sim, sem dizer que ia falhar. Com 
 
 ## Pegadinhas
 
-- A dona lotada some sem aviso para quem não olha o contexto dela. A dona nova só herda o que o brief e a lista de pendências dizem: sem eles, o envio com sim já dado se perde.
+- A dona lotada some sem aviso para quem não olha o contexto dela. A dona nova só herda o que a passagem de turno diz: sem ela, o envio com sim já dado se perde.
 - A aba que a pessoa já deixou aberta pode estar fora das abas que você controla. O botão do aviso passa a conexão para a sua aba, e a aba dela fica desconectada sem perder o login.
 - O WhatsApp Web leva alguns segundos para carregar. A primeira leitura pode mostrar só a tela de carregamento.
 - Em conta comercial, a conversa pode estar com o agente de IA: o aviso aparece na própria conversa.
