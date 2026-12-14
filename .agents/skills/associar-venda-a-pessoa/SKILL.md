@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - lancar-venda
     - definir-pessoa
@@ -84,7 +84,7 @@ Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa client
 
 ### Passo 5
 
-Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no WhatsApp, e costuma ser pessoal, o que não é problema. O negócio fala com ela só pelos `Contatos do negócio com clientes`, o do público dela quando há mais de um, e nunca pelo telefone pessoal de sócia, sócio ou equipe. Garanta que a pessoa está cadastrada como cliente da loja virtual, por `definir-cliente-da-loja`, com o telefone, e grave na página dela de onde o número veio: a venda, a data, o ponto de contato e quem o coletou.
+Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no WhatsApp, e costuma ser pessoal, o que não é problema. O negócio fala com ela só pelos `Contatos do negócio com clientes`, o do público dela quando há mais de um, e nunca pelo telefone pessoal de sócia, sócio ou equipe. Garanta que a pessoa está cadastrada como cliente em cada canal de `Canais com cadastro de clientes`, por `definir-cliente-da-loja`, com o telefone, também quando o telefone chega depois da venda, e grave na página dela de onde o número veio: a venda, a data, o ponto de contato e quem o coletou.
 
 Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `rascunhar-mensagem` com a data da venda e envie com o sim da pessoa, pelo contato do negócio que serve ao público dela, que pode ser a integração da loja com o WhatsApp. Ferramenta ou número usado que não consta nas stacks do projeto vira proposta de cadastro, sem travar o envio. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
 

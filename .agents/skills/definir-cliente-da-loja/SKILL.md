@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -27,13 +27,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo do cliente na loja": ""
 # `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
 "Banco de interesses em produtos": ""
+# `Canais com cadastro de clientes` lista os canais em que a pessoa ganha cadastro de cliente, como a loja virtual e o meio de pagamento. Vazio, só a loja do projeto.
+"Canais com cadastro de clientes": []
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
 ### Passo 1
 
-Ache o cliente na base de clientes da loja do projeto, física ou virtual, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
+Ache o cliente em cada canal de `Canais com cadastro de clientes`, ou só na loja do projeto, física ou virtual, quando a lista está vazia, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
 Cliente não é só quem comprou: quem passou na loja física, num ponto de contato ou no site, demonstrou interesse e pediu retorno, ou disse que volta depois, também é cliente.
 Use o meio que as instruções do projeto ordenam para a loja: linha de comando, API, MCP e, por último, o navegador.
 
@@ -45,12 +47,14 @@ Quem demonstrou interesse e ainda não comprou entra com o `Tipo de público de 
 
 ### Passo 3
 
-Achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
+Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente no canal, crie com o nome, o telefone, o e-mail e o idioma, sem consentimento de marketing.
+
+O canal que exige um dado que falta, como o e-mail que a API do meio de pagamento pede, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8: confira o número com a pessoa ou na conversa antes de gravar.
 
 ### Passo 4
 
-Grave o link do cliente em `Campo do cliente na loja`, ou nas notas da pessoa quando o parâmetro está vazio. Releia a página antes de dizer que gravou.
+Grave o link do cliente da loja em `Campo do cliente na loja`, e o dos outros canais nas notas da pessoa, ou tudo nas notas da pessoa quando o parâmetro está vazio. Releia a página antes de dizer que gravou.
 O histórico das conversas fica nos comentários da página da pessoa, nunca na nota do cliente.
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
 
@@ -66,7 +70,7 @@ Os nomes das propriedades do banco de interesses vêm do mapeamento de dados do 
 
 ### Passo 5
 
-Responda o que foi achado, criado ou atualizado, com o link do cliente e da página da pessoa, e o que ficou pendente, como o e-mail que nenhuma fonte trouxe.
+Responda o que foi achado, criado ou atualizado em cada canal, com o link de cada cliente e da página da pessoa, e o que ficou pendente, como o canal que espera o e-mail que nenhuma fonte trouxe.
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -84,7 +88,7 @@ Se você ler o cliente da loja e só disser se a pessoa já está na lista, ela 
 
 Se você criar o cliente sem procurá-lo, a loja passa a ter dois com o mesmo telefone e a compra cai no que a pessoa não usa.
 
-1. Procure pelo telefone e pelo e-mail antes de criar.
+1. Em cada canal, procure pelo telefone e pelo e-mail antes de criar.
 2. Achado, atualize esse cliente.
 3. Com dois já existentes, liste-os e pergunte qual vale. Não apague.
 
@@ -95,6 +99,14 @@ Se você criar a página só com o nome, o telefone e o link, a pessoa fica sem 
 1. Preencha o tipo de público pelo parâmetro.
 2. O WhatsApp que ela passou segue `definir-perfil-social`.
 3. Pergunte a cidade a quem usa a habilidade, na resposta do cadastro.
+
+### Cliente só na loja virtual
+
+Se você cadastrar o cliente só na loja virtual, a pessoa fica fora do meio de pagamento e dos outros canais da lista, e a próxima cobrança ou cupom nesse canal não acha ninguém.
+
+1. Leia `Canais com cadastro de clientes`.
+2. Procure e crie o cliente em cada canal da lista.
+3. O canal que pede um dado que falta vira pendência na resposta e comentário datado na página da pessoa.
 
 ### Interesse só no comentário
 
@@ -121,10 +133,12 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 
 - O cliente existe e a pessoa não: cadastre a pessoa e grave o link. Não crie outro cliente.
 - A pessoa existe e o cliente não, e `Cadastro na loja` está em `sim`: crie o cliente e grave o link.
-- A pessoa não deixou telefone nem e-mail: não crie o cliente na loja. Registre o interesse no banco e em comentário, e diga o que falta.
+- A pessoa não deixou telefone nem e-mail: não crie o cliente em nenhum canal. Registre o interesse no banco e em comentário, e diga o que falta.
 - A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
+- Um canal exige o e-mail e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
+- O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal da lista, e resolva a pendência que o dado destrava.
 
 ## Pegadinhas
 
