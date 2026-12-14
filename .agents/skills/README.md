@@ -1514,6 +1514,7 @@ flowchart LR
   usar_whatsapp_web --> dividir_mensagem
   usar_whatsapp_web --> escrever_data
   usar_whatsapp_web --> manter_contato_no_whatsapp
+  usar_whatsapp_web --> rotular_item
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
   validar_layout_de_feira --> anexar_arquivo_no_notion
