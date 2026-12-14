@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.146.0](https://github.com/jimmyandrade/harness/compare/v1.145.0...v1.146.0) (2026-12-14)
+
+
+### Features
+
+* **definir-cliente-da-loja:** register the customer in every channel that keeps customers ([#2013](https://github.com/jimmyandrade/harness/issues/2013)) ([9c86937](https://github.com/jimmyandrade/harness/commit/9c8693714c9f0bdc9167831c69b8f3716e126b53))
+* **definir-cuidados-de-conservacao:** define the care label of a variant by NBR NM ISO 3758 ([#2015](https://github.com/jimmyandrade/harness/issues/2015)) ([45e6b34](https://github.com/jimmyandrade/harness/commit/45e6b34c968e1cd7682d8bb77126edc2cb102062))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** read the pronouns in the registry before writing an article ([#2011](https://github.com/jimmyandrade/harness/issues/2011)) ([79fbb62](https://github.com/jimmyandrade/harness/commit/79fbb6250f7b707e7d0274ce1ab915701f0cc26c))
+* **usar-whatsapp-web:** swap the conversation labels after sending, without asking ([#2014](https://github.com/jimmyandrade/harness/issues/2014)) ([131b025](https://github.com/jimmyandrade/harness/commit/131b025824c32e3628ec599492524f87786c2f58))
+
 ## [1.145.0](https://github.com/jimmyandrade/harness/compare/v1.144.0...v1.145.0) (2026-12-14)
 
 
