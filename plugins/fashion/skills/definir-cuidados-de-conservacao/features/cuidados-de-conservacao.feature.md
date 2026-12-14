@@ -1,6 +1,6 @@
 # Funcionalidade: Cuidados de conservação
 
-O tratamento de cuidado para a conservação é da variante, não do tecido. Ele sai dos cuidados de cada tecido e aplicação da variante, pela edição da NBR NM ISO 3758 que o projeto escolheu, nos cinco processos e na ordem que o regulamento técnico exige.
+O tratamento de cuidado para a conservação é da variante, não do tecido. Ele sai dos cuidados de cada tecido e aplicação da variante, gravado na variante ou calculado das partes conforme `Onde gravar os cuidados`, pela edição da NBR NM ISO 3758 que o projeto escolheu, nos cinco processos e na ordem que o regulamento técnico exige.
 
 ## Regra: o cuidado vem da ficha, nunca de memória
 
@@ -85,6 +85,40 @@ O tratamento de cuidado para a conservação é da variante, não do tecido. Ele
 - E grava só depois do sim da pessoa
 - E entrega a lista das variantes que mudam, para recriar as etiquetas
 - Mas não imprime nenhuma etiqueta
+
+## Regra: o projeto escolhe onde gravar os cuidados
+
+### Exemplo: Sem o parâmetro, grava na variante
+
+- Dado que as instruções do projeto não definem `Onde gravar os cuidados`
+- Quando a habilidade grava os cuidados
+- Então ela grava na variante, uma propriedade por processo, como antes
+
+### Exemplo: Gravação no tecido e na aplicação
+
+- Dado que `Onde gravar os cuidados` é `tecido e aplicação`
+- E a variante não tem propriedade de cuidado
+- Quando a habilidade grava os cuidados
+- Então ela grava no tecido e na aplicação os cuidados da ficha de cada um
+- Mas não cria nem sugere propriedade de cuidado na variante
+
+### Exemplo: Cuidado da variante calculado das partes
+
+- Dado que `Onde gravar os cuidados` é `tecido e aplicação`
+- E a frente aceita secar no varal e o forro só na horizontal
+- E nenhuma parte define a limpeza a úmido
+- Quando a habilidade mostra o cuidado da variante
+- Então a secagem fica na horizontal e a resposta diz que o forro limitou
+- E a resposta diz que a limpeza a úmido veio do padrão do projeto
+
+### Exemplo: Lote separa o que muda do que só ganha fonte
+
+- Dado que `Onde gravar os cuidados` é `tecido e aplicação`
+- E a pessoa pede a revisão em lote
+- Quando a habilidade monta o plano
+- Então o plano lista os tecidos e as aplicações que vão ser gravados
+- E separa as variantes cujo cuidado calculado muda das que só ganham a ficha como fonte
+- E a lista para recriar etiquetas traz só as variantes que mudam
 
 ## Regra: banco vazio procura antes de perguntar
 
