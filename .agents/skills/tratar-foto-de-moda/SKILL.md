@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.12.2"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
@@ -218,7 +218,7 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - A foto vem sem anexo, só descrita: peça o anexo antes de gerar.
 - A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o branco.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
-- Não há ferramenta de imagem na sessão: procure antes nos conectores e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte que não passa na revisão.
+- Não há ferramenta de imagem na sessão: procure antes nos MCPs conectados e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte que não passa na revisão.
 - O plano de uma ferramenta barra a geração depois de algumas peças: as outras seguem gerando, e só quando todas falharem diga quais peças ficaram sem foto, sem gerar só por texto.
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.
 - Duas ou mais combinações geram o mesmo produto: mostre as versões lado a lado, na ordem de `escolher-ferramentas-de-imagem`, com a ferramenta de cada uma, e só a escolhida avança.

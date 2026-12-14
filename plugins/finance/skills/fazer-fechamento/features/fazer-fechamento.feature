@@ -76,11 +76,11 @@ Funcionalidade: Fazer o fechamento financeiro
       Dado que "Onde fica o fechamento" é "planilha"
       E que nem o pedido nem o mapeamento trazem o link da planilha
       Quando a pessoa pede o fechamento
-      Então a skill procura a planilha pelo conector, pelo nome e pelo nome das abas
+      Então a skill procura a planilha pelo MCP conectado, pelo nome e pelo nome das abas
       Mas não pede o link antes de procurar
 
-    Exemplo: Planilha fora do alcance do conector
-      Dado que a busca pelo conector não achou a planilha
+    Exemplo: Planilha fora do alcance do MCP conectado
+      Dado que a busca pelo MCP conectado não achou a planilha
       Quando a skill responde
       Então diz que buscas rodou
-      E pede que a dona da planilha a compartilhe com a conta do conector, ou mande o link
+      E pede que a dona da planilha a compartilhe com a conta do MCP conectado, ou mande o link

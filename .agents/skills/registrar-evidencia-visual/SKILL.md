@@ -3,7 +3,7 @@ name: registrar-evidencia-visual
 description: Registra o que a pessoa passa a ver quando um trabalho termina, no pull request e no card. Usada quando a entrega muda a tela, no Storybook, no ambiente local, na pré-produção ou na produção, mesmo sem dizer print. NÃO serve para mudança sem percepção visual, para medir performance, para ler texto de imagem nem para mandar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.16.3"
   models:
     - evidencia-visual-do-pr
   related:
@@ -148,8 +148,8 @@ Envie os arquivos do recorte à pessoa pela ferramenta de envio de arquivos ante
 O pedido diz o que o sim autoriza: quantas imagens são, o caminho da pasta e onde elas entram. A cobrança seguinte repete isso, nunca só "falta o seu sim".
 Peça esse sim assim que o conjunto fica pronto, antes de abrir o pull request, para ele já nascer com as imagens.
 Depois do sim, suba as imagens pelo caminho que gasta menos, e só desça um degrau quando o de cima falhou de verdade:
-1. A linha de comando ou a API do destino, tentando o envio em vez de presumir que não existe.
-2. O conector do destino.
+1. O MCP conectado do destino.
+2. A linha de comando ou a API do destino, tentando o envio em vez de presumir que não existe.
 3. O navegador logado, com o envio de arquivo do editor da descrição. Ele gasta mais tokens, então é o último recurso.
 Subir a imagem é trabalho seu em qualquer degrau, nunca pendência nem pergunta para a pessoa, e a resposta diz qual caminho funcionou.
 No navegador, veja qual está logado, o do aplicativo ou o da pessoa, antes de dizer que falta um.
@@ -261,7 +261,7 @@ Se você testar só no Chrome, a descrição afirma mais do que foi aberto.
 Se você abrir o pull request com a seção de imagens vazia e deixar a confirmação ou o envio para depois, quem abre o pull request não vê a mudança e pergunta por que não há imagem.
 
 1. Mostre o conjunto e peça o sim antes de abrir o pull request.
-2. Depois do sim, suba as imagens pelo caminho que gasta menos: API, depois conector, depois o navegador logado. Não anuncie isso como pendência.
+2. Depois do sim, suba as imagens pelo caminho que gasta menos: MCP conectado, depois API, depois o navegador logado. Não anuncie isso como pendência.
 3. Se nenhum caminho funcionou, deixe em rascunho e diga na mesma resposta o que impediu, como o login que falta no navegador.
 4. Com as imagens na descrição, o PR está pronto para pedir revisão: diga isso na primeira frase. Não o devolva ao rascunho nem pergunte se deve voltar por um bloqueio só de merge, como um congelamento, e confira o estado com `gh pr view --json isDraft` antes de afirmar qual é.
 
@@ -315,7 +315,7 @@ A página, com o bloco novo no meio do resto da tela e o relógio travado em 1 d
 - `figure` e `figcaption` parecem a forma certa de legendar. O GitHub remove as duas tags da descrição do pull request.
 - O clique sem erro parece o aviso fechado. Olhe a imagem: um clique que não achou o botão também não falha.
 - O aviso de cookies parece estar na tela desde a carga. Em muitos sites ele nasce depois da primeira rolagem.
-- O navegador parece o jeito de subir imagem para a descrição. É o último recurso, porque gasta mais tokens: tente antes a API e o conector, verificando em vez de presumir que não funcionam.
+- O navegador parece o jeito de subir imagem para a descrição. É o último recurso, porque gasta mais tokens: tente antes o MCP conectado e a API, verificando em vez de presumir que não funcionam.
 - O efeito da correção aplicado à mão na produção parece o depois. É uma simulação, e o código da mudança pode se comportar diferente.
 
 ## Scripts disponíveis

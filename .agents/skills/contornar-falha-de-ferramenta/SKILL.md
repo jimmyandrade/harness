@@ -1,9 +1,9 @@
 ---
 name: contornar-falha-de-ferramenta
-description: Use essa habilidade sempre que uma ferramenta, um conector ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
+description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - evoluir-habilidade
     - usar-gerenciador-de-senhas
@@ -15,10 +15,10 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Ordem dos canais de execução` é a ordem em que os meios são tentados, do que gasta menos para o que gasta mais. `MCP` inclui o servidor MCP oficial do serviço, mesmo ainda não instalado.
+# `Ordem dos canais de execução` é a ordem em que os meios são tentados, do que gasta menos para o que gasta mais. `MCP conectado` é o servidor MCP que já responde na sessão; `MCP a conectar`, o servidor MCP oficial do serviço ainda não conectado.
 "Ordem dos canais de execução":
-  - "conector"
-  - "MCP"
+  - "MCP conectado"
+  - "MCP a conectar"
   - "linha de comando"
   - "API"
   - "navegador do app"
@@ -38,9 +38,9 @@ Distinga a restrição explícita das instruções, a busca sem resultado e o er
 
 ### Passo 2
 
-Uma ferramenta ou um conector que falha, está fora do ar ou não existe na sessão não encerra a tarefa. Tente cada meio na `Ordem dos canais de execução` antes de pedir o dado à pessoa ou de dizer que não consegue.
+Uma ferramenta ou um MCP conectado que falha ou está fora do ar, ou um meio que não existe na sessão, não encerra a tarefa. Tente cada meio na `Ordem dos canais de execução` antes de pedir o dado à pessoa ou de dizer que não consegue.
 
-Sem conector, procure na documentação do serviço um servidor MCP oficial antes da linha de comando. Achado, proponha ligá-lo e diga quais ferramentas dele servem à tarefa.
+Sem MCP conectado, procure na documentação do serviço o MCP a conectar, o servidor MCP oficial, antes da linha de comando. Achado, proponha ligá-lo e diga quais ferramentas dele servem à tarefa.
 
 ```mermaid
 stateDiagram-v2
@@ -71,7 +71,7 @@ Um serviço sem meio na sessão não adia a resposta dos outros: entregue o que 
 
 Quando o objeto não apareceu, liste os espaços que a conta conectada enxerga e pergunte em qual espaço ele está e se esse espaço está compartilhado com a conta conectada. Não peça mudança de permissões sem verificar o alcance do bloqueio.
 
-Quando a tarefa dependeu do navegador porque faltam conector, MCP, linha de comando e API, proponha criar a abstração que falta: um MCP, uma linha de comando, uma API ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
+Quando a tarefa dependeu do navegador porque faltam MCP conectado, MCP a conectar, linha de comando e API, proponha criar a abstração que falta: um servidor MCP, uma linha de comando, uma API ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
 
 ### Passo 5
 
@@ -113,23 +113,23 @@ Se você digitar e apertar Enter sem conferir o foco, o texto vai para a convers
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
-### o conector do Notion não achou a página
+### o MCP conectado do Notion não achou a página
 
 Busquei pelo título e pela página pai, que acharam nada. Listei os dois espaços que a conta conectada enxerga e perguntei em qual a página estava e se ele estava compartilhado com a conta. Não falei em falta de acesso.
 
-### o conector do Slack não está na sessão
+### o Slack não tem MCP conectado na sessão
 
-Pedi à pessoa que ligasse o conector e disse onde. Ela recusou, e segui pelo navegador do app, com a leitura da página.
+Pedi à pessoa que ligasse o MCP a conectar do Slack e disse onde. Ela recusou, e segui pelo navegador do app, com a leitura da página.
 
 ### o produto está na loja virtual, no Mercado Pago e no marketplace X?
 
-Conferi a loja virtual pelo conector. Não há meio na sessão para o Mercado Pago nem para o marketplace X: entreguei a loja virtual, marquei os outros dois como não conferidos e pedi à pessoa que os conectasse, dizendo o que eu leria em cada um e onde se conecta.
+Conferi a loja virtual pelo MCP conectado. Não há meio na sessão para o Mercado Pago nem para o marketplace X: entreguei a loja virtual, marquei os outros dois como não conferidos e pedi à pessoa que os conectasse, dizendo o que eu leria em cada um e onde se conecta.
 
 ## Casos-limite
 
 - Um serviço da pergunta não tem meio na sessão e os outros têm: entregue os outros, marque esse como não conferido e peça a conexão na mesma resposta.
 - A ferramenta devolveu uma negativa de permissão ou de segurança: pare e diga, sem tentar outro meio.
-- O conector existe mas está desligado: peça à pessoa que o ligue, e só desça para o próximo meio se ela recusar ou não responder.
+- O MCP a conectar: peça à pessoa que o ligue, e só desça para o próximo meio se ela recusar ou não responder.
 - O meio novo vai enviar, publicar ou apagar: peça o sim, mesmo que o meio anterior já tivesse o sim.
 - O serviço já recebeu a proposta de uma abstração: não proponha de novo.
 

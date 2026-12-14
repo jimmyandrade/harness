@@ -1,9 +1,9 @@
 ---
 name: formatar-texto-no-navegador
-description: Formata o texto que vai a um aplicativo web pelo navegador, só depois de esgotar MCP, linha de comando e API, pelos comandos do editor da página, confere o HTML antes e depois de enviar e corrige pela edição o formato que não pegou. Usada por qualquer habilidade que envia, comenta ou edita texto pelo navegador. NÃO serve para redigir o texto, decidir se envia nem outras tarefas do navegador.
+description: Formata o texto que vai a um aplicativo web pelo navegador, só depois de esgotar os outros canais de execução, pelos comandos do editor da página, confere o HTML antes e depois de enviar e corrige pela edição o formato que não pegou. Usada por qualquer habilidade que envia, comenta ou edita texto pelo navegador. NÃO serve para redigir o texto, decidir se envia nem outras tarefas do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - enviar-mensagem-no-slack
     - escrever-link
@@ -25,8 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O navegador é o último meio. Antes dele, tente cada meio do aplicativo na `Ordem dos canais de execução` das instruções do projeto: o conector (MCP), a linha de comando e a API, como a API Web do Slack com um token que a pessoa já autorizou.
-Um conector que existe mas está desligado se pede à pessoa antes, dizendo onde ligar.
+O navegador é o último meio. Antes dele, tente cada meio do aplicativo na `Ordem dos canais de execução` das instruções do projeto: o MCP conectado, o MCP a conectar, a linha de comando e a API, como a API Web do Slack com um token que a pessoa já autorizou.
+O MCP a conectar se pede à pessoa antes, dizendo onde ligar.
 Só quando todos falharam ou não existem na sessão esta habilidade entra, e a resposta diz o que cada meio devolveu.
 
 A habilidade da tarefa redige o texto e pede o sim. Esta cuida só de como ele chega formatado pelo navegador.
@@ -99,13 +99,13 @@ Li o HTML da mensagem publicada e os rótulos estavam com asteriscos. Abri a edi
 
 ## Casos-limite
 
-- O conector, a linha de comando ou a API do aplicativo funciona: use esse meio, com a formatação dele, e esta habilidade não entra.
+- O MCP conectado, a linha de comando ou a API do aplicativo funciona: use esse meio, com a formatação dele, e esta habilidade não entra.
 - O aplicativo não tem edição de mensagem: diga à pessoa o que saiu errado e pergunte se apaga e reenvia, com o sim dela.
 - O editor é um campo de texto simples, sem formatação: o texto vai puro, sem sinal de markdown.
 
 ## Pegadinhas
 
-- O markdown que o conector aceita parece valer no navegador. No editor da página só os comandos dele formatam.
+- O markdown que o MCP conectado aceita parece valer no navegador. No editor da página só os comandos dele formatam.
 - Slack: o negrito é `cmd+b` sobre o trecho selecionado, e o link é `cmd+shift+u` sobre o identificador, com o endereço e Return.
 - Slack: a sugestão da menção deixa um espaço depois do nome, que antes da pontuação aparece como `@Nome ,`. Apague-o com Backspace, com o cursor logo depois dele: Delete não apaga. A sugestão aberta cobre o botão de enviar, e Escape a fecha.
 - Slack: a seta para cima na caixa vazia pode não abrir a edição da última mensagem. O menu `Mais ações` da mensagem, depois `Editar mensagem` e `Salvar`, abre.

@@ -5,8 +5,8 @@ Funcionalidade: Contornar falha de ferramenta
 
   Regra: os meios são tentados na ordem
 
-    Exemplo: Conector fora do ar
-      Dado que o conector de um serviço falha
+    Exemplo: MCP conectado fora do ar
+      Dado que o MCP conectado de um serviço falha
       E que a linha de comando do serviço está na sessão
       Quando a habilidade precisa do dado
       Então ela tenta a linha de comando antes de pedir o dado à pessoa

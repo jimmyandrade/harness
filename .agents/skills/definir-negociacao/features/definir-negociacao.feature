@@ -120,9 +120,9 @@ Funcionalidade: Registrar a conversa com uma empresa ou pessoa
 
   Regra: A conversa avisada sem texto é lida pelos canais
 
-    Exemplo: DM do Instagram sem conector
+    Exemplo: DM do Instagram sem MCP conectado
       Dado que a pessoa avisa que a organização da feira fictícia "Feira Exemplo" escreveu por DM no Instagram
-      E que não há conector do Instagram
+      E que não há MCP conectado do Instagram
       E que a pessoa não colou o texto
       Quando a habilidade precisa do conteúdo da mensagem
       Então ela lê a conversa pelo navegador do app, na conta em que a pessoa já está logada

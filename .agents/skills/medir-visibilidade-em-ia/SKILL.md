@@ -3,7 +3,7 @@ name: medir-visibilidade-em-ia
 description: Use essa habilidade sempre que for medir sessões, pedidos e receita vindos de IA e a visibilidade da marca nas respostas das IAs, como menções, citações, Share of Voice, posição e sentimento, mês a mês e contra a mesma sazonalidade do ano anterior, mesmo sem dizer GEO. NÃO use para decidir o que mudar no site, medir só a busca tradicional nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-medicao-de-metrica
     - procurar-data-significativa
@@ -36,7 +36,7 @@ Receba o mês, ou o período, e o negócio. Sem período, pergunte e pare.
 
 Leia no mapeamento de dados do projeto, no workspace conectado, a fonte de vendas, a lista de prompts monitorados com o grupo de cada um (sem marca, sazonalidade, presença física) e a lista de métricas. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace.
 
-Use o primeiro meio que existir para ler a plataforma da loja: a linha de comando, a API, um MCP e, por último, o Claude in Chrome, que gasta mais token.
+Use o primeiro meio que existir para ler a plataforma da loja, na `Ordem dos canais de execução` das instruções do projeto: o MCP conectado, o MCP a conectar, a linha de comando, a API e, por último, o Claude in Chrome, que gasta mais token.
 
 ```mermaid
 flowchart LR

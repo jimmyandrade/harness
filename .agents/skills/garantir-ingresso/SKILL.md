@@ -4,7 +4,7 @@ description: Garante o ingresso de um evento na tiqueteira, grátis ou pago, pel
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   aliases:
     - fazer-inscricao
   related:
@@ -25,7 +25,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Sem integração` é o que fazer quando a plataforma não tem conector, MCP, CLI nem API para quem compra: `perguntar` oferece o navegador ou a inscrição feita pela pessoa, com o comprovante; `navegador` segue direto pelo navegador.
+# `Sem integração` é o que fazer quando a plataforma não tem MCP conectado, MCP a conectar, CLI nem API para quem compra: `perguntar` oferece o navegador ou a inscrição feita pela pessoa, com o comprovante; `navegador` segue direto pelo navegador.
 "Sem integração": "perguntar"
 # `Aceite de termos obrigatórios` e `Aceite de termos opcionais` são `automático`, que deixa a IA decidir pelo Passo 5; `perguntar`, que pergunta cada termo; ou `aceitar`, que aceita sem perguntar e não é recomendado.
 "Aceite de termos obrigatórios": "automático"
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Ache a edição com `procurar-oportunidade` e leia o cronograma dela, quando houver. O link do ingresso vem da edição.
 
-Antes do navegador, procure uma integração da plataforma para quem compra: conector, MCP, CLI ou API. A API de uma tiqueteira costuma servir só a quem organiza o evento, para ler pedidos e participantes e fazer check-in.
+Antes do navegador, procure uma integração da plataforma para quem compra: MCP conectado, MCP a conectar, CLI ou API. A API de uma tiqueteira costuma servir só a quem organiza o evento, para ler pedidos e participantes e fazer check-in.
 
 ```mermaid
 flowchart LR

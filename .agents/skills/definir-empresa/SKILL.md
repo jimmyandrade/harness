@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - definir-grafia
     - definir-rotina
@@ -72,7 +72,7 @@ O cadastro mínimo de recebedora financeira não valida a fornecedora para relac
 
 Fornecedora que ainda será testada, como a de uma peça para produzir em pequeno volume, pode precisar crescer se o produto vender bem. Grave nas notas o mínimo por pedido e a dúvida pendente sobre aumentar o volume depois, sem afirmar o que a fornecedora não disse. A dúvida que o formulário não cobre vai pelo atendimento da fornecedora, com quem escreve e o protocolo, sem pedir o sim da pessoa a cada dúvida: ela já autorizou. A resposta entra em comentário datado, e uma promessa de volume que a fornecedora não fez fica como pendência.
 
-Depois de enviar um cadastro no site da fornecedora, ou de a fornecedora escrever, confira na mesma hora o e-mail e o WhatsApp da conta usada no cadastro, sem esperar a pessoa avisar. Uma resposta que chegou, como a confirmação com o protocolo e a razão social usada, entra em comentário datado na página da empresa. Siga `rotular-item` para a conversa lida, mesmo que o pedido fosse só enviar. Canal que a sessão não alcança, como um WhatsApp sem conector, a resposta diz que não conferiu.
+Depois de enviar um cadastro no site da fornecedora, ou de a fornecedora escrever, confira na mesma hora o e-mail e o WhatsApp da conta usada no cadastro, sem esperar a pessoa avisar. Uma resposta que chegou, como a confirmação com o protocolo e a razão social usada, entra em comentário datado na página da empresa. Siga `rotular-item` para a conversa lida, mesmo que o pedido fosse só enviar. Canal que a sessão não alcança, como um WhatsApp sem MCP conectado, a resposta diz que não conferiu.
 
 Cadastro enviado que espera a aprovação da fornecedora não fica esperando a pessoa voltar. Procure uma rotina que já leia a mesma caixa e, se não houver, crie uma com `definir-rotina`, com prazo de fim e sem enviar nada em nome da pessoa. A resposta diz o nome da rotina e que a pessoa a pausa por ele quando a ferramenta não deixa a execução pausar a si mesma. Não diga que a sessão não consegue agendar sem ter procurado a ferramenta de agendamento.
 
@@ -106,7 +106,7 @@ A cidade onde a operação de uma cotação acontece vai nas propriedades da neg
 
 A pessoa responsável é, de preferência, gerente, representante comercial, vendedora, dona ou contato do atendimento. Mais de um registro da mesma pessoa segue o flowchart do Passo 1.
 
-Quando o conector do Notion falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
+Quando o MCP conectado do Notion falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
 
 No navegador, busque e cadastre pelo Notion, com o login da pessoa. Busque o nome também pelo tipo de local, como feira ou venue, porque a empresa pode já existir com outro tipo, e conte como resultado só a página da lista de empresas.
 

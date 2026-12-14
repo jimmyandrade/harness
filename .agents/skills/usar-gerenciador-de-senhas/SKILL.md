@@ -3,7 +3,7 @@ name: usar-gerenciador-de-senhas
 description: Use essa habilidade sempre que for saber se o login de um serviço já está salvo no gerenciador de senhas, como o 1Password, ou entrar num site cuja tela de login apareceu no navegador, inclusive quando o link que a pessoa mandou para ler cai nela, mesmo sem dizer cofre. NÃO use para criar ou trocar a senha, mostrar um valor guardado, nem preencher cartão ou endereço.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   aliases:
     - conferir-login-salvo
     - conferir-credencial-no-gerenciador-de-senhas
@@ -41,7 +41,7 @@ Senha, código de verificação e login são da pessoa: o agente nunca os digita
 
 ### Passo 2
 
-Para conferir, use o primeiro meio que existir, nesta ordem: a linha de comando do `Gerenciador de senhas`, a API, um MCP e, por último, o Claude in Chrome, que gasta mais token.
+Para conferir, use o primeiro meio que existir, nesta ordem: o MCP conectado, o MCP a conectar, a linha de comando do `Gerenciador de senhas`, a API e, por último, o Claude in Chrome, que gasta mais token.
 
 Pelo Claude in Chrome, peça só o login do site, por `request_credentials`, com o objetivo da conferência, um motivo específico e palavras-chave do serviço. A pessoa aprova no aplicativo do gerenciador. Aprovado quer dizer que há item para o site, e uma resposta sem correspondência quer dizer que não há. Ao terminar, libere a autorização por `release_credentials`.
 

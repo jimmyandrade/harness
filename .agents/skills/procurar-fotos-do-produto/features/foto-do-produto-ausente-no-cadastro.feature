@@ -9,4 +9,4 @@ Funcionalidade: Foto do produto ausente no cadastro
     Quando a habilidade confere os campos de foto antes de começar o material
     Então diz que o cadastro não tem as fotos e qual é a fonte provável
     E pede à pessoa o link do álbum ou os arquivos
-    Mas não tenta acessar um serviço sem conector
+    Mas não tenta acessar um serviço sem MCP conectado

@@ -4,7 +4,7 @@ description: Sincroniza o status de tarefas, cards ou issues com o estado do pul
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.11.5"
   models:
     - relato-de-status-da-tarefa
   related:
@@ -59,7 +59,7 @@ O panorama só lê: ligue cada tarefa ao PR pelo Passo 2, relate pelo Passo 5 e 
 Quando a pessoa pede o panorama de um status, como "o que está em revisão", filtre as tarefas dela pelo status pedido, ou pelo `Status do panorama`, e relate pelo Passo 5 em três blocos.
 Para tarefas de qualquer status misturadas, parta da `Consulta do panorama` sem filtro de status.
 Quando a pessoa pede para verificar o status do quadro ou do backlog, obtenha as tarefas do `Quadro do panorama`, todas, e siga como o panorama de qualquer status.
-Leia o quadro pela ferramenta direta ou pelo conector do rastreador.
+Leia o quadro pela ferramenta direta ou pelo MCP conectado do rastreador.
 Só quando nenhum dos dois estiver disponível, leia a página do quadro no navegador onde a pessoa já está conectada, que lista chave, título e status de cada tarefa.
 Diga no relato qual caminho leu o quadro.
 O quadro mostra a tarefa-mãe só pela chave: o PR costuma estar nas subtarefas, então confira sempre as subtarefas de cada tarefa-mãe, mesmo quando a mãe já tem um PR.

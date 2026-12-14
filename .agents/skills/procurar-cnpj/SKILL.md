@@ -4,7 +4,7 @@ description: Acha o CNPJ de uma empresa ou de um MEI pelo nome no registro públ
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-empresa
     - definir-perfil-social
@@ -34,7 +34,7 @@ Procure pelo nome da empresa e pelo nome fantasia. Quando quem responde pela emp
 
 ### Passo 2
 
-A busca segue a `Ordem dos canais de execução` das instruções do projeto: o conector ou a linha de comando de CNPJ que a sessão tiver, depois cada API de `APIs de busca de CNPJ por nome` cuja chave existe e, por último, o navegador, em cada página de `Sites de busca de CNPJ por nome`. Um meio que responde com erro ou sem a chave passa para o seguinte.
+A busca segue a `Ordem dos canais de execução` das instruções do projeto: o MCP conectado ou a linha de comando de CNPJ que a sessão tiver, depois cada API de `APIs de busca de CNPJ por nome` cuja chave existe e, por último, o navegador, em cada página de `Sites de busca de CNPJ por nome`. Um meio que responde com erro ou sem a chave passa para o seguinte.
 
 ### Passo 3
 
@@ -54,7 +54,7 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Se você disser que não sabe se a empresa tem CNPJ e pedir o número à pessoa, ela manda você procurar o que o registro público responde.
 
-1. Procure pelo nome da empresa, pelo nome fantasia e, para um MEI, pelo nome da pessoa: conector ou linha de comando, depois as APIs de busca com chave e, por último, os sites no navegador.
+1. Procure pelo nome da empresa, pelo nome fantasia e, para um MEI, pelo nome da pessoa: MCP conectado ou linha de comando, depois as APIs de busca com chave e, por último, os sites no navegador.
 2. Confirme cada CNPJ pelo número numa API de consulta.
 3. Sem resultado, diga onde procurou e se a busca foi completa, e só então peça o CNPJ.
 
