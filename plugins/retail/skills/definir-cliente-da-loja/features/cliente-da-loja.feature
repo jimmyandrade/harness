@@ -35,6 +35,14 @@ Funcionalidade: Definir o cliente da loja de uma pessoa
       Então ela cria o cliente na base da loja sem consentimento de marketing
       E grava o interesse e o combinado em comentário datado na página da pessoa
 
+    Exemplo: Pessoa que pediu a newsletter e recusou o WhatsApp
+      Dado que a pessoa demonstrou interesse num produto e passou o e-mail
+      E que pediu para receber a newsletter e disse não querer mensagens por WhatsApp
+      Quando a skill cadastra o cliente
+      Então ela grava o consentimento de marketing por e-mail com a data do pedido
+      E registra a recusa do WhatsApp em comentário datado na página da pessoa
+      E não cria retorno por WhatsApp
+
     Exemplo: Tipo de público e perfil do WhatsApp
       Dado que a pessoa demonstrou interesse e passou o WhatsApp
       Quando a skill cadastra a pessoa
