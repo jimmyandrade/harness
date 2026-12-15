@@ -3,7 +3,7 @@ name: revisar-inscricoes
 description: Varre a lista de inscrições em oportunidades, avança cada uma no Kanban quando há prova e sinaliza o que falta, como data e hora do envio, quem fez, comprovante e oportunidade. Usada na rotina de revisão ou quando a pessoa pede para conferir as inscrições, mesmo sem dizer revisar. NÃO serve para inscrever, cadastrar uma inscrição nova nem responder quem se inscreveu.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   related:
     - conversar-no-whatsapp
     - criar-oportunidade
@@ -61,7 +61,7 @@ flowchart LR
   T --> N
 ```
 
-Pendente passa a pré-cadastro quando há comprovante, ou e-mail ou conversa que mostra o cadastro feito. Siga `procurar-email` e, sem resultado, `conversar-no-whatsapp`. Pré-cadastro passa a confirmada quando a organização confirmou, ou quando o ponto de contato da edição mostra a participação, como `procurar-inscricao` manda conferir. Grave o novo status seguindo `definir-inscricao`.
+Pendente passa a pré-cadastro quando há comprovante, ou e-mail ou conversa que mostra o cadastro feito. Siga `procurar-email` e, sem resultado, `conversar-no-whatsapp`. Pré-cadastro passa a confirmada quando a organização confirmou, ou quando o ponto de contato da edição mostra a participação, como `procurar-inscricao` manda conferir. Grave o novo status seguindo `definir-inscricao`, que também garante o evento da inscrição confirmada no Google Agenda.
 
 Pré-cadastro passa a não selecionada quando o e-mail ou a conversa traz o resultado de uma seleção sem a vaga. Em contestação passa a não selecionada só quando a organização confirmou a recusa. Grave seguindo `definir-inscricao`.
 
