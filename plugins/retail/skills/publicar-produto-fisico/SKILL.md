@@ -4,7 +4,7 @@ description: Cadastra e atualiza um produto físico num canal de venda, como o c
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""
+# `Propriedade da campanha ativa do canal` diz o código da campanha em que o canal vende agora, num canal que vende por campanha. O nome dela é do negócio. Vazia: pergunte uma vez e recomende o campo, sem criar a propriedade.
+"Propriedade da campanha ativa do canal": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -73,6 +75,8 @@ O preço do canal é o de etiqueta, o cheio a prazo, e nunca o preço à vista d
 
 Antes de criar, procure o SKU no canal com `find`. Achou: é atualização; leia com `read`, mostre a diferença campo a campo e grave só o que a pessoa pediu, com `update`. Não achou: crie com `create`. Nunca crie um segundo produto com o mesmo SKU.
 
+Canal sem SKU declara `find` em `unsupported`: procure pelo nome, com a operação que o adaptador dá, como `findByName`, e pelas Variações de nome. Achado um produto parecido, mostre-o e pergunte antes de criar.
+
 Leia `unexpected` depois de cada `update`: um campo nele diz que o canal gravou outra coisa que a enviada.
 
 ### Passo 6
@@ -94,6 +98,14 @@ O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pag
 - Nome acima de 60 caracteres ou descrição acima de 2500: mostre o corte proposto e espere o sim.
 - `ERROR` sem detalhe na criação veio de uma letra fora do latim comum, como o ẽ: troque e diga o que trocou.
 - Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
+
+A BlackZAP:
+
+- Vende por campanha, e a mesma loja serve a todas. Leia o código da campanha na `Propriedade da campanha ativa do canal`, na página do canal, e passe-o ao adaptador. Produto de campanha passada volta desligado na nova: é existente, e entra pelo `activate`, nunca pelo `create`.
+- Cada produto aceita uma só subcategoria, que decide onde a oferta aparece no bot. Escolha com a pessoa, entre as da categoria, e mostre a troca antes de gravar.
+- O `price` é o preço cheio e o `offerPrice` é o da oferta, com o `discountPercent` entre os dois. A oferta é da campanha: pergunte o valor quando o registro não o tiver.
+- O nome tem até 120 caracteres, e o portal não tem SKU nem estoque.
+- A pessoa entra no portal. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
 
 ### Passo 8
 
@@ -195,7 +207,8 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
 - `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
-- `scripts/mercado-pago.test.js` e `scripts/shopify.test.js`: os testes de cada adaptador.
+- `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
+- `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador.
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
