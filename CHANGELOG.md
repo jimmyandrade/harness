@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.148.1](https://github.com/jimmyandrade/harness/compare/v1.148.0...v1.148.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **project-parameters:** read the parameters of the skills in the plugins ([#2041](https://github.com/jimmyandrade/harness/issues/2041)) ([0f9de8e](https://github.com/jimmyandrade/harness/commit/0f9de8e0a042ce6d019eb16e12e9520a4fe8b43d))
+
 ## [1.148.0](https://github.com/jimmyandrade/harness/compare/v1.147.0...v1.148.0) (2026-12-15)
 
 
