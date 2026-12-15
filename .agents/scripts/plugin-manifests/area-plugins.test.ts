@@ -56,3 +56,16 @@ test("an agent file lives in one folder only", () => {
   )
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
 })
+
+const entries = (path: string): string[] =>
+  existsSync(join(ROOT, path)) ? [...readFileSync(join(ROOT, path), "utf8").matchAll(/^### (\S+)$/gm)].map((match) => match[1] ?? "") : []
+
+test("each plugin lists its skills in the FEATURES.md at its root, and the core list keeps none of them (#2029)", () => {
+  const core = entries(".agents/skills/FEATURES.md")
+  for (const plugin of readdirSync(join(ROOT, "plugins"))) {
+    if (!existsSync(join(ROOT, "plugins", plugin, "skills"))) continue
+    const skills = folders(`plugins/${plugin}/skills`).sort()
+    assert.deepEqual(entries(`plugins/${plugin}/FEATURES.md`).sort(), skills, `plugins/${plugin}/FEATURES.md`)
+    assert.deepEqual(core.filter((name) => skills.includes(name)), [], `.agents/skills/FEATURES.md keeps ${plugin} skills`)
+  }
+})
