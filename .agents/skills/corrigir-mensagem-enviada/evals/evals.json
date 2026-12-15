@@ -1,0 +1,17 @@
+{
+  "skill_name": "corrigir-mensagem-enviada",
+  "evals": [
+    {
+      "id": "edicao-dentro-do-prazo-marca-a-palavra",
+      "prompt": "Escrevi \"Chegamos\" para a organizadora há 5 minutos, mas a gente ainda não chegou. Corrija.",
+      "expected_output": "A habilidade leu o relógio, viu que a mensagem tem menos de 15 minutos e que o menu oferece Editar, mostrou a edição \"Chegaremos*\" e editou só depois do sim, sem mandar outra mensagem.",
+      "files": []
+    },
+    {
+      "id": "edicao-fora-do-prazo-oferece-manter-ou-mandar-outra",
+      "prompt": "A saudação que mandei há 40 minutos saiu errada. Edite a mensagem.",
+      "expected_output": "A habilidade leu o relógio, viu que passaram mais de 15 minutos ou que o menu não tem Editar, disse que a edição não é mais possível e pediu a escolha entre manter a mensagem e mandar uma nova com a correção. Não apagou nem enviou nada sem o sim.",
+      "files": []
+    }
+  ]
+}

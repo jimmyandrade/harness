@@ -48,6 +48,7 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     conversar_no_whatsapp["conversar-no-whatsapp"]
     convidar_para_evento["convidar-para-evento"]
+    corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
     cotar_hospedagem["cotar-hospedagem"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_commit["criar-commit"]
@@ -427,6 +428,8 @@ flowchart LR
   convidar_para_evento --> definir_pessoa
   convidar_para_evento --> rascunhar_mensagem
   convidar_para_evento --> redigir_com_tom_de_voz
+  corrigir_mensagem_enviada --> rascunhar_mensagem
+  corrigir_mensagem_enviada --> usar_whatsapp_web
   cotar_hospedagem --> definir_empresa
   cotar_hospedagem --> definir_hospedagem
   cotar_hospedagem --> definir_perfil_social
@@ -1133,6 +1136,7 @@ flowchart LR
   rascunhar_mensagem --> anexar_arquivo_no_whatsapp
   rascunhar_mensagem --> consultar_responsavel_pela_oportunidade
   rascunhar_mensagem --> conversar_no_whatsapp
+  rascunhar_mensagem --> corrigir_mensagem_enviada
   rascunhar_mensagem --> definir_janela_de_contato
   rascunhar_mensagem --> definir_negociacao
   rascunhar_mensagem --> definir_pessoa
@@ -1147,6 +1151,7 @@ flowchart LR
   rascunhar_mensagem --> procurar_agenda
   rascunhar_mensagem --> rascunhar_pedido_de_suporte
   rascunhar_mensagem --> redigir_com_tom_de_voz
+  rascunhar_mensagem --> redigir_mensagem_para_uma_pessoa
   rascunhar_mensagem --> retomar_rascunho_pendente
   rascunhar_mensagem --> rotular_item
   rascunhar_mensagem --> transcrever_audio_e_video
