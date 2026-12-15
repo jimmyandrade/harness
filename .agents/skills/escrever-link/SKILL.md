@@ -3,7 +3,7 @@ name: escrever-link
 description: Escreve o link de um texto lido numa plataforma, como Jira, Confluence, GitHub, Slack, WhatsApp ou a conversa com a IA, com o endereço lido da fonte, o texto certo e a sintaxe que funciona nela. Usada sempre que um texto vai citar PR, issue, commit, card, página ou arquivo. Não serve para decidir o que o texto diz nem para enviá-lo.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - conversar-no-whatsapp
     - criar-pull-request
@@ -37,7 +37,7 @@ O PR e a issue vêm do campo `url` do `gh`, e o commit, do `html_url` da API do 
 Nunca monte o endereço de memória, nem com o login pessoal como dono do repositório, nem com o nome da pasta ou do projeto como nome do repositório.
 Sem ter lido, leia agora. Se não der, diga que falta o link e não escreva um.
 
-O endereço lido vai para o texto como está, copiado do campo `url` do retorno, sem retranscrever. Um identificador longo, como o de uma página do Notion, que se digita de novo pode sair com um caractere trocado e abrir uma página de erro.
+O endereço lido vai para o texto como está, copiado do campo `url` do retorno, sem retranscrever. Um identificador longo, como o de uma página da fonte de dados, que se digita de novo pode sair com um caractere trocado e abrir uma página de erro.
 
 Quando a pessoa pede links, cada fonte vai com a URL completa, com o protocolo e o caminho inteiro, e não com o nome do site ou do documento.
 Isso vale também para a fonte que um subagente ou outra sessão citou só pelo site, como "o site do Inmetro" ou "a página do DOU".
@@ -52,7 +52,7 @@ Um item citado só pelo número, como `#123` ou `PR 123`, não é link. Uma chav
 Um endereço entre crases também é URL crua: o código não vira link em nenhuma plataforma.
 Num link do Atlassian que fica sozinho, o texto não entra: o smart link do Passo 3 mostra o título atual da página.
 Cite cada alvo como link toda vez que ele aparece, inclusive numa lista, num resumo, num título, numa pergunta e quando já foi citado antes.
-Uma linha de um banco, como a do Notion, é uma página: citá-la pelo título ou pelo nome do arquivo, sem o link, é número solto. Isso vale também para a linha que o turno só leu, conferiu ou gravou em lote, para a de uma tabela de resultados e para a que a resposta aponta para a pessoa revisar, mesmo quando citada por descrição, como "a foto preta da regata" ou "várias fotos do produto".
+Uma linha de um banco da fonte de dados é uma página: citá-la pelo título ou pelo nome do arquivo, sem o link, é número solto. Isso vale também para a linha que o turno só leu, conferiu ou gravou em lote, para a de uma tabela de resultados e para a que a resposta aponta para a pessoa revisar, mesmo quando citada por descrição, como "a foto preta da regata" ou "várias fotos do produto".
 Cada linha apontada e cada produto nomeado leva o próprio link, e um grupo vira uma lista com um link por linha, já na primeira resposta, sem esperar o pedido.
 
 ### Passo 3
@@ -171,7 +171,7 @@ Se você disser que publicou uma review ou um comentário e não devolver o link
 
 ### Linha do banco citada sem link
 
-Se você citar uma linha do Notion só pelo título ou pelo nome do arquivo, a pessoa não consegue abri-la para conferir.
+Se você citar uma linha da fonte de dados só pelo título ou pelo nome do arquivo, a pessoa não consegue abri-la para conferir.
 
 1. Leia o endereço no campo `url` que a ferramenta devolve para a linha.
 2. Escreva `[título](url)` em cada citação, inclusive a de um resultado de gravação em lote.

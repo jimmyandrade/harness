@@ -3,7 +3,7 @@ name: definir-prestacao-de-contas
 description: Faz a prestação de contas de um repasse recebido, cruzando o extrato da conta com os gastos lançados e declarando o que ficou fora do repasse. Usada quando quem repassou o dinheiro pede a prestação, quando o prazo dela chega ou quando se concilia um extrato, mesmo sem dizer prestação. NÃO serve para lançar o gasto, fechar o caixa de um ponto de contato nem redigir a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.1.6"
   related:
     - definir-conta-bancaria
     - definir-grafia
@@ -71,7 +71,7 @@ O nome que o extrato mostra diferente do cadastro, como o do titular da maquinin
 
 Liste o que não foi pago com o repasse. Os gastos do mesmo evento que saíram de outra conta, de outra pessoa ou em dinheiro ficam declarados como fora do repasse, com a fonte de pagamento, para quem o enviou não os procurar no extrato.
 
-Não afirme que um gasto não passou pela conta sem ter cruzado o extrato inteiro do período. Consulte os gastos da viagem ou do ponto de contato no Notion, com `fazer-fechamento` e `lancar-despesa-da-empresa`.
+Não afirme que um gasto não passou pela conta sem ter cruzado o extrato inteiro do período. Consulte os gastos da viagem ou do ponto de contato na fonte de dados, com `fazer-fechamento` e `lancar-despesa-da-empresa`.
 
 ### Passo 5
 

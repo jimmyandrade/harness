@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.8.18"
+  version: "0.8.19"
   related:
     - rotular-item
     - transcrever-audio-e-video
@@ -190,7 +190,7 @@ Se você abrir o WhatsApp Web sem olhar as abas que a sessão já tem, cada dona
 
 ### Arquivo antigo fora do WhatsApp Web
 
-Se você procurar no e-mail, no Drive e no Notion um arquivo que não aparece na conversa, a busca gasta tempo e não acha: o WhatsApp Web não sincroniza as mensagens antigas.
+Se você procurar no e-mail, no Drive e na fonte de dados um arquivo que não aparece na conversa, a busca gasta tempo e não acha: o WhatsApp Web não sincroniza as mensagens antigas.
 
 1. Abra a aba Documentos nos dados do contato e leia a data do rodapé.
 2. Diga que o arquivo é anterior a essa data.

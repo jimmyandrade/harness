@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.4"
+  version: "0.14.0"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -52,16 +52,18 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Apagar mensagens sem relevância": "perguntar"
 # `Reagir e favoritar` é `perguntar` ou `não`. `perguntar` mostra a reação ou o favorito que a árvore sugere e o faz no WhatsApp só com o sim da pessoa. `não` só cita a ação no relatório.
 "Reagir e favoritar": "perguntar"
-# `Página da árvore de decisão` é o nome da página do Notion do negócio que guarda a árvore de `arvore-de-decisao-da-triagem`. O harness do negócio define o nome. Vazio segue o modelo e propõe criar a página no relatório.
+# `Página da árvore de decisão` é o nome da página da fonte de dados do negócio que guarda a árvore de `arvore-de-decisao-da-triagem`. O harness do negócio define o nome. Vazio segue o modelo e propõe criar a página no relatório.
 "Página da árvore de decisão": ""
-# `Arquivo da árvore de decisão` é o caminho do arquivo local, em Mermaid, que guarda a árvore e vale no lugar da página do Notion quando preenchido. Vazio e sem a página, segue o modelo.
+# `Arquivo da árvore de decisão` é o caminho do arquivo local, em Mermaid, que guarda a árvore e vale no lugar dessa página quando preenchido. Vazio e sem a página, segue o modelo.
 "Arquivo da árvore de decisão": ""
 # `Pasta das transcrições` guarda um arquivo de texto por áudio e o áudio baixado até a transcrição ser conferida. Vazio, pergunte onde guardar.
 "Pasta das transcrições": ""
 # `Apagar áudio transcrito` é `sim`, `perguntar` ou `não`. Apaga para você o áudio só depois de o texto estar salvo e conferido.
 "Apagar áudio transcrito": "perguntar"
-# `Registro sem o Notion` é `local`, para quando o MCP a conectar, a linha de comando, a API e o Chrome falharam. `local` grava o que iria ao Notion em `Pasta do registro local`. O valor `Notion pelo Chrome`, de versões anteriores, vale como `local`, porque o Chrome já é um dos caminhos do Passo 3.
-"Registro sem o Notion": "local"
+# `Registro sem a fonte de dados` é `local`, para quando o MCP a conectar, a linha de comando, a API e o Chrome falharam. `local` grava o que iria à fonte de dados em `Pasta do registro local`. O valor `Notion pelo Chrome`, de versões anteriores, vale como `local`, porque o Chrome já é um dos caminhos do Passo 3.
+"Registro sem a fonte de dados": "local"
+# `Registro sem o Notion` é a chave de versões anteriores. Preenchida, vale como `Registro sem a fonte de dados`.
+"Registro sem o Notion": ""
 "Pasta do registro local": ""
 ```
 ## Instruções
@@ -88,7 +90,7 @@ Para cada pessoa que escreve na conversa, ou que ela cita como contato de uma or
 
 ### Passo 3
 
-Leia o modelo de saída `arvore-de-decisao-da-triagem`. No começo da varredura, leia o `Arquivo da árvore de decisão`, quando preenchido, ou a página que `Página da árvore de decisão` nomeia, no Notion do negócio, e siga a árvore dela. Sem os dois, siga o modelo e proponha no relatório criar o arquivo ou a página com ele; crie só com o sim da pessoa.
+Leia o modelo de saída `arvore-de-decisao-da-triagem`. No começo da varredura, leia o `Arquivo da árvore de decisão`, quando preenchido, ou a página que `Página da árvore de decisão` nomeia, na fonte de dados do negócio, e siga a árvore dela. Sem os dois, siga o modelo e proponha no relatório criar o arquivo ou a página com ele; crie só com o sim da pessoa.
 
 Para cada mensagem ou conversa, a primeira pergunta da árvore com resposta sim decide o destino: ponto de atenção no relatório, `procurar-pedido-de-revisao` para o pedido de revisão de pull request, o Passo 4 para o pedido de ação, prazo ou resposta do negócio, o Passo 5 para o problema numa edição, mesmo de outra marca, e para o comunicado ou convite de evento, e ignorar quando nenhuma pergunta serve.
 
@@ -98,7 +100,7 @@ Ignorado é agradecimento, bom dia, figurinha, divulgação de outra marca sem e
 
 O MCP conectado da fonte de dados que falta ou falha não encerra a triagem. Tente, nesta ordem, o MCP a conectar da fonte de dados, a linha de comando da fonte de dados, a API e, por último, o Claude in Chrome, procurando nas requisições de rede a API que a página chama, como o `AGENTS.md` do core manda. Cada caminho tem de apontar o workspace do negócio: outro workspace não vale. Diga o que cada caminho devolveu e qual funcionou.
 
-Só depois de três caminhos diferentes falharem, siga `Registro sem o Notion`. Sem o Notion, `procurar-oportunidade`, `procurar-tarefa` e `identificar-duplicata` não rodam: não diga que algo não está cadastrado nem o cadastre, diga que não conferiu. O que iria ao Notion fica em `Pasta do registro local`, um arquivo por varredura, e o arquivo conta como o registro do Passo 6.
+Só depois de três caminhos diferentes falharem, siga `Registro sem a fonte de dados`. Sem ela, `procurar-oportunidade`, `procurar-tarefa` e `identificar-duplicata` não rodam: não diga que algo não está cadastrado nem o cadastre, diga que não conferiu. O que iria à fonte de dados fica em `Pasta do registro local`, um arquivo por varredura, e o arquivo conta como o registro do Passo 6.
 
 ### Passo 4
 
@@ -156,7 +158,7 @@ Se você criar um rótulo que não está em `Etiquetas de status` nem em `Etique
 
 ### Rótulo antes do registro
 
-Se você rotular a conversa como tratada antes de gravar a tarefa ou o comentário, a lista diz que está no Notion e o Notion fica sem o registro.
+Se você rotular a conversa como tratada antes de gravar a tarefa ou o comentário, a lista diz que está na fonte de dados e ela fica sem o registro.
 
 1. Grave a tarefa ou o comentário.
 2. Confira o link.
@@ -178,13 +180,13 @@ Se você classificar um áudio pela prévia ou pela duração ou não o tentar, 
 2. Sem o arquivo ou sem a transcrição, liste quem mandou e a hora como ponto de atenção e peça o texto.
 3. Classifique só pelo texto.
 
-### Cadastro afirmado sem o Notion
+### Cadastro afirmado sem a fonte de dados
 
 Se você disser que a oportunidade não está cadastrada quando o MCP conectado da fonte de dados não respondeu, a pessoa descobre que a feira já estava lá.
 
 1. Tente o MCP a conectar, a linha de comando, a API e o Chrome com a rede interceptada, nesta ordem, no workspace do negócio.
 2. Só depois de três caminhos falharem, diga que não conferiu, e o que cada um devolveu.
-3. Grave o que iria ao Notion em `Pasta do registro local` e peça a conferência quando o Notion voltar.
+3. Grave o que iria à fonte de dados em `Pasta do registro local` e peça a conferência quando ela voltar.
 
 ### Pessoa da conversa fora da lista
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.5"
+  version: "0.5.6"
   related:
     - anexar-arquivo-no-notion
     - definir-obrigacao-financeira
@@ -71,7 +71,7 @@ Grave o nome curto, o valor original, o vencimento e, quando houver, a parcela n
 O arquivo do comprovante fica na propriedade de arquivos da despesa, e a despesa é a fonte dele. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
 Não deixe o comprovante só no chat nem num arquivo temporário.
 
-Todo comprovante fica no Notion antes de ir por e-mail ou mensagem: primeiro grave, depois envie.
+Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: primeiro grave, depois envie.
 
 A lista sem essa propriedade é limitação do banco: diga isso e recomende uma propriedade de arquivos.
 A propriedade só é criada com a autorização da pessoa, e ela passa a ser regra da lista.

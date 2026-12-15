@@ -1,9 +1,9 @@
 ---
 name: enviar-email
-description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo do Notion e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
+description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo da fonte de dados e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
 metadata:
   author: jimmyandrade
-  version: "0.8.3"
+  version: "0.8.4"
   related:
     - conversar-no-whatsapp
     - definir-pessoa
@@ -83,7 +83,7 @@ O e-mail que a pessoa só encaminhou não é resposta: o novo e-mail vai à orga
 
 ### Passo 4
 
-Anexo de pagamento vem do Notion.
+Anexo de pagamento vem da fonte de dados.
 Todo comprovante fica na despesa antes de ir por e-mail, como `lancar-despesa-pessoal` e `lancar-despesa-da-empresa` mandam.
 Sem o comprovante na despesa, grave-o lá primeiro e só depois anexe.
 
@@ -235,7 +235,7 @@ Criei o rascunho com o comprovante e rotulei a conversa na hora, com o estado de
 
 - A empresa é quem fala, e não uma pessoa: assine com o nome da empresa e fale em primeira pessoa do plural.
 - O domínio de um endereço não é confirmado: não ponha em cópia sem a verificação de origem.
-- O comprovante não existe no Notion e a pessoa só tem o arquivo: grave-o na despesa e anexe depois.
+- O comprovante não existe na fonte de dados e a pessoa só tem o arquivo: grave-o na despesa e anexe depois.
 - A ferramenta de envio não está liberada: entregue o rascunho pronto e diga o nome da ferramenta a liberar.
 
 ## Pegadinhas

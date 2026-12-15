@@ -23,7 +23,7 @@ Funcionalidade: Fazer o fechamento financeiro
       Então ela fecha cada ponto de contato desse intervalo
       Mas não pergunta o intervalo
 
-  Regra: O mesmo fechamento no Notion e na planilha
+  Regra: O mesmo fechamento na fonte de dados e na planilha
 
     Exemplo: Fechar um evento na planilha
       Dado que "Onde fica o fechamento" é "planilha"
@@ -32,14 +32,14 @@ Funcionalidade: Fazer o fechamento financeiro
       Então a skill atualiza a mesma planilha, sem criar arquivo novo
       E diz o total do fechamento, quanto pagar a cada pessoa e o que falta cobrar da casa
 
-    Exemplo: Fechar um evento no Notion
+    Exemplo: Fechar um evento na fonte de dados
       Dado que "Onde fica o fechamento" é "notion"
       Quando a pessoa pede o fechamento desse evento
       Então a skill grava as entradas e os custos ligados ao evento
       E entrega o mesmo resumo do fechamento na planilha
 
     Exemplo: O mesmo evento nos dois modos
-      Dado que um evento passado foi fechado no Notion e na planilha
+      Dado que um evento passado foi fechado na fonte de dados e na planilha
       Quando a pessoa compara os dois fechamentos
       Então os totais, os pagamentos e as cobranças são iguais
 

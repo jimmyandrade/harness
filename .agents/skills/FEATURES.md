@@ -2098,7 +2098,7 @@ How these skills relate is in `README.md`, in this folder.
   - Treats another year of an annual event as another record and does not pick one when the question omits the year
   - Answers with the event, the date, and the link, and writes the weekday beside each date
   - Includes the planning the notes already have, signals when the notes contradict the date, and does not narrate the search or name the skill
-  - When no record matches, says so and searches in the same reply, following the calendar sources Notion usually uses, with the named year or the current year and the country code of each source, without restricting the search to them, and does not treat the web date as a list record
+  - When no record matches, says so and searches in the same reply, following the calendar sources in the list, in order, with the named year or the current year and the country code of each source, without restricting the search to them, and does not treat the web date as a list record
   - Follows `Fontes de calendário`, where each source has its URL and the country code that site uses, and asks the code when a URL needs it and it is empty, the default
   - Does not create or alter the record
   - Leaves registering, reviewing, and altering the record to definir-data-significativa
@@ -2112,7 +2112,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Description**: Find one or more emails about a subject and say what each message says
 - **Properties**:
   - Lives at `.agents/skills/procurar-email/SKILL.md`
-  - Searches the mailbox connected to the workspace, not a Notion list
+  - Searches the mailbox connected to the workspace, not a list in the data source
   - Lists each matching message with subject, sender, and date
   - Does not treat a ticket-available message as approval of another registration
   - Does not reply, forward, or delete the message, and does not decide a registration or a task

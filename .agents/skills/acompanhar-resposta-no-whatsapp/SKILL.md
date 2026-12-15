@@ -3,7 +3,7 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - rascunhar-mensagem
     - acompanhar-retornos-pendentes
@@ -78,7 +78,7 @@ Antes de gravar, a rotina procura essa página no banco de pessoas, por `identif
 Com duas ou mais, desambigua pelo telefone, pelo perfil social e pela empresa, e pergunta à pessoa quando não decidir, sem gravar na página errada.
 A negociação do assunto recebe o resumo, e o texto do rascunho fica na página da pessoa. Sem página possível, a rotina avisa a pessoa em vez de deixar o rascunho num arquivo.
 
-Há um só comentário por mensagem. Quando a pessoa muda o texto, a rotina edita esse comentário no lugar, sem acrescentar outro, e a versão antiga não fica no Notion. Quando a mensagem sai, o comentário passa a ser o registro dela: o texto exatamente como foi enviado, com `Data da mensagem:`, o canal e quem falou. O rascunho recusado ou substituído por outra abordagem é apagado ou resolvido, e o desfecho não deixa texto que nunca saiu.
+Há um só comentário por mensagem. Quando a pessoa muda o texto, a rotina edita esse comentário no lugar, sem acrescentar outro, e a versão antiga não fica na fonte de dados. Quando a mensagem sai, o comentário passa a ser o registro dela: o texto exatamente como foi enviado, com `Data da mensagem:`, o canal e quem falou. O rascunho recusado ou substituído por outra abordagem é apagado ou resolvido, e o desfecho não deixa texto que nunca saiu.
 Uma resposta que fecha o assunto, como uma confirmação ou um ok, não é a última palavra: para fechar o loop, a última mensagem de toda conversa é nossa, com um agradecimento curto. Ao avisar a pessoa que a resposta chegou, a sessão propõe essa mensagem, como `conversar-no-whatsapp` manda para o texto e o sim, com a janela de contato conferida como `rascunhar-mensagem` manda, e a conversa só ganha a etiqueta de assunto concluído depois que ela sai.
 A mensagem de fechamento só agradece. Se citar dia, horário ou compromisso, usa o que a conversa e o cadastro confirmaram, com o dia conferido na conversa: nunca acrescenta uma data que ninguém confirmou.
 Uma mensagem que espera resposta e saiu sem a etiqueta, porque a pergunta do sim não citou o acompanhamento ou porque a etiqueta ficou para depois, não sai dos próximos passos da resposta até a conversa ser etiquetada ou a pessoa recusar. Ao perceber a falta, confira antes a lista de conversas: a resposta pode já ter chegado.

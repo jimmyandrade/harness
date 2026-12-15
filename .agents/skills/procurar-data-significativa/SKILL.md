@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.7.3"
   related:
     - definir-data-significativa
     - escrever-data
@@ -23,7 +23,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes de calendário":
   - "URL": "https://www.timeanddate.com/calendar/?year={year}&country={country}"
     "Código do país": ""
-"Uso das fontes de calendário": "as que o Notion costuma utilizar, na ordem da lista, sem se restringir a elas"
+"Uso das fontes de calendário": "as da lista, na ordem, sem se restringir a elas"
 ```
 ## Instruções
 

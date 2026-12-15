@@ -4,7 +4,7 @@ description: Classifica remetentes de spam por uma árvore de decisão, grava a 
 compatibility: Requer Python 3 para montar as listas.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.4.3"
   related:
     - definir-filtro-de-email
     - organizar-emails
@@ -156,7 +156,7 @@ Se você perguntar de novo o que a pessoa já decidiu, ela perde tempo e a decis
 
 ### Valor gravado como link
 
-Se você gravar o domínio ou o endereço como está, o Notion e outras ferramentas o transformam em link, e um clique abre o site de quem escreve.
+Se você gravar o domínio ou o endereço como está, a fonte de dados e outras ferramentas o transformam em link, e um clique abre o site de quem escreve.
 
 1. Grave com `[.]` no lugar do ponto e `[@]` no lugar do arroba.
 2. Desfaça a troca só ao montar as listas, e escreva-as em formato de código.
