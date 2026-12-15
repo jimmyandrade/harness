@@ -4,7 +4,7 @@ description: Anexa um arquivo local a uma página do Notion com a linha de coman
 compatibility: Precisa de terminal e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - anexar-arquivo
     - evoluir-habilidade
@@ -28,6 +28,8 @@ A habilidade que cadastra a página chama esta quando o arquivo está no computa
 O sim, o formato e a conferência do que o arquivo mostra seguem `anexar-arquivo`. Esta habilidade cuida só do envio ao Notion.
 Se a sessão é a IA do próprio Notion, ela sobe o arquivo pela ferramenta que tem. Toda outra IA, como as de código, é quem precisa subir o arquivo, com o `ntn`.
 O anexo só fica pendente depois de tentar o `ntn`. Com o `ntn` ausente, diga isso e peça a instalação: não instale sem o sim da pessoa.
+
+O arquivo que a sessão viu num canal e ainda não está no computador, como a foto de um cupom numa conversa de WhatsApp, é baixado na mesma execução pelo meio que alcança o canal, como a sessão que opera o WhatsApp, e depois anexado. Ter lido a foto não basta. O anexo só fica pendente com o erro exato do download ou do envio, ou enquanto espera o sim que o download exige.
 
 ### Passo 2
 
@@ -61,6 +63,14 @@ Se você rodar o `ntn api` sem fechar a entrada padrão, ele espera o que nunca 
 
 1. Rode o `ntn api` com a entrada padrão em `/dev/null`.
 2. Se travou, interrompa e rode de novo assim.
+
+### Comprovante lido num canal e não baixado
+
+Se você ler a foto numa conversa e deixar o anexo como pendência, a despesa fica sem comprovante.
+
+1. Baixe o arquivo pelo meio que alcança o canal.
+2. Anexe-o na mesma execução.
+3. Só deixe pendente com o erro exato ou à espera do sim do download.
 
 ### Anexo deixado pendente sem tentar
 

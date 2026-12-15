@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -175,6 +175,8 @@ A falta da relação não autoriza copiar a placa para texto livre nem declarar 
 
 Quem recebeu e de qual conta saiu o dinheiro segue `identificar-pagamento`: ele vincula a empresa recebedora e a conta de origem à mesma despesa, sem bloquear o lançamento quando a conta ainda não foi identificada.
 
+Recebedora sem cadastro e bem durável comprado se cadastram já, por `definir-empresa` e `definir-ativo-imobilizado`, ligados à despesa, sem virar pendência.
+
 A conta que pagou sai da origem do comprovante desta transação, conferida no cadastro de contas: um CPF na origem é conta de pessoa física, e o CNPJ no nome é conta da empresa. Não copie a conta de outra despesa da mesma recebedora, porque a origem muda de um pagamento para o outro.
 
 O dinheiro de pessoa ligada que paga direto à recebedora, sem passar pela conta da empresa, deixa a despesa com a pessoa como quem pagou e a conta pessoal dela como conta que pagou. A contrapartida entre a pessoa e a empresa segue `registrar-aporte-ou-retirada`.
@@ -255,7 +257,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### rastreie o lançamento dessa máquina
 
-O lançamento que originou a compra é este. A página da máquina fica em `definir-ativo-imobilizado`. Não criei o ativo aqui.
+O lançamento que originou a compra é este. Cadastrei a máquina por `definir-ativo-imobilizado` e a liguei ao lançamento.
 
 ### uma nota de tecido e o print da mesma compra no cartão; o gasto da empresa foi confirmado e ainda não está lançado.
 
@@ -267,7 +269,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 ## Casos-limite
 
-- O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`. Não crie o ativo aqui.
+- O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`, na mesma execução.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
 - Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
 - Venda ou frase mista: `definir-lancamento-financeiro`. Não grave a venda aqui.
@@ -275,7 +277,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 ## Pegadinhas
 
-- Rastrear o lançamento parece criar o ativo. O lançamento fica aqui. A página do bem fica em `definir-ativo-imobilizado`.
+- Rastrear o lançamento parece criar o ativo. O lançamento fica aqui. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
 - Venda recebida na hora parece este gasto. A frase mista começa em `definir-lancamento-financeiro`.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - Perguntar o produto parece o próximo passo depois do print de um Pix. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
