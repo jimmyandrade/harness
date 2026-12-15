@@ -3,7 +3,7 @@ name: capturar-tela-de-passo-a-passo
 description: Captura o print de cada passo de uma tela, com o estado do passo à vista, o carregamento terminado e os dados pessoais cobertos, e entrega as imagens. Usada quando um artigo ou guia precisa de print, mesmo sem dizer print. NÃO serve para a prova visual de um pull request, nem para subir a imagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
@@ -43,6 +43,11 @@ Numa tela de login ou num fluxo que avança, o estado de cada passo não volta: 
 Um passo que sai da ferramenta, como abrir o e-mail com o código ou o link, também é passo do fluxo: capture a caixa e a mensagem aberta, com o e-mail, o nome e o código cobertos, sem clicar no link pela pessoa.
 Quando a pessoa precisa fazer um passo à mão, como entrar numa tela com a própria senha, a mesma mensagem traz o passo a passo completo: o atalho ou o clique até a tela (inclusive como abrir uma janela anônima), o endereço por extenso, o que digitar em cada campo, o que deve aparecer e o que me mandar de volta.
 Antes de pedir, deixe a tela pronta: saia da conta, abra a tela de entrada e deixe os campos à vista, e a pessoa só digita a senha.
+
+Um passo que grava um segredo, como colar uma chave de API numa variável de ambiente, é da pessoa: o agente não lê nem escreve o valor, nem pela linha de comando, pela API ou por um MCP.
+Abra a tela exata desse passo no navegador do app, onde a captura alcança, em vez de mandar só o link.
+Capture a tela antes de a pessoa colar e depois de salvar, nunca com o valor à mostra.
+O que não toca o segredo, como conferir a data da variável, publicar e testar, segue pela linha de comando, pela API ou por um MCP.
 Registre o que a captura mostrou nos artigos que ele toca, na mesma sessão, sem esperar outro pedido, e diga à pessoa o que apareceu, inclusive um aviso que ninguém esperava.
 
 ### Passo 3
@@ -97,6 +102,7 @@ Esperei a foto de capa carregar em cada tema, olhei cada captura antes de guarda
 ## Pegadinhas
 
 - Uma mensagem como "cliquei no botão" parece só um aviso de andamento. Ela é o momento de capturar: o próximo passo apaga a tela.
+- Mandar o link da tela do segredo parece bastar. Fora do navegador do app, o passo fica sem print, e o artigo de quem repetir a troca sai incompleto.
 - O print da tela inicial parece bastar. O passo mostra o estado em que a pessoa clica: o menu aberto, o submenu, a janela de busca.
 - Esperar os prints da pessoa, ou perguntar se pode capturar, parece o caminho seguro. Quem escreve o artigo captura os prints que faltam, sem perguntar.
 - A tela de login num navegador parece encerrar a tentativa. Outro navegador da sessão pode já ter o login da pessoa.
