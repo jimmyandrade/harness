@@ -3,9 +3,10 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - definir-empresa
     - definir-negociacao
     - definir-pessoa
@@ -39,7 +40,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 flowchart LR
   Q{O pedido é?} -->|deixar o contato e a conversa em dia| M[Esta habilidade]
   Q -->|abrir a aba, ler ou enviar| U[usar-whatsapp-web]
-  Q -->|achar a conversa ou mandar texto| C[conversar-no-whatsapp]
+  Q -->|achar ou ler a conversa| C[ler-conversa-no-whatsapp]
+  Q -->|mandar texto| T[enviar-mensagem-no-whatsapp]
 ```
 
 Só a sessão dona do WhatsApp Web mexe no contato, porque só ela tem a aba. O acesso, a aba e a sessão dona seguem `usar-whatsapp-web`.

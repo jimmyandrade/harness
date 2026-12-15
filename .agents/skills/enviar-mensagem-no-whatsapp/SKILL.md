@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.12.2"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -12,7 +12,7 @@ metadata:
     - conferir-mensagem-contra-a-conversa
     - acompanhar-resposta-no-whatsapp
     - anexar-arquivo-no-whatsapp
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-janela-de-contato
     - corrigir-mensagem-enviada
     - definir-negociacao
@@ -50,7 +50,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A leitura da conversa é de `conversar-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, ou com áudio sem transcrição, volte a ela. O texto é de `redigir-mensagem-para-uma-pessoa`: receba-o escrito e validado no vocabulário.
+A leitura da conversa é de `ler-conversa-no-whatsapp`. Receba dela a conversa de destino, quem mandou a última mensagem e o que o contato respondeu. Sem a leitura, ou com áudio sem transcrição, volte a ela. O texto é de `redigir-mensagem-para-uma-pessoa`: receba-o escrito e validado no vocabulário.
 
 O destino da mensagem é quem mandou a mensagem respondida, na conversa que a pessoa indicou. Diga "para X, na conversa Y" antes do texto.
 
@@ -181,7 +181,7 @@ Contei 800 caracteres, acima do limite de 600. Avisei antes do sim que vai em du
 ## Casos-limite
 
 - Uma frase ou um item numerado sozinho passa do limite: não corte no meio. Proponha encurtar o texto.
-- A leitura da conversa não foi feita: volte a `conversar-no-whatsapp` antes de mostrar o texto.
+- A leitura da conversa não foi feita: volte a `ler-conversa-no-whatsapp` antes de mostrar o texto.
 - O texto não foi escrito: siga `redigir-mensagem-para-uma-pessoa` antes de mostrar.
 
 ## Pegadinhas

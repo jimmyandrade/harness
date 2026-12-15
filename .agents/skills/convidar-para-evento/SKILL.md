@@ -3,11 +3,11 @@ name: convidar-para-evento
 description: Convida uma pessoa ou um grupo para uma reunião, um show, uma feira ou um lançamento, lendo o evento da agenda e mandando o convite pelos canais que alcançam a pessoa, só com o sim da pessoa. Usada quando alguém deve ser convidado ou confirmou uma call. Não serve para criar o evento, cadastrar o convidado nem ler a conversa.
 metadata:
   author: jimmyandrade
-  version: "0.4.6"
+  version: "0.4.7"
   related:
     - enviar-mensagem-no-whatsapp
     - acompanhar-resposta-no-whatsapp
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-agenda
     - definir-convidado
     - definir-pessoa

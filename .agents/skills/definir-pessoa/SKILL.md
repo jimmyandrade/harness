@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.30.1"
+  version: "0.30.2"
   related:
     - definir-empresa
     - definir-grafia
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - usar-whatsapp-web
     - definir-perfil-social
     - identificar-duplicata
@@ -132,7 +133,7 @@ Quando uma pessoa ou uma empresa indica esta pessoa, ou esta pessoa indica outra
 
 A empresa que o cadastro cita e que `identificar-duplicata` não acha na lista de empresas é cadastrada por `definir-empresa` na mesma rodada, sem perguntar. O papel que alguém tem na empresa, a pessoa entre as responsáveis e a leitura de volta seguem essa habilidade, e o papel entra também no campo de papel da pessoa, ou nas observações quando a lista não tem o campo.
 
-O que nenhuma fonte responde fica pendente, e a resposta diz qual propriedade e por quê. Quando algo precisa ir à pessoa, use o canal que já existe: sem e-mail e com WhatsApp, mande pelo WhatsApp, por `conversar-no-whatsapp`. Só sem nenhum canal, peça o contato.
+O que nenhuma fonte responde fica pendente, e a resposta diz qual propriedade e por quê. Quando algo precisa ir à pessoa, use o canal que já existe: sem e-mail e com WhatsApp, mande pelo WhatsApp, por `enviar-mensagem-no-whatsapp`. Só sem nenhum canal, peça o contato.
 
 A transcrição errada do nome, o apelido e a grafia inferida seguem `definir-grafia`. O nome completo fica com o canônico, e a transcrição não vira o nome. Ao atualizar um registro, mude o campo pontualmente: nunca regrave o registro inteiro descartando campos já confirmados ou o conteúdo de `extensions`. Todo texto que nomeia a pessoa usa como ela é chamada, e não o primeiro nome do nome completo quando os dois divergem.
 

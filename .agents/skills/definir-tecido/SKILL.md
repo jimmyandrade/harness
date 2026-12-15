@@ -5,11 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.2"
+  version: "0.9.3"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-composicao-textil
     - definir-estampa
     - definir-tarefa
@@ -52,7 +52,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Peça a ficha técnica ou a etiqueta e o fornecedor. Quando o fornecedor a mandou numa conversa, ela já está lá: a conversa lida por `conversar-no-whatsapp` traz o PDF, e você o abre sem esperar pedido. Sem a ficha à mão, procure antes de pedir ao fornecedor: a cotação e a despesa da compra, a nota fiscal, as páginas dos produtos que usam o tecido, as fotos do tecido, as conversas com o fornecedor, inclusive os documentos delas, e o e-mail.
+Peça a ficha técnica ou a etiqueta e o fornecedor. Quando o fornecedor a mandou numa conversa, ela já está lá: a conversa lida por `ler-conversa-no-whatsapp` traz o PDF, e você o abre sem esperar pedido. Sem a ficha à mão, procure antes de pedir ao fornecedor: a cotação e a despesa da compra, a nota fiscal, as páginas dos produtos que usam o tecido, as fotos do tecido, as conversas com o fornecedor, inclusive os documentos delas, e o e-mail.
 
 Mostre o que achou, com o link de cada fonte, e redija o pedido ao fornecedor só com o que faltar.
 

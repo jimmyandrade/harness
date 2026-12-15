@@ -3,10 +3,10 @@ name: validar-layout-de-feira
 description: Confere um layout ou mapa de feira contra a planta, as regras da organização e as baias já usadas. Usada ao revisar um layout projetado, receber o mapa ou escolher e trocar de baia. NÃO serve para projetar o layout, reservar a baia nem registrar a negociação.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - anexar-arquivo-no-notion
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-ativo-imobilizado
     - definir-negociacao
     - evoluir-habilidade
@@ -31,9 +31,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Ache a planta ou o mapa, legível e com a metragem, antes de pedir à pessoa. Procure, nesta ordem, na propriedade de mapa do ponto de contato da edição, que vem do mapeamento de dados do projeto, e na conversa com a organização, por `conversar-no-whatsapp` e `ler-anexo-da-conversa`, e no e-mail. Peça só quando nenhuma fonte tem o mapa, dizendo onde procurou. A validação não se faz pela memória do mapa.
+Ache a planta ou o mapa, legível e com a metragem, antes de pedir à pessoa. Procure, nesta ordem, na propriedade de mapa do ponto de contato da edição, que vem do mapeamento de dados do projeto, e na conversa com a organização, por `ler-conversa-no-whatsapp` e `ler-anexo-da-conversa`, e no e-mail. Peça só quando nenhuma fonte tem o mapa, dizendo onde procurou. A validação não se faz pela memória do mapa.
 
-A mídia que o WhatsApp Web não carrega, como a imagem antiga já expirada no servidor, e a conversa que só existe em outro número, como o celular pessoal de alguém da equipe, não se pedem imagem por imagem. Peça a exportação da conversa inteira, com mídia, feita no celular que a tem. Dela saem os mapas de cada edição, e a conversa inteira vai para a linha do tempo da organização e dos pontos de contato, como `conversar-no-whatsapp` manda.
+A mídia que o WhatsApp Web não carrega, como a imagem antiga já expirada no servidor, e a conversa que só existe em outro número, como o celular pessoal de alguém da equipe, não se pedem imagem por imagem. Peça a exportação da conversa inteira, com mídia, feita no celular que a tem. Dela saem os mapas de cada edição, e a conversa inteira vai para a linha do tempo da organização e dos pontos de contato, como `ler-conversa-no-whatsapp` manda.
 
 O mapa achado fora da fonte de dados vai para a propriedade de mapa do ponto de contato daquela edição, por `anexar-arquivo-no-notion`, com a data em que a organização o mandou. Confira também as edições anteriores do mesmo grupo de oportunidades: a que não tem mapa recebe o da conversa daquela época, e a que não tem em fonte nenhuma entra como lacuna na resposta. O histórico de mapas é o que permite comparar baias entre edições.
 

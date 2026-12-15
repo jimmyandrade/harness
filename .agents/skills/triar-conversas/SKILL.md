@@ -4,12 +4,13 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.14.2"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - criar-oportunidade
     - definir-grupo-de-oportunidades
     - definir-pessoa
@@ -40,7 +41,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 "Modo de aprendizado": "perguntar"
-# `Fontes` lista os canais em ordem de leitura. `WhatsApp` lê pelo canal de `conversar-no-whatsapp`. `Slack` lê pelo MCP conectado do Slack da sessão. Canal fora da lista não é lido nem citado no relatório.
+# `Fontes` lista os canais em ordem de leitura. `WhatsApp` lê pelo canal de `ler-conversa-no-whatsapp`. `Slack` lê pelo MCP conectado do Slack da sessão. Canal fora da lista não é lido nem citado no relatório.
 "Fontes":
   - "WhatsApp"
   - "Slack"
@@ -72,7 +73,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Leia cada canal de `Fontes`. O WhatsApp segue `conversar-no-whatsapp`: o canal e as mensagens não lidas. A aba e o aviso de outra janela seguem `usar-whatsapp-web`. O Slack é lido pelo MCP conectado do Slack: canais, grupos e mensagens diretas. Canal de `Fontes` sem MCP conectado fica de fora, e o relatório diz isso. E-mail não entra aqui: a caixa fica com `organizar-emails`.
+Leia cada canal de `Fontes`. O WhatsApp segue `ler-conversa-no-whatsapp`: o canal e as mensagens não lidas. A aba e o aviso de outra janela seguem `usar-whatsapp-web`. O Slack é lido pelo MCP conectado do Slack: canais, grupos e mensagens diretas. Canal de `Fontes` sem MCP conectado fica de fora, e o relatório diz isso. E-mail não entra aqui: a caixa fica com `organizar-emails`.
 
 Varra toda conversa com mensagem nova, de grupo, canal ou individual. Uma conversa silenciada ou arquivada entra só quando a pessoa a nomeia. O mesmo vale para o grupo do WhatsApp sem `Etiqueta dos grupos em triagem`, quando ela está preenchida.
 
@@ -262,7 +263,7 @@ Mostrei as duas ações, dizendo que a reação todo o grupo vê e que o favorit
 - O comunicado traz o nome e a data e quem o encaminha não organiza o evento: cadastre a oportunidade e não grave quem encaminhou como organizador.
 - A intercorrência é de outra marca, como outra expositora: registre também. Ela mostra como o organizador trata quem expõe.
 - A mensagem não cai em nenhuma pergunta da árvore: ignore com registro, nunca descarte. O assunto existente recebe o comentário. Sem assunto, o registro vai no relatório.
-- A pessoa pede para responder: no WhatsApp, siga `conversar-no-whatsapp`. No Slack, siga `enviar-mensagem-no-slack`.
+- A pessoa pede para responder: no WhatsApp, siga `enviar-mensagem-no-whatsapp`. No Slack, siga `enviar-mensagem-no-slack`.
 
 ## Pegadinhas
 

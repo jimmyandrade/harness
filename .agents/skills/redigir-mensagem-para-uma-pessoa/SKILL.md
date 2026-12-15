@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -13,7 +13,7 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - dividir-mensagem
     - comparar-mensagem-enviada
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-negociacao
     - definir-pessoa
     - definir-tarefa
@@ -54,7 +54,7 @@ Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <
 
 ### Passo 2
 
-Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alguém do time mandou à mão, leia a conversa, com `conversar-no-whatsapp`, `definir-negociacao` ou o canal dela. Continue de onde ela parou, no mesmo fluxo, sem se apresentar de novo nem recomeçar o assunto.
+Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alguém do time mandou à mão, leia a conversa, com `ler-conversa-no-whatsapp`, `definir-negociacao` ou o canal dela. Continue de onde ela parou, no mesmo fluxo, sem se apresentar de novo nem recomeçar o assunto.
 
 Quando a conversa só tem uma mensagem nossa, sem resposta, ou o número não é confirmado como o da pessoa, a abertura confirma o número antes de qualquer pedido: diga o nome, lembre quando vocês se falaram e pergunte se esse ainda é o telefone dela, com o nome completo. O pedido vem depois, na mesma mensagem, chamando-a pelo primeiro nome. Quem receber o texto sem ser ela entende a pergunta e não vê o assunto como se fosse dele.
 

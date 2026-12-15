@@ -3,14 +3,14 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.34.1"
+  version: "0.34.2"
   aliases:
     - responder-pedido-da-hospedagem
   related:
     - acompanhar-veiculo
     - anexar-arquivo
     - cotar-hospedagem
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-pessoa
     - definir-politica
     - acompanhar-retornos-pendentes
@@ -52,7 +52,7 @@ Procure o pedido antes de perguntar: na conversa da plataforma, no e-mail da res
 
 Para ler a conversa, siga a ordem de `definir-viagem`, com o navegador por último, na aba em que a pessoa já entrou. Não entre na plataforma por ela.
 
-Hotel responde por e-mail ou WhatsApp, com `procurar-email` ou `conversar-no-whatsapp`. Anfitrião responde na conversa da reserva.
+Hotel responde por e-mail ou WhatsApp, com `procurar-email` ou `ler-conversa-no-whatsapp`. Anfitrião responde na conversa da reserva.
 
 ### Passo 2
 

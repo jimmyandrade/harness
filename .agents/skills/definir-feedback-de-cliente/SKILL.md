@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   aliases:
     - feedback
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - definir-cliente-da-loja
     - definir-composicao-textil
     - definir-perfil-social
@@ -76,7 +77,7 @@ O canal que a pessoa disse não querer fica registrado em comentário datado na 
 
 ### Passo 7
 
-Antes de redigir, procure a resposta pronta que atende à mensagem, por `procurar-resposta-pronta`. Sem ela, a resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
+Antes de redigir, procure a resposta pronta que atende à mensagem, por `procurar-resposta-pronta`. Sem ela, a resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e o envio no WhatsApp segue `enviar-mensagem-no-whatsapp`.
 O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempre por um canal que ela aceita: o canal que ela recusou não recebe a resposta sugerida nem a tarefa. Etiqueta de estado ou de contexto segue `rotular-item`.
 
 ### Passo 8

@@ -4,9 +4,9 @@ description: Leva até a tela final o pedido de compra que a pessoa mandou fazer
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-ativo-imobilizado
     - completar-despesa-de-compra
     - definir-negociacao
@@ -37,7 +37,7 @@ Confirme que a pessoa pediu a compra deste item. Recomendação, aprovação de 
 
 Abra a página do anúncio e confira que o item, o vendedor, a variação, a voltagem e o preço são os que a pessoa escolheu. Diferença de preço ou de variação volta à pessoa antes de seguir.
 
-Quando a compra é um link de pagamento que a fornecedora mandou pela conversa, a página é uma fatura: confira quem recebe, o documento e o total, e o parcelamento que a conversa combinou. A fatura quase nunca lista os itens, e quem mandou o link nem sempre conhece o pedido. Procure a lista de itens, as quantidades e a finalidade nas conversas com todas as pessoas da fornecedora e nos registros do projeto, com `conversar-no-whatsapp` e `definir-negociacao`. O que ainda faltar vai à pessoa antes de registrar a despesa. Não deduza item, metragem nem finalidade pelo total.
+Quando a compra é um link de pagamento que a fornecedora mandou pela conversa, a página é uma fatura: confira quem recebe, o documento e o total, e o parcelamento que a conversa combinou. A fatura quase nunca lista os itens, e quem mandou o link nem sempre conhece o pedido. Procure a lista de itens, as quantidades e a finalidade nas conversas com todas as pessoas da fornecedora e nos registros do projeto, com `ler-conversa-no-whatsapp` e `definir-negociacao`. O que ainda faltar vai à pessoa antes de registrar a despesa. Não deduza item, metragem nem finalidade pelo total.
 
 ### Passo 2
 

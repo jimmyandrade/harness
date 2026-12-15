@@ -3,12 +3,12 @@ name: anexar-arquivo-no-whatsapp
 description: Anexa e envia o arquivo original já aprovado pelo WhatsApp Web, nunca um print, imagem como foto e não figurinha, ou documento, numa conversa, grupo ou canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, convite com imagem, postagem ou documento, e depois de um pagamento que ela mandou fazer. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.10.2"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
     - anexar-arquivo
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
     - realizar-compra
     - evoluir-habilidade
@@ -32,7 +32,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```mermaid
 flowchart LR
   Q{O pedido é?} -->|enviar uma imagem ou um documento aprovado| E[Esta habilidade]
-  Q -->|achar a conversa, ler ou mandar texto| C[conversar-no-whatsapp]
+  Q -->|achar ou ler a conversa| C[ler-conversa-no-whatsapp]
+  Q -->|mandar texto| T[enviar-mensagem-no-whatsapp]
   Q -->|escrever o texto da marca| R[redigir-com-tom-de-voz]
 ```
 

@@ -354,7 +354,7 @@ How these skills relate is in `README.md`, in this folder.
   - Applies `Canal padrão` and `Localidade-alvo` when the request has none, and says the values it assumed
   - Takes the options for a city from the list of localities, with "other city" as a valid option
   - Does not repeat a recent question without spacing or variation
-  - Delegates the final wording to `redigir-com-tom-de-voz` and the sending to `conversar-no-whatsapp`, only with the person's yes
+  - Delegates the final wording to `redigir-com-tom-de-voz` and the sending to `enviar-mensagem-no-whatsapp`, only with the person's yes
   - Registers only on request, and keeps the text of a published poll as it was published
   - Does not write the final copy, publish, register the idea or the post, or define the campaign
 - **Test Criteria**:

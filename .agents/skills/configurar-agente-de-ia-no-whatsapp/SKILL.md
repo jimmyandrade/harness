@@ -4,10 +4,10 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.9"
+  version: "0.1.10"
   related:
     - consultar-vocabulario
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-artigo-da-base-de-conhecimento
     - definir-politica
     - evoluir-habilidade
@@ -95,7 +95,7 @@ O idioma da IA segue o número, e um número de outro país faz a IA responder n
 
 A documentação oficial da Meta não traz um log nem um histórico das respostas da IA. A trilha de auditoria é desta empresa e se faz assim.
 
-1. Cada resposta da IA entra no registro com a data, a conversa, o que o cliente perguntou, o que a IA respondeu e a configuração vigente. A fonte é o tráfego de mensagens da integração ou a leitura da conversa, por `conversar-no-whatsapp`.
+1. Cada resposta da IA entra no registro com a data, a conversa, o que o cliente perguntou, o que a IA respondeu e a configuração vigente. A fonte é o tráfego de mensagens da integração ou a leitura da conversa, por `ler-conversa-no-whatsapp`.
 2. A varredura de conversas marca como respondida pela IA a conversa em que ela falou, por `triar-conversas`.
 3. Nada se apaga do registro, e a correção entra como um comentário novo.
 
