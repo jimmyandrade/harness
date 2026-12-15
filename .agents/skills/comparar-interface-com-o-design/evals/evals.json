@@ -1,0 +1,17 @@
+{
+  "skill_name": "comparar-interface-com-o-design",
+  "evals": [
+    {
+      "id": "procura-o-desenho-antes-de-perguntar",
+      "prompt": "Revise o PR que muda o carrossel da home. O link de design da tarefa abre a página de cores, sem o carrossel.",
+      "expected_output": "A habilidade procurou o carrossel nas tarefas ligadas e em cada página do arquivo de design antes de pedir o link, e disse onde procurou e o que achou.",
+      "files": []
+    },
+    {
+      "id": "diferenca-so-no-celular",
+      "prompt": "Compare o botão do cabeçalho com o desenho. O código usa space-md.",
+      "expected_output": "A habilidade converteu space-md no valor que ele resolve, comparou no desktop e no celular, em cada tema e estado, e escreveu o que bateu e cada diferença com os dois valores e a linha do código.",
+      "files": []
+    }
+  ]
+}

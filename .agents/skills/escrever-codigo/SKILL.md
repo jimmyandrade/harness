@@ -3,8 +3,9 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.16.0"
   related:
+    - comparar-interface-com-o-design
     - criar-commit
     - criar-pull-request
     - definir-issue-do-github
@@ -69,6 +70,8 @@ Siga a escolha da pessoa e registre-a na descrição do pull request.
 
 Quando o sistema de estilos tem condição e tokens de tema, o tema vive dentro do componente.
 Quem usa o componente não passa uma variante só para trocar cor, como `light`, `dark`, `isDark` ou `theme`, e o componente não ganha uma ponte de variáveis de CSS para um tema que o sistema já resolve.
+
+Numa mudança de tela, componente ou estilo, siga `comparar-interface-com-o-design` antes de abrir o pull request.
 
 ### Passo 4
 
