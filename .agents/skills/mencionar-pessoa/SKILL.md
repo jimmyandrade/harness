@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -44,6 +44,7 @@ flowchart LR
 - Numa resposta a uma mensagem do grupo, quem é citado pelo nome também é mencionado, inclusive quem escreveu a mensagem respondida.
 - No Confluence, a menção é `<span data-type="mention" data-user-id="ID">@Nome</span>`, com o ID da conta no Jira.
 - No Confluence, o corpo da página vai em HTML ao criar e ao atualizar, porque o markdown não gera menção.
+- No grupo de WhatsApp, a menção sai no campo de mensagem: digite `@` e o nome como a pessoa aparece no grupo, espere a lista e escolha a pessoa certa. Confira no print que o nome ficou destacado como menção, e não como texto, antes do sim. O nome digitado sem `@` não a notifica.
 - O login do GitHub vem do registro da pessoa ou do autor de pull requests recentes.
 - Sem o ID no registro, procure pelo e-mail na plataforma e use só um resultado único.
 - Grave o ID que achou no registro.
@@ -107,6 +108,7 @@ Li no registro que os pronomes do Pedro são ele/dele/o e escrevi "Envio ao Pedr
 
 - O markdown não gera menção no Confluence: o texto sai com o nome puro e ninguém é notificado. Use HTML.
 - Uma menção parece só um jeito de escrever o nome. Ela notifica a pessoa.
+- Num grupo de WhatsApp, o primeiro nome parece chamar a pessoa. Sem o `@` e a escolha na lista, ela não é notificada e a pergunta se perde entre as mensagens do grupo.
 - Um nome ou um apelido parece dizer o pronome da pessoa. Só o registro diz.
 - O artigo da frase anterior parece servir à seguinte. Cada vez que o nome aparece, confira o artigo no registro.
 
