@@ -777,7 +777,7 @@ How these skills relate is in `README.md`, in this folder.
   - Stores the SKU without a hyphen
   - Leaves state, maintenance, repair, loan, partnership, write-off, disposal, sale, loss, exchange, and depreciation of an existing asset to registrar-ciclo-do-ativo
   - Reads "do we have this asset today" as whether that fixed-asset record exists now, leaves that search to identificar-duplicata, and asks when the sentence does not separate the day from the asset
-  - Searches similar assets in Notion through identificar-duplicata before creating or updating one, using the name, category, kind, brand, model, SKU, open and closed dimensions, supplier, purchase date, price, photo, product link, and financial entry when they exist
+  - Searches similar assets in the data source through identificar-duplicata before creating or updating one, using the name, category, kind, brand, model, SKU, open and closed dimensions, supplier, purchase date, price, photo, product link, and financial entry when they exist
   - Shows what matches and what differs on a compatible asset, asks before merging, updating, linking, or creating, and does not create a duplicate from a slightly different title or description
   - Reads a receipt, invoice, item photo, product link, or context when it brings useful data, fills the matching structured property, keeps the financial receipt on the expense entry, and uses the page body for context, a decision, a pending item, or a note without a property
   - Leaves that search to identificar-duplicata and merging the same asset to mesclar-registro
@@ -891,7 +891,7 @@ How these skills relate is in `README.md`, in this folder.
   - When similar names are confirmed as different editions, years, cities, or contexts, creates the record with a name that includes the year, edition, city, or country that separates them
   - Puts the year at the end of an annual event title, renames a record that lacks the year, and keeps different years as different records
   - Reads the date-with-weekday format, the annual-title pattern, and the calendar sources from the project instructions. Each source in `Fontes de calendário` has its URL and the country code that site uses, and the skill asks the code when a URL needs it and it is empty, the default
-  - When a holiday or commemorative date has no source in the material, follows the calendar sources Notion usually uses, with that year and the country code of each source, without restricting the source to them, and reads a missing date from the page consulted
+  - When a holiday or commemorative date has no source in the material, follows the calendar sources in the list, in order, with that year and the country code of each source, without restricting the source to them, and reads a missing date from the page consulted
   - Writes the weekday beside each date in replies, summaries, tables, and descriptions, after checking it against the event date, time, and time zone, and keeps the structured field valid
   - Leaves a question about when the date falls, or whether it is already listed, to procurar-data-significativa
   - Leaves the day or week lookup and the calendar event to other skills
@@ -1378,7 +1378,7 @@ How these skills relate is in `README.md`, in this folder.
   - Writes a caption that complements the video, fits the caption limit of the format, and ends with one main call to action tied to the goal, naming the action and where to do it, on the same path as the call to action of the video and with a destination that exists when the post goes out
   - Puts hashtags in their own property, at the ideal count of the format without passing its maximum, or up to 5 when the format has none, each tying the topic to the niche of the profile
   - Counts the Reels in the 7-day window that starts on the posting date against the minimum and maximum goals of the format, shows the other formats in that window, and suggests another date without blocking
-  - Compares the Reel with the posts of the 7 days before and after, so the same topic, axis, or narrative does not repeat in a row, and states the goal it serves from `Referências da estratégia de conteúdo`, a Notion page or other references with the original content strategy, or from the person, asking before writing when there is none
+  - Compares the Reel with the posts of the 7 days before and after, so the same topic, axis, or narrative does not repeat in a row, and states the goal it serves from `Referências da estratégia de conteúdo`, a page in the data source or other references with the original content strategy, or from the person, asking before writing when there is none
   - Writes the caption only to the AI caption, keeps the human caption, keeps the notice that opens the page body, and writes the script below it
   - Answers in the output template `.agents/assets/templates/reel-do-instagram.md`, one heading per page property plus the body, with the human caption left empty
   - Links exactly one author profile, the one that publishes, and records a collab in the editorial notes instead

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.6"
+  version: "0.14.7"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -84,7 +84,7 @@ Não deduza o canal da mensagem. Se a pessoa não o disse e a evidência não de
 
 Com o canal WhatsApp confirmado, veja se o número foi dado. Sem ele, leia-o no WhatsApp Web, por `usar-whatsapp-web`, e só pergunte se nada o traz. Sem o número, escreva "número de WhatsApp pendente de confirmação" no comentário, sem preencher o telefone com dado incerto nem reaproveitar outro número.
 
-Quando a pessoa entrega o histórico de uma conversa, como exportação, zip, print ou texto colado, ela pede também, sem dizer, que tudo o que faz sentido nele fique no Notion, na mesma rodada e sem perguntar. Leia o histórico todo, leia antes os comentários que já existem e grave um comentário datado por data ou bloco de mensagens, com a pendência de cada bloco. Ele entra na página da pessoa e, quando aplicável, na da empresa, da oportunidade ou do grupo.
+Quando a pessoa entrega o histórico de uma conversa, como exportação, zip, print ou texto colado, ela pede também, sem dizer, que tudo o que faz sentido nele fique na fonte de dados, na mesma rodada e sem perguntar. Leia o histórico todo, leia antes os comentários que já existem e grave um comentário datado por data ou bloco de mensagens, com a pendência de cada bloco. Ele entra na página da pessoa e, quando aplicável, na da empresa, da oportunidade ou do grupo.
 
 Chave Pix, documento e outro dado sensível ficam de fora. O perfil do tom segue `perfilar-tom-de-voz`, também na mesma rodada. A resposta diz o que persistiu, com os links, e o que ficou de fora, com o motivo.
 
@@ -184,7 +184,7 @@ Se você só relatar a recusa, a empresa volta à lista na próxima compra e a c
 
 ### Histórico entregue só lido
 
-Se você ler o histórico que a pessoa entregou só para ajustar o rascunho, os blocos que a página não tem ficam de fora do Notion, e a pessoa descobre quando cobra.
+Se você ler o histórico que a pessoa entregou só para ajustar o rascunho, os blocos que a página não tem não são gravados, e a pessoa descobre quando cobra.
 
 1. Compare o histórico todo com os comentários que já existem.
 2. Grave um comentário datado por bloco que falta, sem dado sensível e com a pendência, e siga `perfilar-tom-de-voz`.
@@ -200,7 +200,7 @@ Se você enviar a mensagem e só oferecer registrar a troca, a negociação fica
 
 ### Cadastro e rótulos que esperam pergunta
 
-Se você enviar a mensagem e perguntar se cadastra a pessoa ou a empresa no Notion, ou deixar a conversa só com o rótulo de estado, a pessoa tem de pedir o cadastro e os rótulos que já eram óbvios.
+Se você enviar a mensagem e perguntar se cadastra a pessoa ou a empresa na fonte de dados, ou deixar a conversa só com o rótulo de estado, a pessoa tem de pedir o cadastro e os rótulos que já eram óbvios.
 
 1. Cadastre a pessoa por `definir-pessoa` e a empresa por `definir-empresa` na mesma rodada do envio, sem perguntar.
 2. Aplique por `rotular-item` o estado, o contexto e a cidade, e confira na conversa que os três aparecem.

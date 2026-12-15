@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet. A busca na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.22.1"
+  version: "0.22.2"
   aliases:
     - atualizar-inscricao
   related:
@@ -92,7 +92,7 @@ Desfecho. O status é o de perdida quando não conseguimos concluir a inscriçã
 
 Prazos e pagamento. O prazo máximo para responder e para pagar, o pedido à organização antes do pagamento e a conferência do titular da chave Pix seguem `definir-pagamento-da-inscricao`. O pagamento feito vai por `lancar-despesa-da-empresa`. Toda pendência acionável vira tarefa por `definir-tarefa`.
 
-Com a taxa paga, mande o comprovante à organização e peça a confirmação do recebimento e da vaga, sem esperar a pessoa lembrar. O comprovante já está no Notion antes de sair. As outras perguntas pendentes da participação só vão depois dessa confirmação.
+Com a taxa paga, mande o comprovante à organização e peça a confirmação do recebimento e da vaga, sem esperar a pessoa lembrar. O comprovante já está na fonte de dados antes de sair. As outras perguntas pendentes da participação só vão depois dessa confirmação.
 
 ### Passo 6
 
@@ -261,7 +261,7 @@ busquei a inscrição da Loja Exemplo como expositora no Festival Rota Sul 2026.
 - O campo opcional parece dispensável. Quem seleciona lê o formulário inteiro, e o campo vazio é uma chance perdida.
 - A data da confirmação só entra com a resposta da organização, dita pela pessoa ou lida nela, ou se `garantir-ingresso` viu o pedido confirmado na tela. O envio não conta.
 - A criação da página parece aceitar o arquivo enviado nos comprovantes. Ela recusa: o arquivo entra na atualização seguinte.
-- A inscrição confirmada parece fechar no Notion. O compromisso também precisa estar na agenda, e quem confere é este fluxo, não a pessoa dias depois.
+- A inscrição confirmada parece fechar na fonte de dados. O compromisso também precisa estar na agenda, e quem confere é este fluxo, não a pessoa dias depois.
 - A taxa paga parece fechar o assunto. O comprovante ainda precisa chegar à organização, com o pedido de confirmar o recebimento e a vaga.
 
 ## Scripts disponíveis

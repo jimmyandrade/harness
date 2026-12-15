@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.6"
+  version: "0.2.7"
   related:
     - definir-agenda
     - definir-agenda-de-popstar
@@ -70,7 +70,7 @@ Se você converter reserva, bloqueio, «a confirmar» ou lembrete em participaç
 
 ### Feira concorrente sem evento
 
-Se você registrar o interesse numa feira só no Notion e deixar a agenda como estava, a data parece ter uma feira só, e a pessoa descobre o conflito perto do dia.
+Se você registrar o interesse numa feira só na fonte de dados e deixar a agenda como estava, a data parece ter uma feira só, e a pessoa descobre o conflito perto do dia.
 
 1. Crie o evento «a confirmar» da nova feira, de uma oferta só.
 2. Atualize a descrição de cada reserva da mesma data com o nome e a data da concorrente.

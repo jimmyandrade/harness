@@ -4,7 +4,7 @@ description: Cadastra ou revisa fonograma a partir de gravação, ISRC, links de
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - definir-obra-musical
     - evoluir-habilidade
@@ -78,7 +78,7 @@ Valide o plano antes de mostrar:
 - [ ] o ISRC está no formato correto de 12 caracteres
 - [ ] a relação com a obra musical está definida ou é pendência
 - [ ] links de plataformas estão sem parâmetros de rastreio
-- [ ] nenhuma subpágina será criada no Notion
+- [ ] nenhuma subpágina será criada na fonte de dados
 - [ ] nenhum dado foi inventado: o que falta fica vazio
 
 Corrija e valide de novo até passar.
@@ -170,7 +170,7 @@ A página existe com ISRC preservado. Plano: novos links do Spotify e Apple Musi
 - Nunca publicar, enviar ou pedir takedown sem aprovação. Sempre confirmar com a pessoa antes.
 - Créditos de fonograma incluem produção, mixagem, masterização. Créditos de composição ficam na obra.
 - Um fonograma só parece isolado. Ele pode estar em playlists, e a relação fica nos bancos de playlists quando o negócio os tem.
-- Nunca criar subpáginas no Notion. Fonogramas são páginas no mesmo nível do banco.
+- Nunca criar subpáginas na fonte de dados. Fonogramas são páginas no mesmo nível do banco.
 
 ## Scripts disponíveis
 

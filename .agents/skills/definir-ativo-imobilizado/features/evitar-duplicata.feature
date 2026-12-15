@@ -12,7 +12,7 @@ Funcionalidade: Evitar duplicata de ativo
   Exemplo: Atualização de bem já cadastrado
     Dado que existe um bem durável que já tem cadastro
     Quando a pessoa pede para atualizar esse bem
-    Então a busca no Notion ocorre antes de atualizar
+    Então a busca na fonte de dados ocorre antes de atualizar
     Mas não nasce uma segunda página
 
   Regra: A criação espera a busca pelos sinais

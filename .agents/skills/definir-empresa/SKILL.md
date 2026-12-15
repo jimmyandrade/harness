@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.3"
   related:
     - definir-grafia
     - definir-rotina
@@ -108,7 +108,7 @@ A pessoa responsável é, de preferência, gerente, representante comercial, ven
 
 Quando o MCP conectado da fonte de dados falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
 
-No navegador, busque e cadastre pelo Notion, com o login da pessoa. Busque o nome também pelo tipo de local, como feira ou venue, porque a empresa pode já existir com outro tipo, e conte como resultado só a página da lista de empresas.
+Quando a fonte de dados é o Notion, busque e cadastre pelo navegador, com o login da pessoa. Busque o nome também pelo tipo de local, como feira, porque a empresa pode já existir com outro tipo, e conte só a página da lista de empresas.
 
 Crie a página numa visão sem agrupamento, para o tipo não nascer preenchido. Confira que a página nova abriu antes de digitar. Depois de escolher uma opção, não aperte Escape: ele fecha a página e o texto seguinte cai na tabela. Clique no valor da propriedade, nunca no nome dela. Ao fim, ordene a busca por última edição e confira que só as páginas esperadas mudaram.
 

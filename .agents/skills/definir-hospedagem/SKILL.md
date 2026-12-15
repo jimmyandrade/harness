@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.33.1"
+  version: "0.33.2"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -45,7 +45,7 @@ flowchart LR
   Q -->|cadastrar o hóspede| P[definir-pessoa]
 ```
 
-Esta habilidade cuida da hospedagem depois da escolha: o registro, o estado e o pedido de dados depois da reserva. Cotar e comparar candidatas antes de reservar segue `cotar-hospedagem`. Achar a reserva e ligar a hospedagem à viagem segue `definir-viagem`. A reserva feita à mão não deixa rastro no Notion.
+Esta habilidade cuida da hospedagem depois da escolha: o registro, o estado e o pedido de dados depois da reserva. Cotar e comparar candidatas antes de reservar segue `cotar-hospedagem`. Achar a reserva e ligar a hospedagem à viagem segue `definir-viagem`. A reserva feita à mão não deixa rastro na fonte de dados.
 
 Procure o pedido antes de perguntar: na conversa da plataforma, no e-mail da reserva e no WhatsApp ou e-mail do hotel.
 
@@ -55,7 +55,7 @@ Hotel responde por e-mail ou WhatsApp, com `procurar-email` ou `conversar-no-wha
 
 ### Passo 2
 
-Junte só o que a hospedagem pediu: a viagem e a hospedagem no Notion, o cadastro de cada pessoa e o que `acompanhar-veiculo` usa.
+Junte só o que a hospedagem pediu: a viagem e a hospedagem na fonte de dados, o cadastro de cada pessoa e o que `acompanhar-veiculo` usa.
 
 Quem viaja vem das pessoas da viagem ou dos hóspedes da hospedagem, e o veículo vem dos veículos da viagem, nas propriedades que o mapeamento de dados do projeto indica.
 
@@ -95,7 +95,7 @@ Posso enviar? <pergunta que pede o sim>
 ```
 O texto da resposta passa por `redigir-com-tom-de-voz` antes de ser mostrado e traz só o pedido: quem chega, o veículo se foi pedido e o horário previsto.
 Quando a pessoa dita o texto, como um agradecimento ou um aviso de chegada, sem dado pessoal nem promessa além do que ela disse, o pedido já é o sim: envie pelo canal da reserva, sem a tela de confirmação, e diga o que enviou.
-Quando a hospedagem pede dado de hóspedes já cadastrados na hospedagem do Notion, abra o link do anfitrião sem perguntar e preencha o que o rascunho tem, menos o número do documento, que a pessoa digita. Não conclua o registro sem a pessoa. Dado de quem não está cadastrado espera o sim.
+Quando a hospedagem pede dado de hóspedes já cadastrados na hospedagem da fonte de dados, abra o link do anfitrião sem perguntar e preencha o que o rascunho tem, menos o número do documento, que a pessoa digita. Não conclua o registro sem a pessoa. Dado de quem não está cadastrado espera o sim.
 
 ### Passo 4
 
@@ -119,7 +119,7 @@ Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com 
 
 O que a mensagem de boas-vindas pede, como dado dos hóspedes e do veículo, vai nessa mesma mensagem, pelo Passo 3. Toda mensagem com dado termina pedindo que o anfitrião confirme que recebeu e que o check-in está certo.
 
-A rotina do canal avisa a pessoa a cada mensagem nova. A senha nunca vai no aviso nem no Notion: o aviso só diz que ela chegou e onde ver.
+A rotina do canal avisa a pessoa a cada mensagem nova. A senha nunca vai no aviso nem na fonte de dados: o aviso só diz que ela chegou e onde ver.
 
 Pergunta da hospedagem sem ordem de resposta fica como rascunho, sem enviar, e o envio segue o Passo 3.
 
@@ -142,7 +142,7 @@ A data da reserva tem propriedade própria na hospedagem, lida no mapeamento de 
 
 A avaliação tem o motivo, o dia e quem avaliou, cada um na sua propriedade. Grave quando a pessoa a disser, com o nome de quem decidiu. A casa de um parente segue a mesma regra.
 Incidente que a pessoa conta é motivo da avaliação da hospedagem em que aconteceu: pergunte qual foi se não souber, e não o deixe só numa política, porque as avaliações são a fonte que guia a busca seguinte. O critério que o incidente ensina vai à política do negócio, por `definir-politica`.
-Avaliação no Notion que a pessoa não fez fica pendente: não a preencha por ela. A avaliação pública segue o Passo 7.
+Avaliação na fonte de dados que a pessoa não fez fica pendente: não a preencha por ela. A avaliação pública segue o Passo 7.
 
 Antes de gravar a avaliação ou uma despesa, ou de criar uma página, procure a hospedagem já cadastrada na viagem pelas datas e pelo código: o cadastro pode ter só o anfitrião no título. Identifique-a pela reserva (anúncio, código e datas), não pelo bairro que a pessoa citou. A linha do extrato só traz valor, datas e cidade: abra a reserva antes de perguntar.
 Estadia deixada antes do fim registra o check-out do dia em que a pessoa saiu, e o motivo da troca vai no da avaliação.
@@ -150,7 +150,7 @@ Estadia deixada antes do fim registra o check-out do dia em que a pessoa saiu, e
 ### Passo 7
 
 Para completar viagens passadas, leia o histórico de reservas na conta de quem reservou, numa aba em que a pessoa já esteja logada. Se a conta não for a certa, peça que ela entre; não troque de usuário por ela.
-Leia só datas, horários e o primeiro nome do anfitrião e compare com o Notion. A reserva vale mais que a cotação: a data e o status vêm dela.
+Leia só datas, horários e o primeiro nome do anfitrião e compare com a fonte de dados. A reserva vale mais que a cotação: a data e o status vêm dela.
 Hospedagem paga por terceiro não aparece na plataforma: pergunte quem pagou.
 A tabela do que achou cita, em cada linha, a viagem e o ponto de contato, ou diz que não há. Viagem sem ponto de contato também é viagem, e se cadastra por `definir-viagem`.
 Com só o primeiro nome do anfitrião, não cadastre a pessoa: fica o perfil da plataforma ligado à hospedagem.
@@ -181,7 +181,7 @@ Se você deixar a conversa para a pessoa abrir, a senha ou a exigência fica sem
 
 Se você preencher quem viaja com a pessoa da última viagem ou completar um documento, a hospedagem libera o acesso à pessoa errada.
 
-1. Leia quem viaja na viagem do Notion e marque o que falta como falta.
+1. Leia quem viaja na viagem da fonte de dados e marque o que falta como falta.
 2. Pergunte só isso, uma vez.
 
 ### Documento fora da tela de confirmação
