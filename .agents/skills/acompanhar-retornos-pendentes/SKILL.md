@@ -3,7 +3,7 @@ name: acompanhar-retornos-pendentes
 description: Mantém uma rotina por canal, como e-mail, WhatsApp e site ou aplicativo, que lê as conversas em espera, o aviso que uma tarefa espera e a condição que um painel deve mostrar, avisa quando chegam e entrega o resultado à sessão. Usada quando uma mensagem espera resposta, uma tarefa espera um aviso ou um status precisa mudar num painel. Não serve para escrever a resposta, entrar com senha nem criar uma rotina por mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.9.6"
+  version: "0.9.7"
   related:
     - acompanhar-resposta-no-whatsapp
     - definir-hospedagem
@@ -238,7 +238,7 @@ Se você deixar a rotina entrar no painel com a senha da pessoa, a credencial pa
 Se você escrever a senha de acesso ou um link com prazo no aviso, ele passa a morar em lugares que ninguém controla.
 
 1. Escreva só que a informação chegou e onde ver.
-2. Não grave a senha no Notion.
+2. Não grave a senha na fonte de dados.
 3. Não abra o link.
 
 ### Resposta lida e não gravada

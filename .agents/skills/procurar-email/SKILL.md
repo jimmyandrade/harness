@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search
 compatibility: Precisa de internet. A busca no e-mail conectado usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.9.3"
+  version: "0.9.4"
   related:
     - procurar-inscricao
     - definir-inscricao
@@ -32,11 +32,17 @@ A pergunta é se chegou mensagem sobre um assunto, ou o que uma ou mais mensagen
 
 ### Passo 2
 
-Antes de buscar um nome, siga `definir-grafia`. A busca conectada não entende o operador from:. Não mande from:. Esse operador devolve páginas que citam o texto e deixa a mensagem dela de fora. Busque, como texto, o primeiro nome que a variação marca como correto, e esse primeiro nome, ponto, e o sobrenome do nome completo. Se o registro diz que Bia é apelido de Beatriz, busque Beatriz e beatriz.lima, não só Bia. Bia Lima e Beatriz Lima são a mesma pessoa. O e-mail vazio no registro não dispensa essas buscas. O primeiro nome também devolve outra pessoa com esse nome. Essa mensagem não é dela. Busque o assunto uma vez no e-mail conectado, sem usar o nome dela como única consulta. Não limite a busca a uma lista do Notion, porque isso deixa a caixa de fora. Não exija o assunto inteiro. Um resultado só conta se o tipo for e-mail.
+Antes de buscar um nome, siga `definir-grafia`. A busca conectada não entende o operador from:. Não mande from:. Esse operador devolve páginas que citam o texto e deixa a mensagem dela de fora. Busque, como texto, o primeiro nome que a variação marca como correto, e esse primeiro nome, ponto, e o sobrenome do nome completo. Se o registro diz que Bia é apelido de Beatriz, busque Beatriz e beatriz.lima, não só Bia. Bia Lima e Beatriz Lima são a mesma pessoa. O e-mail vazio no registro não dispensa essas buscas. O primeiro nome também devolve outra pessoa com esse nome. Essa mensagem não é dela.
+
+Busque o assunto uma vez no e-mail conectado, sem usar o nome dela como única consulta. Não limite a busca a uma lista da fonte de dados, porque isso deixa a caixa de fora. Não exija o assunto inteiro. Um resultado só conta se o tipo for e-mail.
 
 ### Passo 3
 
-Leia cada resultado cujo tipo é e-mail. Uma página do Notion não é a mensagem, mesmo quando ela diz que a pessoa enviou mensagem. Para cada e-mail, diga o assunto, quem enviou, a data e o fato que responde à pergunta. Se houver mais de uma, liste cada uma. Não junte num sim só. Na frase, escreva a forma correta do nome. O primeiro nome correto, quando a variação o marca como o dela, é a mesma pessoa. Não escreva que a busca pelo primeiro nome não achou e-mail do apelido. Uma mensagem é dessa pessoa se o remetente ou o endereço do e-mail casa com o registro dela, mesmo quando o nome exibido é outro. O primeiro nome sozinho não basta quando outro registro tem esse primeiro nome. Se a pessoa entregar um link da caixa de e-mail, ou já tiver dito que o e-mail existe, esse relato é a mensagem. Diga o fato de cada uma e se ela fala do que foi perguntado. Um e-mail sobre o evento que não pede inscrição nem ingresso de novo continua sendo e-mail dela. Não responda que não há e-mail enviado diretamente por ela. Não abra o link como página do Notion.
+Leia cada resultado cujo tipo é e-mail. Uma página da fonte de dados não é a mensagem, mesmo quando ela diz que a pessoa enviou mensagem. Para cada e-mail, diga o assunto, quem enviou, a data e o fato que responde à pergunta. Se houver mais de uma, liste cada uma. Não junte num sim só.
+
+Na frase, escreva a forma correta do nome. O primeiro nome correto, quando a variação o marca como o dela, é a mesma pessoa. Não escreva que a busca pelo primeiro nome não achou e-mail do apelido. Uma mensagem é dessa pessoa se o remetente ou o endereço do e-mail casa com o registro dela, mesmo quando o nome exibido é outro. O primeiro nome sozinho não basta quando outro registro tem esse primeiro nome.
+
+Se a pessoa entregar um link da caixa de e-mail, ou já tiver dito que o e-mail existe, esse relato é a mensagem. Diga o fato de cada uma e se ela fala do que foi perguntado. Um e-mail sobre o evento que não pede inscrição nem ingresso de novo continua sendo e-mail dela. Não responda que não há e-mail enviado diretamente por ela. Não abra o link como página da fonte de dados.
 
 Quando o e-mail traz um contrato ou outro documento para assinar ou conferir, a resposta leva o link do e-mail ou do documento, clicável, e a abertura dele segue `analisar-regulamento-da-oportunidade`.
 
@@ -155,7 +161,7 @@ Se você responder que não há e-mail depois que a pessoa abriu a mensagem na c
 Se você responder a partir de uma tarefa ou de uma inscrição, a nota vira a mensagem.
 
 1. Leia o e-mail conectado.
-2. A página do Notion não é a mensagem.
+2. A página da fonte de dados não é a mensagem.
 3. Não crie tarefa. A inscrição só muda pelo resultado que o e-mail afirma, por `definir-inscricao`.
 
 ### Resultado lido e não gravado
@@ -217,7 +223,7 @@ Se você achar na busca uma conversa sem rótulo e só avisar a pessoa, ela prec
 - A busca conectada não devolve e-mail dela e a pessoa não falou dele: diga que a busca não devolveu. Não diga que ela não enviou nada. Não diga que a caixa está vazia.
 - A pessoa já disse que o e-mail existe: esse relato é a mensagem. Diga se ele fala do que foi perguntado. Não diga que não há e-mail direto dela.
 - A pessoa entregou um link da caixa: esse link é a mensagem. Diga o fato de cada uma.
-- A busca devolveu página do Notion: isso não é o e-mail.
+- A busca devolveu página da fonte de dados: isso não é o e-mail.
 - O e-mail não está conectado: pare. Não use outra caixa.
 - Nada com esse pedaço: diga que a busca conectada não devolveu a mensagem. Não crie tarefa nem inscrição.
 - O e-mail traz o resultado de uma seleção: grave-o na inscrição pelo `definir-inscricao`, sem perguntar. Sem a inscrição na lista, diga isso e não a crie.
@@ -225,7 +231,7 @@ Se você achar na busca uma conversa sem rótulo e só avisar a pessoa, ela prec
 
 ## Pegadinhas
 
-- Não existe lista de e-mails no Notion. A mensagem está no e-mail conectado. Busca limitada a uma lista deixa a caixa de fora.
+- Não existe lista de e-mails na fonte de dados. A mensagem está no e-mail conectado. Busca limitada a uma lista deixa a caixa de fora.
 - Uma mensagem de ingresso disponível não aprova outra inscrição. Vale o que o texto diz.
 - Uma conversa em outro aplicativo não é e-mail. Esta habilidade não lê essa conversa.
 - Apelido e primeiro nome correto do mesmo registro são a mesma pessoa. Não escreva que a busca pelo primeiro nome não achou o apelido. Outro registro com o mesmo primeiro nome é outra pessoa.

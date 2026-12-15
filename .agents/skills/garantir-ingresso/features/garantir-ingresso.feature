@@ -93,5 +93,5 @@ Funcionalidade: Garantir o ingresso de um evento na tiqueteira
       Dado que o pedido saiu confirmado
       E que a agenda não tem a atividade no dia e no horário dela
       Quando a skill termina a inscrição
-      Então a skill cria o evento na agenda com os dados do e-mail da tiqueteira e do Notion
+      Então a skill cria o evento na agenda com os dados do e-mail da tiqueteira e da fonte de dados
       E avisa o compromisso que bate com o horário

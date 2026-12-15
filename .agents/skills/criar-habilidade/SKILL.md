@@ -3,7 +3,7 @@ name: criar-habilidade
 description: Cria, adiciona e escreve skills a partir de uma tarefa real. Usada quando a pessoa quer uma skill nova, mesmo sem dizer skill. NÃO serve para editar código, escrever página que não seja skill, otimizar só a descrição nem gravar a skill no Notion.
 metadata:
   author: jimmyandrade
-  version: "3.25.0"
+  version: "3.25.1"
   related:
     - criar-commit
     - criar-pull-request
@@ -83,7 +83,7 @@ Nome e descrição, juntos, não passam de `Tokens do catálogo`. O corpo não p
 
 ### Passo 7
 
-Banco, página e workspace do Notion não entram na skill. A pessoa informa o data source na execução. Se ele não estiver no workspace conectado, pare e peça. Não troque por um banco de outro workspace.
+Banco, página e espaço de trabalho da fonte de dados não entram na skill. A pessoa informa o data source na execução. Se ele não estiver no workspace conectado, pare e peça. Não troque por um banco de outro workspace.
 
 ### Passo 8
 

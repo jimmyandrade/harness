@@ -10,7 +10,7 @@ Funcionalidade: Enviar um e-mail em nome de uma pessoa
       Então o texto fala em primeira pessoa
       E a assinatura é o nome da pessoa, não o da empresa
 
-  Regra: comprovante só vai por e-mail depois de gravado no Notion
+  Regra: comprovante só vai por e-mail depois de gravado na fonte de dados
 
     Exemplo: o e-mail leva o comprovante de um pagamento
       Dado que o comprovante ainda não está na despesa

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.2"
+  version: "0.22.3"
   aliases:
     - organizar-feira
   related:
@@ -83,7 +83,7 @@ Sem horário ou sem fuso, e se o dia puder mudar, peça. Não invente. Intervalo
 ### Passo 7
 
 Criar, recriar, migrar ou revisar o evento deste ponto usa a agenda do ponto de contato, a agenda em que há permissão efetiva de escrita. Não use a agenda ignorada como destino nem como referência operacional. Se o histórico, uma descrição antiga ou um resultado de agenda citar essa agenda ignorada, ignore-a e use a agenda do ponto de contato.
-Crie ou mantenha o evento nessa agenda. Na descrição, registre que o evento pertence ao escopo de Pontos de contato e inclua o link da página canônica no Notion.
+Crie ou mantenha o evento nessa agenda. Na descrição, registre que o evento pertence ao escopo de Pontos de contato e inclua o link da página canônica na fonte de dados.
 
 ```mermaid
 flowchart LR

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -117,7 +117,7 @@ Quando a localidade-alvo veio de uma viagem e a oportunidade é outra, de vário
 
 Responda com uma linha por candidato: título, datas com dia da semana, o que cai na viagem, por que combina com o negócio, o que o retorno das edições anteriores disse, com o link da nota de reunião, e o que falta para decidir.
 
-Cada candidato que combina leva também o caminho para participar: o link do edital ou do formulário, o prazo e, com o prazo vencido ou sem link, os canais para perguntar à organização se ainda aceita, ou quando abre a curadoria, todos os que o Notion e o perfil mostram, como o e-mail, o WhatsApp, o produtor da página do evento e a mensagem direta de quem orienta o grupo, cada um com a fonte. Dos canais que a organização atende, a pessoa escolhe por qual escrever.
+Cada candidato que combina leva também o caminho para participar: o link do edital ou do formulário, o prazo e, com o prazo vencido ou sem link, os canais para perguntar à organização se ainda aceita, ou quando abre a curadoria, todos os que a fonte de dados e o perfil mostram, como o e-mail, o WhatsApp, o produtor da página do evento e a mensagem direta de quem orienta o grupo, cada um com a fonte. Dos canais que a organização atende, a pessoa escolhe por qual escrever.
 
 Cada trecho do playbook que a resposta cita, como o foco atual ou o prazo mínimo, vem com o que ele quer dizer em palavras simples e com o limite do que a página afirma.
 
@@ -150,7 +150,7 @@ Se você avaliar o fit sem ler a nota de reunião das edições anteriores, a pe
 
 ### Edição cadastrada sem avaliação e a pessoa perguntada
 
-Se você responder só o que existe sobre uma edição cadastrada e perguntar se a pessoa quer que avalie, a leitura de fit não chega ao Notion e a pessoa precisa pedir o que já era seu.
+Se você responder só o que existe sobre uma edição cadastrada e perguntar se a pessoa quer que avalie, a leitura de fit não chega à fonte de dados e a pessoa precisa pedir o que já era seu.
 
 1. Compare a edição com o canvas e com o playbook na hora.
 2. Grave a leitura nas notas de curadoria e marque a curadoria por IA.
@@ -158,7 +158,7 @@ Se você responder só o que existe sobre uma edição cadastrada e perguntar se
 
 ### Resposta antes do registro
 
-Se você rascunhar a resposta ao convite de uma organização antes de pesquisar e de registrar a oportunidade, o texto promete o que as políticas talvez vetem, e a oportunidade fica fora do Notion.
+Se você rascunhar a resposta ao convite de uma organização antes de pesquisar e de registrar a oportunidade, o texto promete o que as políticas talvez vetem, e a oportunidade fica fora da fonte de dados.
 
 1. Pesquise a organização e a edição e confira cada critério do playbook e das políticas de participação.
 2. Registre a oportunidade por `procurar-oportunidade` e `criar-oportunidade`, com a leitura de fit nas notas de curadoria.

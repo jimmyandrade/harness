@@ -4,7 +4,7 @@ description: Procura na web o resultado do edital em que houve inscrição e a a
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   related:
     - procurar-inscricao
     - procurar-oportunidade
@@ -65,7 +65,7 @@ Esta habilidade grava só nos bancos de anexos e de etapas.
 
 ### Passo 2
 
-Com as fontes de dados conectadas, como o Notion, ache nelas os bancos da oportunidade: o de oportunidades, o de anexos, que guarda documentos, links e editais, e o de etapas, que guarda as datas.
+Com as fontes de dados conectadas, ache nelas os bancos da oportunidade: o de oportunidades, o de anexos, que guarda documentos, links e editais, e o de etapas, que guarda as datas.
 O nome de cada um varia de um negócio para outro, e os de anexos e de etapas podem não existir.
 O banco, o esquema e a oportunidade já lidos nesta conversa, inclusive por `procurar-oportunidade`, não se procuram de novo.
 Procure de novo só para remapear, quando um banco ou uma propriedade foi criado ou mudado depois da confirmação da pessoa.

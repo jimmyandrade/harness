@@ -3,7 +3,7 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.5.4"
   related:
     - definir-negociacao
     - definir-vocabulario
@@ -106,7 +106,7 @@ Se você rascunhar para quem já escreveu na conversa sem ler como ela escreve, 
 
 ### Histórico entregue só lido
 
-Se você ler o histórico que a pessoa entregou só para ajustar o rascunho, o tom não fica perfilado, o histórico não vai para o Notion e a pessoa tem de cobrar, de novo, o que a entrega já pedia.
+Se você ler o histórico que a pessoa entregou só para ajustar o rascunho, o tom não fica perfilado, o histórico não vai para a fonte de dados e a pessoa tem de cobrar, de novo, o que a entrega já pedia.
 
 1. Perfile o tom na mesma rodada, com o histórico todo como amostra, e grave o resumo nas notas do contato e na página da pessoa.
 2. Registre o histórico por `definir-negociacao`, sem perguntar.
@@ -160,7 +160,7 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 - O perfil de uma pessoa não vale para outra, nem o de um canal para uma pessoa.
 - Uma frase que a pessoa disse uma vez parece um padrão. Só vira termo o que se repete.
 - A conversa privada serve para derivar o padrão, nunca para ser citada.
-- O histórico entregue parece só contexto para o rascunho. Ele pede o perfil e o registro no Notion na mesma rodada.
+- O histórico entregue parece só contexto para o rascunho. Ele pede o perfil e o registro na fonte de dados na mesma rodada.
 - Uma conversa com o rótulo ligado parece perfil pronto. Ela ainda aprende: só a pessoa a finaliza.
 
 ## Scripts disponíveis

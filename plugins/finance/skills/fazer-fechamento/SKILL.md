@@ -1,10 +1,10 @@
 ---
 name: fazer-fechamento
-description: Faz o fechamento financeiro de um ponto de contato, como evento, show ou pop-up, ou de um intervalo, no Notion ou numa planilha, e diz quanto pagar a quem e o que falta cobrar. Usada quando a pessoa pede o fechamento, o acerto com o parceiro ou o fechamento de caixa. Não serve para lançar o gasto, ler a DRE nem organizar o ponto de contato.
+description: Faz o fechamento financeiro de um ponto de contato, como evento, show ou pop-up, ou de um intervalo, na fonte de dados ou numa planilha, e diz quanto pagar a quem e o que falta cobrar. Usada quando a pessoa pede o fechamento, o acerto com o parceiro ou o fechamento de caixa. Não serve para lançar o gasto, ler a DRE nem organizar o ponto de contato.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
@@ -63,7 +63,7 @@ A resposta começa pelo ponto de contato ou pelo intervalo, com cada data e o di
 ### Passo 2
 
 Os nomes das listas, das abas, das colunas e das propriedades vêm do mapeamento de dados do projeto.
-Com `Onde fica o fechamento` vazio, pergunte se o fechamento fica no Notion ou na planilha.
+Com `Onde fica o fechamento` vazio, pergunte se o fechamento fica na fonte de dados ou na planilha.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ Sem o link da planilha no pedido nem no mapeamento, procure-a pelo MCP conectado
 Sem achar, diga que buscas rodou e peça que a dona da planilha a compartilhe com a conta do MCP conectado, ou mande o link.
 Na planilha, edite o arquivo que já existe.
 Não crie arquivo novo: o link muda e o que já foi marcado como pago se perde.
-No Notion, ligue cada entrada e cada custo ao ponto de contato.
+Com `notion`, ligue cada entrada e cada custo ao ponto de contato.
 Se a lista ou a planilha não estiver no workspace conectado, pare. Não use a de outro workspace.
 
 ### Passo 3
@@ -105,7 +105,7 @@ Um contato que a pessoa coletou no ponto não é canal de venda: a venda segue `
 Sem a regra de divisão, não calcule a divisão. Diga que a regra do parceiro está pendente.
 Ofereça perguntar ao responsável, por `consultar-responsavel-pela-oportunidade`, e não suponha que não há repasse.
 Dado que falta, como o borderô, o caixa do parceiro ou o Pix: diga o que falta e de quem. Não estime o valor.
-O cálculo não depende de onde o fechamento fica. O mesmo ponto fechado no Notion e na planilha dá os mesmos totais, pagamentos e cobranças.
+O cálculo não depende de onde o fechamento fica. O mesmo ponto fechado na fonte de dados e na planilha dá os mesmos totais, pagamentos e cobranças.
 
 ### Passo 4
 
@@ -198,7 +198,7 @@ O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei
 ## Casos-limite
 
 - Pedido sem ponto de contato e sem intervalo: pergunte o que fechar.
-- `Onde fica o fechamento` vazio: pergunte se fica no Notion ou na planilha.
+- `Onde fica o fechamento` vazio: pergunte se fica na fonte de dados ou na planilha.
 - A planilha sem link: procure pelo MCP conectado antes de pedir. Sem achar, diga as buscas e peça o compartilhamento ou o link.
 - O MCP conectado da planilha só lê ou só cria arquivo: pare e diga o bloqueio. Não crie arquivo novo.
 - Parceiro sem regra de divisão: não calcule a divisão. Diga que está pendente.

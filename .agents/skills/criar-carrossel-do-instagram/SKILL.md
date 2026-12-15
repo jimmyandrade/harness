@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
@@ -198,7 +198,7 @@ Saída:
 - O carrossel não tem CTA: pergunte se o objetivo é só informar ou se ele leva CTA.
 - As fotos do acervo que vão compor o slide não têm a proporção do formato, como uma foto vertical 2:3, uma horizontal ou uma quadrada: siga `Ajuste de foto fora da proporção` e `Cor do fundo do ajuste`. Vazios, sugira o ajuste que preserva a foto sem corte e sem reduzir a resolução, como faixas laterais ou um fundo, com uma cor da identidade visual do perfil, e espere a pessoa escolher.
 - Duas autorias produziram o material: as duas recebem crédito na legenda, e a collab fica para a pessoa decidir.
-- O negócio não usa o Notion: a lista de formatos e a de posts vêm da fonte que o mapeamento de dados aponta.
+- O mapeamento de dados aponta outra fonte para os formatos e os posts: as duas listas vêm dela.
 
 ## Pegadinhas
 
