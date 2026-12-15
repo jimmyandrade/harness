@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.148.2](https://github.com/jimmyandrade/harness/compare/v1.148.1...v1.148.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* restore four rules lost in the stack rebase and the rascunhar-mensagem split ([#2045](https://github.com/jimmyandrade/harness/issues/2045)) ([4032070](https://github.com/jimmyandrade/harness/commit/4032070edd48d9a7dfd074a45e82b3303bf0b678))
+
 ## [1.148.1](https://github.com/jimmyandrade/harness/compare/v1.148.0...v1.148.1) (2026-12-15)
 
 
