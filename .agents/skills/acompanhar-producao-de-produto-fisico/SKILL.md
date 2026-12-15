@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
@@ -46,6 +46,10 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 "Falta produção": ""
 # Propriedades do banco de unidades.
 "Relação da unidade com a variação": ""
+# `Número da unidade na produção`: o número da unidade dentro da variação. O título e o número de série da unidade saem dele e do nome da variação.
+"Número da unidade na produção": ""
+# `Detalhe que distingue a peça`: onde fica o detalhe que só aquela peça tem, como uma marca ou um acabamento, para localizá-la.
+"Detalhe que distingue a peça": ""
 # `Etiquetas impressas` e `Etiquetas costuradas` são seleções múltiplas com um tipo de etiqueta por opção.
 "Etiquetas impressas": ""
 "Etiquetas costuradas": ""
@@ -85,7 +89,9 @@ Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não esti
 
 Toda variação tem tamanho, escolhido entre os tamanhos que o projeto cadastrou. Variação sem tamanho, como a que o título mostra só o nome do produto, fica sem SKU válido e fora do estoque e dos canais: pergunte o tamanho dela e grave-o na variação, sem deduzi-lo pelo título, pelo SKU nem pelas variações de nome. Tamanho que o projeto não cadastrou, como um tamanho maior que a grade, é cadastrado antes, com o sim da pessoa.
 
-Unidade cadastrada na variante errada se corrige religando-a à variante certa e acertando o título, na mesma passada. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+Unidade cadastrada na variante errada se corrige religando-a à variante certa. O título se gera sozinho a partir do nome da variação e do `Número da unidade na produção`, então não o escreva à mão.
+
+Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar para ver se o título acompanhou. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. Título que não mudou: diga e pergunte, sem escrevê-lo. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
 
 ### Passo 3
 
@@ -104,6 +110,12 @@ flowchart LR
 ```
 
 Some só a quantidade dita. Sem número, a quantidade é 1 só quando a pessoa falou de uma unidade. Caso contrário, pergunte. Não preencha o título da linha: ele é gerado.
+
+Unidade com variação e sem `Número da unidade na produção` não gera título nem número de série. Ao achar uma, não invente o número: proponha o próximo livre da variação, pela ordem de criação das unidades, mostre o plano e espere o sim. Sem outra unidade na variação, o número é 1. Nunca repita um número que já existe nela nem renumere a que já tem.
+
+Detalhe que distingue a peça, dito pela pessoa, como uma marca ou um acabamento que só ela tem, ajuda a localizá-la. Confira se ele já está em `Detalhe que distingue a peça` da unidade. Se não estiver, proponha acrescentá-lo e espere o sim. Parâmetro vazio: pergunte onde guardar e pare, sem usar um nome suposto.
+
+Pedido para conferir as unidades de um produto: liste as que têm o título diferente do gerado e as que não têm número, cada uma pelo nome e pela variação, e corrija só o que a pessoa confirmar.
 
 Antes de criar linhas no `Banco de unidades`, compare a quantidade cortada e a produzida da variação com as unidades que já existem ligadas a ela. O número da unidade entra no número de série da etiqueta e do QR, então a próxima numeração só sai dessa conta. Se a quantidade da variação for maior que a de unidades cadastradas, ou menor, pare, mostre a diferença e pergunte antes de numerar. Não renumere unidade que já existe sem o sim da pessoa.
 
@@ -170,6 +182,22 @@ Se você marcar a etiqueta como costurada sem comparar o tamanho impresso com o 
 2. Divergiu ou não deu para conferir: não marque e pergunte.
 3. Etiqueta que já está errada na peça segue o tratamento de etiqueta errada, com o comentário datado.
 
+### Detalhe da peça só na conversa
+
+Se você deixar o detalhe que a pessoa contou só na conversa, a peça fica sem esse sinal para ser achada depois.
+
+1. Confira se o detalhe já está no registro da unidade.
+2. Se não estiver, proponha acrescentá-lo e espere o sim.
+3. Releia a unidade depois de salvar.
+
+### Título escrito à mão
+
+Se você escrever o título da unidade, a próxima edição o gera de novo a partir da variação e do número, e o texto some ou diverge.
+
+1. Mude a variante ou o número e deixe o título se gerar.
+2. Releia a unidade e confira se ele acompanhou.
+3. Unidade sem número não gera título: proponha o número e espere o sim.
+
 ### Unidade sem tamanho
 
 Se você gravar a unidade sem o tamanho, ela não cai em nenhuma linha e o SKU perde a variante.
@@ -219,7 +247,15 @@ Perguntei qual tipo estava errado. O tipo de cuidados continuou marcado e acresc
 
 ### corrija a unidade Kimona Kohaku M #01, porque na verdade é M e nunca existiu Kohaku G
 
-Abri esta habilidade antes de editar. Religuei a unidade à variante M, acertei o título e escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, na mesma passada. Reli a unidade e disse que a etiqueta física, se já costurada, precisa de conferência.
+Abri esta habilidade antes de editar. Religuei a unidade à variante M, conferi que o título acompanhou e escrevi o comentário datado com o antes, o depois, o motivo e quem pediu, na mesma passada. Reli a unidade e disse que a etiqueta física, se já costurada, precisa de conferência.
+
+### a calça tem uma faixa dourada na lateral e só existe uma
+
+A unidade não tinha número e era a única da variação, então propus o número 1. O detalhe da faixa não estava no registro, então propus acrescentá-lo em `Detalhe que distingue a peça` e esperei o sim.
+
+### confere as unidades do colete
+
+Listei as unidades com título diferente do gerado e as que têm a variação e não têm número, cada uma pelo nome. Propus o próximo número livre de cada variação e esperei o sim antes de gravar.
 
 ### cadastra 10 unidades da variação que marca 2 cortadas e tem 1 unidade no banco
 
@@ -228,7 +264,7 @@ Mostrei a diferença, uma peça sem cadastro, e perguntei se ela entra antes de 
 ## Casos-limite
 
 - A quantidade da variação não bate com as unidades cadastradas: pergunte antes de numerar. Não renumere o que existe sem o sim.
-- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, acerte o título e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
+- A pessoa diz que a unidade está no tamanho errado: religue à variante certa, deixe o título se gerar e registre o antes e o depois em comentário. A variante antiga continua cadastrada.
 - Banco de produtos ou de variações e produção fora do workspace conectado: pare.
 - O produto não existe: diga e pergunte. Não crie aqui.
 - Produzidas passaria de previstas: pergunte antes de gravar.
