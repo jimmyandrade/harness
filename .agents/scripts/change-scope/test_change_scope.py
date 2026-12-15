@@ -67,6 +67,9 @@ class ChangeScopeTest(unittest.TestCase):
         )
         self.assertEqual(result, {"code": "true", "node": "false"})
 
+    def test_a_plugin_skill_graph_skips_node_but_runs_the_skill_check(self):
+        self.assertEqual(self.scope("plugins/mobilidade/README.md"), {"code": "true", "node": "false"})
+
     def test_a_plugin_skill_script_runs_node(self):
         self.assertEqual(self.scope("plugins/mobilidade/skills/a/scripts/read.py"), {"code": "true", "node": "true"})
 

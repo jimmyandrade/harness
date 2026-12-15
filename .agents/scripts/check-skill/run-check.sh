@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run the skill checker for the project in HARNESS_ROOT, or in the working directory,
-# then check that .agents/skills/README.md matches the skill graph, that the plugin manifests agree,
+# then check that .agents/skills/README.md and each plugins/<plugin>/README.md match the skill graph, that the plugin manifests agree,
 # that every pin of the core names the same tag, that every model in .agents/assets/templates is valid,
 # and that no versioned Markdown document keeps a file tree.
 # The virtual environment lives in this harness, so a project does not need its own.

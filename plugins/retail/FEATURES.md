@@ -1,0 +1,129 @@
+---
+locale: en
+---
+
+# retail
+
+Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, and store policies. How they relate is in `README.md`, in this folder.
+
+## Features
+
+### associar-venda-a-pessoa
+- **Stability**: experimental
+- **Description**: Decide who the person of a sale is, checking the name, the payer, and namesakes before linking, label the contact who paid, and decide when an in-person sale to a consumer can stay without a person
+- **Properties**:
+  - Lives at `plugins/retail/skills/associar-venda-a-pessoa/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.4.2
+  - Does not record the sale itself
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### auditar-publicacao-do-produto
+- **Stability**: experimental
+- **Description**: Audit on which sales channels a physical product is published, comparing the project's publication record with what each channel shows, and propose what to record
+- **Properties**:
+  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Does not publish or fix the product
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### definir-cliente-da-loja
+- **Stability**: experimental
+- **Description**: Find, create, or update the customer of a person in the store, physical or virtual, and link it to the person's record
+- **Properties**:
+  - Lives at `plugins/retail/skills/definir-cliente-da-loja/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Gives the audience type the project names to a person who showed interest and has not bought, and registers the WhatsApp as a social profile
+  - Treats the link of a store customer as a request to register the person, through definir-pessoa, when the list has no page for them
+  - Searches the list of people restricted to it, by name and phone, instead of the whole workspace
+  - Treats a person who only showed interest and did not buy as a customer, and keeps the interest and the agreed contact in a dated comment
+  - Looks for the customer by phone and email before creating, updates the one it finds, and never creates another
+  - Saves the customer link in the store field of the person, or in the notes when the field is empty, and keeps the conversation history in the comments of the person's page
+  - Does not register the person without the skill that owns it, nor handle sales, orders, products, or marketing consent
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses registering the person in the list, sales, orders, products, and marketing consent
+
+### definir-formato-do-preco
+- **Stability**: experimental
+- **Description**: Decide whether a sale price is round or broken, its ending, and the rounding of the cash and installment prices
+- **Properties**:
+  - Lives at `plugins/retail/skills/definir-formato-do-preco/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Keeps the round price as the default and accepts a broken one only with a stated function, such as conversion, entry product, campaign, clearance, or a price barrier
+  - Rounds a price that comes from a fee or an installment term up to the nearest round price and shows that the net value is not below the base price
+  - Gives the cash price the ending the project sets and says that it is a conversion price
+  - Asks before treating a price that the person already set as changed to fit the format
+  - Leaves recording the price, its history and its justification to registrar-preco-de-produto-fisico
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] A piece that must sustain desire gets a round price, and an entry item may get a broken one with the function said
+
+### definir-politica
+- **Stability**: experimental
+- **Description**: Create and update the business policies, such as sale, shipping, service, exchange, and return, with source and validity, from a decision or a new external rule
+- **Properties**:
+  - Lives at `plugins/retail/skills/definir-politica/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.1
+  - Does not change skills or the project instructions
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### gerenciar-estoque
+- **Stability**: experimental
+- **Description**: Update the balance of an exhaustible item and leave payment outside
+- **Properties**:
+  - Lives at `plugins/retail/skills/gerenciar-estoque/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Reads the stock list and its property names from the data mapping of the project, when the person does not name another list
+  - Updates the current balance for an entry or an exit and leaves an unknown balance empty
+  - Accepts only metro, unidade, pacote, rolo, and kit as the balance unit
+  - Sends the cash effect to definir-lancamento-financeiro and does not record the payment or create a cost category
+  - Asks the quantity before suggesting a replenishment
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses a durable good, recording the payment, and creating the cost category
+
+### lancar-venda
+- **Stability**: experimental
+- **Description**: Register, complete, correct, or reconcile a sale of one or more products, linking the customer and units that already exist and leaving an audit trail
+- **Properties**:
+  - Lives at `plugins/retail/skills/lancar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Reads the sales database, the optional units database, and the invoice rule from the project instructions, and asks once when a value other than a database is empty, and calls the database lookup skill for a database
+  - Follows procurar-venda before creating, by order number, order link, and transaction id, or by the real date, the customer, and the units when none of the three exists, and links a late store order to the original sale
+  - Never creates the person, product, unit, or variant, and never writes the sold pieces or the stock balance
+  - Records the discount reason and keeps nominal price, discount, credit, amount paid, and amount received distinct, with fees and transfers never counted as a discount
+  - Shows a per-field diff when sources diverge and has the person confirm the canonical value of each field
+  - Takes the amount received, the net release, from the received-amount reconciliation skill
+  - Flags a shipped sale that needs an invoice from the configured start date, except for the delivery form that does not ship
+  - Leaves a page comment, before the change, for each migration, correction, reversal, or reconciliation decision
+- **Test Criteria**:
+  - [ ] The skill is present at that path
+  - [ ] An existing sale is updated and a second one is never created
+  - [ ] A missing customer or unit stops the skill with a question
+  - [ ] Divergent sources produce a per-field diff before any change
+  - [ ] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
+
+### procurar-venda
+- **Stability**: experimental
+- **Description**: Answer whether a sale was already registered and which sales happened on a day, of a product, or for a person, reading only
+- **Properties**:
+  - Lives at `plugins/retail/skills/procurar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Reads the sales database from the project instructions, falling back to the entry of lancar-venda, and calls the database lookup skill when it is empty
+  - Searches by date or period, product or variant, customer, touchpoint, order number, order link, transaction id, and amount, with every criterion the person gave
+  - Finds the page of the person, product, unit, or touchpoint first and searches the sales linked to it, with every spelling of a name through definir-grafia
+  - Compares an amount with the amount paid for the products, the amount with shipping, and the amount received, and says which one matched
+  - Shows, for each sale, the page link, the order, the date and time, the amount, the payment status, the customer, the variants, and the linked units, and says which field is empty
+  - Shows every similar sale without choosing, and a sale that matches only part of the criteria with what matches and what diverges
+  - With no result, names the criteria used and says it found nothing
+  - Never creates, completes, or corrects a sale, which stays with lancar-venda
+- **Test Criteria**:
+  - [ ] The skill is present at that path
+  - [ ] The description refuses registering, completing, correcting, or reconciling the sale
+  - [ ] A sale is found by each criterion alone
+  - [ ] Several similar sales are all shown and none is chosen
+  - [ ] No result names the criteria used and creates nothing
+
+### publicar-produto-fisico-na-loja-virtual
+- **Stability**: experimental
+- **Description**: Publish and fix a physical product in the online store, with title, slug, description, variants, sale readiness, and post tagging
+- **Properties**:
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-loja-virtual/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.8.0
+  - Does not register the product, record the price, or sync the stock
+- **Test Criteria**:
+  - [x] The skill is present at that path

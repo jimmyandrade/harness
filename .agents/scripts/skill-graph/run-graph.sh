@@ -1,5 +1,7 @@
 #!/bin/sh
-# Write .agents/skills/README.md for the project in HARNESS_ROOT, or in the working directory.
+# Write the skill graphs for the project in HARNESS_ROOT, or in the working directory:
+# .agents/skills/README.md and plugins/<plugin>/README.md for each plugin with skills.
+# With --check, exit 1 naming the first README that is out of date.
 set -eu
 CORE="$(CDPATH= cd -- "$(dirname "$0")/../../.." && pwd)"
 VENV="${HARNESS_VENV:-$CORE/.venv}"

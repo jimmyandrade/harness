@@ -6,7 +6,7 @@ locale: en
 
 ## Features
 
-Skills are in `.agents/skills/FEATURES.md`. How they relate is in `.agents/skills/README.md`.
+Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.agents/skills/README.md`. Each plugin under `plugins/` keeps its own `FEATURES.md` and `README.md` at its root, such as `plugins/finance/FEATURES.md` and `plugins/finance/README.md`.
 
 ### core
 - **Stability**: experimental
@@ -29,6 +29,7 @@ Skills are in `.agents/skills/FEATURES.md`. How they relate is in `.agents/skill
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/finance` and `./plugins/retail`, `strict: false`, skills from `./skills/`, and the core as dependency. Neither has its own `plugin.json`, because the plugin sync of a claude.ai organization rejects a nested one
   - Agents load from the default `agents/` folder of each plugin
+  - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, and store policies. A skill that serves both, such as `pesquisar-compra`, stays in the core
   - Until 2.0 the core loads the same skills and agents. Enabling an area plugin next to the core shows each of its skills twice, so a project enables them only from 2.0 on
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
