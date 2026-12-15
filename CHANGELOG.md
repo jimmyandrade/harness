@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.149.0](https://github.com/jimmyandrade/harness/compare/v1.148.2...v1.149.0) (2026-12-15)
+
+
+### Features
+
+* **publicar-produto-fisico:** publish a physical product on the BlackZAP merchant portal through its API ([#2054](https://github.com/jimmyandrade/harness/issues/2054)) ([01591ba](https://github.com/jimmyandrade/harness/commit/01591ba439a6996ba58b6133b4ed085fb25f8a0d))
+
 ## [1.148.2](https://github.com/jimmyandrade/harness/compare/v1.148.1...v1.148.2) (2026-12-15)
 
 
