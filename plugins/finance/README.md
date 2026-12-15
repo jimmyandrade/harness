@@ -66,6 +66,7 @@ flowchart LR
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph retail["retail"]
+    conciliar_venda["conciliar-venda"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
   end
@@ -73,6 +74,7 @@ flowchart LR
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
   completar_despesa_de_compra --> lancar_despesa_da_empresa
+  conciliar_recebimento --> conciliar_venda
   conciliar_recebimento --> definir_lancamento_financeiro
   conciliar_recebimento --> lancar_despesa_da_empresa
   conciliar_recebimento --> lancar_venda

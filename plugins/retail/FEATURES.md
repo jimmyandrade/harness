@@ -26,6 +26,23 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### conciliar-venda
+- **Stability**: experimental
+- **Description**: Reconcile the same sale coming from several sources, such as a late online store order, the receipt, and the person's account, field by field
+- **Properties**:
+  - Lives at `plugins/retail/skills/conciliar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Reads the sales database from the project instructions, falling back to the entry of lancar-venda
+  - Links a late store order to the original sale found by procurar-venda, keeping the real date, payment, amount, and context, and stops with a question when the original sale is missing
+  - Keeps the order number, the confirmation id, and the transaction id as three separate fields
+  - Shows a per-field diff when sources diverge and has the person confirm the canonical value and source of each field
+  - Leaves a page comment, before the change, for each reconciliation decision
+  - Answers with the venda-lancada output model
+- **Test Criteria**:
+  - [ ] The skill is present at that path
+  - [ ] A late store order never creates a second sale
+  - [ ] Divergent sources produce a per-field diff before any change
+  - [ ] A confirmed source for one field does not apply to the others
+
 ### definir-cliente-da-loja
 - **Stability**: experimental
 - **Description**: Find, create, or update the customer of a person in the store, physical or virtual, and link it to the person's record
@@ -81,22 +98,23 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 
 ### lancar-venda
 - **Stability**: experimental
-- **Description**: Register, complete, correct, or reconcile a sale of one or more products, linking the customer and units that already exist and leaving an audit trail
+- **Description**: Register, complete, or correct a sale of one or more products, linking the customer and units that already exist and leaving an audit trail
 - **Properties**:
   - Lives at `plugins/retail/skills/lancar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Reads the sales database, the optional units database, and the invoice rule from the project instructions, and asks once when a value other than a database is empty, and calls the database lookup skill for a database
-  - Follows procurar-venda before creating, by order number, order link, and transaction id, or by the real date, the customer, and the units when none of the three exists, and links a late store order to the original sale
+  - Follows procurar-venda before creating, by order number, order link, and transaction id, or by the real date, the customer, and the units when none of the three exists
+  - Sends a late store order or another source of the same sale to conciliar-venda
   - Never creates the person, product, unit, or variant, and never writes the sold pieces or the stock balance
   - Records the discount reason and keeps nominal price, discount, credit, amount paid, and amount received distinct, with fees and transfers never counted as a discount
-  - Shows a per-field diff when sources diverge and has the person confirm the canonical value of each field
   - Takes the amount received, the net release, from the received-amount reconciliation skill
   - Flags a shipped sale that needs an invoice from the configured start date, except for the delivery form that does not ship
-  - Leaves a page comment, before the change, for each migration, correction, reversal, or reconciliation decision
+  - Leaves a page comment, before the change, for each migration, correction, or reversal
+  - Answers with the venda-lancada output model, with the link of each sale, unit, variant, and product
 - **Test Criteria**:
   - [ ] The skill is present at that path
   - [ ] An existing sale is updated and a second one is never created
   - [ ] A missing customer or unit stops the skill with a question
-  - [ ] Divergent sources produce a per-field diff before any change
+  - [ ] A late store order goes to conciliar-venda
   - [ ] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
 
 ### procurar-venda
