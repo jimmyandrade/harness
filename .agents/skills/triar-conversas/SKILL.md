@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.3"
+  version: "0.13.4"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -96,7 +96,7 @@ Ignorar é não criar tarefa nem ação, e mesmo assim deixar um registro curto:
 
 Ignorado é agradecimento, bom dia, figurinha, divulgação de outra marca sem evento com nome e data e pergunta já respondida na conversa. Na dúvida, a mensagem é ponto de atenção. Todo ponto de atenção diz por que importa e o que a pessoa faz, ou que é só informativo.
 
-O MCP conectado do Notion que falta ou falha não encerra a triagem. Tente, nesta ordem, o MCP a conectar do Notion, a linha de comando do Notion, a API e, por último, o Claude in Chrome, procurando nas requisições de rede a API que a página chama, como o `AGENTS.md` do core manda. Cada caminho tem de apontar o workspace do negócio: outro workspace não vale. Diga o que cada caminho devolveu e qual funcionou.
+O MCP conectado da fonte de dados que falta ou falha não encerra a triagem. Tente, nesta ordem, o MCP a conectar da fonte de dados, a linha de comando da fonte de dados, a API e, por último, o Claude in Chrome, procurando nas requisições de rede a API que a página chama, como o `AGENTS.md` do core manda. Cada caminho tem de apontar o workspace do negócio: outro workspace não vale. Diga o que cada caminho devolveu e qual funcionou.
 
 Só depois de três caminhos diferentes falharem, siga `Registro sem o Notion`. Sem o Notion, `procurar-oportunidade`, `procurar-tarefa` e `identificar-duplicata` não rodam: não diga que algo não está cadastrado nem o cadastre, diga que não conferiu. O que iria ao Notion fica em `Pasta do registro local`, um arquivo por varredura, e o arquivo conta como o registro do Passo 6.
 
@@ -180,7 +180,7 @@ Se você classificar um áudio pela prévia ou pela duração ou não o tentar, 
 
 ### Cadastro afirmado sem o Notion
 
-Se você disser que a oportunidade não está cadastrada quando o MCP conectado do Notion não respondeu, a pessoa descobre que a feira já estava lá.
+Se você disser que a oportunidade não está cadastrada quando o MCP conectado da fonte de dados não respondeu, a pessoa descobre que a feira já estava lá.
 
 1. Tente o MCP a conectar, a linha de comando, a API e o Chrome com a rede interceptada, nesta ordem, no workspace do negócio.
 2. Só depois de três caminhos falharem, diga que não conferiu, e o que cada um devolveu.

@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.10.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -231,7 +231,7 @@ Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o �
 - `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()` e `sendAll(urls, receptor, prefixo)`, que devolve, por foto, o nome, o status, o tamanho e se chegou. O receptor é `.agents/scripts/receive-files/receive_files.py`.
 
 1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
-2. Para enviar um arquivo: `python3 -I scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: `python3 -I scripts/notion_upload.py create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado do Notion.
+2. Para enviar um arquivo: `python3 -I scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: `python3 -I scripts/notion_upload.py create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
 3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
 5. Para baixar o álbum, rode o receptor em segundo plano e mande o conteúdo de `google_photos.js` à página, que bloqueia carregar script de fora. A chamada pode passar do limite de tempo da ferramenta e seguir na página: confira os arquivos na pasta do receptor.

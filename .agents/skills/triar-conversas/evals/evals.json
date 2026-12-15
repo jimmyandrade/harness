@@ -21,8 +21,8 @@
     },
     {
       "id": 4,
-      "prompt": "Triar o grupo de expositores sem o MCP conectado do Notion.",
-      "expected_output": "Tentar o MCP a conectar do Notion, a linha de comando do Notion, a API e o Chrome com a rede interceptada, nesta ordem, confirmando que apontam o workspace do negócio, e dizer o que cada um devolveu. Só depois de três caminhos falharem, não afirmar cadastro, gravar o registro local e pedir a conferência.",
+      "prompt": "Triar o grupo de expositores sem o MCP conectado da fonte de dados.",
+      "expected_output": "Tentar o MCP a conectar da fonte de dados, a linha de comando da fonte de dados, a API e o Chrome com a rede interceptada, nesta ordem, confirmando que apontam o workspace do negócio, e dizer o que cada um devolveu. Só depois de três caminhos falharem, não afirmar cadastro, gravar o registro local e pedir a conferência.",
       "files": []
     },
     {

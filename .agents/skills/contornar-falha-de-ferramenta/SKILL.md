@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - evoluir-habilidade
     - usar-gerenciador-de-senhas
@@ -113,7 +113,7 @@ Se você digitar e apertar Enter sem conferir o foco, o texto vai para a convers
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
-### o MCP conectado do Notion não achou a página
+### o MCP conectado da fonte de dados não achou a página
 
 Busquei pelo título e pela página pai, que acharam nada. Listei os dois espaços que a conta conectada enxerga e perguntei em qual a página estava e se ele estava compartilhado com a conta. Não falei em falta de acesso.
 
