@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -31,7 +31,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Pessoa que fala`: quem assina a mensagem para uma pessoa, com a empresa. Vazio, pergunte quem fala.
+# `Pessoa que fala`: quem assina a mensagem para uma pessoa, com a empresa. Vazio, leia a identidade nas instruções do projeto; sem nome nelas, pergunte quem fala.
 "Pessoa que fala": ""
 "Modo de aprendizado": "perguntar"
 # `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
@@ -50,7 +50,7 @@ Quando a conversa anterior com quem recebe foi de uma pessoa do time, na mensage
 
 A dúvida sobre o que uma pessoa disse num grupo é dela: a pergunta sai no próprio grupo, dirigida a ela e com ela marcada por menção real, como `mencionar-pessoa` manda no WhatsApp. Cite a mensagem dela. A menção avisa a pessoa, e o nome sem `@` se perde entre as mensagens.
 
-Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <empresa>", com o nome de quem fala. Para quem já conhece a empresa, que já conversou conosco ou nos convidou, o melhor é não se apresentar e abrir pelo assunto. Se for preciso dizer quem fala, diga a pessoa e depois a empresa.
+Quando a pessoa ainda não sabe quem escreve, a abertura é "Aqui é <nome> da <empresa>", com o nome de quem fala. Para quem já conhece a empresa, que já conversou conosco ou nos convidou, o melhor é não se apresentar e abrir pelo assunto. Se for preciso dizer quem fala, diga a pessoa e depois a empresa. O fim não leva assinatura: a apresentação da abertura basta.
 
 ### Passo 2
 
@@ -70,7 +70,7 @@ Para uma organização ou marca que a empresa já analisou, leia a seção de vo
 
 Chame a pessoa como a conversa já a chama: a forma curta ou o apelido que as nossas mensagens anteriores usaram com ela, lidas no Passo 2, ou que as notas da conversa ou da oportunidade registram como o jeito de a equipe chamá-la, volta no rascunho, mesmo que o cadastro de `definir-pessoa` traga só o nome inteiro. Quando o cadastro não tem essa forma, diga isso na resposta e proponha registrá-la em `definir-pessoa`, no campo de como a pessoa é chamada. Procure também na página dela e no perfil social: o nome do pagamento não é o jeito como ela pede para ser chamada.
 
-Um apelido que nunca foi usado com ela, nem nas nossas mensagens nem nas notas, e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar.
+Um apelido que nunca foi usado com ela, nem nas nossas mensagens nem nas notas, e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar; sem nenhuma fonte, a saudação sai sem nome.
 
 Sem nenhum dos dois, não chame por nome, nem numa correção: o nome de um perfil, conta comercial ou empresa não é o de quem responde.
 
@@ -283,7 +283,7 @@ Escrevi mensagens curtas, uma ideia em cada: saudação com o nome, motivo do ho
 ## Pegadinhas
 
 - Quem pede o texto parece ser quem assina. Se outra pessoa do time conheceu o contato, a mensagem sai no nome dela, em primeira pessoa, mesmo que o pedido venha de quem opera a sessão.
-- A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
+- A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro, ou o jeito que a equipe já a chamou na conversa e nas notas, confirma como a pessoa é chamada. O nome inteiro do cadastro parece o mais seguro, mas volta frio a quem a equipe já chama pela forma curta. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
 - O rascunho completo parece mais cuidadoso. A versão curta, com o fato em pergunta e a resposta primeiro ao que a pessoa propôs, é a que costuma sair.

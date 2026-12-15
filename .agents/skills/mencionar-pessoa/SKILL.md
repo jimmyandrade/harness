@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - definir-pessoa
     - evoluir-habilidade
@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 - Num grupo do WhatsApp, digite `@` e o começo do nome, e escolha o contato na lista que abre: o nome vira menção, em destaque. Confira o destaque antes de enviar, porque o nome digitado sem a escolha fica só texto e não notifica.
-- Numa resposta a uma mensagem do grupo, quem é citado pelo nome também é mencionado, inclusive quem escreveu a mensagem respondida.
+- Num grupo, quem o texto chama, responde ou cita é mencionado já no rascunho mostrado, inclusive quem escreveu a mensagem respondida. Quem é chamado só pelo cargo e não se sabe quem é fica pelo cargo.
 - No Confluence, a menção é `<span data-type="mention" data-user-id="ID">@Nome</span>`, com o ID da conta no Jira.
 - No Confluence, o corpo da página vai em HTML ao criar e ao atualizar, porque o markdown não gera menção.
 - No grupo de WhatsApp, a menção sai no campo de mensagem: digite `@` e o nome como a pessoa aparece no grupo, espere a lista e escolha a pessoa certa. Confira no print que o nome ficou destacado como menção, e não como texto, antes do sim. O nome digitado sem `@` não a notifica.
