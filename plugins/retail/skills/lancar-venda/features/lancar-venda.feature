@@ -204,3 +204,12 @@ Funcionalidade: Lançar venda
       Quando a habilidade vincula a unidade
       Então grava num comentário datado da venda quem confirmou, o meio e a data
       E deixa a pendência do tamanho aberta
+
+  Regra: o detalhe do meio de pagamento vem antes da pergunta
+
+    Exemplo: Comprovante da maquininha sem o que foi vendido
+      Dado que a pessoa manda o recibo da maquininha com o ID da transação
+      Quando a habilidade vai lançar a venda
+      Então lê o detalhe da transação no meio de pagamento
+      E pergunta só o que o detalhe não traz, como o ponto de contato
+      Mas não pergunta antes o que foi vendido nem quem comprou
