@@ -1135,6 +1135,7 @@ flowchart LR
   realizar_compra --> definir_rotina
   realizar_compra --> pesquisar_compra
   realizar_compra --> redigir_com_tom_de_voz
+  reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> criar_oportunidade
   reconhecer_imagem --> definir_grafia
   reconhecer_imagem --> definir_inscricao

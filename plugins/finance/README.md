@@ -33,6 +33,7 @@ flowchart LR
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     comentar_em_post["comentar-em-post"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     conversar_no_whatsapp["conversar-no-whatsapp"]
     cotar_hospedagem["cotar-hospedagem"]
     criar_enquete["criar-enquete"]
@@ -143,6 +144,7 @@ flowchart LR
   lancar_despesa_da_empresa --> anexar_arquivo_no_notion
   lancar_despesa_da_empresa --> completar_despesa_de_compra
   lancar_despesa_da_empresa --> conciliar_recebimento
+  lancar_despesa_da_empresa --> contornar_falha_de_ferramenta
   lancar_despesa_da_empresa --> definir_ativo_imobilizado
   lancar_despesa_da_empresa --> definir_cartao
   lancar_despesa_da_empresa --> definir_empresa
