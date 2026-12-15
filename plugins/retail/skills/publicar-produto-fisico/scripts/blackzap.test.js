@@ -177,7 +177,7 @@ describe("the blackzap adapter", () => {
   });
 
   describe("update", () => {
-    it("sends only the fields that change, in the names of the portal", async () => {
+    it("sends only the fields that change, in the names of the portal, with the category of a new subcategory", async () => {
       let current = { ...product };
       const { blackzap, calls } = load((call) => {
         if (call.method === "PUT") current = { ...current, .../** @type {object} */ (call.body) };
@@ -187,7 +187,18 @@ describe("the blackzap adapter", () => {
       await blackzap.update("P1", { subcategory: "Roupas agênero" });
 
       const put = calls.find((call) => call.method === "PUT");
-      assert.deepEqual([put?.url, plain(put?.body)], ["https://api.blackzapbh.com.br/products/P1", { subcategory: "Roupas agênero" }]);
+      assert.deepEqual([put?.url, plain(put?.body)], ["https://api.blackzapbh.com.br/products/P1", { subcategory: "Roupas agênero", category: "Moda" }]);
+    });
+
+    describe("with a new subcategory and no category", () => {
+      it("sends the category it read, because the portal refuses a subcategory alone", async () => {
+        const { blackzap, calls } = load(store());
+
+        await blackzap.update("P1", { subcategory: "Roupas agênero" });
+
+        const put = calls.find((call) => call.method === "PUT");
+        assert.deepEqual(plain(put?.body), { subcategory: "Roupas agênero", category: "Moda" });
+      });
     });
 
     it("reports a field the portal kept different from what was sent", async () => {

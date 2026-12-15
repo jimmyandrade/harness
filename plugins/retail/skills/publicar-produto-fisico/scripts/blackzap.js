@@ -16,7 +16,8 @@
  *   with the header `X-Program: <code>`, such as `NATAL_BH`
  * - create: `POST /stores/{storeId}/products` with one product, or `{ products: [...] }` for several
  * - edit and activate: `PUT /products/{id}` with only the fields that change, such as `{ isActive: true }`,
- *   and the `X-Program` of the campaign; a product of a past campaign comes back off in the new one
+ *   and the `X-Program` of the campaign; a product of a past campaign comes back off in the new one;
+ *   a `subcategory` goes with its `category`, or the portal answers 400
  * - photo: `POST /uploads/presigned-url` with `{ fileName, contentType }`, answers `uploadUrl` and `fileUrl`;
  *   the file goes by `PUT` to `uploadUrl` with `requiredHeaders`, and the product keeps the public address
  *
@@ -168,7 +169,10 @@
    */
   async function update(id, changes) {
     const before = await read(id);
-    await call(`/products/${id}`, { method: "PUT", body: JSON.stringify(toPortal(changes)) });
+    const body = toPortal(changes);
+    // The portal answers 400 to a subcategory sent without its category.
+    if ("subcategory" in body && !("category" in body)) body.category = before.category;
+    await call(`/products/${id}`, { method: "PUT", body: JSON.stringify(body) });
     const after = await read(id);
     /** @type {Record<string, [unknown, unknown]>} */
     const changed = {};
