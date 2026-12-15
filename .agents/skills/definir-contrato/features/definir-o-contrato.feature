@@ -28,3 +28,33 @@ Funcionalidade: Definir o contrato com as partes confirmadas
     Então a propriedade do ponto de contato é preenchida
     E só a linha que repete o vínculo sai do corpo
     E as informações contratuais e o arquivo anexado ficam
+
+  Cenário: Preencher os dados das partes pelo cadastro
+    Dado que a contratante tem cadastro com CNPJ, sede e pessoas signatárias
+    Quando a habilidade elabora a minuta
+    Então ela preenche os dados pelo cadastro sem perguntá-los
+    E relê o corpo inteiro depois de gravar
+
+  Cenário: Ligar a pessoa, as peças e o look pela relação
+    Dado que o banco de contratos tem as relações das pessoas, das peças e dos looks
+    Quando a habilidade guarda um termo de autorização de imagem
+    Então as três propriedades são preenchidas
+    E o vínculo não fica só nas observações do corpo
+
+  Cenário: Pedir à pessoa os dados que o cadastro não tem
+    Dado que faltam o nome civil e os dados da pessoa autorizante
+    Quando a habilidade prepara o pedido
+    Então ela rascunha a mensagem pelo canal que já existe
+    E não envia sem o sim da pessoa
+
+  Cenário: Revisão jurídica da minuta
+    Dado que a minuta ainda não foi revisada
+    Quando a habilidade chega ao fim da elaboração
+    Então ela delega a revisão ao agente de revisão jurídica
+    E a minuta não sai para assinatura sem essa revisão
+
+  Cenário: Autoria da obra
+    Dado que o termo autoriza o uso de fotos feitas por uma pessoa física
+    Quando a habilidade elabora a minuta
+    Então ela confirma quem é a autora das fotos
+    E exige a licença escrita da autora antes do termo com a outra parte
