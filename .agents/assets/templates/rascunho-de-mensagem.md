@@ -2,12 +2,12 @@
 name: rascunho-de-mensagem
 description: Formato da resposta que mostra o rascunho de uma mensagem de WhatsApp antes do sim, com a conversa de destino, o que o texto acrescenta, a mensagem citada, o texto e o pedido do sim.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
 
-Use este modelo para montar a resposta que mostra o rascunho de uma mensagem a enviar. A habilidade `rascunhar-mensagem` lê este modelo quando gera a saída.
+Use este modelo para montar a resposta que mostra o rascunho de uma mensagem a enviar. A habilidade `enviar-mensagem-no-whatsapp` lê este modelo quando gera a saída.
 
 ## Formato
 

@@ -3,9 +3,9 @@ name: corrigir-mensagem-enviada
 description: Corrige uma mensagem de WhatsApp que já foi enviada, editando-a dentro do prazo de 15 minutos e marcando a palavra corrigida, ou oferecendo manter a mensagem ou mandar outra quando o prazo passou. Usada quando a pessoa pede para corrigir, editar ou consertar uma mensagem já enviada. NÃO serve para escrever a mensagem, enviar uma nova nem apagar mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - usar-whatsapp-web
     - evoluir-habilidade
 ---
@@ -33,7 +33,7 @@ Sem o item Editar, ou passado esse prazo, diga que a edição não é mais poss�
 
 ### Passo 3
 
-Mostre o texto da correção como `rascunhar-mensagem` manda e, depois de editar, leia a conversa de novo e confirme que a mensagem aparece corrigida. A sessão que só rascunha entrega o texto, e a dona do WhatsApp Web edita, como `usar-whatsapp-web` manda.
+Mostre o texto da correção como `enviar-mensagem-no-whatsapp` manda e, depois de editar, leia a conversa de novo e confirme que a mensagem aparece corrigida. A sessão que só rascunha entrega o texto, e a dona do WhatsApp Web edita, como `usar-whatsapp-web` manda.
 
 ### Passo 4
 

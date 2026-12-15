@@ -31,6 +31,7 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -39,7 +40,6 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     publicar_produto_fisico_no_mercado_pago["publicar-produto-fisico-no-mercado-pago"]
-    rascunhar_mensagem["rascunhar-mensagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -55,12 +55,12 @@ flowchart LR
   associar_venda_a_pessoa --> definir_cliente_da_loja
   associar_venda_a_pessoa --> definir_janela_de_contato
   associar_venda_a_pessoa --> definir_pessoa
+  associar_venda_a_pessoa --> enviar_mensagem_no_whatsapp
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
   associar_venda_a_pessoa --> manter_contato_no_whatsapp
   associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
-  associar_venda_a_pessoa --> rascunhar_mensagem
   associar_venda_a_pessoa --> rotular_item
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia

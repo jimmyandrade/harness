@@ -3,13 +3,13 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - lancar-venda
     - definir-pessoa
     - definir-cliente-da-loja
     - procurar-resposta-pronta
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - identificar-duplicata
     - rotular-item
     - manter-contato-no-whatsapp
@@ -87,9 +87,9 @@ Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa client
 
 Todo telefone coletado na venda é da pessoa cliente, mesmo sem conversa no WhatsApp, e costuma ser pessoal, o que não é problema. O negócio fala com ela só pelos `Contatos do negócio com clientes`, o do público dela quando há mais de um, e nunca pelo telefone pessoal de sócia, sócio ou equipe. Garanta que a pessoa está cadastrada como cliente em cada canal de `Canais com cadastro de clientes`, por `definir-cliente-da-loja`, com o telefone, também quando o telefone chega depois da venda, e grave na página dela de onde o número veio: a venda, a data, o ponto de contato e quem o coletou.
 
-Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `rascunhar-mensagem` com a data da venda e envie com o sim da pessoa, pelo contato do negócio que serve ao público dela, que pode ser a integração da loja com o WhatsApp. Ferramenta ou número usado que não consta nas stacks do projeto vira proposta de cadastro, sem travar o envio. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
+Com o telefone, o agradecimento pela compra é devido. Procure a resposta pronta de agradecimento por `procurar-resposta-pronta`, rascunhe por `enviar-mensagem-no-whatsapp` com a data da venda e envie com o sim da pessoa, pelo contato do negócio que serve ao público dela, que pode ser a integração da loja com o WhatsApp. Ferramenta ou número usado que não consta nas stacks do projeto vira proposta de cadastro, sem travar o envio. Sem resposta pronta, cadastre-a pelo mesmo caminho antes de rascunhar.
 
-Procure antes a conversa da pessoa pelo número e pelo nome. Quem comprou no presencial e retirou a compra lá pode não ter conversa digital com o negócio: a busca vazia não é falha, é a etapa dela. A interação digital ainda não começou, e o agradecimento é o primeiro contato, que abre a conversa, com a apresentação que `rascunhar-mensagem` manda. Diga essa etapa e a evidência, como a compra no presencial e a falta de conversa, antes do rascunho. A cidade da pessoa vem da página dela ou da venda, e o texto cita só o lugar dela.
+Procure antes a conversa da pessoa pelo número e pelo nome. Quem comprou no presencial e retirou a compra lá pode não ter conversa digital com o negócio: a busca vazia não é falha, é a etapa dela. A interação digital ainda não começou, e o agradecimento é o primeiro contato, que abre a conversa, com a apresentação que `enviar-mensagem-no-whatsapp` manda. Diga essa etapa e a evidência, como a compra no presencial e a falta de conversa, antes do rascunho. A cidade da pessoa vem da página dela ou da venda, e o texto cita só o lugar dela.
 
 O agradecimento e cada contato da régua só saem dentro da janela de contato da pessoa, como `definir-janela-de-contato` manda, conferida ao rascunhar e de novo na hora do envio. Sem janela na página, vale o `Horário de contato sem janela cadastrada`. Fora do horário, nada sai: o rascunho espera o próximo horário permitido, e o pedido de enviar já, feito de madrugada, não o substitui.
 

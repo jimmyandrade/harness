@@ -52,6 +52,7 @@ flowchart LR
     definir_tarefa["definir-tarefa"]
     definir_viagem["definir-viagem"]
     enviar_email["enviar-email"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
     organizar_emails["organizar-emails"]
@@ -59,7 +60,6 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
-    rascunhar_mensagem["rascunhar-mensagem"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     rotular_item["rotular-item"]
@@ -113,10 +113,10 @@ flowchart LR
   definir_pagamento_da_inscricao --> definir_negociacao
   definir_pagamento_da_inscricao --> definir_tarefa
   definir_pagamento_da_inscricao --> enviar_email
+  definir_pagamento_da_inscricao --> enviar_mensagem_no_whatsapp
   definir_pagamento_da_inscricao --> escrever_valor_monetario
   definir_pagamento_da_inscricao --> lancar_despesa_da_empresa
   definir_pagamento_da_inscricao --> procurar_email
-  definir_pagamento_da_inscricao --> rascunhar_mensagem
   definir_pagamento_da_inscricao --> usar_whatsapp_web
   definir_planejamento_financeiro --> definir_lancamento_financeiro
   definir_planejamento_financeiro --> gerenciar_estoque

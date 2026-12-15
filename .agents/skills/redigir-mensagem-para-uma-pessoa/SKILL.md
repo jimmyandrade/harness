@@ -3,18 +3,24 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
+    - conferir-mensagem-contra-a-conversa
     - mencionar-pessoa
     - redigir-com-tom-de-voz
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - dividir-mensagem
     - comparar-mensagem-enviada
     - conversar-no-whatsapp
     - definir-negociacao
     - definir-pessoa
+    - definir-tarefa
+    - escrever-data
+    - escrever-link
+    - definir-vocabulario
+    - procurar-agenda
     - perfilar-tom-de-voz
     - evoluir-habilidade
 ---
@@ -28,6 +34,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Pessoa que fala`: quem assina a mensagem para uma pessoa, com a empresa. Vazio, pergunte quem fala.
 "Pessoa que fala": ""
 "Modo de aprendizado": "perguntar"
+# `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
+"Formato da data na mensagem": "terça-feira, 1 de setembro de 2026"
+# `Horário de trabalho`: o da entrada `Global`. Fora dele, a mensagem traz o motivo do horário e pede desculpa. Vazio, não traz.
+"Horário de trabalho": ""
 ```
 
 ## Instruções
@@ -48,7 +58,7 @@ Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alg
 
 Quando a conversa só tem uma mensagem nossa, sem resposta, ou o número não é confirmado como o da pessoa, a abertura confirma o número antes de qualquer pedido: diga o nome, lembre quando vocês se falaram e pergunte se esse ainda é o telefone dela, com o nome completo. O pedido vem depois, na mesma mensagem, chamando-a pelo primeiro nome. Quem receber o texto sem ser ela entende a pergunta e não vê o assunto como se fosse dele.
 
-Leia também as mensagens nossas de hoje: a saudação do período sai uma vez por dia em cada conversa. Se uma mensagem nossa já saudou hoje, a seguinte começa direto, sem bom dia, boa tarde nem boa noite.
+Leia também as mensagens de hoje: a saudação do período sai uma vez por dia, quando a conversa recomeça. Com saudação nossa já enviada hoje, ou conversa em andamento, com troca de mensagens nos últimos minutos, a seguinte começa direto, sem bom dia, boa tarde nem boa noite, mesmo que a pessoa tenha saudado: responda ao que ela perguntou.
 
 ### Passo 3
 
@@ -58,11 +68,11 @@ Para uma organização ou marca que a empresa já analisou, leia a seção de vo
 
 ### Passo 4
 
-Chame a pessoa como a conversa já a chama: a forma curta ou o apelido que as nossas mensagens anteriores usaram com ela, lidas no Passo 2, ou que as notas da conversa ou da oportunidade registram como o jeito de a equipe chamá-la, volta no rascunho, mesmo que o cadastro de `definir-pessoa` traga só o nome inteiro. Quando o cadastro não tem essa forma, diga isso na resposta e proponha registrá-la em `definir-pessoa`, no campo de como a pessoa é chamada.
+Chame a pessoa como a conversa já a chama: a forma curta ou o apelido que as nossas mensagens anteriores usaram com ela, lidas no Passo 2, ou que as notas da conversa ou da oportunidade registram como o jeito de a equipe chamá-la, volta no rascunho, mesmo que o cadastro de `definir-pessoa` traga só o nome inteiro. Quando o cadastro não tem essa forma, diga isso na resposta e proponha registrá-la em `definir-pessoa`, no campo de como a pessoa é chamada. Procure também na página dela e no perfil social: o nome do pagamento não é o jeito como ela pede para ser chamada.
 
 Um apelido que nunca foi usado com ela, nem nas nossas mensagens nem nas notas, e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar.
 
-Sem nenhum dos dois, não chame por nome: o nome de um perfil ou de uma conta, como o de uma organização, não é o de quem responde.
+Sem nenhum dos dois, não chame por nome, nem numa correção: o nome de um perfil, conta comercial ou empresa não é o de quem responde.
 
 ### Passo 5
 
@@ -72,7 +82,7 @@ Quem é cordial e formal recebe o mesmo tom, e o calor não se oferece a quem n�
 
 Isso vale também quando a pessoa tem perfil de tom: os termos do perfil, como "te", entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
 
-A saudação com que ela abre a conversa volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
+A saudação com que ela abre uma conversa que recomeça volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
 
 ### Passo 6
 
@@ -93,7 +103,7 @@ A mensagem a quem pode virar parceria, ou a quem a marca quer manter por perto, 
 Monte as mensagens na ordem em que uma pessoa falaria:
 
 1. A saudação com o nome da pessoa.
-2. O motivo do horário, em mensagem própria, quando ela sai fora do horário de trabalho: diz o que de fato aconteceu, sem desculpa genérica.
+2. O motivo do horário, em mensagem própria, quando ela sai fora do `Horário de trabalho`: diz o que de fato aconteceu, sem desculpa genérica, e pede desculpa pelo horário.
 3. O agradecimento pelo que aconteceu, como a visita ou a compra com a data, e um desejo para a pessoa.
 4. O momento dela, como um fim de ano corrido, reconhecido antes do pedido.
 5. O pedido, que diz o que a gente quer e por que combina, em vez de só perguntar quando ela pode.
@@ -103,15 +113,33 @@ Quando a mensagem responde a uma proposta da pessoa, como um convite para um caf
 
 Cite só o que a conversa e o cadastro confirmam: o encontro, a compra, a data. Sem fonte, a frase sai. Nunca escreva um combinado, uma data ou um encontro que ninguém confirmou.
 
-O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim, e não como afirmação.
+O que depende de quem vende ou presta o serviço, como o que um pagamento cobre ou o que uma nota fiscal inclui, vai como pergunta de confirmação, com "certo?" no fim. O dado que o cadastro não traz, como uma inscrição, não vira "a gente não tem": pergunte à pessoa antes e diga ao contato que confirma e manda.
 
 Deixe de fora o que a pessoa acabou de dizer, como o valor que ela confirmou. Entra só o que ajuda a pessoa a responder.
 
 ### Passo 9
 
-O texto pronto passa por `redigir-com-tom-de-voz`, para o vocabulário e a classificação, e segue `rascunhar-mensagem` para ser mostrado e enviado. Quem assina pode mandar a própria versão no lugar do rascunho: compare as duas por `comparar-mensagem-enviada` e grave cada diferença.
+Antes de escrever, siga `conferir-mensagem-contra-a-conversa`: cada pergunta e cada afirmação do texto passam pela conversa de destino e pelas fontes, e o que já foi dito sai.
 
 ### Passo 10
+
+Abra com a frase de contexto e, se nenhuma mensagem nossa já saudou hoje e a conversa não está em andamento, a saudação do período. Leia o relógio por comando, como `date`, a cada versão do texto, e nunca reaproveite a saudação de uma versão anterior nem a deduza da conversa. Fora do `Horário de trabalho`, peça desculpa pelo horário.
+
+Toda data no texto vai no `Formato da data na mensagem`. Calcule o dia da semana como `escrever-data` manda. O link segue `escrever-link`.
+
+O texto não usa Markdown: negrito é um asterisco de cada lado, itálico é sublinhado, e não há título nem link entre colchetes.
+
+A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
+
+A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
+
+### Passo 11
+
+Antes de mostrar o texto, valide-o inteiro contra o vocabulário, seguindo `redigir-com-tom-de-voz`: rode a classificação do texto com as tags de quem escreve e do canal, e leia `words` e `expressions`, porque uma expressão de mais de uma palavra vem em `expressions`. Palavra proibida ou muito desaconselhada, como a que marca gênero ou o plural de tratamento, sai do texto e entra a alternativa do vocabulário. Cada correção de um texto já mostrado passa pela mesma validação antes de voltar à pessoa.
+
+O texto validado segue `enviar-mensagem-no-whatsapp` para ser mostrado e enviado. Quem assina pode mandar a própria versão no lugar do texto: compare as duas por `comparar-mensagem-enviada` e grave cada diferença.
+
+### Passo 12
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -157,7 +185,7 @@ Se você chamar o contato pelo nome do perfil, ou pelo nome inteiro do cadastro 
 
 1. Chame por nome só quem se apresentou ou consta no cadastro. O nome da conta não vale.
 2. Leia as mensagens nossas na conversa e as notas dela antes de abrir o texto: a forma curta ou o apelido que a equipe já usou com a pessoa volta no rascunho. Se o cadastro não a tem, diga isso e proponha registrá-la.
-3. Com saudação já enviada hoje, comece direto pelo assunto.
+3. Com saudação já enviada hoje, ou com a conversa em andamento, comece direto pelo assunto.
 
 ### Pergunta a uma pessoa do grupo sem marcá-la
 
@@ -205,6 +233,22 @@ Se você repetir o valor que a pessoa acabou de confirmar, ou contar a agenda da
 1. Corte o que a pessoa já disse.
 2. Responda primeiro ao que ela propôs e dê só o dado que ajuda a responder.
 
+### Dia da semana errado
+
+Se você converter "sexta-feira" contando a partir de outro dia que não hoje, ou escrever "vale até quarta" calculando de cabeça, a data sai um dia errada e a pessoa perde o prazo.
+
+1. Conte a partir de hoje e pegue o último dia com esse nome antes de hoje.
+2. Escreva a data no `Formato da data na mensagem`, com o dia da semana calculado como a regra manda.
+3. Confira o texto antes de pedir o sim.
+
+### Texto sem validar no vocabulário
+
+Se você mostrar o texto sem classificá-lo, ele traz palavra que o vocabulário desaconselha, a pessoa corrige à mão e a mesma palavra volta no texto seguinte.
+
+1. Valide o texto inteiro antes de mostrar, como o Passo 11 manda.
+2. Troque cada palavra proibida ou muito desaconselhada pela alternativa do vocabulário.
+3. Valide de novo o texto corrigido, e mostre só a versão validada.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -215,7 +259,7 @@ A mensagem saiu no nome do Caio, que a conheceu. Abriu com "Oi, Ana! Aqui é o C
 
 ### Responda a mensagem dela. Ela abriu com "Oieee, meu querido!" e já saudamos hoje.
 
-A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, e abriu com um retorno ao que ela disse. Não repetiu o bom dia. Não se apresentou, porque ela já nos conhece.
+A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, com um retorno ao que ela disse. Não repetiu o bom dia.
 
 ### Responda ao Roberto. As notas e a conversa já o chamam de "Beto", e o cadastro só tem "Roberto".
 
@@ -223,7 +267,7 @@ O rascunho abriu com "Oi, Beto!", como a equipe já o chama. A resposta disse qu
 
 ### Mande o primeiro oi a quem comprou o chaveiro e pode virar parceira, à meia-noite
 
-Escrevi mensagens curtas, uma ideia em cada: a saudação com o nome, o motivo do horário (chegamos em casa da desmontagem), o agradecimento pela compra com a data e o desejo de que o chaveiro leve gente até ela, o fim de ano corrido reconhecido antes do pedido, o pedido com a razão de combinar com a gente e a despedida "Boa noite".
+Escrevi mensagens curtas, uma ideia em cada: saudação com o nome, motivo do horário (chegamos em casa da desmontagem), o agradecimento pela compra com a data e o desejo de que o chaveiro leve gente até ela, o fim de ano corrido reconhecido, o pedido com a razão e a despedida "Boa noite".
 
 ## Casos-limite
 
@@ -232,8 +276,6 @@ Escrevi mensagens curtas, uma ideia em cada: a saudação com o nome, o motivo d
 - Sem perfil de tom: rascunhe com o rapport das últimas mensagens e diga que o perfil falta.
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
-- A conversa ou as notas já chamam a pessoa por um apelido, como "Beto", e o cadastro só tem "Roberto": use o apelido e proponha registrá-lo no cadastro.
-- Um apelido que só quem pede o texto usa, sem aparecer nas nossas mensagens nem nas notas, e que o cadastro não confirma: use o nome do cadastro e diga isso.
 - O contato só pede um dado: responda curto, sem a ordem do Passo 8.
 - A mensagem avisa um status ou uma recusa: não segue a ordem do Passo 8.
 - O horário passa da meia-noite: a despedida segue a hora do envio.
@@ -244,11 +286,10 @@ Escrevi mensagens curtas, uma ideia em cada: a saudação com o nome, o motivo d
 - A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
 - Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro, ou o jeito que a equipe já a chamou na conversa e nas notas, confirma como a pessoa é chamada. O nome inteiro do cadastro parece o mais seguro, mas volta frio a quem a equipe já chama pela forma curta. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
-- O primeiro nome parece chamar a pessoa no grupo. Só a menção real, com `@` e a escolha na lista, a notifica.
-- Explicar por que perguntamos parece educação. Dizer num grupo que estamos cadastrando uma feira expõe o nosso trabalho a todos. A pergunta sai sem o motivo.
-
 - O rascunho completo parece mais cuidadoso. A versão curta, com o fato em pergunta e a resposta primeiro ao que a pessoa propôs, é a que costuma sair.
 - "Obrigado por responder" parece educado. Agradeça pelo que a pessoa fez de verdade, e o agradecimento só fecha com o desejo.
+- O texto parece certo porque soa natural. Soar natural não é estar no vocabulário: a classificação mostra a palavra que a pessoa já recusou, como a forma que marca gênero.
+- O nome de quem atendeu parece óbvio. O nome que o cadastro ou a conversa antiga traz pode não ser o de quem falou na visita. Confirme com quem a pessoa falou antes de usar o nome, e sem fonte escreva a mensagem sem nome.
 
 ## Scripts disponíveis
 

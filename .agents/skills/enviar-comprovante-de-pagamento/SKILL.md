@@ -3,12 +3,12 @@ name: enviar-comprovante-de-pagamento
 description: Escolhe o canal do comprovante de pagamento, acha o endereço que a organização já mandou e envia o arquivo depois do sim. Usada quando a pessoa pagou algo e o comprovante precisa chegar a quem cobrou, mesmo sem dizer comprovante. NÃO serve para registrar o pagamento, lançar a despesa nem escrever o resto da mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - anexar-arquivo-no-whatsapp
     - enviar-email
     - evoluir-habilidade
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - rotular-item
 ---
 
@@ -33,7 +33,7 @@ O comprovante de pagamento segue `Canal do comprovante`. O e-mail do comprovante
 
 O e-mail sai por `enviar-email`, com o arquivo anexado e o sim da pessoa, e o WhatsApp só avisa que foi por e-mail e pede a confirmação. Com `e-mail e WhatsApp`, o arquivo vai também na conversa, antes do aviso. Sem conversa de e-mail com a organização, mande o arquivo no WhatsApp e diga isso.
 
-O arquivo no WhatsApp segue `anexar-arquivo-no-whatsapp`, e o texto que o acompanha segue `rascunhar-mensagem`.
+O arquivo no WhatsApp segue `anexar-arquivo-no-whatsapp`, e o texto que o acompanha segue `enviar-mensagem-no-whatsapp`.
 
 ### Passo 3
 
