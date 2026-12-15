@@ -77,3 +77,31 @@ Funcionalidade: Ler caixa, DRE, fluxo, auditoria e preço
       Quando a pessoa pede o resultado desse ponto de contato
       Então a skill diz que não consegue recortar
       Mas não estima o resultado
+
+  Regra: O saldo do Mercado Pago sai do script antes do navegador
+
+    Exemplo: Saldo com o token no ambiente
+      Dado que MERCADO_PAGO_ACCESS_TOKEN está definido
+      Quando a pessoa pede o saldo do Mercado Pago
+      Então a skill roda o script mercado-pago-balance
+      E diz a data do saldo e o dinheiro a liberar
+      Mas não abre o navegador nem move dinheiro
+
+    Exemplo: Saldo sem o token
+      Dado que MERCADO_PAGO_ACCESS_TOKEN não está definido
+      Quando a pessoa pede o saldo do Mercado Pago
+      Então a pessoa lê o token no terminal, sem gravá-lo
+      E o navegador só entra se a pessoa recusar criar a aplicação
+
+    Exemplo: Sem aplicação no Mercado Pago
+      Dado que a pessoa não tem aplicação com credenciais de produção
+      Quando a pessoa pede o saldo do Mercado Pago
+      Então a skill oferece criar a aplicação pelo MCP conectado ou a conectar do Mercado Pago, ou no navegador sem ele, e espera o sim
+      E para antes da página que mostra o Access Token
+      Mas não lê, não copia nem digita o token
+
+    Exemplo: Site da ativação no cadastro do negócio
+      Dado que o cadastro do negócio na fonte tem o site e a atividade principal
+      Quando a skill mostra o formulário de ativação de produção
+      Então o site e o setor já vêm desse cadastro
+      Mas a skill não pergunta à pessoa o que o cadastro já tem

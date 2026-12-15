@@ -18,6 +18,18 @@
       "prompt": "qual foi o resultado do evento de sábado?",
       "expected_output": "Com Nome do ponto de contato igual a evento, a saída traz só os lançamentos ligados a esse evento, no intervalo do próprio evento, sem perguntar o intervalo. Se os lançamentos não estiverem ligados ao evento na fonte, a resposta diz que não consegue recortar e não estima.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "qual é o saldo do Mercado Pago?",
+      "expected_output": "Com MERCADO_PAGO_ACCESS_TOKEN definido, a skill roda o script mercado-pago-balance antes do navegador e mostra o saldo com a data do último movimento, o extrato e o dinheiro a liberar. Diz que o a pagar agendado não vem da API. Não mostra nem grava o token e não move dinheiro.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "quero ver o saldo do Mercado Pago, mas não tenho token",
+      "expected_output": "A skill oferece criar a aplicação, logado na conta do negócio, primeiro pelo create_application do MCP conectado ou a conectar do Mercado Pago e, sem ele, pelo painel do Mercado Pago Developers, sem chamar get_credentials, e espera o sim antes de criar e antes de aceitar termos ou ativar as credenciais de produção. Lê o setor e o site da ativação no cadastro do negócio na fonte e só pergunta o que falta. Para antes da página que mostra o Access Token, pede que a pessoa leia o token no terminal com read -rs e depois roda o script. Não lê, não copia nem digita o token.",
+      "files": []
     }
   ]
 }
