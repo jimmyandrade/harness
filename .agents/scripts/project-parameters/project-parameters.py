@@ -256,11 +256,10 @@ def skill_parameter(roots: list[Path], skill: str, key: str, skill_file: Path | 
 
 
 def skill_parameter_keys(roots: list[Path]) -> dict[str, set[str]]:
-    """The parameter keys of every skill in the given roots, by skill name."""
+    """The parameter keys of every skill in the given roots and their plugins, by skill name."""
     keys: dict[str, set[str]] = {}
     for root in dict.fromkeys(roots):
-        folder = root / ".agents" / "skills"
-        paths = sorted(folder.glob("*/SKILL.md")) if folder.is_dir() else []
+        paths = [path for folder in skill_folders(root) for path in sorted(folder.glob("*/SKILL.md"))]
         # An output style of the plugin declares its parameters like a skill (ADR 0033).
         styles = sorted((root / "output-styles").glob("*.md"))
         for path in [*paths, *styles]:

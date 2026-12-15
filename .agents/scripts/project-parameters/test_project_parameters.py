@@ -275,5 +275,18 @@ class OutputStyleParameterKeysTest(unittest.TestCase):
             self.assertEqual(parameters.skill_parameter_keys([root]), {"responder-a-pessoa": {"Idioma das respostas"}})
 
 
+class PluginSkillParameterKeysTest(unittest.TestCase):
+    def test_should_read_the_parameters_of_a_skill_in_a_plugin_of_the_root(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            skill = root / "plugins" / "retail" / "skills" / "lancar-venda"
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text(
+                "---\nname: lancar-venda\n---\n\n# Lançar venda\n\n## Parâmetros de configuração\n\n```yaml\n\"Banco de vendas\": \"\"\n```\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(parameters.skill_parameter_keys([root]), {"lancar-venda": {"Banco de vendas"}})
+
+
 if __name__ == "__main__":
     unittest.main()
