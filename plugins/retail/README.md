@@ -13,6 +13,7 @@ flowchart LR
   subgraph retail["retail"]
     associar_venda_a_pessoa["associar-venda-a-pessoa"]
     auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
+    conciliar_venda["conciliar-venda"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
@@ -34,7 +35,6 @@ flowchart LR
     definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
@@ -71,6 +71,9 @@ flowchart LR
   auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
   auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
   auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
+  conciliar_venda --> conciliar_recebimento
+  conciliar_venda --> lancar_venda
+  conciliar_venda --> procurar_venda
   definir_cliente_da_loja --> definir_perfil_social
   definir_cliente_da_loja --> definir_pessoa
   definir_cliente_da_loja --> definir_tarefa
@@ -88,9 +91,9 @@ flowchart LR
   gerenciar_estoque --> mesclar_registro
   lancar_venda --> associar_venda_a_pessoa
   lancar_venda --> conciliar_recebimento
+  lancar_venda --> conciliar_venda
   lancar_venda --> definir_lancamento_financeiro
   lancar_venda --> definir_perfil_social
-  lancar_venda --> escrever_link
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
   lancar_venda --> lancar_despesa_da_empresa
@@ -100,6 +103,7 @@ flowchart LR
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> sincronizar_estoque_dos_canais
+  procurar_venda --> conciliar_venda
   procurar_venda --> definir_grafia
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda

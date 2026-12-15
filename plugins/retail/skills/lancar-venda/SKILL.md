@@ -1,14 +1,17 @@
 ---
 name: lancar-venda
-description: Use essa habilidade sempre que for cadastrar, completar, corrigir ou conciliar uma venda de um ou mais produtos, ou marcar unidades como vendidas, mesmo sem dizer venda. NÃO use para só saber se a venda já foi lançada, lançar um gasto, cadastrar a pessoa ou o produto, definir o preço, mover o estoque, nem vender um bem durável.
+description: Use essa habilidade sempre que for cadastrar, completar ou corrigir uma venda de um ou mais produtos, ou marcar unidades como vendidas, mesmo sem dizer venda. NÃO use para conciliar a mesma venda vinda de outra fonte, só saber se a venda já foi lançada, lançar um gasto, cadastrar a pessoa ou o produto, definir o preço, mover o estoque, nem vender um bem durável.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-create-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.23.1"
+  version: "0.24.0"
   aliases:
     - definir-venda
+  models:
+    - venda-lancada
   related:
+    - conciliar-venda
     - conciliar-recebimento
     - definir-lancamento-financeiro
     - associar-venda-a-pessoa
@@ -22,7 +25,6 @@ metadata:
     - procurar-venda
     - definir-perfil-social
     - registrar-ciclo-do-ativo
-    - escrever-link
     - publicar-produto-fisico-na-loja-virtual
 ---
 
@@ -50,7 +52,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Cadastrar, completar, corrigir ou conciliar uma venda de um ou mais produtos é esta habilidade. A venda fica em `Banco de vendas`. Este texto usa conceitos, como a data real da venda, o valor inferido e o valor pago, e o mapeamento de dados do projeto diz o nome de cada propriedade.
+Cadastrar, completar ou corrigir uma venda de um ou mais produtos é esta habilidade. A mesma venda vinda de outra fonte, como o pedido da loja lançado depois, segue `conciliar-venda`. A venda fica em `Banco de vendas`. Este texto usa conceitos, como a data real da venda, o valor inferido e o valor pago, e o mapeamento de dados do projeto diz o nome de cada propriedade.
 
 A página de venda serve para acompanhar a evolução das vendas e o retorno. A evolução usa a data real e as peças. O retorno por ponto de contato usa o ponto já vinculado. Não crie propriedade de retorno e não grave um número para ele.
 
@@ -59,6 +61,7 @@ A página de venda serve para acompanhar a evolução das vendas e o retorno. A 
 ```mermaid
 flowchart LR
   Q{O pedido é?} -->|venda de produtos| A[Lança aqui]
+  Q -->|outra fonte da mesma venda| C[conciliar-venda]
   Q -->|gasto| D[lancar-despesa-da-empresa]
   Q -->|frase mista de caixa| L[definir-lancamento-financeiro]
   Q -->|preço| P[registrar-preco-de-produto-fisico]
@@ -73,7 +76,7 @@ Antes de criar, siga `procurar-venda` com o número do pedido, o link do pedido 
 
 Venda pedida só pela data e pelo lugar, ou só pelo comprovante do meio de pagamento, como o recibo da maquininha: leia a atividade do meio de pagamento do projeto na data, pelo ID do comprovante quando houver, como a maquininha, o QR Code ou o link, e traga o valor bruto, a taxa, o líquido, o meio, as parcelas, os últimos dígitos, o ID da transação e a lista de produtos. Não peça esses dados à pessoa: pergunte só o que a fonte não traz, como a unidade escolhida e quem confirmou o tamanho.
 
-Complete só o que falta. Corrija só o que está errado. Dado válido que já está na propriedade certa permanece. Não reescreva a página. Dado no lugar errado, correção e reversão seguem o Passo 9.
+Complete só o que falta. Corrija só o que está errado. Dado válido que já está na propriedade certa permanece. Não reescreva a página. Dado no lugar errado, correção e reversão seguem o Passo 8.
 
 ### Passo 3
 
@@ -107,11 +110,7 @@ Venda que também vai para a loja on-line: com o sim ao plano, crie antes o pedi
 
 Produto fora da loja entra como item avulso, com a variante e o preço pago, sem baixar estoque. Sem permissão para criar o pedido, crie um rascunho, conclua-o como pago e registre a retirada, sem avisar a cliente.
 
-Quando o pedido da loja on-line é lançamento retroativo de uma venda que já ocorreu, siga `procurar-venda` para achar a venda original pela data real, pelo cliente e pelas unidades. Vincule o pedido nessa página. Não crie outra. Sem a venda original, pare e pergunte.
-
-A data da loja fica no campo de lançamento na loja. Pedido, ID da confirmação e link do pedido entram para conciliar com o canal. Data real, meio de pagamento, valor e contexto permanecem. Contexto é cliente, unidades, conjunto, ponto de contato, local e forma de entrega. O meio e o valor do lançamento tardio não substituem os da venda real.
-
-Pedido, ID da confirmação e ID da transação são três dados separados. O número do pedido não confirma a venda nem identifica a transação.
+Pedido da loja on-line de uma venda que já ocorreu: siga `conciliar-venda`. Não crie outra venda.
 
 ### Passo 5
 
@@ -135,49 +134,27 @@ Entrega em mãos no ponto de contato: o custo de frete para a loja pode ficar va
 
 ### Passo 7
 
-Concilie a loja on-line, o comprovante, o relato e qualquer outra fonte da mesma venda, por campo. O valor recebido segue `conciliar-recebimento`. O valor com frete pode vir da loja. O valor inferido vem das peças.
-
-Fonte que diverge: mostre o diff por campo antes de alterar o valor ambíguo. A pessoa confirma qual valor e qual fonte são canônicos naquele campo. Essa confirmação não vale para os outros campos. Não escolha uma fonte para todos os campos. A decisão canônica segue o Passo 9, antes da alteração.
-
-### Passo 8
-
 Grave a forma de entrega em toda venda. A situação da nota fiscal é calculada pela data de emissão, pela forma de entrega e pela data da venda. Não preencha.
 
 Venda a partir de `Início da nota no envio` com forma de entrega diferente de `Forma de entrega sem envio` precisa de nota fiscal antes da postagem, mesmo para pessoa física. Nessa venda, diga se a nota falta e peça a emissão antes da etiqueta. A data de emissão só entra quando a nota existe.
 
 Um dos dois parâmetros vazio: pergunte uma vez se o projeto exige a nota no envio e não imponha regra. Quando um deles mudar, proponha trocar os mesmos valores no começo da fórmula da situação da nota e espere o sim.
 
-### Passo 9
+### Passo 8
 
-Migração, correção, reversão e decisão de conciliação registram a trilha num comentário da página, antes de apagar, mover ou reverter. O comentário diz o que mudou, por que mudou, qual fonte foi usada e quando a alteração aconteceu. Completar um campo vazio não exige esse comentário. O chat não substitui o comentário.
+Migração, correção e reversão registram a trilha num comentário da página, antes de apagar, mover ou reverter. O comentário diz o que mudou, por que mudou, qual fonte foi usada e quando a alteração aconteceu. Completar um campo vazio não exige esse comentário. O chat não substitui o comentário.
 
 Propriedade que não existe: sugira e espere o sim. Não crie. Um caso isolado não remodela a lista.
 
-### Passo 10
+### Passo 9
 
-A resposta de cada venda lançada, completada, corrigida ou conciliada, e de cada unidade marcada como vendida, traz o link de cada venda, de cada unidade, da variante de cada unidade e do produto, para a pessoa navegar e conferir. Com `Banco de unidades` vazio, traz o link da venda e do produto. Cada link segue `escrever-link`.
+Leia o modelo de saída `venda-lancada` quando for gerar a saída.
 
 Unidade marcada como vendida sem venda vinculada: diga qual é e pergunte. Não crie a venda.
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
-
-### Venda duplicada pelo retroativo
-
-Se você criar uma página nova porque o pedido da loja chegou depois, a venda original e o canal ficam separados.
-
-1. Siga `procurar-venda` com a data real, o cliente e as unidades.
-2. Vincule o pedido nessa página. Grave a data da loja, o pedido, a confirmação e o link.
-3. Deixe data real, pagamento, valor e contexto como estão. Sem a venda original, pare e pergunte.
-
-### Diff pulado
-
-Se você alterar um valor ambíguo sem mostrar o diff, a venda troca de fonte sem a pessoa ver.
-
-1. Mostre o valor atual, o proposto e a fonte de cada campo.
-2. A pessoa confirma o valor e a fonte canônicos daquele campo. A confirmação não vale para os outros.
-3. Não escolha uma fonte como superior para todos os campos.
 
 ### Lugar no papel errado
 
@@ -193,7 +170,7 @@ Se você gravar taxa, repasse ou erro de lançamento como desconto, o resultado 
 
 1. Deixe o preço nominal e o desconto comercial aplicado calculados. Grave o motivo.
 2. Separe valor pago pelos produtos, valor recebido, crédito usado e meio efetivo.
-3. Taxa e repasse ficam nos campos deles. Divergência segue o Passo 7.
+3. Taxa e repasse ficam nos campos deles. Divergência entre fontes segue `conciliar-venda`.
 
 ### Fórmula preenchida
 
@@ -210,14 +187,6 @@ Se você preencher as peças vendidas ou alterar o saldo, o histórico e o rastr
 1. Vincule a pessoa cliente, o conjunto e as unidades com as variantes que já existem, e marque cada unidade como vendida.
 2. Deixe as peças vendidas e os tipos de peças calculados.
 3. Deixe a quantidade dos canais em `sincronizar-estoque-dos-canais`.
-
-### Resposta sem os links
-
-Se você responder só com o resumo da venda, ou só disser que marcou as unidades como vendidas, a pessoa precisa procurar cada página na fonte de dados para conferir.
-
-1. Ponha o link de cada venda, de cada unidade, da variante de cada unidade e do produto, também quando só marcou unidades como vendidas.
-2. Com `Banco de unidades` vazio, ponha o link da venda e do produto.
-3. Escreva cada link como `escrever-link` manda.
 
 ### Tamanho confirmado sem fonte
 
@@ -245,7 +214,7 @@ Se você criar uma propriedade de retorno ou gravar um número para ele, a lista
 
 ### Auditoria só no chat
 
-Se você deixar migração, correção, reversão ou decisão de conciliação só no chat, a trilha some.
+Se você deixar migração, correção ou reversão só no chat, a trilha some.
 
 1. Comente na página o que mudou, por que mudou, a fonte e quando a alteração aconteceu.
 2. Faça isso antes de apagar, mover ou reverter.
@@ -271,14 +240,6 @@ A venda ficou nas vendas, com a data real e as peças. Não criei propriedade de
 
 Vinculei as unidades que já existiam. Não criei pessoa nem produto. O valor inferido continuou calculado. A resposta trouxe o link da venda, das duas unidades, da variante de cada uma e do produto.
 
-### O pedido foi lançado retroativamente na loja. Preserve a data real da venda.
-
-A data real ficou na data e hora da venda. A data da loja ficou no lançamento na loja. O meio de pagamento real não foi trocado.
-
-### Concilie esta venda. Os valores divergem entre as fontes.
-
-Mostrei o diff por campo, inclusive da outra fonte. A pessoa confirmou o valor e a fonte canônicos de cada campo. Não usei uma fonte para a venda inteira.
-
 ### Confirme onde a venda aconteceu, onde a pessoa retirou e para onde foi o envio.
 
 O ponto de contato ficou no lugar em que a venda aconteceu. A retirada ficou no local da retirada. O destino do envio não entrou nesses campos. Sugeri a propriedade e esperei o sim.
@@ -298,16 +259,14 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 - Taxa, repasse ou diferença sem explicação: não grave como desconto. Mostre o diff e pergunte.
 - Retirada sem local, ou venda sem o ponto de contato em que aconteceu: confirme antes de gravar.
 - Origem do estoque, destino do envio, local de processamento ou um local da venda diferente do ponto de contato: não grave em ponto de contato nem em local da retirada. Sugira e espere o sim.
-- Há outra fonte da mesma venda: ela entra no diff do campo em que diverge. O canônico daquele campo não vale para os outros.
-- Lançamento retroativo sem a venda original na lista: pare e pergunte. Não crie uma segunda venda a partir do pedido tardio.
-- Reversão ou decisão de conciliação: o comentário da página vem antes da alteração e traz o que mudou, o porquê, a fonte e quando.
+- Outra fonte da mesma venda, como o pedido tardio da loja: `conciliar-venda`.
+- Reversão: o comentário da página vem antes da alteração e traz o que mudou, o porquê, a fonte e quando.
 - Entrada no extrato sem venda ou liberação a conciliar: `conciliar-recebimento`.
 - `Banco de unidades` vazio: não vincule unidade, não marque a situação dela e não mexa no saldo.
 - Gasto: `lancar-despesa-da-empresa`. Frase mista de caixa: `definir-lancamento-financeiro`. Insumo: `gerenciar-estoque`. Venda de bem durável: `registrar-ciclo-do-ativo`.
 
 ## Pegadinhas
 
-- O pedido tardio na loja parece uma venda nova. Ele vincula a venda original. Data, pagamento, valor e contexto reais permanecem.
 - Um tamanho dito com segurança parece confirmado. Sem a fonte e sem medida, é só um tamanho dito, e a etiqueta pode estar errada.
 - Vincular a unidade parece terminar a venda. A unidade continua em estoque até alguém marcar a situação dela como vendida.
 - Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. A quantidade dos canais fica em `sincronizar-estoque-dos-canais`.

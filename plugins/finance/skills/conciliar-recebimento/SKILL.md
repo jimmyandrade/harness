@@ -5,8 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.3.4"
   related:
+    - conciliar-venda
     - lancar-venda
     - definir-lancamento-financeiro
     - lancar-despesa-da-empresa
@@ -61,7 +62,7 @@ Quando a fonte permite uma nota na transação, grave nela a ligação de volta 
 
 Ligue cada liberação a uma venda pelo ID da transação. Sem o ID, use o valor bruto e a hora da cobrança. Quando duas vendas têm o mesmo bruto, mostre a ligação e espere a pessoa confirmar. Não ligue pela ordem.
 
-Liberação que diverge do que a venda já tem: mostre o diff por campo e siga a decisão canônica de `lancar-venda`.
+Liberação que diverge do que a venda já tem: siga `conciliar-venda`, com o diff por campo e a fonte canônica confirmada.
 
 ### Passo 4
 

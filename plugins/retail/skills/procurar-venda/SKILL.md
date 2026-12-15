@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - definir-grafia
     - evoluir-habilidade
     - lancar-despesa-da-empresa
+    - conciliar-venda
     - lancar-venda
     - procurar-antes-de-perguntar
 ---
@@ -35,7 +36,8 @@ Saber se uma venda já foi lançada, ou quais vendas houve, é esta habilidade. 
 ```mermaid
 flowchart LR
   Q{O pedido é?} -->|saber se a venda existe ou quais houve| A[Procura aqui]
-  Q -->|cadastrar, completar, corrigir ou conciliar a venda| L[lancar-venda]
+  Q -->|cadastrar, completar ou corrigir a venda| L[lancar-venda]
+  Q -->|conciliar a mesma venda de outra fonte| C[conciliar-venda]
   Q -->|gasto| D[lancar-despesa-da-empresa]
 ```
 
