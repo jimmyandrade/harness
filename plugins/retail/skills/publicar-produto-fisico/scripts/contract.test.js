@@ -6,8 +6,26 @@ import vm from "node:vm";
 
 const read = (/** @type {string} */ name) => readFileSync(new URL(`./${name}`, import.meta.url), "utf8");
 
-/** Every adapter of a sales channel, by the name the skill uses for it. */
-const ADAPTERS = ["mercado-pago"];
+/**
+ * Every adapter of a sales channel, by the name the skill uses for it, with how its channel answers a read
+ * of one item. The item is in the shape the port compares: `id`, `title`, `price`, `sku`, `quantity`.
+ * @type {Record<string, (item: Record<string, unknown>) => unknown>}
+ */
+const ADAPTERS = {
+  "mercado-pago": (item) => item,
+  shopify: (item) => ({
+    data: {
+      productVariant: {
+        id: item.id,
+        title: item.title,
+        sku: item.sku,
+        price: String(item.price),
+        inventoryQuantity: item.quantity,
+        product: { id: "gid://shopify/Product/1", title: item.title, handle: "short", status: "ACTIVE" },
+      },
+    },
+  }),
+};
 
 /** Objects made inside the vm have its prototypes, so compare them as plain JSON. */
 const plain = (/** @type {unknown} */ value) => JSON.parse(JSON.stringify(value));
@@ -28,7 +46,12 @@ function load(adapter, route = () => ({ body: {} })) {
   vm.runInContext(read("port.js"), context);
   vm.runInContext(read(`${adapter}.js`), context);
   const scope = /** @type {any} */ (window);
-  return { port: scope.productPort, adapter: scope.productAdapters?.[adapter] };
+  const found = scope.productAdapters?.[adapter];
+  // An adapter reached through a tool the agent calls, such as a connected MCP, gets the call from outside.
+  if (typeof found?.connect === "function") {
+    found.connect(async (/** @type {unknown} */ request) => (await fetch("graphql", { method: "POST", body: JSON.stringify(request) })).json());
+  }
+  return { port: scope.productPort, adapter: found };
 }
 
 describe("productPort", () => {
@@ -79,7 +102,7 @@ describe("productPort", () => {
   });
 });
 
-for (const name of ADAPTERS) {
+for (const [name, answer] of Object.entries(ADAPTERS)) {
   describe(`the ${name} adapter`, () => {
     it("is registered under its channel name", () => {
       const { adapter } = load(name);
@@ -100,7 +123,7 @@ for (const name of ADAPTERS) {
     describe("when verify finds the item as the registry says", () => {
       it("returns no differences", async () => {
         const item = { id: "X1", title: "Short P", price: 160, sku: "SHO-1-P", quantity: 1 };
-        const { adapter } = load(name, () => ({ body: item }));
+        const { adapter } = load(name, () => ({ body: answer(item) }));
 
         const result = await adapter.verify("X1", { price: 160, sku: "SHO-1-P" });
 
@@ -111,7 +134,7 @@ for (const name of ADAPTERS) {
     describe("when verify finds a field the channel changed", () => {
       it("returns the field with the registry value and the channel value", async () => {
         const item = { id: "X1", title: "Short P", price: 160, sku: null, quantity: 1 };
-        const { adapter } = load(name, () => ({ body: item }));
+        const { adapter } = load(name, () => ({ body: answer(item) }));
 
         const result = await adapter.verify("X1", { price: 160, sku: "SHO-1-P" });
 

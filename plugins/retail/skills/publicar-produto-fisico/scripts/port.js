@@ -39,7 +39,7 @@
     return differences;
   }
 
-  const scope = /** @type {any} */ (window);
+  const scope = /** @type {any} */ (typeof window !== "undefined" ? window : globalThis);
   scope.productPort = { OPERATIONS, isValidSku, compareFields };
   scope.productAdapters = scope.productAdapters ?? {};
 })();

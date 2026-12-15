@@ -4,12 +4,12 @@ description: Cadastra e atualiza um produto físico num canal de venda, como o c
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
     - registrar-preco-de-produto-fisico
-    - publicar-produto-fisico-na-loja-virtual
+    - publicar-produto-fisico-na-shopify
     - sincronizar-estoque-dos-canais
     - auditar-publicacao-do-produto
     - lancar-venda
@@ -22,7 +22,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade ou na de um nome de `metadata.aliases`, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Valor vazio: pergunte uma vez e não escolha.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, na de um nome de `metadata.aliases` ou na da habilidade de canal que a chamou, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Valor vazio: pergunte uma vez e não escolha.
 ```yaml
 # `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual. O canal não guarda a foto original: ela é copiada de lá, nunca baixada e subida à mão.
 "Fonte da verdade das fotos": ""
@@ -41,7 +41,7 @@ O registro de produtos do projeto manda: nome, descrição, preço, custo, taman
 
 Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
 
-A publicação na loja virtual segue `publicar-produto-fisico-na-loja-virtual`. Os outros canais seguem esta habilidade, cada um pelo adaptador dele.
+Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
 
 ### Passo 2
 
@@ -193,10 +193,12 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 - `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)` e `compareFields(registro, canal)`, e o `productAdapters` que cada adaptador preenche.
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
+- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
-- `scripts/mercado-pago.test.js`: os testes do adaptador do Mercado Pago.
+- `scripts/mercado-pago.test.js` e `scripts/shopify.test.js`: os testes de cada adaptador.
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
 3. Chame as operações, como `await productAdapters["mercado-pago"].update(id, { picture_id })`, e leia `unexpected`.
-4. Adaptador novo: crie `scripts/<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente o nome em `ADAPTERS` do `contract.test.js`.
+4. Num canal alcançado por uma ferramenta que o agente chama, como o MCP conectado, rode o `plan` da operação, mande pela ferramenta e passe a resposta ao `parse`, sem página.
+5. Adaptador novo: crie `scripts/<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente em `ADAPTERS` do `contract.test.js` o nome e a forma da resposta do canal a uma leitura.

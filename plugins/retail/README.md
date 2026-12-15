@@ -21,7 +21,7 @@ flowchart LR
     lancar_venda["lancar-venda"]
     procurar_venda["procurar-venda"]
     publicar_produto_fisico["publicar-produto-fisico"]
-    publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
+    publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
   end
   subgraph core["Core"]
     consultar_vocabulario["consultar-vocabulario"]
@@ -68,7 +68,7 @@ flowchart LR
   auditar_publicacao_do_produto --> definir_grafia
   auditar_publicacao_do_produto --> procurar_antes_de_perguntar
   auditar_publicacao_do_produto --> publicar_produto_fisico
-  auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
+  auditar_publicacao_do_produto --> publicar_produto_fisico_na_shopify
   auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
   auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
   conciliar_venda --> conciliar_recebimento
@@ -99,7 +99,7 @@ flowchart LR
   lancar_venda --> lancar_despesa_da_empresa
   lancar_venda --> procurar_antes_de_perguntar
   lancar_venda --> procurar_venda
-  lancar_venda --> publicar_produto_fisico_na_loja_virtual
+  lancar_venda --> publicar_produto_fisico_na_shopify
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> sincronizar_estoque_dos_canais
@@ -112,14 +112,15 @@ flowchart LR
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
   publicar_produto_fisico --> procurar_antes_de_perguntar
-  publicar_produto_fisico --> publicar_produto_fisico_na_loja_virtual
+  publicar_produto_fisico --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> registrar_preco_de_produto_fisico
   publicar_produto_fisico --> sincronizar_estoque_dos_canais
-  publicar_produto_fisico_na_loja_virtual --> consultar_vocabulario
-  publicar_produto_fisico_na_loja_virtual --> definir_vocabulario
-  publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
-  publicar_produto_fisico_na_loja_virtual --> procurar_antes_de_perguntar
-  publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
-  publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
-  publicar_produto_fisico_na_loja_virtual --> sincronizar_estoque_dos_canais
+  publicar_produto_fisico_na_shopify --> consultar_vocabulario
+  publicar_produto_fisico_na_shopify --> definir_vocabulario
+  publicar_produto_fisico_na_shopify --> identificar_duplicata
+  publicar_produto_fisico_na_shopify --> procurar_antes_de_perguntar
+  publicar_produto_fisico_na_shopify --> publicar_produto_fisico
+  publicar_produto_fisico_na_shopify --> redigir_com_tom_de_voz
+  publicar_produto_fisico_na_shopify --> registrar_preco_de_produto_fisico
+  publicar_produto_fisico_na_shopify --> sincronizar_estoque_dos_canais
 ```

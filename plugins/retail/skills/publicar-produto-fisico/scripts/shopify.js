@@ -1,0 +1,252 @@
+// @ts-check
+// The Shopify adapter of the port in port.js. The store is reached through the connected MCP, which the agent
+// calls, so this file builds each GraphQL operation and reads its answer; it never holds a token.
+//
+// From the command line, with no browser:
+//   node shopify.js plan <operation> <arguments...>   prints { query, variables } to send with the MCP
+//   node shopify.js parse <operation> < answer.json    prints the result read from the MCP answer
+//   node shopify.js verify '<registry json>' < answer.json   compares a read answer with the registry
+// Arguments that are objects go as JSON. In a page or a test, `productAdapters.shopify.connect(execute)` takes
+// a function that sends `{ query, variables }` and resolves to the GraphQL answer, and the operations run whole.
+
+(() => {
+  const scope = /** @type {any} */ (typeof window !== "undefined" ? window : globalThis);
+
+  /**
+   * @typedef {{query: string, variables: Record<string, unknown>}} Request
+   * @typedef {{
+   *   id: string, title: string, price: number, sku: string | null, quantity: number | null,
+   *   productId: string, productTitle: string, handle: string, status: string
+   * }} Item
+   */
+
+  const VARIANT_FIELDS = "id title sku price inventoryQuantity product { id title handle status }";
+  /** Fields read again after an update and compared with what was sent. */
+  const CHECKED_FIELDS = ["price", "sku", "quantity", "status"];
+
+  /**
+   * Stops on GraphQL errors or on the user errors of a mutation payload.
+   * @param {any} answer
+   * @param {string} [payload] the root field of a mutation, whose `userErrors` are read
+   */
+  function data(answer, payload) {
+    if (answer?.errors?.length) throw new Error(answer.errors.map((/** @type {any} */ e) => e.message).join("; "));
+    const result = answer?.data ?? answer;
+    const errors = payload ? result?.[payload]?.userErrors ?? [] : [];
+    if (errors.length) throw new Error(errors.map((/** @type {any} */ e) => `${(e.field ?? []).join(".")}: ${e.message}`).join("; "));
+    return result;
+  }
+
+  /**
+   * The variant in the shape the port compares. Shopify answers the price as a string.
+   * @param {any} variant
+   * @returns {Item}
+   */
+  function toItem(variant) {
+    return {
+      id: variant.id,
+      title: variant.title,
+      price: Number(variant.price),
+      sku: variant.sku ?? null,
+      quantity: variant.inventoryQuantity ?? null,
+      productId: variant.product?.id,
+      productTitle: variant.product?.title,
+      handle: variant.product?.handle,
+      status: variant.product?.status,
+    };
+  }
+
+  /** Each operation as the request to send and the reading of its answer. */
+  const operations = {
+    find: {
+      /** @param {string} sku */
+      plan: (sku) => ({
+        query: `query Find($query: String!) { productVariants(first: 100, query: $query) { nodes { ${VARIANT_FIELDS} } } }`,
+        variables: { query: `sku:"${sku}"` },
+      }),
+      /** The search also matches a longer SKU, so keep only the exact one. */
+      parse: (/** @type {any} */ answer, /** @type {string} */ sku) =>
+        data(answer).productVariants.nodes.map(toItem).filter((/** @type {Item} */ item) => item.sku === sku),
+    },
+    read: {
+      /** @param {string} id */
+      plan: (id) => ({
+        query: `query Read($id: ID!) { productVariant(id: $id) { ${VARIANT_FIELDS} } }`,
+        variables: { id },
+      }),
+      parse: (/** @type {any} */ answer, /** @type {string} */ id) => {
+        const variant = data(answer).productVariant;
+        if (!variant) throw new Error(`${id ?? "the variant"} was not found`);
+        return toItem(variant);
+      },
+    },
+    update: {
+      /**
+       * Prices and SKUs live in the variant; the title, the description and the handle live in the product.
+       * @param {string} id
+       * @param {string} productId
+       * @param {{price?: number, sku?: string, compareAtPrice?: number}} changes
+       */
+      plan: (id, productId, changes) => {
+        /** @type {Record<string, unknown>} */
+        const input = { id };
+        if (changes.price !== undefined) input.price = String(changes.price);
+        if (changes.compareAtPrice !== undefined) input.compareAtPrice = String(changes.compareAtPrice);
+        if (changes.sku !== undefined) input.inventoryItem = { sku: changes.sku };
+        return {
+          query:
+            "mutation Update($productId: ID!, $variants: [ProductVariantsBulkInput!]!) { productVariantsBulkUpdate(productId: $productId, variants: $variants) { userErrors { field message } } }",
+          variables: { productId, variants: [input] },
+        };
+      },
+      parse: (/** @type {any} */ answer) => data(answer, "productVariantsBulkUpdate").productVariantsBulkUpdate,
+    },
+    create: {
+      /** @param {Record<string, unknown>} input a ProductSetInput, with options and variants */
+      plan: (input) => ({
+        query:
+          "mutation Create($input: ProductSetInput!) { productSet(input: $input, synchronous: true) { product { id handle } userErrors { field message } } }",
+        variables: { input },
+      }),
+      parse: (/** @type {any} */ answer) => {
+        const response = data(answer).productSet;
+        return { ok: !response.userErrors?.length && Boolean(response.product), response };
+      },
+    },
+    uploadPicture: {
+      /**
+       * The store copies the file from its source address.
+       * @param {string} url
+       * @param {string} name
+       */
+      plan: (url, name) => ({
+        query:
+          "mutation Upload($files: [FileCreateInput!]!) { fileCreate(files: $files) { files { id } userErrors { field message } } }",
+        variables: { files: [{ originalSource: url, filename: name, contentType: "IMAGE" }] },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "fileCreate").fileCreate.files[0].id,
+    },
+    changeHandle: {
+      /**
+       * Changes the handle and asks the store to redirect the old address to the new one.
+       * @param {string} productId
+       * @param {string} handle
+       */
+      plan: (productId, handle) => ({
+        query:
+          "mutation ChangeHandle($product: ProductUpdateInput!) { productUpdate(product: $product) { product { handle } userErrors { field message } } }",
+        variables: { product: { id: productId, handle, redirectNewHandle: true } },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate.product,
+    },
+    redirectsTo: {
+      /**
+       * Redirects whose target is this path, to point them at the new address and avoid a chain.
+       * @param {string} path
+       */
+      plan: (path) => ({
+        query: "query RedirectsTo($query: String!) { urlRedirects(first: 100, query: $query) { nodes { id path target } } }",
+        variables: { query: `target:"${path}"` },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer).urlRedirects.nodes,
+    },
+    repointRedirect: {
+      /**
+       * @param {string} id
+       * @param {string} target
+       */
+      plan: (id, target) => ({
+        query:
+          "mutation Repoint($id: ID!, $urlRedirect: UrlRedirectInput!) { urlRedirectUpdate(id: $id, urlRedirect: $urlRedirect) { urlRedirect { id path target } userErrors { field message } } }",
+        variables: { id, urlRedirect: { target } },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "urlRedirectUpdate").urlRedirectUpdate.urlRedirect,
+    },
+  };
+
+  /** @type {((request: Request) => Promise<unknown>) | null} */
+  let execute = null;
+
+  /**
+   * @param {keyof typeof operations} name
+   * @param {unknown[]} args
+   */
+  async function run(name, ...args) {
+    if (!execute) throw new Error("Call productAdapters.shopify.connect(execute), or send plan.<operation> with the connected MCP.");
+    const operation = /** @type {any} */ (operations[name]);
+    return operation.parse(await execute(operation.plan(...args)), ...args);
+  }
+
+  /**
+   * Reads the variant and compares it with what the registry says, field by field.
+   * @param {Item} item
+   * @param {Record<string, unknown>} expected
+   */
+  function differences(item, expected) {
+    return scope.productPort.compareFields(expected, item);
+  }
+
+  /**
+   * Reads the variant, sends the changes, and reads it again.
+   * @param {string} id
+   * @param {{price?: number, sku?: string, compareAtPrice?: number}} changes
+   */
+  async function update(id, changes) {
+    const before = await run("read", id);
+    await run("update", id, before.productId, changes);
+    const after = await run("read", id);
+    /** @type {Record<string, [unknown, unknown]>} */
+    const changed = {};
+    /** @type {Record<string, [unknown, unknown]>} */
+    const unexpected = {};
+    for (const field of CHECKED_FIELDS) {
+      const old = /** @type {any} */ (before)[field];
+      const now = /** @type {any} */ (after)[field];
+      const expected = field in changes ? /** @type {any} */ (changes)[field] : old;
+      if (now !== old) changed[field] = [old, now];
+      if (field !== "status" && now !== expected) unexpected[field] = [expected, now];
+    }
+    return { before, after, changed, unexpected };
+  }
+
+  scope.productAdapters = scope.productAdapters ?? {};
+  scope.productAdapters.shopify = {
+    unsupported: [],
+    connect: (/** @type {(request: Request) => Promise<unknown>} */ fn) => {
+      execute = fn;
+    },
+    plan: Object.fromEntries(Object.entries(operations).map(([name, op]) => [name, op.plan])),
+    parse: Object.fromEntries(Object.entries(operations).map(([name, op]) => [name, op.parse])),
+    differences,
+    find: (/** @type {string} */ sku) => run("find", sku),
+    read: (/** @type {string} */ id) => run("read", id),
+    create: (/** @type {Record<string, unknown>} */ input) => run("create", input),
+    update,
+    uploadPicture: (/** @type {string} */ url, /** @type {string} */ name) => run("uploadPicture", url, name),
+    verify: async (/** @type {string} */ id, /** @type {Record<string, unknown>} */ expected) => {
+      const item = await run("read", id);
+      return { item, differences: differences(item, expected) };
+    },
+    changeHandle: (/** @type {string} */ productId, /** @type {string} */ handle) => run("changeHandle", productId, handle),
+    redirectsTo: (/** @type {string} */ path) => run("redirectsTo", path),
+    repointRedirect: (/** @type {string} */ id, /** @type {string} */ target) => run("repointRedirect", id, target),
+  };
+
+  /** The command line, when Node runs this file directly. */
+  const node = scope.process;
+  if (typeof window === "undefined" && node?.argv?.[1] && /shopify\.js$/.test(node.argv[1])) {
+    const fs = node.getBuiltinModule("node:fs");
+    const path = node.getBuiltinModule("node:path");
+    (0, eval)(fs.readFileSync(path.join(path.dirname(node.argv[1]), "port.js"), "utf8"));
+    const [mode, name, ...rest] = node.argv.slice(2);
+    const args = rest.map((/** @type {string} */ arg) => (/^[[{]/.test(arg) ? JSON.parse(arg) : arg));
+    const answer = () => JSON.parse(fs.readFileSync(0, "utf8"));
+    const print = (/** @type {unknown} */ value) => node.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
+    if (mode === "plan") print(/** @type {any} */ (operations)[name].plan(...args));
+    else if (mode === "parse") print(/** @type {any} */ (operations)[name].parse(answer(), ...args));
+    else if (mode === "verify") {
+      const item = operations.read.parse(answer(), "the variant");
+      print({ item, differences: differences(item, JSON.parse(name)) });
+    } else throw new Error("Use: node shopify.js plan|parse <operation> [arguments] or verify '<registry json>'");
+  }
+})();
