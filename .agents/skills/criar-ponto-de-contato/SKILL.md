@@ -1,19 +1,22 @@
 ---
 name: criar-ponto-de-contato
-description: Use essa habilidade sempre que for criar a página de um ponto de contato físico a partir de uma oportunidade que existe, inclusive pop-up e feira, ou corrigir o número, o ciclo, a ordem visual, o status ou o início de um ponto já criado, mesmo sem dizer criar. NÃO use para cadastrar a oportunidade, planejar o que falta organizar, gravar o evento na agenda, organizar a viagem, nem criar a tarefa.
+description: Use essa habilidade sempre que for criar a página de um ponto de contato físico a partir de uma oportunidade que existe, inclusive pop-up e feira, ou corrigir o número, o ciclo, a ordem visual, o status, o início ou a baia de um ponto já criado, mesmo sem dizer criar. NÃO use para cadastrar a oportunidade, planejar o que falta organizar, gravar o evento na agenda, organizar a viagem, nem criar a tarefa.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.7.0"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-grupo-de-oportunidades
+    - definir-local-fisico
+    - definir-negociacao
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-oportunidade
     - escrever-data
+    - usar-whatsapp-web
 ---
 
 # Criar ponto de contato
@@ -93,6 +96,13 @@ Vale ao criar e ao achar um ponto que já existe.
 5. Início em intervalo do dia com ele mesmo e sem horário: troque por data única.
 6. Data já passada com status de fase anterior à execução: pergunte qual status vale. Não escolha sozinha.
 7. Despesa já lançada que cita o evento, pelo nome, pelas datas ou pela viagem, e não tem ponto: ligue ao ponto sem perguntar e diga quais ligou.
+8. Espaço ocupado vazio, como a baia, o estande ou a mesa: procure-o nos comentários, nas notas de reunião e na conversa com a organização, e ligue o ponto à página de cada espaço, na lista de espaços da empresa do local, pela relação do mapeamento do ponto de contato. O espaço sem página é cadastrado por `definir-local-fisico`, sem perguntar. A troca de lugar liga os dois espaços, com a troca num comentário datado.
+
+Sem a lista de espaços ou a relação no mapeamento, não crie estrutura: diga a limitação, recomende a lista com a relação e grave o espaço no comentário datado até lá.
+
+O que a organização combinou para a edição, como o espaço, o valor, o prazo do pagamento, a troca de lugar e uma restrição como a de arara, fica no ponto de contato da edição, num comentário datado por bloco, na mesma rodada em que é lido, como `definir-negociacao` manda. Assim ninguém precisa reabrir a conversa para saber o que valeu.
+
+No WhatsApp, leia a conversa desde o início, rolando até a primeira mensagem, por `usar-whatsapp-web`, antes de dizer que o histórico está incompleto. Peça a exportação só do que o WhatsApp Web não mostra, como a conversa feita por outro número, e diga quais edições ficaram sem fonte.
 
 ### Passo 4
 
@@ -128,6 +138,14 @@ Se você deixar o status de fase anterior num ponto cuja data já passou, a list
 
 1. Diga ao achar.
 2. Pergunte qual status vale. O fechamento do caixa depende de outras etapas, então não escolha sozinha.
+
+### Negociação que só o WhatsApp sabe
+
+Se você deixar a baia, o valor e a restrição combinados só na conversa, a próxima pergunta sobre a edição obriga a reabrir o WhatsApp, e o que foi negociado por outro número se perde.
+
+1. Ligue o ponto à página do espaço e grave o combinado num comentário datado do ponto da edição, na mesma rodada.
+2. Leia a conversa até a primeira mensagem antes de pedir a exportação.
+3. Diga quais edições ficaram sem fonte e de onde viria cada uma.
 
 ### Atividade formativa virou ponto de venda
 
@@ -184,6 +202,10 @@ Renumerei pela ordem do início: o que começa antes ficou com o 34, e o outro s
 
 Os dois são no mesmo dia, mas a feira começa antes. Troquei os números no nome e na ordem visual, sem perguntar, e disse o que mudou.
 
+### em quais baias a gente já ficou nessa feira?
+
+Li os pontos de contato do grupo da feira e a conversa com a organização, desde a primeira mensagem. Liguei cada edição à página da baia, na lista de espaços do Mercado, somando as duas baias de um domingo em que mudamos de lugar, e pus num comentário datado de cada ponto o valor, o pagamento e a restrição de arara. Disse que duas edições foram negociadas por outro número e ficaram sem baia.
+
 ### o evento já passou e o ponto está em pré-produção
 
 Perguntei qual status vale. Não mudei sozinha.
@@ -217,6 +239,7 @@ Perguntei qual status vale. Não mudei sozinha.
 - O dia do lembrete parece a data do ponto. É o prazo da tarefa.
 - Uma despesa lançada para o evento parece ligada a ele. Sem a relação, ela não entra no fechamento.
 - Um intervalo de um dia só parece data. Sem horário, é data única.
+- O WhatsApp Web parece guardar o combinado. Só o ponto de contato o mostra sem reabrir a conversa, e o que foi negociado por outro número nem aparece ali.
 
 ## Scripts disponíveis
 
