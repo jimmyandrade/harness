@@ -30,6 +30,7 @@ metadata:
 - Lista de quem viaja, veículo e documentos pedidos pela hospedagem;
 - Resposta à hospedagem, anfitrião ou hotel, com a confirmação da pessoa;
 - Cotação e comparação das hospedagens candidatas antes de reservar;
+- Política de reembolso lida antes de reservar e registrada nas propriedades próprias da hospedagem, com o prazo do reembolso integral;
 - Estado de cada hospedagem em cotação, que só chega a reservada com a decisão da pessoa, e o motivo de cada recusa registrado antes de ela ser reprovada;
 - Porta da relação entre banda e promotores/produção;
 - Quantificar segurança através do perfil da banda e do mercado específico;

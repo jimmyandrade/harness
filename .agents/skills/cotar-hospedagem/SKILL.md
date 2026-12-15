@@ -3,7 +3,7 @@ name: cotar-hospedagem
 description: Cota e compara hospedagens candidatas de uma viagem antes de decidir a data e de reservar, lendo a política de viagem, o cadastro de quem viaja e as avaliações mais baixas, e guarda cada candidata, inclusive a recusada, com o motivo. Usada quando a pessoa quer achar, comparar ou escolher onde ficar, mesmo sem dizer cotar. Não serve para responder o que a hospedagem pede depois da reserva, ler a reserva nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-empresa
     - definir-hospedagem
@@ -101,7 +101,7 @@ O preço de uma hospedagem anterior vem da despesa dela, ligada à viagem: some 
 
 Antes de reservar de novo no mesmo anúncio ou anfitrião, confira se há avaliação pendente dele, em Viagens e nas Mensagens. Havendo, avalie antes, como `definir-hospedagem` manda.
 
-Antes de reservar, leia a política de cancelamento na página do anúncio e diga-a à pessoa junto do total. Na tela de pagamento, quem paga é a pessoa, como `definir-hospedagem` manda.
+Antes de reservar, leia a política de cancelamento inteira na página do anúncio, registre-a nas propriedades da política de reembolso, como `definir-hospedagem` manda, e diga-a à pessoa junto do total. Na tela de pagamento, quem paga é a pessoa, como `definir-hospedagem` manda.
 
 ### Passo 6
 
