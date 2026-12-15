@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.4"
+  version: "0.14.6"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -36,8 +36,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Modo de aprendizado` diz se a habilidade pergunta antes de evoluir ou evolui sozinha.
 "Modo de aprendizado": "perguntar"
-# `Ordem dos canais de execução` é a ordem em que a habilidade tenta ler ou enviar uma mensagem ou fazer uma inscrição. Passa ao canal seguinte só quando o anterior não existe ou falha.
-"Ordem dos canais de execução": ["conector", "linha de comando", "API", "navegador do app", "extensão do navegador"]
+# `Ordem dos canais de execução` é a ordem em que a habilidade tenta ler ou enviar uma mensagem ou fazer uma inscrição. `MCP conectado` já responde na sessão; `MCP a conectar` é o servidor MCP oficial do serviço, ainda não ligado.
+"Ordem dos canais de execução": ["MCP conectado", "MCP a conectar", "linha de comando", "API", "navegador do app", "extensão do navegador"]
 ```
 
 ## Instruções
@@ -74,7 +74,7 @@ Especificação passada ou combinada numa negociação, como grade, cores, model
 
 ### Passo 3
 
-Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma DM do Instagram, sem colar o texto, não peça o texto. Leia a conversa você mesmo, pela `Ordem dos canais de execução`, e passe ao canal seguinte só quando o anterior não existir ou falhar. Sem conector, o navegador do app e a extensão leem a conversa na conta já logada. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
+Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma DM do Instagram, sem colar o texto, não peça o texto. Leia a conversa você mesmo, pela `Ordem dos canais de execução`, e passe ao canal seguinte só quando o anterior não existir ou falhar. Sem MCP conectado, o navegador do app e a extensão leem a conversa na conta já logada. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 
 Grave cada troca como um comentário na discussão da página da negociação, ou da pessoa quando não há negócio, uma por data ou bloco de mensagens. Comece com `Data da mensagem:` e a data, ou `Data do registro:` quando for uma ação do negócio sem mensagem, e diga o canal e quem falou. Resuma os fatos: datas, horários, valores, decisões e pendências. Cite entre aspas só a frase cuja grafia importa, como um horário dito de outro jeito. Antes de gravar, leia os comentários e não repita a mensagem.
 
@@ -136,9 +136,9 @@ Se você perguntar um horário ou combinado sem ler a negociação, a pessoa rep
 
 ### Texto da mensagem pedido à pessoa
 
-Se você pedir o texto de uma DM que a pessoa só avisou que chegou, ela cola o que a conta dela já mostra e o contato espera. Falta de conector não é falta de canal.
+Se você pedir o texto de uma DM que a pessoa só avisou que chegou, ela cola o que a conta dela já mostra e o contato espera. Sem MCP conectado, ainda há canal.
 
-1. Leia a conversa pela `Ordem dos canais de execução`: conector, linha de comando, API, navegador do app e extensão do navegador.
+1. Leia a conversa pela `Ordem dos canais de execução`.
 2. Siga com o texto lido: registre a troca como o Passo 3 manda e escreva a resposta por `redigir-com-tom-de-voz`.
 3. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 
@@ -239,7 +239,7 @@ Não havia cotação, proposta, parceria nem venda. Gravei na discussão da pág
 
 ### o pessoal da Feira Exemplo acabou de entrar em contato com a gente via DM no Instagram
 
-Não havia conector do Instagram. Não pedi o texto: abri a conversa no navegador do app, na conta em que a pessoa já estava logada, e li a mensagem com a data e o horário. Registrei a troca na discussão da página da pessoa, sem criar negociação, e propus a resposta no tom de voz. Se o navegador do app não abrisse a conversa, tentaria a extensão do navegador, e só então pediria a colagem, dizendo o que falhou em cada um.
+Não havia MCP conectado do Instagram. Não pedi o texto: abri a conversa no navegador do app, na conta em que a pessoa já estava logada, e li a mensagem com a data e o horário. Registrei a troca na discussão da página da pessoa, sem criar negociação, e propus a resposta no tom de voz. Se o navegador do app não abrisse a conversa, tentaria a extensão do navegador, e só então pediria a colagem, dizendo o que falhou em cada um.
 
 ### cole a mensagem que mandei à organização da Feira Exemplo e escreva a retomada pelo WhatsApp
 
@@ -259,7 +259,7 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 - A conversa é um atendimento falado a uma pessoa cliente, com áudio ou transcrição: não grave aqui, siga `registrar-atendimento`.
 - A conversa é um convite, um agradecimento ou um café, sem negócio: grave na discussão da página da pessoa. Não crie negociação.
 - A lista de negociações proíbe o contato com a organização de feiras: grave a DM e o formulário na discussão da pessoa e da inscrição. Não crie negociação.
-- A pessoa avisa de um contato por um canal sem conector e sem colar o texto: leia a conversa pelo navegador do app e, se não abrir, pela extensão do navegador. Não peça o texto antes.
+- A pessoa avisa de um contato por um canal sem MCP conectado e sem colar o texto: leia a conversa pelo navegador do app e, se não abrir, pela extensão do navegador. Não peça o texto antes.
 - Nenhum canal consegue ler a conversa: peça a colagem e diga o que falhou em cada canal.
 - A conversa não tem data: use `Data aproximada:` e diga de onde veio.
 - A pessoa passa uma especificação de grade, cores, modelagem ou quantidade na conversa: grave na negociação já, mesmo sem a empresa ter respondido. Não deixe só na memória.
@@ -280,7 +280,7 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 - Um comentário de propriedade fica escondido no campo. Só a discussão da página aparece no topo.
 - O mesmo fato pode estar no WhatsApp, no e-mail e no manual com horários diferentes. A data mais recente não é automaticamente a certa.
 - A mensagem anterior parece valer como está hoje. O "hoje" e o "estamos" dela eram do dia em que foi enviada, e o canal dela pode não ser o de agora.
-- Sem conector do canal, parece que só a pessoa tem a mensagem. A conta dela está logada no navegador do app e na extensão do navegador, e a leitura é sua.
+- Sem MCP conectado do canal, parece que só a pessoa tem a mensagem. A conta dela está logada no navegador do app e na extensão do navegador, e a leitura é sua.
 - A especificação dita na conversa parece já guardada porque o assistente a repete. Só o registro na negociação a guarda para as outras sessões.
 - O histórico entregue parece contexto do rascunho. Ele pede o registro de tudo o que faz sentido e o perfil do tom, e só a troca mais recente na página não basta.
 - Perguntar "cadastro a pessoa?" depois do envio parece cuidado. O cadastro e os rótulos da conversa são parte do envio, e a pessoa só decide o que nenhuma fonte responde.

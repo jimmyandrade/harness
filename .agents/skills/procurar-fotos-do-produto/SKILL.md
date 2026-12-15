@@ -3,7 +3,7 @@ name: procurar-fotos-do-produto
 description: Procura as fotos de um produto no cadastro e confere o álbum contra as mídias brutas, dizendo quantas fotos tem, quantas existem e quais faltam. Usada quando um trabalho precisa das fotos de um produto ou ele tem álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
@@ -28,7 +28,7 @@ Quando outro trabalho precisa das fotos de um produto, como um material para um 
 
 Se os campos estão vazios, diga na hora que o produto não tem foto no cadastro e qual é a fonte provável, como o álbum da marca num serviço de fotos, e peça à pessoa o link do álbum ou os arquivos. Não comece o material sem foto nem invente uma.
 
-Não tente abrir um serviço que a sessão não alcança, por conector ou pelo navegador com a sessão da pessoa. Sem conector nem navegador para o álbum, peça o link ou os arquivos.
+Não tente abrir um serviço que a sessão não alcança, por MCP conectado ou pelo navegador com a sessão da pessoa. Sem MCP conectado nem navegador para o álbum, peça o link ou os arquivos.
 
 ### Passo 2
 
@@ -86,7 +86,7 @@ Gravei o link do álbum no registro do colete X. O álbum tem 12 fotos, 0 têm e
 
 ## Casos-limite
 
-- Um material precisa de fotos de produtos e os campos de foto estão vazios: diga a fonte provável, peça o link do álbum ou os arquivos e não acesse um serviço sem conector.
+- Um material precisa de fotos de produtos e os campos de foto estão vazios: diga a fonte provável, peça o link do álbum ou os arquivos e não acesse um serviço sem MCP conectado.
 - O produto tem um álbum e nenhuma mídia bruta cadastrada, ou só parte: grave o link do álbum, diga quantas fotos faltam pelo nome do arquivo e cadastre só depois do sim para baixar.
 - A página do álbum não deixa contar as fotos sem rolar: conte rolando pelo script do álbum, ou peça a contagem, e diga que ela pode estar incompleta.
 

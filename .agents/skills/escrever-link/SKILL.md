@@ -3,7 +3,7 @@ name: escrever-link
 description: Escreve o link de um texto lido numa plataforma, como Jira, Confluence, GitHub, Slack, WhatsApp ou a conversa com a IA, com o endereço lido da fonte, o texto certo e a sintaxe que funciona nela. Usada sempre que um texto vai citar PR, issue, commit, card, página ou arquivo. Não serve para decidir o que o texto diz nem para enviá-lo.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.5.2"
   related:
     - conversar-no-whatsapp
     - criar-pull-request
@@ -68,7 +68,7 @@ flowchart LR
   A -->|Conversa, GitHub, Slack, ou o link no meio de uma frase| M["[texto](url) em markdown"]
 ```
 
-- Conversa com a IA, descrição e comentário no GitHub, mensagem no Slack pelo conector e um link no meio de uma frase no Jira ou no Confluence aceitam `[texto](url)`. O Slack e o Jira mostram uma URL crua como texto comprido, que quebra em duas linhas.
+- Conversa com a IA, descrição e comentário no GitHub, mensagem no Slack pelo MCP conectado e um link no meio de uma frase no Jira ou no Confluence aceitam `[texto](url)`. O Slack e o Jira mostram uma URL crua como texto comprido, que quebra em duas linhas.
 - Um link do Atlassian que fica sozinho numa linha, numa lista de referências, ou no fim de uma frase que termina em dois-pontos, vira smart link: `<a href="url" data-card-appearance="inline"></a>`, com o texto vazio. O Atlassian mostra o ícone e o título atual da página, e o título nunca fica desatualizado. No Jira, o comentário vai com `contentFormat` em `html`. No Confluence, o corpo da página é HTML. `block` serve para um link que a página destaca.
 - O WhatsApp não usa Markdown e não tem link entre colchetes. O texto que descreve o alvo vai numa linha e a URL inteira, sozinha, na linha seguinte, para o WhatsApp tornar clicável e mostrar a prévia.
 - O recap de um fim de turno não renderiza markdown nem torna o endereço clicável. Ele leva o endereço completo em texto, como `https://github.com/<dono>/<repo>/pull/123`, nunca só `dono/repo#123`. O texto escrito antes desse recap abre com uma linha só de links em markdown, que é a que a pessoa consegue clicar.

@@ -3,7 +3,7 @@ name: diagnosticar-visibilidade-em-ia
 description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
@@ -41,7 +41,7 @@ Receba a sazonalidade, ou o período, e o negócio. Sem os dois, pergunte e pare
 
 Ache o início e o fim da janela por `procurar-data-significativa` e diga quantos dias faltam para o início. Janela que já começou ou passou, diga isso: o plano vira o da janela seguinte.
 
-Leia a plataforma da loja pelo primeiro meio que existir: a linha de comando, a API, um MCP e, por último, o Claude in Chrome, que gasta mais token. Esta habilidade só lê. Não altere a loja.
+Leia a plataforma da loja pelo primeiro meio que existir na `Ordem dos canais de execução` das instruções do projeto: o MCP conectado, o MCP a conectar, a linha de comando, a API e, por último, o Claude in Chrome, que gasta mais token. Esta habilidade só lê. Não altere a loja.
 
 ### Passo 2
 

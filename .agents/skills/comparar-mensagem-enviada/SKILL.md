@@ -3,7 +3,7 @@ name: comparar-mensagem-enviada
 description: Acha a mensagem que a pessoa enviou a partir de um rascunho, compara com ele trecho por trecho e passa o que mudou ao vocabulário. Usada quando a pessoa diz que enviou, ou enviou editado, um rascunho de mensagem. NÃO serve para redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-vocabulario
     - enviar-mensagem-no-slack
@@ -38,7 +38,7 @@ Ofereça o próximo passo, como entregar o rascunho de novo para ela enviar.
 ### Passo 2
 
 Compare a mensagem publicada com o rascunho que você propôs, trecho por trecho.
-O conector pode acrescentar um rodapé de ferramenta depois do envio: não conte isso como mudança da pessoa.
+O MCP conectado pode acrescentar um rodapé de ferramenta depois do envio: não conte isso como mudança da pessoa.
 
 A mensagem pode ser editada depois do envio: releia a versão atual e a nota de edição antes de registrar.
 
@@ -91,7 +91,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Eu enviei, pode comparar
 
-Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas expressões e tirou uma frase. Passei as trocas para o vocabulário, com a tag da Ana, e o padrão de frase mais curta para o tom de voz. O rodapé do conector não contou como mudança.
+Li a mensagem publicada na thread e comparei com o rascunho. Você trocou duas expressões e tirou uma frase. Passei as trocas para o vocabulário, com a tag da Ana, e o padrão de frase mais curta para o tom de voz. O rodapé do MCP conectado não contou como mudança.
 
 ### Enviei (e a mensagem não está na thread)
 

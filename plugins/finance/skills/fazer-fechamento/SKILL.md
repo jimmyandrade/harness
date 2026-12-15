@@ -4,7 +4,7 @@ description: Faz o fechamento financeiro de um ponto de contato, como evento, sh
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
@@ -69,11 +69,11 @@ Com `Onde fica o fechamento` vazio, pergunte se o fechamento fica no Notion ou n
 flowchart LR
   O{Onde fica?} -->|planilha| S[Edite a mesma planilha]
   O -->|notion| N[Grave entradas e custos ligados ao ponto]
-  S -->|conector só lê ou só cria| B[Pare e diga o bloqueio]
+  S -->|MCP conectado só lê ou só cria| B[Pare e diga o bloqueio]
 ```
 
-Sem o link da planilha no pedido nem no mapeamento, procure-a pelo conector antes de pedir: pelo nome, depois pelo nome das abas no conteúdo, depois entre os arquivos compartilhados com a conta conectada.
-Sem achar, diga que buscas rodou e peça que a dona da planilha a compartilhe com a conta do conector, ou mande o link.
+Sem o link da planilha no pedido nem no mapeamento, procure-a pelo MCP conectado antes de pedir: pelo nome, depois pelo nome das abas no conteúdo, depois entre os arquivos compartilhados com a conta conectada.
+Sem achar, diga que buscas rodou e peça que a dona da planilha a compartilhe com a conta do MCP conectado, ou mande o link.
 Na planilha, edite o arquivo que já existe.
 Não crie arquivo novo: o link muda e o que já foi marcado como pago se perde.
 No Notion, ligue cada entrada e cada custo ao ponto de contato.
@@ -135,7 +135,7 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ### Arquivo novo a cada fechamento
 
-Se você gerar uma planilha nova porque o conector não edita a que existe, o link muda e quem marcou os pagamentos perde o que marcou.
+Se você gerar uma planilha nova porque o MCP conectado não edita a que existe, o link muda e quem marcou os pagamentos perde o que marcou.
 
 1. Edite a planilha que já existe.
 2. Sem permissão de edição, pare e diga o bloqueio.
@@ -199,8 +199,8 @@ O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei
 
 - Pedido sem ponto de contato e sem intervalo: pergunte o que fechar.
 - `Onde fica o fechamento` vazio: pergunte se fica no Notion ou na planilha.
-- A planilha sem link: procure pelo conector antes de pedir. Sem achar, diga as buscas e peça o compartilhamento ou o link.
-- O conector da planilha só lê ou só cria arquivo: pare e diga o bloqueio. Não crie arquivo novo.
+- A planilha sem link: procure pelo MCP conectado antes de pedir. Sem achar, diga as buscas e peça o compartilhamento ou o link.
+- O MCP conectado da planilha só lê ou só cria arquivo: pare e diga o bloqueio. Não crie arquivo novo.
 - Parceiro sem regra de divisão: não calcule a divisão. Diga que está pendente.
 - Pessoa a pagar sem Pix: o pagamento fica pendente, com o pedido do Pix.
 - Linha já paga com valor diferente: mostre a diferença e pergunte.
@@ -210,8 +210,8 @@ O caixa contado deu 40,00 a menos que as vendas registradas em dinheiro. Mostrei
 
 ## Pegadinhas
 
-- O conector que lê e cria arquivos no Drive parece editar a planilha. Ele não edita um arquivo que já existe. A edição pede um conector de planilha com edição.
-- A planilha de outra pessoa não aparece na busca do conector até ser compartilhada com a conta conectada. Achar nada não prova que ela não existe.
+- O MCP conectado que lê e cria arquivos no Drive parece editar a planilha. Ele não edita um arquivo que já existe. A edição pede um MCP conectado de planilha com edição.
+- A planilha de outra pessoa não aparece na busca do MCP conectado até ser compartilhada com a conta conectada. Achar nada não prova que ela não existe.
 - A API do Notion devolve o resultado de uma fórmula, mas não o código dela. O total de uma propriedade de fechamento não mostra a regra. Confira o total com as entradas e os custos ligados ao ponto.
 - O status de caixa fechado parece o fim do trabalho. Ele pode ter sido posto antes da hora, e o fechamento confere.
 - A despesa que a pessoa lançou parece ligada ao ponto. Ela pode estar solta, e só a busca pelo nome e pelas datas a acha.

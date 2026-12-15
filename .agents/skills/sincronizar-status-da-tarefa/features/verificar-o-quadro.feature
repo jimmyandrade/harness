@@ -3,16 +3,16 @@ Funcionalidade: Verificar o status do quadro
 
   Regra: o quadro é lido pelo caminho mais barato disponível
 
-    Exemplo: Há conector do rastreador
+    Exemplo: Há MCP conectado do rastreador
       Dado que a pessoa pede para verificar o status do quadro
-      E o conector do rastreador está disponível
+      E o MCP conectado do rastreador está disponível
       Quando a habilidade lê o quadro
-      Então ela usa o conector
+      Então ela usa o MCP conectado
       E o relato diz o caminho que usou
 
-    Exemplo: Não há ferramenta direta nem conector
+    Exemplo: Não há ferramenta direta nem MCP conectado
       Dado que a pessoa pede para verificar o status do quadro
-      E nem a ferramenta direta nem o conector estão disponíveis
+      E nem a ferramenta direta nem o MCP conectado estão disponíveis
       Quando a habilidade lê o quadro
       Então ela lê a página do quadro no navegador onde a pessoa já está conectada
       E o relato diz que usou o navegador

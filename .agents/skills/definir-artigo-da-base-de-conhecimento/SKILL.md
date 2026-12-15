@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -104,7 +104,7 @@ O artigo diz a causa confirmada e usa o caso conferido como exemplo, não só o 
 Só deixe "a verificar" o que depende de uma decisão de outra pessoa ou de um acesso que a sessão não tem, e diga qual dos dois.
 Nunca deixe "a verificar" o que as ferramentas da sessão conseguem conferir.
 Antes de listar o que falta para o artigo, ou de perguntar se pode abrir a ferramenta, abra a ferramenta e leia o que ela mostra, como o histórico de versões, a configuração e as telas dos passos.
-Abrir para ler não pede licença: tente o conector, a linha de comando e cada navegador disponível, o do aplicativo e o da pessoa por extensão.
+Abrir para ler não pede licença: tente o MCP conectado, a linha de comando e cada navegador disponível, o do aplicativo e o da pessoa por extensão.
 Só diga que falta acesso depois de tentar, e conte o que cada caminho devolveu.
 Numa tela de login, peça à pessoa que entre na própria janela e retome.
 Antes de publicar, leia de novo o estado atual da fonte, como o último commit do pull request, porque ela pode ter mudado enquanto você escrevia.
@@ -293,8 +293,8 @@ Os critérios ficaram de fora. Cada guardrail virou item do diagnóstico rápido
 - Um artigo encontrado e completo parece encerrar o trabalho. Se a pessoa vai executar a tarefa em seguida, a execução é a conferência: o que ela mostra e o artigo não diz entra nele.
 - O link escrito antes do quadro de encerramento parece entregar o artigo. A pessoa lê a mensagem final, então o link vai nela.
 - Um caso visual parece bem descrito pela conversa e pelo print do pull request. O print do pull request pode mostrar outra variante, com o mesmo nome, e só o Storybook aberto e o código mostram qual é qual.
-- No Confluence, subir o arquivo pela API chamada de dentro da página falha na verificação de origem. O conector devolve um comando de envio que sobe o arquivo, e a lista de anexos da página devolve a referência de cada um para o bloco da imagem.
-- Uma página publicada com os blocos de imagem parece ter as imagens. Um conector antigo do Confluence descarta o bloco sem erro e a página sai só com o texto: releia o corpo salvo, conte os blocos de imagem e, se faltarem, republique pelo conector principal antes de dizer que está pronto.
+- No Confluence, subir o arquivo pela API chamada de dentro da página falha na verificação de origem. O MCP conectado devolve um comando de envio que sobe o arquivo, e a lista de anexos da página devolve a referência de cada um para o bloco da imagem.
+- Uma página publicada com os blocos de imagem parece ter as imagens. Um MCP conectado antigo do Confluence descarta o bloco sem erro e a página sai só com o texto: releia o corpo salvo, conte os blocos de imagem e, se faltarem, republique pelo MCP conectado principal antes de dizer que está pronto.
 - Um artigo que manda usar uma ferramenta parece valer para todo mundo. Antes de dizer que uma orientação contradiz o artigo, confira a ordem dos acessos: quem ainda não recebeu a ferramenta segue outro caminho.
 
 ## Scripts disponíveis

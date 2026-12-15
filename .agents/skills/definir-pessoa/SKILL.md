@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.0"
+  version: "0.29.2"
   related:
     - definir-empresa
     - definir-grafia
@@ -51,7 +51,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Cadastrar ou atualizar uma pessoa na lista de pessoas é esta habilidade. A lista e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: o nome completo, as variações de grafia, os perfis sociais relacionados e a desambiguação, que diz o que um nome ou parte dele não é. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace.
 
-Quando o conector do Notion falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
+Quando o MCP conectado da fonte de dados falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
 
 No navegador, busque e cadastre pelo Notion, com o login da pessoa, no mesmo workspace e na lista do mapeamento. Busque cada nome na busca do Notion, também por variações, e conte como resultado só a página da lista de pessoas. Crie a página pelo botão de nova página. O título nasce com "Nova pessoa": selecione o título inteiro, com triplo clique, antes de digitar. Grave o telefone na propriedade dele.
 
@@ -84,7 +84,7 @@ Um perfil colado por quem usa a habilidade, em texto ou imagem, é o pedido de c
 
 Busque o nome na lista de pessoas, no nome e nas variações, por consulta direta e por busca semântica. Antes de perguntar qualquer dado de identidade, consulte o registro da pessoa. Se faltar, resolva pelas `Fontes para resolver identidade`: consulte cada ferramenta da lista que estiver conectada, pelo nome e, quando houver, pelo e-mail (perfil, autor, login). Um nome parcial, um apelido ou uma grafia estranha, sem e-mail, também se resolve nessas fontes. Compare o cargo, o time e os canais com o assunto da conversa.
 Não peça à pessoa que desambigue antes dessa busca.
-Pelo conector, busque só na lista de pessoas, por nome e telefone.
+Pelo MCP conectado, busque só na lista de pessoas, por nome e telefone.
 Confirmação que a pessoa admite não lembrar não vale: o nome segue `inferido`.
 Só pergunte o que nem o registro nem essas fontes respondem. O telefone de quem escreveu pelo WhatsApp se lê no WhatsApp Web, por `usar-whatsapp-web`, e se grava na hora, sem pendência.
 Um candidato único e plausível pelo contexto entra como hipótese `inferido`, com a frase da fonte. Só o que a fonte responde com certeza entra como confirmado.

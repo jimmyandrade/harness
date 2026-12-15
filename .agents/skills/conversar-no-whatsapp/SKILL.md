@@ -1,9 +1,9 @@
 ---
 name: conversar-no-whatsapp
-description: Encontra a conversa no WhatsApp, por um conector ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
+description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.47.7"
+  version: "0.47.8"
   aliases:
     - redigir-mensagem-de-whatsapp
   related:
@@ -52,8 +52,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 "Modo de aprendizado": "perguntar"
 "Etiqueta das conversas": ""
-# `Canais em ordem de preferência` lista por onde ler e enviar, do preferido ao último recurso. `conector` é um conector ou MCP do WhatsApp na sessão. `WhatsApp Web` é a aba no Chrome da pessoa, pela extensão Claude in Chrome.
-"Canais em ordem de preferência": ["conector", "WhatsApp Web"]
+# `Canais em ordem de preferência` lista por onde ler e enviar, do preferido ao último recurso. `MCP conectado` é o servidor MCP do WhatsApp que já responde na sessão. Um `MCP a conectar`, o servidor MCP oficial do serviço que ainda não está conectado, só entra depois que a pessoa o ligar. `WhatsApp Web` é a aba no Chrome da pessoa, pela extensão Claude in Chrome.
+"Canais em ordem de preferência": ["MCP conectado", "WhatsApp Web"]
 # `Não lidas antes de enviar` é `ler e mostrar`, que abre a conversa, lê as não lidas e mostra o que pede ação da pessoa antes de enviar, ou `perguntar antes de abrir`, que avisa que abrir marca como lidas e espera o sim.
 "Não lidas antes de enviar": "ler e mostrar"
 # `Contatos do negócio com clientes` diz por quais ferramentas e números o negócio fala com clientes, por público quando há mais de um, como o WhatsApp Business no celular, o WhatsApp Web no número do negócio, o Meta Business Suite e a integração da loja com o WhatsApp. Cada ferramenta consta nas stacks do projeto. Vazio, procure nas stacks antes de perguntar.

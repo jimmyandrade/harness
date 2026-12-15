@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.4.10"
+  version: "0.4.11"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -41,7 +41,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Receba o problema: o que acontece, quem relatou, quando e onde.
 Carregue esta habilidade antes de ler código ou de perguntar se a pessoa quer que você investigue: a pergunta já é o começo da investigação.
 Quando o relato é uma mensagem ou thread do Slack, reaja a ela com o emoji de olhos (`eyes`) antes de ler os detalhes, para quem acompanha ver que alguém assumiu. Se a reação já estiver lá, não repita.
-Leia o relato na fonte: o conector primeiro e, sem ele, cada navegador disponível, o interno do aplicativo e o da pessoa por extensão, que costuma já estar logado.
+Leia o relato na fonte: o MCP conectado primeiro e, sem ele, cada navegador disponível, o interno do aplicativo e o da pessoa por extensão, que costuma já estar logado.
 Só diga que falta acesso à fonte, ou peça à pessoa que entre nela, depois que todos esses caminhos falharam.
 Uma página que só redireciona costuma oferecer o link para abrir no navegador: siga-o.
 Siga `procurar-tarefa` com esse assunto. Sem tarefa, crie uma com `definir-tarefa`, com quem relatou e a data do relato.
@@ -147,7 +147,7 @@ Se você investigar sem tarefa, o andamento fica na conversa e quem relatou não
 
 Se você abrir só o navegador interno, cair no login e pedir à pessoa que entre, ela perde tempo com um caminho que o navegador dela já abria.
 
-1. Tente o conector da fonte.
+1. Tente o MCP conectado da fonte.
 2. Sem ele, tente cada navegador disponível, o interno do aplicativo e o da pessoa por extensão.
 3. Só peça ajuda depois que todos falharam, e diga o que tentou.
 
@@ -173,7 +173,7 @@ Se você entregar uma lista do que não conferiu, como se um erro é esperado ou
 1. Confira cada um desses pontos que esteja ao seu alcance antes de responder.
 2. Só deixe como "não verificado" o que exige acesso que você não tem, e diga qual e quem tem.
 3. Não proponha tarefa de correção enquanto a causa não estiver entendida.
-4. Antes de pedir a quem relatou um dado do caso, como o id, a cor, a versão ou o que foi cadastrado, procure-o por conta própria: no que a ferramenta de monitoramento registrou no horário do relato, no conector da fonte e no navegador.
+4. Antes de pedir a quem relatou um dado do caso, como o id, a cor, a versão ou o que foi cadastrado, procure-o por conta própria: no que a ferramenta de monitoramento registrou no horário do relato, no MCP conectado da fonte e no navegador.
 5. Só peça a quem relatou depois que cada um desses caminhos falhou, e diga o que cada um devolveu.
 6. Não diga que um sistema não dá acesso, nem descreva o que ele mostra, sem ter tentado abri-lo: sem a tentativa, a frase é suposição.
 7. Quando o próximo passo é um teste ou uma consulta ao seu alcance, rode-o no mesmo turno em vez de propô-lo. Proponha à pessoa só o que depende de acesso ou de decisão dela.

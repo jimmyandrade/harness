@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -105,7 +105,7 @@ Termos proibidos e alternativas vêm do vocabulário, não desta habilidade.
 
 **Post novo em canal**
 
-- A primeira linha é o título em negrito, numa frase, com o `Emoji do título do post`, seguida de uma linha em branco e do corpo. O conector recebe markdown: o negrito é `**título**`, e com `*título*` ele vira itálico. Cada mensagem de um lote leva o próprio título.
+- A primeira linha é o título em negrito, numa frase, com o `Emoji do título do post`, seguida de uma linha em branco e do corpo. O MCP conectado recebe markdown: o negrito é `**título**`, e com `*título*` ele vira itálico. Cada mensagem de um lote leva o próprio título.
 - Com `PS no post novo` em `sim`, o post termina, depois de uma linha em branco, com um PS pedindo para responder na thread, na frase do vocabulário. Com `por canal`, leia no registro de canais do projeto se aquele canal incentiva a resposta na thread. Sem essa informação, pergunte antes de redigir e grave a resposta no registro do canal, para não perguntar de novo. Em DM nunca há PS. Num lote de mensagens seguidas no mesmo canal, a saudação vai só na primeira e o PS só na última.
 - Uma resposta dentro de uma thread existente nunca leva título nem PS. Antes de abrir um post novo, confira se o canal já tem uma thread sobre o assunto e responda nela.
 - Quando a pessoa confirma a participação numa call combinada na conversa, a resposta traz o link da chamada, o dia e a hora. O evento fica na agenda por `definir-agenda`.
@@ -118,7 +118,7 @@ Termos proibidos e alternativas vêm do vocabulário, não desta habilidade.
 - Funda as frases que fluem juntas num parágrafo e separe os pontos distintos. Uma atualização com várias partes abre com uma linha terminada em dois-pontos, e cada parte vai em parágrafo próprio. Um relato de problema tem sintoma, evidência e abrangência, cada um num parágrafo.
 - Uma frase longa com oração relativa encadeada vira duas curtas. Um pronome ambíguo vira o substantivo. Não repita a mesma palavra na mesma frase.
 - Negrito fica para o título do post e para cabeçalhos, não para o rótulo de cada item de lista.
-- Correção de erro de digitação numa mensagem já publicada: um asterisco depois da palavra corrigida, como "documentação*", só na edição. Pelo conector, um asterisco solto pode abrir negrito, então confira.
+- Correção de erro de digitação numa mensagem já publicada: um asterisco depois da palavra corrigida, como "documentação*", só na edição. Pelo MCP conectado, um asterisco solto pode abrir negrito, então confira.
 - Não use tratamento de gênero marcado nem ele ou ela com quem não declarou pronomes. Cite a pessoa sem pronome e sem adjetivo ou particípio de gênero.
 - Com `Artigo antes de nome` em `nunca`, não ponha artigo antes de nome nem de menção ("com Ana", "para Caio"). Desfaça a contração com a preposição e, se a frase ficar estranha, ponha o nome como sujeito. A menção não dispensa a varredura.
 
@@ -180,7 +180,7 @@ Envie só com a autorização explícita da pessoa a esse texto e a esse destino
 Em execução agendada ou automática, não envie: deixe o rascunho e o texto no resumo, com o link da thread. Um texto de resposta a uma pessoa passa antes pela leitura de quem usa a habilidade.
 
 Depois de enviar, leia a mensagem publicada, confira que aparece no destino certo e devolva o link.
-Só depois de MCP, CLI e API falharem, siga `formatar-texto-no-navegador`.
+Só depois de MCP conectado, MCP a conectar, CLI e API falharem, siga `formatar-texto-no-navegador`.
 
 ### Passo 7
 

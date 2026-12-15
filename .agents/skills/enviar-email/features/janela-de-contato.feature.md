@@ -34,7 +34,7 @@
 
 ### Exemplo: Agendamento aprovado
 
-- Dado que o conector de e-mail não agenda envio
+- Dado que o MCP conectado de e-mail não agenda envio
 - E que a pessoa dá o sim ao texto, ao destino e ao horário
 - Quando a habilidade agenda o envio
 - Então a tarefa agendada só é criada depois de a ferramenta de envio estar liberada nas permissões

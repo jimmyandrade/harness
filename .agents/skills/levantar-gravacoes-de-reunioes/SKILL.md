@@ -3,7 +3,7 @@ name: levantar-gravacoes-de-reunioes
 description: Acha a fonte de uma reunião, o documento de anotações, o registro da ferramenta de reunião ou a gravação local, e diz o estado de cada gravação, se tem transcrição local, registro e página publicada. Usada quando a reunião não tem transcrição à mão ou a pessoa pede o levantamento das gravações, mesmo sem dizer gravação. NÃO serve para transcrever, registrar nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.2.8"
+  version: "0.2.9"
   related:
     - definir-registro-de-reuniao
     - evoluir-habilidade
@@ -135,7 +135,7 @@ Se você responder só com o resumo, as decisões e os itens de ação da ferram
 2. Confira cada decisão e cada item de ação contra a fala, e marque como posição o que não teve resposta.
 3. Diga na resposta quanto leu e o que as notas omitiram ou exageraram.
 
-### Link recusado pelo conector
+### Link recusado pelo MCP conectado
 
 Se você disser que não achou a reunião só porque a leitura direta pelo identificador do link falhou, a pessoa tem de pedir de novo e a leitura sai com o navegador, que ela já tinha sugerido.
 

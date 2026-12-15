@@ -3,7 +3,7 @@ name: enviar-email
 description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo do Notion e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.8.3"
   related:
     - conversar-no-whatsapp
     - definir-pessoa
@@ -87,7 +87,7 @@ Anexo de pagamento vem do Notion.
 Todo comprovante fica na despesa antes de ir por e-mail, como `lancar-despesa-pessoal` e `lancar-despesa-da-empresa` mandam.
 Sem o comprovante na despesa, grave-o lá primeiro e só depois anexe.
 
-O conector de e-mail aceita anexo só com o conteúdo em base64 dentro da chamada, grande demais para uma imagem.
+O MCP conectado de e-mail aceita anexo só com o conteúdo em base64 dentro da chamada, grande demais para uma imagem.
 
 Crie o rascunho sem anexo e abra-o no navegador da pessoa.
 Anexe o arquivo pelo campo de arquivo escondido da página e confira na tela que o anexo aparece, com o nome e o tamanho.
@@ -112,7 +112,7 @@ O texto passa por `redigir-com-tom-de-voz`.
 
 O e-mail sai com o Design System do business, o valor de `Design System de e-mail` nas instruções do projeto. Monte o corpo em HTML com esse Design System e envie-o por `htmlBody`; o texto puro segue em `body` como alternativa. Sem o valor, pergunte qual Design System usar antes de montar o rascunho, e não mande texto puro sem essa escolha.
 
-Confira a janela de contato de cada destinatário, como `definir-janela-de-contato` manda, antes de pedir o sim e de novo na hora do envio. Fora da janela de qualquer um, o e-mail não sai: o rascunho fica na caixa e a pessoa escolhe entre deixá-lo ou agendar o envio para o próximo horário permitido, como `definir-janela-de-contato` manda. O conector de e-mail pode não agendar: use a tarefa agendada.
+Confira a janela de contato de cada destinatário, como `definir-janela-de-contato` manda, antes de pedir o sim e de novo na hora do envio. Fora da janela de qualquer um, o e-mail não sai: o rascunho fica na caixa e a pessoa escolhe entre deixá-lo ou agendar o envio para o próximo horário permitido, como `definir-janela-de-contato` manda. O MCP conectado de e-mail pode não agendar: use a tarefa agendada.
 
 Mostre o rascunho inteiro, com o remetente, o Para, as cópias, o assunto, o anexo, a assinatura e o Design System usado, e pergunte se pode enviar.
 O sim vale para esse texto e esses destinatários.
@@ -244,7 +244,7 @@ Criei o rascunho com o comprovante e rotulei a conversa na hora, com o estado de
 - O aviso do e-mail sobre destinatário de fora da organização é esperado quando a pessoa escreve a uma empresa. Ele não indica problema.
 - Um endereço de e-mail que escreveu em nome da organização pode ser só de envio automático e não receber resposta. Verifique antes de pô-lo em cópia.
 - Um endereço diferente do cadastro parece só um detalhe. A organização pode desconfiar dele e travar o atendimento, então o texto explica o motivo e pergunta se ela pode responder ali.
-- No conector de e-mail, o arquivo anexado por referência só vai no envio com `replyToMessageId` e o endereço em `to`, sem `replyThreadId`. O rascunho de resposta não o aceita.
+- No MCP conectado de e-mail, o arquivo anexado por referência só vai no envio com `replyToMessageId` e o endereço em `to`, sem `replyThreadId`. O rascunho de resposta não o aceita.
 - O comprovante que uma conversa de WhatsApp pede por e-mail segue a conversa de e-mail da organização, com o arquivo anexado, sem pedir que a pessoa copie ou anexe.
 - O nome do arquivo anexado é lido pelo destinatário. Use um nome que diga o que é e a data.
 - O e-mail da empresa pode ser o de contato de uma pessoa, e a organização cadastrou outro endereço dela. Sem o endereço do cadastro em cópia, a resposta pode ir para o lugar errado.

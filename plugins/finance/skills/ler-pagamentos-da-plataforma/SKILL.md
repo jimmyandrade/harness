@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.2.4"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
@@ -30,7 +30,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Siga a ordem de `definir-viagem`: CLI, API, MCP, skill e, por último, o navegador na aba em que a pessoa já entrou.
+Siga a ordem de `definir-viagem`: MCP conectado, MCP a conectar, CLI, API, skill e, por último, o navegador na aba em que a pessoa já entrou.
 Não entre na plataforma por ela.
 
 A conta logada pode não ser a de quem comprou ou reservou: abra as informações pessoais da conta, leia o nome legal e diga qual conta é.

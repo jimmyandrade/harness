@@ -3,7 +3,7 @@ name: definir-link-rastreavel
 description: Monta, revisa ou corrige os parâmetros UTM de um link, do jeito que o padrão define, sem dado interno nem pessoal. Usada quando alguém vai divulgar um link e quer medir de onde vêm os acessos, ou quando um link, um gerador ou um código monta UTM fora do padrão. Não serve para encurtar o link, criar o post nem ler o relatório do Analytics.
 metadata:
   author: jimmyandrade
-  version: "0.10.2"
+  version: "0.10.3"
   aliases:
     - definir-link-utm
     - definir-parametros-utm
@@ -60,7 +60,7 @@ Monte cada parâmetro com o significado do padrão:
 
 Origem ou meio que não está no data source nem na lista: pergunte. Não invente um valor novo nem grave a linha no data source.
 
-Em todo valor, as palavras se separam com `Separador`. O projeto usa um separador só, em todo lugar que monta link: o site, o gerador na tela, a API, o MCP e a linha de comando. O slug que chega com outro separador troca para o `Separador`.
+Em todo valor, as palavras se separam com `Separador`. O projeto usa um separador só, em todo lugar que monta link: o site, o gerador na tela, a API, o servidor MCP e a linha de comando. O slug que chega com outro separador troca para o `Separador`.
 
 Com `Idioma dos valores` preenchido, as palavras de `utm_source`, `utm_medium` e `utm_content` ficam nesse idioma, sem misturar um termo de outro idioma, como `tag_de_produto` ao lado de `qr_code`. O nome próprio de uma marca ou de um evento fica como é.
 
@@ -146,7 +146,7 @@ O id interno do evento sai de `utm_term`. `utm_id` leva o id público da campanh
 ## Casos-limite
 
 - O destino é do mesmo site da página: siga `UTM em link no mesmo site`.
-- Gerador, API, MCP ou linha de comando que monta `utm_campaign`: o nome segue o mesmo `Modelo do nome da campanha`. Um nome montado de outro jeito é item que falhou na revisão.
+- Gerador, API, servidor MCP ou linha de comando que monta `utm_campaign`: o nome segue o mesmo `Modelo do nome da campanha`. Um nome montado de outro jeito é item que falhou na revisão.
 - A linha do data source de origens ou de meios está com o campo vazio: não use o nome da linha no lugar. Diga qual linha está vazia e pergunte o valor.
 - Uma pessoa do time divulga com o próprio perfil: o @ público dela é o promotor no nome da campanha, e o papel dela vai em `utm_marketing_tactic`. O nome dela não entra no link. Papel fora de `Táticas`: pergunte.
 - A campanha é de um evento divulgado por um artista ou um influencer, e o projeto ainda não gera id para essa combinação: `utm_id` fica vazio. Não monte o id com o UUID.
@@ -156,7 +156,7 @@ O id interno do evento sai de `utm_term`. `utm_id` leva o id público da campanh
 - O histórico da plataforma já tem valores com outro separador ou outro idioma: siga os parâmetros, e diga que o relatório mostra o valor antigo e o novo em linhas separadas.
 - O link já chega com UTM de outra campanha: preserve, e não sobrescreva sem pedido.
 - Gerador ou código que preenche um parâmetro com id interno por padrão: o padrão sai, e o campo fica vazio ou recebe o nome público.
-- Gerador de links, na tela, na API, no MCP ou na linha de comando: `utm_id` é opcional e recebe só o id da campanha. Não o preencha com o id do evento.
+- Gerador de links, na tela, na API, no servidor MCP ou na linha de comando: `utm_id` é opcional e recebe só o id da campanha. Não o preencha com o id do evento.
 
 ## Pegadinhas
 

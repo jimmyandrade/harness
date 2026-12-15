@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição no Notion, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.5.6"
+  version: "0.5.7"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -99,7 +99,7 @@ O envio só está concluído com a página lida e o link dito.
 Quando a mesma conversa trata de mais de uma inscrição, como duas edições da mesma feira, cada uma tem a própria página. A resposta que fala de uma delas lista todas, com o link, o status e o comprovante de cada uma, e diz o que não foi feito e por quê, como um formulário fechado. Não fale só da última.
 A aba de confirmação do formulário guarda o link para editar a resposta. Não a feche antes de conferir os campos enviados e de guardar esse link na inscrição. Corrigir uma resposta já enviada é editar essa resposta, na aba da pessoa ou pelo link guardado, nunca enviar o formulário de novo: o link do formulário abre em branco e criaria uma segunda inscrição.
 Quando o convite ou o pedido de inscrição chegou por e-mail da organização, responda esse e-mail logo depois do envio, confirmando a inscrição, com o print da tela de confirmação colado no corpo da mensagem e não só anexo, sem pedir o sim. O texto segue `redigir-com-tom-de-voz`, e a conversa recebe o rótulo de quem espera o retorno.
-O conector de e-mail pede a imagem em base64: recorte o print só na confirmação e reduza as cores antes de enviar, e leia a mensagem enviada para conferir que o anexo ficou com o tamanho do arquivo.
+O MCP conectado de e-mail pede a imagem em base64: recorte o print só na confirmação e reduza as cores antes de enviar, e leia a mensagem enviada para conferir que o anexo ficou com o tamanho do arquivo.
 Depois, marque a tarefa da exigência como feita com o aval da pessoa e, se a organização deve responder, siga `acompanhar-retornos-pendentes`.
 
 ### Passo 7

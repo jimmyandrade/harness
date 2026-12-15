@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.78.8"
+  version: "1.79.1"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -27,10 +27,10 @@ metadata:
       "Idioma do PR": "inglês"
       "PR que depende de outro": "sempre"
       "Ordem dos canais de execução":
-        - "conector"
+        - "MCP conectado"
+        - "MCP a conectar"
         - "linha de comando"
         - "API"
-        - "MCP"
         - "navegador do app"
         - "extensão do navegador"
     "preparar-tarefa-do-pull-request":

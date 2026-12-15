@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.2"
+  version: "0.13.4"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -40,7 +40,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 "Modo de aprendizado": "perguntar"
-# `Fontes` lista os canais em ordem de leitura. `WhatsApp` lê pelo canal de `conversar-no-whatsapp`. `Slack` lê pelo conector do Slack da sessão. Canal fora da lista não é lido nem citado no relatório.
+# `Fontes` lista os canais em ordem de leitura. `WhatsApp` lê pelo canal de `conversar-no-whatsapp`. `Slack` lê pelo MCP conectado do Slack da sessão. Canal fora da lista não é lido nem citado no relatório.
 "Fontes":
   - "WhatsApp"
   - "Slack"
@@ -60,7 +60,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pasta das transcrições": ""
 # `Apagar áudio transcrito` é `sim`, `perguntar` ou `não`. Apaga para você o áudio só depois de o texto estar salvo e conferido.
 "Apagar áudio transcrito": "perguntar"
-# `Registro sem o Notion` é `local`, para quando a linha de comando, a API, o conector e o Chrome falharam. `local` grava o que iria ao Notion em `Pasta do registro local`. O valor `Notion pelo Chrome`, de versões anteriores, vale como `local`, porque o Chrome já é um dos caminhos do Passo 3.
+# `Registro sem o Notion` é `local`, para quando o MCP a conectar, a linha de comando, a API e o Chrome falharam. `local` grava o que iria ao Notion em `Pasta do registro local`. O valor `Notion pelo Chrome`, de versões anteriores, vale como `local`, porque o Chrome já é um dos caminhos do Passo 3.
 "Registro sem o Notion": "local"
 "Pasta do registro local": ""
 ```
@@ -68,7 +68,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Leia cada canal de `Fontes`. O WhatsApp segue `conversar-no-whatsapp`: o canal e as mensagens não lidas. A aba e o aviso de outra janela seguem `usar-whatsapp-web`. O Slack é lido pelo conector do Slack: canais, grupos e mensagens diretas. Canal de `Fontes` sem conector fica de fora, e o relatório diz isso. E-mail não entra aqui: a caixa fica com `organizar-emails`.
+Leia cada canal de `Fontes`. O WhatsApp segue `conversar-no-whatsapp`: o canal e as mensagens não lidas. A aba e o aviso de outra janela seguem `usar-whatsapp-web`. O Slack é lido pelo MCP conectado do Slack: canais, grupos e mensagens diretas. Canal de `Fontes` sem MCP conectado fica de fora, e o relatório diz isso. E-mail não entra aqui: a caixa fica com `organizar-emails`.
 
 Varra toda conversa com mensagem nova, de grupo, canal ou individual. Uma conversa silenciada ou arquivada entra só quando a pessoa a nomeia. O mesmo vale para o grupo do WhatsApp sem `Etiqueta dos grupos em triagem`, quando ela está preenchida.
 
@@ -96,7 +96,7 @@ Ignorar é não criar tarefa nem ação, e mesmo assim deixar um registro curto:
 
 Ignorado é agradecimento, bom dia, figurinha, divulgação de outra marca sem evento com nome e data e pergunta já respondida na conversa. Na dúvida, a mensagem é ponto de atenção. Todo ponto de atenção diz por que importa e o que a pessoa faz, ou que é só informativo.
 
-Conector do Notion que falta ou falha não encerra a triagem. Tente, nesta ordem, a linha de comando do Notion, a API, o conector (MCP) e, por último, o Claude in Chrome, procurando nas requisições de rede a API que a página chama, como o `AGENTS.md` do core manda. Cada caminho tem de apontar o workspace do negócio: outro workspace não vale. Diga o que cada caminho devolveu e qual funcionou.
+O MCP conectado da fonte de dados que falta ou falha não encerra a triagem. Tente, nesta ordem, o MCP a conectar da fonte de dados, a linha de comando da fonte de dados, a API e, por último, o Claude in Chrome, procurando nas requisições de rede a API que a página chama, como o `AGENTS.md` do core manda. Cada caminho tem de apontar o workspace do negócio: outro workspace não vale. Diga o que cada caminho devolveu e qual funcionou.
 
 Só depois de três caminhos diferentes falharem, siga `Registro sem o Notion`. Sem o Notion, `procurar-oportunidade`, `procurar-tarefa` e `identificar-duplicata` não rodam: não diga que algo não está cadastrado nem o cadastre, diga que não conferiu. O que iria ao Notion fica em `Pasta do registro local`, um arquivo por varredura, e o arquivo conta como o registro do Passo 6.
 
@@ -180,9 +180,9 @@ Se você classificar um áudio pela prévia ou pela duração ou não o tentar, 
 
 ### Cadastro afirmado sem o Notion
 
-Se você disser que a oportunidade não está cadastrada quando o conector do Notion não respondeu, a pessoa descobre que a feira já estava lá.
+Se você disser que a oportunidade não está cadastrada quando o MCP conectado da fonte de dados não respondeu, a pessoa descobre que a feira já estava lá.
 
-1. Tente a linha de comando, a API, o conector e o Chrome com a rede interceptada, nesta ordem, no workspace do negócio.
+1. Tente o MCP a conectar, a linha de comando, a API e o Chrome com a rede interceptada, nesta ordem, no workspace do negócio.
 2. Só depois de três caminhos falharem, diga que não conferiu, e o que cada um devolveu.
 3. Grave o que iria ao Notion em `Pasta do registro local` e peça a conferência quando o Notion voltar.
 
