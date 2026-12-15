@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.2"
+  version: "0.23.0"
   aliases:
     - definir-venda
   related:
@@ -97,6 +97,10 @@ A situação da unidade não é a quantidade dos canais, que segue `sincronizar-
 ### Passo 4
 
 A data real da venda fica na data e hora da venda. Ponto de contato entra quando a venda aconteceu nele. O projeto chega por esse ponto, e a ordem do projeto é calculada. Não preencha.
+
+Venda que também vai para a loja on-line: com o sim ao plano, crie antes o pedido na loja, com a cliente, o valor pago e a entrega, e só depois a venda na fonte de dados, já com o pedido, o ID, o link e a data.
+
+Produto fora da loja entra como item avulso, com a variante e o preço pago, sem baixar estoque. Sem permissão para criar o pedido, crie um rascunho, conclua-o como pago e registre a retirada, sem avisar a cliente.
 
 Quando o pedido da loja on-line é lançamento retroativo de uma venda que já ocorreu, siga `procurar-venda` para achar a venda original pela data real, pelo cliente e pelas unidades. Vincule o pedido nessa página. Não crie outra. Sem a venda original, pare e pergunte.
 
@@ -312,12 +316,9 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 - Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. A quantidade dos canais fica em `sincronizar-estoque-dos-canais`.
 - Valor pago, valor recebido e preço nominal parecem o mesmo número. Preço nominal é o valor inferido. Valor pago pelos produtos é o bruto que a pessoa cliente pagou, sem o frete e sem tirar a taxa. Valor recebido é o líquido liberado, lido por `conciliar-recebimento`.
 - O endereço de envio parece local da retirada. Retirada é onde a pessoa retirou. Destino do envio, origem do estoque e local de processamento não são propriedades da venda.
-- O histórico da página parece a trilha. Migração, correção, reversão e decisão de conciliação ficam num comentário, com o que mudou, o porquê, a fonte e quando.
 - O valor inferido parece um campo para editar o desconto. Ele é calculado a partir das peças. O motivo é que se escreve.
 - O comprovante no corpo parece guardado. O arquivo fica no campo de comprovantes.
 - Um campo faltando parece motivo para criar a propriedade. Sem o sim, a lista não muda.
-- Completar um campo parece reescrever a venda. O dado válido que já está na propriedade certa permanece.
-- Uma fonte parece superior para a venda inteira. O canônico é por campo, e quem confirma é a pessoa.
 - A dispensa da nota na venda a pessoa física parece dispensar o envio. Contribuinte do ICMS precisa de nota fiscal para transportar a mercadoria, e a declaração de conteúdo é recusada.
 
 ## Scripts disponíveis
