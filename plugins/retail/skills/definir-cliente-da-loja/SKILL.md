@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -47,7 +47,7 @@ Quem demonstrou interesse e ainda não comprou entra com o `Tipo de público de 
 
 ### Passo 3
 
-Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. Sem cliente no canal, crie com o nome, o telefone, o e-mail e o idioma. O consentimento de marketing por e-mail só entra quando a pessoa pediu para receber a newsletter, com a data do pedido; sem o pedido, o cliente nasce sem consentimento. Cliente que já existe e pede a newsletter é atualizado com o consentimento, sem ser recriado.
+Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não crie outro. O nome do cliente leva como a pessoa é chamada e, no sobrenome, o restante do nome civil. Sem cliente no canal, crie com o nome, o telefone, o e-mail e o idioma. O consentimento de marketing por e-mail só entra quando a pessoa pediu para receber a newsletter, com a data do pedido; sem o pedido, o cliente nasce sem consentimento. Cliente que já existe e pede a newsletter é atualizado com o consentimento, sem ser recriado.
 Sem e-mail, o pedido de newsletter não grava consentimento: peça o e-mail a quem usa a habilidade e diga na resposta que o pedido ficou pendente.
 Canal que a pessoa disse não querer, como o WhatsApp, não recebe consentimento de marketing: grave a recusa em comentário datado na página dela.
 
