@@ -1,0 +1,45 @@
+// @ts-check
+// The port every sales channel adapter follows. Send this file to the page before the adapter.
+// It installs `window.productPort` and an empty `window.productAdapters` that each adapter fills.
+
+(() => {
+  /**
+   * The operations of an adapter. One the channel does not have goes in the adapter's `unsupported`.
+   * - `find(sku)`: every item of the channel with this SKU.
+   * - `read(id)`: one item.
+   * - `create(product)`: `{ ok, response }`.
+   * - `update(id, changes)`: `{ before, after, changed, unexpected }`.
+   * - `uploadPicture(url, name)`: the id of the picture copied from its source.
+   * - `verify(id, expected)`: `{ item, differences }`.
+   */
+  const OPERATIONS = ["find", "read", "create", "update", "uploadPicture", "verify"];
+
+  /**
+   * A SKU is valid when it has no accent or space, does not start or end with a hyphen,
+   * and belongs to one variant of the registry only.
+   * @param {string | null | undefined} sku
+   * @param {string[]} [registrySkus] every SKU of the registry, to find the same SKU in another product
+   */
+  function isValidSku(sku, registrySkus = []) {
+    if (!sku || !/^[A-Za-z0-9-]+$/.test(sku) || sku.startsWith("-") || sku.endsWith("-")) return false;
+    return registrySkus.filter((other) => other === sku).length <= 1;
+  }
+
+  /**
+   * Each field of the registry whose value in the channel differs, as `[registry, channel]`.
+   * @param {Record<string, unknown>} registry
+   * @param {Record<string, unknown>} channel
+   */
+  function compareFields(registry, channel) {
+    /** @type {Record<string, [unknown, unknown]>} */
+    const differences = {};
+    for (const [field, value] of Object.entries(registry)) {
+      if (channel[field] !== value) differences[field] = [value, channel[field]];
+    }
+    return differences;
+  }
+
+  const scope = /** @type {any} */ (window);
+  scope.productPort = { OPERATIONS, isValidSku, compareFields };
+  scope.productAdapters = scope.productAdapters ?? {};
+})();

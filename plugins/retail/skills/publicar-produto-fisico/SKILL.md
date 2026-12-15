@@ -1,0 +1,202 @@
+---
+name: publicar-produto-fisico
+description: Cadastra e atualiza um produto físico num canal de venda, como o catálogo do Mercado Pago da maquininha, pelas regras comuns a todo canal e pelo adaptador do canal. Usada quando um produto do registro precisa estar num canal, ou ser corrigido lá, mesmo sem dizer publicar. NÃO serve para cadastrar o produto no registro, registrar o preço, lançar a venda, sincronizar estoque nem auditar onde o produto está.
+compatibility: Precisa de internet.
+metadata:
+  author: jimmyandrade
+  version: "0.11.0"
+  aliases:
+    - publicar-produto-fisico-no-mercado-pago
+  related:
+    - registrar-preco-de-produto-fisico
+    - publicar-produto-fisico-na-loja-virtual
+    - sincronizar-estoque-dos-canais
+    - auditar-publicacao-do-produto
+    - lancar-venda
+    - identificar-duplicata
+    - procurar-antes-de-perguntar
+    - evoluir-habilidade
+---
+
+# Publicar produto físico
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade ou na de um nome de `metadata.aliases`, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Valor vazio: pergunte uma vez e não escolha.
+```yaml
+# `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual. O canal não guarda a foto original: ela é copiada de lá, nunca baixada e subida à mão.
+"Fonte da verdade das fotos": ""
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+"Banco dos canais de venda": ""
+# `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
+"Propriedade do limite de fotos do canal": ""
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+O registro de produtos do projeto manda: nome, descrição, preço, custo, tamanhos e SKU saem dele, e o canal é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU. Produto sem custo no registro entra com o custo vazio, e a resposta diz que falta.
+
+Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
+
+A publicação na loja virtual segue `publicar-produto-fisico-na-loja-virtual`. Os outros canais seguem esta habilidade, cada um pelo adaptador dele.
+
+### Passo 2
+
+Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
+
+Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture` e `verify`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+
+Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
+
+Nunca leia nem copie o cookie ou o token da sessão para chamar de fora da página. Um token que o canal entrega por login para uso fora do navegador entra no adaptador por variável de ambiente, e nunca aparece na resposta.
+
+### Passo 3
+
+A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo `uploadPicture`, sem baixar à mão. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
+
+Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
+
+O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
+
+### Passo 4
+
+O nome do produto é o do registro, sem o tamanho. O valor do tamanho é o nome do tamanho no registro, sem tradução, por extenso nem complemento. Variante do registro sem tamanho não se publica: peça o tamanho. Valor de tamanho já publicado em outra grafia é divergência: mostre e mude só depois do sim.
+
+O SKU vem do texto gravado na variante do registro, nunca da fórmula que o sugere. Antes de gravar, passe-o por `productPort.isValidSku`, com todos os SKUs do registro: SKU incompleto, com acento ou espaço, ou igual ao de outro produto não é SKU. Grave a variante sem SKU e diga o que falta no registro. O SKU do canal diferente do registro não se sobrescreve em silêncio: mostre os dois, depois de procurar pelas Variações de nome.
+
+O preço do canal é o de etiqueta, o cheio a prazo, e nunca o preço à vista dado na hora. Quando o registro, outro canal e o que a pessoa disse divergem, pergunte qual vale antes de gravar. Mudança de preço segue `registrar-preco-de-produto-fisico`.
+
+### Passo 5
+
+Antes de criar, procure o SKU no canal com `find`. Achou: é atualização; leia com `read`, mostre a diferença campo a campo e grave só o que a pessoa pediu, com `update`. Não achou: crie com `create`. Nunca crie um segundo produto com o mesmo SKU.
+
+Leia `unexpected` depois de cada `update`: um campo nele diz que o canal gravou outra coisa que a enviada.
+
+### Passo 6
+
+Depois de gravar, rode `verify` com os campos do registro e confira a foto pelo endereço que a leitura devolve. Diga o que foi gravado, o que voltou diferente e por quê, e mande o link do produto no painel do canal.
+
+Diga ao fim o que o registro não tem e o canal aceita, como o GTIN, o alerta de estoque mínimo e a categoria. Não crie propriedade no registro para isso: informe a limitação e recomende o campo.
+
+O estoque segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir até a próxima sincronização. Venda cobrada no canal segue `lancar-venda`.
+
+### Passo 7
+
+O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pago:
+
+- Cadastre sempre com variações, mesmo com uma variante só. O produto único não vira produto com variações, e refazer pede excluí-lo, com o sim da pessoa.
+- Só entra a variante com unidade em estoque, ou a que a pessoa pedir.
+- O título volta normalizado, sem o apóstrofo e sem a maiúscula no meio da palavra: uma diferença só de caixa vem disso, e o nome do registro não muda.
+- O nome e a descrição de um produto criado só mudam pela tela de dados básicos da família; o `PUT` da variante não os muda.
+- Nome acima de 60 caracteres ou descrição acima de 2500: mostre o corte proposto e espere o sim.
+- `ERROR` sem detalhe na criação veio de uma letra fora do latim comum, como o ẽ: troque e diga o que trocou.
+- Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
+
+### Passo 8
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Foto baixada e subida à mão
+
+Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a fonte já resolvia.
+
+1. Copie da fonte com `uploadPicture`.
+2. Diga quais fotos usou quando a fonte passa do limite.
+
+### Limite de fotos presumido
+
+Se você enviar fotos pelo número que lembra, o canal recusa as que passam do limite ou fica com menos do que aceitava.
+
+1. Leia o limite no banco dos canais de venda antes de cada envio.
+2. Sem limite registrado, pergunte uma vez ou diga que falta, e recomende o campo.
+
+### Produto achado só pelo título
+
+Se você buscar pelo título e disser que o produto não existe, um produto renomeado fica sem par e o canal recebe um duplicado.
+
+1. Busque pelo SKU e pelas Variações de nome.
+2. Só diga que não existe depois dessas buscas.
+
+### Produto duplicado
+
+Se você criar sem procurar o SKU, o canal mostra dois produtos iguais, com quantidades diferentes.
+
+1. Rode `find` antes de `create`.
+2. Achou: atualize e mostre a diferença.
+
+### Mecânica escrita na hora
+
+Se você escrever na página o código de uma chamada que o adaptador já tem, ou repetir uma chamada que quebrou, o próximo uso refaz o mesmo erro.
+
+1. Carregue o adaptador e chame a operação.
+2. Operação que falta ou quebra entra no adaptador, com teste.
+
+### Cookie lido para chamar de fora
+
+Se você copiar o cookie da sessão para chamar a API fora do navegador, expõe uma credencial que a pessoa não entregou.
+
+1. Chame de dentro da página.
+2. Sem navegador logado, peça à pessoa que entre.
+
+### SKU inválido gravado
+
+Se você gravar um SKU que começa em hífen, tem acento ou repete o de outro produto, a variante se liga ao registro errado ou a nenhum.
+
+1. Passe o SKU por `isValidSku` antes de gravar.
+2. Inválido: grave sem SKU e diga o que falta no registro.
+
+### Preço escolhido em silêncio
+
+Se você grava o primeiro preço que achou, o canal cobra um valor que a pessoa não decidiu.
+
+1. Compare o registro, os outros canais e o que a pessoa disse.
+2. Divergiu: pergunte qual vale.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### lance o Colete Asa Curta 16-bit P no Mercado Pago, com a foto do Shopify
+
+Carreguei o `port.js` e o adaptador do Mercado Pago na página do painel. O `find` não achou o SKU. Li o limite de fotos do canal no banco dos canais de venda, que era 1, copiei a única foto da loja virtual com `uploadPicture` e criei, com variações, o "Colete Asa Curta 16-bit" com a variação P, a descrição, o preço, o custo e o SKU. O `verify` não achou diferença. A quantidade ficou para `sincronizar-estoque-dos-canais`. Disse que o registro não tem GTIN nem alerta de estoque mínimo.
+
+### cadastre os produtos da planilha no Mercado Pago
+
+Listei o catálogo e montei cada produto que faltava com o preço da coluna que a pessoa indicou. Subi a foto da loja virtual quando havia e gravei em lotes de uns 10. Gravei sem SKU o que o registro repetia em produtos diferentes. Reli a lista inteira, por página, e disse o que ficou sem foto, sem descrição e sem SKU.
+
+## Casos-limite
+
+- Mais fotos na fonte que o limite: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
+- O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
+- O SKU já existe no canal: atualize e mostre a diferença.
+- O mesmo SKU aparece em produtos diferentes do registro: grave sem SKU e diga o conflito.
+- O SKU do canal difere do registro: mostre os dois e não grave em nenhum lado.
+- Sem navegador logado num canal que só se alcança por ele: peça à pessoa que entre.
+- O canal não tem adaptador: diga, siga a ordem de acesso e proponha o adaptador uma vez.
+- A variante está prevista no registro e não foi produzida: num canal que cobra na hora, ela não entra sem o pedido da pessoa.
+- O produto ainda não está no canal quando o preço muda: diga e pergunte se o lança, com o preço de etiqueta.
+
+## Pegadinhas
+
+- O limite de fotos parece fixo, porque um canal já aceitou só uma. Ele é do canal e se lê no banco a cada envio.
+- A resposta 201 parece sucesso. No Mercado Pago, o sucesso está no `status` do corpo, e o adaptador já o lê.
+- Trocar só a foto parece pedir só o `picture_id`. O campo que falta no corpo é apagado, e o adaptador manda o corpo inteiro lido, com o SKU e a quantidade.
+- Um título diferente só na caixa parece erro. É a normalização do canal, e o nome do registro fica.
+- O painel parece ter API pública. Muitos canais só têm as chamadas do próprio painel, e o adaptador as guarda.
+
+## Scripts disponíveis
+
+- `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)` e `compareFields(registro, canal)`, e o `productAdapters` que cada adaptador preenche.
+- `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
+- `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
+- `scripts/mercado-pago.test.js`: os testes do adaptador do Mercado Pago.
+
+1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
+2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
+3. Chame as operações, como `await productAdapters["mercado-pago"].update(id, { picture_id })`, e leia `unexpected`.
+4. Adaptador novo: crie `scripts/<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente o nome em `ADAPTERS` do `contract.test.js`.

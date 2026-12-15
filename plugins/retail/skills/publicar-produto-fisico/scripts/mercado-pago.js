@@ -1,8 +1,26 @@
 // @ts-check
-// Runs inside the Mercado Pago products panel, with the person's session.
-// Send this file once per page; it installs `window.mpCatalog`. Then call, for example:
-//   await mpCatalog.updateVariant("MLB123", { picture_id: "668468-MLB1" })
+// The Mercado Pago adapter of the port in port.js. Runs inside the products panel, with the person's session.
+// Send port.js and then this file once per page; it registers `productAdapters["mercado-pago"]`. Then call, for example:
+//   await productAdapters["mercado-pago"].update("MLB123", { picture_id: "668468-MLB1" })
 // It calls the panel's own endpoints from the page and never reads the session cookie.
+
+/**
+ * Endpoints of the panel, all on its own domain and authorized by the session:
+ * - read a variant: `GET /products/api/products/{id}`
+ * - update it: `PUT /products/api/products/{id}`; a field left out of the body is erased
+ * - list: `POST /products/list/api/list/v1`, 50 items a page, `{"pagination":{"page":2}}` for the next ones
+ * - create with variations: `POST /products/api/variations`, with `title`, `unit_measure` `un`,
+ *   `attributes` `[{"id":"SIZE"}]`, `description`, `picture_id`, and `variations` with `price`, `quantity`,
+ *   `sku` and `attributes` `[{"id":"SIZE","value_name":"M"}]`; it answers 201 even when it fails
+ * - upload a photo: `POST /products/api/file-upload`, multipart with the field `file`, answers the id
+ * - delete: `DELETE /products/list/api/single-actions/products/{id}/delete`, answers 202 and ends in seconds
+ *
+ * Each item of the list is a variant: `type`, `attributes` with the size, `family_id`, `family_name`.
+ * The name and the description belong to the family: the variant PUT accepts them and keeps the old ones,
+ * and the family screen, which blocks eval and reloads the page, is the only way to change them.
+ * A new variation in an existing product goes through the screen too, whose price field takes typed input only.
+ * Each creation takes a few seconds, so write in batches of about 10 and list again at the end.
+ */
 
 (() => {
   /**
@@ -130,12 +148,34 @@
     return { ok: response?.status === "SUCCESS", response };
   }
 
-  /** @type {any} */ (window).mpCatalog = {
+  /**
+   * Reads the variant and compares it with what the registry says, field by field.
+   * @param {string} id
+   * @param {Record<string, unknown>} expected
+   */
+  async function verify(id, expected) {
+    const item = await getVariant(id);
+    const differences = scope.productPort.compareFields(expected, item);
+    return { item, differences };
+  }
+
+  const scope = /** @type {any} */ (window);
+  scope.mpCatalog = {
     getVariant,
     listAll,
     findBySku,
     uploadPictureFromUrl,
     updateVariant,
     createWithVariations,
+  };
+  scope.productAdapters = scope.productAdapters ?? {};
+  scope.productAdapters["mercado-pago"] = {
+    unsupported: [],
+    find: findBySku,
+    read: getVariant,
+    create: createWithVariations,
+    update: updateVariant,
+    uploadPicture: uploadPictureFromUrl,
+    verify,
   };
 })();
