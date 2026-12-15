@@ -3,12 +3,13 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto e a divisão conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.3"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
   related:
     - acompanhar-resposta-no-whatsapp
+    - acompanhar-veiculo
     - anexar-arquivo-no-whatsapp
     - consultar-responsavel-pela-oportunidade
     - conversar-no-whatsapp
@@ -23,6 +24,7 @@ metadata:
     - escrever-link
     - evoluir-habilidade
     - mencionar-pessoa
+    - procurar-antes-de-perguntar
     - procurar-agenda
     - rascunhar-pedido-de-suporte
     - retomar-rascunho-pendente
@@ -124,6 +126,7 @@ A resposta a uma mensagem específica do contato, como um "?" de assunto que voc
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
 Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome de uma pessoa (`Quem se apresenta`) e a empresa. A empresa sozinha não apresenta ninguém, em especial quando o contato é uma pessoa com quem pode haver parceria, e não só cliente. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
 O texto a quem pode virar parceria, ou a quem a marca quer manter por perto, é escrito como `redigir-mensagem-para-uma-pessoa` manda.
+A saudação usa o nome com que a pessoa pede para ser chamada, e não o do pagamento. Procure o apelido na página dela, no perfil social e na conversa; sem fonte, escreva sem nome.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 
 Num grupo, quem o texto chama, responde ou cita vai com a menção real, como `mencionar-pessoa` manda, já no rascunho mostrado. Quem é chamado só pelo cargo e não se sabe quem é fica pelo cargo.
@@ -282,11 +285,9 @@ O rascunho abria com "Aqui é a empresa" e foi recusado. Reescrevi a abertura co
 - "A mesma mensagem para cada uma" parece pedir um texto só. Quem já recusou não precisa ouvir nossa recusa: leia cada conversa e prepare antes o rascunho à parte.
 - O rascunho parece certo porque soa natural. Soar natural não é estar no vocabulário: a classificação mostra a palavra que a pessoa já recusou, como a forma que marca gênero.
 - O nome de quem atendeu parece óbvio. O nome que o cadastro ou a conversa antiga traz pode não ser o de quem falou na visita. Confirme com quem a pessoa falou antes de usar o nome, e sem fonte escreva a mensagem sem nome.
-- Um bloco de código parece prévia suficiente. Com a ferramenta de widget, a pessoa também espera o widget editável, com copiar e aprovar.
+- O dado que o contato pede, como a placa do carro, parece pedir resposta da pessoa. Ele costuma estar no cadastro: procure antes por `acompanhar-veiculo` e `procurar-antes-de-perguntar`.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
-- A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
-- A empresa parece bastar como apresentação. A primeira mensagem diz o nome de uma pessoa e a empresa, e o contato que pode virar parceria precisa saber com quem fala.
 
 ## Scripts disponíveis
 
