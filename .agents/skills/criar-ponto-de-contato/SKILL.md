@@ -5,13 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-grupo-de-oportunidades
     - definir-local-fisico
     - definir-negociacao
+    - fazer-fechamento
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-oportunidade
@@ -94,7 +95,7 @@ Vale ao criar e ao achar um ponto que já existe.
 3. Número repetido no nome, ou fora da ordem do início da execução: renumere sem perguntar pela ordem do início, como o Passo 2 manda, no nome e na ordem visual. Diga o que renumerou.
 4. Início da execução vazio: diga isso, com o que falta para preencher. Com o dia e o horário sabidos, grave.
 5. Início em intervalo do dia com ele mesmo e sem horário: troque por data única.
-6. Data já passada com status de fase anterior à execução: pergunte qual status vale. Não escolha sozinha.
+6. Início já passado com status de fase anterior à execução: troque pelo de em andamento, quando a lista o tem, sem perguntar, e diga o que trocou. O ponto segue em andamento até o caixa fechar. O status de caixa fechado só entra pelo fechamento, em `fazer-fechamento`.
 7. Despesa já lançada que cita o evento, pelo nome, pelas datas ou pela viagem, e não tem ponto: ligue ao ponto sem perguntar e diga quais ligou.
 8. Espaço ocupado vazio, como a baia, o estande ou a mesa: procure-o nos comentários, nas notas de reunião e na conversa com a organização, e ligue o ponto à página de cada espaço, na lista de espaços da empresa do local, pela relação do mapeamento do ponto de contato. O espaço sem página é cadastrado por `definir-local-fisico`, sem perguntar. A troca de lugar liga os dois espaços, com a troca num comentário datado.
 
@@ -136,8 +137,8 @@ Se você numerar só pela ordem visual, sem olhar o início dos outros pontos, o
 
 Se você deixar o status de fase anterior num ponto cuja data já passou, a lista mostra uma fase que acabou.
 
-1. Diga ao achar.
-2. Pergunte qual status vale. O fechamento do caixa depende de outras etapas, então não escolha sozinha.
+1. Troque pelo de em andamento, sem perguntar, e diga o que trocou.
+2. Não marque caixa fechado: ele depende do fechamento, em `fazer-fechamento`, que fecha os pontos em ordem.
 
 ### Negociação que só o WhatsApp sabe
 
@@ -208,7 +209,7 @@ Li os pontos de contato do grupo da feira e a conversa com a organização, desd
 
 ### o evento já passou e o ponto está em pré-produção
 
-Perguntei qual status vale. Não mudei sozinha.
+O caixa ainda não fechou. Troquei o status pelo de em andamento e disse o que mudou. Não marquei caixa fechado.
 
 ## Casos-limite
 
