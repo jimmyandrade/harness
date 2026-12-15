@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.6.0"
   related:
     - definir-empresa
     - definir-negociacao
@@ -51,7 +51,7 @@ Com formulário aberto, tente a inscrição já. Antes de abrir o formulário, c
 
 ### Passo 3
 
-Com ou sem inscrição, proponha também o contato direto, pelo canal em que a organização responde, para a marca se apresentar e avisar da inscrição. O texto cita quem indicou a marca quando a pessoa contar, e não inventa indicação. Ele sai por `redigir-com-tom-de-voz`.
+Com ou sem inscrição, proponha também o contato direto, pelo canal em que a organização responde, para a marca se apresentar e avisar da inscrição. O texto cita quem indicou a marca só quando a pessoa contar, e não inventa indicação. Ele sai por `redigir-com-tom-de-voz`.
 
 Antes de propor o texto, olhe o perfil da empresa no canal por onde a mensagem vai: a foto do perfil, que pode trazer um comunicado, como férias coletivas ou fim de ano, o horário de funcionamento, a descrição e o aviso de que a conta é gerida por um serviço. Diga à pessoa o que o perfil mostra e como isso muda o texto e o momento do envio: empresa fechada ou de férias não responde, e uma mensagem que ignora o comunicado soa como gafe.
 
@@ -61,7 +61,9 @@ A primeira mensagem se apresenta em primeira pessoa por quem assina, com nome e 
 
 A organização e quem a dirige costumam ter perfis separados. Procure o perfil de cada um, na bio, no site de links e nas publicações, e proponha uma mensagem para cada, escrita para quem lê aquele perfil: o perfil da organização recebe um texto para a equipe, no plural, e o perfil pessoal recebe um texto com o nome da pessoa. Não mande ao perfil da organização um texto endereçado a uma pessoa.
 
-Antes de redigir, pergunte como o contato nasceu quando nenhuma fonte diz, como o evento em que a marca esteve, quem apresentou ou o encontro que não aconteceu. O texto conta essa cena, com quem indicou e o que cada um disse, só com o que a pessoa contou.
+Antes de redigir, pergunte como o contato nasceu quando nenhuma fonte diz, como o evento em que a marca esteve, quem apresentou ou o encontro que não aconteceu. O texto conta essa cena só com o que a pessoa contou. Quem indicou entra sem o nome nem o parentesco: diga como a empresa o conheceu, como "uma colega que a gente conheceu em um evento".
+
+Na primeira mensagem a uma organização, apresente a empresa e diga por que ela se interessou, sem pedir nada além de uma resposta. Diga a cidade onde a empresa produz, e não "aqui". Apresente o slogan com uma frase que o introduz, como "Nosso slogan diz:", e não solto. O assunto começa pela marca e nomeia a organização, como "<marca> na <organização>". O fecho é uma frase calorosa e não um pedido para a organização conferir algo.
 
 ### Passo 4
 
@@ -158,7 +160,7 @@ Consultei os comentários, o cronograma, as inscrições e o e-mail, e nenhum te
 
 ### já falamos com a organização da Feira Exemplo?
 
-Sem registro, achei a feira cadastrada e, no Instagram dela, um formulário aberto de curadoria para a edição de março. Tentei a inscrição e propus também duas mensagens pelo Instagram, uma para o perfil da organização, no plural, e outra para o perfil pessoal da organizadora, as duas assinadas pela Ana, que representa a marca, com nome e papel, e citando a Lia como quem indicou a marca, porque a pessoa contou isso.
+Sem registro, achei a feira cadastrada e, no Instagram dela, um formulário aberto de curadoria para a edição de março. Tentei a inscrição e propus também duas mensagens pelo Instagram, uma para o perfil da organização, no plural, e outra para o perfil pessoal da organizadora, as duas assinadas pela Ana, que representa a marca, com nome e papel, e citando uma colega conhecida num evento como quem indicou a marca, porque a pessoa contou isso, sem dizer o nome dela.
 
 Depois do envio, registrei o formulário na página da inscrição e a mensagem na discussão da organizadora, sem criar negociação, porque a lista de negociações proíbe o contato com a organização de feiras.
 

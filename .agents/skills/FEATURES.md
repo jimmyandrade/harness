@@ -16,7 +16,8 @@ How these skills relate is in `README.md`, in this folder.
   - Starts from the sources that definir-negociacao checks, and never ends with "no record found"
   - Searches the site, social profile, public contact, next edition and application form, and says what it found with the links
   - Tries the application when the form is open, and proposes a direct contact on the channel where the organization answers
-  - Writes the first message in first person by whoever signs, with name and role, and quotes who referred the brand only when the person said so
+  - Writes the first message in first person by whoever signs, with name and role, and quotes who referred the brand only when the person said so, without their name or kinship
+  - Introduces the company to an organization with why it got interested, the city where it produces, the slogan introduced by a sentence, a subject that starts with the brand and names the organization, and a warm closing, asking only for a reply
   - Proposes one message for the organization profile, in the plural, and another for the profile of whoever runs it, with that person's name
   - Sends the approved text itself through the channels in the configured order, and hands the ready text over only when none sends
   - Proposes a short message to the group when the organization answers in one, and records every exchange through definir-negociacao
