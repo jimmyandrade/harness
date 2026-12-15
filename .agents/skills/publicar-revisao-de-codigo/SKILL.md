@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.27.1"
+  version: "0.28.0"
   aliases:
     - post-code-review
   related:
@@ -103,6 +103,7 @@ Chame `priorizar-itens` com os achados e junte o resultado com a ficha:
 
 - Um achado que coincide com um comentário já existente e ainda aberto vira resposta na thread dele, com o complemento ou um reforço curto. Não abre comentário novo, e não descarta o achado em silêncio. Em thread que o autor encerrou, ou já resolvida, não responda.
 - Antes de perguntar ao autor, verifique sozinho o que der: o comportamento no ambiente do PR, o que a dependência ou outro serviço devolve, o dado de um monitor. O comentário traz o que foi rodado e o que apareceu, e pergunta só o que está fora do alcance ou é decisão do autor.
+- Um achado sobre um caminho de falha, de nova tentativa ou de borda só se publica depois de rodá-lo na cópia, com um teste que você não commita. Sem rodar, ele é pergunta.
 - Não escreva que não conseguiu verificar antes de tentar o caminho alternativo, como conferir a VPN num timeout do ambiente do PR, testar o framework dentro dele ou confirmar no código e na telemetria o que um serviço repassa.
 - Uma fonte da revisão que pede login, como o design, o card, a conversa do pedido ou o ambiente do PR, interrompe a revisão. Abra todas no começo e entre como `usar-gerenciador-de-senhas` manda. Não ofereça publicar sem essa fonte, porque a análise sai incompleta.
 - Uma pergunta ao autor sobre se existe uma tarefa, uma issue ou um PR de outra equipe, como o follow-up que ele deixou na descrição, se responde procurando antes, no rastreador de tarefas do projeto e nos repositórios do outro time.
@@ -290,11 +291,9 @@ Rodei a revisão e achei bloqueio. Não aprovei. Avisei que ainda não dá para 
 
 - A `code-review` devolve categoria e confiança. Ambas são dado de trabalho, nunca texto.
 - Um comentário que toca o mesmo trecho mas aponta outro problema não é um achado repetido.
-- Publicar sem a fonte que pediu login parece destravar a revisão. A análise sai incompleta: o login é da pessoa, e a revisão espera por ele.
 - Conferir o estado normal e o início da rolagem parece bastar. O foco é o que quem usa teclado vê, e o fim da rolagem é onde o último item fica cortado.
 - Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar, mesmo com `Ler o texto antes de publicar` em `sim`.
 - O clone da pessoa pode ter alterações não salvas. Nunca as guarde nem as mova.
-- Um check pendente não é um check que falhou.
 - Uma tarefa concluída com título parecido não prova que cobre o ponto. Confira o escopo e os arquivos dela antes de dizer que o ponto está resolvido ou em aberto.
 - O diff lido pelo `gh` e a medida da descrição parecem bastar. Sem a cópia e sem rodar, a revisão só repete o autor.
 
