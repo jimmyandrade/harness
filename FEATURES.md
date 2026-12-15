@@ -15,12 +15,26 @@ Skills are in `.agents/skills/FEATURES.md`. How they relate is in `.agents/skill
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
+  - Until 2.0 it also loads the skills of `plugins/finance/skills/` and `plugins/retail/skills/`, and the agents of `plugins/finance/agents/` and `plugins/retail/agents/`, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
 - **Test Criteria**:
   - [ ] Adding a business marketplace installs that plugin and `core`, in Claude Code and in Codex
   - [ ] Importing a business repository and this repository as Cursor team marketplaces installs both plugins
+
+### finance and retail
+- **Stability**: experimental
+- **Description**: Area plugins with the skills and agents of the money of a business (`finance`) and of selling (`retail`), as the first step of #884
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/finance` and `./plugins/retail`, `strict: false`, skills from `./skills/`, and the core as dependency. Neither has its own `plugin.json`, because the plugin sync of a claude.ai organization rejects a nested one
+  - Agents load from the default `agents/` folder of each plugin
+  - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, and store policies. A skill that serves both, such as `pesquisar-compra`, stays in the core
+  - Until 2.0 the core loads the same skills and agents. Enabling an area plugin next to the core shows each of its skills twice, so a project enables them only from 2.0 on
+  - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
+- **Test Criteria**:
+  - [x] The marketplace lists both plugins with the core as dependency, and the core lists their skill folders and agent files
+  - [x] A skill name and an agent file live in one folder only
 
 ### vocabulary
 - **Stability**: experimental

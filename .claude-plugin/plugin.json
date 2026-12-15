@@ -8,7 +8,16 @@
   },
   "repository": "https://github.com/jimmyandrade/harness",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "skills": "./.agents/skills/",
+  "skills": [
+    "./.agents/skills/",
+    "./plugins/finance/skills/",
+    "./plugins/retail/skills/"
+  ],
+  "agents": [
+    "./plugins/finance/agents/contabilidade.md",
+    "./plugins/finance/agents/gestao-financeira.md",
+    "./plugins/retail/agents/supervisao-de-vendas.md"
+  ],
   "mcpServers": {
     "vocabulary": {
       "command": "sh",

@@ -19,8 +19,10 @@ sys.modules["skill_graph"] = graph
 spec.loader.exec_module(graph)
 
 
-def write_skill(root: Path, name: str, related: list[str] | None = None, body: str = "") -> None:
-    folder = root / ".agents" / "skills" / name
+def write_skill(
+    root: Path, name: str, related: list[str] | None = None, body: str = "", plugin: str | None = None
+) -> None:
+    folder = (root / "plugins" / plugin / "skills" / name) if plugin else (root / ".agents" / "skills" / name)
     folder.mkdir(parents=True, exist_ok=True)
     lines = ["---", f"name: {name}", "description: x", "metadata:", "  author: example", '  version: "0.1.0"']
     if related is not None:
@@ -134,6 +136,33 @@ class SkillGraphTest(unittest.TestCase):
         text = graph.build(self.project, self.core)
         self.assertNotIn("evoluir_habilidade", text)
         self.assertIn("abrir_pedido --> criar_commit", text)
+
+    def test_each_plugin_of_the_core_is_its_own_group(self) -> None:
+        write_skill(self.core, "conciliar-recebimento", ["criar-commit"], plugin="finance")
+        write_skill(self.core, "definir-produto", None, "Depois, `conciliar-recebimento`.", plugin="retail")
+        text = graph.build(self.core, self.core)
+        self.assertIn('subgraph core["Core"]', text)
+        self.assertIn('subgraph finance["finance"]\n    conciliar_recebimento["conciliar-recebimento"]\n  end', text)
+        self.assertIn('subgraph retail["retail"]\n    definir_produto["definir-produto"]\n  end', text)
+        self.assertLess(text.index('subgraph finance'), text.index('subgraph retail'))
+        self.assertIn("conciliar_recebimento --> criar_commit", text)
+        self.assertIn("definir_produto -.-> conciliar_recebimento", text)
+
+    def test_each_plugin_of_a_project_is_its_own_group(self) -> None:
+        write_skill(self.project, "abrir-pedido", ["criar-commit"], "Depois, criar-commit.", plugin="retail")
+        text = graph.build(self.project, self.core)
+        self.assertIn('subgraph retail["retail"]\n    abrir_pedido["abrir-pedido"]\n  end', text)
+        self.assertIn('criar_commit["criar-commit"]', text)
+        self.assertIn("abrir_pedido --> criar_commit", text)
+
+    def test_a_project_graph_shows_a_cited_core_plugin_skill_in_the_core_group(self) -> None:
+        write_skill(self.core, "conciliar-recebimento", plugin="finance")
+        write_skill(self.core, "definir-produto", plugin="retail")
+        write_skill(self.project, "abrir-pedido", ["conciliar-recebimento"])
+        text = graph.build(self.project, self.core)
+        self.assertIn('subgraph core["Core"]\n    core_plugin(["core"])\n    conciliar_recebimento["conciliar-recebimento"]\n  end', text)
+        self.assertNotIn("subgraph finance", text)
+        self.assertNotIn("definir_produto", text)
 
 
 class CoreOnlyProjectTest(unittest.TestCase):

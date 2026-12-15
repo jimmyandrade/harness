@@ -1,15 +1,47 @@
 {
   "name": "harness",
-  "owner": { "name": "Jimmy Andrade", "url": "https://github.com/jimmyandrade" },
+  "owner": {
+    "name": "Jimmy Andrade",
+    "url": "https://github.com/jimmyandrade"
+  },
   "description": "Skills shared by every project. Business plugins live in their own harness repositories.",
   "plugins": [
-    { "name": "core", "source": "." },
+    {
+      "name": "core",
+      "source": "."
+    },
     {
       "name": "fashion",
       "source": "./plugins/fashion",
       "description": "Skills for the fashion area, such as trims and care labels.",
       "strict": false,
-      "skills": ["./skills/"]
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "finance",
+      "source": "./plugins/finance",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "retail",
+      "source": "./plugins/retail",
+      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, and store policies. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

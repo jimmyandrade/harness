@@ -6,6 +6,8 @@ project is not this harness, the core group shows a fixed node for the core plug
 only the core skills that project skills declare in metadata.related; body
 citations only link project skills, and only the project draws arrows, so a core release that adds or
 relates core skills leaves the project graph unchanged.
+The skills of each plugin, in plugins/<plugin>/skills, form a group named after the
+plugin; in a project graph, the cited skills of a core plugin stay in the core group.
 The skills in HIDDEN get no node and no arrows.
 A skill that lists metadata.related draws solid arrows to those skills. A skill
 without that list draws dotted arrows to the skills its body cites: names between
@@ -50,15 +52,31 @@ class Skill:
     body: str
     edges: set[str] = field(default_factory=set)
     declared: bool = False
+    group: str = ""
 
 
 def config_value(roots: list[Path], key: str) -> str:
     return str(parameters.setting(roots, key))
 
 
-def read_skills(root: Path, layer: str) -> list[Skill]:
+def plugin_names(root: Path) -> list[str]:
+    """The plugins of a root that hold skills, in plugins/<plugin>/skills, by name."""
+    folder = root / "plugins"
+    if not folder.is_dir():
+        return []
+    return sorted(path.name for path in folder.iterdir() if (path / "skills").is_dir())
+
+
+def read_skills(root: Path, layer: str, plugin_groups: bool = True) -> list[Skill]:
+    """The skills of a root: its own, then each plugin's. With plugin_groups, a plugin's skills group under its name."""
+    skills = read_folder(root / ".agents" / "skills", layer, layer)
+    for plugin in plugin_names(root):
+        skills += read_folder(root / "plugins" / plugin / "skills", layer, plugin if plugin_groups else layer)
+    return skills
+
+
+def read_folder(folder: Path, layer: str, group: str) -> list[Skill]:
     skills: list[Skill] = []
-    folder = root / ".agents" / "skills"
     if not folder.is_dir():
         return skills
     for path in sorted(folder.glob("*/SKILL.md")):
@@ -78,6 +96,7 @@ def read_skills(root: Path, layer: str) -> list[Skill]:
                 layer=layer,
                 related=[str(item) for item in related] if isinstance(related, list) else None,
                 body=text[end + 4 :],
+                group=group,
             )
         )
     return skills
@@ -135,7 +154,7 @@ def render(
         f"flowchart {direction}",
     ]
     for layer, title in groups:
-        members = [skill for skill in skills if skill.layer == layer]
+        members = [skill for skill in skills if skill.group == layer]
         show_marker = marker and layer == "core"
         if not members and not show_marker:
             continue
@@ -156,11 +175,11 @@ def build(project: Path, core: Path) -> str:
     direction = config_value(roots, "Direção dos fluxogramas")
     if project == core:
         skills = read_skills(core, "core")
-        groups = [("core", "Core")]
+        groups = [("core", "Core")] + [(plugin, plugin) for plugin in plugin_names(core)]
     else:
         organization = config_value(roots, "Organização")
-        skills = read_skills(project, "project") + read_skills(core, "core")
-        groups = [("project", organization), ("core", "Core")]
+        skills = read_skills(project, "project") + read_skills(core, "core", plugin_groups=False)
+        groups = [("project", organization)] + [(plugin, plugin) for plugin in plugin_names(project)] + [("core", "Core")]
         link(skills, cite_layers={"project"})
         cited = {target for skill in skills if skill.layer == "project" for target in skill.edges}
         skills = [skill for skill in skills if skill.layer == "project" or skill.name in cited]

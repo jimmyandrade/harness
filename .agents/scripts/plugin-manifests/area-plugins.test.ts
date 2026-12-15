@@ -1,0 +1,58 @@
+import assert from "node:assert/strict"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+import test from "node:test"
+import { fileURLToPath } from "node:url"
+
+const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
+
+/** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #884). */
+const AREAS = ["finance", "retail"]
+
+type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
+type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }
+
+const json = <T>(path: string): T => JSON.parse(readFileSync(join(ROOT, path), "utf8")) as T
+const list = (value: string | string[] | undefined): string[] => (value === undefined ? [] : Array.isArray(value) ? value : [value])
+const folders = (path: string): string[] =>
+  readdirSync(join(ROOT, path), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, path, entry.name, "SKILL.md")))
+    .map((entry) => entry.name)
+
+test("the marketplace lists each area plugin with its skills, its agents, and the core as dependency", () => {
+  const { plugins } = json<Marketplace>(".claude-plugin/marketplace.json")
+  for (const area of AREAS) {
+    const plugin = plugins.find((entry) => entry.name === area)
+    assert.ok(plugin, `${area} is in the marketplace`)
+    assert.equal(plugin.source, `./plugins/${area}`)
+    assert.deepEqual(list(plugin.skills), ["./skills/"])
+    assert.equal(plugin.agents, undefined, "the agents/ folder of the plugin loads by default")
+    assert.deepEqual(plugin.dependencies, ["core"])
+    assert.ok(folders(`plugins/${area}/skills`).length > 0, `${area} has skills`)
+  }
+})
+
+test("the core keeps loading the skills and agents of the area plugins, so no core name breaks", () => {
+  for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
+    const core = json<Manifest>(manifest)
+    assert.deepEqual(list(core.skills), ["./.agents/skills/", ...AREAS.map((area) => `./plugins/${area}/skills/`)], manifest)
+  }
+  const core = json<Manifest>(".claude-plugin/plugin.json")
+  const agents = AREAS.flatMap((area) =>
+    readdirSync(join(ROOT, "plugins", area, "agents")).filter((name) => name.endsWith(".md")).sort().map((name) => `./plugins/${area}/agents/${name}`),
+  )
+  assert.ok(agents.length > 0)
+  assert.deepEqual(list(core.agents), agents, "Claude Code takes agent files, not folders")
+})
+
+test("a skill name lives in one folder only", () => {
+  const names = [".agents/skills", ...AREAS.map((area) => `plugins/${area}/skills`)].flatMap(folders)
+  assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
+})
+
+test("an agent file lives in one folder only", () => {
+  const names = ["agents", ...AREAS.map((area) => `plugins/${area}/agents`)].flatMap((path) =>
+    existsSync(join(ROOT, path)) ? readdirSync(join(ROOT, path)).filter((name) => name.endsWith(".md")) : [],
+  )
+  assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
+})

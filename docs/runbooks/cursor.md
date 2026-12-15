@@ -19,6 +19,8 @@ Each step ends with a check.
 
 Check: `test -d node_modules/harness/.agents/skills && echo ok` prints `ok`.
 
+The link covers only `.agents/skills`. The skills of the area plugins, under `node_modules/harness/plugins/<plugin>/skills`, such as `finance` and `retail`, need a link of their own, or the Cursor team plugins below.
+
 ## Create the link
 
 A project with skills of its own:

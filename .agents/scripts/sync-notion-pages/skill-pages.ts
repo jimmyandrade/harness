@@ -65,15 +65,42 @@ export function parseSkill(text: string): SkillPage {
   return page
 }
 
-export function allSkillNames(root: string): string[] {
-  const dir = join(root, ".agents", "skills")
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(dir, entry.name, "SKILL.md")))
-    .map((entry) => entry.name)
-    .sort()
+/** The folders that hold skills: the project's own and the skills folder of each plugin. */
+export function skillFolders(root: string): string[] {
+  const folders = [join(root, ".agents", "skills")]
+  const plugins = join(root, "plugins")
+  if (existsSync(plugins)) {
+    for (const entry of readdirSync(plugins, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.isDirectory()) folders.push(join(plugins, entry.name, "skills"))
+    }
+  }
+  return folders.filter((folder) => existsSync(folder))
 }
 
-const SKILL_FILE = /^\.agents\/skills\/([^/]+)\/SKILL\.md$/
+export function allSkillNames(root: string): string[] {
+  const names = new Set<string>()
+  for (const dir of skillFolders(root)) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory() && existsSync(join(dir, entry.name, "SKILL.md"))) names.add(entry.name)
+    }
+  }
+  return [...names].sort()
+}
+
+/** The SKILL.md of a skill, from whichever skills folder holds it, or null when none does. */
+export function skillPath(root: string, name: string): string | null {
+  for (const dir of skillFolders(root)) {
+    const path = join(dir, name, "SKILL.md")
+    if (existsSync(path)) return path
+  }
+  return null
+}
+
+/** The git pathspecs of the skills folders. */
+export const SKILL_PATHSPECS = [".agents/skills", ":(glob)plugins/*/skills/**"]
+
+const SKILL_DIR = /^(?:\.agents\/skills|plugins\/[^/]+\/skills)\/([^/]+)\/(.+)$/
+const SKILL_FILE = /^(?:\.agents\/skills|plugins\/[^/]+\/skills)\/([^/]+)\/SKILL\.md$/
 
 export function skillFileName(path: string): string | null {
   return SKILL_FILE.exec(path)?.[1] ?? null
@@ -138,21 +165,19 @@ export function previousNames(
 export function skillNamesFromPaths(paths: string[]): string[] {
   const names: string[] = []
   for (const path of paths) {
-    const parts = path.split("/")
-    if (parts.length >= 4 && parts[0] === ".agents" && parts[1] === "skills" && !names.includes(parts[2])) {
-      names.push(parts[2])
-    }
+    const name = SKILL_DIR.exec(path)?.[1]
+    if (name && !names.includes(name)) names.push(name)
   }
   return names
 }
 
 export function gitChangedFiles(root: string, base: string, head: string): string[] {
-  return gitNames(root, base, head, [".agents/skills"])
+  return gitNames(root, base, head, SKILL_PATHSPECS)
 }
 
 export function gitSkillStatus(root: string, base: string, head: string): string {
   if (blankBase(base)) return ""
-  const result = spawnSync("git", ["diff", "--name-status", "-M", base, head, "--", ".agents/skills"], {
+  const result = spawnSync("git", ["diff", "--name-status", "-M", base, head, "--", ...SKILL_PATHSPECS], {
     cwd: root,
     encoding: "utf8",
   })
@@ -213,18 +238,12 @@ export async function publish(
   const renamedFrom = new Set(Object.values(previous))
   const lines: string[] = []
   for (const name of names) {
-    const path = join(root, ".agents", "skills", name, "SKILL.md")
-    let text: string
-    try {
-      text = readFileSync(path, "utf8")
-    } catch (error) {
-      const code = error instanceof Error && "code" in error ? error.code : undefined
-      if (code === "ENOENT") {
-        lines.push(renamedFrom.has(name) ? `skip ${name}: renamed` : `skip ${name}: removed`)
-        continue
-      }
-      throw error
+    const path = skillPath(root, name)
+    if (path === null) {
+      lines.push(renamedFrom.has(name) ? `skip ${name}: renamed` : `skip ${name}: removed`)
+      continue
     }
+    const text = readFileSync(path, "utf8")
     const page = parseSkill(text)
     if (page.name !== name) throw new Error(`${name} frontmatter name is ${page.name}`)
     const previousName = previous[name]
