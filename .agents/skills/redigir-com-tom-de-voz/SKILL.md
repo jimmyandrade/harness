@@ -3,11 +3,11 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.34.0"
+  version: "0.34.1"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - perfilar-tom-de-voz
     - definir-vocabulario
     - consultar-vocabulario
@@ -49,7 +49,7 @@ Antes de criar, redigir, editar, revisar ou responder, consulte o vocabulário e
 
 Texto que vai ser enviado por um MCP conectado, como uma resposta de e-mail, depende da ferramenta de envio. Antes de redigir, confira se as configurações da ferramenta a liberam. Sem a liberação, peça-a logo, com o nome da ferramenta, em vez de descobrir o bloqueio só no envio. A liberação não dispensa o sim da pessoa ao texto e ao destino. Se o envio for bloqueado mesmo assim, deixe o rascunho no destino e diga o que bloqueou.
 
-O texto redigido que a pessoa vai aprovar antes do envio, no bloco e no widget, segue `rascunhar-mensagem`.
+O texto redigido que a pessoa vai aprovar antes do envio, no bloco e no widget, segue `enviar-mensagem-no-whatsapp`.
 
 Todo texto que a pessoa vai aprovar, para enviar ou para gravar, como uma descrição de produto, aparece inteiro na mesma resposta que pede a aprovação, em citação. Um texto mostrado antes, um resumo ou o diff não valem: reexiba o texto atual a cada pedido de aprovação, com a caixa do nome do produto e as correções já aplicadas.
 

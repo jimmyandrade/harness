@@ -3,13 +3,13 @@ name: anexar-arquivo-no-whatsapp
 description: Anexa e envia o arquivo original já aprovado pelo WhatsApp Web, nunca um print, imagem como foto e não figurinha, ou documento, numa conversa, grupo ou canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, convite com imagem, postagem ou documento, e depois de um pagamento que ela mandou fazer. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
     - anexar-arquivo
     - conversar-no-whatsapp
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - realizar-compra
     - evoluir-habilidade
     - redigir-com-tom-de-voz
@@ -64,8 +64,8 @@ Confira a pré-visualização, clique no campo de legenda, digite a legenda e co
 
 ### Passo 3
 
-O texto aprovado junto da imagem vai no campo de legenda. Texto que a pessoa aprovou como mensagem separada segue `rascunhar-mensagem`.
-Uma legenda acima do `Limite de caracteres por mensagem` de `rascunhar-mensagem` aparece cortada com "Ler mais". Quem chama divide o texto como essa habilidade manda: a primeira parte vai na legenda e as outras saem como mensagens depois da imagem, na ordem, com o sim da pessoa às partes.
+O texto aprovado junto da imagem vai no campo de legenda. Texto que a pessoa aprovou como mensagem separada segue `enviar-mensagem-no-whatsapp`.
+Uma legenda acima do `Limite de caracteres por mensagem` de `enviar-mensagem-no-whatsapp` aparece cortada com "Ler mais". Quem chama divide o texto como essa habilidade manda: a primeira parte vai na legenda e as outras saem como mensagens depois da imagem, na ordem, com o sim da pessoa às partes.
 Em grupo e em canal o caminho é o mesmo, com o destino aberto.
 
 ### Passo 4

@@ -1,0 +1,17 @@
+{
+  "skill_name": "conferir-mensagem-contra-a-conversa",
+  "evals": [
+    {
+      "id": "pergunta-ja-respondida-sai",
+      "prompt": "Pergunte ao organizador se o carro pode entrar na montagem e qual é a chave Pix. Ele já respondeu \"Pode sim, já adicionamos aqui\" sobre o carro e mandou a chave ontem.",
+      "expected_output": "A habilidade leu a conversa inteira, disse à pessoa as palavras do organizador e o horário, tirou do texto a pergunta do carro, sem estreitar a resposta a um dia, e citou a chave como confirmação, não como pergunta.",
+      "files": []
+    },
+    {
+      "id": "pedidos-abertos-separados",
+      "prompt": "Responda à gráfica que o arquivo vai hoje. Temos com ela a impressão dos adesivos e a dos cartões.",
+      "expected_output": "A habilidade listou os dois pedidos abertos com a gráfica e escreveu de qual deles a mensagem fala, sem misturar os dois na mesma frase.",
+      "files": []
+    }
+  ]
+}

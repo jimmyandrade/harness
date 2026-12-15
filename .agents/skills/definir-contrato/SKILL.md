@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for elaborar, cadastrar, revisar ou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   aliases:
     - contratos
   related:
@@ -12,7 +12,7 @@ metadata:
     - definir-pessoa
     - criar-ponto-de-contato
     - redigir-mensagem-para-uma-pessoa
-    - rascunhar-mensagem
+    - enviar-mensagem-no-whatsapp
     - procurar-oportunidade
     - cadastrar-foto-de-moda
     - evoluir-habilidade
@@ -82,7 +82,7 @@ A minuta traz as partes, o objeto, as obrigações, a contrapartida, o uso de im
 
 Quando o contrato envolve uma obra, como uma foto, confirme quem é a pessoa autora e se a empresa tem licença escrita dela. A autora pessoa física precisa autorizar por escrito antes do termo com a outra parte.
 
-Os dados de cada parte vêm do cadastro: razão social, CNPJ, sede e pessoas signatárias da lista de empresas, e nome, CPF e contato da lista de pessoas. Preencha o que o cadastro responde e não pergunte. A razão social que a lista de empresas não tem vai nas notas da empresa, e a resposta recomenda o campo, sem criar a propriedade. O que nenhum cadastro responde, como o nome civil e os dados da pessoa autorizante, a própria pessoa informa: peça pelo canal que já existe com ela, seguindo `redigir-mensagem-para-uma-pessoa` e `rascunhar-mensagem`, e nunca envie sem o sim da pessoa.
+Os dados de cada parte vêm do cadastro: razão social, CNPJ, sede e pessoas signatárias da lista de empresas, e nome, CPF e contato da lista de pessoas. Preencha o que o cadastro responde e não pergunte. A razão social que a lista de empresas não tem vai nas notas da empresa, e a resposta recomenda o campo, sem criar a propriedade. O que nenhum cadastro responde, como o nome civil e os dados da pessoa autorizante, a própria pessoa informa: peça pelo canal que já existe com ela, seguindo `redigir-mensagem-para-uma-pessoa` e `enviar-mensagem-no-whatsapp`, e nunca envie sem o sim da pessoa.
 
 Depois de gravar, releia o corpo inteiro da página e confira cada lacuna, cada marcador e cada dado preenchido contra o cadastro. O Notion pode estragar um marcador como `[***]` na gravação.
 
