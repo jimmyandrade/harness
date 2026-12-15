@@ -4,9 +4,11 @@ Como a revisão compara um PR que muda tela, componente ou estilo com o desenho.
 
 ## Achar o desenho
 
-- Procure o link do desenho na descrição do PR, na tarefa e nas conversas ligadas.
-- Sem link, procure no arquivo de design a página do mesmo assunto.
+- Procure o link do desenho na descrição do PR, na tarefa, na tarefa pai, nas tarefas irmãs e nas conversas ligadas.
+- Sem link, ou com o link de um desenho que não mostra a peça que o PR muda, procure no arquivo de design inteiro, não só na página do assunto. Percorra as páginas e procure a peça pelo nome (seta, botão de ícone, cabeçalho, carrossel) em cada uma.
 - Se o nó citado não existe mais, use a instância do mesmo componente nessa página.
+- Só peça o link ao autor depois dessa busca. A pergunta diz onde você procurou e o que achou.
+- Achou mais de um desenho que não concordam, como duas páginas com medidas diferentes para a mesma peça: não escolha um. Diga os dois valores e pergunte qual vale.
 
 ## Ler o desenho
 
