@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -86,17 +86,11 @@ A saudação com que ela abre uma conversa que recomeça volta igual, com a mesm
 
 ### Passo 6
 
-Na primeira mensagem a uma organização, apresente a empresa e diga por que ela se interessou, sem pedir nada além de uma resposta. Ao citar quem indicou, não diga o parentesco nem o nome: diga como a empresa a conheceu, como "uma colega que a gente conheceu em um evento".
-
-Diga a cidade onde a empresa produz, e não "aqui". Apresente o slogan com uma frase que o introduz, como "Nosso slogan diz:", e não solto. O assunto começa pela marca e nomeia a organização, como "<marca> na <organização>". O fecho é uma frase calorosa e não um pedido para a organização conferir algo.
-
-### Passo 7
-
 A mensagem não revela contexto interno que a pessoa não precisa saber e que pode deixá-la desconfortável, como a troca frequente de pessoas no papel que ela assume. O motivo neutro entra no lugar, como uma mudança na padronização. A mensagem abre pelo que muda para ela.
 
 O que fazemos com a resposta também é contexto interno, como cadastrar uma feira, uma pessoa ou uma oportunidade nos nossos registros. A pergunta vai sem esse motivo, e num grupo, que todos leem, nunca o diz.
 
-### Passo 8
+### Passo 7
 
 A mensagem a quem pode virar parceria, ou a quem a marca quer manter por perto, é uma conversa e não um comunicado. Cada ideia vai numa mensagem curta, que `dividir-mensagem` confere depois, e quem fala pela empresa diz "a gente".
 
@@ -117,11 +111,11 @@ O que depende de quem vende ou presta o serviço, como o que um pagamento cobre 
 
 Deixe de fora o que a pessoa acabou de dizer, como o valor que ela confirmou. Entra só o que ajuda a pessoa a responder.
 
-### Passo 9
+### Passo 8
 
 Antes de escrever, siga `conferir-mensagem-contra-a-conversa`: cada pergunta e cada afirmação do texto passam pela conversa de destino e pelas fontes, e o que já foi dito sai.
 
-### Passo 10
+### Passo 9
 
 Abra com a frase de contexto e, se nenhuma mensagem nossa já saudou hoje e a conversa não está em andamento, a saudação do período. Leia o relógio por comando, como `date`, a cada versão do texto, e nunca reaproveite a saudação de uma versão anterior nem a deduza da conversa. Fora do `Horário de trabalho`, peça desculpa pelo horário.
 
@@ -133,13 +127,13 @@ A mensagem que responde a um áudio usa o Responder dele e quebra a transcriçã
 
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 
-### Passo 11
+### Passo 10
 
 Antes de mostrar o texto, valide-o inteiro contra o vocabulário, seguindo `redigir-com-tom-de-voz`: rode a classificação do texto com as tags de quem escreve e do canal, e leia `words` e `expressions`, porque uma expressão de mais de uma palavra vem em `expressions`. Palavra proibida ou muito desaconselhada, como a que marca gênero ou o plural de tratamento, sai do texto e entra a alternativa do vocabulário. Cada correção de um texto já mostrado passa pela mesma validação antes de voltar à pessoa.
 
 O texto validado segue `enviar-mensagem-no-whatsapp` para ser mostrado e enviado. Quem assina pode mandar a própria versão no lugar do texto: compare as duas por `comparar-mensagem-enviada` e grave cada diferença.
 
-### Passo 12
+### Passo 11
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -193,7 +187,7 @@ Se você perguntar no grupo sobre o que uma pessoa escreveu e só citar o primei
 
 1. Dirija a pergunta a ela, citando a mensagem dela.
 2. Marque a pessoa com a menção real do WhatsApp, como `mencionar-pessoa` manda.
-3. Um grupo continua sem receber o trabalho interno, como o Passo 7 manda.
+3. Um grupo continua sem receber o trabalho interno, como o Passo 6 manda.
 
 ### Motivo interno dito na pergunta
 
@@ -207,7 +201,7 @@ Se você explicar numa mensagem, sobretudo num grupo, o que fazemos com a respos
 
 Se você escrever a mensagem a uma possível parceria num bloco só, com agradecimento de praxe e pergunta seca, ela soa como texto de balcão e quem assina acaba mandando outro por conta própria.
 
-1. Escreva em primeira pessoa, uma ideia por mensagem, na ordem do Passo 8.
+1. Escreva em primeira pessoa, uma ideia por mensagem, na ordem do Passo 7.
 2. Agradeça pelo que a conversa confirma e deixe um desejo.
 3. Reconheça o momento da pessoa e diga o que a gente quer antes de perguntar o dia.
 
@@ -245,7 +239,7 @@ Se você converter "sexta-feira" contando a partir de outro dia que não hoje, o
 
 Se você mostrar o texto sem classificá-lo, ele traz palavra que o vocabulário desaconselha, a pessoa corrige à mão e a mesma palavra volta no texto seguinte.
 
-1. Valide o texto inteiro antes de mostrar, como o Passo 11 manda.
+1. Valide o texto inteiro antes de mostrar, como o Passo 10 manda.
 2. Troque cada palavra proibida ou muito desaconselhada pela alternativa do vocabulário.
 3. Valide de novo o texto corrigido, e mostre só a versão validada.
 
@@ -276,8 +270,8 @@ Escrevi mensagens curtas, uma ideia em cada: saudação com o nome, motivo do ho
 - Sem perfil de tom: rascunhe com o rapport das últimas mensagens e diga que o perfil falta.
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
-- O contato só pede um dado: responda curto, sem a ordem do Passo 8.
-- A mensagem avisa um status ou uma recusa: não segue a ordem do Passo 8.
+- O contato só pede um dado: responda curto, sem a ordem do Passo 7.
+- A mensagem avisa um status ou uma recusa: não segue a ordem do Passo 7.
 - O horário passa da meia-noite: a despedida segue a hora do envio.
 
 ## Pegadinhas
