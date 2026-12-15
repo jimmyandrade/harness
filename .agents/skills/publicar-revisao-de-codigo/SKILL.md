@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.26.11"
+  version: "0.27.0"
   aliases:
     - post-code-review
   related:
@@ -14,6 +14,7 @@ metadata:
     - levantar-contexto-do-pull-request
     - priorizar-itens
     - usar-gerenciador-de-senhas
+    - validar-acessibilidade-da-interface
 ---
 
 # Publicar revisão de código
@@ -36,6 +37,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Prioridade por tema": "acessibilidade: Deve ter, com sugestão de código"
 "Prova visual em PR de interface": "sim"
 "Validar rodando o comportamento": "sim"
+# `Validar acessibilidade da interface` é `sim` ou `não`. Com `sim`, um PR que muda tela, componente ou estilo passa por `validar-acessibilidade-da-interface` na cópia separada.
+"Validar acessibilidade da interface": "sim"
 "Cobertura integrada em comportamento crítico": "não"
 "Tamanho de PR que pede divisão": ""
 # `Lentes de revisão` lista critérios que você aplica antes de publicar sem citá-los no texto.
@@ -60,7 +63,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Peça o número ou o link do pull request. Confira o estado dele agora, mesmo que a fila que o trouxe já o tenha conferido. Mesclado ou fechado: diga isso a quem chamou e pare, sem revisar. Um PR com conflito de merge também não se revisa: diga que o conflito precisa ser resolvido e pare. Funciona do mesmo jeito se a pessoa pediu direto ou se outra habilidade chamou.
+Peça o número ou o link do pull request. Confira o estado dele agora, mesmo que a fila já o tenha conferido. Mesclado ou fechado: diga isso a quem chamou e pare, sem revisar. Com conflito de merge, diga que ele precisa ser resolvido e pare.
 
 ### Passo 2
 
@@ -100,7 +103,7 @@ Chame `priorizar-itens` com os achados e junte o resultado com a ficha:
 
 - Um achado que coincide com um comentário já existente e ainda aberto vira resposta na thread dele, com o complemento ou um reforço curto. Não abre comentário novo, e não descarta o achado em silêncio. Em thread que o autor encerrou, ou já resolvida, não responda.
 - Antes de perguntar ao autor, verifique sozinho o que der: o comportamento no ambiente do PR, o que a dependência ou outro serviço devolve, o dado de um monitor. O comentário traz o que foi rodado e o que apareceu, e pergunta só o que está fora do alcance ou é decisão do autor.
-- Não escreva que não conseguiu verificar antes de tentar o caminho alternativo. Um timeout no ambiente do PR pede conferir se a VPN está conectada, e a pessoa conecta. O comportamento de um framework se testa dentro dele. O que um serviço repassa se confirma no código dele e na telemetria.
+- Não escreva que não conseguiu verificar antes de tentar o caminho alternativo, como conferir a VPN num timeout do ambiente do PR, testar o framework dentro dele ou confirmar no código e na telemetria o que um serviço repassa.
 - Uma fonte da revisão que pede login, como o design, o card, a conversa do pedido ou o ambiente do PR, interrompe a revisão. Abra todas no começo e entre como `usar-gerenciador-de-senhas` manda. Não ofereça publicar sem essa fonte, porque a análise sai incompleta.
 - Uma pergunta ao autor sobre se existe uma tarefa, uma issue ou um PR de outra equipe, como o follow-up que ele deixou na descrição, se responde procurando antes, no rastreador de tarefas do projeto e nos repositórios do outro time.
 Com o item achado, o comentário o cita com o link e diz o que ele cobre e o que não cobre, conferido pelo escopo e pelos arquivos dele.
@@ -111,8 +114,9 @@ Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
 - Aplique a `Prioridade por tema`: o achado de um tema listado ganha a categoria dada. Um achado de acessibilidade, com o valor padrão, é Deve ter e leva sugestão de código.
 - Teste novo ou alterado confere a convenção de testes que o repositório define, só nas linhas tocadas.
 - Com `Validar rodando o comportamento` em `sim`, num PR que muda fluxo de interface ou comportamento observável, rode o comportamento na cópia ou no ambiente do PR, e não conclua só pela leitura do código.
-- Num PR que muda um elemento interativo, compare com o design cada estado, como o normal, o hover, o foco, o pressionado e o desabilitado, em cada tema, no computador e no celular, no componente rodando. Estado sem desenho vira pergunta ao autor, e foco sem indicador visível é achado de acessibilidade.
+- Num PR que muda um elemento interativo, compare com o design cada estado, como hover, foco e desabilitado, em cada tema, no computador e no celular, no componente rodando. Estado sem desenho vira pergunta ao autor, e foco sem indicador visível é achado de acessibilidade.
 - Num componente que rola, como um carrossel ou uma lista, meça o início e o fim da rolagem: a margem do primeiro e do último item, o alinhamento e o estado dos controles em cada ponta, sempre no computador e no celular, arrastando quando o celular não tem controles.
+- Com `Validar acessibilidade da interface` em `sim`, siga `validar-acessibilidade-da-interface` na cópia e diga o que foi conferido e o que ficou sem conferir, como o leitor de tela falado.
 - Com `Cobertura integrada em comportamento crítico` em `sim`, num PR que muda comportamento crítico, confira se há cobertura integrada ou de ponta a ponta dos cenários afetados e sinalize quando faltar, mesmo com os testes unitários passando.
 - Com `Tamanho de PR que pede divisão` preenchido, um PR acima desse tamanho é sinalizado ao autor, com a sugestão de dividir em partes menores quando fizer sentido, antes da revisão ponto a ponto.
 
@@ -132,7 +136,7 @@ Escreva o texto com `escrever-texto-da-revisao`, passando os achados priorizados
 
 ### Passo 10
 
-Na primeira publicação, com `Ler o texto antes de publicar` em `sim`, mostre o texto e espere o sim. Com `não`, publique na hora e devolva o link. Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar. Ela lê depois e pede outro ajuste se quiser. Em execução agendada, com `Publicar em execução agendada` em `não`, não publique: deixe o texto e o link do PR no resumo. Com `Publicar em execução agendada` em `sim`, publique do mesmo jeito, sem esperar a leitura, e diga no resumo o que foi publicado.
+Na primeira publicação, com `Ler o texto antes de publicar` em `sim`, mostre o texto e espere o sim. Com `não`, publique na hora e devolva o link. Feedback que muda o texto já publicado atualiza comentários e respostas sem perguntar. Em execução agendada, com `Publicar em execução agendada` em `não`, não publique: deixe o texto e o link do PR no resumo. Com `sim`, publique do mesmo jeito, sem esperar a leitura, e diga no resumo o que foi publicado.
 
 Publique numa única review, com todos os comentários inline numa chamada só, e as respostas nas threads existentes. A ação final vem dos parâmetros:
 
