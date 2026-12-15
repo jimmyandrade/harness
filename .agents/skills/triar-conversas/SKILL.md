@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -65,6 +65,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Registro sem o Notion` é a chave de versões anteriores. Preenchida, vale como `Registro sem a fonte de dados`.
 "Registro sem o Notion": ""
 "Pasta do registro local": ""
+# `Pasta do relatório` é a pasta do arquivo do relatório, quando a varredura o grava. Vazio, use a pasta de trabalho da sessão ou uma pasta adicionada a ela, as únicas que o app da conversa abre.
+"Pasta do relatório": ""
 ```
 ## Instruções
 
@@ -137,6 +139,8 @@ Com `Apagar mensagens sem relevância` em `sim` ou, em `perguntar`, depois do si
 ### Passo 8
 
 Leia o modelo de saída `relatorio-de-conversas` quando for gerar a saída.
+
+O arquivo do relatório fica em `Pasta do relatório`, dentro das pastas da sessão, nunca só fora delas, como a pasta pessoal; o app não abre esse caminho. Já fora, copie-o para uma pasta da sessão e entregue a cópia com a ferramenta que envia arquivo.
 
 O pedido de relatório recorrente segue `definir-rotina`, que roda esta habilidade na `Cadência do relatório`. Com `pela atividade`, conte os dias com mensagem nova na última semana de cada conversa e diga a cadência de cada uma antes de criar a rotina.
 
@@ -219,6 +223,13 @@ Se você ler os grupos porque a lista de triagem não existe na conta, abre deze
 1. Confira as listas da conta antes de varrer os grupos.
 2. Sem a lista, não abra nenhum grupo e liste só o nome dos que têm mensagem nova.
 3. Leve ao relatório a decisão de criar a lista ou esvaziar o parâmetro.
+
+### Relatório fora das pastas da sessão
+
+Se você grava o relatório fora das pastas da sessão e só cita o caminho, o app não o abre e a pessoa não lê a triagem.
+
+1. Grave em `Pasta do relatório` ou numa pasta da sessão.
+2. Já fora: copie e entregue a cópia.
 
 ## Exemplos de entrada e saída
 
