@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto e a divisão conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -150,6 +150,8 @@ O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu n�
 
 Para corrigir uma mensagem já enviada, edite-a e marque a palavra corrigida com um asterisco no fim, como `Chegaremos*`. Não mande outra mensagem só para corrigir. A edição também pede o sim.
 
+O WhatsApp só deixa editar nos primeiros 15 minutos depois do envio. Antes de prometer a edição, confira o horário e o menu da mensagem: sem o item Editar, diga que a edição não é mais possível. A pessoa escolhe entre manter a mensagem e mandar uma nova com a correção, enviada só com o sim ao texto. Apagar para todos também só com o sim.
+
 ### Passo 4
 
 Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, siga `acompanhar-resposta-no-whatsapp`. A pergunta que pede o sim do Passo 3 já diz que a resposta vai ser acompanhada, com a frequência e até quando.
@@ -238,7 +240,6 @@ Se você escrever "ontem" ou "hoje" sem comparar com o dia da mensagem que respo
 2. Responda à última mensagem do contato.
 3. Na dúvida sobre o dia, cite o conteúdo, sem dizer quando chegou.
 
-
 ### Registro que espera pergunta
 
 Se você enviar a mensagem e perguntar se a pessoa quer registrar a troca, a negociação fica sem o que foi enviado e a pessoa tem de pedir o que o Passo 4 já manda.
@@ -263,12 +264,6 @@ Contei 800 caracteres, acima do limite de 600. Avisei antes do sim que vai em du
 ### escrevi chegamos, mas a gente ainda não chegou
 
 Mostrei a edição "Chegaremos*" e editei depois do sim, sem outra mensagem.
-
-
-### o Pedro respondeu "Pode sim, já adicionamos aqui" à pergunta sobre o carro entrar na montagem, sem citar o dia
-
-Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer janela. Disse à pessoa as palavras dele e o horário, e tirei a pergunta do carro do rascunho. Perguntei só o que a conversa ainda não respondia.
-
 
 ## Casos-limite
 
