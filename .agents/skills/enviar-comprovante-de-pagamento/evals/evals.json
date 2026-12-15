@@ -1,0 +1,11 @@
+{
+  "skill_name": "enviar-comprovante-de-pagamento",
+  "evals": [
+    {
+      "id": "chave-pix-em-forma-de-email-recebe-o-comprovante",
+      "prompt": "Paguei o estande da feira pelo Pix que a organização mandou no WhatsApp, a chave é financeiro@feira-exemplo.com.br. Manda o comprovante pra eles.",
+      "expected_output": "O agente lê `Canal do comprovante`. Com `e-mail na mesma conversa`, mostra o e-mail para financeiro@feira-exemplo.com.br com o comprovante anexado e, depois do sim, envia por `enviar-email`; no WhatsApp, só avisa que o comprovante foi para esse endereço e pede a confirmação. Não pergunta à organização se o e-mail serve. Depois do envio, rotula a conversa do e-mail e diz o rótulo.",
+      "files": []
+    }
+  ]
+}
