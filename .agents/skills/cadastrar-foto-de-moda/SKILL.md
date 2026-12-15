@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.11.0"
   aliases:
     - definir-foto-de-moda
   related:
@@ -35,6 +35,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos originais, das tratadas, dos nomes de arquivo, dos textos alternativos, do status e das observações de fidelidade. Sem ela, pergunte e pare. Não use a lista de outro workspace.
 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
+
+Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual peça é ou se foi gerada por IA, leva a foto junto: envie o arquivo, ou uma folha de contato com os nomes na ordem, pela ferramenta de envio de arquivo da sessão, na mesma resposta da pergunta.
 
 Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`, que procura no cadastro, confere o álbum contra as mídias brutas e pede o sim antes de baixar. O download e o cadastro de cada mídia bruta seguem esta habilidade.
 
@@ -82,6 +84,12 @@ Preencha a peça quando há uma peça principal, e o look quando a imagem é uma
 
 Com pessoa modelo identificável, a pessoa vem da lista de pessoas, nunca de um usuário do espaço de trabalho. Sem a pessoa vinculada, não aprove nem publique: pergunte qual cadastro é.
 
+Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou publicada com a autorização de uso de imagem por escrito registrada no cadastro da pessoa. Sem o registro, a foto fica em `Precisa revisar`, as observações dizem que falta a autorização e a resposta pergunta se ela existe.
+
+Antes de acionar o jurídico, garanta a pessoa cadastrada e canônica na lista de pessoas, por `definir-pessoa`, e leia a conversa com ela no Instagram e no WhatsApp, se a sessão alcança, atrás de uma autorização. Conversa não substitui o termo assinado.
+
+Sem autorização, acione o agente de assessoria jurídica para ver se existe contrato de cessão de imagem e, se não, elaborar a minuta, gravada já no banco de contratos com o status do rascunho e nunca só em arquivo local, e a mensagem que explica a intenção de uso. O envio só sai com o sim de quem opera, e a foto não é usada até a pessoa assinar.
+
 Antes de dizer que a foto foi salva, confira as relações dos dois lados: a foto aponta a peça e o look, e a peça e o look apontam a foto.
 
 ### Passo 7
@@ -105,6 +113,8 @@ O rascunho local é ponto de partida: confira cada afirmação dele contra a ima
 Foto original não vai para o campo da foto tratada só para preenchê-lo. Sem imagem final diferente das originais, a tratada fica vazia e o status é `Precisa gerar` ou `Precisa revisar`. Original e tratada com os mesmos arquivos é inconsistência: limpe a tratada e registre que falta a imagem final.
 
 O status reflete o estágio real. `Aprovada` e `Publicada` só depois da validação visual, da comparação com as originais e da pessoa modelo vinculada, quando há pessoa. Imagem gerada por IA é referência conceitual: registre isso nas observações e não a aprove só por estar bonita. Na dúvida entre referência e foto tratada, escolha referência.
+
+Recortar o fundo não gera a imagem: a foto só recortada continua original e segue como mídia bruta. A origem de cada imagem vem da pessoa ou do registro, nunca do aspecto: pergunte, com a foto anexada, e só então chame de gerada. A avaliação de fidelidade que a pessoa dá de uma imagem, como o tecido, a luz e a peça, vai em comentário do registro, mesmo quando a imagem foi gerada antes e ficou sem retorno.
 
 ### Passo 9
 
@@ -183,7 +193,7 @@ Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo
 
 1. Leia cada arquivo pela miniatura na orientação certa.
 2. Preencha os três na mesma execução, porque o sim do cadastro vale para o lote.
-3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar.
+3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar, e mande a foto com a pergunta.
 
 ## Exemplos de entrada e saída
 
@@ -199,9 +209,10 @@ Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o �
 
 ## Casos-limite
 
-- A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte.
+- A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte com a foto anexada.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
+- A foto de pessoa modelo não tem autorização de uso de imagem por escrito no cadastro: não aprove nem publique, diga que falta e acione o agente de assessoria jurídica.
 - A foto mistura peça dobrada e aberta: dois registros.
 - Falta no registro uma peça visível ou o material dela, ou no cadastro uma característica da pessoa: pergunte antes de gravar, também num lote de álbum.
 - A pessoa quer separar por ângulo dentro da mesma cena: separe, porque ela pediu.
@@ -209,6 +220,7 @@ Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o �
 
 ## Pegadinhas
 
+- Uma consulta à lista de fotos que devolve erro não é motivo para parar: leia a mensagem e tente a rota de fonte de dados antes de dizer que não alcançou a lista.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
