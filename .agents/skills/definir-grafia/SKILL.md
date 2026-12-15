@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet. A busca semântica nas listas usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   aliases:
     - procurar-grafia
   related:
@@ -30,7 +30,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Resolva também o nome transcrito no comando que acompanha uma imagem, não só os nomes lidos nela. Faça a conferência antes de a habilidade de origem escrever esse nome na operação. A transcrição de voz é termo de busca, não grafia confirmada. Pessoa fica na lista de pessoas. Empresa fica na lista de empresas. As duas listas e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: o nome do registro, que é o nome completo da pessoa ou o nome da empresa, o nome civil da pessoa, as variações de grafia de cada lista e Não confundir com. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Não responda o e-mail, a inscrição nem a tarefa.
 
+O nome que o resumo ou a transcrição de uma reunião traz também é leitura de áudio, e o mesmo nome sai de formas diferentes.
+
 ### Passo 2
+
+Quando a pessoa pergunta quem era alguém de uma conversa gravada, confira o nome contra uma fonte que não veio do áudio antes de afirmá-lo: o título da página onde a conversa está, os perfis que o negócio segue e o que a pessoa lembra. Um nome soletrado no áudio pode ser o handle de um perfil, e a lista de quem o negócio segue o confirma. Se a lembrança da pessoa diverge do que o áudio diz, a divergência é motivo para conferir nessas fontes, e não para contradizê-la. Diga qual fonte confirmou.
 
 Busque o pedaço no nome e nas variações, por consulta direta e por busca semântica, só nessa lista. Na lista de pessoas, leia o nome completo, o nome civil e as variações de grafia. Na lista de empresas, leia o nome da empresa e as variações de grafia. Uma forma entre aspas na variação também acha o registro. Não exija o nome inteiro. Não busque no workspace inteiro. Semelhança sonora levanta candidato, não confirma identidade. A correção explícita da pessoa que aponta o cadastro confirma a correspondência.
 
@@ -125,6 +129,14 @@ Se você só disser a grafia certa, ou perguntar se pode guardar a forma errada,
 3. Não mude o nome do registro.
 4. Diga que acrescentou.
 
+### Nome de áudio dado como certo
+
+Se você afirmar o nome que o resumo ou a transcrição de uma reunião traz, e a pessoa se lembra de outro, você contradiz quem estava lá com um nome que o áudio escreveu errado de três formas.
+
+1. Confira o nome no título da página, nos perfis que o negócio segue e na lembrança da pessoa antes de afirmar.
+2. Um nome soletrado no áudio pode ser o handle de outra pessoa que estava na conversa: confira o perfil.
+3. Diga qual fonte confirmou e que o nome do áudio não bateu.
+
 ### Homônimo
 
 Se você juntar duas pessoas porque o primeiro nome parece, registros diferentes viram a mesma pessoa.
@@ -185,6 +197,10 @@ na lista de pessoas, o nome completo é Bia Moreira. Bia é o apelido correto, B
 
 Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que "Polo 9" foi transcrição errada. Acrescentei "Polo 9" às grafias alternativas na mesma hora, no feitio dos itens que já existiam, sem perguntar, e disse que acrescentei.
 
+### quem foi a pessoa que conversou muito com a gente na feira e já viajou para o exterior
+
+O resumo da reunião dizia Clara Mota, e a pessoa lembrava de Bia. A lista de perfis que a marca segue mostrou a Bia Exemplo, com um destaque de viagem a Nova York, e a Clara Mota, que era outra pessoa que estava junto. Respondi que era a Bia Exemplo, pelo perfil, e que o nome do áudio era de outra pessoa.
+
 ## Casos-limite
 
 - A própria pessoa diz que a forma é transcrição errada ou grafia alternativa: acrescente na mesma hora, sem perguntar, e diga que acrescentou.
@@ -207,6 +223,7 @@ Achei um só registro de empresa, Polo Nova Empreendedora, e a pessoa disse que 
 - Cada item traz a forma entre aspas e termina com ponto e vírgula. A nota entre parênteses diz se a forma é correta ou se a transcrição a captou.
 - Uma forma errada não muda o nome completo. Ela entra na variação.
 - Perguntar "posso acrescentar a grafia?" parece prudência. A correção da pessoa já é o sim: acrescente e diga que acrescentou.
+- O nome do resumo de uma reunião parece confirmado porque está escrito. Foi o áudio que o escreveu, e a lembrança de quem estava lá vale uma conferência, não uma correção.
 - Um apelido dito numa reunião parece variação de grafia. Pode ser brincadeira só daquela conversa, e só a pessoa sabe.
 - Uma inferência que a pessoa decidiu parece confirmação. Ela é hipótese até alguém que sabe confirmar.
 - Nome civil vazio não se completa com o e-mail.
