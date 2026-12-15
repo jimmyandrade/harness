@@ -639,6 +639,7 @@ flowchart LR
   definir_historia_de_usuario --> redigir_com_tom_de_voz
   definir_hospedagem --> acompanhar_retornos_pendentes
   definir_hospedagem --> acompanhar_veiculo
+  definir_hospedagem --> anexar_arquivo
   definir_hospedagem --> conversar_no_whatsapp
   definir_hospedagem --> cotar_hospedagem
   definir_hospedagem --> definir_pessoa
