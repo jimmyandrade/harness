@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -98,6 +98,10 @@ Antes de enviar, tire um print do campo e confira o texto, a lista e a mensagem 
 Imagem e arquivo seguem `anexar-arquivo-no-whatsapp`, depois do sim. Abra essa habilidade antes de tocar no menu Anexar: o `file_upload` na entrada de arquivo que já existe na página envia figurinha, e a imagem nunca vai por ela.
 Depois de enviar, leia a conversa de novo, confira se a mensagem aparece e diga o horário.
 
+Na mesma rodada do envio, antes de responder à pessoa, confira cada item e diga o resultado de cada um:
+- [ ] os rótulos de cada conversa em que enviou, lidos de volta na lista, como o Passo 4 manda;
+- [ ] o registro da troca no assunto, como o Passo 4 manda.
+
 A primeira resposta de uma conta comercial costuma ser automática, como a saudação com link do Instagram. Ela não responde a pergunta. Depois de enviar, leia a conversa de novo, conte as mensagens que chegaram, diga à pessoa qual é automática e qual é de uma pessoa, e releia até a de uma pessoa chegar ou até o prazo de `acompanhar-resposta-no-whatsapp`. Numa pergunta com prazo curto, como o horário de fechamento de hoje, releia a cada minuto e avise a pessoa na hora em que a resposta chegar, antes de registrar e rotular.
 Cada diferença que a pessoa fez antes de enviar vira termo por `definir-vocabulario`. Se não souber se a diferença é regra ou escolha do momento, pergunte.
 
@@ -107,7 +111,7 @@ Para corrigir uma mensagem já enviada, siga `corrigir-mensagem-enviada`.
 
 Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, siga `acompanhar-resposta-no-whatsapp`. A pergunta que pede o sim do Passo 3 já diz que a resposta vai ser acompanhada, com a frequência e até quando.
 
-Depois do envio, atualize os rótulos de cada conversa em que enviou. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram.
+Depois do envio, atualize os rótulos de cada conversa em que enviou, inclusive o grupo, por `rotular-item`. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram, mesmo quando a conversa já tinha os certos.
 
 Depois de cada envio, e depois de cada resposta lida, registre a troca em comentário datado na discussão da página do assunto, seguindo `definir-negociacao`, na mesma rodada, sem perguntar se a pessoa quer o registro. Diga na resposta o que registrou, com o link da página, e o que não registrou e por quê. Nunca grave a conversa no corpo da página nem nas notas.
 
@@ -138,6 +142,14 @@ Se você mandar "entregamos em qualquer lugar de Belo Horizonte" a quem mora nou
 Se você mandar um texto acima de `Limite de caracteres por mensagem` numa mensagem só, o fim some atrás de "Ler mais".
 
 1. Conte os caracteres e, acima do limite, divida em partes numeradas, com a contagem de cada uma.
+
+### Envio sem conferir os rótulos
+
+Se você enviar a mensagem aprovada e passar direto ao registro ou à resposta, a conversa fica sem o rótulo de estado ou de contexto, ou a pessoa não sabe quais ficaram, mesmo quando já estavam certos.
+
+1. Logo depois do envio, rotule cada conversa em que enviou, o grupo também, por `rotular-item`.
+2. Leia os rótulos de volta na lista e diga os que ficaram por conversa.
+3. O envio a um grupo sem retorno esperado leva só o de contexto e a etiqueta de triagem, e a resposta diz isso.
 
 ### Registro que espera pergunta
 
