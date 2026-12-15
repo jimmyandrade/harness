@@ -3,7 +3,7 @@ name: rascunhar-mensagem
 description: Escreve, mostra e envia a mensagem de WhatsApp depois de a conversa ser lida, com o destino, o texto e a divisão conferidos. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.11.0"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -12,6 +12,7 @@ metadata:
     - anexar-arquivo-no-whatsapp
     - consultar-responsavel-pela-oportunidade
     - conversar-no-whatsapp
+    - corrigir-mensagem-enviada
     - definir-negociacao
     - definir-pessoa
     - definir-tarefa
@@ -26,6 +27,7 @@ metadata:
     - rascunhar-pedido-de-suporte
     - retomar-rascunho-pendente
     - redigir-com-tom-de-voz
+    - redigir-mensagem-para-uma-pessoa
     - rotular-item
     - transcrever-audio-e-video
     - usar-whatsapp-web
@@ -42,6 +44,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
 "Formato da data na mensagem": "terça-feira, 1 de setembro de 2026"
 "Modo de aprendizado": "perguntar"
+# `Quem se apresenta` é o nome de quem escreve e assina pela organização, que a primeira mensagem usa. Vazio, leia a identidade nas instruções do projeto; sem nome em nenhuma, pergunte antes de rascunhar.
+"Quem se apresenta": ""
 # `Empresa de quem compra` é o nome, na lista de empresas do projeto, da empresa que compra. O CNPJ e a razão social do pedido de nota fiscal vêm da página dela. Vazio, é a empresa dona do projeto.
 "Empresa de quem compra": ""
 # `Página de instruções do WhatsApp` é o endereço da página com as regras da conta, como a ferramenta comercial por onde a mensagem sai. Vazio pula a leitura.
@@ -108,21 +112,18 @@ Pedido ao suporte sobre uma tela: `rascunhar-pedido-de-suporte`.
 
 ### Passo 3
 
-Todo rascunho de mensagem aparece na resposta do chat. Mostre a conversa de destino, uma linha do que o rascunho acrescenta ao que já foi dito e, em cada mensagem que responde a algo, a mensagem citada, com a data. Fecha o rascunho a pergunta que pede o sim para esta conversa e este texto, com a frequência e o prazo do acompanhamento quando a mensagem espera resposta.
-Com duas versões, recomende uma e peça o sim a ela.
+Todo rascunho de mensagem aparece na resposta do chat, no modelo de saída `rascunho-de-mensagem`, e fecha com a pergunta que pede o sim para esta conversa e este texto.
 
 O rascunho que não sai no mesmo turno segue `retomar-rascunho-pendente`: ela o mostra inteiro sempre que é citado, confere a conversa antes de oferecê-lo de novo e mantém a página dos rascunhos pendentes.
 
 Uma mensagem que diz que um trabalho está em andamento, foi registrado ou foi feito leva o link da tarefa, da página ou do pull request que mostra esse registro. Sem esse registro, crie-o antes, como `definir-tarefa` manda, ou pergunte onde ele está.
-Com a ferramenta de widget na sessão, o widget vem sempre, além dos blocos: o destinatário, um campo editável por mensagem com a altura do texto inteiro, um botão para copiar e um botão que manda o texto aprovado de volta ao chat. Se a pessoa editar, a versão dela substitui o rascunho e aparece de novo antes do sim. Vale mesmo quando a ferramenta aparece como carregável. Sem a ferramenta, diga que a sessão não a tem.
-
-O texto não usa Markdown: negrito é um asterisco de cada lado, itálico é sublinhado, e não há título nem link entre colchetes.
 
 Depois de escrever o texto, siga `dividir-mensagem` para decidir como ele sai, em mensagens curtas, numa só ou em partes numeradas pelo limite. O sim da pessoa vale para o texto mostrado, com todas as partes numeradas. Envie na mesma ordem, uma de cada vez.
 
 A resposta a uma mensagem específica do contato, como um "?" de assunto que você não conhece, sai pelo Responder do WhatsApp, citando-a como `usar-whatsapp-web` diz, e vai direto ao motivo da dúvida, em uma frase.
 A mensagem que responde a um áudio usa o Responder dele e quebra a transcrição em trechos, cada um com a resposta logo abaixo. Um `> ` só abre o trecho, que é uma linha, e uma linha em branco o separa da resposta. Tudo o que a pessoa falou entra em algum trecho e recebe resposta: o trecho sem pergunta recebe uma frase curta de retorno.
-Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome e a empresa. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
+Numa conversa já aberta com a pessoa, a mensagem não diz quem escreve nem de qual empresa: o nome da conversa já diz. Quem ainda não conhece quem escreve é apresentado uma vez, na primeira mensagem, com o nome de uma pessoa (`Quem se apresenta`) e a empresa. A empresa sozinha não apresenta ninguém, em especial quando o contato é uma pessoa com quem pode haver parceria, e não só cliente. Depois, nem a abertura repete a apresentação nem o fim leva assinatura.
+O texto a quem pode virar parceria, ou a quem a marca quer manter por perto, é escrito como `redigir-mensagem-para-uma-pessoa` manda.
 A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela não alcança, como a outra pessoa que assina a organização, entra na terceira pessoa. Quem só fica a par recebe, na conversa dele, um aviso curto, sem as perguntas de quem decide.
 
 Num grupo, quem o texto chama, responde ou cita vai com a menção real, como `mencionar-pessoa` manda, já no rascunho mostrado. Quem é chamado só pelo cargo e não se sabe quem é fica pelo cargo.
@@ -148,9 +149,7 @@ Cada diferença que a pessoa fez antes de enviar vira termo por `definir-vocabul
 
 O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu não entra.
 
-Para corrigir uma mensagem já enviada, edite-a e marque a palavra corrigida com um asterisco no fim, como `Chegaremos*`. Não mande outra mensagem só para corrigir. A edição também pede o sim.
-
-O WhatsApp só deixa editar nos primeiros 15 minutos depois do envio. Antes de prometer a edição, confira o horário e o menu da mensagem: sem o item Editar, diga que a edição não é mais possível. A pessoa escolhe entre manter a mensagem e mandar uma nova com a correção, enviada só com o sim ao texto. Apagar para todos também só com o sim.
+Para corrigir uma mensagem já enviada, siga `corrigir-mensagem-enviada`.
 
 ### Passo 4
 
@@ -200,6 +199,14 @@ Se você mostrar o rascunho sem classificá-lo, ele traz palavra que o vocabulá
 1. Valide o texto inteiro antes de mostrar, como o Passo 2 manda.
 2. Troque cada palavra proibida ou muito desaconselhada pela alternativa do vocabulário.
 3. Valide de novo o texto corrigido, e mostre só a versão validada.
+
+### Apresentação só com o nome da empresa
+
+Se você abrir a primeira mensagem com "Aqui é a empresa", o contato não sabe com quem fala, e uma pessoa com possível parceria recebe um texto de balcão.
+
+1. Abra com o nome de quem escreve, de `Quem se apresenta`, e a empresa.
+2. Sem esse nome no parâmetro nem nas instruções do projeto, pergunte antes de mostrar o rascunho.
+3. Não assine no fim: a apresentação da abertura basta.
 
 ### Rascunho fora da vista
 
@@ -261,9 +268,9 @@ Mostrei a conversa do Caio e o texto "Podemos falar 15h00?". Enviei depois do si
 Contei 800 caracteres, acima do limite de 600. Avisei antes do sim que vai em duas partes, cortadas entre os itens: a Mensagem 1 com a saudação e o item 1 (410 caracteres) e a Mensagem 2 com o item 2 e o fechamento (390). Enviei uma depois da outra, com o sim às duas.
 
 
-### escrevi chegamos, mas a gente ainda não chegou
+### Mande um oi para o dono da loja que levou nosso chaveiro e pode virar parceiro
 
-Mostrei a edição "Chegaremos*" e editei depois do sim, sem outra mensagem.
+O rascunho abria com "Aqui é a empresa" e foi recusado. Reescrevi a abertura com o nome de quem escreve e a empresa, sem assinatura no fim, e mostrei de novo antes do sim.
 
 ## Casos-limite
 
@@ -279,6 +286,7 @@ Mostrei a edição "Chegaremos*" e editei depois do sim, sem outra mensagem.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - Ao dividir uma lista numerada, o campo pode renumerar o item solto e a parte que continua a lista voltar para "1.". Confira no print e, no WhatsApp Web, siga `usar-whatsapp-web`.
 - A mensagem parece pedir assinatura. A conversa já mostra quem escreve.
+- A empresa parece bastar como apresentação. A primeira mensagem diz o nome de uma pessoa e a empresa, e o contato que pode virar parceria precisa saber com quem fala.
 
 ## Scripts disponíveis
 
