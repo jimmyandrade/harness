@@ -1,10 +1,10 @@
 ---
 name: registrar-atendimento
-description: Registra um atendimento falado a uma pessoa cliente, com a transcrição bruta, o áudio e o briefing, e liga a pessoa, as peças, a venda e os interesses. Usada quando a pessoa grava ou transcreve uma conversa de venda presencial. NÃO serve para analisar a venda, responder o cliente nem registrar conversa escrita ou com empresa.
+description: Registra um atendimento falado a uma pessoa cliente, com a transcrição bruta, o áudio e o briefing, e liga a pessoa, os produtos, a venda e os interesses. Usada quando a pessoa grava ou transcreve uma conversa de venda presencial. NÃO serve para analisar a venda, responder o cliente nem registrar conversa escrita ou com empresa.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.2"
   related:
     - anexar-arquivo-no-notion
     - consultar-vocabulario
@@ -12,6 +12,7 @@ metadata:
     - definir-feedback-de-cliente
     - definir-negociacao
     - definir-pessoa
+    - identificar-duplicata
     - procurar-antes-de-perguntar
     - procurar-venda
     - transcrever-audio-e-video
@@ -62,8 +63,12 @@ Guarde o áudio como arquivo da linha, por `anexar-arquivo-no-notion`. Na nota d
 
 Separe quem atendeu da pessoa cliente pelo que cada fala diz, porque a transcrição atribui as vozes sem saber quem é quem.
 Se a fala não decide, pergunte e não escreva o briefing.
-Corrija a marca pela `consultar-vocabulario` e cada peça pelo cadastro de produtos, por `procurar-antes-de-perguntar`. Uma peça que o cadastro não tem não é inventada: confira com a pessoa.
+Corrija a marca pela `consultar-vocabulario` e cada produto pelo cadastro de produtos, por `procurar-antes-de-perguntar`. Um produto que o cadastro não tem não é inventada: confira com a pessoa.
 A correção vale só no briefing. A transcrição bruta continua como saiu.
+
+Quando a pessoa que atendeu descreve um produto sem dizer o nome, como "o colete de fundo preto com um pássaro", ache o produto no cadastro e confirme com ela que é esse. Confirmado, grave a descrição dela nas variações de nome do produto, para a próxima busca achar o produto pelas características.
+Grave também, nas variações de nome, cada grafia com que a transcrição escreveu o nome falado, como a que ouviu "jacaré" para "iacaRé", e a pronúncia que a pessoa contar, como o h falado com som de R.
+Leia as variações antes de gravar: acrescente ao que já está, sem repetir uma variação nem apagar outra. O nome da propriedade vem do mapeamento de dados do projeto, como `identificar-duplicata` manda. Produto não confirmado não recebe nada.
 
 ### Passo 4
 
@@ -72,14 +77,14 @@ Ele vai no corpo da linha do atendimento, abaixo da nota. O resumo automático d
 
 ### Passo 5
 
-Grave a linha com data e hora, duração, quem atendeu, ponto de contato, peças apresentadas, perguntas e objeções e o resultado que a conversa mostra.
+Grave a linha com data e hora, duração, quem atendeu, ponto de contato, produtos apresentados, perguntas e objeções e o resultado que a conversa mostra.
 Resultado que a conversa não mostra fica vazio, e a resposta diz isso.
 A pessoa cliente liga por `definir-pessoa` quando ela se identificou. A venda liga por `procurar-venda` quando o atendimento terminou em venda.
 O aviso de gravação só fica marcado quando a conversa ou a pessoa confirma que foi dado. Sem isso, deixe desmarcado e diga na resposta.
 
 ### Passo 6
 
-Para cada peça em que a pessoa cliente demonstrou interesse, chame `definir-cliente-da-loja`: ela acha ou cria o interesse, que herda deste atendimento o ponto de contato e o local, e o atendimento é ligado a ele.
+Para cada produto em que a pessoa cliente demonstrou interesse, chame `definir-cliente-da-loja`: ela acha ou cria o interesse, que herda deste atendimento o ponto de contato e o local, e o atendimento é ligado a ele.
 Sem interesse na conversa, não crie nenhum e diga isso. Um interesse que já existe fora de um atendimento ganha a ligação, sem ser repetido.
 
 ### Passo 7
@@ -103,12 +108,20 @@ Se você aceitar a atribuição de vozes da transcrição ou do resumo automáti
 1. Separe as vozes pelo conteúdo das falas e por quem a pessoa disse que atendeu.
 2. Na dúvida, pergunte e não escreva o briefing.
 
-### Peça com nome inventado
+### Produto com nome inventado
 
-Se você escrever o nome que a transcrição ouviu, a peça não existe no cadastro e o interesse fica sem produto.
+Se você escrever o nome que a transcrição ouviu, o produto não existe no cadastro e o interesse fica sem produto.
 
 1. Procure o nome mais próximo no cadastro de produtos.
 2. Confira com a pessoa e liste a troca nas correções do briefing.
+
+### Descrição e grafia que não chegam ao cadastro
+
+Se você achar o produto pela descrição ou pela grafia que a transcrição escreveu e não gravar isso nas variações de nome dele, a próxima conversa descreve o mesmo produto e a busca não o acha.
+
+1. Com o produto confirmado pela pessoa, grave a descrição dela e cada grafia ouvida nas variações de nome.
+2. Leia as variações antes e acrescente, sem repetir nem apagar.
+3. Sem confirmação, não grave.
 
 ### Aviso de gravação presumido
 
@@ -123,7 +136,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### registre o atendimento da nota de reunião que gravei na feira, quem atendeu fui eu
 
-Atualizei a linha que a nota já era, com a transcrição bruta guardada e o áudio conferido. Separei quem atendeu da pessoa cliente, troquei a grafia errada da marca no briefing e listei a troca. Liguei a peça pelo nome do cadastro e criei o interesse dela, com o ponto de contato. O resultado ficou vazio, porque a conversa não mostra se houve compra, e o aviso de gravação ficou sem confirmação.
+Atualizei a linha que a nota já era, com a transcrição bruta guardada e o áudio conferido. Separei quem atendeu da pessoa cliente, troquei a grafia errada da marca no briefing e listei a troca. Liguei o produto pelo nome do cadastro e criei o interesse dela, com o ponto de contato. O resultado ficou vazio, porque a conversa não mostra se houve compra, e o aviso de gravação ficou sem confirmação.
 
 ## Casos-limite
 
@@ -137,6 +150,7 @@ Atualizei a linha que a nota já era, com a transcrição bruta guardada e o áu
 
 - A ferramenta de notas escreve um resumo com campos de reunião, como tarefas da sprint. Esse resumo não vale como briefing e não se edita.
 - A transcrição erra o nome da marca e atribui as falas à voz errada. O briefing corrige os dois, e a transcrição bruta guarda como saiu.
+- A grafia errada que a transcrição deu a um produto parece lixo a descartar. É a forma como a próxima transcrição vai escrever o produto, então vai para as variações de nome do produto.
 - Gravar a conversa pede aviso e consentimento da pessoa cliente. O `Aviso de gravação` é a frase do projeto, e esta skill não a escreve.
 
 ## Scripts disponíveis
