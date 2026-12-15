@@ -4,8 +4,9 @@ description: Anexa um arquivo local a uma página do Notion com a linha de coman
 compatibility: Precisa de terminal e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
+    - anexar-arquivo
     - evoluir-habilidade
     - procurar-antes-de-perguntar
 ---
@@ -24,6 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 A habilidade que cadastra a página chama esta quando o arquivo está no computador e precisa ir para uma propriedade de arquivos do Notion.
+O sim, o formato e a conferência do que o arquivo mostra seguem `anexar-arquivo`. Esta habilidade cuida só do envio ao Notion.
 Se a sessão é a IA do próprio Notion, ela sobe o arquivo pela ferramenta que tem. Toda outra IA, como as de código, é quem precisa subir o arquivo, com o `ntn`.
 O anexo só fica pendente depois de tentar o `ntn`. Com o `ntn` ausente, diga isso e peça a instalação: não instale sem o sim da pessoa.
 
