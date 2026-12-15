@@ -22,6 +22,7 @@ flowchart LR
     publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
   end
   subgraph core["Core"]
+    consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
@@ -30,6 +31,7 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
+    definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_link["escrever-link"]
@@ -102,6 +104,8 @@ flowchart LR
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
+  publicar_produto_fisico_na_loja_virtual --> consultar_vocabulario
+  publicar_produto_fisico_na_loja_virtual --> definir_vocabulario
   publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
   publicar_produto_fisico_na_loja_virtual --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
