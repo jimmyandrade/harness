@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   related:
     - mencionar-pessoa
     - redigir-com-tom-de-voz
@@ -54,7 +54,9 @@ Para uma organização ou marca que a empresa já analisou, leia a seção de vo
 
 ### Passo 4
 
-Chame a pessoa como o cadastro de `definir-pessoa` diz que ela é chamada. Um apelido que a pessoa nunca usou conosco e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar.
+Chame a pessoa como a conversa já a chama: a forma curta ou o apelido que as nossas mensagens anteriores usaram com ela, lidas no Passo 2, ou que as notas da conversa ou da oportunidade registram como o jeito de a equipe chamá-la, volta no rascunho, mesmo que o cadastro de `definir-pessoa` traga só o nome inteiro. Quando o cadastro não tem essa forma, diga isso na resposta e proponha registrá-la em `definir-pessoa`, no campo de como a pessoa é chamada.
+
+Um apelido que nunca foi usado com ela, nem nas nossas mensagens nem nas notas, e que o cadastro não confirma, mesmo vindo de quem pede o texto, fica de fora: diga isso e use o nome do cadastro. Sem cadastro, use o nome que a pessoa usa para se apresentar.
 
 Sem nenhum dos dois, não chame por nome: o nome de um perfil ou de uma conta, como o de uma organização, não é o de quem responde.
 
@@ -126,10 +128,10 @@ Se você escrever num tom neutro ou formal para quem nos trata com carinho, como
 
 ### Nome ou saudação que a conversa já resolveu
 
-Se você chamar o contato pelo nome do perfil ou repetir a saudação que já saiu hoje, o texto soa descuidado e a pessoa corrige de novo.
+Se você chamar o contato pelo nome do perfil, ou pelo nome inteiro do cadastro quando a conversa já o chama de outro jeito, ou repetir a saudação que já saiu hoje, o texto soa descuidado e a pessoa corrige de novo.
 
 1. Chame por nome só quem se apresentou ou consta no cadastro. O nome da conta não vale.
-2. Leia as mensagens nossas de hoje na conversa antes de abrir o texto.
+2. Leia as mensagens nossas na conversa e as notas dela antes de abrir o texto: a forma curta ou o apelido que a equipe já usou com a pessoa volta no rascunho. Se o cadastro não a tem, diga isso e proponha registrá-la.
 3. Com saudação já enviada hoje, comece direto pelo assunto.
 
 ### Pergunta a uma pessoa do grupo sem marcá-la
@@ -160,6 +162,10 @@ A mensagem saiu no nome do Caio, que a conheceu. Abriu com "Oi, Ana! Aqui é o C
 
 A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma medida, e abriu com um retorno ao que ela disse. Não repetiu o bom dia. Não se apresentou, porque ela já nos conhece.
 
+### Responda ao Roberto. As notas e a conversa já o chamam de "Beto", e o cadastro só tem "Roberto".
+
+O rascunho abriu com "Oi, Beto!", como a equipe já o chama. A resposta disse que o cadastro só tem "Roberto" e propôs registrar "Beto" em `definir-pessoa`.
+
 ## Casos-limite
 
 - O pedido vem de outra pessoa do time: a mensagem sai como a `Pessoa que fala`, salvo quando outra pessoa do time já conversou com quem recebe: aí sai no nome dela.
@@ -167,13 +173,14 @@ A resposta devolveu o "Oieee" com o mesmo alongamento e o "meu querido" na mesma
 - Sem perfil de tom: rascunhe com o rapport das últimas mensagens e diga que o perfil falta.
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
-- A pessoa usa apelido que o cadastro não confirma: use o nome do cadastro e diga isso.
+- A conversa ou as notas já chamam a pessoa por um apelido, como "Beto", e o cadastro só tem "Roberto": use o apelido e proponha registrá-lo no cadastro.
+- Um apelido que só quem pede o texto usa, sem aparecer nas nossas mensagens nem nas notas, e que o cadastro não confirma: use o nome do cadastro e diga isso.
 
 ## Pegadinhas
 
 - Quem pede o texto parece ser quem assina. Se outra pessoa do time conheceu o contato, a mensagem sai no nome dela, em primeira pessoa, mesmo que o pedido venha de quem opera a sessão.
 - A empresa parece a autora natural de uma mensagem de marca. Para uma pessoa, quem escreve é uma pessoa, a `Pessoa que fala` por padrão. A conversa anterior parece contexto opcional: ela decide se há apresentação e por onde a mensagem continua.
-- Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro confirma como a pessoa é chamada. O tratamento carinhoso que ela usa conosco é rapport e volta.
+- Um apelido inventado por quem escreve parece deixar a mensagem calorosa, mas pode soar íntimo demais: só o cadastro, ou o jeito que a equipe já a chamou na conversa e nas notas, confirma como a pessoa é chamada. O nome inteiro do cadastro parece o mais seguro, mas volta frio a quem a equipe já chama pela forma curta. O tratamento carinhoso que ela usa conosco é rapport e volta.
 - O motivo verdadeiro de uma mudança parece transparência. Contado a quem chega, como a troca frequente de pessoas no papel, ele é contexto interno e gera desconforto. O motivo neutro entra no lugar.
 - O primeiro nome parece chamar a pessoa no grupo. Só a menção real, com `@` e a escolha na lista, a notifica.
 - Explicar por que perguntamos parece educação. Dizer num grupo que estamos cadastrando uma feira expõe o nosso trabalho a todos. A pergunta sai sem o motivo.
