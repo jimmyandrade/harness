@@ -4,7 +4,7 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   aliases:
     - ler-perfil-social
   related:
@@ -71,7 +71,9 @@ Quadro de destaque que abre vazio ou preto não foi lido. Não deduza o conteúd
 
 ### Passo 4
 
-O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`. Perfil com mais posts que o `Teto de posts por leitura` é lido só até ele, em qualquer modo, inclusive com `sempre` e `todos`: pare no teto e não escreva que cumpriu o `sempre`. O destaque não substitui o post, nem o post o destaque: os dois entram.
+O alcance da leitura segue `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Os `Posts recentes a olhar` são o mínimo e valem em todos os modos. Perfil com até o `Limite de posts por varredura` é lido por inteiro, também no `automático`: varra o grid e abra cada post, com a legenda e os comentários, e não só os que a miniatura mostra que pesam. Só `Abertura dos posts` em `nenhum` dispensa a abertura.
+
+Perfil com mais posts que o `Teto de posts por leitura` é lido só até ele, em qualquer modo, inclusive com `sempre` e `todos`: pare no teto e não escreva que cumpriu o `sempre`. O destaque não substitui o post, nem o post o destaque: os dois entram.
 
 No modo `automático`, a leitura é suficiente quando cada nota e cada sinal que quem chamou vai escrever pode citar um post ou um destaque com data. Ela não basta quando o que você viu aponta para um tema que pesa na marca, como política, religião ou discurso, e ficou ambíguo, ou quando a miniatura traz texto na imagem, bandeira, slogan ou um post sem legenda que a plataforma descreve como imagem de texto.
 
@@ -126,7 +128,7 @@ Se você ler só os posts mais recentes, o destaque e o post fixado, que ficam a
 
 Se você ler os destaques e alguns posts, e concluir que o perfil não tem um tema, o conteúdo que fica nas imagens, nos reposts e nos posts que você não abriu passa sem leitura.
 
-1. Confira `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. No modo automático, releia o que reuniu e amplie quando não basta.
+1. Confira `Leitura do feed inteiro`, `Leitura dos reposts` e `Abertura dos posts`. Perfil com até o `Limite de posts por varredura` tem todos os posts abertos. Acima do limite, no modo automático, releia o que reuniu e amplie quando não basta.
 2. Tente de novo o que não carregou e liste o que continuar fechado.
 3. Diga nos limites da leitura o que cada parâmetro fez, quantos posts abriu, quantos só viu na miniatura e o total do perfil.
 4. Com alcance `nunca` ou `nenhum`, não afirme que um tema não aparece.
