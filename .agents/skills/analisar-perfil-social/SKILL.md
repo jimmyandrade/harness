@@ -4,7 +4,7 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.6"
+  version: "0.12.0"
   related:
     - capturar-perfil-social
     - definir-perfil-social
@@ -55,6 +55,8 @@ Do posicionamento, leia só o que é geral: a seção que cita uma feira ou um e
 Um trecho que chegou sem querer antes de concluir não vira sinal: declare-o em `Limites da análise` e na `Comparação com a decisão`.
 
 Ler a decisão antes inclina a nota, e a pessoa não consegue bater a análise com a percepção dela. Se o gatilho trouxer a decisão, não a use na análise.
+
+Um pedido de análise completa de uma feira ou de um evento inclui os perfis que o perfil credita como organização, realização ou produção. Anote-os ao ler a bio, os cartazes e as legendas, e leia e analise cada um, com a própria página e a própria análise. Sem o pedido de análise completa, analise só o perfil dado e liste os perfis creditados em `Limites da análise`, sem lê-los.
 
 Confira que o handle abre no canal antes de ler. O nome de um grupo ou um alias não é handle: procure o perfil oficial na página da oportunidade e na nota do grupo, no post que citou a feira, na busca do próprio canal com a conta logada e na web. Pergunte só se nada disso achar. Se o perfil é do espaço onde a feira acontece, diga isso no contexto e nos sinais vermelhos, porque ele não fala da feira.
 
@@ -111,6 +113,8 @@ A resposta traz também o link do que deu origem à análise: a oportunidade ou 
 Com `sim`, publique sempre, também quando a execução é um teste da skill ou da análise. Quem não quer a publicação define `não` ou diz antes de rodar. Não decida por conta própria deixar de publicar.
 
 Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de concluir a sua e de ler a análise anterior inteira.
+
+Na análise completa, cadastre também, com `definir-perfil-social`, cada perfil que o perfil credita como organização, realização, produção ou apoio, como órgão público e patrocinador. Os de organização, realização e produção levam a própria análise. Os de apoio ficam cadastrados, sem análise, e a resposta os lista como não lidos. Antes de dizer que a análise está completa, confira que todos têm página.
 
 Com `mesclar`, grave uma análise só, com a data nova no título. Cada sinal mantém o post ou o destaque e a data de onde veio, seja da análise anterior ou da nova. Um sinal da anterior só sai quando a evidência nova o contradiz, e a análise diz o que mudou.
 
@@ -180,6 +184,14 @@ Se você publicar a análise na página da pessoa ou da empresa do perfil, ela m
 2. Deixe a página da pessoa e a da empresa como estão.
 3. Dê o link da página do perfil na resposta.
 
+### Realização creditada sem análise
+
+Se você analisar só o perfil da feira num pedido de análise completa, quem organiza, realiza ou produz fica sem leitura, e o encaixe é decidido sem saber quem está por trás.
+
+1. Anote os perfis creditados como organização, realização ou produção na bio, nos cartazes e nas legendas.
+2. Analise cada um, com a própria página e a própria análise, e cadastre também os de apoio.
+3. Antes de dizer que está completa, confira que todos têm página. Sem o pedido de análise completa, liste-os em `Limites da análise`, sem ler.
+
 ### Análise inclinada pela decisão
 
 Se você ler a decisão, a nota de curadoria ou a análise anterior antes de concluir, a nota segue o que a pessoa já pensa, e ela não tem como conferir a própria percepção.
@@ -219,12 +231,17 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e usei as seções que valem para feira. Um destaque de 2024 tem conteúdo político que destoa dos valores da marca, citado com a data como hipótese. Estética 3/10 e valores 4/10, próximo passo descartar pelo eixo da estética. Avisei que o perfil não mostra a presença no local. Publiquei a análise na página do perfil `feiraexemplo` e dei o link.
 
+### análise completa do perfil da Feira Exemplo, que credita a Produtora Exemplo como realização e a Prefeitura como apoio
+
+Analisei o perfil `feiraexemplo` e também o `produtoraexemplo`, cada um com a própria análise na página do perfil. Cadastrei o perfil da Prefeitura, sem ler, e o listei em `Limites da análise` como não lido. Conferi que os três têm página antes de dizer que a análise está completa e dei os três links.
+
 ## Casos-limite
 
 - O perfil é de pessoa: use todas as seções do modelo.
 - O perfil é de feira, evento ou marca: omita o encaixe com o produto e a aproximação.
 - O grupo não traz o perfil da feira: procure nas fontes do Passo 1, na busca do canal e na web antes de perguntar.
 - Mais de um perfil da mesma feira ou pessoa: analise cada um e junte no veredito.
+- Análise completa de uma feira cujo cartaz credita uma produtora e órgãos de apoio: analise a produtora, cadastre os órgãos de apoio sem lê-los e liste-os como não lidos.
 - A pessoa quer cadastrar o perfil analisado: siga `definir-perfil-social`.
 - O perfil analisado não tem página na lista de perfis sociais: cadastre-o com `definir-perfil-social` antes de publicar.
 - `Publicar a análise no perfil social` está em `não`: entregue só na resposta.
@@ -235,6 +252,7 @@ Li o posicionamento da marca, abri a bio, os destaques e todos os 40 posts, e us
 - A página da pessoa ou da empresa parece o lugar natural da análise. A estética e o público mudam de um canal para outro, então a análise fica na página do perfil de cada canal.
 - O grupo sem perfil parece pedir uma pergunta à pessoa. A busca do canal logado costuma achar o perfil em segundos, e a pergunta fica para quando ela não achar.
 - A estética do feed parece a estética do evento. O perfil mostra a apresentação digital, não a presença no local.
+- O perfil da feira parece bastar para a análise completa. A organização, a realização e a produção creditadas nele também entram, cada uma com a própria análise.
 - Um número de seguidores alto parece bom sinal. A qualidade da conversa nos comentários pesa mais.
 - Citar o post pelo nome parece bastar para a pessoa. Ela quer abrir o post e a oportunidade com um clique, então o link entra na resposta.
 - Um perfil sem post recente parece abandonado. Pode ser um perfil que publica só perto da edição, e a frequência é um sinal, não um veredito.
