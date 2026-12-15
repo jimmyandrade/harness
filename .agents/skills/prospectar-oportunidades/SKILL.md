@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.11.2"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -137,7 +137,11 @@ A primeira mensagem à organização se apresenta e mostra o que a marca tem que
 
 Ela diz o `Posicionamento da marca` e o ticket médio, lido da `Fonte do ticket médio`, com o menor preço, o ticket médio por produto e o ticket médio por venda. O ticket diz à organização, sem rodeio, o público que a marca procura. Sem o posicionamento ou a fonte, pergunte à pessoa antes de escrever. Valor que a fonte não confirma não entra no texto.
 
-Ela pergunta a disponibilidade, de quem é a iniciativa, quem cuida da curadoria e das inscrições, se a organização recebe marcas desse posicionamento e como o público as recebe. A marca só investe onde o público é qualificado para o ticket dela, e essa pergunta é como ela descobre. Não pergunta o valor da participação. Quando a organização já tem formulário de inscrição ou de curadoria, preencha-o antes, com o sim da pessoa às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca.
+Ela pergunta a disponibilidade, de quem é a iniciativa, quem cuida da curadoria e das inscrições, se a organização recebe marcas desse posicionamento e como o público as recebe. A marca só investe onde o público é qualificado para o ticket dela, e essa pergunta é como ela descobre. Não pergunta o valor da participação.
+
+Quando a organização já tem formulário de inscrição ou de curadoria, a inscrição nele é o primeiro passo e a mensagem vem depois. Abra o formulário no mesmo turno em que o achar, leia as perguntas e mostre à pessoa as respostas junto com o texto da mensagem, para um sim só. Preencha e envie o formulário com o sim às respostas, e cite a inscrição na mensagem, para a organização ver o contato e conhecer a marca. A mensagem nunca sai antes do formulário.
+
+A apresentação da marca na primeira mensagem é uma frase só, com o que ela é e de onde vem, como "marca autoral de moda de Belo Horizonte". A frase da marca, como o slogan, não entra: o momento com a organização é o de se apresentar e perguntar, não o de comunicar a marca.
 
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
 
@@ -275,6 +279,8 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
 - Oferecer o cadastro da organização, do perfil e do local parece cuidado. É pergunta que a pessoa já respondeu ao pedir o registro.
 - O ticket médio parece dado que se guarda para a negociação. Na primeira mensagem ele filtra: a organização vê o público que a marca procura, e a marca vê se o público é dela.
+- O formulário parece um detalhe a deixar para depois da mensagem direta. Ele é a porta da organização: se existe, a inscrição nele vem antes, e a mensagem segue a inscrição.
+- A frase da marca parece fazer parte de toda apresentação. Na primeira mensagem à organização ela fica de fora, mesmo quando o texto da marca a pede em outros lugares.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
 - A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.
 
