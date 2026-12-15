@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.4"
+  version: "0.53.5"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -124,12 +124,12 @@ O evento novo não entra nesse calendário. Sem evento, diga isso e siga a cria�
 
 ### Passo 4
 
-A agenda operacional é o Google Agenda, provavelmente conectada ao Notion Calendar. Criar, revisar e alterar o evento acontecem nele.
-O nome e o horário vêm do que a pessoa indicou para esse tipo no Notion e desse Google Agenda, para uma pessoa e para uma IA acharem o mesmo compromisso.
+A agenda operacional é o Google Agenda. Criar, revisar e alterar o evento acontecem nele.
+O nome e o horário vêm do que a pessoa indicou para esse tipo na fonte de dados e desse Google Agenda, para uma pessoa e para uma IA acharem o mesmo compromisso.
 Compromisso, oportunidade, reunião, entrega ou evento comercial sem fonte na conexão: pare. Não crie o evento.
 Quando mais de uma página traz a data, a fonte é a página do time dono do evento, não a de outro time.
 Busque primeiro nas páginas do próprio time e só use a de outro time se a do time não traz a data.
-Antes de dizer que não há ferramenta, confira Calendar Tools, Google Agenda, Notion Calendar ou equivalente nesta sessão.
+Antes de dizer que não há ferramenta, confira Calendar Tools, Google Agenda ou equivalente nesta sessão.
 
 ```mermaid
 flowchart LR
@@ -143,12 +143,12 @@ Ativa: confirme e siga a tarefa original. Não peça para repetir o pedido.
 Falhou, indisponível ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual.
 Não invente fonte, data, horário nem duração. A data sem horário fica sem horário. Número que não está no material: peça só o que falta.
 
-Revisão ou alteração de evento ligado a oportunidade, negócio ou ponto de contato lê a página canônica no Notion antes de mudar título, horário, data, local ou contexto.
+Revisão ou alteração de evento ligado a oportunidade, negócio ou ponto de contato lê a página canônica na fonte de dados antes de mudar título, horário, data, local ou contexto.
 Priorize a propriedade estruturada que a página já tem: data e hora, localidade, empresa ou local, decisão humana, curadoria por IA, status, oportunidade relacionada e pessoa ou empresa abordada.
 Não use só memória, título do calendário ou inferência. Sem a página, pare. Não altere.
 
 A data e horário podem vir de oportunidade, inscrição, negócio, ponto de contato, site, formulário, e-mail ou conversa.
-Agenda e Notion divergentes: prevalece a fonte canônica mais confiável e mais recente. A data e hora estruturadas da oportunidade são a base.
+Agenda e fonte de dados divergentes: prevalece a fonte canônica mais confiável e mais recente. A data e hora estruturadas da oportunidade são a base.
 Correção explícita de horário, ou participação parcial, prevalece sobre essa base. Os dias de participação seguem `organizar-ponto-de-contato`.
 Se a mais recente e a mais confiável forem fontes diferentes, pergunte.
 Se a agenda não aceitar a alteração de horário, diga o que foi atualizado e o que não foi.
@@ -157,7 +157,7 @@ Se a agenda não aceitar a alteração de horário, diga o que foi atualizado e 
 flowchart LR
   H{De onde vem o horário?} -->|correção da pessoa| U[A correção prevalece]
   H -->|data estruturada| O[Base da oportunidade]
-  H -->|agenda e Notion divergem| N[Mais confiável e recente]
+  H -->|agenda e fonte de dados divergem| N[Mais confiável e recente]
   H -->|agenda recusou| A[Diga o que mudou]
 ```
 
@@ -234,7 +234,7 @@ Se você só avisar, perguntar qual agenda ou mover para outra que não seja a a
 
 Se você mudar título, horário, data, local ou contexto de um evento ligado a oportunidade, negócio ou ponto de contato usando só memória, título do calendário ou inferência, a agenda se separa da página canônica.
 
-1. Leia a página canônica no Notion antes de alterar.
+1. Leia a página canônica na fonte de dados antes de alterar.
 2. Copie a propriedade estruturada que ela já tem.
 3. Sem a página, pare. Não altere.
 
@@ -278,7 +278,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Sugeri mover para a agenda padrão. A agenda padrão saiu de `Agendas`. Não perguntei qual agenda.
 
-### crie na agenda a reunião que já está no Notion.
+### crie na agenda a reunião que já está na fonte de dados.
 
 O tipo seguiu `definir-tipo-do-evento`. A reunião copiou nome e horário da fonte. A resposta trouxe o resumo, o evento como criado e o fuso usado. Sem a fonte na conexão, parei. Sem fuso, e se o dia pudesse mudar, pedi.
 

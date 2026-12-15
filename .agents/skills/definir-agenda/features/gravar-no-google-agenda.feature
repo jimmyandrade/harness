@@ -2,13 +2,12 @@
 
 Funcionalidade: Gravar o evento no Google Agenda
   A agenda operacional é o Google Agenda.
-  Ela provavelmente está conectada ao Notion Calendar.
   Criar, revisar e alterar o evento acontecem nesse Google Agenda.
 
   Regra: O evento fica no Google Agenda
 
     Exemplo: Criar, revisar ou alterar
-      Dado que o Google Agenda está conectado, provavelmente pelo Notion Calendar
+      Dado que o Google Agenda está conectado
       E o nome e o horário que a pessoa indicou
       Quando a pessoa pede para criar, revisar ou alterar o evento
       Então o evento fica no Google Agenda com esse nome e esse horário

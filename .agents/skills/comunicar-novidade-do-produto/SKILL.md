@@ -3,7 +3,7 @@ name: comunicar-novidade-do-produto
 description: Use essa habilidade sempre que um PR for mesclado, alguém perguntar o que há de novo no produto para quem o usa ou for rodar um reparo ou migração de dados que o público usa, mesmo sem dizer novidade, para decidir se há o que contar e escrever o comunicado sem termos técnicos. NÃO use para a descrição do PR, o changelog nem release notes técnicas.
 metadata:
   author: jimmyandrade
-  version: "0.13.2"
+  version: "0.13.3"
   related:
     - rascunhar-mensagem
     - evoluir-habilidade
@@ -38,7 +38,7 @@ Junte o que entrou, um PR mesclado, vários ou um período, de cada uma das `Fon
 
 De um PR, leia o título, a descrição, os arquivos alterados e as issues ligadas. Um commit está fora de PR quando o GitHub não liga nenhum PR a ele; desse commit, leia a mensagem e o diff.
 
-Uma fonte de outra ferramenta, como páginas do Notion criadas ou editadas pela pessoa, entra filtrada pelo período e pela autoria que ela diz. Quando o pedido cita uma fonte fora da lista, junte essa também.
+Uma fonte de outra ferramenta, como páginas da fonte de dados criadas ou editadas pela pessoa, entra filtrada pelo período e pela autoria que ela diz. Quando o pedido cita uma fonte fora da lista, junte essa também.
 
 Procure, nos comentários de cada PR, o registro de comunicado publicado. Com registro, diga que a novidade já foi comunicada, com o canal e a data, e não escreva outro comunicado dela.
 
@@ -73,7 +73,7 @@ Ache essa habilidade pela `Habilidade de tom de voz`. Vazia, ou se a habilidade 
 
 1. Uma habilidade da sessão chamada `redigir-com-tom-de-voz`.
 2. Uma habilidade da sessão cuja descrição fale de tom de voz, copy ou vocabulário da marca.
-3. No Notion, a base de habilidades do workspace, buscando por "tom de voz".
+3. Na fonte de dados, a base de habilidades do espaço de trabalho, buscando por "tom de voz".
 
 Achou: use e sugira preencher `Habilidade de tom de voz`. Não achou: pergunte se a pessoa quer usar uma. Se ela disser que não, escreva com o vocabulário que conseguir consultar e diga isso na entrega.
 
@@ -181,7 +181,7 @@ Três PRs entraram: duas atualizações de dependência e uma correção no form
 
 ## Pegadinhas
 
-- A habilidade de tom de voz pode existir e não ser carregada sozinha, como no Notion, quando a página não está marcada como habilidade ou a busca automática não a encontra. Procure antes de concluir que ela não existe.
+- A habilidade de tom de voz pode existir e não ser carregada sozinha, como num agente que lê as skills da fonte de dados, quando a página não está marcada como habilidade ou a busca automática não a encontra. Procure antes de concluir que ela não existe.
 - WhatsApp não é Markdown: o negrito é `*texto*`, com um asterisco, o itálico é `_texto_`, e não há título, separador nem link `[texto](url)`. Entregue o texto num bloco de código, para a formatação não se perder ao copiar.
 - A mensagem do commit não diz se ele veio de um PR: um merge escreve `Merge pull request #`, um rebase pode não citar o número e um commit direto pode citar `(#<número>)`. Pergunte ao GitHub quais PRs estão ligados ao commit.
 - O tipo no título do PR engana: um `fix` pode mudar o que a pessoa vê, e um `chore` pode mudar um texto da tela. Classifique pelo diff, não pelo tipo.

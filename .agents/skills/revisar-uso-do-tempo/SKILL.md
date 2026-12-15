@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - definir-agenda
     - definir-agenda-de-popstar
@@ -39,7 +39,9 @@ flowchart LR
 
 ### Passo 2
 
-A pessoa equilibra criação, visibilidade, receita e vida pessoal. Some os compromissos que o Google Agenda mostra. Diga se o tempo planejado alcança o apoio ao objetivo prioritário, e onde ajustar. Sem duração na agenda, peça. Não estime a fatia. Sem o objetivo prioritário, peça. Não escolha o objetivo. Antes de concluir que não consegue, confira Calendar Tools, Google Agenda, Notion Calendar ou equivalente nesta sessão. Não afirme que não há ferramenta sem essa checagem. Não pronta: inicie a conexão. Não responda só com instrução manual. Ativa: confirme e siga a auditoria original. Não peça para repetir o pedido. Falhou, indisponível ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual. Não invente a semana.
+A pessoa equilibra criação, visibilidade, receita e vida pessoal. Some os compromissos que o Google Agenda mostra. Diga se o tempo planejado alcança o apoio ao objetivo prioritário, e onde ajustar. Sem duração na agenda, peça. Não estime a fatia. Sem o objetivo prioritário, peça. Não escolha o objetivo.
+
+Antes de concluir que não consegue, confira Calendar Tools, Google Agenda ou equivalente nesta sessão. Não afirme que não há ferramenta sem essa checagem. Não pronta: inicie a conexão. Não responda só com instrução manual. Ativa: confirme e siga a auditoria original. Não peça para repetir o pedido. Falhou, indisponível ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual. Não invente a semana.
 Classifique cada compromisso pelo objetivo e pela área da vida que a pessoa ou a fonte já nomeou. Não atribua objetivo nem área que a fonte não trouxe. A ausência dessa classificação entra no achado. Aponte ausência, excesso e remarcação recorrente que o Google Agenda mostra. Não invente a contagem. Não remarque. A remarcação segue o flowchart, em `definir-agenda`.
 A resposta leva um resumo curto, a proporção de compromissos alinhados, as lacunas por área, as remarcações recorrentes e os ajustes recomendados. Quando cita data ou horário, nomeia o fuso usado. A proporção sai dos compromissos que o Google Agenda mostra e que a fonte já alinhou a um objetivo. Não estime a proporção. O ajuste recomendado não grava o evento. Sem fuso, e se o dia puder mudar, peça. Não invente o fuso. O estado de cada evento gravado sai na resposta de `definir-agenda`.
 Ação em massa: a resposta é uma tabela, uma linha por compromisso. As colunas são alinhamento, lacuna por área, remarcação recorrente e ajuste recomendado. A proporção resume a tabela. Não invente coluna.
@@ -50,7 +52,7 @@ Ação em massa: a resposta é uma tabela, uma linha por compromisso. As colunas
 
 Se você disser que não há ferramenta de agenda, ou só passar instrução manual, a auditoria morre com a ferramenta disponível.
 
-1. Confira Calendar Tools, Google Agenda, Notion Calendar ou equivalente nesta sessão.
+1. Confira Calendar Tools, Google Agenda ou equivalente nesta sessão.
 2. Não pronta: inicie a conexão. Ativa: confirme e siga a auditoria. Não peça para repetir.
 3. Falhou ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual.
 

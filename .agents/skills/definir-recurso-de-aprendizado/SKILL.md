@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - definir-agenda
     - procurar-agenda
@@ -31,7 +31,7 @@ Saber o que tem no dia ou na semana fica com `procurar-agenda`. Criar, revisar o
 
 ### Passo 2
 
-A aula fica nos dois lugares: a página na lista de recursos de aprendizado e o evento no Google Agenda. A agenda operacional é o Google Agenda, provavelmente conectada ao Notion Calendar. Sem o banco ou sem o Google Agenda na conexão, pare. Não conclua que o recurso não existe.
+A aula fica nos dois lugares: a página na lista de recursos de aprendizado e o evento no Google Agenda. A agenda operacional é o Google Agenda. Sem o banco ou sem o Google Agenda na conexão, pare. Não conclua que o recurso não existe.
 
 ### Passo 3
 
@@ -118,7 +118,7 @@ Isso é o dia. Fica com `procurar-agenda`. A página da formação, quando a pes
 ## Pegadinhas
 
 - A aula parece só um evento da agenda. Ela também é uma página na lista de recursos de aprendizado, ligada à oportunidade, para a transcrição e as anotações.
-- O Notion Calendar parece outra agenda. A agenda operacional é o Google Agenda. O Notion Calendar é a conexão provável.
+- Um aplicativo de agenda conectado parece outra agenda. A agenda operacional é o Google Agenda, e o aplicativo é só a conexão.
 - Um banco vazio parece resposta. A conclusão espera a checagem da agenda.
 - Online e presencial parecem procedimentos prontos. A diferença espera o que a pessoa ensinar.
 - A data numérica parece bastar. O texto leva o dia da semana, calculado com a data, o horário e o fuso. A data e hora continua início e fim válidos.

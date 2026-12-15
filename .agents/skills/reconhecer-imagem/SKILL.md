@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for ler texto de imagem, ou receber 
 compatibility: Precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.14.2"
   related:
     - criar-oportunidade
     - definir-grafia
@@ -35,7 +35,7 @@ O comando escrito ou ditado que acompanha a imagem não é a transcrição dela.
 ### Passo 2
 
 Escolha o leitor no primeiro passo. Não procure o script no disco. Ele só está com o repositório. Se estiver, rode só ele. Não leia o arquivo. A primeira vez prepara o leitor. As seguintes reaproveitam o que já foi preparado. Não usa a rede.
-Se o script não estiver, ou se falhar, leia a imagem. Não rode de novo. Não rode o leitor do sistema para conferir. No Notion ele não está. Não instale. Não peça para a pessoa digitar o cartaz.
+Se o script não estiver, ou se falhar, leia a imagem. Não rode de novo. Não rode o leitor do sistema para conferir. Numa sessão sem terminal ele não está. Não instale. Não peça para a pessoa digitar o cartaz.
 Use só o que a leitura trouxe. Encaminhe o texto para a próxima habilidade, sem novo reconhecimento. Preserve o original como evidência para anexar ao lançamento financeiro ou à edição da oportunidade; não o envie para outra leitura.
 
 ### Passo 3
@@ -63,7 +63,7 @@ flowchart LR
   H -->|não| G[Entregue o texto e pare]
 ```
 
-Resolva a referência da destinatária antes de encaminhar o texto. A destinatária é a que o fluxo nomeia, como `lancar-despesa-da-empresa`: busque por esse nome e pelos aliases dela, como `lancar-despesa`, nunca por uma descrição como "habilidade financeira". A lista inicial da conversa não é prova de ausência no catálogo do projeto. No Notion, carregue a página pela menção ou URL fornecida; para descoberta permitida, consulte o catálogo informado ou a busca de páginas do workspace conectado pelo nome e pelos aliases. Não procure em outro workspace.
+Resolva a referência da destinatária antes de encaminhar o texto. A destinatária é a que o fluxo nomeia, como `lancar-despesa-da-empresa`: busque por esse nome e pelos aliases dela, como `lancar-despesa`, nunca por uma descrição como "habilidade financeira". A lista inicial da conversa não é prova de ausência no catálogo do projeto. Num agente que lê as skills da fonte de dados, carregue a página pela menção ou URL fornecida; para descoberta permitida, consulte o catálogo informado ou a busca de páginas do workspace conectado pelo nome e pelos aliases. Não procure em outro workspace.
 
 ```mermaid
 flowchart LR
@@ -203,7 +203,7 @@ Li a tela. Ela não trazia produto nem valor. Busquei `lancar-despesa-da-empresa
 - O texto já escrito parece dispensar a habilidade. Dispensa só a leitura. O encaminhamento e o original seguem.
 - Instalar o leitor parece cuidado. Neste ambiente o instalador não existe. A imagem é a leitura que resta.
 - Procurar o script no disco parece conferir. Ele só está com o repositório.
-- O leitor do sistema parece estar no Notion. O comando não existe. Leia a imagem. Não rode para conferir.
+- O leitor do sistema parece estar na sessão sem terminal. O comando não existe. Leia a imagem. Não rode para conferir.
 - Pedir para digitar o cartaz parece um fim limpo. A execução sem essa ordem já tinha o texto.
 - O script está neste ambiente. Ler o arquivo parece mais rápido. Um número do cartaz sai outro. O script é quem lê.
 - Uma sílaba solta, como a que o script leu no logo, parece um nome. Não é.
@@ -224,5 +224,5 @@ Li a tela. Ela não trazia produto nem valor. Busquei `lancar-despesa-da-empresa
 
 1. No Mac, no Cursor ou no Cloud, com o repositório: `python3 recognize.py <imagem>`.
 2. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. Precisa ler a imagem e gravar o cache. As seguintes usam o cache.
-3. No Notion, sem o script: não rode `tesseract`. Ele não está. O passo lê a imagem.
+3. Numa sessão sem terminal, sem o script: não rode `tesseract`. Ele não está. O passo lê a imagem.
 4. Quando o script imprimir, use só essa saída.

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.3"
+  version: "0.14.4"
   related:
     - criar-oportunidade
     - definir-agenda
@@ -58,7 +58,9 @@ Agenda de popstar, agenda reversa e proteção de vida ficam com `definir-agenda
 
 ### Passo 2
 
-A agenda operacional é o Google Agenda, no período que a pessoa pediu. Ela provavelmente está conectada ao Notion Calendar. Criar, revisar e alterar o evento nesse Google Agenda ficam com `definir-agenda`. Antes de concluir que não consegue, confira Calendar Tools, Google Agenda, Notion Calendar ou equivalente nesta sessão. Não afirme que não há ferramenta sem essa checagem. Não pronta: inicie a conexão. Não responda só com instrução manual. Ativa: confirme e siga a busca original. Não peça para repetir o pedido. Falhou, indisponível ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual. Não invente data, horário nem duração. Se o horário não estiver na fonte, diga isso.
+A agenda operacional é o Google Agenda, no período que a pessoa pediu. Criar, revisar e alterar o evento nesse Google Agenda ficam com `definir-agenda`.
+
+Antes de concluir que não consegue, confira Calendar Tools, Google Agenda ou equivalente nesta sessão. Não afirme que não há ferramenta sem essa checagem. Não pronta: inicie a conexão. Não responda só com instrução manual. Ativa: confirme e siga a busca original. Não peça para repetir o pedido. Falhou, indisponível ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual. Não invente data, horário nem duração. Se o horário não estiver na fonte, diga isso.
 
 As agendas de uso `aposentada` em `Agendas` são produtos que não se usam mais. Sem período no pedido, ou quando a pessoa pede qualquer dia ou para procurar de novo, a busca cobre essa agenda, não só o dia de hoje. Case o calendário. Não case o título do evento. Não percorra mês a mês nem decodifique a URL do evento para achar o calendário.
 
@@ -115,7 +117,7 @@ Se você propuser um horário só pela agenda, ele pode cair no dia em que a pes
 
 Se você disser que não há ferramenta de agenda, ou só passar instrução manual, a busca morre com a ferramenta disponível.
 
-1. Confira Calendar Tools, Google Agenda, Notion Calendar ou equivalente nesta sessão.
+1. Confira Calendar Tools, Google Agenda ou equivalente nesta sessão.
 2. Não pronta: inicie a conexão. Ativa: confirme e siga a busca. Não peça para repetir.
 3. Falhou ou ação fora do chat: explique o bloqueio e só então dê a alternativa manual.
 
@@ -202,7 +204,7 @@ Li a agenda padrão e a jornada e propus terça-feira, 01/12/2026, das 10h às 1
 
 - O nome parece pessoa da lista de pessoas, cliente, fornecedora ou marca. O contexto vem antes. Dúvida real pergunta. A menção da secretária basta e não pede a habilidade de novo.
 - Um horário vazio parece convite para completar. O horário sai do Google Agenda. Se não estiver lá, diga isso.
-- O Notion Calendar parece outra agenda. A agenda operacional é o Google Agenda. O Notion Calendar é a conexão provável. Afirmar que não há ferramenta parece fato. A checagem desta sessão vem antes.
+- Um aplicativo de agenda conectado parece outra agenda. A agenda operacional é o Google Agenda, e o aplicativo é só a conexão. Afirmar que não há ferramenta parece fato. A checagem desta sessão vem antes.
 - A data numérica parece bastar. A resposta leva o dia da semana, calculado com a data, o horário e o fuso.
 - O título que cita o nome de uma agenda aposentada parece o evento dessa agenda. O aviso usa o calendário. O dia de hoje vazio não esconde o evento de outro dia.
 

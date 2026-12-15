@@ -3,7 +3,7 @@ name: gravar-termos-no-vocabulario
 description: Use essa habilidade sempre que, ao cadastrar ou corrigir termos do vocabulário do tom de voz, for hora de pesquisar a grafia, testar, gravar o lote ou apagar uma linha, mesmo sem dizer gravar. NÃO use para decidir o nível, validar os campos, perguntar quais variações foram cadastradas, escrever o texto da marca, nem inventar um termo.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   related:
     - criar-commit
     - criar-pull-request
@@ -47,7 +47,11 @@ Para corrigir um termo que já está, leia a linha com `lookup` e guarde-a. Uma 
 
 ### Passo 3
 
-Pesquise a grafia no vocabulário antes de gravar, com a consulta de Scripts disponíveis. Com mais de um termo, não consulte um por vez: `lookup-terms` lê todos de uma vez, na ordem enviada, e devolve a linha guardada de cada um que já está. Ele lê uma expressão com mais de uma palavra inteira. `exists` confere palavra por palavra e não serve para isso. O `dry_run` do lote em `insert` também diz o que já está, em `unchanged`, e o que é novo, em `inserted`, e valida o lote. Com terminal, rode o comando. Sem terminal, chame a ferramenta do servidor `vocabulary`. Sem os dois, como num agente do Notion, pare antes de pesquisar. Diga que o cadastro roda numa ferramenta de código com o projeto aberto. Não leia o vocabulário de memória. Outra caixa é o mesmo termo: a linha que já está recebe a orientação. Não cadastre outra linha dessa grafia com as mesmas tags. A mesma grafia com outro conjunto de tags, ou sem tags, é outra linha e convive com a que já está. A consulta com tags devolve a linha dessas tags, e sem tags a linha sem tags. Quando mais de uma vale, `rows` lista todas. Acento muda a palavra: roles e rolês, pais e país são termos diferentes, cada um com a própria linha. Uma forma igual, com os mesmos campos, volta sem alteração.
+Pesquise a grafia no vocabulário antes de gravar, com a consulta de Scripts disponíveis. Com mais de um termo, não consulte um por vez: `lookup-terms` lê todos de uma vez, na ordem enviada, e devolve a linha guardada de cada um que já está. Ele lê uma expressão com mais de uma palavra inteira. `exists` confere palavra por palavra e não serve para isso. O `dry_run` do lote em `insert` também diz o que já está, em `unchanged`, e o que é novo, em `inserted`, e valida o lote.
+
+Com terminal, rode o comando. Sem terminal, chame a ferramenta do servidor `vocabulary`. Sem os dois, pare antes de pesquisar. Diga que o cadastro roda numa ferramenta de código com o projeto aberto. Não leia o vocabulário de memória.
+
+Outra caixa é o mesmo termo: a linha que já está recebe a orientação. Não cadastre outra linha dessa grafia com as mesmas tags. A mesma grafia com outro conjunto de tags, ou sem tags, é outra linha e convive com a que já está. A consulta com tags devolve a linha dessas tags, e sem tags a linha sem tags. Quando mais de uma vale, `rows` lista todas. Acento muda a palavra: roles e rolês, pais e país são termos diferentes, cada um com a própria linha. Uma forma igual, com os mesmos campos, volta sem alteração.
 
 Plural, singular, feminino, masculino e outra palavra do mesmo assunto são linhas próprias. Cada uma tem o próprio estado. Casas e moradias convivem. Casa e casas convivem. Gato e gata convivem. Não junte essas linhas.
 
@@ -55,7 +59,7 @@ Termo que não existe e vai entrar como proibido, sem termos relacionados: pare 
 
 Quando as duas linhas existirem, `related` aponta de uma para a outra. `related` vale nos três estados e não cria termo ausente. A escrita recusa o ponteiro solto.
 
-O vocabulário fica só no glossário do harness do negócio, nunca no Notion. Sem escrita no servidor `vocabulary`, use a CLI numa cópia desse harness e abra o pull request.
+O vocabulário fica só no glossário do harness do negócio, nunca na fonte de dados. Sem escrita no servidor `vocabulary`, use a CLI numa cópia desse harness e abra o pull request.
 
 ### Passo 4
 
@@ -64,7 +68,7 @@ Teste antes com `--dry-run` ou `dry_run`, no mesmo formato da escrita: um `--ter
 Termo que não existia fica em minúsculas. Marca com caixa própria, como iPhone, leva `case_sensitive` e guarda a caixa. A linha que já existia conserva a grafia guardada. Se nenhum termo do plano existia, a resposta começa com a quantidade e segue com a lista do que entrou. Depois sugira plural, singular, feminino, masculino e outra grafia quando a palavra tiver. Não grave a sugestão.
 Pergunte se a gente usa essa forma, se evita ou se não usa. Evite só perguntar qual é o "estado" da palavra, pois nem sempre o usuário entende esse jargão.
 Gravado um proibido, rode `audit`: o exemplo ou a alternativa de outra linha que contém o termo, como `Que alegria, sério.` depois de `que alegria`, ganha uma troca do vocabulário, conferida com `classify-text` e gravada só com o sim.
-Um lote que vem de outra fonte, como um banco do Notion, grava com `--mode fill`: ele escreve o termo que falta e preenche só a linha que o vocabulário criou sozinho, sem `decided_by` nem `decided_at`. A linha que guarda uma decisão volta em `skipped`, com a razão, e a skill pergunta à pessoa antes de mudá-la.
+Um lote que vem de outra fonte, como um banco da fonte de dados, grava com `--mode fill`: ele escreve o termo que falta e preenche só a linha que o vocabulário criou sozinho, sem `decided_by` nem `decided_at`. A linha que guarda uma decisão volta em `skipped`, com a razão, e a skill pergunta à pessoa antes de mudá-la.
 Pontuação e emoji não ganham essa sugestão. Um exemplo que também vem completo no lote permanece com essa linha. Um exemplo citado e ausente do lote nasce no estado desse vínculo, com as tags do termo. Uma falha deixa o vocabulário como estava. Não confirme o cadastro sem essa resposta.
 
 ### Passo 5
@@ -174,7 +178,7 @@ O plano ficou em update. A reticências que já estava foi reescrita, com o quan
 - O termo já está, só muda a caixa: a linha que já está é atualizada, ou fica sem alteração se os campos forem os mesmos.
 - A grafia já está com a tag de outro contexto e a regra nova é geral ou de outro contexto: grave outra linha, sem tags ou com as tags dela. A linha que já está fica como está.
 - Lote que já chegou num arquivo, vindo de outra ferramenta: `terms --file` nesse arquivo, com `upsert`. O arquivo já existia. Não crie um JSON para isso, não mostre o arquivo como entrega e não cite o caminho. Diga o que entrou, o que foi atualizado e o que ficou em `incomplete`.
-- Sem terminal e sem o servidor `vocabulary`, como num agente do Notion: pare. O cadastro roda numa ferramenta de código com o projeto aberto. Não confirme nada.
+- Sem terminal e sem o servidor `vocabulary`: pare. O cadastro roda numa ferramenta de código com o projeto aberto. Não confirme nada.
 - `Glossário no repositório atual` vazio: pergunte uma vez e pare. Não crie o arquivo no repositório atual nem na pasta do glossário.
 - `Glossário no repositório atual` em `não`: o arquivo do idioma nasce só na `Pasta do glossário`, no computador, e não sobe no Git. Vazia, pergunte o caminho uma vez e pare.
 - `Glossário no repositório atual` em `sim`: o arquivo do idioma nasce no glossário do repositório atual e sobe no Git.

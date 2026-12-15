@@ -4,7 +4,7 @@ description: Abre, revisa, edita e traduz issues do GitHub pelo modelo e no idio
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.11.4"
   aliases:
     - definir-issue
   related:
@@ -65,12 +65,12 @@ Abra a issue no GitHub.
 ```mermaid
 flowchart LR
   A{Dá para abrir a issue?} -->|pelo gh| B[Abra com o gh]
-  A -->|pelo Notion, via MCP conectado ou MCP a conectar| C[Abra por essa conexão]
+  A -->|sem o gh, por um MCP conectado ou MCP a conectar| C[Abra por essa conexão]
   A -->|não| D[Entregue o título e o corpo prontos]
 ```
 
 O título e o corpo prontos só saem quando a pessoa não consegue abrir a issue.
-O Notion alcança o GitHub por um MCP conectado ou por um MCP a conectar.
+Um agente sem terminal alcança o GitHub por um MCP conectado ou por um MCP a conectar.
 Mostre o número e o link.
 O pull request que resolve cita a issue com `Closes #<número>`, seguindo `criar-pull-request`.
 A issue não fecha por uma varredura das abertas.
