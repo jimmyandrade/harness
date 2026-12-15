@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   related:
     - analisar-perfil-social
     - definir-empresa
@@ -48,7 +48,7 @@ Instagram e canal de handle: o título fica sem `@`, em minúsculas e sem espaç
 
 Um print da grafia que mostra um perfil ausente cadastra esse perfil na mesma resposta. Grave o que o print mostra e a lista já tem: o canal, o nome exibido, a bio, o link da bio, os seguidores, os seguindo e os posts. A URL do perfil é a do canal, não o link da bio. O print entra nas capturas de tela. Não grave o print no corpo. Não invente o que o print não trouxe. A pessoa do nome segue `definir-pessoa` e entra na pessoa do perfil. Já existe: use esse perfil. Não crie outro.
 
-O print que a pessoa envia na conversa já é um arquivo salvo no computador, no caminho que a imagem informa. Suba esse arquivo para o Notion, com o nome do handle, do canal e da data, e ponha-o nas capturas de tela do perfil. Só diga que o print não coube se o envio falhar, e então cite o erro. "A imagem só existe na conversa" não é limitação.
+O print que a pessoa envia na conversa já é um arquivo salvo no computador, no caminho que a imagem informa. Suba esse arquivo para a fonte de dados, com o nome do handle, do canal e da data, e ponha-o nas capturas de tela do perfil. Só diga que o print não coube se o envio falhar, e então cite o erro. "A imagem só existe na conversa" não é limitação.
 
 ### Passo 3
 
@@ -103,7 +103,7 @@ Se você usar o print só para corrigir a frase, o perfil que ele mostra fica fo
 Se você disser que o print só existe na conversa e deixar as capturas de tela vazias, a pessoa precisa reenviar um arquivo que a sessão já tem, e o perfil fica sem a evidência.
 
 1. Ache o arquivo no caminho que a imagem informa.
-2. Suba-o para o Notion e ponha-o nas capturas de tela do perfil.
+2. Suba-o para a fonte de dados e ponha-o nas capturas de tela do perfil.
 3. Só se o envio falhar, diga o erro e deixe a pendência.
 
 ### Cadastro oferecido em vez de feito

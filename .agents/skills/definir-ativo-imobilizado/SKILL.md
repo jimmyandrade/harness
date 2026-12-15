@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.3"
+  version: "0.13.4"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -58,7 +58,9 @@ flowchart LR
 
 ### Passo 3
 
-Antes de criar ou atualizar, busque o bem durável no Notion com `identificar-duplicata`. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro. O SKU segue a chave `SKU`. O fornecedor é a página na empresa proprietária. A foto fica nas fotos. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Não escolha o canônico. Dois registros do mesmo bem seguem `mesclar-registro` só depois do sim. Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa não cria outra página.
+Antes de criar ou atualizar, busque o bem durável na fonte de dados com `identificar-duplicata`. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro. O SKU segue a chave `SKU`. O fornecedor é a página na empresa proprietária. A foto fica nas fotos. O preço é o preço pago. O lançamento é o que já existe nos lançamentos de custo e investimento.
+
+Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Não escolha o canônico. Dois registros do mesmo bem seguem `mesclar-registro` só depois do sim. Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa não cria outra página.
 
 ```mermaid
 flowchart LR
@@ -149,7 +151,7 @@ Se você gravar a fornecedora na marca, a empresa deixa de ser a página na list
 
 Se você criar ou atualizar a página sem buscar parecidos, arara, máquina, equipamento, mobiliário ou ferramenta nasce de novo.
 
-1. Busque no Notion com `identificar-duplicata` antes de criar e antes de atualizar.
+1. Busque na fonte de dados com `identificar-duplicata` antes de criar e antes de atualizar.
 2. Use os sinais que existirem: nome, categoria, tipo, marca, modelo, SKU, medidas aberta e fechada, fornecedor, data de compra, preço, foto, link do produto e lançamento financeiro.
 3. Compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar.
 
@@ -207,7 +209,7 @@ A imagem foi para `reconhecer-imagem`. Usei só o texto. Não li a foto aqui. N�
 
 ### atualize essa máquina
 
-Busquei no Notion com `identificar-duplicata` antes de atualizar. A máquina já existia. Mostrei o que batia e o que divergia. Pedi confirmação antes de atualizar. Não criei outra.
+Busquei na fonte de dados com `identificar-duplicata` antes de atualizar. A máquina já existia. Mostrei o que batia e o que divergia. Pedi confirmação antes de atualizar. Não criei outra.
 
 ### cadastre a fornecedora dessa máquina
 
@@ -270,7 +272,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - Dúvida entre a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só contexto financeiro: peça confirmação. Não crie. Não vincule.
 - Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca ou depreciação do bem que já existe: `registrar-ciclo-do-ativo`.
 - "Temos algum bem hoje?": registro atual em `identificar-duplicata`. Dúvida entre dia e bem: pergunte. Não escolha. Não crie página.
-- Criar ou atualizar: busque no Notion com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
+- Criar ou atualizar: busque na fonte de dados com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge. Peça confirmação antes de mesclar, atualizar, vincular ou criar. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
 - Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa: não crie outra página.
 - Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O corpo guarda contexto, decisão, pendência e o que não tem propriedade. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
 - A categoria do investimento não existe: pare e pergunte. Não crie a categoria.
@@ -283,7 +285,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 ## Pegadinhas
 
 - Parecido parece autorização para criar outra página. Ativo compatível mostra o que bate e o que diverge. Mesclar, atualizar, vincular ou criar espera confirmação.
-- Atualizar parece dispensar a busca. A busca no Notion, com `identificar-duplicata`, acontece antes de criar e antes de atualizar.
+- Atualizar parece dispensar a busca. A busca na fonte de dados, com `identificar-duplicata`, acontece antes de criar e antes de atualizar.
 - Título ligeiramente diferente no comprovante parece outro bem. Não é. Não crie a duplicata.
 - A foto do comprovante parece leitura desta habilidade. Imagem fica com `reconhecer-imagem`.
 - O responsável parece a empresa que recebeu o pagamento. O responsável é a pessoa que comprou o bem, quando ela está nomeada.

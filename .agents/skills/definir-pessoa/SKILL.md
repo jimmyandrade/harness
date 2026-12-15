@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.2"
+  version: "0.29.3"
   related:
     - definir-empresa
     - definir-grafia
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Identificadores secundários da pessoa` lista os dados que também acham o arquivo, como o telefone. Todos apontam para o mesmo arquivo.
 "Identificadores secundários da pessoa": []
 "Nome do arquivo da pessoa": "<identificador>.json"
-# `Fontes para resolver identidade` lista as ferramentas em que achar dados de pessoas (o diretório) antes de perguntar, como agenda, Slack, Atlassian Confluence, Atlassian Jira, GitHub, Notion, Instagram, Google Contatos ou WhatsApp.
+# `Fontes para resolver identidade` lista as ferramentas em que achar dados de pessoas (o diretório) antes de perguntar, como agenda, Slack, Atlassian Confluence, Atlassian Jira, GitHub, a fonte de dados, Instagram, Google Contatos ou WhatsApp.
 "Fontes para resolver identidade": ""
 # `Cadastro na loja` é `sim`, que também cria ou atualiza a pessoa como cliente na loja do projeto, física ou virtual, mesmo sem compra, ou `não`.
 "Cadastro na loja": "não"
@@ -53,7 +53,7 @@ Cadastrar ou atualizar uma pessoa na lista de pessoas é esta habilidade. A list
 
 Quando o MCP conectado da fonte de dados falta ou falha, siga a ordem de meios das instruções do projeto e só peça o dado à pessoa depois de esgotar os meios que a sessão tem.
 
-No navegador, busque e cadastre pelo Notion, com o login da pessoa, no mesmo workspace e na lista do mapeamento. Busque cada nome na busca do Notion, também por variações, e conte como resultado só a página da lista de pessoas. Crie a página pelo botão de nova página. O título nasce com "Nova pessoa": selecione o título inteiro, com triplo clique, antes de digitar. Grave o telefone na propriedade dele.
+No navegador, quando a fonte de dados é o Notion, busque e cadastre por ele, com o login da pessoa, no mesmo workspace e na lista do mapeamento. Busque cada nome na busca do Notion, também por variações, e conte como resultado só a página da lista de pessoas. Crie a página pelo botão de nova página. O título nasce com "Nova pessoa": selecione o título inteiro, com triplo clique, antes de digitar. Grave o telefone na propriedade dele.
 
 Nas observações vai só o contexto estável. O histórico vai em comentário da página, um por fato.
 

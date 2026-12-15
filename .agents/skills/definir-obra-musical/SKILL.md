@@ -4,7 +4,7 @@ description: Cadastra ou revisa obra musical a partir de composição, letra, ca
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
     - definir-fonograma
     - evoluir-habilidade
@@ -82,7 +82,7 @@ Valide o plano antes de mostrar:
 - [ ] cada valor tem origem no material ou numa leitura feita nesta conversa
 - [ ] a letra completa está preparada para o corpo, na seção `# Letra`
 - [ ] `Letra autenticada` e `Letra sem autoria` só entram com comprovação
-- [ ] nenhuma subpágina será criada no Notion
+- [ ] nenhuma subpágina será criada na fonte de dados
 - [ ] nenhum dado foi inventado: o que falta fica vazio
 
 Corrija e valide de novo até passar.
@@ -160,7 +160,7 @@ A página existe com UBC cadastrado. Plano: só o ISWC novo, com origem no compr
 - O título da obra só parece igual ao do álbum ou do single. Uma pontuação ou uma caixa diferente separa os dois; mantenha a grafia que o artista assina para a obra.
 - ISWC vem da UBC/ECAD, não da distribuidora. Não invente.
 - Letra completa vai no corpo, na seção `# Letra`. Propriedades só guardam a primeira linha da letra e do refrão.
-- Nunca criar subpáginas no Notion. Obras são páginas no mesmo nível do banco.
+- Nunca criar subpáginas na fonte de dados. Obras são páginas no mesmo nível do banco.
 - UBC é o cadastro de obras; ISRC é do fonograma. Não confunda os códigos.
 - Uma obra pode ter vários fonogramas. A relação entre eles fica em `definir-fonograma`.
 - Letra autenticada e letra sem autoria só parecem opcionais. Muitos editais as exigem, e sem elas a obra não se qualifica.
