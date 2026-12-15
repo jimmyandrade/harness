@@ -49,6 +49,7 @@ import {
   publish,
   publishInstructions,
   skillNamesFromPaths,
+  skillPath,
   type SkillMapping,
 } from "./skill-pages.ts"
 import {
@@ -92,15 +93,9 @@ export async function main(argv: string[]): Promise<number> {
         )
       : []
   const previous = previousNames(gitSkillStatus(root, base, head), (name) => {
-    let text: string
-    try {
-      text = readFileSync(join(root, ".agents", "skills", name, "SKILL.md"), "utf8")
-    } catch (error) {
-      const code = error instanceof Error && "code" in error ? error.code : undefined
-      if (code === "ENOENT") throw new Error(`${name} rename is missing SKILL.md`)
-      throw error
-    }
-    const page = parseSkill(text)
+    const path = skillPath(root, name)
+    if (path === null) throw new Error(`${name} rename is missing SKILL.md`)
+    const page = parseSkill(readFileSync(path, "utf8"))
     return page.aliases ?? []
   })
   const templateMappingPath = argValue(argv, "--template-mapping") || DEFAULT_TEMPLATE_MAPPING_PATH

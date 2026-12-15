@@ -17,6 +17,7 @@ import {
   publisherChanged,
 } from "./project.ts"
 import {
+  allSkillNames,
   bindNotion,
   createArgs,
   DEFAULT_MAPPING_PATH,
@@ -32,7 +33,9 @@ import {
   properties,
   publish,
   publishInstructions,
+  skillFileName,
   skillNamesFromPaths,
+  skillPath,
   type SkillMapping,
   type SkillPage,
 } from "./skill-pages.ts"
@@ -112,6 +115,102 @@ test("paths collapse to the skill directory", () => {
     ]),
     ["definir-tarefa", "procurar-tarefa"],
   )
+})
+
+test("paths in a plugin collapse to the skill directory", () => {
+  assert.deepEqual(
+    skillNamesFromPaths([
+      "plugins/finance/skills/conciliar-recebimento/SKILL.md",
+      "plugins/finance/skills/conciliar-recebimento/evals/evals.json",
+      "plugins/retail/skills/definir-produto/SKILL.md",
+      "plugins/finance/agents/contabilidade.md",
+      "plugins/finance/skills/FEATURES.md",
+      "plugins/finance/README.md",
+    ]),
+    ["conciliar-recebimento", "definir-produto"],
+  )
+  assert.equal(skillFileName("plugins/finance/skills/conciliar-recebimento/SKILL.md"), "conciliar-recebimento")
+  assert.equal(skillFileName("plugins/finance/agents/contabilidade.md"), null)
+})
+
+test("skill names and paths come from the project and from each plugin", () => {
+  const root = mkdtempSync(join(tmpdir(), "skill-pages-"))
+  for (const dir of [
+    [".agents", "skills", "definir-tarefa"],
+    ["plugins", "finance", "skills", "conciliar-recebimento"],
+    ["plugins", "retail", "skills", "definir-produto"],
+    ["plugins", "retail", "skills", "definir-tarefa"],
+  ]) {
+    mkdirSync(join(root, ...dir), { recursive: true })
+    writeFileSync(join(root, ...dir, "SKILL.md"), "x")
+  }
+  mkdirSync(join(root, "plugins", "retail", "skills", "sem-skill"), { recursive: true })
+  mkdirSync(join(root, "plugins", "vazio"), { recursive: true })
+  assert.deepEqual(allSkillNames(root), ["conciliar-recebimento", "definir-produto", "definir-tarefa"])
+  assert.equal(skillPath(root, "definir-tarefa"), join(root, ".agents", "skills", "definir-tarefa", "SKILL.md"))
+  assert.equal(
+    skillPath(root, "conciliar-recebimento"),
+    join(root, "plugins", "finance", "skills", "conciliar-recebimento", "SKILL.md"),
+  )
+  assert.equal(skillPath(root, "sem-skill"), null)
+  assert.equal(skillPath(root, "sumiu"), null)
+  const bare = mkdtempSync(join(tmpdir(), "skill-pages-"))
+  mkdirSync(join(bare, "plugins", "finance", "skills", "conciliar-recebimento"), { recursive: true })
+  writeFileSync(join(bare, "plugins", "finance", "skills", "conciliar-recebimento", "SKILL.md"), "x")
+  assert.deepEqual(allSkillNames(bare), ["conciliar-recebimento"])
+})
+
+test("moving a skill into a plugin publishes it as an update", async () => {
+  const root = mkdtempSync(join(tmpdir(), "skill-pages-"))
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: "test",
+    GIT_AUTHOR_EMAIL: "test@example.com",
+    GIT_COMMITTER_NAME: "test",
+    GIT_COMMITTER_EMAIL: "test@example.com",
+  }
+  const git = (args: string[]) => {
+    const result = spawnSync("git", args, { cwd: root, env, encoding: "utf8" })
+    assert.equal(result.status, 0, result.stderr)
+    return result.stdout.trim()
+  }
+  git(["init"])
+  const source = join(root, ".agents", "skills", "definir-tarefa")
+  mkdirSync(source, { recursive: true })
+  writeFileSync(join(source, "SKILL.md"), skill)
+  git(["add", "."])
+  git(["commit", "-m", "one"])
+  const base = git(["rev-parse", "HEAD"])
+  mkdirSync(join(root, "plugins", "finance", "skills"), { recursive: true })
+  git(["mv", ".agents/skills/definir-tarefa", "plugins/finance/skills/definir-tarefa"])
+  git(["commit", "-m", "move"])
+  const head = git(["rev-parse", "HEAD"])
+  const names = skillNamesFromPaths(gitChangedFiles(root, base, head))
+  assert.deepEqual(names, ["definir-tarefa"])
+  const status = gitSkillStatus(root, base, head)
+  assert.match(status, /plugins\/finance\/skills\/definir-tarefa\/SKILL\.md/)
+  const previous = previousNames(status, () => {
+    throw new Error("a move keeps the name")
+  })
+  assert.deepEqual(previous, {})
+  const lines = await publish(
+    root,
+    names,
+    {
+      async findPage() {
+        return "page-1"
+      },
+      async createPage() {
+        throw new Error("a move never creates")
+      },
+      async updatePage(pageId) {
+        return { id: pageId }
+      },
+    },
+    mapping,
+    previous,
+  )
+  assert.deepEqual(lines, ["update definir-tarefa: page-1"])
 })
 
 test("git diff names the changed directory", () => {
