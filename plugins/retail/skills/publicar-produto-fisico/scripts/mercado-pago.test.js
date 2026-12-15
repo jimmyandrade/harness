@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const source = readFileSync(new URL("./catalog.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("./mercado-pago.js", import.meta.url), "utf8");
 
 /** Objects made inside the vm have its prototypes, so compare them as plain JSON. */
 const plain = (/** @type {unknown} */ value) => JSON.parse(JSON.stringify(value));
 
 /**
- * Loads catalog.js the way the browser does, as a plain script, with a fake fetch.
+ * Loads mercado-pago.js the way the browser does, as a plain script, with a fake fetch.
  * @param {(url: string, init?: RequestInit) => {status?: number, body?: unknown}} route
  */
 function load(route) {

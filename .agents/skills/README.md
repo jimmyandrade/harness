@@ -187,7 +187,6 @@ flowchart LR
     projetar_layout_de_feira["projetar-layout-de-feira"]
     prospectar_oportunidades["prospectar-oportunidades"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
-    publicar_produto_fisico_no_mercado_pago["publicar-produto-fisico-no-mercado-pago"]
     publicar_resposta_de_revisao["publicar-resposta-de-revisao"]
     publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
     rascunhar_pedido_de_suporte["rascunhar-pedido-de-suporte"]
@@ -1155,10 +1154,6 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
-  publicar_produto_fisico_no_mercado_pago --> identificar_duplicata
-  publicar_produto_fisico_no_mercado_pago --> procurar_antes_de_perguntar
-  publicar_produto_fisico_no_mercado_pago --> registrar_preco_de_produto_fisico
-  publicar_produto_fisico_no_mercado_pago --> sincronizar_estoque_dos_canais
   publicar_resposta_de_revisao --> atender_revisao_de_pull_request
   publicar_resposta_de_revisao --> definir_pessoa
   publicar_resposta_de_revisao --> escrever_link
@@ -1285,7 +1280,6 @@ flowchart LR
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
-  sincronizar_estoque_dos_canais --> publicar_produto_fisico_no_mercado_pago
   sincronizar_status_da_tarefa --> criar_commit
   sincronizar_status_da_tarefa --> criar_pull_request
   sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request

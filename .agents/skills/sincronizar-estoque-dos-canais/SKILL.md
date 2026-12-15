@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -14,7 +14,7 @@ metadata:
     - lancar-venda
     - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
-    - publicar-produto-fisico-no-mercado-pago
+    - publicar-produto-fisico
 ---
 
 # Sincronizar estoque dos canais
@@ -57,7 +57,7 @@ Se a pessoa disser que o banco contradiz a realidade, como uma peça que existe 
 
 ### Passo 2
 
-Ache cada variante nos canais pelo SKU. Sem SKU, procure pelo nome e pelas variações de nome, com `identificar-duplicata`, e diga que o SKU falta. Variante que não está no canal não é criada aqui: a publicação segue `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico-no-mercado-pago`.
+Ache cada variante nos canais pelo SKU. Sem SKU, procure pelo nome e pelas variações de nome, com `identificar-duplicata`, e diga que o SKU falta. Variante que não está no canal não é criada aqui: a publicação segue `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico`.
 
 O SKU que liga a variante aos canais é o texto gravado em `Propriedade do SKU da variante`. O valor de uma fórmula muda quando o código do produto, a coleção ou a composição mudam, e o canal fica com um SKU que o registro não repete mais. Se a propriedade for uma fórmula, diga isso e não sincronize essas variantes até a pessoa gravar o valor como texto, copiando o que cada canal já tem. A `Propriedade da sugestão do SKU` é só sugestão: mostre-a ao lado do SKU gravado quando divergirem, e nunca a grave no canal nem sobre o texto gravado sem o sim.
 
@@ -87,7 +87,7 @@ Variante cujas unidades foram todas vendidas fica nos dois canais com estoque ze
 
 Na loja virtual, grave a quantidade de cada variante no `Local do estoque na loja virtual`. Com mais de um local e o parâmetro vazio, pergunte qual recebe a quantidade. A gravação de estoque exige uma chave de idempotência em cada chamada, e sem ela a chamada falha. Use o ajuste de quantidade absoluta, nunca o de soma.
 
-No catálogo do Mercado Pago, o acesso segue o Passo 4 de `publicar-produto-fisico-no-mercado-pago`, de dentro do painel e sem copiar o cookie. Leia a variante, mude só a quantidade e envie o SKU junto no `PUT`, porque o corpo lido e devolvido já apagou o SKU de uma variante.
+No catálogo do Mercado Pago, o acesso segue o Passo 2 de `publicar-produto-fisico`, de dentro do painel e sem copiar o cookie. Mude só a quantidade pelo `update` do adaptador do canal, que envia o SKU junto e relê a variante, porque o corpo lido e devolvido já apagou o SKU de uma variante.
 
 ### Passo 5
 

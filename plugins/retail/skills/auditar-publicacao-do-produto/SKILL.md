@@ -5,14 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
     - evoluir-habilidade
     - procurar-antes-de-perguntar
     - publicar-produto-fisico-na-loja-virtual
-    - publicar-produto-fisico-no-mercado-pago
+    - publicar-produto-fisico
     - registrar-preco-de-produto-fisico
     - sincronizar-estoque-dos-canais
 ---
@@ -59,7 +59,7 @@ Um canal que lista o produto só prova que ele existe lá: diga se o status é d
 ### Passo 5
 
 Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado.
-Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico-no-mercado-pago`, e o preço segue `registrar-preco-de-produto-fisico`.
+Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 
 ### Passo 6

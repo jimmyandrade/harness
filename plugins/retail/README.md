@@ -20,6 +20,7 @@ flowchart LR
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
     procurar_venda["procurar-venda"]
+    publicar_produto_fisico["publicar-produto-fisico"]
     publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
   end
   subgraph core["Core"]
@@ -41,7 +42,6 @@ flowchart LR
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    publicar_produto_fisico_no_mercado_pago["publicar-produto-fisico-no-mercado-pago"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -67,8 +67,8 @@ flowchart LR
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
   auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> publicar_produto_fisico
   auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
-  auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
   auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
   auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
   conciliar_venda --> conciliar_recebimento
@@ -108,6 +108,13 @@ flowchart LR
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> identificar_duplicata
+  publicar_produto_fisico --> lancar_venda
+  publicar_produto_fisico --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> publicar_produto_fisico_na_loja_virtual
+  publicar_produto_fisico --> registrar_preco_de_produto_fisico
+  publicar_produto_fisico --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_na_loja_virtual --> consultar_vocabulario
   publicar_produto_fisico_na_loja_virtual --> definir_vocabulario
   publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
