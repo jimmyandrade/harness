@@ -91,7 +91,9 @@ Confirme o tamanho de cada unidade, como XGG. O tamanho é do produto, não esti
 
 Toda variação tem tamanho, escolhido entre os tamanhos que o projeto cadastrou. Variação sem tamanho, como a que o título mostra só o nome do produto, fica sem SKU válido e fora do estoque e dos canais: pergunte o tamanho dela e grave-o na variação, sem deduzi-lo pelo título, pelo SKU nem pelas variações de nome. Tamanho que o projeto não cadastrou, como um tamanho maior que a grade, é cadastrado antes, com o sim da pessoa.
 
-Unidade cadastrada na variante errada se corrige religando-a à variante certa. Com `Quem escreve o título da unidade` em `à mão`, acerte também o título, no padrão das outras unidades do produto. Em `automação`, não o escreva: a automação o gera. Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. Com `automação` e o título sem mudar, diga e pergunte, sem escrevê-lo. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+Unidade cadastrada na variante errada se corrige religando-a à variante certa. Com `Quem escreve o título da unidade` em `à mão`, acerte também o título, no padrão das outras unidades do produto. Em `automação`, não o escreva: a automação o gera. A variante que ficou sem unidade continua cadastrada, porque pode ser produzida e está ligada aos canais.
+
+Escreva um comentário datado na página da unidade com o antes e o depois do título e da variante, o motivo e quem pediu, e releia a unidade depois de salvar. O comentário sai na mesma passada da correção, sem esperar a pessoa pedir. Com `automação` e o título sem mudar, diga e pergunte, sem escrevê-lo.
 
 ### Passo 3
 
