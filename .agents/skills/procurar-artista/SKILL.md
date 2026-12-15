@@ -4,7 +4,7 @@ description: Procura se um artista ou banda já está na base de artistas a part
 compatibility: Precisa de internet. O caminho local precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.5.3"
   related:
     - definir-artista
     - evoluir-habilidade
@@ -77,7 +77,7 @@ flowchart LR
 
 ### Passo 6
 
-Entregue sem escrever nada no Notion: a tabela de cada data source buscado, com o identificador e o resultado; os fatos confirmados, com a origem; as contradições; as hipóteses, marcadas como hipótese; e os identificadores prontos para `definir-artista`.
+Entregue sem escrever nada na fonte de dados: a tabela de cada data source buscado, com o identificador e o resultado; os fatos confirmados, com a origem; as contradições; as hipóteses, marcadas como hipótese; e os identificadores prontos para `definir-artista`.
 
 ### Passo 7
 
@@ -155,4 +155,4 @@ O perfil e o canal têm o mesmo nome. As faixas mais tocadas e os títulos da pl
 - `read-profile.py` lê links de artista e faixa do Spotify e de vídeo, canal e playlist do YouTube, e imprime um JSON por link.
 
 1. Com o repositório: `python3 -I read-profile.py <link> [<link> ...]`. Sai com código 1 se algum link falhar, e o JSON diz qual.
-2. No Notion, sem o script, abra direto pela busca na web: para artista ou faixa do Spotify, `https://open.spotify.com/embed/artist/<ID>` ou `https://open.spotify.com/embed/track/<ID>`, com o ID do link; para vídeo do YouTube, `https://www.youtube.com/oembed?format=json&url=<link do vídeo>`. Canal e playlist não abrem assim: peça à pessoa o link de um vídeo ou os títulos.
+2. Numa sessão sem terminal, sem o script, abra direto pela busca na web: para artista ou faixa do Spotify, `https://open.spotify.com/embed/artist/<ID>` ou `https://open.spotify.com/embed/track/<ID>`, com o ID do link; para vídeo do YouTube, `https://www.youtube.com/oembed?format=json&url=<link do vídeo>`. Canal e playlist não abrem assim: peça à pessoa o link de um vídeo ou os títulos.

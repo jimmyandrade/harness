@@ -1,13 +1,13 @@
 # language: pt
 
 Funcionalidade: Usar data e horário da fonte mais confiável
-  Agenda e Notion divergentes não ficam com o horário mais fraco.
+  Agenda e fonte de dados divergentes não ficam com o horário mais fraco.
 
   Regra: A fonte canônica prevalece sobre a agenda
 
     Exemplo: Várias fontes com horários diferentes
       Dado que existem data e horário em oportunidade, inscrição, negócio, ponto de contato, site, formulário, e-mail ou conversa
-      Quando a agenda e o Notion divergem
+      Quando a agenda e a fonte de dados divergem
       Então a skill prioriza a fonte canônica mais confiável e mais recente
 
     Exemplo: A oportunidade com data e hora estruturadas

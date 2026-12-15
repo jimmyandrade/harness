@@ -18,7 +18,7 @@ Funcionalidade: O evento externo encontrável
       Quando a skill cria ou atualiza o evento
       Então a descrição traz o link da página canônica
       E explica em uma frase o que o evento é no sistema
-      Mas não alonga o que a propriedade do Notion já guarda
+      Mas não alonga o que a propriedade da fonte de dados já guarda
 
   Regra: Variações de grafia na descrição
 

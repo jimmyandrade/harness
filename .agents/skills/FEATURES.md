@@ -539,13 +539,13 @@ How these skills relate is in `README.md`, in this folder.
   - Lives at `.agents/skills/definir-agenda/SKILL.md`
   - Reads `Agendas` from the project instructions: each calendar by name and optional ID, with its use (`padrão`, `em uso`, `só leitura`, `aposentada`, or `ignorada`) and an optional purpose. Without a `padrão` calendar, the default is the account's main calendar
   - Reads the list and property names from the data mapping of the project
-  - Creates, reviews, or alters a commitment, opportunity, meeting, delivery, or commercial event on Google Calendar, the operational agenda, which is probably connected through Notion Calendar, copying the name and time from the Notion source the person indicated
-  - Before changing the title, time, date, place, or context of an event tied to an opportunity, a deal, or a contact point, reads the canonical Notion page and prefers the structured property it already has
-  - When the agenda and Notion disagree, uses the most reliable and most recent canonical source, keeps the opportunity's structured date and time as the base, lets an explicit correction prevail, and says what the agenda updated and what it refused
+  - Creates, reviews, or alters a commitment, opportunity, meeting, delivery, or commercial event on Google Calendar, the operational agenda, copying the name and time from the data source the person indicated
+  - Before changing the title, time, date, place, or context of an event tied to an opportunity, a deal, or a contact point, reads the canonical page in the data source and prefers the structured property it already has
+  - When the agenda and the data source disagree, uses the most reliable and most recent canonical source, keeps the opportunity's structured date and time as the base, lets an explicit correction prevail, and says what the agenda updated and what it refused
   - Delegates the real event type to definir-tipo-do-evento before creating, reviewing, or altering, and writes only a commercial meeting, an internal commitment, a deadline, or a delivery
   - Searches the agenda by name variations before creating, updates a probable existing event, and asks before creating another when the match is uncertain
   - Before creating or altering, reads the calendars whose use is `aposentada` in `Agendas`, warns when one still has an event, suggests moving it to the default calendar, and moves it there when the person asks to move. It does not write the new event on the retired calendar
-  - Checks that Calendar Tools, Google Calendar, Notion Calendar, or an equivalent agenda tool is connected, active, and ready before concluding it cannot act, starts the connection when the tool is available but not ready, continues the original task once it is ready, and explains a failed connection before offering a manual alternative
+  - Checks that Calendar Tools, Google Calendar, or an equivalent agenda tool is connected, active, and ready before concluding it cannot act, starts the connection when the tool is available but not ready, continues the original task once it is ready, and explains a failed connection before offering a manual alternative
   - Leaves the route for an opportunity, a contact point, a course, a call, a recurring edition, a task, travel, and cost or payment to definir-tipo-do-evento
   - Writes, recreates, migrates, or reviews a contact-point event on the editable calendar named by organizar-ponto-de-contato, and does not use the removed dedicated calendar
   - Does not classify opportunity, deal, and contact point on its own; that distinction lives in definir-tipo-do-evento
@@ -1354,7 +1354,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/definir-recurso-de-aprendizado/SKILL.md`
   - Stores the class as a page in the list of learning resources, linked to the opportunity, for the transcription and the notes
-  - Keeps that page in sync with the event on Google Calendar, which is probably connected through Notion Calendar
+  - Keeps that page in sync with the event on Google Calendar
   - Searches the calendar by title variations before saying the resource is not registered
   - Creates or updates the page from the event's date, times, title, location, meeting link, and description
   - Links the page to the canonical opportunity or group when the relation is clear
@@ -1623,7 +1623,7 @@ How these skills relate is in `README.md`, in this folder.
   - Imports a batch from another tool with `terms --file`
   - Deletes a row, or drops the tags of one, only after the person says which row goes: it reads the row first, tests with a dry run, keeps the row the delete returns, and clears a link first when another row still names the spelling, with `delete` or the MCP tool `delete_terms`
   - Checks the engine version with `version` or the MCP tool `get_version` against the version the project pins, and updates an outdated plugin or dependency before it reads or writes
-  - Stops without a terminal and without the MCP server, as in a Notion agent
+  - Stops without a terminal and without the MCP server
   - Creates the missing language file in the repository open in the session when `Glossário no repositório atual` is `sim`, and only in `Pasta do glossário` when it is `não`. That folder is the glossary, not the harness
   - Sends a question about a missing term or its variations to procurar-variacao-de-termo
 - **Test Criteria**:
@@ -1875,10 +1875,10 @@ How these skills relate is in `README.md`, in this folder.
   - Profiles a run that already happened: duration and the step that spent the time
   - Does not decide whether the skill met the case, and does not write the eval JSON
   - Runs in Claude, Cursor, or another harness
-  - A Notion session stops before looking for the script, does not open the repository to run it, and does not estimate numbers
+  - A session without a terminal stops before looking for the script, does not open the repository to run it, and does not estimate numbers
 - **Test Criteria**:
   - [x] The skill is present at that path
-  - [x] The description refuses Notion, opening the repository from Notion, testing whether the skill met the case, evolving the skill, and writing the eval
+  - [x] The description refuses a session without a terminal, opening the repository from it, testing whether the skill met the case, evolving the skill, and writing the eval
   - [x] A limit missing from the project comes from the harness that ships the skill, and a limit in the project wins
 
 ### mencionar-pessoa
@@ -2060,7 +2060,7 @@ How these skills relate is in `README.md`, in this folder.
   - Lives at `.agents/skills/procurar-agenda/SKILL.md`
   - Reads `Agendas` from the project instructions: each calendar by name and optional ID, with its use (`padrão`, `em uso`, `só leitura`, `aposentada`, or `ignorada`) and an optional purpose. Without a `padrão` calendar, the default is the account's main calendar
   - Reads `Apelidos da agenda`, the names the person calls the calendar by, from the project instructions
-  - Reads Google Calendar, the operational agenda, which is probably connected through Notion Calendar, and does not create, review, or change a commitment
+  - Reads Google Calendar, the operational agenda, and does not create, review, or change a commitment
   - Checks that the agenda tool is connected, active, and ready before concluding it cannot look up the day, starts the connection when the tool is available but not ready, and continues the original lookup once it is ready
   - Opens when the request calls the calendar by a name in `Apelidos da agenda`, or when the person asks how the day is, what they have today, or what is already on the day or the week, even without the words agenda, calendar, event, commitment, or time
   - Sends a create or change to definir-agenda and popstar or reverse planning to definir-agenda-de-popstar in the same turn
@@ -2228,7 +2228,7 @@ How these skills relate is in `README.md`, in this folder.
   - Lives at `.agents/skills/reconhecer-imagem/SKILL.md`
   - Script `scripts/recognize.py` ships with the core, finds the project from `HARNESS_ROOT` or the working directory, and reads `Idiomas do reconhecimento` from its project instructions
   - On a machine with the repository and swiftc, runs recognize.py and reuses the compiled cache
-  - On Notion, without that script, reads the image and does not run tesseract
+  - In a session without a terminal, without that script, reads the image and does not run tesseract
   - When the script is present, does not read the image file itself
   - Reads the recognition languages from its `Idiomas do reconhecimento` parameter
   - Drops the phone and ad chrome, and does not treat a stray syllable as a name
@@ -2253,7 +2253,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/redigir-com-tom-de-voz/SKILL.md`
   - Writes in the voice of the project that is open and reads that project's glossary, with `node node_modules/harness/vocabulary/dist/cli.js lookup` and `exists` when there is a terminal and the CLI is installed, and with the MCP tools when there is no terminal or the CLI is not available
-  - Without a terminal and without the MCP server, as in a Notion agent, reads the glossary only from a source the project instructions name, or stops
+  - Without a terminal and without the MCP server, reads the glossary only from a source the project instructions name, or stops
   - Reads the glossary with the tags of the speaker, the event, and the channel of the text, so a term of another context stays out
   - Writes the stored spelling of a case-sensitive term when a read reports case_matches false
   - Consults the vocabulary and this skill's voice rules before creating, writing, editing, reviewing, or replying, and waits when the context, the channel, the audience, the brand sources, the glossary, or the creative intent is missing

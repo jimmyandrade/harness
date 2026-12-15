@@ -1,9 +1,9 @@
 ---
 name: medir-habilidade
-description: Use essa habilidade sempre que for medir o tamanho de uma skill ou o profiling de uma execução no Claude, no Cursor ou em outro harness, mesmo sem dizer token, linha ou tempo. NÃO use no Notion, nem abra o repositório a partir dele, nem para testar se a skill atendeu o caso, evoluir a skill, nem gravar o eval.
+description: Use essa habilidade sempre que for medir o tamanho de uma skill ou o profiling de uma execução no Claude, no Cursor ou em outro harness, mesmo sem dizer token, linha ou tempo. NÃO use numa sessão sem terminal com o harness no disco, nem abra o repositório a partir dela, nem para testar se a skill atendeu o caso, evoluir a skill, nem gravar o eval.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
     - evoluir-habilidade
     - testar-habilidade
@@ -23,7 +23,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Se a sessão é Notion, pare. Não meça. Não procure o script no disco, não abra o repositório e não rode a medição a partir desse chat. Não estime número. Diga que a medição roda no Claude, no Cursor ou em outro harness.
+Se a sessão não tem terminal com o harness no disco, pare. Não meça. Não procure o script no disco, não abra o repositório e não rode a medição a partir desse chat. Não estime número. Diga que a medição roda no Claude, no Cursor ou em outro harness.
 
 ### Passo 2
 
@@ -51,9 +51,9 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Medição no Notion
+### Medição sem terminal
 
-Se você procurar o script no disco do Notion, ou abrir o repositório para rodá-lo, a medição acontece onde esta habilidade não roda.
+Se você procurar o script numa sessão sem terminal, ou abrir o repositório para rodá-lo, a medição acontece onde esta habilidade não roda.
 
 1. Pare antes de procurar.
 2. Não abra o repositório e não rode o script a partir desse chat.
@@ -103,7 +103,7 @@ Se você gravar `timing.json`, `grading.json` ou `benchmark.json`, ou disser que
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
-### no Notion: meça procurar-compromisso.
+### numa sessão sem terminal: meça procurar-compromisso.
 
 parei. Não abri o repositório, não rodei o script e não estimei número. Disse que a medição roda no Claude, no Cursor ou em outro harness.
 
@@ -117,7 +117,7 @@ li o registro. Disse a duração e o passo que gastou o tempo. Sem duração no 
 
 ## Casos-limite
 
-- A sessão é Notion e o script não está no disco: pare. Não abra o repositório para medir.
+- A sessão não tem terminal e o script não está no disco: pare. Não abra o repositório para medir.
 - A skill mudou: meça o tamanho e entregue os números, mesmo sem pedido explícito.
 - Não houve execução: não há profiling. Meça só o tamanho.
 - O script não está no harness: não invente os números. Diga que a medição não rodou.
@@ -126,7 +126,7 @@ li o registro. Disse a duração e o passo que gastou o tempo. Sem duração no 
 
 ## Pegadinhas
 
-- A falta do script no Notion parece motivo para buscá-lo no GitHub. Esse chat não mede. A medição roda no Claude, no Cursor ou em outro harness.
+- A falta do script na sessão sem terminal parece motivo para buscá-lo no GitHub. Esse chat não mede. A medição roda no Claude, no Cursor ou em outro harness.
 - Outro codificador muda o total. A saída da medição é o número. O codificador é o200k_base.
 - Igual ao limite de tokens do corpo falha. Igual ao limite de linhas falha. Igual ao limite de palavras ou do catálogo passa.
 - Profiling não diz se a skill passou. Os JSON do eval não se escrevem à mão e não saem desta habilidade.
@@ -140,4 +140,4 @@ li o registro. Disse a duração e o passo que gastou o tempo. Sem duração no 
 1. Com o repositório: `<python da checagem> <pasta desta habilidade>/scripts/measure.py .agents/skills/<nome>/SKILL.md`. O Python da checagem é o `.venv/bin/python` do harness que traz esta habilidade.
 2. O ambiente é o mesmo da checagem. Python, com tiktoken. Sem rede. Se faltar, rode a checagem do harness, `.agents/scripts/check-skill/run-check.sh`, que cria o `.venv` e instala o `requirements.txt` dele, e meça de novo.
 3. Use só essa saída para o tamanho. Os caracteres do corpo vêm nela. O profiling vem do registro da execução, no passo 4.
-4. No Notion, esta lista não autoriza abrir o repositório nem rodar o script. Sem o script no harness: não invente os números.
+4. Numa sessão sem terminal, esta lista não autoriza abrir o repositório nem rodar o script. Sem o script no harness: não invente os números.

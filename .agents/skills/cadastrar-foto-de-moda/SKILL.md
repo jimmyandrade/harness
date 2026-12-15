@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.10.2"
+  version: "0.10.3"
   aliases:
     - definir-foto-de-moda
   related:
@@ -40,7 +40,7 @@ Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbu
 
 Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo e, para a peça, o material e a pessoa, do registro, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência, e só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem MCP conectado nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
-Para enviar o arquivo ao Notion e criar a página da mídia, use o envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
+Quando a fonte de dados é o Notion, envie o arquivo e crie a página da mídia pelo envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
 
 ### Passo 2
 
@@ -235,4 +235,4 @@ Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o �
 3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
 5. Para baixar o álbum, rode o receptor em segundo plano e mande o conteúdo de `google_photos.js` à página, que bloqueia carregar script de fora. A chamada pode passar do limite de tempo da ferramenta e seguir na página: confira os arquivos na pasta do receptor.
-6. Quando um script responde `local draft unavailable` ou `photo reader unavailable`, e em qualquer outro ambiente, como o Notion, não há rascunho local: o passo segue pela imagem aberta.
+6. Quando um script responde `local draft unavailable` ou `photo reader unavailable`, e em qualquer ambiente sem terminal, não há rascunho local: o passo segue pela imagem aberta.

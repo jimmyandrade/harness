@@ -3,7 +3,7 @@ name: consultar-vocabulario
 description: Use essa habilidade sempre que, antes de escrever ou conferir um texto da marca, for preciso ler o vocabulário do tom de voz, por palavra e por expressão inteira, com as tags de quem fala, do evento e do canal, mesmo sem dizer glossário. NÃO use para cadastrar ou corrigir termo, escrever o texto, nem decidir o nível de um termo.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - redigir-com-tom-de-voz
     - definir-vocabulario
@@ -32,7 +32,7 @@ Monte as tags com as que o vocabulário já tem para esse contexto, como `maria-
 
 O vocabulário é o do negócio para o qual o texto sai e fica no harness dele, não no core nem na pasta da sessão. Com terminal, rode a CLI na pasta desse harness. Sem terminal, chame a ferramenta do servidor `vocabulary`.
 
-Se ela disser que não há glossário, a sessão está noutra pasta: ache o harness do negócio, não rode `init` e não conclua que o vocabulário não existe. Sem os dois, como num agente do Notion, o vocabulário vem de uma fonte do workspace conectado que as instruções do projeto nomeiam. Sem essa fonte, pare e diga que a consulta roda numa ferramenta de código com o projeto aberto. Não leia o vocabulário de memória.
+Se ela disser que não há glossário, a sessão está noutra pasta: ache o harness do negócio, não rode `init` e não conclua que o vocabulário não existe. Sem os dois, como num agente sem terminal, o vocabulário vem de uma fonte de dados conectada que as instruções do projeto nomeiam. Sem essa fonte, pare e diga que a consulta roda numa ferramenta de código com o projeto aberto. Não leia o vocabulário de memória.
 
 ### Passo 3
 

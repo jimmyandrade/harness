@@ -3,7 +3,7 @@ name: definir-vocabulario
 description: Use essa habilidade sempre que for cadastrar ou atualizar um ou mais termos do vocabulário do tom de voz, mesmo sem dizer glossário, lote ou estado. NÃO use para escrever, revisar ou aprovar o texto da marca, classificar uma frase, perguntar quais variações de gênero, número ou grafia foram cadastradas, nem inventar um termo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.39.0"
+  version: "0.39.1"
   related:
     - classificar-estado-do-termo
     - definir-empresa
@@ -145,7 +145,7 @@ A busca achou `Brisa` como parte do nome de uma empresa na lista de empresas. O 
 - A pessoa pergunta se um termo ou uma variação faltou: `procurar-variacao-de-termo`.
 - O pedido é escrever a frase: `redigir-com-tom-de-voz`.
 - O pedido é saber se a frase pode: não é esta habilidade.
-- Sem terminal e sem o servidor `vocabulary`, como num agente do Notion: pare. `gravar-termos-no-vocabulario` explica o motivo.
+- Sem terminal e sem o servidor `vocabulary`: pare. `gravar-termos-no-vocabulario` explica o motivo.
 
 ## Pegadinhas
 
