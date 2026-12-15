@@ -38,6 +38,7 @@ flowchart LR
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
     comentar_em_post["comentar-em-post"]
+    comparar_interface_com_o_design["comparar-interface-com-o-design"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conferir_mensagem_contra_a_conversa["conferir-mensagem-contra-a-conversa"]
@@ -356,6 +357,9 @@ flowchart LR
   comentar_em_post --> escrever_legenda_do_post
   comentar_em_post --> redigir_com_tom_de_voz
   comentar_em_post --> usar_gerenciador_de_senhas
+  comparar_interface_com_o_design --> escrever_codigo
+  comparar_interface_com_o_design --> publicar_revisao_de_codigo
+  comparar_interface_com_o_design --> validar_acessibilidade_da_interface
   comparar_mensagem_enviada --> definir_vocabulario
   comparar_mensagem_enviada --> enviar_mensagem_no_slack
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
@@ -847,6 +851,7 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
   escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
+  escrever_codigo --> comparar_interface_com_o_design
   escrever_codigo --> criar_commit
   escrever_codigo --> criar_pull_request
   escrever_codigo --> definir_issue_do_github
@@ -1153,6 +1158,7 @@ flowchart LR
   publicar_resposta_de_revisao --> escrever_texto_da_revisao
   publicar_resposta_de_revisao --> mencionar_pessoa
   publicar_resposta_de_revisao --> registrar_evidencia_visual
+  publicar_revisao_de_codigo --> comparar_interface_com_o_design
   publicar_revisao_de_codigo --> enviar_mensagem_no_slack
   publicar_revisao_de_codigo --> escrever_link
   publicar_revisao_de_codigo --> escrever_texto_da_revisao
