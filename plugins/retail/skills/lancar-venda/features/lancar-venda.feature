@@ -1,7 +1,7 @@
 # language: pt
 
 Funcionalidade: Lançar venda
-  A venda liga cliente e unidades que já existem, concilia as fontes por campo e deixa a trilha no comentário da página.
+  A venda liga cliente e unidades que já existem, segue conciliar-venda quando há outra fonte e deixa a trilha no comentário da página.
 
   Regra: a venda não inventa o que falta
 
@@ -80,34 +80,6 @@ Funcionalidade: Lançar venda
       Quando a habilidade corrige a venda
       Então move o dado para a propriedade que já existe
       E registra a trilha num comentário da página
-
-  Regra: a venda retroativa não vira outra venda
-
-    Exemplo: Pedido na loja depois da data real
-      Dado que o pedido da loja on-line foi lançado depois da venda real
-      Quando a habilidade vincula o lançamento retroativo
-      Então a data real, o pagamento, o valor e o contexto permanecem
-      E o pedido, a confirmação e o link ficam na venda original
-
-    Exemplo: Venda original ausente
-      Dado que o pedido tardio não acha a venda original
-      Quando a habilidade lança o retroativo
-      Então para e pergunta
-      Mas não cria uma segunda venda
-
-  Regra: fonte que diverge aparece em diff por campo
-
-    Exemplo: Diff antes de alterar
-      Dado que a mesma venda tem valores diferentes em fontes diferentes
-      Quando a habilidade concilia as fontes
-      Então mostra o diff por campo
-      Mas não altera o valor ambíguo antes da confirmação
-
-    Exemplo: Fonte canônica por campo
-      Dado que a pessoa confirmou a fonte de um campo
-      Quando a habilidade concilia outro campo que diverge
-      Então pede a confirmação desse campo
-      Mas não usa uma fonte para a venda inteira
 
   Regra: preço, desconto, pago e recebido são números distintos
 
@@ -213,3 +185,18 @@ Funcionalidade: Lançar venda
       Então lê o detalhe da transação no meio de pagamento
       E pergunta só o que o detalhe não traz, como o ponto de contato
       Mas não pergunta antes o que foi vendido nem quem comprou
+
+  Regra: a resposta segue o modelo da venda lançada
+
+    Exemplo: Links na resposta
+      Dado que a habilidade lançou a venda e marcou as unidades como vendidas
+      Quando responde à pessoa
+      Então traz o link da venda, de cada unidade, da variante de cada unidade e do produto, como o modelo venda-lancada manda
+
+  Regra: outra fonte da mesma venda vai para a conciliação
+
+    Exemplo: Pedido da loja lançado depois
+      Dado que o pedido da loja on-line chega depois da venda real
+      Quando a pessoa pede para lançá-lo
+      Então a habilidade segue conciliar-venda
+      Mas não cria outra venda
