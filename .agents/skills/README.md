@@ -25,11 +25,9 @@ flowchart LR
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
-    associar_venda_a_pessoa["associar-venda-a-pessoa"]
     atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
     atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
-    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     auditar_tarefas["auditar-tarefas"]
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
@@ -40,9 +38,7 @@ flowchart LR
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
     comentar_em_post["comentar-em-post"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
-    completar_despesa_de_compra["completar-despesa-de-compra"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
-    conciliar_recebimento["conciliar-recebimento"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
@@ -70,10 +66,8 @@ flowchart LR
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
     definir_cartao["definir-cartao"]
-    definir_cliente_da_loja["definir-cliente-da-loja"]
     definir_codigo_fiscal["definir-codigo-fiscal"]
     definir_composicao_textil["definir-composicao-textil"]
-    definir_conta_bancaria["definir-conta-bancaria"]
     definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
     definir_cor["definir-cor"]
@@ -85,7 +79,6 @@ flowchart LR
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
-    definir_formato_do_preco["definir-formato-do-preco"]
     definir_grafia["definir-grafia"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_historia_de_usuario["definir-historia-de-usuario"]
@@ -96,7 +89,6 @@ flowchart LR
     definir_issue_do_github["definir-issue-do-github"]
     definir_janela_de_contato["definir-janela-de-contato"]
     definir_jornada_de_producao["definir-jornada-de-producao"]
-    definir_lancamento_financeiro["definir-lancamento-financeiro"]
     definir_link_rastreavel["definir-link-rastreavel"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
@@ -104,16 +96,10 @@ flowchart LR
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
     definir_obra_musical["definir-obra-musical"]
-    definir_obrigacao_financeira["definir-obrigacao-financeira"]
     definir_okr["definir-okr"]
-    definir_orcamento_de_fornecedor["definir-orcamento-de-fornecedor"]
-    definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_planejamento_financeiro["definir-planejamento-financeiro"]
-    definir_politica["definir-politica"]
     definir_post_mortem["definir-post-mortem"]
-    definir_prestacao_de_contas["definir-prestacao-de-contas"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_referencia_cultural["definir-referencia-cultural"]
@@ -147,23 +133,16 @@ flowchart LR
     escrever_valor_monetario["escrever-valor-monetario"]
     extrair_tarefas_da_reuniao["extrair-tarefas-da-reuniao"]
     fatiar_pull_request["fatiar-pull-request"]
-    fazer_fechamento["fazer-fechamento"]
     fechar_pull_request["fechar-pull-request"]
     formalizar_decisao["formalizar-decisao"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     garantir_ingresso["garantir-ingresso"]
-    gerenciar_estoque["gerenciar-estoque"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     gravar_termos_no_vocabulario["gravar-termos-no-vocabulario"]
     identificar_duplicata["identificar-duplicata"]
-    identificar_pagamento["identificar-pagamento"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     investigar_problema["investigar-problema"]
-    lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
-    lancar_despesa_pessoal["lancar-despesa-pessoal"]
-    lancar_venda["lancar-venda"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
-    ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
@@ -198,12 +177,9 @@ flowchart LR
     procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
-    procurar_venda["procurar-venda"]
-    projetar_caixa["projetar-caixa"]
     projetar_layout_de_feira["projetar-layout-de-feira"]
     prospectar_oportunidades["prospectar-oportunidades"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
-    publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
     publicar_produto_fisico_no_mercado_pago["publicar-produto-fisico-no-mercado-pago"]
     publicar_resposta_de_revisao["publicar-resposta-de-revisao"]
     publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
@@ -213,7 +189,6 @@ flowchart LR
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
-    registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
@@ -221,7 +196,6 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
-    revisar_financas["revisar-financas"]
     revisar_habilidade["revisar-habilidade"]
     revisar_inscricoes["revisar-inscricoes"]
     revisar_oportunidade["revisar-oportunidade"]
@@ -241,6 +215,40 @@ flowchart LR
     validar_layout_de_feira["validar-layout-de-feira"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
     verificar_origem_do_link["verificar-origem-do-link"]
+  end
+  subgraph fashion["fashion"]
+    definir_aviamento["definir-aviamento"]
+    definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
+  end
+  subgraph finance["finance"]
+    completar_despesa_de_compra["completar-despesa-de-compra"]
+    conciliar_recebimento["conciliar-recebimento"]
+    definir_conta_bancaria["definir-conta-bancaria"]
+    definir_lancamento_financeiro["definir-lancamento-financeiro"]
+    definir_obrigacao_financeira["definir-obrigacao-financeira"]
+    definir_orcamento_de_fornecedor["definir-orcamento-de-fornecedor"]
+    definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
+    definir_planejamento_financeiro["definir-planejamento-financeiro"]
+    definir_prestacao_de_contas["definir-prestacao-de-contas"]
+    fazer_fechamento["fazer-fechamento"]
+    identificar_pagamento["identificar-pagamento"]
+    lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+    lancar_despesa_pessoal["lancar-despesa-pessoal"]
+    ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    projetar_caixa["projetar-caixa"]
+    registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
+    revisar_financas["revisar-financas"]
+  end
+  subgraph retail["retail"]
+    associar_venda_a_pessoa["associar-venda-a-pessoa"]
+    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
+    definir_cliente_da_loja["definir-cliente-da-loja"]
+    definir_formato_do_preco["definir-formato-do-preco"]
+    definir_politica["definir-politica"]
+    gerenciar_estoque["gerenciar-estoque"]
+    lancar_venda["lancar-venda"]
+    procurar_venda["procurar-venda"]
+    publicar_produto_fisico_na_loja_virtual["publicar-produto-fisico-na-loja-virtual"]
   end
   abordar_contato --> definir_empresa
   abordar_contato --> definir_janela_de_contato
@@ -330,15 +338,6 @@ flowchart LR
   anexar_arquivo_no_whatsapp --> rascunhar_mensagem
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
-  associar_venda_a_pessoa --> definir_cliente_da_loja
-  associar_venda_a_pessoa --> definir_janela_de_contato
-  associar_venda_a_pessoa --> definir_pessoa
-  associar_venda_a_pessoa --> identificar_duplicata
-  associar_venda_a_pessoa --> lancar_venda
-  associar_venda_a_pessoa --> procurar_antes_de_perguntar
-  associar_venda_a_pessoa --> procurar_resposta_pronta
-  associar_venda_a_pessoa --> rascunhar_mensagem
-  associar_venda_a_pessoa --> rotular_item
   atender_revisao_de_pull_request --> atualizar_branch_do_pull_request
   atender_revisao_de_pull_request --> criar_commit
   atender_revisao_de_pull_request --> criar_pull_request
@@ -359,13 +358,6 @@ flowchart LR
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
-  auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
-  auditar_publicacao_do_produto --> definir_grafia
-  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
-  auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
-  auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
-  auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
-  auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
   auditar_tarefas --> definir_tarefa
   avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
   avaliar_atualizacoes_de_dependencia --> criar_commit
@@ -393,17 +385,8 @@ flowchart LR
   comparar_mensagem_enviada --> definir_vocabulario
   comparar_mensagem_enviada --> enviar_mensagem_no_slack
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
-  completar_despesa_de_compra --> anexar_arquivo_no_notion
-  completar_despesa_de_compra --> definir_cartao
-  completar_despesa_de_compra --> definir_empresa
-  completar_despesa_de_compra --> lancar_despesa_da_empresa
   comunicar_novidade_do_produto --> rascunhar_mensagem
   comunicar_novidade_do_produto --> redigir_com_tom_de_voz
-  conciliar_recebimento --> definir_lancamento_financeiro
-  conciliar_recebimento --> lancar_despesa_da_empresa
-  conciliar_recebimento --> lancar_venda
-  conciliar_recebimento --> procurar_antes_de_perguntar
-  conciliar_recebimento --> rotular_item
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
@@ -595,12 +578,6 @@ flowchart LR
   definir_cartao --> definir_pessoa
   definir_cartao --> identificar_duplicata
   definir_cartao --> lancar_despesa_da_empresa
-  definir_cliente_da_loja --> definir_perfil_social
-  definir_cliente_da_loja --> definir_pessoa
-  definir_cliente_da_loja --> definir_tarefa
-  definir_cliente_da_loja --> identificar_duplicata
-  definir_cliente_da_loja --> procurar_antes_de_perguntar
-  definir_cliente_da_loja --> registrar_atendimento
   definir_codigo_fiscal --> identificar_duplicata
   definir_composicao_textil --> acompanhar_producao_de_produto_fisico
   definir_composicao_textil --> definir_aplicacao_textil
@@ -609,10 +586,6 @@ flowchart LR
   definir_composicao_textil --> definir_tecido
   definir_composicao_textil --> identificar_duplicata
   definir_composicao_textil --> procurar_antes_de_perguntar
-  definir_conta_bancaria --> definir_empresa
-  definir_conta_bancaria --> definir_pessoa
-  definir_conta_bancaria --> identificar_duplicata
-  definir_conta_bancaria --> lancar_despesa_da_empresa
   definir_contrato --> cadastrar_foto_de_moda
   definir_contrato --> criar_ponto_de_contato
   definir_contrato --> definir_empresa
@@ -671,7 +644,6 @@ flowchart LR
   definir_fonograma --> definir_obra_musical
   definir_fonte_de_dados --> descrever_habilidade_ou_schema
   definir_fonte_de_dados --> procurar_antes_de_perguntar
-  definir_formato_do_preco --> registrar_preco_de_produto_fisico
   definir_grafia --> definir_perfil_social
   definir_grafia --> definir_pessoa
   definir_grafia --> identificar_duplicata
@@ -720,16 +692,6 @@ flowchart LR
   definir_jornada_de_producao --> definir_agenda_de_popstar
   definir_jornada_de_producao --> organizar_ponto_de_contato
   definir_jornada_de_producao --> procurar_agenda
-  definir_lancamento_financeiro --> definir_ativo_imobilizado
-  definir_lancamento_financeiro --> definir_obrigacao_financeira
-  definir_lancamento_financeiro --> definir_planejamento_financeiro
-  definir_lancamento_financeiro --> escrever_valor_monetario
-  definir_lancamento_financeiro --> gerenciar_estoque
-  definir_lancamento_financeiro --> lancar_despesa_da_empresa
-  definir_lancamento_financeiro --> lancar_despesa_pessoal
-  definir_lancamento_financeiro --> lancar_venda
-  definir_lancamento_financeiro --> registrar_aporte_ou_retirada
-  definir_lancamento_financeiro --> revisar_financas
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
   definir_local_fisico --> definir_localidade_geografica
@@ -761,34 +723,8 @@ flowchart LR
   definir_negociacao --> usar_whatsapp_web
   definir_obra_musical --> definir_fonograma
   definir_obra_musical --> procurar_antes_de_perguntar
-  definir_obrigacao_financeira --> lancar_despesa_da_empresa
-  definir_obrigacao_financeira --> lancar_despesa_pessoal
-  definir_obrigacao_financeira --> organizar_emails
-  definir_obrigacao_financeira --> procurar_data_significativa
   definir_okr --> definir_medicao_de_metrica
   definir_okr --> definir_tarefa
-  definir_orcamento_de_fornecedor --> conversar_no_whatsapp
-  definir_orcamento_de_fornecedor --> definir_empresa
-  definir_orcamento_de_fornecedor --> definir_localidade_geografica
-  definir_orcamento_de_fornecedor --> definir_negociacao
-  definir_orcamento_de_fornecedor --> escrever_valor_monetario
-  definir_orcamento_de_fornecedor --> lancar_despesa_da_empresa
-  definir_orcamento_de_fornecedor --> procurar_email
-  definir_orcamento_de_fornecedor --> reconhecer_imagem
-  definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
-  definir_orcamento_de_fornecedor --> usar_whatsapp_web
-  definir_pagamento_da_inscricao --> comentar_em_post
-  definir_pagamento_da_inscricao --> criar_enquete
-  definir_pagamento_da_inscricao --> definir_agenda
-  definir_pagamento_da_inscricao --> definir_inscricao
-  definir_pagamento_da_inscricao --> definir_negociacao
-  definir_pagamento_da_inscricao --> definir_tarefa
-  definir_pagamento_da_inscricao --> enviar_email
-  definir_pagamento_da_inscricao --> escrever_valor_monetario
-  definir_pagamento_da_inscricao --> lancar_despesa_da_empresa
-  definir_pagamento_da_inscricao --> procurar_email
-  definir_pagamento_da_inscricao --> rascunhar_mensagem
-  definir_pagamento_da_inscricao --> usar_whatsapp_web
   definir_perfil_social --> analisar_perfil_social
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
@@ -806,23 +742,7 @@ flowchart LR
   definir_pessoa --> identificar_duplicata
   definir_pessoa --> mencionar_pessoa
   definir_pessoa --> usar_whatsapp_web
-  definir_planejamento_financeiro --> definir_lancamento_financeiro
-  definir_planejamento_financeiro --> gerenciar_estoque
-  definir_planejamento_financeiro --> revisar_financas
-  definir_politica --> definir_artigo_da_base_de_conhecimento
-  definir_politica --> definir_tarefa
-  definir_politica --> delegar_aviso_de_plataforma
-  definir_politica --> formalizar_decisao
   definir_post_mortem --> definir_tarefa
-  definir_prestacao_de_contas --> definir_conta_bancaria
-  definir_prestacao_de_contas --> definir_grafia
-  definir_prestacao_de_contas --> definir_negociacao
-  definir_prestacao_de_contas --> enviar_email
-  definir_prestacao_de_contas --> fazer_fechamento
-  definir_prestacao_de_contas --> lancar_despesa_da_empresa
-  definir_prestacao_de_contas --> procurar_email
-  definir_prestacao_de_contas --> redigir_com_tom_de_voz
-  definir_prestacao_de_contas --> usar_whatsapp_web
   definir_recurso_de_aprendizado --> definir_agenda
   definir_recurso_de_aprendizado --> escrever_data
   definir_recurso_de_aprendizado --> procurar_agenda
@@ -976,14 +896,6 @@ flowchart LR
   fatiar_pull_request --> criar_pull_request
   fatiar_pull_request --> fechar_pull_request
   fatiar_pull_request --> mesclar_pull_request
-  fazer_fechamento --> consultar_responsavel_pela_oportunidade
-  fazer_fechamento --> criar_ponto_de_contato
-  fazer_fechamento --> definir_conta_bancaria
-  fazer_fechamento --> definir_obrigacao_financeira
-  fazer_fechamento --> lancar_despesa_da_empresa
-  fazer_fechamento --> lancar_venda
-  fazer_fechamento --> organizar_ponto_de_contato
-  fazer_fechamento --> revisar_financas
   fechar_pull_request --> atender_revisao_de_pull_request
   fechar_pull_request --> atualizar_branch_do_pull_request
   fechar_pull_request --> criar_pull_request
@@ -1009,10 +921,6 @@ flowchart LR
   garantir_ingresso --> procurar_agenda
   garantir_ingresso --> procurar_oportunidade
   garantir_ingresso --> redigir_com_tom_de_voz
-  gerenciar_estoque --> definir_ativo_imobilizado
-  gerenciar_estoque --> definir_lancamento_financeiro
-  gerenciar_estoque --> identificar_duplicata
-  gerenciar_estoque --> mesclar_registro
   gerenciar_pedidos_de_delivery --> definir_viagem
   gerenciar_pedidos_de_delivery --> identificar_duplicata
   gerenciar_pedidos_de_delivery --> lancar_despesa_da_empresa
@@ -1027,9 +935,6 @@ flowchart LR
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
   identificar_duplicata --> mesclar_registro
-  identificar_pagamento --> definir_empresa
-  identificar_pagamento --> identificar_duplicata
-  identificar_pagamento --> lancar_despesa_da_empresa
   inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
   inscrever_na_oportunidade --> acompanhar_retornos_pendentes
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
@@ -1053,51 +958,12 @@ flowchart LR
   investigar_problema --> procurar_tarefa
   investigar_problema --> redigir_com_tom_de_voz
   investigar_problema --> usar_whatsapp_web
-  lancar_despesa_da_empresa --> anexar_arquivo_no_notion
-  lancar_despesa_da_empresa --> completar_despesa_de_compra
-  lancar_despesa_da_empresa --> conciliar_recebimento
-  lancar_despesa_da_empresa --> definir_ativo_imobilizado
-  lancar_despesa_da_empresa --> definir_cartao
-  lancar_despesa_da_empresa --> definir_empresa
-  lancar_despesa_da_empresa --> definir_grafia
-  lancar_despesa_da_empresa --> definir_lancamento_financeiro
-  lancar_despesa_da_empresa --> definir_prestacao_de_contas
-  lancar_despesa_da_empresa --> escrever_valor_monetario
-  lancar_despesa_da_empresa --> identificar_duplicata
-  lancar_despesa_da_empresa --> identificar_pagamento
-  lancar_despesa_da_empresa --> lancar_despesa_pessoal
-  lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
-  lancar_despesa_da_empresa --> procurar_email
-  lancar_despesa_da_empresa --> reconhecer_imagem
-  lancar_despesa_da_empresa --> registrar_aporte_ou_retirada
-  lancar_despesa_pessoal --> anexar_arquivo_no_notion
-  lancar_despesa_pessoal --> definir_obrigacao_financeira
-  lancar_despesa_pessoal --> escrever_valor_monetario
-  lancar_despesa_pessoal --> lancar_despesa_da_empresa
-  lancar_venda --> associar_venda_a_pessoa
-  lancar_venda --> conciliar_recebimento
-  lancar_venda --> definir_lancamento_financeiro
-  lancar_venda --> escrever_link
-  lancar_venda --> gerenciar_estoque
-  lancar_venda --> identificar_duplicata
-  lancar_venda --> lancar_despesa_da_empresa
-  lancar_venda --> procurar_antes_de_perguntar
-  lancar_venda --> procurar_venda
-  lancar_venda --> registrar_ciclo_do_ativo
-  lancar_venda --> registrar_preco_de_produto_fisico
-  lancar_venda --> sincronizar_estoque_dos_canais
   ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
   ler_anexo_da_conversa --> reconhecer_imagem
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
-  ler_pagamentos_da_plataforma --> anexar_arquivo_no_notion
-  ler_pagamentos_da_plataforma --> cotar_hospedagem
-  ler_pagamentos_da_plataforma --> definir_hospedagem
-  ler_pagamentos_da_plataforma --> definir_viagem
-  ler_pagamentos_da_plataforma --> identificar_pagamento
-  ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
@@ -1270,17 +1136,6 @@ flowchart LR
   procurar_resposta_pronta --> usar_whatsapp_web
   procurar_tarefa --> procurar_inscricao
   procurar_variacao_de_termo --> definir_vocabulario
-  procurar_venda --> definir_grafia
-  procurar_venda --> lancar_despesa_da_empresa
-  procurar_venda --> lancar_venda
-  procurar_venda --> procurar_antes_de_perguntar
-  projetar_caixa --> criar_oportunidade
-  projetar_caixa --> definir_agenda
-  projetar_caixa --> definir_planejamento_financeiro
-  projetar_caixa --> lancar_despesa_da_empresa
-  projetar_caixa --> organizar_ponto_de_contato
-  projetar_caixa --> procurar_antes_de_perguntar
-  projetar_caixa --> revisar_financas
   projetar_layout_de_feira --> analisar_regulamento_da_oportunidade
   projetar_layout_de_feira --> definir_ativo_imobilizado
   projetar_layout_de_feira --> escolher_ferramentas_de_imagem
@@ -1301,11 +1156,6 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
-  publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
-  publicar_produto_fisico_na_loja_virtual --> procurar_antes_de_perguntar
-  publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
-  publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
-  publicar_produto_fisico_na_loja_virtual --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_no_mercado_pago --> identificar_duplicata
   publicar_produto_fisico_no_mercado_pago --> lancar_venda
   publicar_produto_fisico_no_mercado_pago --> procurar_antes_de_perguntar
@@ -1375,13 +1225,6 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
   redigir_mensagem_para_uma_pessoa --> rascunhar_mensagem
   redigir_mensagem_para_uma_pessoa --> redigir_com_tom_de_voz
-  registrar_aporte_ou_retirada --> definir_ativo_imobilizado
-  registrar_aporte_ou_retirada --> definir_conta_bancaria
-  registrar_aporte_ou_retirada --> definir_lancamento_financeiro
-  registrar_aporte_ou_retirada --> definir_obrigacao_financeira
-  registrar_aporte_ou_retirada --> escrever_valor_monetario
-  registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
-  registrar_aporte_ou_retirada --> lancar_venda
   registrar_atendimento --> anexar_arquivo_no_notion
   registrar_atendimento --> consultar_vocabulario
   registrar_atendimento --> definir_cliente_da_loja
@@ -1415,9 +1258,6 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
   retomar_rascunho_pendente --> conversar_no_whatsapp
   retomar_rascunho_pendente --> rascunhar_mensagem
-  revisar_financas --> definir_lancamento_financeiro
-  revisar_financas --> definir_planejamento_financeiro
-  revisar_financas --> gerenciar_estoque
   revisar_habilidade --> criar_commit
   revisar_habilidade --> criar_habilidade
   revisar_habilidade --> criar_pull_request
@@ -1531,4 +1371,185 @@ flowchart LR
   verificar_origem_do_link --> acompanhar_veiculo
   verificar_origem_do_link --> organizar_emails
   verificar_origem_do_link --> procurar_email
+  definir_aviamento --> definir_cor
+  definir_aviamento --> definir_empresa
+  definir_aviamento --> definir_grafia
+  definir_aviamento --> definir_lancamento_financeiro
+  definir_aviamento --> definir_pessoa
+  definir_aviamento --> gerenciar_estoque
+  definir_aviamento --> identificar_duplicata
+  definir_aviamento --> lancar_despesa_da_empresa
+  definir_aviamento --> procurar_antes_de_perguntar
+  definir_cuidados_de_conservacao --> definir_aplicacao_textil
+  definir_cuidados_de_conservacao --> definir_composicao_textil
+  definir_cuidados_de_conservacao --> definir_tecido
+  definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
+  completar_despesa_de_compra --> anexar_arquivo_no_notion
+  completar_despesa_de_compra --> definir_cartao
+  completar_despesa_de_compra --> definir_empresa
+  completar_despesa_de_compra --> lancar_despesa_da_empresa
+  conciliar_recebimento --> definir_lancamento_financeiro
+  conciliar_recebimento --> lancar_despesa_da_empresa
+  conciliar_recebimento --> lancar_venda
+  conciliar_recebimento --> procurar_antes_de_perguntar
+  conciliar_recebimento --> rotular_item
+  definir_conta_bancaria --> definir_empresa
+  definir_conta_bancaria --> definir_pessoa
+  definir_conta_bancaria --> identificar_duplicata
+  definir_conta_bancaria --> lancar_despesa_da_empresa
+  definir_lancamento_financeiro --> definir_ativo_imobilizado
+  definir_lancamento_financeiro --> definir_obrigacao_financeira
+  definir_lancamento_financeiro --> definir_planejamento_financeiro
+  definir_lancamento_financeiro --> escrever_valor_monetario
+  definir_lancamento_financeiro --> gerenciar_estoque
+  definir_lancamento_financeiro --> lancar_despesa_da_empresa
+  definir_lancamento_financeiro --> lancar_despesa_pessoal
+  definir_lancamento_financeiro --> lancar_venda
+  definir_lancamento_financeiro --> registrar_aporte_ou_retirada
+  definir_lancamento_financeiro --> revisar_financas
+  definir_obrigacao_financeira --> lancar_despesa_da_empresa
+  definir_obrigacao_financeira --> lancar_despesa_pessoal
+  definir_obrigacao_financeira --> organizar_emails
+  definir_obrigacao_financeira --> procurar_data_significativa
+  definir_orcamento_de_fornecedor --> conversar_no_whatsapp
+  definir_orcamento_de_fornecedor --> definir_empresa
+  definir_orcamento_de_fornecedor --> definir_localidade_geografica
+  definir_orcamento_de_fornecedor --> definir_negociacao
+  definir_orcamento_de_fornecedor --> escrever_valor_monetario
+  definir_orcamento_de_fornecedor --> lancar_despesa_da_empresa
+  definir_orcamento_de_fornecedor --> procurar_email
+  definir_orcamento_de_fornecedor --> reconhecer_imagem
+  definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz
+  definir_orcamento_de_fornecedor --> usar_whatsapp_web
+  definir_pagamento_da_inscricao --> comentar_em_post
+  definir_pagamento_da_inscricao --> criar_enquete
+  definir_pagamento_da_inscricao --> definir_agenda
+  definir_pagamento_da_inscricao --> definir_inscricao
+  definir_pagamento_da_inscricao --> definir_negociacao
+  definir_pagamento_da_inscricao --> definir_tarefa
+  definir_pagamento_da_inscricao --> enviar_email
+  definir_pagamento_da_inscricao --> escrever_valor_monetario
+  definir_pagamento_da_inscricao --> lancar_despesa_da_empresa
+  definir_pagamento_da_inscricao --> procurar_email
+  definir_pagamento_da_inscricao --> rascunhar_mensagem
+  definir_pagamento_da_inscricao --> usar_whatsapp_web
+  definir_planejamento_financeiro --> definir_lancamento_financeiro
+  definir_planejamento_financeiro --> gerenciar_estoque
+  definir_planejamento_financeiro --> revisar_financas
+  definir_prestacao_de_contas --> definir_conta_bancaria
+  definir_prestacao_de_contas --> definir_grafia
+  definir_prestacao_de_contas --> definir_negociacao
+  definir_prestacao_de_contas --> enviar_email
+  definir_prestacao_de_contas --> fazer_fechamento
+  definir_prestacao_de_contas --> lancar_despesa_da_empresa
+  definir_prestacao_de_contas --> procurar_email
+  definir_prestacao_de_contas --> redigir_com_tom_de_voz
+  definir_prestacao_de_contas --> usar_whatsapp_web
+  fazer_fechamento --> consultar_responsavel_pela_oportunidade
+  fazer_fechamento --> criar_ponto_de_contato
+  fazer_fechamento --> definir_conta_bancaria
+  fazer_fechamento --> definir_obrigacao_financeira
+  fazer_fechamento --> lancar_despesa_da_empresa
+  fazer_fechamento --> lancar_venda
+  fazer_fechamento --> organizar_ponto_de_contato
+  fazer_fechamento --> revisar_financas
+  identificar_pagamento --> definir_empresa
+  identificar_pagamento --> identificar_duplicata
+  identificar_pagamento --> lancar_despesa_da_empresa
+  lancar_despesa_da_empresa --> anexar_arquivo_no_notion
+  lancar_despesa_da_empresa --> completar_despesa_de_compra
+  lancar_despesa_da_empresa --> conciliar_recebimento
+  lancar_despesa_da_empresa --> definir_ativo_imobilizado
+  lancar_despesa_da_empresa --> definir_cartao
+  lancar_despesa_da_empresa --> definir_empresa
+  lancar_despesa_da_empresa --> definir_grafia
+  lancar_despesa_da_empresa --> definir_lancamento_financeiro
+  lancar_despesa_da_empresa --> definir_prestacao_de_contas
+  lancar_despesa_da_empresa --> escrever_valor_monetario
+  lancar_despesa_da_empresa --> identificar_duplicata
+  lancar_despesa_da_empresa --> identificar_pagamento
+  lancar_despesa_da_empresa --> lancar_despesa_pessoal
+  lancar_despesa_da_empresa --> ler_pagamentos_da_plataforma
+  lancar_despesa_da_empresa --> procurar_email
+  lancar_despesa_da_empresa --> reconhecer_imagem
+  lancar_despesa_da_empresa --> registrar_aporte_ou_retirada
+  lancar_despesa_pessoal --> anexar_arquivo_no_notion
+  lancar_despesa_pessoal --> definir_obrigacao_financeira
+  lancar_despesa_pessoal --> escrever_valor_monetario
+  lancar_despesa_pessoal --> lancar_despesa_da_empresa
+  ler_pagamentos_da_plataforma --> anexar_arquivo_no_notion
+  ler_pagamentos_da_plataforma --> cotar_hospedagem
+  ler_pagamentos_da_plataforma --> definir_hospedagem
+  ler_pagamentos_da_plataforma --> definir_viagem
+  ler_pagamentos_da_plataforma --> identificar_pagamento
+  ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
+  projetar_caixa --> criar_oportunidade
+  projetar_caixa --> definir_agenda
+  projetar_caixa --> definir_planejamento_financeiro
+  projetar_caixa --> lancar_despesa_da_empresa
+  projetar_caixa --> organizar_ponto_de_contato
+  projetar_caixa --> procurar_antes_de_perguntar
+  projetar_caixa --> revisar_financas
+  registrar_aporte_ou_retirada --> definir_ativo_imobilizado
+  registrar_aporte_ou_retirada --> definir_conta_bancaria
+  registrar_aporte_ou_retirada --> definir_lancamento_financeiro
+  registrar_aporte_ou_retirada --> definir_obrigacao_financeira
+  registrar_aporte_ou_retirada --> escrever_valor_monetario
+  registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
+  registrar_aporte_ou_retirada --> lancar_venda
+  revisar_financas --> definir_lancamento_financeiro
+  revisar_financas --> definir_planejamento_financeiro
+  revisar_financas --> gerenciar_estoque
+  associar_venda_a_pessoa --> definir_cliente_da_loja
+  associar_venda_a_pessoa --> definir_janela_de_contato
+  associar_venda_a_pessoa --> definir_pessoa
+  associar_venda_a_pessoa --> identificar_duplicata
+  associar_venda_a_pessoa --> lancar_venda
+  associar_venda_a_pessoa --> procurar_antes_de_perguntar
+  associar_venda_a_pessoa --> procurar_resposta_pronta
+  associar_venda_a_pessoa --> rascunhar_mensagem
+  associar_venda_a_pessoa --> rotular_item
+  auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
+  auditar_publicacao_do_produto --> definir_grafia
+  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> publicar_produto_fisico_na_loja_virtual
+  auditar_publicacao_do_produto --> publicar_produto_fisico_no_mercado_pago
+  auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
+  auditar_publicacao_do_produto --> sincronizar_estoque_dos_canais
+  definir_cliente_da_loja --> definir_perfil_social
+  definir_cliente_da_loja --> definir_pessoa
+  definir_cliente_da_loja --> definir_tarefa
+  definir_cliente_da_loja --> identificar_duplicata
+  definir_cliente_da_loja --> procurar_antes_de_perguntar
+  definir_cliente_da_loja --> registrar_atendimento
+  definir_formato_do_preco --> registrar_preco_de_produto_fisico
+  definir_politica --> definir_artigo_da_base_de_conhecimento
+  definir_politica --> definir_tarefa
+  definir_politica --> delegar_aviso_de_plataforma
+  definir_politica --> formalizar_decisao
+  gerenciar_estoque --> definir_ativo_imobilizado
+  gerenciar_estoque --> definir_lancamento_financeiro
+  gerenciar_estoque --> identificar_duplicata
+  gerenciar_estoque --> mesclar_registro
+  lancar_venda --> associar_venda_a_pessoa
+  lancar_venda --> conciliar_recebimento
+  lancar_venda --> definir_lancamento_financeiro
+  lancar_venda --> escrever_link
+  lancar_venda --> gerenciar_estoque
+  lancar_venda --> identificar_duplicata
+  lancar_venda --> lancar_despesa_da_empresa
+  lancar_venda --> procurar_antes_de_perguntar
+  lancar_venda --> procurar_venda
+  lancar_venda --> registrar_ciclo_do_ativo
+  lancar_venda --> registrar_preco_de_produto_fisico
+  lancar_venda --> sincronizar_estoque_dos_canais
+  procurar_venda --> definir_grafia
+  procurar_venda --> lancar_despesa_da_empresa
+  procurar_venda --> lancar_venda
+  procurar_venda --> procurar_antes_de_perguntar
+  publicar_produto_fisico_na_loja_virtual --> identificar_duplicata
+  publicar_produto_fisico_na_loja_virtual --> procurar_antes_de_perguntar
+  publicar_produto_fisico_na_loja_virtual --> redigir_com_tom_de_voz
+  publicar_produto_fisico_na_loja_virtual --> registrar_preco_de_produto_fisico
+  publicar_produto_fisico_na_loja_virtual --> sincronizar_estoque_dos_canais
 ```

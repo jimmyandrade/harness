@@ -272,7 +272,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Reconcile what the payment provider released with the sales, reading each sale's detail at the source, and keep entries that are not sales, such as a card cash withdrawal, out of the sales
 - **Properties**:
-  - Lives at `.agents/skills/conciliar-recebimento/SKILL.md`
+  - Lives at `plugins/finance/skills/conciliar-recebimento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads the sales database, the bank accounts database, and the source of the received amount from the project instructions, and calls the database lookup skill for a database
   - Opens the detail of every sale in the period and reads the gross amount, fee, net amount, release date and time, and transaction id
   - Records the net release as the amount received, never the gross, and asks when the detail is missing
@@ -449,7 +449,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Find, create, or update the customer of a person in the store, physical or virtual, and link it to the person's record
 - **Properties**:
-  - Lives at `.agents/skills/definir-cliente-da-loja/SKILL.md`
+  - Lives at `plugins/retail/skills/definir-cliente-da-loja/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Gives the audience type the project names to a person who showed interest and has not bought, and registers the WhatsApp as a social profile
   - Treats the link of a store customer as a request to register the person, through definir-pessoa, when the list has no page for them
   - Searches the list of people restricted to it, by name and phone, instead of the whole workspace
@@ -878,7 +878,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Register, review, or update a bank or payment account, personal or business, and record what happened to it
 - **Properties**:
-  - Lives at `.agents/skills/definir-conta-bancaria/SKILL.md`
+  - Lives at `plugins/finance/skills/definir-conta-bancaria/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Leaves the existence-only check to identificar-duplicata, expenses to lancar-despesa-da-empresa, a received sale to the skill the project names, a missing company to definir-empresa, and a missing person to definir-pessoa
   - Treats a page whose title starts with a template title from the project instructions as a template and creates a new page instead of filling it
   - Links a business account to the holding company and a personal account to the holding person, and keeps both accounts of the same person apart
@@ -999,7 +999,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Decide whether a sale price is round or broken, its ending, and the rounding of the cash and installment prices
 - **Properties**:
-  - Lives at `.agents/skills/definir-formato-do-preco/SKILL.md`
+  - Lives at `plugins/retail/skills/definir-formato-do-preco/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Keeps the round price as the default and accepts a broken one only with a stated function, such as conversion, entry product, campaign, clearance, or a price barrier
   - Rounds a price that comes from a fee or an installment term up to the nearest round price and shows that the net value is not below the base price
   - Gives the cash price the ending the project sets and says that it is a conversion price
@@ -1253,7 +1253,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Interpret a simple sale, expense or financial money movement and route what is not that entry. Handles revenues, sales, expenses and payments. Do not confuse with musical or product launches.
 - **Properties**:
-  - Lives at `.agents/skills/definir-lancamento-financeiro/SKILL.md`
+  - Lives at `plugins/finance/skills/definir-lancamento-financeiro/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads `Moeda`, `Moedas estrangeiras`, `Habilidade de venda`, and `Habilidade de projeção de caixa` from the project instructions
   - Records an expense in a foreign currency with the original amount, the exchange rate, and the amount in `Moeda`, and asks when the rate is missing
   - Asks before recording when company or personal, sale or expense, or the payment form is missing
@@ -1370,7 +1370,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Register or review a contract or debt that generates charges, such as a plan, a consortium, a card, or a loan
 - **Properties**:
-  - Lives at `.agents/skills/definir-obrigacao-financeira/SKILL.md`  - Keeps the obligation apart from each bill or payment, which goes to lancar-despesa-pessoal or lancar-despesa-da-empresa
+  - Lives at `plugins/finance/skills/definir-obrigacao-financeira/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0  - Keeps the obligation apart from each bill or payment, which goes to lancar-despesa-pessoal or lancar-despesa-da-empresa
   - Sets the context from the original purpose and the status from evidence, with a review date or a review condition for a postponed debt
   - Treats a collection agency, a negotiation offer, or a "CPF notified" subject as unconfirmed, and points to the creditor's official channel
   - Always states the due date with the amount, or says the amount is missing and where to find it
@@ -1445,7 +1445,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Build or revise one month of financial planning
 - **Properties**:
-  - Lives at `.agents/skills/definir-planejamento-financeiro/SKILL.md`
+  - Lives at `plugins/finance/skills/definir-planejamento-financeiro/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads `Moeda` and `Habilidade de projeção de caixa` from the project instructions
   - Plans sales, expenses, a profit goal, cash, and practical actions for the month
   - Asks for a forecast or a goal the person did not state, and does not invent them
@@ -1898,7 +1898,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Close the finances of one touchpoint, such as an event, a show or a pop-up, or of an interval, in Notion or in a spreadsheet
 - **Properties**:
-  - Lives at `.agents/skills/fazer-fechamento/SKILL.md`
+  - Lives at `plugins/finance/skills/fazer-fechamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads `Onde fica o fechamento`, `Nome do ponto de contato`, `Apelidos de intervalo`, `Início da semana`, `Regras de divisão`, `Fontes` and `Moeda` from the project instructions
   - Asks what to close when the request names neither a touchpoint nor an interval, and asks whether the closing lives in Notion or the spreadsheet when `Onde fica o fechamento` is empty
   - Edits the existing spreadsheet and never creates a new file, and stops when the connector cannot edit it
@@ -1934,7 +1934,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Update the balance of an exhaustible item and leave payment outside
 - **Properties**:
-  - Lives at `.agents/skills/gerenciar-estoque/SKILL.md`
+  - Lives at `plugins/retail/skills/gerenciar-estoque/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Reads the stock list and its property names from the data mapping of the project, when the person does not name another list
   - Updates the current balance for an entry or an exit and leaves an unknown balance empty
   - Accepts only metro, unidade, pacote, rolo, and kit as the balance unit
@@ -1991,7 +1991,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Identify who received an expense already paid and from which account the money left, and link both to the same expense
 - **Properties**:
-  - Lives at `.agents/skills/identificar-pagamento/SKILL.md`
+  - Lives at `plugins/finance/skills/identificar-pagamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Resolves the recipient company by the name and the tax number on the evidence, and never takes the payment institution or a deduced legal name for it
   - Uses identificar-duplicata before creating, and definir-empresa only with proven data
   - Compares each identifier on the receipt with the registered recipient and shows both values side by side before going on when one differs, even by a letter
@@ -2020,7 +2020,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Record a payment and trace the financial entry that originated a durable asset
 - **Properties**:
-  - Lives at `.agents/skills/lancar-despesa-da-empresa/SKILL.md`
+  - Lives at `plugins/finance/skills/lancar-despesa-da-empresa/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads the expense list and its property names from the data mapping of the project, when the person does not name another list
   - Checks each mapped property name against the source schema, uses the equivalent property the schema shows when a mapped name is missing, such as a renamed title, reports the divergence so the mapping gets fixed, and asks before writing when no safe equivalent exists
   - Records a payment in a currency of `Moedas estrangeiras` with the original amount, the exchange rate, its date and source, and the amount in `Moeda`, and asks when the rate is missing
@@ -2048,7 +2048,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Find or record a personal expense, such as a purchase, a bill, an installment, or a payment slip
 - **Properties**:
-  - Lives at `.agents/skills/lancar-despesa-pessoal/SKILL.md`  - Never records a personal expense in the company list, even for a partner
+  - Lives at `plugins/finance/skills/lancar-despesa-pessoal/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0  - Never records a personal expense in the company list, even for a partner
   - Links a bill to the obligation that generated it, with the installment as number/total
   - Leaves the payment date empty until there is a receipt, and keeps original and paid amounts apart
   - Records who paid when someone other than the debtor pays
@@ -2060,7 +2060,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Register, complete, correct, or reconcile a sale of one or more products, linking the customer and units that already exist and leaving an audit trail
 - **Properties**:
-  - Lives at `.agents/skills/lancar-venda/SKILL.md`
+  - Lives at `plugins/retail/skills/lancar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Reads the sales database, the optional units database, and the invoice rule from the project instructions, and asks once when a value other than a database is empty, and calls the database lookup skill for a database
   - Follows procurar-venda before creating, by order number, order link, and transaction id, or by the real date, the customer, and the units when none of the three exists, and links a late store order to the original sale
   - Never creates the person, product, unit, or variant, and never writes the sold pieces or the stock balance
@@ -2442,7 +2442,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Answer whether a sale was already registered and which sales happened on a day, of a product, or for a person, reading only
 - **Properties**:
-  - Lives at `.agents/skills/procurar-venda/SKILL.md`
+  - Lives at `plugins/retail/skills/procurar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Reads the sales database from the project instructions, falling back to the entry of lancar-venda, and calls the database lookup skill when it is empty
   - Searches by date or period, product or variant, customer, touchpoint, order number, order link, transaction id, and amount, with every criterion the person gave
   - Finds the page of the person, product, unit, or touchpoint first and searches the sales linked to it, with every spelling of a name through definir-grafia
@@ -2493,7 +2493,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Project the cash of the next fairs and other opportunities, from each participation's reserve to the period total compared with the recommended safe cash
 - **Properties**:
-  - Lives at `.agents/skills/projetar-caixa/SKILL.md`
+  - Lives at `plugins/finance/skills/projetar-caixa/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads the opportunity, location, and contact point sources and every figure (recommended safe cash, contingency, minimum cost for a smaller point, default horizon) from the project instructions, and asks once when one is empty
   - Uses the registration fee of the specific fair, falls back to the location floor as a provisional fee and says so, and never assumes zero
   - Computes the projected safe cash as the larger of the costs already booked and the safe fee plus the complementary cost, times one plus the contingency, and takes the larger of that and the group floor as the reserve
@@ -2572,7 +2572,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Record the money a person tied to the company puts into it or takes out of it, such as a contribution, a loan, a repayment, or a withdrawal, after the opinion of the accounting agent
 - **Properties**:
-  - Lives at `.agents/skills/registrar-aporte-ou-retirada/SKILL.md`
+  - Lives at `plugins/finance/skills/registrar-aporte-ou-retirada/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads the movements list from the data source the person gives or from the project instructions, and stops when it is not in the connected workspace
   - Checks that the destination account belongs to the company by the tax number of the Pix key on the receipt
   - Calls the accounting agent with the facts and shows its opinion before saving, and keeps the nature as to be confirmed until the person decides
@@ -2638,7 +2638,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Read cash, profit, the income statement, cash flow, diagnosis, audit, or selling price
 - **Properties**:
-  - Lives at `.agents/skills/revisar-financas/SKILL.md`
+  - Lives at `plugins/finance/skills/revisar-financas/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
   - Reads `Moeda` and `Habilidade de projeção de caixa` from the project instructions, and leaves the cash projection to the skill it names, when there is one
   - Reads what is already recorded and does not create an entry
   - Presents financial figures in `Moeda`, tables first, then a short summary, alerts, and practical guidance
