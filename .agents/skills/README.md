@@ -48,7 +48,6 @@ flowchart LR
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    conversar_no_whatsapp["conversar-no-whatsapp"]
     convidar_para_evento["convidar-para-evento"]
     corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
     cotar_hospedagem["cotar-hospedagem"]
@@ -149,6 +148,7 @@ flowchart LR
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     investigar_problema["investigar-problema"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
@@ -259,13 +259,13 @@ flowchart LR
   acompanhar_producao_de_produto_fisico --> identificar_duplicata
   acompanhar_producao_de_produto_fisico --> procurar_antes_de_perguntar
   acompanhar_resposta_no_whatsapp --> acompanhar_retornos_pendentes
-  acompanhar_resposta_no_whatsapp --> conversar_no_whatsapp
   acompanhar_resposta_no_whatsapp --> definir_negociacao
   acompanhar_resposta_no_whatsapp --> definir_pessoa
   acompanhar_resposta_no_whatsapp --> definir_rotina
   acompanhar_resposta_no_whatsapp --> enviar_mensagem_no_whatsapp
   acompanhar_resposta_no_whatsapp --> escrever_data
   acompanhar_resposta_no_whatsapp --> identificar_duplicata
+  acompanhar_resposta_no_whatsapp --> ler_conversa_no_whatsapp
   acompanhar_resposta_no_whatsapp --> rotular_item
   acompanhar_resposta_no_whatsapp --> usar_whatsapp_web
   acompanhar_retornos_pendentes --> acompanhar_resposta_no_whatsapp
@@ -306,8 +306,8 @@ flowchart LR
   anexar_arquivo_no_notion --> anexar_arquivo
   anexar_arquivo_no_notion --> procurar_antes_de_perguntar
   anexar_arquivo_no_whatsapp --> anexar_arquivo
-  anexar_arquivo_no_whatsapp --> conversar_no_whatsapp
   anexar_arquivo_no_whatsapp --> enviar_mensagem_no_whatsapp
+  anexar_arquivo_no_whatsapp --> ler_conversa_no_whatsapp
   anexar_arquivo_no_whatsapp --> realizar_compra
   anexar_arquivo_no_whatsapp --> redigir_com_tom_de_voz
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
@@ -374,9 +374,9 @@ flowchart LR
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
-  configurar_agente_de_ia_no_whatsapp --> conversar_no_whatsapp
   configurar_agente_de_ia_no_whatsapp --> definir_artigo_da_base_de_conhecimento
   configurar_agente_de_ia_no_whatsapp --> formalizar_decisao
+  configurar_agente_de_ia_no_whatsapp --> ler_conversa_no_whatsapp
   configurar_agente_de_ia_no_whatsapp --> triar_conversas
   configurar_agente_de_ia_no_whatsapp --> usar_whatsapp_web
   configurar_harness_de_negocio --> criar_pull_request
@@ -400,44 +400,14 @@ flowchart LR
   consultar_vocabulario --> procurar_variacao_de_termo
   consultar_vocabulario --> redigir_com_tom_de_voz
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
-  conversar_no_whatsapp --> acompanhar_resposta_no_whatsapp
-  conversar_no_whatsapp --> anexar_arquivo_no_whatsapp
-  conversar_no_whatsapp --> comunicar_novidade_do_produto
-  conversar_no_whatsapp --> convidar_para_evento
-  conversar_no_whatsapp --> definir_agenda
-  conversar_no_whatsapp --> definir_cronograma
-  conversar_no_whatsapp --> definir_negociacao
-  conversar_no_whatsapp --> definir_pessoa
-  conversar_no_whatsapp --> definir_rotina
-  conversar_no_whatsapp --> definir_tarefa
-  conversar_no_whatsapp --> definir_tecido
-  conversar_no_whatsapp --> definir_viagem
-  conversar_no_whatsapp --> definir_vocabulario
-  conversar_no_whatsapp --> diagnosticar_funil
-  conversar_no_whatsapp --> dividir_mensagem
-  conversar_no_whatsapp --> enviar_email
-  conversar_no_whatsapp --> enviar_mensagem_no_whatsapp
-  conversar_no_whatsapp --> escrever_data
-  conversar_no_whatsapp --> escrever_link
-  conversar_no_whatsapp --> ler_anexo_da_conversa
-  conversar_no_whatsapp --> manter_contato_no_whatsapp
-  conversar_no_whatsapp --> procurar_agenda
-  conversar_no_whatsapp --> procurar_tarefa
-  conversar_no_whatsapp --> prospectar_oportunidades
-  conversar_no_whatsapp --> reconhecer_imagem
-  conversar_no_whatsapp --> redigir_com_tom_de_voz
-  conversar_no_whatsapp --> rotular_item
-  conversar_no_whatsapp --> transcrever_audio_e_video
-  conversar_no_whatsapp --> triar_conversas
-  conversar_no_whatsapp --> usar_whatsapp_web
   convidar_para_evento --> acompanhar_resposta_no_whatsapp
   convidar_para_evento --> anexar_arquivo_no_whatsapp
-  convidar_para_evento --> conversar_no_whatsapp
   convidar_para_evento --> definir_agenda
   convidar_para_evento --> definir_convidado
   convidar_para_evento --> definir_janela_de_contato
   convidar_para_evento --> definir_pessoa
   convidar_para_evento --> enviar_mensagem_no_whatsapp
+  convidar_para_evento --> ler_conversa_no_whatsapp
   convidar_para_evento --> redigir_com_tom_de_voz
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
@@ -475,7 +445,6 @@ flowchart LR
   criar_habilidade --> medir_habilidade
   criar_habilidade --> testar_habilidade
   criar_oportunidade --> anexar_arquivo_no_notion
-  criar_oportunidade --> conversar_no_whatsapp
   criar_oportunidade --> definir_cronograma
   criar_oportunidade --> definir_empresa
   criar_oportunidade --> definir_grupo_de_oportunidades
@@ -483,8 +452,10 @@ flowchart LR
   criar_oportunidade --> definir_local_fisico
   criar_oportunidade --> definir_localidade_geografica
   criar_oportunidade --> enviar_email
+  criar_oportunidade --> enviar_mensagem_no_whatsapp
   criar_oportunidade --> escrever_data
   criar_oportunidade --> inscrever_na_oportunidade
+  criar_oportunidade --> ler_conversa_no_whatsapp
   criar_oportunidade --> organizar_emails
   criar_oportunidade --> procurar_inscricao
   criar_oportunidade --> procurar_oportunidade
@@ -607,13 +578,14 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_antes_de_perguntar
-  definir_feedback_de_cliente --> conversar_no_whatsapp
   definir_feedback_de_cliente --> definir_composicao_textil
   definir_feedback_de_cliente --> definir_perfil_social
   definir_feedback_de_cliente --> definir_pessoa
   definir_feedback_de_cliente --> definir_tarefa
   definir_feedback_de_cliente --> definir_tecido
+  definir_feedback_de_cliente --> enviar_mensagem_no_whatsapp
   definir_feedback_de_cliente --> identificar_duplicata
+  definir_feedback_de_cliente --> ler_conversa_no_whatsapp
   definir_feedback_de_cliente --> procurar_antes_de_perguntar
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
@@ -640,10 +612,10 @@ flowchart LR
   definir_hospedagem --> acompanhar_retornos_pendentes
   definir_hospedagem --> acompanhar_veiculo
   definir_hospedagem --> anexar_arquivo
-  definir_hospedagem --> conversar_no_whatsapp
   definir_hospedagem --> cotar_hospedagem
   definir_hospedagem --> definir_pessoa
   definir_hospedagem --> definir_viagem
+  definir_hospedagem --> ler_conversa_no_whatsapp
   definir_hospedagem --> procurar_email
   definir_hospedagem --> realizar_compra
   definir_hospedagem --> redigir_com_tom_de_voz
@@ -710,13 +682,14 @@ flowchart LR
   definir_perfil_social --> identificar_duplicata
   definir_perfil_social --> mesclar_registro
   definir_perfil_social --> procurar_cnpj
-  definir_pessoa --> conversar_no_whatsapp
   definir_pessoa --> definir_empresa
   definir_pessoa --> definir_grafia
   definir_pessoa --> definir_janela_de_contato
   definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
+  definir_pessoa --> enviar_mensagem_no_whatsapp
   definir_pessoa --> identificar_duplicata
+  definir_pessoa --> ler_conversa_no_whatsapp
   definir_pessoa --> mencionar_pessoa
   definir_pessoa --> usar_whatsapp_web
   definir_post_mortem --> definir_tarefa
@@ -749,7 +722,7 @@ flowchart LR
   definir_reserva --> sincronizar_cronograma
   definir_rotina --> acompanhar_fila_de_revisao
   definir_rotina --> acompanhar_resposta_no_whatsapp
-  definir_rotina --> conversar_no_whatsapp
+  definir_rotina --> ler_conversa_no_whatsapp
   definir_rotina --> usar_whatsapp_web
   definir_tarefa --> auditar_tarefas
   definir_tarefa --> definir_grafia
@@ -758,11 +731,11 @@ flowchart LR
   definir_tarefa --> procurar_tarefa
   definir_tecido --> acompanhar_producao_de_produto_fisico
   definir_tecido --> anexar_arquivo_no_notion
-  definir_tecido --> conversar_no_whatsapp
   definir_tecido --> definir_composicao_textil
   definir_tecido --> definir_estampa
   definir_tecido --> definir_tarefa
   definir_tecido --> identificar_duplicata
+  definir_tecido --> ler_conversa_no_whatsapp
   definir_tecido --> procurar_antes_de_perguntar
   definir_tipo_do_evento --> criar_oportunidade
   definir_tipo_do_evento --> definir_agenda
@@ -812,10 +785,11 @@ flowchart LR
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
   enviar_comprovante_de_pagamento --> rotular_item
   enviar_email --> acompanhar_retornos_pendentes
-  enviar_email --> conversar_no_whatsapp
   enviar_email --> definir_janela_de_contato
   enviar_email --> definir_pessoa
   enviar_email --> definir_vocabulario
+  enviar_email --> enviar_mensagem_no_whatsapp
+  enviar_email --> ler_conversa_no_whatsapp
   enviar_email --> organizar_emails
   enviar_email --> procurar_email
   enviar_email --> redigir_com_tom_de_voz
@@ -832,7 +806,6 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> acompanhar_resposta_no_whatsapp
   enviar_mensagem_no_whatsapp --> anexar_arquivo_no_whatsapp
   enviar_mensagem_no_whatsapp --> conferir_mensagem_contra_a_conversa
-  enviar_mensagem_no_whatsapp --> conversar_no_whatsapp
   enviar_mensagem_no_whatsapp --> corrigir_mensagem_enviada
   enviar_mensagem_no_whatsapp --> definir_janela_de_contato
   enviar_mensagem_no_whatsapp --> definir_negociacao
@@ -841,6 +814,7 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> dividir_mensagem
   enviar_mensagem_no_whatsapp --> enviar_comprovante_de_pagamento
   enviar_mensagem_no_whatsapp --> escrever_link
+  enviar_mensagem_no_whatsapp --> ler_conversa_no_whatsapp
   enviar_mensagem_no_whatsapp --> mencionar_pessoa
   enviar_mensagem_no_whatsapp --> procurar_agenda
   enviar_mensagem_no_whatsapp --> rascunhar_pedido_de_suporte
@@ -867,9 +841,9 @@ flowchart LR
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
   escrever_legenda_do_post --> redigir_com_tom_de_voz
-  escrever_link --> conversar_no_whatsapp
   escrever_link --> criar_pull_request
   escrever_link --> enviar_mensagem_no_slack
+  escrever_link --> ler_conversa_no_whatsapp
   escrever_link --> publicar_resposta_de_revisao
   escrever_link --> publicar_revisao_de_codigo
   escrever_teste --> criar_commit
@@ -898,10 +872,10 @@ flowchart LR
   fechar_pull_request --> mesclar_pull_request
   fechar_pull_request --> sincronizar_status_da_tarefa
   formalizar_decisao --> anexar_arquivo_no_whatsapp
-  formalizar_decisao --> conversar_no_whatsapp
   formalizar_decisao --> criar_pull_request
   formalizar_decisao --> definir_registro_de_reuniao
   formalizar_decisao --> enviar_mensagem_no_slack
+  formalizar_decisao --> ler_conversa_no_whatsapp
   formalizar_decisao --> preparar_tarefa_do_pull_request
   formatar_texto_no_navegador --> enviar_mensagem_no_slack
   formatar_texto_no_navegador --> escrever_link
@@ -941,22 +915,53 @@ flowchart LR
   inscrever_na_oportunidade --> procurar_oportunidade
   inscrever_na_oportunidade --> redigir_com_tom_de_voz
   investigar_problema --> acompanhar_retornos_pendentes
-  investigar_problema --> conversar_no_whatsapp
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
   investigar_problema --> definir_post_mortem
   investigar_problema --> definir_tarefa
   investigar_problema --> enviar_email
+  investigar_problema --> enviar_mensagem_no_whatsapp
+  investigar_problema --> ler_conversa_no_whatsapp
   investigar_problema --> levantar_fatos_na_fonte
   investigar_problema --> procurar_tarefa
   investigar_problema --> redigir_com_tom_de_voz
   investigar_problema --> usar_whatsapp_web
-  ler_anexo_da_conversa --> conversar_no_whatsapp
   ler_anexo_da_conversa --> definir_tecido
+  ler_anexo_da_conversa --> ler_conversa_no_whatsapp
   ler_anexo_da_conversa --> reconhecer_imagem
   ler_anexo_da_conversa --> transcrever_audio_e_video
   ler_anexo_da_conversa --> triar_conversas
   ler_anexo_da_conversa --> usar_whatsapp_web
+  ler_conversa_no_whatsapp --> acompanhar_resposta_no_whatsapp
+  ler_conversa_no_whatsapp --> anexar_arquivo_no_whatsapp
+  ler_conversa_no_whatsapp --> comunicar_novidade_do_produto
+  ler_conversa_no_whatsapp --> convidar_para_evento
+  ler_conversa_no_whatsapp --> definir_agenda
+  ler_conversa_no_whatsapp --> definir_cronograma
+  ler_conversa_no_whatsapp --> definir_negociacao
+  ler_conversa_no_whatsapp --> definir_pessoa
+  ler_conversa_no_whatsapp --> definir_rotina
+  ler_conversa_no_whatsapp --> definir_tarefa
+  ler_conversa_no_whatsapp --> definir_tecido
+  ler_conversa_no_whatsapp --> definir_viagem
+  ler_conversa_no_whatsapp --> definir_vocabulario
+  ler_conversa_no_whatsapp --> diagnosticar_funil
+  ler_conversa_no_whatsapp --> dividir_mensagem
+  ler_conversa_no_whatsapp --> enviar_email
+  ler_conversa_no_whatsapp --> enviar_mensagem_no_whatsapp
+  ler_conversa_no_whatsapp --> escrever_data
+  ler_conversa_no_whatsapp --> escrever_link
+  ler_conversa_no_whatsapp --> ler_anexo_da_conversa
+  ler_conversa_no_whatsapp --> manter_contato_no_whatsapp
+  ler_conversa_no_whatsapp --> procurar_agenda
+  ler_conversa_no_whatsapp --> procurar_tarefa
+  ler_conversa_no_whatsapp --> prospectar_oportunidades
+  ler_conversa_no_whatsapp --> reconhecer_imagem
+  ler_conversa_no_whatsapp --> redigir_com_tom_de_voz
+  ler_conversa_no_whatsapp --> rotular_item
+  ler_conversa_no_whatsapp --> transcrever_audio_e_video
+  ler_conversa_no_whatsapp --> triar_conversas
+  ler_conversa_no_whatsapp --> usar_whatsapp_web
   levantar_ambiente_do_repositorio --> criar_commit
   levantar_ambiente_do_repositorio --> criar_pull_request
   levantar_ambiente_do_repositorio --> escrever_codigo
@@ -978,10 +983,11 @@ flowchart LR
   limpar_copias_de_trabalho --> criar_copia_de_trabalho
   limpar_copias_de_trabalho --> criar_pull_request
   limpar_copias_de_trabalho --> liberar_espaco_em_disco
-  manter_contato_no_whatsapp --> conversar_no_whatsapp
   manter_contato_no_whatsapp --> definir_empresa
   manter_contato_no_whatsapp --> definir_negociacao
   manter_contato_no_whatsapp --> definir_pessoa
+  manter_contato_no_whatsapp --> enviar_mensagem_no_whatsapp
+  manter_contato_no_whatsapp --> ler_conversa_no_whatsapp
   manter_contato_no_whatsapp --> perfilar_tom_de_voz
   manter_contato_no_whatsapp --> rotular_item
   manter_contato_no_whatsapp --> triar_conversas
@@ -1030,11 +1036,11 @@ flowchart LR
   organizar_ponto_de_contato --> sincronizar_cronograma
   organizar_ponto_de_contato --> triar_conversas
   pedir_cotacao_ao_fornecedor --> anexar_arquivo_no_whatsapp
-  pedir_cotacao_ao_fornecedor --> conversar_no_whatsapp
   pedir_cotacao_ao_fornecedor --> definir_empresa
   pedir_cotacao_ao_fornecedor --> definir_negociacao
   pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
   pedir_cotacao_ao_fornecedor --> definir_viagem
+  pedir_cotacao_ao_fornecedor --> ler_conversa_no_whatsapp
   pedir_cotacao_ao_fornecedor --> pesquisar_compra
   pedir_revisao_de_pr_no_slack --> criar_pull_request
   pedir_revisao_de_pr_no_slack --> enviar_mensagem_no_slack
@@ -1047,7 +1053,6 @@ flowchart LR
   perfilar_tom_de_voz --> enviar_mensagem_no_whatsapp
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
   perfilar_tom_de_voz --> rotular_item
-  pesquisar_compra --> conversar_no_whatsapp
   pesquisar_compra --> cotar_hospedagem
   pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
@@ -1055,6 +1060,7 @@ flowchart LR
   pesquisar_compra --> definir_requisito_de_compra
   pesquisar_compra --> definir_viagem
   pesquisar_compra --> identificar_duplicata
+  pesquisar_compra --> ler_conversa_no_whatsapp
   pesquisar_compra --> pedir_cotacao_ao_fornecedor
   pesquisar_compra --> realizar_compra
   planejar_calendario_de_conteudo --> criar_ideia_de_conteudo
@@ -1101,23 +1107,24 @@ flowchart LR
   procurar_fotos_do_produto --> escrever_link
   procurar_fotos_do_produto --> tratar_foto_de_moda
   procurar_inscricao --> acompanhar_edital
-  procurar_inscricao --> conversar_no_whatsapp
   procurar_inscricao --> definir_grafia
   procurar_inscricao --> definir_inscricao
+  procurar_inscricao --> ler_conversa_no_whatsapp
   procurar_inscricao --> procurar_email
-  procurar_oportunidade --> conversar_no_whatsapp
   procurar_oportunidade --> criar_oportunidade
   procurar_oportunidade --> definir_agenda
   procurar_oportunidade --> definir_grupo_de_oportunidades
   procurar_oportunidade --> definir_inscricao
   procurar_oportunidade --> escrever_data
   procurar_oportunidade --> identificar_duplicata
+  procurar_oportunidade --> ler_conversa_no_whatsapp
   procurar_oportunidade --> mesclar_registro
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
   procurar_pedido_de_revisao --> definir_pessoa
   procurar_pedido_de_revisao --> enviar_mensagem_no_slack
-  procurar_resposta_pronta --> conversar_no_whatsapp
+  procurar_resposta_pronta --> enviar_mensagem_no_whatsapp
   procurar_resposta_pronta --> identificar_duplicata
+  procurar_resposta_pronta --> ler_conversa_no_whatsapp
   procurar_resposta_pronta --> procurar_antes_de_perguntar
   procurar_resposta_pronta --> redigir_com_tom_de_voz
   procurar_resposta_pronta --> revisar_respostas_salvas
@@ -1171,10 +1178,10 @@ flowchart LR
   rascunhar_pedido_de_suporte --> redigir_com_tom_de_voz
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
   realizar_compra --> anexar_arquivo_no_whatsapp
-  realizar_compra --> conversar_no_whatsapp
   realizar_compra --> definir_ativo_imobilizado
   realizar_compra --> definir_negociacao
   realizar_compra --> definir_rotina
+  realizar_compra --> ler_conversa_no_whatsapp
   realizar_compra --> pesquisar_compra
   realizar_compra --> redigir_com_tom_de_voz
   reconhecer_imagem --> contornar_falha_de_ferramenta
@@ -1183,15 +1190,14 @@ flowchart LR
   reconhecer_imagem --> definir_inscricao
   reconhecer_imagem --> procurar_oportunidade
   redigir_com_tom_de_voz --> consultar_vocabulario
-  redigir_com_tom_de_voz --> conversar_no_whatsapp
   redigir_com_tom_de_voz --> definir_negociacao
   redigir_com_tom_de_voz --> definir_vocabulario
   redigir_com_tom_de_voz --> enviar_mensagem_no_whatsapp
+  redigir_com_tom_de_voz --> ler_conversa_no_whatsapp
   redigir_com_tom_de_voz --> perfilar_tom_de_voz
   redigir_com_tom_de_voz --> redigir_mensagem_para_uma_pessoa
   redigir_mensagem_para_uma_pessoa --> comparar_mensagem_enviada
   redigir_mensagem_para_uma_pessoa --> conferir_mensagem_contra_a_conversa
-  redigir_mensagem_para_uma_pessoa --> conversar_no_whatsapp
   redigir_mensagem_para_uma_pessoa --> definir_negociacao
   redigir_mensagem_para_uma_pessoa --> definir_pessoa
   redigir_mensagem_para_uma_pessoa --> definir_tarefa
@@ -1200,6 +1206,7 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> enviar_mensagem_no_whatsapp
   redigir_mensagem_para_uma_pessoa --> escrever_data
   redigir_mensagem_para_uma_pessoa --> escrever_link
+  redigir_mensagem_para_uma_pessoa --> ler_conversa_no_whatsapp
   redigir_mensagem_para_uma_pessoa --> mencionar_pessoa
   redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
   redigir_mensagem_para_uma_pessoa --> procurar_agenda
@@ -1230,27 +1237,27 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
-  retomar_rascunho_pendente --> conversar_no_whatsapp
   retomar_rascunho_pendente --> enviar_mensagem_no_whatsapp
+  retomar_rascunho_pendente --> ler_conversa_no_whatsapp
   revisar_habilidade --> criar_commit
   revisar_habilidade --> criar_habilidade
   revisar_habilidade --> criar_pull_request
   revisar_habilidade --> descrever_habilidade_ou_schema
   revisar_habilidade --> testar_habilidade
-  revisar_inscricoes --> conversar_no_whatsapp
   revisar_inscricoes --> criar_oportunidade
   revisar_inscricoes --> definir_grafia
   revisar_inscricoes --> definir_inscricao
+  revisar_inscricoes --> ler_conversa_no_whatsapp
   revisar_inscricoes --> procurar_email
   revisar_inscricoes --> procurar_inscricao
   revisar_inscricoes --> procurar_oportunidade
-  revisar_oportunidade --> conversar_no_whatsapp
   revisar_oportunidade --> criar_ideia_de_conteudo
   revisar_oportunidade --> criar_oportunidade
   revisar_oportunidade --> definir_empresa
   revisar_oportunidade --> definir_grupo_de_oportunidades
   revisar_oportunidade --> definir_inscricao
   revisar_oportunidade --> definir_tarefa
+  revisar_oportunidade --> ler_conversa_no_whatsapp
   revisar_oportunidade --> procurar_oportunidade
   revisar_respostas_salvas --> identificar_duplicata
   revisar_respostas_salvas --> procurar_antes_de_perguntar
@@ -1260,9 +1267,10 @@ flowchart LR
   revisar_uso_do_tempo --> definir_agenda
   revisar_uso_do_tempo --> definir_agenda_de_popstar
   revisar_uso_do_tempo --> procurar_agenda
-  rotular_item --> conversar_no_whatsapp
   rotular_item --> criar_pull_request
   rotular_item --> definir_filtro_de_email
+  rotular_item --> enviar_mensagem_no_whatsapp
+  rotular_item --> ler_conversa_no_whatsapp
   rotular_item --> levantar_contexto_do_pull_request
   rotular_item --> organizar_emails
   rotular_item --> triar_conversas
@@ -1289,8 +1297,8 @@ flowchart LR
   testar_ponta_a_ponta --> escrever_teste
   testar_ponta_a_ponta --> preparar_tarefa_do_pull_request
   testar_ponta_a_ponta --> registrar_resultados_da_validacao_na_tarefa
-  transcrever_audio_e_video --> conversar_no_whatsapp
   transcrever_audio_e_video --> definir_registro_de_reuniao
+  transcrever_audio_e_video --> ler_conversa_no_whatsapp
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
   transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
@@ -1298,16 +1306,17 @@ flowchart LR
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link
   tratar_foto_de_moda --> procurar_fotos_do_produto
-  triar_conversas --> conversar_no_whatsapp
   triar_conversas --> criar_oportunidade
   triar_conversas --> definir_grupo_de_oportunidades
   triar_conversas --> definir_pessoa
   triar_conversas --> definir_rotina
   triar_conversas --> definir_tarefa
   triar_conversas --> enviar_mensagem_no_slack
+  triar_conversas --> enviar_mensagem_no_whatsapp
   triar_conversas --> escrever_data
   triar_conversas --> identificar_duplicata
   triar_conversas --> ler_anexo_da_conversa
+  triar_conversas --> ler_conversa_no_whatsapp
   triar_conversas --> manter_contato_no_whatsapp
   triar_conversas --> organizar_emails
   triar_conversas --> organizar_ponto_de_contato
@@ -1321,11 +1330,11 @@ flowchart LR
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio
   usar_whatsapp_web --> acompanhar_resposta_no_whatsapp
   usar_whatsapp_web --> anexar_arquivo_no_whatsapp
-  usar_whatsapp_web --> conversar_no_whatsapp
   usar_whatsapp_web --> definir_negociacao
   usar_whatsapp_web --> definir_rotina
   usar_whatsapp_web --> dividir_mensagem
   usar_whatsapp_web --> escrever_data
+  usar_whatsapp_web --> ler_conversa_no_whatsapp
   usar_whatsapp_web --> manter_contato_no_whatsapp
   usar_whatsapp_web --> rotular_item
   usar_whatsapp_web --> transcrever_audio_e_video
@@ -1333,10 +1342,10 @@ flowchart LR
   validar_acessibilidade_da_interface --> levantar_ambiente_do_repositorio
   validar_acessibilidade_da_interface --> registrar_resultados_da_validacao_na_tarefa
   validar_layout_de_feira --> anexar_arquivo_no_notion
-  validar_layout_de_feira --> conversar_no_whatsapp
   validar_layout_de_feira --> definir_ativo_imobilizado
   validar_layout_de_feira --> definir_negociacao
   validar_layout_de_feira --> ler_anexo_da_conversa
+  validar_layout_de_feira --> ler_conversa_no_whatsapp
   validar_layout_de_feira --> organizar_ponto_de_contato
   validar_layout_de_feira --> procurar_oportunidade
   validar_layout_de_feira --> projetar_layout_de_feira

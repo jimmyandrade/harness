@@ -4,9 +4,9 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.7"
+  version: "0.9.8"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - cotar-hospedagem
     - definir-negociacao
     - definir-ativo-imobilizado
@@ -121,7 +121,7 @@ Siga `definir-empresa`, que busca antes por nome, variações e CNPJ e reaprovei
 Marketplace e loja grande entram como empresa quando o vendedor é a opção. O vendedor do anúncio é a empresa, não a plataforma.
 A empresa que a busca trouxe de fora do alcance confirmado no Passo 1 não é opção: não a cadastre nem a contate. Cite-a, no máximo, como fora do alcance, com a cidade, e deixe a pessoa decidir se o alcance cresce, como o Passo 1 manda.
 Abra o site da empresa e leia os links da página, como WhatsApp, telefone e redes, antes de dizer que não achou o contato. O trecho que a busca mostrou não basta.
-Antes de recomendar o contato com a empresa, veja se já houve conversa com ela, seguindo `conversar-no-whatsapp`. Diga o que o histórico já responde.
+Antes de recomendar o contato com a empresa, veja se já houve conversa com ela, seguindo `ler-conversa-no-whatsapp`. Diga o que o histórico já responde.
 Quando a compra é um serviço de terceiro e nenhuma empresa achada atende, não responda que não há opção. Siga para a próxima: a da lista de empresas, a que um contato indicou, a da web. Cadastre cada uma, veja se há conversa e, sem conversa, prepare o primeiro contato pelo WhatsApp, com o texto pronto e o sim da pessoa. Só pare quando uma empresa confirmar que atende ou a pessoa mandar parar.
 O primeiro contato com cada empresa, a mensagem de cotação e a leitura das respostas seguem `pedir-cotacao-ao-fornecedor`.
 A recusa de uma empresa se registra como `definir-negociacao` manda, no mesmo turno, e o Passo 5 a trata como descartada, com o motivo.

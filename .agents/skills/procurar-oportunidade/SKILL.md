@@ -5,9 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet. A busca semântica na lista de oportunidades usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - criar-oportunidade
     - definir-grupo-de-oportunidades
     - definir-agenda
@@ -73,7 +73,7 @@ A pessoa diz que duas edições que parecem a mesma são coisas diferentes, por 
 
 Nenhuma: diga que ela não existe na lista de oportunidades. Mostre o link da lista. Repita o nome, a data e o lugar buscados, e que usou as duas buscas. Não organize a participação. Não crie tarefa. A resposta não pede para nomear a habilidade.
 
-Sem o texto de um comunicado, a lista não encerra a busca: procure a edição na internet, pelo nome, no site e nos perfis oficiais da organização, e, quando a pessoa disser que a edição foi comentada numa conversa ou num grupo, nessa conversa, por `conversar-no-whatsapp`. Traga o que achou com o link de cada fonte, sem inventar a data nem a organização, e diga o que não achou. Essa busca não cadastra.
+Sem o texto de um comunicado, a lista não encerra a busca: procure a edição na internet, pelo nome, no site e nos perfis oficiais da organização, e, quando a pessoa disser que a edição foi comentada numa conversa ou num grupo, nessa conversa, por `ler-conversa-no-whatsapp`. Traga o que achou com o link de cada fonte, sem inventar a data nem a organização, e diga o que não achou. Essa busca não cadastra.
 
 A entrada é o texto de um comunicado ou convite de evento, colado ou encaminhado, com nome e data, e a edição não existe: siga `criar-oportunidade` na mesma resposta, sem perguntar o que fazer. A chamada cadastra a edição e, se faltar o grupo, passa por `definir-grupo-de-oportunidades`, e nunca cria o grupo dentro da edição. Só pergunte se faltar o nome ou a data, e só o que falta. Quem manda ou encaminha o texto não é, por isso, a organização: pode estar só divulgando outra feira. Não grave quem encaminhou como organizador.
 

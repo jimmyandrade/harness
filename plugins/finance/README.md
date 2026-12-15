@@ -34,7 +34,6 @@ flowchart LR
     comentar_em_post["comentar-em-post"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    conversar_no_whatsapp["conversar-no-whatsapp"]
     cotar_hospedagem["cotar-hospedagem"]
     criar_enquete["criar-enquete"]
     criar_oportunidade["criar-oportunidade"]
@@ -55,6 +54,7 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     organizar_emails["organizar-emails"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -96,12 +96,12 @@ flowchart LR
   definir_obrigacao_financeira --> lancar_despesa_pessoal
   definir_obrigacao_financeira --> organizar_emails
   definir_obrigacao_financeira --> procurar_data_significativa
-  definir_orcamento_de_fornecedor --> conversar_no_whatsapp
   definir_orcamento_de_fornecedor --> definir_empresa
   definir_orcamento_de_fornecedor --> definir_localidade_geografica
   definir_orcamento_de_fornecedor --> definir_negociacao
   definir_orcamento_de_fornecedor --> escrever_valor_monetario
   definir_orcamento_de_fornecedor --> lancar_despesa_da_empresa
+  definir_orcamento_de_fornecedor --> ler_conversa_no_whatsapp
   definir_orcamento_de_fornecedor --> procurar_email
   definir_orcamento_de_fornecedor --> reconhecer_imagem
   definir_orcamento_de_fornecedor --> redigir_com_tom_de_voz

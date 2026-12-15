@@ -3,9 +3,9 @@ name: ler-anexo-da-conversa
 description: Abre cada anexo de uma conversa, como áudio, vídeo com fala, PDF e foto, e o entrega a quem sabe lê-lo, gravando o resultado no registro e no cadastro do assunto. Usada ao ler uma conversa que tem anexo, mesmo só para registrar. Não serve para achar a conversa, transcrever um arquivo local nem ler o texto de uma imagem solta.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-tecido
     - identificar-pagamento
     - lancar-despesa-da-empresa

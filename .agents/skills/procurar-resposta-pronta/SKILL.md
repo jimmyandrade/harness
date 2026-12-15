@@ -5,9 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - evoluir-habilidade
     - identificar-duplicata
     - procurar-antes-de-perguntar
@@ -57,7 +58,7 @@ Confira se os dois bancos concordam: cópia sem resposta salva, resposta salva s
 
 Entregue o texto pronto, com os campos como o nome da pessoa ou o evento preenchidos pelo que a conversa e o cadastro dizem. O que não souber, pergunte, sem inventar.
 A frase da cópia que cita onde atendemos ou entregamos vale para a cidade de quem recebe: confira a cidade da pessoa e escreva a dela, ou tire a frase e pergunte. A cópia não muda por isso, e o texto vai para o canal já ajustado.
-Enviar é com o sim da pessoa para aquele texto, e a conversa do WhatsApp segue `conversar-no-whatsapp`.
+Enviar é com o sim da pessoa para aquele texto, e o envio no WhatsApp segue `enviar-mensagem-no-whatsapp`.
 
 ### Passo 7
 

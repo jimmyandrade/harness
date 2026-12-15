@@ -3,9 +3,9 @@ name: transcrever-audio-e-video
 description: Transcreve um áudio ou vídeo local com o SpeechAnalyzer da Apple e o Whisper local, compara os textos, lê os quadros de um vídeo com o Vision e o Foundation Models e só instala com o sim da pessoa. Usada quando a pessoa manda uma gravação para virar texto, mesmo sem dizer Whisper. NÃO serve para identificar quem fala nem enviar o arquivo a um serviço externo.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.8.3"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-registro-de-reuniao
     - evoluir-habilidade
     - levantar-gravacoes-de-reunioes
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Receba o caminho do arquivo de áudio ou vídeo e confirme que ele existe.
 A transcrição roda na máquina da pessoa, com terminal. Sessão sem terminal e sem acesso aos arquivos locais não roda esta skill: pare e diga que a transcrição roda numa ferramenta de código com o arquivo na máquina.
 Não envie o arquivo a um serviço externo.
-O áudio de uma conversa do WhatsApp, lida, exportada, colada ou recebida, se baixa e se transcreve sem perguntar, em qualquer tarefa, como `triar-conversas` e `conversar-no-whatsapp` mandam. O download de qualquer outro arquivo precisa do sim da pessoa, com nome, origem e tamanho. O download do Chrome deixa na pasta Downloads um temporário oculto, `.com.google.Chrome.*`, já completo em Ogg/Opus e sem o nome final: copie-o para a `Pasta de saída` e não mexa no original.
+O áudio de uma conversa do WhatsApp, lida, exportada, colada ou recebida, se baixa e se transcreve sem perguntar, em qualquer tarefa, como `triar-conversas` e `ler-conversa-no-whatsapp` mandam. O download de qualquer outro arquivo precisa do sim da pessoa, com nome, origem e tamanho. O download do Chrome deixa na pasta Downloads um temporário oculto, `.com.google.Chrome.*`, já completo em Ogg/Opus e sem o nome final: copie-o para a `Pasta de saída` e não mexa no original.
 
 Com a gravação de uma reunião na mão, procure também as fontes dela antes de transcrever, como manda o Passo 1 de `levantar-gravacoes-de-reunioes`: o documento de anotações e o registro da ferramenta de reunião.
 O arquivo entregue pela pessoa não prova que essas fontes faltam.

@@ -5,12 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
     - criar-oportunidade
     - procurar-oportunidade
     - definir-grupo-de-oportunidades
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-empresa
     - definir-inscricao
     - criar-ideia-de-conteudo
@@ -45,7 +45,7 @@ O comentário analítico vai nas notas de curadoria. O bloco não vira checklist
 
 Texto que uma automação deixou no corpo, como o aviso de que a página foi criada para prospecção ou uma lista do que verificar, não é bloco da pessoa. Faça cada verificação que ele pede numa fonte, grave o resultado na propriedade ou nas notas de curadoria, com o que faltou e o canal para perguntar, e só então tire o texto do corpo.
 
-Uma nota que diz que um arquivo da edição ainda não foi lido, como o PDF do formato de seleção, a tabela de preços ou o mapa, e uma suspeita sobre o formato ou a taxa são verificações pendentes. Leia o arquivo antes de afirmar o formato, a taxa ou o fit, por `conversar-no-whatsapp` ou pela fonte que o trouxe. Se o canal não entrega o arquivo, peça à pessoa o sim para baixá-lo ou o arquivo, e diga o que a leitura do grupo já confirmou. Grave o resultado nas propriedades e nas notas de curadoria, e a suspeita só sai da nota quando a fonte a confirma ou a contradiz.
+Uma nota que diz que um arquivo da edição ainda não foi lido, como o PDF do formato de seleção, a tabela de preços ou o mapa, e uma suspeita sobre o formato ou a taxa são verificações pendentes. Leia o arquivo antes de afirmar o formato, a taxa ou o fit, por `ler-conversa-no-whatsapp` ou pela fonte que o trouxe. Se o canal não entrega o arquivo, peça à pessoa o sim para baixá-lo ou o arquivo, e diga o que a leitura do grupo já confirmou. Grave o resultado nas propriedades e nas notas de curadoria, e a suspeita só sai da nota quando a fonte a confirma ou a contradiz.
 
 Quando o mapeamento tem a sugestão de título e o título da edição difere do valor dela, copie o valor para o título.
 

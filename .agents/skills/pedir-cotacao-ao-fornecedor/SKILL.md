@@ -3,10 +3,10 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - anexar-arquivo-no-whatsapp
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-empresa
     - definir-negociacao
     - definir-orcamento-de-fornecedor
@@ -38,7 +38,7 @@ A empresa que só tem telefone fixo no site, sem WhatsApp, recebe o primeiro con
 Prepare a mensagem para cada empresa de uma vez e peça o sim da pessoa a todas.
 
 Antes do primeiro envio a cada empresa, ela precisa estar cadastrada, com o rótulo no WhatsApp e o link da página dela na nota do contato. A pressa não adia esses três.
-Antes de contatar, veja se já houve conversa com ela, seguindo `conversar-no-whatsapp`, e diga o que o histórico já responde.
+Antes de contatar, veja se já houve conversa com ela, seguindo `ler-conversa-no-whatsapp`, e diga o que o histórico já responde.
 
 ### Passo 2
 

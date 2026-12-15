@@ -5,12 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.28.3"
+  version: "0.28.4"
   related:
     - procurar-oportunidade
     - procurar-inscricao
     - reconhecer-imagem
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - enviar-email
     - redigir-com-tom-de-voz
     - definir-empresa
@@ -86,7 +87,7 @@ O arquivo do cartaz, do print da divulgação ou do comunicado desta data vai no
 
 A legenda de um post muitas vezes não traz o nome, a data, o local ou o prazo. Leia também a imagem do card, por `reconhecer-imagem`, antes de perguntar à pessoa o que falta, e diga na resposta de onde veio cada dado, como "a data veio da imagem". Dado que só a imagem traz não é falha nem pede aviso.
 
-Legenda e imagem com datas diferentes: avise a organização na hora, sem esperar a pessoa pedir. Prefira o WhatsApp ou o e-mail que já temos dela e, sem canal, um comentário no post. O texto passa por `redigir-com-tom-de-voz`, o envio segue `conversar-no-whatsapp` ou `enviar-email`, e a resposta conta o que foi avisado. A data a gravar segue o Passo 3, para fontes em conflito.
+Legenda e imagem com datas diferentes: avise a organização na hora, sem esperar a pessoa pedir. Prefira o WhatsApp ou o e-mail que já temos dela e, sem canal, um comentário no post. O texto passa por `redigir-com-tom-de-voz`, o envio segue `enviar-mensagem-no-whatsapp` ou `enviar-email`, e a resposta conta o que foi avisado. A data a gravar segue o Passo 3, para fontes em conflito.
 
 As etapas do cronograma da edição, inclusive a programação publicada, seguem `definir-cronograma`. Esta habilidade não as grava.
 

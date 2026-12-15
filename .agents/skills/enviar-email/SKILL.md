@@ -3,9 +3,10 @@ name: enviar-email
 description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo da fonte de dados e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
 metadata:
   author: jimmyandrade
-  version: "0.8.4"
+  version: "0.8.5"
   related:
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
+    - enviar-mensagem-no-whatsapp
     - definir-pessoa
     - acompanhar-retornos-pendentes
     - definir-vocabulario
@@ -56,7 +57,7 @@ Se existir, edite esse rascunho em vez de criar outro, para os dois não saírem
 Leia também as conversas com o mesmo contato no e-mail e no WhatsApp, desde a última mensagem sua. Uma resposta nova pode mudar o pedido: diga à pessoa o que chegou antes de rascunhar.
 
 Antes de propor um e-mail, confira no Gmail e nas conversas se já saiu um sobre o assunto e o que a organização respondeu. Um e-mail repetido atrapalha o atendimento.
-Com a conversa fluindo no WhatsApp, o e-mail só entra como complemento depois que ela parar, como `conversar-no-whatsapp` diz.
+Com a conversa fluindo no WhatsApp, o e-mail só entra como complemento depois que ela parar, como `enviar-mensagem-no-whatsapp` diz.
 
 ### Passo 2
 

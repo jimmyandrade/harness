@@ -3,11 +3,11 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.3"
   related:
     - enviar-mensagem-no-whatsapp
     - acompanhar-retornos-pendentes
-    - conversar-no-whatsapp
+    - ler-conversa-no-whatsapp
     - definir-negociacao
     - definir-pessoa
     - identificar-duplicata
@@ -79,7 +79,7 @@ Com duas ou mais, desambigua pelo telefone, pelo perfil social e pela empresa, e
 A negociação do assunto recebe o resumo, e o texto do rascunho fica na página da pessoa. Sem página possível, a rotina avisa a pessoa em vez de deixar o rascunho num arquivo.
 
 Há um só comentário por mensagem. Quando a pessoa muda o texto, a rotina edita esse comentário no lugar, sem acrescentar outro, e a versão antiga não fica na fonte de dados. Quando a mensagem sai, o comentário passa a ser o registro dela: o texto exatamente como foi enviado, com `Data da mensagem:`, o canal e quem falou. O rascunho recusado ou substituído por outra abordagem é apagado ou resolvido, e o desfecho não deixa texto que nunca saiu.
-Uma resposta que fecha o assunto, como uma confirmação ou um ok, não é a última palavra: para fechar o loop, a última mensagem de toda conversa é nossa, com um agradecimento curto. Ao avisar a pessoa que a resposta chegou, a sessão propõe essa mensagem, como `conversar-no-whatsapp` manda para o texto e o sim, com a janela de contato conferida como `enviar-mensagem-no-whatsapp` manda, e a conversa só ganha a etiqueta de assunto concluído depois que ela sai.
+Uma resposta que fecha o assunto, como uma confirmação ou um ok, não é a última palavra: para fechar o loop, a última mensagem de toda conversa é nossa, com um agradecimento curto. Ao avisar a pessoa que a resposta chegou, a sessão propõe essa mensagem, com o texto, o sim e a janela de contato como `enviar-mensagem-no-whatsapp` manda, e a conversa só ganha a etiqueta de assunto concluído depois que ela sai.
 A mensagem de fechamento só agradece. Se citar dia, horário ou compromisso, usa o que a conversa e o cadastro confirmaram, com o dia conferido na conversa: nunca acrescenta uma data que ninguém confirmou.
 Uma mensagem que espera resposta e saiu sem a etiqueta, porque a pergunta do sim não citou o acompanhamento ou porque a etiqueta ficou para depois, não sai dos próximos passos da resposta até a conversa ser etiquetada ou a pessoa recusar. Ao perceber a falta, confira antes a lista de conversas: a resposta pode já ter chegado.
 
@@ -87,7 +87,7 @@ Depois de enviar a pedido da pessoa, a sessão que enviou não pergunta se acomp
 
 Abrir só marca a conversa como lida, e a resposta diz isso. Na mesma resposta ela traz o que o contato pede e o que falta fazer, já com o próximo passo adiantado quando é leitura ou registro, como o registro da conversa por `definir-negociacao` e a agenda, e propõe o texto da próxima mensagem pronto para o sim. Pergunta só o que exige decisão da pessoa ou envia a terceiros, paga, aceita termos ou apaga algo.
 
-O mesmo vale para qualquer conversa ou grupo da conta que mostre mensagem não lida ou prévia nova e tenha relação com um assunto aberto da pessoa, mesmo que não seja resposta a uma mensagem nossa: a sessão abre e lê sozinha, sem perguntar "quer que eu abra?". Ela cruza o que leu com as outras fontes do assunto, como o e-mail, a agenda e o cadastro, e traz o que precisa ser feito, com o próximo passo pronto. Pedido ou prazo que ainda não consta nos registros é registrado na hora, como `conversar-no-whatsapp` manda.
+O mesmo vale para qualquer conversa ou grupo da conta que mostre mensagem não lida ou prévia nova e tenha relação com um assunto aberto da pessoa, mesmo que não seja resposta a uma mensagem nossa: a sessão abre e lê sozinha, sem perguntar "quer que eu abra?". Ela cruza o que leu com as outras fontes do assunto, como o e-mail, a agenda e o cadastro, e traz o que precisa ser feito, com o próximo passo pronto. Pedido ou prazo que ainda não consta nos registros é registrado na hora, como `ler-conversa-no-whatsapp` manda.
 
 Quando o prazo da mensagem vence hoje, a conferência não espera a resposta aparecer na lista. Ela confere a conversa no mesmo turno, pela dona, a cada espera que dobra a partir de `Primeira espera com prazo no dia`, e diz cada mudança, como uma resposta que chegou ou uma pergunta que ficou sem resposta. A conferência segue `Ao conferir a resposta`. Passado o prazo, ou o tempo que o sim disse, confira a lista de conversas por outro caminho antes de encerrar o turno, e diga o estado da conversa e o que a pessoa decide a seguir.
 
