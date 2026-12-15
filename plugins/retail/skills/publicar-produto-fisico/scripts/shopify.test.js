@@ -1,0 +1,214 @@
+// @ts-check
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const read = (/** @type {string} */ name) => readFileSync(new URL(`./${name}`, import.meta.url), "utf8");
+const script = fileURLToPath(new URL("./shopify.js", import.meta.url));
+
+/** Objects made inside the vm have its prototypes, so compare them as plain JSON. */
+const plain = (/** @type {unknown} */ value) => JSON.parse(JSON.stringify(value));
+
+const variant = {
+  id: "gid://shopify/ProductVariant/1",
+  title: "P",
+  sku: "SHO-1-P",
+  price: "160.00",
+  inventoryQuantity: 2,
+  product: { id: "gid://shopify/Product/9", title: "Short", handle: "short", status: "ACTIVE" },
+};
+
+/**
+ * Loads the port and the Shopify adapter as plain scripts, connected to a fake GraphQL endpoint.
+ * @param {(request: {query: string, variables: Record<string, any>}) => unknown} answer
+ */
+function load(answer) {
+  /** @type {{query: string, variables: Record<string, any>}[]} */
+  const requests = [];
+  const window = {};
+  const context = vm.createContext({ window, JSON, Error, Object, Array, Promise, String, Number });
+  vm.runInContext(read("port.js"), context);
+  vm.runInContext(read("shopify.js"), context);
+  const shopify = /** @type {any} */ (window).productAdapters.shopify;
+  shopify.connect(async (/** @type {{query: string, variables: Record<string, any>}} */ request) => {
+    requests.push(request);
+    return answer(request);
+  });
+  return { shopify, requests };
+}
+
+describe("the shopify adapter", () => {
+  describe("read", () => {
+    it("returns the variant in the shape of the port, with the price as a number", async () => {
+      const { shopify } = load(() => ({ data: { productVariant: variant } }));
+
+      const item = await shopify.read(variant.id);
+
+      assert.deepEqual(plain(item), {
+        id: variant.id,
+        title: "P",
+        price: 160,
+        sku: "SHO-1-P",
+        quantity: 2,
+        productId: "gid://shopify/Product/9",
+        productTitle: "Short",
+        handle: "short",
+        status: "ACTIVE",
+      });
+    });
+
+    describe("when the variant does not exist", () => {
+      it("throws with the id", async () => {
+        const { shopify } = load(() => ({ data: { productVariant: null } }));
+
+        await assert.rejects(shopify.read("gid://shopify/ProductVariant/404"), /ProductVariant\/404/);
+      });
+    });
+  });
+
+  describe("find", () => {
+    it("filters the variants by the exact SKU", async () => {
+      const { shopify, requests } = load(() => ({ data: { productVariants: { nodes: [variant] } } }));
+
+      await shopify.find("SHO-1-P");
+
+      assert.equal(requests[0].variables.query, 'sku:"SHO-1-P"');
+    });
+
+    it("drops a variant whose SKU only looks like the one asked", async () => {
+      const other = { ...variant, id: "gid://shopify/ProductVariant/2", sku: "SHO-1-PP" };
+      const { shopify } = load(() => ({ data: { productVariants: { nodes: [variant, other] } } }));
+
+      const items = await shopify.find("SHO-1-P");
+
+      assert.deepEqual(plain(items).map((/** @type {{id: string}} */ item) => item.id), [variant.id]);
+    });
+  });
+
+  describe("update", () => {
+    it("sends the price as money and the SKU in the inventory item of the product's variant", async () => {
+      const { shopify, requests } = load((request) =>
+        request.query.includes("productVariantsBulkUpdate")
+          ? { data: { productVariantsBulkUpdate: { userErrors: [] } } }
+          : { data: { productVariant: variant } },
+      );
+
+      await shopify.update(variant.id, { price: 170, sku: "SHO-1-P" });
+
+      const mutation = requests.find((request) => request.query.includes("productVariantsBulkUpdate"));
+      assert.deepEqual(plain(mutation?.variables), {
+        productId: "gid://shopify/Product/9",
+        variants: [{ id: variant.id, price: "170", inventoryItem: { sku: "SHO-1-P" } }],
+      });
+    });
+
+    it("reports a field the store kept different from what was sent", async () => {
+      const { shopify } = load((request) =>
+        request.query.includes("productVariantsBulkUpdate")
+          ? { data: { productVariantsBulkUpdate: { userErrors: [] } } }
+          : { data: { productVariant: variant } },
+      );
+
+      const result = await shopify.update(variant.id, { price: 170 });
+
+      assert.deepEqual(plain(result.unexpected), { price: [170, 160] });
+    });
+
+    describe("when the store answers user errors", () => {
+      it("throws with the message", async () => {
+        const { shopify } = load((request) =>
+          request.query.includes("productVariantsBulkUpdate")
+            ? { data: { productVariantsBulkUpdate: { userErrors: [{ field: ["price"], message: "Price is invalid" }] } } }
+            : { data: { productVariant: variant } },
+        );
+
+        await assert.rejects(shopify.update(variant.id, { price: -1 }), /Price is invalid/);
+      });
+    });
+  });
+
+  describe("create", () => {
+    it("returns ok false with the user errors of productSet", async () => {
+      const { shopify } = load(() => ({
+        data: { productSet: { product: null, userErrors: [{ field: ["handle"], message: "Handle taken" }] } },
+      }));
+
+      const result = await shopify.create({ title: "Short" });
+
+      assert.equal(result.ok, false);
+    });
+  });
+
+  describe("uploadPicture", () => {
+    it("returns the id of the file created from the source address", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { fileCreate: { files: [{ id: "gid://shopify/MediaImage/5" }], userErrors: [] } },
+      }));
+
+      const id = await shopify.uploadPicture("https://cdn.example/foto.jpg", "foto.jpg");
+
+      assert.equal(id, "gid://shopify/MediaImage/5");
+      assert.deepEqual(plain(requests[0].variables.files), [
+        { originalSource: "https://cdn.example/foto.jpg", filename: "foto.jpg", contentType: "IMAGE" },
+      ]);
+    });
+  });
+
+  describe("changeHandle", () => {
+    it("asks the store to redirect the old address to the new one", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { productUpdate: { product: { handle: "short-rio-azul" }, userErrors: [] } },
+      }));
+
+      await shopify.changeHandle("gid://shopify/Product/9", "short-rio-azul");
+
+      assert.deepEqual(plain(requests[0].variables.product), {
+        id: "gid://shopify/Product/9",
+        handle: "short-rio-azul",
+        redirectNewHandle: true,
+      });
+    });
+  });
+
+  describe("redirectsTo", () => {
+    it("lists the redirects whose target is the address", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { urlRedirects: { nodes: [{ id: "gid://shopify/UrlRedirect/1", path: "/products/a", target: "/products/b" }] } },
+      }));
+
+      const redirects = await shopify.redirectsTo("/products/b");
+
+      assert.equal(requests[0].variables.query, 'target:"/products/b"');
+      assert.equal(redirects.length, 1);
+    });
+  });
+
+  describe("from the command line", () => {
+    it("prints the query and the variables of an operation, for the agent to send", () => {
+      const output = execFileSync(process.execPath, [script, "plan", "find", "SHO-1-P"], { encoding: "utf8" });
+
+      assert.equal(JSON.parse(output).variables.query, 'sku:"SHO-1-P"');
+    });
+
+    it("reads the answer of an operation and prints the result", () => {
+      const output = execFileSync(process.execPath, [script, "parse", "read"], {
+        encoding: "utf8",
+        input: JSON.stringify({ data: { productVariant: variant } }),
+      });
+
+      assert.equal(JSON.parse(output).price, 160);
+    });
+
+    it("compares the answer of a read with the registry fields", () => {
+      const output = execFileSync(process.execPath, [script, "verify", JSON.stringify({ price: 160, sku: "SHO-2-P" })], {
+        encoding: "utf8",
+        input: JSON.stringify({ data: { productVariant: variant } }),
+      });
+
+      assert.deepEqual(JSON.parse(output).differences, { sku: ["SHO-2-P", "SHO-1-P"] });
+    });
+  });
+});

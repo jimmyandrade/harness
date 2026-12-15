@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.24.0"
+  version: "0.24.1"
   aliases:
     - definir-venda
   models:
@@ -25,7 +25,7 @@ metadata:
     - procurar-venda
     - definir-perfil-social
     - registrar-ciclo-do-ativo
-    - publicar-produto-fisico-na-loja-virtual
+    - publicar-produto-fisico-na-shopify
 ---
 
 # Lançar venda
@@ -90,7 +90,7 @@ Nome antigo no produto ou na variante, dito pela pessoa ou por uma fonte: troque
 
 Antes de vincular, busque com `identificar-duplicata`. Sem a página, ou sem a variante na unidade, pare e pergunte. Não crie o produto, a unidade nem a variante na venda. Não escolha entre parecidos.
 
-Antes do lançamento, cada produto vendido está publicado, com a variante, em cada canal de `Canais do produto antes da venda`. Produto em rascunho ou ausente deixa o pedido sem par: não lance, diga o que falta por canal e acerte antes, como `publicar-produto-fisico-na-loja-virtual` manda.
+Antes do lançamento, cada produto vendido está publicado, com a variante, em cada canal de `Canais do produto antes da venda`. Produto em rascunho ou ausente deixa o pedido sem par: não lance, diga o que falta por canal e acerte antes, como `publicar-produto-fisico-na-shopify` manda.
 
 Quando o comprovante não traz o tamanho, a unidade vinculada depende do tamanho que a pessoa confirma. Pergunte quem viu a peça sair e como conferiu o tamanho: medida, etiqueta ou memória. Grave num comentário datado da venda quem confirmou, o meio e a data.
 

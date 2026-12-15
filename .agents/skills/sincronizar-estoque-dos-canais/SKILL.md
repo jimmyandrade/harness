@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.4.3"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -13,7 +13,7 @@ metadata:
     - identificar-duplicata
     - lancar-venda
     - procurar-antes-de-perguntar
-    - publicar-produto-fisico-na-loja-virtual
+    - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico
 ---
 
@@ -57,7 +57,7 @@ Se a pessoa disser que o banco contradiz a realidade, como uma peça que existe 
 
 ### Passo 2
 
-Ache cada variante nos canais pelo SKU. Sem SKU, procure pelo nome e pelas variações de nome, com `identificar-duplicata`, e diga que o SKU falta. Variante que não está no canal não é criada aqui: a publicação segue `publicar-produto-fisico-na-loja-virtual` ou `publicar-produto-fisico`.
+Ache cada variante nos canais pelo SKU. Sem SKU, procure pelo nome e pelas variações de nome, com `identificar-duplicata`, e diga que o SKU falta. Variante que não está no canal não é criada aqui: a publicação segue `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`.
 
 O SKU que liga a variante aos canais é o texto gravado em `Propriedade do SKU da variante`. O valor de uma fórmula muda quando o código do produto, a coleção ou a composição mudam, e o canal fica com um SKU que o registro não repete mais. Se a propriedade for uma fórmula, diga isso e não sincronize essas variantes até a pessoa gravar o valor como texto, copiando o que cada canal já tem. A `Propriedade da sugestão do SKU` é só sugestão: mostre-a ao lado do SKU gravado quando divergirem, e nunca a grave no canal nem sobre o texto gravado sem o sim.
 

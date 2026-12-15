@@ -147,17 +147,23 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, and `verify`, or lists the ones the channel lacks in `unsupported`
   - Checks every SKU with `productPort.isValidSku` before writing it, and never overwrites a different channel SKU in silence
   - Reads the photo limit of the channel in the sales channels database before every upload
-  - Leaves the online store to publicar-produto-fisico-na-loja-virtual
+  - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
+  - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] `scripts/contract.test.js` runs every adapter against a fake channel with `npm test`
   - [x] The Mercado Pago adapter keeps the SKU and the quantity it read on a photo-only update
+  - [x] The Shopify adapter keeps only the exact SKU from a variant search and reads the price as a number
 
-### publicar-produto-fisico-na-loja-virtual
+### publicar-produto-fisico-na-shopify
 - **Stability**: experimental
-- **Description**: Publish and fix a physical product in the online store, with title, slug, description, variants, sale readiness, and post tagging
+- **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop
 - **Properties**:
-  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-loja-virtual/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.8.0
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-shopify/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Keeps `publicar-produto-fisico-na-loja-virtual` and `definir-produto-na-loja` in `metadata.aliases`
+  - Follows publicar-produto-fisico for every rule all channels share, and reaches the store through the Shopify adapter of that skill
+  - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
+  - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
   - Does not register the product, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path
