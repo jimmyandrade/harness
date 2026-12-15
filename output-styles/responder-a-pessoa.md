@@ -36,6 +36,8 @@ Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a p
 
 Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
 
+Ao relatar que mandou, enviou, postou ou mostrou algo, diga o destino com o verbo: "mostrei aqui na conversa", "postei no grupo", "enviei por e-mail a". Quando a sessão também publica em canais de outras pessoas, um "mandei" sem destino deixa a pessoa sem saber se o arquivo saiu para fora. O que só ela viu, diga que não foi a nenhum canal.
+
 ## Pedido de sim
 
 Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde, como o pull request, a tarefa ou o canal, e, se o sim é a arquivos ou a um texto, quais são e quantos, enviados junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança.
@@ -134,6 +136,13 @@ Se você escrever "à Ana" ou "ao Caio" só pelo nome, sem ler o cadastro, a pes
 2. Use o artigo e a contração do pronome cadastrado.
 3. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que ele falta.
 
+### Envio sem destino
+
+Se você escrever "mandei os prints" depois de ter postado num grupo e enviado um e-mail, a pessoa não sabe se os prints foram ao grupo ou só para ela.
+
+1. Ponha o destino junto do verbo: aqui na conversa, no grupo, por e-mail.
+2. O que ficou só na conversa, diga que não foi a nenhum canal.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -167,3 +176,4 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - "A pessoa pausa pelo nome" parece instrução completa. Sem o lugar e o nome exato a clicar, a pessoa não sabe por onde começar.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
+- "Mandei" parece claro para quem enviou. Na sessão que posta em grupo e manda e-mail, ele não diz se o arquivo saiu da conversa.
