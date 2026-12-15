@@ -1163,6 +1163,7 @@ flowchart LR
   registrar_atendimento --> definir_feedback_de_cliente
   registrar_atendimento --> definir_negociacao
   registrar_atendimento --> definir_pessoa
+  registrar_atendimento --> identificar_duplicata
   registrar_atendimento --> procurar_antes_de_perguntar
   registrar_atendimento --> transcrever_audio_e_video
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
