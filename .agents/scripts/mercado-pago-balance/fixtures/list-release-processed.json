@@ -1,0 +1,2 @@
+[{"id": 99336983670, "begin_date": "2026-12-01T03:00:00Z", "end_date": "2026-12-11T02:59:59Z", "created_from": "manual", "status": "processed", "report_type": "release", "file_name": "release-report-1-2026-12-14-120030.csv"},
+ {"id": 99336983000, "begin_date": "2026-11-01T03:00:00Z", "end_date": "2026-12-01T02:59:59Z", "created_from": "manual", "status": "processed", "report_type": "release", "file_name": "release-report-1-2026-12-01-080000.csv"}]

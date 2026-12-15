@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.10.1"
   related:
     - definir-lancamento-financeiro
     - definir-planejamento-financeiro
@@ -69,21 +69,48 @@ A leitura usa o que a fonte já tem. Não refaça os controles do zero e não in
 
 ### Passo 3
 
-Leia o modelo de saída `dre-simplificada` quando for gerar a saída.
+O saldo da conta Mercado Pago, o dinheiro a liberar e o extrato recente saem do script `mercado-pago-balance`, antes do navegador. Ele lê o token de `MERCADO_PAGO_ACCESS_TOKEN` e só consulta relatórios: não move dinheiro.
+
+```mermaid
+flowchart LR
+  T{MERCADO_PAGO_ACCESS_TOKEN definido?} -->|sim| S[Rode o script]
+  T -->|não| A{A pessoa já tem a aplicação com credenciais de produção?}
+  A -->|sim| P[Peça que ela leia o token no terminal]
+  A -->|não| C[Ofereça criar a aplicação]
+  C --> P
+  P --> S
+  S -->|relatório não ficou pronto| N[Diga isso e rode de novo depois]
+  S -->|401 ou 403| V[Confira o token e a conta da aplicação]
+  C -->|a pessoa recusa| B[Último recurso: a página de saldo no navegador]
+```
+
+Sem token, a criação da aplicação também é sua, logado na conta do negócio, pela `Ordem dos canais de execução` das instruções do projeto. O MCP do Mercado Pago, conectado ou a conectar com o login OAuth da pessoa, cria a aplicação com `create_application`. Sem ele, use o painel de aplicações do Mercado Pago Developers no navegador. Não chame `get_credentials`: ele traz o Access Token para a conversa.
+
+Antes de criar, diga o que vai criar e espere o sim da pessoa: criar a aplicação e ativar as credenciais de produção cria uma chave de acesso. Antes de preencher o ramo de atividade, aceitar os termos ou enviar o formulário de ativação, mostre o que vai preencher e espere outro sim. Senha e código de verificação ficam com a pessoa, inclusive a validação de identidade que o painel pede antes de criar a aplicação.
+
+O setor e o site da ativação são dados do negócio: leia-os no cadastro do próprio negócio na fonte do mapeamento de dados, como a lista de empresas, antes de mostrar o formulário. Escolha o setor da lista do formulário pela atividade principal desse cadastro. Pergunte só o que o cadastro não tem.
+
+Pare antes de abrir as credenciais de produção, porque a página mostra o Access Token. O aviso de ativação também mostra o token, mascarado: não clique em ver nem em copiar. A pessoa copia o token, e você não o lê, não o copia e não o digita. Ela o põe no ambiente com o comando de leitura de `Scripts disponíveis`, que não mostra o valor. Depois, rode o script.
+
+O saldo é o último `BALANCE_AMOUNT` do período, com a data dele, não uma leitura ao vivo. Diga essa data. O a pagar agendado não aparece na API: diga isso e não estime.
 
 ### Passo 4
 
-Leia o modelo de saída `fluxo-de-caixa` quando for gerar a saída.
+Leia o modelo de saída `dre-simplificada` quando for gerar a saída.
 
 ### Passo 5
 
-Diagnóstico, consultoria e auditoria saem quando a pessoa pede, e só com dado suficiente. A auditoria tem três partes: situação do negócio, problemas identificados e recomendações práticas. Cada problema diz qual é, por que é risco, qual impacto financeiro pode ocorrer e qual ação prática tomar. Sem dado suficiente, diga o que falta. Não preencha as três partes com estimativa.
+Leia o modelo de saída `fluxo-de-caixa` quando for gerar a saída.
 
 ### Passo 6
 
-Preço de venda lê custos e despesas já lançados. Mostre margem, risco de prejuízo, pontos de atenção e sugestão de ajuste. Sugestão de preço pede a margem desejada. Sem ela, pergunte. Não invente a margem nem o custo. Explique como o preço se formou, o impacto no lucro e o cuidado na prática.
+Diagnóstico, consultoria e auditoria saem quando a pessoa pede, e só com dado suficiente. A auditoria tem três partes: situação do negócio, problemas identificados e recomendações práticas. Cada problema diz qual é, por que é risco, qual impacto financeiro pode ocorrer e qual ação prática tomar. Sem dado suficiente, diga o que falta. Não preencha as três partes com estimativa.
 
 ### Passo 7
+
+Preço de venda lê custos e despesas já lançados. Mostre margem, risco de prejuízo, pontos de atenção e sugestão de ajuste. Sugestão de preço pede a margem desejada. Sem ela, pergunte. Não invente a margem nem o custo. Explique como o preço se formou, o impacto no lucro e o cuidado na prática.
+
+### Passo 8
 
 Receita bruta de um período, como a que um cadastro, um edital ou um simulador pede, é a soma do valor das vendas com data no período, sem o frete, na lista de vendas do mapeamento. Calcule antes de perguntar: a lista já responde.
 
@@ -131,6 +158,10 @@ A semana virou as datas de segunda-feira, 19/10/2026, a domingo, 25/10/2026, e a
 
 O ponto de contato do projeto se chama evento. Li só os lançamentos ligados a esse evento, no intervalo dele, sem perguntar o intervalo.
 
+### qual é o saldo do Mercado Pago?
+
+Com `MERCADO_PAGO_ACCESS_TOKEN` definido, rodei o script dos últimos 30 dias. A tabela trouxe o saldo com a data do último movimento, o extrato e o dinheiro a liberar com a data de cada liberação. Avisei que o a pagar agendado não vem da API. Não abri o navegador.
+
 ### sugira o preço desta peça
 
 Não havia margem desejada. Perguntei. Não inventei o custo.
@@ -145,6 +176,11 @@ Não havia margem desejada. Perguntei. Não inventei o custo.
 - Apelido que não está em `Apelidos de intervalo`: pergunte as datas. Não invente o intervalo.
 - Semana que atravessa a virada do mês, no mês dividido por semana: ela entra inteira no mês em que começa, e a coluna diz as duas datas.
 - Ponto de contato sem lançamentos ligados na fonte: diga que não consegue recortar. Não estime.
+- Saldo do Mercado Pago sem `MERCADO_PAGO_ACCESS_TOKEN`: ofereça criar a aplicação. A pessoa lê o token no terminal. Não o grave em arquivo, nas instruções nem na memória. O navegador fica para quando a pessoa recusa.
+- O script responde 401 ou 403: o token é de exemplo, de teste ou de uma aplicação de outra conta. Peça o Access Token de produção de uma aplicação criada na conta do negócio.
+- Relatório do Mercado Pago que não ficou pronto: diga isso e rode de novo depois. Não use o saldo de outro período.
+- Relatório do Mercado Pago com `config_not_found_for_user`: a conta ainda não tem a configuração desse relatório. Criá-la muda a conta, e o script não a cria. Mostre à pessoa as colunas que o script usa, o prefixo do arquivo e a frequência que a referência exige, e espere o sim. Com o sim, entregue o `POST` de `/config` para ela rodar no terminal onde está o token. Não chame o agendamento.
+- Um dos relatórios do Mercado Pago recusado: o script devolve o outro, com a parte que falta em `null` e o motivo em `errors`. Mostre o que veio e diga o que faltou e por quê. Não estime a parte que falta.
 
 ## Pegadinhas
 
@@ -153,10 +189,19 @@ Não havia margem desejada. Perguntei. Não inventei o custo.
 - A projeção do caixa parece este fluxo. Ela segue a `Habilidade de projeção de caixa`, quando as instruções do projeto a indicarem.
 - Preço parece sair do custo sozinho. Sem a margem desejada, pergunte. Não invente.
 - O mês parece o intervalo de sempre. Sem intervalo e sem ponto de contato no pedido, pergunte.
+- O saldo do script parece ao vivo. Ele é o do último movimento do período, e a resposta diz a data.
+- O site da ativação parece pergunta para a pessoa. Ele está no cadastro do negócio na fonte.
+- Criar a aplicação parece tarefa só da pessoa. Você a cria com o sim dela e para antes da página que mostra o token.
+- O 404 do relatório parece falta de habilitação da conta. Leia o `error` da resposta: `config_not_found_for_user` é só a configuração que falta.
+- Um comando com `!` no chat parece rodar no terminal da pessoa. Ele roda no shell da sessão, onde o token não está, e a API responde 403.
+- O a pagar parece vir no relatório. Ele só aparece quando é cobrado.
 - A data do ponto de contato parece pedir pergunta. O intervalo é o do próprio ponto, a não ser que a pessoa peça outro.
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `read -rs "MERCADO_PAGO_ACCESS_TOKEN?Token: " && export MERCADO_PAGO_ACCESS_TOKEN`: a pessoa cola o token no terminal dela, sem que ele apareça na tela nem no chat.
+- `node .agents/scripts/mercado-pago-balance/mercado-pago.ts --from <AAAA-MM-DD> --to <AAAA-MM-DD>`: devolve em JSON o saldo do fim do período, o extrato e as liberações futuras da conta Mercado Pago. Sem as datas, lê os últimos 30 dias.
 
-1. Não há script para executar.
+1. Confira que `MERCADO_PAGO_ACCESS_TOKEN` está no ambiente, sem mostrar o valor. Sem ele, a pessoa roda o comando de leitura.
+2. Rode o script com o intervalo do pedido.
+3. Monte as tabelas a partir do JSON.
