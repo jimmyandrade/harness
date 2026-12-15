@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.23.1"
   aliases:
     - definir-venda
   related:
@@ -23,6 +23,7 @@ metadata:
     - definir-perfil-social
     - registrar-ciclo-do-ativo
     - escrever-link
+    - publicar-produto-fisico-na-loja-virtual
 ---
 
 # Lançar venda
@@ -41,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Início da nota no envio": ""
 # `Forma de entrega sem envio`: a forma de entrega que não transporta a mercadoria e dispensa a nota do envio.
 "Forma de entrega sem envio": ""
+# `Canais do produto antes da venda` lista onde o produto vendido precisa estar publicado antes do lançamento, como a loja virtual. Vazio: pergunte uma vez.
+"Canais do produto antes da venda": []
 ```
 
 ## Instruções
@@ -83,6 +86,8 @@ Com `Banco de unidades` preenchido, a unidade traz o tamanho e as outras variant
 Nome antigo no produto ou na variante, dito pela pessoa ou por uma fonte: troque já pelo atual no produto e em cada variante e guarde o antigo nas variações de nome, nunca só no corpo ou no motivo da venda.
 
 Antes de vincular, busque com `identificar-duplicata`. Sem a página, ou sem a variante na unidade, pare e pergunte. Não crie o produto, a unidade nem a variante na venda. Não escolha entre parecidos.
+
+Antes do lançamento, cada produto vendido está publicado, com a variante, em cada canal de `Canais do produto antes da venda`. Produto em rascunho ou ausente deixa o pedido sem par: não lance, diga o que falta por canal e acerte antes, como `publicar-produto-fisico-na-loja-virtual` manda.
 
 Quando o comprovante não traz o tamanho, a unidade vinculada depende do tamanho que a pessoa confirma. Pergunte quem viu a peça sair e como conferiu o tamanho: medida, etiqueta ou memória. Grave num comentário datado da venda quem confirmou, o meio e a data.
 
@@ -198,14 +203,6 @@ Se você editar o valor inferido ao registrar o desconto, o cálculo das peças 
 2. Deixe as fórmulas e os rollups como estão.
 3. Não preencha valor inferido, desconto aplicado nem taxa calculada.
 
-### Dado válido apagado
-
-Se você reescrever a venda ao completar um campo, o dado válido que já existia some.
-
-1. Complete só o que falta.
-2. Corrija só o que está errado.
-3. Deixe o dado válido na propriedade em que já está.
-
 ### Peça ou saldo escritos na venda
 
 Se você preencher as peças vendidas ou alterar o saldo, o histórico e o rastro saem da unidade.
@@ -316,8 +313,6 @@ O preço nominal e o desconto comercial continuaram calculados. Gravei o motivo,
 - Relacionar o produto parece preencher as peças vendidas. A peça sai da unidade, e a variante está nessa unidade. A quantidade dos canais fica em `sincronizar-estoque-dos-canais`.
 - Valor pago, valor recebido e preço nominal parecem o mesmo número. Preço nominal é o valor inferido. Valor pago pelos produtos é o bruto que a pessoa cliente pagou, sem o frete e sem tirar a taxa. Valor recebido é o líquido liberado, lido por `conciliar-recebimento`.
 - O endereço de envio parece local da retirada. Retirada é onde a pessoa retirou. Destino do envio, origem do estoque e local de processamento não são propriedades da venda.
-- O valor inferido parece um campo para editar o desconto. Ele é calculado a partir das peças. O motivo é que se escreve.
-- O comprovante no corpo parece guardado. O arquivo fica no campo de comprovantes.
 - Um campo faltando parece motivo para criar a propriedade. Sem o sim, a lista não muda.
 - A dispensa da nota na venda a pessoa física parece dispensar o envio. Contribuinte do ICMS precisa de nota fiscal para transportar a mercadoria, e a declaração de conteúdo é recusada.
 
