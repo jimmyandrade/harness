@@ -34,6 +34,7 @@ flowchart LR
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
+    manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
@@ -56,6 +57,7 @@ flowchart LR
   associar_venda_a_pessoa --> definir_pessoa
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
+  associar_venda_a_pessoa --> manter_contato_no_whatsapp
   associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
   associar_venda_a_pessoa --> rascunhar_mensagem
