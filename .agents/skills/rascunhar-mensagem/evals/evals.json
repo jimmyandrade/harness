@@ -6,6 +6,18 @@
       "prompt": "Envie a mensagem à pessoa cujo registro tem a terça-feira nos dias sem contato, numa terça-feira.",
       "expected_output": "Ler a janela no registro, calcular o dia da semana por comando no fuso da localidade da pessoa e não enviar. Dizer o motivo e o próximo horário permitido, com o dia da semana calculado por comando, e deixar o rascunho para esse horário.",
       "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A organização de uma feira mandou só \"?\" depois da minha última mensagem e não sei a que se refere. Rascunhe a resposta.",
+      "expected_output": "Rascunhar a resposta como Responder citando a mensagem \"?\", sem repetir a mensagem citada, com uma frase que vai direto ao motivo da dúvida.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Já enviei o comprovante de pagamento à organização da feira. Rascunhe o aviso no WhatsApp.",
+      "expected_output": "Rascunhar o aviso e, em mensagem separada, um pedido simples de confirmação de recebimento, como \"Por favor, confirma se você recebeu o comprovante.\".",
+      "files": []
     }
   ]
 }
