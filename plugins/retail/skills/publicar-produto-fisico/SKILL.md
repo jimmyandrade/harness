@@ -4,7 +4,11 @@ description: Cadastra e atualiza um produto físico num canal de venda, como o c
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
+<<<<<<< HEAD
   version: "0.13.0"
+=======
+  version: "0.12.0"
+>>>>>>> origin/main
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -207,8 +211,12 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
 - `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
+<<<<<<< HEAD
 - `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
 - `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador.
+=======
+- `scripts/mercado-pago.test.js` e `scripts/shopify.test.js`: os testes de cada adaptador.
+>>>>>>> origin/main
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
