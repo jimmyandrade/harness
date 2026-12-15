@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.147.0](https://github.com/jimmyandrade/harness/compare/v1.146.0...v1.147.0) (2026-12-15)
+
+
+### Features
+
+* give each plugin its own FEATURES.md and skill graph ([#2030](https://github.com/jimmyandrade/harness/issues/2030)) ([18ec8a4](https://github.com/jimmyandrade/harness/commit/18ec8a47600b5478dc0f878c7ba5361c47c0c93a))
+* move the finance and retail skills and agents into their own plugins ([#2028](https://github.com/jimmyandrade/harness/issues/2028)) ([07e4a7e](https://github.com/jimmyandrade/harness/commit/07e4a7ed7d06fb1ef410aca0dc78ab4c33da9a23))
+
+
+### Bug Fixes
+
+* **definir-cuidados-de-conservacao:** accept care recorded on the fabric and appliqué ([#2017](https://github.com/jimmyandrade/harness/issues/2017)) ([d2114ff](https://github.com/jimmyandrade/harness/commit/d2114ff04d8164aa82ad7370fabdf1b4fc0bfb13))
+* name the data source instead of Notion in the definir skills ([#2031](https://github.com/jimmyandrade/harness/issues/2031)) ([#2033](https://github.com/jimmyandrade/harness/issues/2033)) ([a456af1](https://github.com/jimmyandrade/harness/commit/a456af12852f2eae8f78a1e1e16cfeaeb758e321))
+* name the data source instead of Notion in the other skills ([#2034](https://github.com/jimmyandrade/harness/issues/2034)) ([598e33e](https://github.com/jimmyandrade/harness/commit/598e33e76ae1bff3673dff6c4e5be0e67a4048b6))
+* name the session without a terminal instead of Notion in the skills ([#2031](https://github.com/jimmyandrade/harness/issues/2031)) ([#2032](https://github.com/jimmyandrade/harness/issues/2032)) ([e7a3fa0](https://github.com/jimmyandrade/harness/commit/e7a3fa05a7f22666983733be6c5ec1fce4cff4ab))
+* **organizar-emails:** list unlabeled threads by id before falling back to the browser ([#2025](https://github.com/jimmyandrade/harness/issues/2025)) ([bb8f850](https://github.com/jimmyandrade/harness/commit/bb8f85057518d42d7b5df9a39d83a987b117cd79))
+* try MCP first and name channels as MCP conectado or MCP a conectar ([#2024](https://github.com/jimmyandrade/harness/issues/2024)) ([de0e3b5](https://github.com/jimmyandrade/harness/commit/de0e3b56577b34e61a9f760ff72d6b9c7566c37b))
+* **usar-whatsapp-web:** treat a conversation with the team as internal ([#2020](https://github.com/jimmyandrade/harness/issues/2020)) ([858f1e4](https://github.com/jimmyandrade/harness/commit/858f1e4c0a9b46904ef64b370147f5e9061e4d6b))
+
 ## [1.146.0](https://github.com/jimmyandrade/harness/compare/v1.145.0...v1.146.0) (2026-12-14)
 
 
