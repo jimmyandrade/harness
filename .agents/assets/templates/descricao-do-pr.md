@@ -1,8 +1,8 @@
 ---
 name: descricao-do-pr
-description: Formato da parte da descrição de um pull request que conta como a mudança foi feita, com as decisões de implementação e o impacto nos componentes e telas que usam o código alterado.
+description: Formato da parte da descrição de um pull request que conta como a mudança foi feita, com as decisões de implementação, o impacto nos componentes e telas que usam o código alterado e o que olhar no ambiente de dev.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -22,6 +22,23 @@ Entra cada decisão que a pessoa tomou na conversa, com o que ela escolheu e o m
 - <componente ou tela que usa o código alterado: o impacto e a evidência dele>
 
 Sem impacto, diz que não houve e como isso foi conferido.
+
+### O que olhar no ambiente de dev
+
+Entra quando o PR tem preview.
+Fica num bloco de destaque do GitHub, no início da seção que ensina a testar, para a pessoa ver antes do resto.
+
+```markdown
+> [!IMPORTANT]
+> **Preview:** <endereço do preview, como link>
+> **Open:** <página ou URL pronta para abrir>
+> **Look for:** <o que olhar na tela, na aba de rede ou no resultado>
+> **Expected:** <o que deve aparecer e o que indica falha>
+```
+
+O endereço também entra no passo de como testar, como link, mesmo quando já está no bloco.
+O texto do bloco segue `Idioma do PR`, e a sintaxe `[!IMPORTANT]` fica como o GitHub a define.
+Sem uma URL pronta, o bloco diz como achar a página e o item, em vez de deixar a pessoa procurar.
 
 ## Estilo
 
