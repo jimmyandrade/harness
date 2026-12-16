@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
-/** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #884). */
-const AREAS = ["finance", "retail"]
+/** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
+const AREAS = ["finance", "retail", "travel"]
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
 type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }
@@ -38,7 +38,7 @@ test("the core keeps loading the skills and agents of the area plugins, so no co
     assert.deepEqual(list(core.skills), ["./.agents/skills/", ...AREAS.map((area) => `./plugins/${area}/skills/`)], manifest)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
-  const agents = AREAS.flatMap((area) =>
+  const agents = AREAS.filter((area) => existsSync(join(ROOT, "plugins", area, "agents"))).flatMap((area) =>
     readdirSync(join(ROOT, "plugins", area, "agents")).filter((name) => name.endsWith(".md")).sort().map((name) => `./plugins/${area}/agents/${name}`),
   )
   assert.ok(agents.length > 0)

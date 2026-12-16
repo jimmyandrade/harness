@@ -3,7 +3,7 @@ name: cotar-hospedagem
 description: Cota e compara hospedagens candidatas de uma viagem antes de decidir a data e de reservar, lendo a política de viagem, o cadastro de quem viaja e as avaliações mais baixas, e guarda cada candidata, inclusive a recusada, com o motivo. Usada quando a pessoa quer achar, comparar ou escolher onde ficar, mesmo sem dizer cotar. Não serve para responder o que a hospedagem pede depois da reserva, ler a reserva nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-empresa
     - definir-hospedagem
@@ -79,13 +79,13 @@ O preço de uma candidata é o total lido na página do anúncio, não no cartã
 
 ### Passo 4
 
-Guarde toda candidata lida na sessão, sem esperar pedido, no formato do `registro-da-hospedagem`. A que não atende um critério da política é gravada como reprovada, com o motivo na propriedade de motivo, dito pela cláusula da política que ela quebra, ou pela decisão da pessoa, com quem decidiu e quando. Esse registro é o histórico de recusas.
+Guarde toda candidata lida na sessão, sem esperar pedido, no formato do `registro-da-hospedagem`: a acomodação, com o anúncio e o anfitrião, e a estadia em cotação ligada a ela, como `definir-hospedagem` manda. A que não atende um critério da política é gravada como reprovada, com o motivo na propriedade de motivo, dito pela cláusula da política que ela quebra, ou pela decisão da pessoa, com quem decidiu e quando. Esse registro é o histórico de recusas.
 
 O estado de cada hospedagem segue a máquina de estados de `definir-hospedagem`, que lê o nome de cada opção no mapeamento de dados do projeto; sem o nome, pare e peça. Esta habilidade cria a candidata em cotação e a passa a em análise ao ler as avaliações. A pessoa a aprova, a deixa em espera ou a reprova; a habilidade também a reprova quando ela quebra uma cláusula da política. Só a pessoa decide reservar.
 
-Cadastre o anfitrião de toda candidata lida: o perfil da plataforma, por `definir-perfil-social`, com o ID como chave, ligado à hospedagem. A pessoa, por `definir-pessoa`, só entra com nome e sobrenome. Anfitrião empresa liga o perfil à empresa, por `definir-empresa`. Anfitrião conhecido: diga que é o mesmo e o que já se sabe dele.
+Cadastre o anfitrião de toda candidata lida: o perfil da plataforma, por `definir-perfil-social`, com o ID como chave, ligado à acomodação. A pessoa, por `definir-pessoa`, só entra com nome e sobrenome. Anfitrião empresa liga o perfil à empresa, por `definir-empresa`. Anfitrião conhecido: diga que é o mesmo e o que já se sabe dele.
 
-Antes de apresentar uma candidata, procure nas hospedagens já cadastradas o mesmo anúncio, o mesmo anfitrião ou o mesmo estabelecimento. Havendo recusa anterior, mostre o motivo registrado e não a proponha de novo sem a pessoa pedir.
+Antes de apresentar uma candidata, procure nas acomodações já cadastradas o mesmo anúncio, o mesmo anfitrião ou o mesmo estabelecimento, e leia as estadias ligadas a ela. Havendo recusa anterior, mostre o motivo registrado e não a proponha de novo sem a pessoa pedir.
 
 Antes de sugerir onde ficar, leia a avaliação e o motivo de todas as hospedagens anteriores, de qualquer lugar, porque um incidente de uma cidade vale para as outras. A avaliada como evitar não é sugerida, e a avaliada como talvez vem com o motivo.
 
@@ -95,7 +95,7 @@ Com duas ou mais candidatas vivas, ofereça o `comparativo-de-hospedagens`.
 
 Na falta de candidata boa, ou antes de buscar, procure entre as hospedagens anteriores da localidade a avaliada como voltaria e compare, lado a lado, diária, distância em km até o compromisso e avaliação.
 
-Quem volta a uma hospedagem em que já ficou tem o endereço exato registrado. Antes de medir a distância por um ponto aproximado, leia o endereço do cadastro da anterior, o e-mail ou o evento de agenda do check-in e, se faltar, a página da reserva. Grave o endereço também na hospedagem nova.
+Quem volta a uma hospedagem em que já ficou tem o endereço exato registrado na acomodação. Antes de medir a distância por um ponto aproximado, leia o endereço da acomodação, o e-mail ou o evento de agenda do check-in e, se faltar, a página da reserva. Grave o endereço na acomodação e ligue a estadia nova a ela.
 
 O preço de uma hospedagem anterior vem da despesa dela, ligada à viagem: some as despesas de hospedagem da viagem e divida pelas noites. Sem ela, leia valor, noites e taxas com `ler-pagamentos-da-plataforma` e registre-a por `lancar-despesa-da-empresa`, com o recibo.
 

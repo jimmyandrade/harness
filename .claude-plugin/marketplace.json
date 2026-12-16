@@ -42,6 +42,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "travel",
+      "source": "./plugins/travel",
+      "description": "Skills for trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

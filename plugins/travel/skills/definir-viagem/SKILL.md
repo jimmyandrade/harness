@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.5"
+  version: "0.7.6"
   related:
     - acompanhar-veiculo
     - definir-agenda
@@ -32,7 +32,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-As listas e o nome de cada propriedade vêm do mapeamento de dados do projeto. Cadastrar, atualizar, deduplicar ou organizar uma viagem da empresa é esta habilidade. Passagem, roteiro, embarque, decolagem, pouso, transfer, hospedagem, orientação, alteração ou comprovante entra aqui. Perguntar se a viagem já existe, ou em que dia ela cai, também entra, e não cria página. A viagem canônica fica na lista de viagens. Cada marco operacional fica numa linha do cronograma, ligada a essa viagem. Origem e destino são páginas da lista de localidades. A fonte que o pedido usa tem de estar no workspace conectado. Sem ela, pare. Não use lista de outro workspace. Não crie a localidade aqui.
+As listas e o nome de cada propriedade vêm do mapeamento de dados do projeto. Cadastrar, atualizar, deduplicar ou organizar uma viagem da empresa é esta habilidade. Passagem, roteiro, embarque, decolagem, pouso, transfer, hospedagem, orientação, alteração ou comprovante entra aqui. Perguntar se a viagem já existe, ou em que dia ela cai, também entra, e não cria página.
+
+A viagem canônica fica na lista de viagens. Cada marco operacional fica numa linha do cronograma, ligada a essa viagem. Origem e destino são páginas da lista de localidades.
+
+A fonte que o pedido usa tem de estar no workspace conectado. Sem ela, pare. Não use lista de outro workspace. Não crie a localidade aqui.
 
 ```mermaid
 flowchart LR
@@ -83,7 +87,11 @@ Na viagem criada, origem, destino, datas, hospedagem e os investimentos relacion
 
 ### Passo 3
 
-Cada marco com data ou horário próprio fica numa linha do cronograma, ligada a essa viagem. Antes de criar, busque no cronograma pela viagem, pelo nome, pela etapa e pela data. Ida e volta também ficam em linhas distintas. Não substitua essas linhas por um bloco de vários dias. A etapa só recebe um valor que a lista já tem. Chegada ao aeroporto ainda não é uma etapa: o nome da linha carrega essa ação e a etapa fica vazia. Não escreva o marco, o voo, a hospedagem nem a orientação na página da oportunidade nem da inscrição. A oportunidade que a pessoa nomear, e que já existir, liga no marco. Sem ela, não invente. O ponto de contato segue `organizar-ponto-de-contato`.
+Cada marco com data ou horário próprio fica numa linha do cronograma, ligada a essa viagem. Antes de criar, busque no cronograma pela viagem, pelo nome, pela etapa e pela data. Ida e volta também ficam em linhas distintas. Não substitua essas linhas por um bloco de vários dias.
+
+A etapa só recebe um valor que a lista já tem. Chegada ao aeroporto ainda não é uma etapa: o nome da linha carrega essa ação e a etapa fica vazia.
+
+Não escreva o marco, o voo, a hospedagem nem a orientação na página da oportunidade nem da inscrição. A oportunidade que a pessoa nomear, e que já existir, liga no marco. Sem ela, não invente. O ponto de contato segue `organizar-ponto-de-contato`.
 
 ```mermaid
 flowchart LR
@@ -110,7 +118,19 @@ flowchart LR
 
 ### Passo 4
 
-O horário que a passagem ou a pessoa trouxe fica no marco correspondente. O horário do voo não vira embarque, e o embarque não vira decolagem. Transfer, atividade, check-in e chegada não ganham hora aproximada. Número de voo e outra informação sem propriedade própria entram no contexto do marco, sem repetir data, hora ou local. O responsável que a fonte nomear entra nos responsáveis. A nota daquele acontecimento entra no contexto. Cada hospedagem é um registro ligado à viagem, e só entra com nome ou endereço confiável. Sem nome confirmado, o título é o endereço em texto. Não invente o nome. Clima e vestuário é a orientação geral da época: frio, calor, seco, chuva e o tipo de roupa a levar. Não é produto nem variante da empresa. Não invente o campo. Valor coberto pela organização e despesa da pessoa participante permanecem distintos. Cidade, aeroporto, hotel, horário, transfer e responsabilidade só entram com fonte que os confirma. Lacuna, divergência e evidência relevante ficam no corpo da viagem. A oportunidade guarda a missão, o evento ou o compromisso que originou a viagem. O roteiro operacional não entra nela nem na inscrição. Não cole o comprovante no corpo da viagem, da hospedagem nem do marco.
+O horário que a passagem ou a pessoa trouxe fica no marco correspondente. O horário do voo não vira embarque, e o embarque não vira decolagem. Transfer, atividade, check-in e chegada não ganham hora aproximada.
+
+Número de voo e outra informação sem propriedade própria entram no contexto do marco, sem repetir data, hora ou local. O responsável que a fonte nomear entra nos responsáveis. A nota daquele acontecimento entra no contexto.
+
+Cada hospedagem é um registro ligado à viagem, e só entra com nome ou endereço confiável. Sem nome confirmado, o título é o endereço em texto. Não invente o nome.
+
+Clima e vestuário é a orientação geral da época: frio, calor, seco, chuva e o tipo de roupa a levar. Não é produto nem variante da empresa. Não invente o campo.
+
+Valor coberto pela organização e despesa da pessoa participante permanecem distintos. Cidade, aeroporto, hotel, horário, transfer e responsabilidade só entram com fonte que os confirma.
+
+Lacuna, divergência e evidência relevante ficam no corpo da viagem.
+
+A oportunidade guarda a missão, o evento ou o compromisso que originou a viagem. O roteiro operacional não entra nela nem na inscrição. Não cole o comprovante no corpo da viagem, da hospedagem nem do marco.
 
 Com o link ou o código da reserva e sem nome ou endereço, leia a reserva antes de perguntar, nesta ordem: MCP conectado, MCP a conectar, CLI da plataforma, API, skill e, por último, o navegador.
 No navegador, a página que pede login abre na aba em que a pessoa entrou.

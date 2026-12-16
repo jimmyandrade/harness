@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.35.1"
+  version: "0.37.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -112,7 +112,9 @@ Não crie rotina para a reserva: etiquete a conversa do e-mail como aguardando r
 
 A hospedagem manda o que falta, como a senha de acesso, perto do check-in: não espere ela escrever primeiro.
 
-Antes de perguntar ao anfitrião sobre acesso e garagem, leia a conversa da reserva, a mensagem automática de boas-vindas dele e o cadastro da estadia anterior com ele, e não pergunte o que já foi respondido ou combinado.
+Antes de perguntar ao anfitrião sobre acesso e garagem, leia a conversa da reserva, a mensagem automática de boas-vindas dele e a acomodação, com as estadias anteriores nela, e não pergunte o que já foi respondido ou combinado.
+
+O acesso tem camadas: a portaria do prédio, a garagem e a unidade, cada uma com o seu meio, como Face ID, interfone, teclado numérico ou chave. O método de check-in que a plataforma mostra fala de uma camada só, em geral a unidade. Antes de perguntar, leia as propriedades de acesso da acomodação, pelos nomes do mapeamento de dados do projeto. A pergunta cita cada camada pelo nome e nunca põe o meio de uma camada como alternativa ao de outra, como "Face ID ou teclado" quando o Face ID abre a garagem e o teclado abre a porta.
 
 Do que falta, pergunte os dias e os horários da garagem de parceiro, se é preciso interfonar e se há outra opção quando fecha cedo. Compare a resposta com a hora mais tarde em que a pessoa volta e registre-a.
 
@@ -131,15 +133,20 @@ Registre em quantos minutos cada resposta veio, para saber quando conferir.
 ### Passo 6
 
 O dado da hospedagem vai nas propriedades da página, nunca no corpo dela.
+
+O lugar e a estadia são dois registros, nas duas listas que o mapeamento de dados do projeto indica. A acomodação guarda o lugar: o anúncio, o endereço e o complemento, o anfitrião, o acesso por camada e a avaliação do lugar. A estadia guarda uma ida ou uma cotação: a viagem, o estado, as datas, os hóspedes, o código da reserva, a política de reembolso e a avaliação daquela estadia, e se liga a uma acomodação.
+
+Antes de criar a estadia, procure a acomodação pelo link do anúncio, pelo anfitrião ou pelo endereço e, sem ela, crie-a. Voltar ao mesmo lugar é estadia nova ligada à mesma acomodação, que já traz o acesso e o histórico, sem copiar nada. Sem a lista de acomodações no mapeamento, grave o lugar na própria estadia e recomende a lista.
 Uma hospedagem nova nasce do modelo de hospedagem do banco, cujo aviso no topo repete essa regra.
 As propriedades da hospedagem seguem o `registro-da-hospedagem`.
+O meio de acesso de cada camada vai na propriedade de acesso dela, na acomodação, e o passo a passo, com a fonte, nas instruções de acesso da acomodação, pelos nomes do mapeamento. O que muda a cada reserva, como o anfitrião cadastrar o Face ID de novo, vai em comentário datado na estadia. Senha, código e Wi-Fi nunca vão para a fonte de dados. O código da reserva vai na propriedade própria, nunca no complemento do endereço. Sem a propriedade, diga a limitação e recomende-a.
 Uma viagem pode ter várias hospedagens, cada uma com o seu registro. Viagem longa com poucas noites cadastradas é lacuna: pergunte onde ficou nas outras.
 
 O estado da hospedagem é uma máquina de estados, e a habilidade lê o nome de cada opção no mapeamento de dados do projeto; sem o nome, pare e peça. Os estados são: em cotação, em análise, em espera, aprovada, reserva pedida, reservada e os finais reprovada, cancelada e concluída. Aprovada diz que a pessoa gostou da hospedagem, não que decidiu reservar nela.
 
 As transições até a decisão são de `cotar-hospedagem`: ela cria a candidata em cotação, a passa a em análise ao ler as avaliações e a reprova quando quebra uma cláusula da política. A pessoa a aprova, a deixa em espera ou a reprova.
 
-Só a pessoa decide reservar: a habilidade registra o pedido enviado como reserva pedida e, com a confirmação da plataforma ou do hotel, como reservada. Reservada vira concluída depois do check-out. Cancelada é só a reserva efetuada e depois cancelada; a recusada antes de reservar é reprovada, com o motivo. De toda hospedagem usada, guarde o link do anúncio na própria hospedagem, para a pessoa poder voltar a ela.
+Só a pessoa decide reservar: a habilidade registra o pedido enviado como reserva pedida e, com a confirmação da plataforma ou do hotel, como reservada. Reservada vira concluída depois do check-out. Cancelada é só a reserva efetuada e depois cancelada; a recusada antes de reservar é reprovada, com o motivo. De toda hospedagem usada, guarde o link do anúncio na acomodação, para a pessoa poder voltar a ela.
 
 A política de reembolso é dado estruturado, não texto. A data da reserva, até quando o reembolso é integral, até quando é parcial e o percentual do parcial vão nas propriedades da seção de política de reembolso da hospedagem, lidas no mapeamento de dados do projeto, e o complemento do endereço nunca guarda nenhum deles. A hora que a plataforma não mostra fica vazia, nunca estimada, e a situação do cancelamento é calculada, não digitada. Sem a propriedade, diga a limitação e recomende-a, sem gravar noutro campo e sem criar a propriedade sem a autorização da pessoa.
 
@@ -156,7 +163,7 @@ Para completar viagens passadas, leia o histórico de reservas na conta de quem 
 Leia só datas, horários e o primeiro nome do anfitrião e compare com a fonte de dados. A reserva vale mais que a cotação: a data e o status vêm dela.
 Hospedagem paga por terceiro não aparece na plataforma: pergunte quem pagou.
 A tabela do que achou cita, em cada linha, a viagem e o ponto de contato, ou diz que não há. Viagem sem ponto de contato também é viagem, e se cadastra por `definir-viagem`.
-Com só o primeiro nome do anfitrião, não cadastre a pessoa: fica o perfil da plataforma ligado à hospedagem.
+Com só o primeiro nome do anfitrião, não cadastre a pessoa: fica o perfil da plataforma ligado à acomodação.
 Grave só depois que a pessoa aprovar a tabela.
 Na tela de pagamento de uma reserva, não escolha, não troque nem confirme a forma de pagamento e não pague: quem paga é a pessoa. A forma marcada pela plataforma não vale como resposta. Pergunte a forma e a conta, mostre o total e pare. A compra de um item segue `realizar-compra`.
 
@@ -220,6 +227,8 @@ A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se v
 - A reserva da plataforma parece mostrar a estadia vivida. Quem trocou de lugar no meio mostra o período reservado, e o vivido é o que a pessoa conta.
 - A conta logada parece ter todas as reservas. Cada pessoa tem a sua.
 - A vaga oferecida parece valer a qualquer hora. A garagem de parceiro tem horário e pode pedir interfone.
+- Voltar ao mesmo anúncio parece pedir uma hospedagem copiada da anterior. É estadia nova ligada à mesma acomodação, e o acesso, o endereço e o anfitrião ficam só nela.
+- O método de check-in da plataforma parece o acesso inteiro. Ele fala de uma camada, e a garagem e o prédio podem ter outro meio.
 - O nome civil de quem tem nome social só sai como `Nome civil na resposta` manda, ou se a pessoa pedir.
 - O pedido de documento some com a tradução automática: leia o original.
 - Dado sensível não vira memória, nota nem comentário: fica no cadastro e na resposta enviada.

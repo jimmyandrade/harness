@@ -36,7 +36,6 @@ flowchart LR
     comentar_em_post["comentar-em-post"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    cotar_hospedagem["cotar-hospedagem"]
     criar_enquete["criar-enquete"]
     criar_oportunidade["criar-oportunidade"]
     criar_ponto_de_contato["criar-ponto-de-contato"]
@@ -45,13 +44,11 @@ flowchart LR
     definir_cartao["definir-cartao"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
-    definir_hospedagem["definir-hospedagem"]
     definir_inscricao["definir-inscricao"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
-    definir_viagem["definir-viagem"]
     enviar_email["enviar-email"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -71,6 +68,11 @@ flowchart LR
     conciliar_venda["conciliar-venda"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
+  end
+  subgraph travel["travel"]
+    cotar_hospedagem["cotar-hospedagem"]
+    definir_hospedagem["definir-hospedagem"]
+    definir_viagem["definir-viagem"]
   end
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
