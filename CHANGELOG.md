@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.149.1](https://github.com/jimmyandrade/harness/compare/v1.149.0...v1.149.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **lancar-despesa-da-empresa:** register the payee, the durable good and the receipt in the same run ([#2056](https://github.com/jimmyandrade/harness/issues/2056)) ([11e1173](https://github.com/jimmyandrade/harness/commit/11e117366275866c0af4bd18a013921735ff95a6))
+
 ## [1.149.0](https://github.com/jimmyandrade/harness/compare/v1.148.2...v1.149.0) (2026-12-15)
 
 
