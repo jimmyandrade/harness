@@ -1,10 +1,10 @@
 ---
 name: publicar-produto-fisico
-description: Cadastra e atualiza um produto físico num canal de venda, como o catálogo do Mercado Pago da maquininha, pelas regras comuns a todo canal e pelo adaptador do canal. Usada quando um produto do registro precisa estar num canal, ou ser corrigido lá, mesmo sem dizer publicar. NÃO serve para cadastrar o produto no registro, registrar o preço, lançar a venda, sincronizar estoque nem auditar onde o produto está.
+description: Cadastra, atualiza e tira do ar um produto físico num canal de venda, como o catálogo do Mercado Pago, pelas regras comuns a todo canal e pelo adaptador do canal. Usada quando um produto do registro precisa estar num canal, ou ser corrigido lá, mesmo sem dizer publicar. NÃO serve para cadastrar o produto no registro, registrar o preço, lançar a venda, sincronizar estoque nem auditar onde o produto está.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -32,6 +32,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade do limite de fotos do canal": ""
 # `Propriedade da campanha ativa do canal` diz o código da campanha em que o canal vende agora, num canal que vende por campanha. O nome dela é do negócio. Vazia: pergunte uma vez e recomende o campo, sem criar a propriedade.
 "Propriedade da campanha ativa do canal": ""
+# `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga cada produto aos canais em que ele está.
+"Banco das publicações de produto": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -49,7 +51,7 @@ Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem tam
 
 Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
 
-Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture` e `verify`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
 
 Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
 
@@ -89,6 +91,16 @@ O estoque segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir at�
 
 ### Passo 7
 
+Tirar do ar é desativar, nunca excluir: o canal guarda o produto, para religar depois. Vale para um produto, para uma coleção encerrada e para o fim do contrato com uma marca.
+
+Liste as publicações de cada produto no `Banco das publicações de produto` e procure cada um nos canais do `Banco dos canais de venda`, porque uma publicação pode não estar registrada. Mostre a lista por canal e espere o sim antes de desativar.
+
+Desative cada uma com `deactivate` e leia o `ok`, que vem da releitura. Canal que declara `deactivate` em `unsupported` fica na resposta, com o que a pessoa faz nele. Com o `ok`, marque a publicação como encerrada no banco das publicações. Sem o `ok`, mostre o estado que voltou e não marque.
+
+Diga ao fim o que saiu do ar em cada canal, o que ficou e por quê.
+
+### Passo 8
+
 O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pago:
 
 - Cadastre sempre com variações, mesmo com uma variante só. O produto único não vira produto com variações, e refazer pede excluí-lo, com o sim da pessoa.
@@ -98,6 +110,7 @@ O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pag
 - Nome acima de 60 caracteres ou descrição acima de 2500: mostre o corte proposto e espere o sim.
 - `ERROR` sem detalhe na criação veio de uma letra fora do latim comum, como o ẽ: troque e diga o que trocou.
 - Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
+- O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
 A BlackZAP:
 
@@ -105,9 +118,14 @@ A BlackZAP:
 - Cada produto aceita uma só subcategoria, que decide onde a oferta aparece no bot. Escolha com a pessoa, entre as da categoria, e mostre a troca antes de gravar.
 - O `price` é o preço cheio e o `offerPrice` é o da oferta, com o `discountPercent` entre os dois. A oferta é da campanha: pergunte o valor quando o registro não o tiver.
 - O nome tem até 120 caracteres, e o portal não tem SKU nem estoque.
+- O `deactivate` desliga a oferta só na campanha configurada. Encerrar em todas as campanhas pede um `deactivate` por campanha.
 - A pessoa entra no portal. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
 
-### Passo 8
+A Shopify:
+
+- O `deactivate` arquiva o produto inteiro, com todas as variantes. Ele sai da loja e de todo canal ligado a ela, como o TikTok Shop, e fica no painel, para religar.
+
+### Passo 9
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -162,6 +180,13 @@ Se você gravar um SKU que começa em hífen, tem acento ou repete o de outro pr
 1. Passe o SKU por `isValidSku` antes de gravar.
 2. Inválido: grave sem SKU e diga o que falta no registro.
 
+### Produto excluído para sair do ar
+
+Se você excluir o produto do canal para tirá-lo do ar, perde a foto, a descrição e o histórico, e religar vira um cadastro novo.
+
+1. Use `deactivate`.
+2. Exclua só com o pedido da pessoa.
+
 ### Preço escolhido em silêncio
 
 Se você grava o primeiro preço que achou, o canal cobra um valor que a pessoa não decidiu.
@@ -182,6 +207,8 @@ Carreguei o `port.js` e o adaptador do Mercado Pago na página do painel. O `fin
 Listei o catálogo e montei cada produto que faltava com o preço da coluna que a pessoa indicou. Subi a foto da loja virtual quando havia e gravei em lotes de uns 10. Gravei sem SKU o que o registro repetia em produtos diferentes. Reli a lista inteira, por página, e disse o que ficou sem foto, sem descrição e sem SKU.
 
 ## Casos-limite
+
+- Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
 
 - Mais fotos na fonte que o limite: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
 - O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
@@ -205,7 +232,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 - `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)` e `compareFields(registro, canal)`, e o `productAdapters` que cada adaptador preenche.
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
-- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Um teste ou uma página o liga com `connect(execute)`.
+- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
 - `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
 - `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador.
