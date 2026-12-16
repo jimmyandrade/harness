@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -48,6 +48,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 O registro de produtos do projeto manda: nome, descrição, preço, custo, tamanhos e SKU saem dele, e o canal é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU. Produto sem custo no registro entra com o custo vazio, e a resposta diz que falta.
 
 Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
+
+Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome no título, na descrição e nos campos de SEO do registro e do canal. Achado, avise antes de enviar, mostre o trecho e proponha o texto com o nome atual, no registro e em cada canal. O canal que ainda mostra o nome antigo também entra no aviso, com o endereço antigo redirecionado onde o canal deixa.
 
 Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
 
@@ -158,6 +160,13 @@ Se você buscar pelo título e disser que o produto não existe, um produto reno
 
 1. Busque pelo SKU e pelas Variações de nome.
 2. Só diga que não existe depois dessas buscas.
+
+### Nome antigo no texto
+
+Se você copiar a descrição do registro sem conferir, o produto renomeado vai ao canal com o nome anterior.
+
+1. Compare o texto com as Variações de nome.
+2. Avise e proponha a troca antes de enviar.
 
 ### Produto duplicado
 
