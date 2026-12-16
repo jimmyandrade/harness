@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.46.1"
+  version: "0.47.0"
   models:
     - descricao-do-pr
   related:
@@ -130,7 +130,7 @@ Dependência, documentação e mudança sem diferença na tela ficam de fora.
 Se a mudança foi validada fora dos checks do PR, como num teste local, num ambiente de teste ou num teste que só roda depois do merge, e a tarefa não tem o registro dos resultados dessa validação, siga `registrar-resultados-da-validacao-na-tarefa` antes de tirar o PR do rascunho.
 Sem o registro, o PR fica em rascunho e a resposta diz o que falta.
 Validação que os próprios checks do PR já mostram fica de fora.
-Com o preview do PR publicado, o endereço dele entra na descrição do PR e na tarefa, como `registrar-resultados-da-validacao-na-tarefa` manda.
+Com o preview do PR publicado, o endereço dele entra na tarefa e, no bloco `O que olhar no ambiente de dev` de `descricao-do-pr`, na descrição.
 A descrição segue o modelo de saída `descricao-do-pr`: como a mudança foi feita, cada decisão tomada na conversa com o motivo e o impacto nos componentes e telas que usam o código alterado. A tarefa guarda o escopo e os critérios de aceitação, não o como.
 Depois do push, uma vez, confira o título e a descrição contra o código que subiu e contra `Idioma do PR`. Vários commits no mesmo push são uma conferência só. Se um dos dois deixou de contar o que a branch faz, atualize os dois antes de responder.
 Com o PR ainda aberto no GitHub, quando a evidência muda (um teste passou ou falhou depois do que a descrição diz, saiu o preview, chegou a imagem), atualize na mesma rodada a descrição e a tarefa, com a mesma informação nos dois. A tarefa segue `registrar-resultados-da-validacao-na-tarefa`: edite o comentário que já existe e não crie outro. Antes de dizer que um dos dois está atualizado, releia-o.
