@@ -23,6 +23,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Properties**:
   - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.0
   - Does not publish or fix the product
+  - Reads `Fonte da verdade das fotos` and reports each channel photo with no counterpart there, or with one not yet approved
 - **Test Criteria**:
   - [x] The skill is present at that path
 

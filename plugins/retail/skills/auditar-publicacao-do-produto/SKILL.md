@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -31,6 +31,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""
+# `Fonte da verdade das fotos` é o lugar onde cada foto do produto é aprovada ou reprovada, como o registro de fotos tratadas. Vazio: não confira a origem das fotos e diga que o parâmetro falta.
+"Fonte da verdade das fotos": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -54,6 +56,7 @@ Antes de conferir, liste os canais e o meio de leitura que a sessão tem para ca
 
 Em cada canal com meio, confira se o produto existe, se está ativo e visível, com qual nome, qual preço de venda e quais variantes. Compare com o produto de origem e com o link do registro.
 Confira também as fotos: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
+Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
 ### Passo 5
@@ -61,12 +64,20 @@ Um canal que lista o produto só prova que ele existe lá: diga se o status é d
 Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado.
 Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
+A foto sem par entra como proposta de trazê-la à fonte, ligada ao produto e à espera de revisão, sem aprovar por ela.
 
 ### Passo 6
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Foto do canal fora da fonte
+
+Se você contar as fotos do canal sem procurar cada uma na fonte, uma foto que ninguém aprovou continua publicada.
+
+1. Procure o par de cada foto do canal em `Fonte da verdade das fotos`.
+2. Diga a que não tem par e proponha trazê-la para revisão.
 
 ### Não consegui conferir
 
