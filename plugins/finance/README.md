@@ -20,6 +20,7 @@ flowchart LR
     definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     definir_planejamento_financeiro["definir-planejamento-financeiro"]
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
+    enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     fazer_fechamento["fazer-fechamento"]
     identificar_pagamento["identificar-pagamento"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
@@ -31,6 +32,7 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
     comentar_em_post["comentar-em-post"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
@@ -132,6 +134,10 @@ flowchart LR
   definir_prestacao_de_contas --> procurar_email
   definir_prestacao_de_contas --> redigir_com_tom_de_voz
   definir_prestacao_de_contas --> usar_whatsapp_web
+  enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
+  enviar_comprovante_de_pagamento --> enviar_email
+  enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
+  enviar_comprovante_de_pagamento --> rotular_item
   fazer_fechamento --> consultar_responsavel_pela_oportunidade
   fazer_fechamento --> criar_ponto_de_contato
   fazer_fechamento --> definir_conta_bancaria
