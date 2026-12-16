@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.150.0](https://github.com/jimmyandrade/harness/compare/v1.149.1...v1.150.0) (2026-12-16)
+
+
+### Features
+
+* **publicar-produto-fisico:** take a product or a closed collection off every channel ([#2064](https://github.com/jimmyandrade/harness/issues/2064)) ([714e8d6](https://github.com/jimmyandrade/harness/commit/714e8d6c2f6d4a41442cacf11ce7c2e361a2f922))
+
+
+### Bug Fixes
+
+* **registrar-evidencia-visual:** try the MCP to connect before the command line when uploading images ([#2060](https://github.com/jimmyandrade/harness/issues/2060)) ([368bd49](https://github.com/jimmyandrade/harness/commit/368bd498e96ab8b022ba103f8986db1dd41ed6e3))
+
 ## [1.149.1](https://github.com/jimmyandrade/harness/compare/v1.149.0...v1.149.1) (2026-12-16)
 
 
