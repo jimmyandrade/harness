@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.34.2"
+  version: "0.35.1"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -117,6 +117,8 @@ Antes de perguntar ao anfitrião sobre acesso e garagem, leia a conversa da rese
 Do que falta, pergunte os dias e os horários da garagem de parceiro, se é preciso interfonar e se há outra opção quando fecha cedo. Compare a resposta com a hora mais tarde em que a pessoa volta e registre-a.
 
 Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com os dois horários explícitos, junto das perguntas que a chegada tarde torna necessárias, como se o acesso já cadastrado basta ou se o primeiro acesso passa pela portaria, e se o check-in nesse horário é possível. Agradeça de novo a gentileza anterior, se houve.
+
+Antes de propor ao anfitrião uma data nova, como remarcar a reserva, abra o anúncio com o período proposto e o número de hóspedes, confira que as datas estão livres e anote o preço que a plataforma mostra. Quem decide é a caixa de reserva do anúncio, com o total e o botão de reservar, não o calendário: um dia marcado como disponível pode estar preso ao check-out de outra reserva. Proponha só o período livre e diga à pessoa o preço lido. Com o período ocupado, mostre à pessoa as datas livres mais próximas antes do rascunho.
 
 O que a mensagem de boas-vindas pede, como dado dos hóspedes e do veículo, vai nessa mesma mensagem, pelo Passo 3. Toda mensagem com dado termina pedindo que o anfitrião confirme que recebeu e que o check-in está certo.
 
