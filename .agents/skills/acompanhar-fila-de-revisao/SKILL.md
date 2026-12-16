@@ -3,7 +3,7 @@ name: acompanhar-fila-de-revisao
 description: Roda o ciclo da fila de revisão de pull requests. Confere o horário, cuida primeiro dos seus PRs, acha os pedidos, fecha o laço dos já revisados, escolhe o próximo, revisa um por execução e prepara o aviso a quem pediu. Os avisos ficam só como rascunho, com o link. Não serve para revisar sozinha nem achar pedidos por conta própria.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.9.2"
   related:
     - enviar-mensagem-no-slack
     - evoluir-habilidade
@@ -90,6 +90,8 @@ Ordene o resto da fila pela `Ordem da fila`, com a `Prioridade por repositório`
 Revise o primeiro item da fila, até o número de `Revisões por execução`, chamando `publicar-revisao-de-codigo`.
 Antes de revisar o item, leia a thread do pedido dele e ponha o link na ficha. Sem pedido achado, diga onde procurou.
 A revisão sempre passa por ela, que chama `levantar-contexto-do-pull-request`, a cópia de trabalho separada e `priorizar-itens`. Nunca revise só lendo o diff nem com a `code-review` do Claude sozinha, e nunca mexa no clone da pessoa.
+Isso vale também para PR de documentação ou pequeno: o risco só muda o esforço da `code-review`, nunca as etapas. Cada skill é chamada pela ferramenta de skills, e ler os arquivos delas e aplicar o que dizem à mão não conta.
+Se um subagente revisa, o pedido dele manda chamar cada skill pelo nome, e o relatório diz quais foram chamadas. Relatório que diz ter aplicado uma etapa lendo direto não vale: refaça a etapa pela skill.
 O link de um PR que a pessoa manda no meio da execução, sem mais texto, é um pedido de revisão: ele entra como primeiro item e segue o mesmo caminho.
 Não revise um PR que a skill de achar pedidos marcou como não pronto. Quem revisa trata do estado do PR, da cópia separada e da limpeza.
 
@@ -145,6 +147,14 @@ Se você parar o ciclo porque o primeiro item espera um check, com `Check em and
 1. Marque o PR como esperando checks.
 2. Siga para o próximo da fila.
 3. Repasse `Check em andamento` a `publicar-revisao-de-codigo`, para ela não esperar de novo o check que a fila já decidiu pular.
+
+### Etapa aplicada à mão em PR de documentação
+
+Se você pular `levantar-contexto-do-pull-request` ou `priorizar-itens` porque o PR só muda documentação, ou aceitar o relatório de um subagente que leu o que elas pedem e aplicou à mão, a revisão sai sem a ficha e sem a classificação que a pessoa espera.
+
+1. Chame cada skill pela ferramenta de skills, também em PR pequeno.
+2. Ao delegar, peça o nome de cada skill chamada no relatório.
+3. Relatório sem as chamadas volta ao subagente antes de seguir.
 
 ### Aviso por mensagem direta
 
@@ -206,6 +216,7 @@ Eram dez da noite, fora do horário de trabalho. Encerrei sem varrer nada.
 
 ## Pegadinhas
 
+- PR só de documentação parece dispensar as skills de contexto e de prioridade. Ele dispensa só esforço da `code-review`, e as etapas ficam.
 - A fila é cíclica: uma review nova manda o PR para o fim.
 - O laço lê só o GitHub. Não depende de pedido na conversa nem de mensagem direta.
 - Um laço ou um GitHub com candidatos parece dispensar o Slack. A conversa é varrida de qualquer jeito.
