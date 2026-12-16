@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.154.0](https://github.com/jimmyandrade/harness/compare/v1.153.0...v1.154.0) (2026-12-16)
+
+
+### Features
+
+* **criar-pull-request:** add a highlighted block with what to check in the dev environment ([#2078](https://github.com/jimmyandrade/harness/issues/2078)) ([b2c4717](https://github.com/jimmyandrade/harness/commit/b2c47176439ad32399df88d7b31a027aa9686612))
+* **definir-hospedagem:** check the listing's availability before proposing new dates to the host ([#2081](https://github.com/jimmyandrade/harness/issues/2081)) ([41b7a56](https://github.com/jimmyandrade/harness/commit/41b7a567482864d0a138a81f7a19051f1a4abbeb))
+* **responder-a-pessoa:** always send the preview link when talking about a PR preview ([#2076](https://github.com/jimmyandrade/harness/issues/2076)) ([2498d2b](https://github.com/jimmyandrade/harness/commit/2498d2b9354e7c780680e066f497ca2d0f8453af))
+
+
+### Bug Fixes
+
+* **acompanhar-fila-de-revisao:** never skip the review skills for documentation PRs ([#2079](https://github.com/jimmyandrade/harness/issues/2079)) ([561983d](https://github.com/jimmyandrade/harness/commit/561983d5bfdfa844793ac773b94f7344e35f0995))
+* **ler-conversa-no-whatsapp:** label and save the contact before the summary, even when the request is urgent ([#2080](https://github.com/jimmyandrade/harness/issues/2080)) ([a8645e4](https://github.com/jimmyandrade/harness/commit/a8645e4ef75271475eacb10511f3eefd791fbf11))
+
 ## [1.153.0](https://github.com/jimmyandrade/harness/compare/v1.152.1...v1.153.0) (2026-12-16)
 
 
