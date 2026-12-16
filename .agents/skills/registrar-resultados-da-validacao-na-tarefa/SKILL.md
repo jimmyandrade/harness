@@ -3,7 +3,7 @@ name: registrar-resultados-da-validacao-na-tarefa
 description: Registra na tarefa, num comentário só, os resultados da validação de cada etapa (local, preview do PR, pré-produção e produção), com o endereço do ambiente, para comprovar que foi testada. Usada quando a tarefa muda de etapa ou um teste novo roda, mesmo sem dizer comentar. Não serve para escrever a descrição, mudar o status nem registrar evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - registrar-validacao-na-tarefa
   related:
@@ -87,6 +87,7 @@ A mensagem do Slack é escrita por `pedir-revisao-de-pr-no-slack`: aqui você s�
 Sem preview publicado pelo projeto, diga isso. Não invente endereço.
 O preview demora a subir depois do push.
 Enquanto o deploy roda, a resposta traz o link da execução, a página do run nos checks do pull request, e o repete quando ele termina.
+A resposta que fala do preview traz o endereço dele como link, mesmo quando já foi dito antes.
 Quando a validação precisa de um item de teste num sistema de conteúdo, como uma entrada num CMS, descubra antes de criá-lo de qual ambiente o preview lê, pela configuração do deploy ou por quem cuida do sistema.
 Um item criado noutro ambiente não aparece no preview, e criar conteúdo no ambiente de produção espera o sim da pessoa.
 
