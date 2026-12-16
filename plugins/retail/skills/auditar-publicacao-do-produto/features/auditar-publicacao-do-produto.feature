@@ -48,3 +48,12 @@ Funcionalidade: Auditar publicação do produto
       Dado que o canal não tem limite de fotos registrado
       Quando a habilidade audita o produto
       Então ela diz que o limite falta e recomenda o campo
+
+  Regra: toda foto do canal é aprovada na fonte
+
+    Exemplo: Foto do canal sem par na fonte
+      Dado que o canal mostra uma foto do produto que a fonte da verdade das fotos não tem
+      Quando a habilidade audita o produto
+      Então ela aponta a foto, com o arquivo e a posição no canal, mesmo dentro do limite
+      E propõe trazê-la à fonte, à espera de revisão
+      Mas não a dá por aprovada
