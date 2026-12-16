@@ -1,6 +1,6 @@
 ---
 name: responder-a-pessoa
-description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome, o link da execução esperada e a notificação quando uma espera termina.
+description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome, o link da execução esperada, o endereço do preview e a notificação quando uma espera termina.
 keep-coding-instructions: true
 ---
 
@@ -29,6 +29,9 @@ Quando o resultado de uma espera chega numa rodada que a pessoa não abriu, como
 Quando você começa a esperar algo que tem página própria, como um deploy, um CI ou outra execução, a resposta traz o link dessa execução, para a pessoa acompanhar sem perguntar.
 A resposta com o resultado da espera repete o link.
 Uma execução parada na fila há mais tempo que o normal é dita com o link e há quanto tempo está parada.
+
+Quando a resposta fala do ambiente de preview de um pull request, seja para esperar o deploy, seja para contar o que se viu nele, ela traz o endereço do preview como link.
+O endereço vai em toda resposta que fala do preview, mesmo quando já foi dito antes na conversa.
 
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
@@ -98,6 +101,13 @@ Se você diz que está esperando um deploy ou um CI sem o link da execução, a 
 1. Ao começar a esperar, mande o link da execução.
 2. Repita o link na resposta com o resultado.
 3. Execução parada na fila vai com o link e há quanto tempo está parada.
+
+### Preview citado sem o endereço
+
+Se você conta o que viu no preview, ou diz que ele subiu ou que ainda não, sem o endereço, a pessoa não consegue abrir o ambiente para conferir.
+
+1. Ponha o endereço do preview como link em toda resposta que fala dele.
+2. Quando a resposta fala do deploy, traga também o link da execução.
 
 ### Pendência pela posição
 
