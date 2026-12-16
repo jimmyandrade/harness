@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.155.0](https://github.com/jimmyandrade/harness/compare/v1.154.0...v1.155.0) (2026-12-16)
+
+
+### Features
+
+* **acompanhar-fila-de-revisao:** record the queue state through a configurable command ([#2088](https://github.com/jimmyandrade/harness/issues/2088)) ([40e4361](https://github.com/jimmyandrade/harness/commit/40e4361895df7acf8761d87e130ff663a3d4d5eb))
+* **definir-hospedagem:** split the place into an accommodation and move the travel skills into a plugin ([#2082](https://github.com/jimmyandrade/harness/issues/2082)) ([69770b0](https://github.com/jimmyandrade/harness/commit/69770b0e47a88624ab89cc7ec0a354ac04ea597e))
+* **usar-whatsapp-web:** save a page script to scan the chat list, read a chat and change its lists ([#2087](https://github.com/jimmyandrade/harness/issues/2087)) ([d2be38b](https://github.com/jimmyandrade/harness/commit/d2be38b30f316ffe0436a1195964e138110753eb))
+
 ## [1.154.0](https://github.com/jimmyandrade/harness/compare/v1.153.0...v1.154.0) (2026-12-16)
 
 
