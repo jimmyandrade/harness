@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.152.0](https://github.com/jimmyandrade/harness/compare/v1.151.0...v1.152.0) (2026-12-16)
+
+
+### Features
+
+* **publicar-produto-fisico:** publish and take off products by brand, for collabs and partner brands ([#2069](https://github.com/jimmyandrade/harness/issues/2069)) ([f568cbd](https://github.com/jimmyandrade/harness/commit/f568cbda200bcf44991c0e728db982c99d025390))
+
 ## [1.151.0](https://github.com/jimmyandrade/harness/compare/v1.150.0...v1.151.0) (2026-12-16)
 
 
