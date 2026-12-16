@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.151.0](https://github.com/jimmyandrade/harness/compare/v1.150.0...v1.151.0) (2026-12-16)
+
+
+### Features
+
+* **criar-oportunidade:** create the edition from the list's default template ([#2066](https://github.com/jimmyandrade/harness/issues/2066)) ([66d92f1](https://github.com/jimmyandrade/harness/commit/66d92f1bec2b04fd87498b456f681ab6f01b8a01)), refs [#2065](https://github.com/jimmyandrade/harness/issues/2065)
+
 ## [1.150.0](https://github.com/jimmyandrade/harness/compare/v1.149.1...v1.150.0) (2026-12-16)
 
 
