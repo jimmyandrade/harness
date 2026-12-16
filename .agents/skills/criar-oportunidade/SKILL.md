@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.28.4"
+  version: "0.29.0"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -111,7 +111,7 @@ Ao cadastrar a edição, grave na mesma gravação o nome da etiqueta de e-mail 
 
 ### Passo 7
 
-Revisar o conteúdo, o corpo ou as anotações de uma edição que já existe segue `revisar-oportunidade`. Uma edição nova nasce sem bloco de anotações, sem callout e sem comentário: não os escreva aqui. O corpo também não recebe aviso de que a página foi criada por automação nem lista do que falta verificar: a verificação feita e a pendência vão nas notas de curadoria.
+Revisar o conteúdo, o corpo ou as anotações de uma edição que já existe segue `revisar-oportunidade`. A edição nova nasce do modelo padrão da lista, quando há um, com o conteúdo dele como veio. Fora dele, não escreva anotações, callout nem comentário. O corpo também não recebe aviso de que a página foi criada por automação nem lista do que falta verificar: a verificação feita e a pendência vão nas notas de curadoria.
 
 ### Passo 8
 
