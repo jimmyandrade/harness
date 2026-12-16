@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Padrão do nome do contato": "<nome> (<organização>)"
 # `Propriedade das etiquetas do contato` é o nome da propriedade da página da pessoa que guarda as etiquetas dela, como quem já pagou. Cada etiqueta vira uma lista do WhatsApp Business com o mesmo nome. Vazio, não espelha.
 "Propriedade das etiquetas do contato": ""
+# `Notas de comunicação no contato`: `sim` grava no campo de notas do contato, na conta comercial, como lidar com ele. `não` não grava.
+"Notas de comunicação no contato": "sim"
 ```
 
 ## Instruções
@@ -50,7 +52,9 @@ A sessão que pede uma leitura ou um envio inclui no pedido o link da página da
 
 ### Passo 2
 
-A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. A nota é a de `Notas de comunicação no contato`, de `usar-whatsapp-web`: leia o campo antes e acrescente, sem apagar.
+A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. Leia o campo antes e acrescente, sem apagar.
+
+Com `Notas de comunicação no contato` em `sim`, a nota, "Adicione notas sobre seu cliente." na conta comercial, guarda também o que a conversa ensinou sobre como falar com o contato: o caminho do menu, o horário do atendimento, a janela de resposta e o e-mail de apoio, com a data. Senha, código e documento de pessoa não entram.
 Contato sem o link o recebe assim que a dona abre a conversa, sem pedir. A pessoa ou a empresa sem página é cadastrada por `definir-pessoa` ou `definir-empresa` na mesma rodada, sem perguntar à pessoa se pode.
 Depois de enviar e depois de receber, a troca entra num comentário datado na página da pessoa e na da empresa, com o que foi dito e combinado, na mesma rodada. Nunca no corpo nem nas notas: a página forma a linha do tempo da relação só pelos comentários.
 
