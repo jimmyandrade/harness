@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.152.1](https://github.com/jimmyandrade/harness/compare/v1.152.0...v1.152.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **publicar-produto-fisico:** warn about a former product name in the text before publishing ([#2071](https://github.com/jimmyandrade/harness/issues/2071)) ([281decb](https://github.com/jimmyandrade/harness/commit/281decbb5e1f1b8b85006005d2c91d4af4ceeafb))
+
 ## [1.152.0](https://github.com/jimmyandrade/harness/compare/v1.151.0...v1.152.0) (2026-12-16)
 
 
