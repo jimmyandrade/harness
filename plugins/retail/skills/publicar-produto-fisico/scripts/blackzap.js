@@ -198,6 +198,15 @@
   }
 
   /**
+   * Turns the product off in the campaign of the configuration. It stays in the store, to turn on again.
+   * @param {string} id
+   */
+  async function deactivate(id) {
+    const { before, after } = await activate(id, false);
+    return { before, after, ok: after.isActive === false };
+  }
+
+  /**
    * Copies a photo from its source to the storage the portal signs.
    * @param {string} url
    * @param {string} name
@@ -241,6 +250,7 @@
     create,
     update,
     activate,
+    deactivate,
     uploadPicture,
     verify,
   };
@@ -254,7 +264,7 @@
     const [name, ...rest] = node.argv.slice(2);
     const operation = scope.productAdapters.blackzap[name];
     if (typeof operation !== "function" || name === "configure") {
-      throw new Error("Use: node blackzap.js list|read|findByName|create|update|activate|uploadPicture|verify [arguments]");
+      throw new Error("Use: node blackzap.js list|read|findByName|create|update|activate|deactivate|uploadPicture|verify [arguments]");
     }
     const args = rest.map((/** @type {string} */ arg) => (/^[[{]/.test(arg) || arg === "true" || arg === "false" ? JSON.parse(arg) : arg));
     operation(...args).then(

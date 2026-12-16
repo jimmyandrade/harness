@@ -26,7 +26,8 @@ function load(route) {
   };
   const window = { fetch };
   vm.runInNewContext(source, { window, FormData, File, Blob, Response, JSON, Error, Object, Array, Promise });
-  return { catalog: /** @type {any} */ (window).mpCatalog, calls };
+  const scope = /** @type {any} */ (window);
+  return { catalog: scope.mpCatalog, adapter: scope.productAdapters["mercado-pago"], calls };
 }
 
 const paused = {
@@ -122,6 +123,24 @@ test("uploadPictureFromUrl copies the photo and returns its id", async () => {
   const upload = calls.find((call) => call.method === "POST");
   assert.equal(upload?.url, "/products/api/file-upload");
   assert.ok(upload?.body instanceof FormData);
+});
+
+test("deactivate pauses the variant by the panel's status action and reads it again", async () => {
+  let current = { ...paused, quantity: 2, status: "active" };
+  const { adapter, calls } = load((url, init) => {
+    if (init?.method === "PATCH") current = { ...current, status: JSON.parse(String(init.body)).status, sub_status: ["paused_by_seller"] };
+    return { body: current };
+  });
+
+  const result = await adapter.deactivate("MLB1");
+
+  const patch = calls.find((call) => call.method === "PATCH");
+  assert.deepEqual([patch?.url, patch?.body, result.ok, result.after.status], [
+    "/products/list/api/single-actions/products/MLB1/status",
+    { status: "paused" },
+    true,
+    "paused",
+  ]);
 });
 
 test("an HTTP error stops with the status and the answer", async () => {

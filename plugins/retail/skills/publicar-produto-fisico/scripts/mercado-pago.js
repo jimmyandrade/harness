@@ -14,6 +14,9 @@
  *   `sku` and `attributes` `[{"id":"SIZE","value_name":"M"}]`; it answers 201 even when it fails
  * - upload a photo: `POST /products/api/file-upload`, multipart with the field `file`, answers the id
  * - delete: `DELETE /products/list/api/single-actions/products/{id}/delete`, answers 202 and ends in seconds
+ * - pause and turn on again: `PATCH /products/list/api/single-actions/products/{id}/status` with
+ *   `{"status":"paused"}` or `{"status":"active"}`; a paused variant keeps its stock and has `paused_by_seller`
+ *   in `sub_status`, which tells it from one without stock
  *
  * Each item of the list is a variant: `type`, `attributes` with the size, `family_id`, `family_name`.
  * The name and the description belong to the family: the variant PUT accepts them and keeps the old ones,
@@ -149,6 +152,17 @@
   }
 
   /**
+   * Pauses the variant, the panel's own action, and reads it again. It keeps the stock, to turn on again.
+   * @param {string} id
+   */
+  async function pause(id) {
+    const before = await getVariant(id);
+    await call(`/products/list/api/single-actions/products/${id}/status`, { method: "PATCH", ...json({ status: "paused" }) });
+    const after = await getVariant(id);
+    return { before, after, ok: after.status === "paused" };
+  }
+
+  /**
    * Reads the variant and compares it with what the registry says, field by field.
    * @param {string} id
    * @param {Record<string, unknown>} expected
@@ -167,6 +181,7 @@
     uploadPictureFromUrl,
     updateVariant,
     createWithVariations,
+    pause,
   };
   scope.productAdapters = scope.productAdapters ?? {};
   scope.productAdapters["mercado-pago"] = {
@@ -177,5 +192,6 @@
     update: updateVariant,
     uploadPicture: uploadPictureFromUrl,
     verify,
+    deactivate: pause,
   };
 })();

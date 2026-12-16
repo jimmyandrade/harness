@@ -229,6 +229,27 @@ describe("the blackzap adapter", () => {
     });
   });
 
+  describe("deactivate", () => {
+    it("turns the product off in the campaign of the configuration and reads it again", async () => {
+      let current = { ...product, isActive: true };
+      const { blackzap, calls } = load((call) => {
+        if (call.method === "PUT") current = { ...current, .../** @type {object} */ (call.body) };
+        return { body: { products: [current] } };
+      });
+
+      const result = await blackzap.deactivate("P1");
+
+      const put = calls.find((call) => call.method === "PUT");
+      assert.deepEqual([put?.url, plain(put?.body), put?.headers["X-Program"], result.ok, result.after.isActive], [
+        "https://api.blackzapbh.com.br/products/P1",
+        { isActive: false },
+        "NATAL_BH",
+        true,
+        false,
+      ]);
+    });
+  });
+
   describe("uploadPicture", () => {
     it("copies the photo to the address the portal signs and returns its public address", async () => {
       const { blackzap, calls } = load((call) => {

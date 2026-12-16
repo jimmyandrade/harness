@@ -173,6 +173,28 @@ describe("the shopify adapter", () => {
     });
   });
 
+  describe("deactivate", () => {
+    it("archives the product of the variant and reads it again", async () => {
+      let status = "ACTIVE";
+      const { shopify, requests } = load((request) => {
+        if (request.query.startsWith("mutation")) {
+          status = request.variables.product.status;
+          return { data: { productUpdate: { product: { id: variant.product.id, status }, userErrors: [] } } };
+        }
+        return { data: { productVariant: { ...variant, product: { ...variant.product, status } } } };
+      });
+
+      const result = await shopify.deactivate(variant.id);
+
+      const mutation = requests.find((request) => request.query.startsWith("mutation"));
+      assert.deepEqual([plain(mutation?.variables.product), result.ok, result.after.status], [
+        { id: "gid://shopify/Product/9", status: "ARCHIVED" },
+        true,
+        "ARCHIVED",
+      ]);
+    });
+  });
+
   describe("redirectsTo", () => {
     it("lists the redirects whose target is the address", async () => {
       const { shopify, requests } = load(() => ({

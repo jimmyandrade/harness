@@ -11,8 +11,10 @@
    * - `update(id, changes)`: `{ before, after, changed, unexpected }`.
    * - `uploadPicture(url, name)`: the id of the picture copied from its source.
    * - `verify(id, expected)`: `{ item, differences }`.
+   * - `deactivate(id)`: takes the publication off the channel and keeps the item, to turn on again later.
+   *   `{ before, after, ok }`, where `ok` says the item read again is off.
    */
-  const OPERATIONS = ["find", "read", "create", "update", "uploadPicture", "verify"];
+  const OPERATIONS = ["find", "read", "create", "update", "uploadPicture", "verify", "deactivate"];
 
   /**
    * A SKU is valid when it has no accent or space, does not start or end with a hyphen,

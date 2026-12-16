@@ -8,15 +8,16 @@ const read = (/** @type {string} */ name) => readFileSync(new URL(`./${name}`, i
 
 /**
  * Every adapter of a sales channel, by the name the skill uses for it: how its channel answers a read of one
- * item, given in the shape the port compares (`id`, `title`, `price`, `sku`, `quantity`), and what the adapter
- * needs before it runs, such as the call of a connected MCP or the campaign of the portal.
+ * item, given in the shape the port compares (`id`, `title`, `price`, `sku`, `quantity`, and `active`, false
+ * once the publication is off), and what the adapter needs before it runs, such as the call of a connected MCP
+ * or the campaign of the portal.
  * @type {Record<string, {
  *   answer: (item: Record<string, unknown>, url: string) => unknown,
  *   setup?: (adapter: any, fetch: (url: string, init?: RequestInit) => Promise<Response>) => void,
  * }>}
  */
 const ADAPTERS = {
-  "mercado-pago": { answer: (item) => item },
+  "mercado-pago": { answer: ({ active, ...item }) => ({ ...item, status: active === false ? "paused" : "active" }) },
   shopify: {
     answer: (item) => ({
       data: {
@@ -26,7 +27,7 @@ const ADAPTERS = {
           sku: item.sku,
           price: String(item.price),
           inventoryQuantity: item.quantity,
-          product: { id: "gid://shopify/Product/1", title: item.title, handle: "short", status: "ACTIVE" },
+          product: { id: "gid://shopify/Product/1", title: item.title, handle: "short", status: item.active === false ? "ARCHIVED" : "ACTIVE" },
         },
       },
     }),
@@ -45,7 +46,7 @@ const ADAPTERS = {
           taxPercent: 0,
           category: "Moda",
           subcategory: "Roupas agênero",
-          isActive: true,
+          isActive: item.active !== false,
         },
       ],
     }),
@@ -125,7 +126,28 @@ describe("productPort", () => {
   });
 });
 
+/**
+ * A write to the channel: any method but GET, except a GraphQL read sent by POST.
+ * @param {RequestInit} [init]
+ */
+const isWrite = (init) => (init?.method ?? "GET") !== "GET" && !String(init?.body ?? "").includes('"query":"query');
+
 for (const [name, { answer }] of Object.entries(ADAPTERS)) {
+  /**
+   * A channel with one item that is on until a write turns it off, unless it keeps it on.
+   * @param {{keepsOn?: boolean}} [options]
+   */
+  const channel = ({ keepsOn = false } = {}) => {
+    let active = true;
+    return (/** @type {string} */ url, /** @type {RequestInit} */ init) => {
+      if (isWrite(init)) {
+        if (!keepsOn) active = false;
+        return { body: {} };
+      }
+      return { body: answer({ id: "X1", title: "Short P", price: 160, sku: "SHO-1-P", quantity: 1, active }, url) };
+    };
+  };
+
   describe(`the ${name} adapter`, () => {
     it("is registered under its channel name", () => {
       const { adapter } = load(name);
@@ -141,6 +163,27 @@ for (const [name, { answer }] of Object.entries(ADAPTERS)) {
       );
 
       assert.deepEqual(plain(missing), []);
+    });
+
+    describe("when deactivate turns the publication off", () => {
+      it("returns ok, with the item read again", async () => {
+        const { adapter } = load(name, channel());
+
+        const result = await adapter.deactivate("X1");
+
+        assert.equal(result.ok, true);
+        assert.equal(result.before.id, result.after.id);
+      });
+    });
+
+    describe("when the channel keeps the publication on", () => {
+      it("returns not ok", async () => {
+        const { adapter } = load(name, channel({ keepsOn: true }));
+
+        const result = await adapter.deactivate("X1");
+
+        assert.equal(result.ok, false);
+      });
     });
 
     describe("when verify finds the item as the registry says", () => {
