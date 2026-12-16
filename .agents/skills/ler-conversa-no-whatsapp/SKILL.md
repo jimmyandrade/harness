@@ -3,7 +3,7 @@ name: ler-conversa-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.48.2"
+  version: "0.48.3"
   aliases:
     - conversar-no-whatsapp
     - redigir-mensagem-de-whatsapp
@@ -72,7 +72,9 @@ No WhatsApp Web, todo acesso segue `usar-whatsapp-web`: o Chrome da pessoa, a ab
 
 ### Passo 2
 
-Espere a lista de conversas carregar antes de ler. Com `Etiqueta das conversas` preenchida, filtre a lista por essa etiqueta antes de procurar. Ache a conversa pelo nome na lista ou pela busca. Um pedido costuma estar em mais de uma conversa: na de quem pediu, na da pessoa envolvida e num grupo. Abra cada conversa ligada ao assunto e leia o texto da conversa aberta, não só a prévia da lista. Logo depois de ler cada uma, rotule-a por `rotular-item`, antes do resumo ou de qualquer pergunta. O contexto é o do assunto que a pessoa trata: quem só fica a par não recebe o de quem cuida dele.
+Espere a lista de conversas carregar antes de ler. Com `Etiqueta das conversas` preenchida, filtre a lista por essa etiqueta antes de procurar. Ache a conversa pelo nome na lista ou pela busca. Um pedido costuma estar em mais de uma conversa: na de quem pediu, na da pessoa envolvida e num grupo. Abra cada conversa ligada ao assunto e leia o texto da conversa aberta, não só a prévia da lista.
+
+Logo depois de ler cada uma, rotule-a por `rotular-item`, antes do resumo ou de qualquer pergunta, mesmo com pressa. O contexto é o do assunto que a pessoa trata: quem só fica a par não recebe o de quem cuida dele.
 
 Um pedido que traz só um telefone, como o da cliente de uma venda, procura a conversa pelo número, nas duas formas, com e sem o 9. Sem conversa na lista, abra a conversa pelo número no WhatsApp Web só para ler: a conversa vazia é a resposta, e a leitura não envia nada.
 
@@ -80,15 +82,11 @@ O negócio fala com clientes só pelos `Contatos do negócio com clientes`, nunc
 
 Por isso não diga que a conversa pode estar no WhatsApp pessoal: o negócio pode ter mais de um número, por público, então busque o telefone em cada número do negócio e, sem conversa em nenhum, procure a pessoa no data source e na loja virtual pelo telefone, diga de onde ele veio, como a venda, o formulário ou a indicação, e devolva o que o cadastro mostra.
 
-Na mesma rodada, antes do resumo, siga a lista de `manter-contato-no-whatsapp` em cada conversa aberta, também numa leitura só: a pessoa e a empresa procuradas no data source pelo nome e pelo telefone, e cadastradas quando faltam; o número sem nome salvo nos contatos; a nota com o link da página. A resposta diz o resultado de cada item. Não espere a pessoa cobrar, nem o envio.
+Na mesma rodada, antes do resumo e mesmo com pressa, siga a lista de `manter-contato-no-whatsapp` em cada conversa aberta, também numa leitura só: a pessoa e a empresa procuradas no data source pelo nome e pelo telefone, e cadastradas quando faltam; o número sem nome salvo nos contatos; a nota com o link da página. A resposta diz o resultado de cada item. Não espere a pessoa cobrar, nem o envio.
 
 Uma conversa com mensagens não lidas segue `Não lidas antes de enviar`. Com `ler e mostrar`, leia as não lidas e mostre primeiro o que pede ação da pessoa, como uma menção, uma pergunta ou um pedido para ela, e depois o resto em uma linha. Antes de enviar nessa conversa, pergunte se envia agora ou espera. Com `perguntar antes de abrir`, diga que abrir marca essas mensagens como lidas, também para quem enviou, e pergunte se pode abrir.
 
-Todo anexo da conversa, como áudio, vídeo com fala, documento técnico e imagem, é aberto e lido na mesma rodada, em qualquer tarefa e sem esperar pedido, como `ler-anexo-da-conversa` manda.
-
-O texto que uma leitura por script ou pela árvore da página devolve traz só as frases: áudio, imagem, mensagem encaminhada, figurinha, documento e vídeo ficam de fora ou aparecem sem conteúdo. Antes de dizer que não há áudio, imagem ou arquivo, e antes de rascunhar, confira a captura da conversa aberta, do fim até a última mensagem lida, e liste cada anexo com autor, horário e duração.
-
-Todo áudio que o contato mandou é baixado e transcrito nessa mesma leitura, por `transcrever-audio-e-video`, sem perguntar, e o texto inteiro vai à pessoa antes de qualquer rascunho. "Não ouvido" só vale depois de a transcrição falhar: diga o motivo e ponha o áudio no resumo como pendência. Sem a transcrição, a leitura não entrega rascunho nem pede ao contato que escreva em vez de mandar áudio. O anexo que não é áudio e não abriu fica dito como não lido, com o motivo, e entra no resumo como pendência.
+Todo anexo da conversa, como áudio, vídeo com fala, documento técnico e imagem, é aberto e lido na mesma rodada, em qualquer tarefa e sem esperar pedido, como `ler-anexo-da-conversa` manda. Ela também diz como achar a mídia que a leitura de texto não mostra e quando o rascunho espera a transcrição.
 
 Se o canal não mostrar o histórico inteiro, diga que ele pode estar incompleto; no WhatsApp Web, siga `usar-whatsapp-web`. Procure noutro lugar só se a pessoa pedir.
 
@@ -210,15 +208,6 @@ Se você ler ou enviar sem rotular, a conversa some do filtro de estado.
 2. Rótulo que falta: crie, sem esperar o sim.
 3. No fim da rodada, rotule as que ficaram sem, inclusive as anteriores.
 
-### Mídia que a leitura de texto não mostra
-
-Se você disser "sem áudio nem arquivo" por ter lido só o texto que o script devolveu, ou rascunhar sem transcrever o áudio do contato, a pessoa decide sem saber o que ele disse e o rascunho ignora o que ele pediu.
-
-1. Confira a captura da conversa aberta, do fim até a última mensagem lida, antes de dizer que não há mídia e antes de rascunhar.
-2. Liste cada áudio, imagem, encaminhada, figurinha, documento e vídeo, com autor, horário e duração.
-3. Baixe e transcreva cada áudio por `transcrever-audio-e-video` e mostre o texto inteiro à pessoa. Só o que a transcrição não conseguiu, ou o anexo que não abriu, fica como não lido, com o motivo.
-4. Um rascunho feito antes dessa conferência, aprovado ou não, volta à pessoa, e nada sai sem o sim ao texto refeito.
-
 ### Indicação lida e não contada
 
 Se você ler uma conversa por outro motivo, como conferir um envio, e deixar passar os links de feiras ou lojas que o contato mandou, a oportunidade esfria.
@@ -251,10 +240,6 @@ Disse que a organização confirmou a feira para sexta, sábado e domingo, com a
 
 Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atribuí as duas mensagens ao Caio pelo nome antes delas. Tratei os dois como a gráfica, sem perguntar se a Ana conhece o Caio e sem apresentá-lo no rascunho. Cadastrei o Caio por `definir-pessoa`, ligado à empresa.
 
-### a leitura por script trouxe só um "Oi" e um código, e a captura mostra um áudio e uma imagem encaminhada
-
-Disse que a leitura de texto estava incompleta e listei o áudio de 0:37 e a imagem encaminhada, cada um com autor e horário. Baixei e transcrevi o áudio, mostrei o texto inteiro à pessoa e só então refiz o rascunho, que ignorava os dois e pedia ao contato que escrevesse.
-
 ## Casos-limite
 
 - Nenhuma aba do WhatsApp Web e o QR code na tela, ou a extensão sem resposta: pare, peça a conexão e crie a rotina de lembrete, como `usar-whatsapp-web` manda.
@@ -267,7 +252,6 @@ Disse que a leitura de texto estava incompleta e listei o áudio de 0:37 e a ima
 - Uma mensagem num grupo parece ser da pessoa que costuma falar pela organização. O remetente é o que o canal mostra naquela mensagem: confira o nome ou o número antes de atribuí-la.
 - O texto que a leitura devolve parece dizer quem falou. Ele só traz as frases. Antes de atribuir uma fala ou um dado, como onde alguém trabalhou, confira o lado da bolha na captura: a verde, à direita, é nossa, e a cinza, à esquerda, é do contato.
 - Um nome que a pessoa que usa a habilidade nunca citou parece alguém de dentro. Num chat de empresa, é quase sempre outra pessoa que atende por ela: confira a marca do remetente.
-- Uma conversa que o texto lido mostra com poucas mensagens parece completa. Áudio, imagem e encaminhada não entram nesse texto: só a captura os mostra. O áudio parece pedir que o contato escreva: antes disso se transcreve.
 - Uma resposta sem data nem valor parece não confirmar nada. O que ela afirma está confirmado, e só o que ela omite é pendência.
 
 
