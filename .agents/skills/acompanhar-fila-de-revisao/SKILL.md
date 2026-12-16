@@ -3,7 +3,7 @@ name: acompanhar-fila-de-revisao
 description: Roda o ciclo da fila de revisão de pull requests. Confere o horário, cuida primeiro dos seus PRs, acha os pedidos, fecha o laço dos já revisados, escolhe o próximo, revisa um por execução e prepara o aviso a quem pediu. Os avisos ficam só como rascunho, com o link. Não serve para revisar sozinha nem achar pedidos por conta própria.
 metadata:
   author: jimmyandrade
-  version: "0.9.2"
+  version: "0.10.0"
   related:
     - enviar-mensagem-no-slack
     - evoluir-habilidade
@@ -49,6 +49,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Regras de aviso a terceiros": ""
 "Prazo para avisar demora": ""
 "Onde guardar o estado da fila": ""
+# `Comando para gravar o estado da fila` é o comando que grava uma execução no estado, já com a trava de arquivo. Vazio, a execução grava por conta própria.
+"Comando para gravar o estado da fila": ""
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -117,6 +119,8 @@ Nunca envie, nunca agende e nunca mande em mensagem direta. Entregue o rascunho 
 
 Guarde o estado da fila e as datas das varreduras em `Onde guardar o estado da fila`. Duas execuções não escrevem no estado ao mesmo tempo: use uma trava de arquivo e espere. Uma falha de ferramenta ou de rede não derruba o ciclo: diga qual fonte falhou, siga com as outras e nunca diga que fez o que não fez.
 
+Com `Comando para gravar o estado da fila` preenchido, grave pelo comando e não escreva código de gravação. O comando já cuida da trava e da validação do arquivo, e a execução só passa o que mudou: os PRs com o status novo, os campos extras e o resumo da execução. Se o comando falhar, diga o erro, não contorne com um trecho próprio e deixe o estado como estava.
+
 ### Passo 9
 
 Termine com um resumo de uma coisa de cada vez, com todo PR citado como link `[#123](url)`: abra só com o item que precisa da decisão da pessoa agora, em até cinco linhas e com uma única pergunta, e ofereça o próximo. O resto (o que foi achado, os pedidos cujo PR já estava mesclado ou fechado, os PRs que esperam checks, os rascunhos com o link da thread de cada um, as falhas e as pendências) fica guardado no estado da fila e só aparece quando a pessoa pedir. Uma fonte que falhou, como a agenda, ganha uma linha no resumo e é tentada de novo na execução seguinte, sem perguntar. Em modo agendado, uma pergunta de calibração, de grupo, de canal ou de login nunca vai por mensagem direta: fica no resumo, uma de cada vez, e se repete a cada execução até a pessoa responder no chat. Em modo interativo, a mesma pergunta é feita no chat.
@@ -184,6 +188,14 @@ Se você encerrar com um subagente ainda em execução, o resultado dele se perd
 
 1. Espere os subagentes terminarem.
 2. Só então escreva o resumo.
+
+### Código de gravação escrito a cada execução
+
+Se você escrever um trecho novo de código para gravar o estado em cada execução, gasta token à toa, e uma gravação sem a trava pode sobrescrever a de outra execução.
+
+1. Com `Comando para gravar o estado da fila` preenchido, grave por ele.
+2. Sem o comando, grave sob a trava de arquivo do Passo 8.
+3. Se o comando falhar, diga o erro e não grave por outro caminho.
 
 ### Envio por conta própria
 
