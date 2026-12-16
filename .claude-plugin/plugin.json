@@ -11,7 +11,8 @@
   "skills": [
     "./.agents/skills/",
     "./plugins/finance/skills/",
-    "./plugins/retail/skills/"
+    "./plugins/retail/skills/",
+    "./plugins/travel/skills/"
   ],
   "agents": [
     "./plugins/finance/agents/contabilidade.md",
