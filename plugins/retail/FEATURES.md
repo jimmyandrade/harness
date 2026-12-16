@@ -139,21 +139,23 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 
 ### publicar-produto-fisico
 - **Stability**: experimental
-- **Description**: Publish and fix a physical product in a sales channel, such as the Mercado Pago catalog, with the rules every channel shares and one adapter per channel
+- **Description**: Publish, fix, and take off a physical product in a sales channel, such as the Mercado Pago catalog, with the rules every channel shares and one adapter per channel
 - **Properties**:
   - Lives at `plugins/retail/skills/publicar-produto-fisico/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Keeps `publicar-produto-fisico-no-mercado-pago` in `metadata.aliases`, so its parameters and its Notion page still apply
   - Reaches each channel in the order of the execution channels, and turns a call found in the browser into an adapter operation with a test
-  - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, and `verify`, or lists the ones the channel lacks in `unsupported`
+  - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
   - Checks every SKU with `productPort.isValidSku` before writing it, and never overwrites a different channel SKU in silence
   - Reads the photo limit of the channel in the sales channels database before every upload
   - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
+  - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] `scripts/contract.test.js` runs every adapter against a fake channel with `npm test`
   - [x] The Mercado Pago adapter keeps the SKU and the quantity it read on a photo-only update
   - [x] The Shopify adapter keeps only the exact SKU from a variant search and reads the price as a number
+  - [x] Every adapter's `deactivate` reports `ok` only when the item read again is off
 
 ### publicar-produto-fisico-na-shopify
 - **Stability**: experimental

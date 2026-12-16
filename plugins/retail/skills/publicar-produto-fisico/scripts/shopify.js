@@ -139,6 +139,20 @@
       }),
       parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate.product,
     },
+    archive: {
+      /**
+       * Archives the whole product: it leaves the store and every sales channel connected to it, and stays
+       * in the admin, to turn on again.
+       * @param {string} productId
+       */
+      plan: (productId) => ({
+        query:
+          "mutation Archive($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id status } userErrors { field message } } }",
+        variables: { product: { id: productId, status: "ARCHIVED" } },
+      }),
+      // The read that follows says whether the product left the store.
+      parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate?.product ?? null,
+    },
     redirectsTo: {
       /**
        * Redirects whose target is this path, to point them at the new address and avoid a chain.
@@ -209,6 +223,17 @@
     return { before, after, changed, unexpected };
   }
 
+  /**
+   * Archives the product of the variant and reads it again.
+   * @param {string} id the variant
+   */
+  async function deactivate(id) {
+    const before = await run("read", id);
+    await run("archive", before.productId);
+    const after = await run("read", id);
+    return { before, after, ok: after.status === "ARCHIVED" };
+  }
+
   scope.productAdapters = scope.productAdapters ?? {};
   scope.productAdapters.shopify = {
     unsupported: [],
@@ -227,6 +252,7 @@
       const item = await run("read", id);
       return { item, differences: differences(item, expected) };
     },
+    deactivate,
     changeHandle: (/** @type {string} */ productId, /** @type {string} */ handle) => run("changeHandle", productId, handle),
     redirectsTo: (/** @type {string} */ path) => run("redirectsTo", path),
     repointRedirect: (/** @type {string} */ id, /** @type {string} */ target) => run("repointRedirect", id, target),
