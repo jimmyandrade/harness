@@ -122,7 +122,6 @@ flowchart LR
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     dividir_mensagem["dividir-mensagem"]
     emitir_documento_oficial["emitir-documento-oficial"]
-    enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     enviar_email["enviar-email"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
@@ -779,10 +778,6 @@ flowchart LR
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> enviar_mensagem_no_whatsapp
-  enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
-  enviar_comprovante_de_pagamento --> enviar_email
-  enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
-  enviar_comprovante_de_pagamento --> rotular_item
   enviar_email --> acompanhar_retornos_pendentes
   enviar_email --> definir_janela_de_contato
   enviar_email --> definir_pessoa
@@ -811,7 +806,6 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> definir_viagem
   enviar_mensagem_no_whatsapp --> definir_vocabulario
   enviar_mensagem_no_whatsapp --> dividir_mensagem
-  enviar_mensagem_no_whatsapp --> enviar_comprovante_de_pagamento
   enviar_mensagem_no_whatsapp --> escrever_link
   enviar_mensagem_no_whatsapp --> ler_conversa_no_whatsapp
   enviar_mensagem_no_whatsapp --> mencionar_pessoa

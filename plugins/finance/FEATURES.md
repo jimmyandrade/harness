@@ -119,6 +119,15 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### enviar-comprovante-de-pagamento
+- **Stability**: experimental
+- **Description**: Choose the channel for a payment receipt, find the address the organization already sent, and send the file after the person's yes
+- **Properties**:
+  - Lives at `plugins/finance/skills/enviar-comprovante-de-pagamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.1.1
+  - Does not record the payment, enter the expense, or write the rest of the message
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### fazer-fechamento
 - **Stability**: experimental
 - **Description**: Close the finances of one touchpoint, such as an event, a show or a pop-up, or of an interval, in Notion or in a spreadsheet
