@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.35.1"
+  version: "0.36.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -114,6 +114,8 @@ A hospedagem manda o que falta, como a senha de acesso, perto do check-in: não 
 
 Antes de perguntar ao anfitrião sobre acesso e garagem, leia a conversa da reserva, a mensagem automática de boas-vindas dele e o cadastro da estadia anterior com ele, e não pergunte o que já foi respondido ou combinado.
 
+O acesso tem camadas: a portaria do prédio, a garagem e a unidade, cada uma com o seu meio, como Face ID, interfone, teclado numérico ou chave. O método de check-in que a plataforma mostra fala de uma camada só, em geral a unidade. Antes de perguntar, leia as propriedades de acesso da hospedagem, pelos nomes do mapeamento de dados do projeto. A pergunta cita cada camada pelo nome e nunca põe o meio de uma camada como alternativa ao de outra, como "Face ID ou teclado" quando o Face ID abre a garagem e o teclado abre a porta.
+
 Do que falta, pergunte os dias e os horários da garagem de parceiro, se é preciso interfonar e se há outra opção quando fecha cedo. Compare a resposta com a hora mais tarde em que a pessoa volta e registre-a.
 
 Quando a chegada prevista difere do check-in da reserva, avise o anfitrião com os dois horários explícitos, junto das perguntas que a chegada tarde torna necessárias, como se o acesso já cadastrado basta ou se o primeiro acesso passa pela portaria, e se o check-in nesse horário é possível. Agradeça de novo a gentileza anterior, se houve.
@@ -133,6 +135,7 @@ Registre em quantos minutos cada resposta veio, para saber quando conferir.
 O dado da hospedagem vai nas propriedades da página, nunca no corpo dela.
 Uma hospedagem nova nasce do modelo de hospedagem do banco, cujo aviso no topo repete essa regra.
 As propriedades da hospedagem seguem o `registro-da-hospedagem`.
+O meio de acesso de cada camada vai na propriedade de acesso dela, e o passo a passo, com a fonte, nas instruções de acesso, pelos nomes do mapeamento. Senha, código e Wi-Fi nunca vão para a fonte de dados. O código da reserva vai na propriedade própria, nunca no complemento do endereço. Sem a propriedade, diga a limitação e recomende-a.
 Uma viagem pode ter várias hospedagens, cada uma com o seu registro. Viagem longa com poucas noites cadastradas é lacuna: pergunte onde ficou nas outras.
 
 O estado da hospedagem é uma máquina de estados, e a habilidade lê o nome de cada opção no mapeamento de dados do projeto; sem o nome, pare e peça. Os estados são: em cotação, em análise, em espera, aprovada, reserva pedida, reservada e os finais reprovada, cancelada e concluída. Aprovada diz que a pessoa gostou da hospedagem, não que decidiu reservar nela.
@@ -220,6 +223,7 @@ A viagem não traz o segundo hóspede nem o transporte: perguntei quem é e se v
 - A reserva da plataforma parece mostrar a estadia vivida. Quem trocou de lugar no meio mostra o período reservado, e o vivido é o que a pessoa conta.
 - A conta logada parece ter todas as reservas. Cada pessoa tem a sua.
 - A vaga oferecida parece valer a qualquer hora. A garagem de parceiro tem horário e pode pedir interfone.
+- O método de check-in da plataforma parece o acesso inteiro. Ele fala de uma camada, e a garagem e o prédio podem ter outro meio.
 - O nome civil de quem tem nome social só sai como `Nome civil na resposta` manda, ou se a pessoa pedir.
 - O pedido de documento some com a tradução automática: leia o original.
 - Dado sensível não vira memória, nota nem comentário: fica no cadastro e na resposta enviada.
