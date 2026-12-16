@@ -150,12 +150,15 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
   - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
+  - Finds every product of a brand through the brands of its collection, one brand or more in a collab, to take that brand off every channel
+  - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] `scripts/contract.test.js` runs every adapter against a fake channel with `npm test`
   - [x] The Mercado Pago adapter keeps the SKU and the quantity it read on a photo-only update
   - [x] The Shopify adapter keeps only the exact SKU from a variant search and reads the price as a number
   - [x] Every adapter's `deactivate` reports `ok` only when the item read again is off
+  - [x] `productPort.brandName` names the partner of a resale, the house and the partner of a collab, and nothing for a product with no brand
 
 ### publicar-produto-fisico-na-shopify
 - **Stability**: experimental

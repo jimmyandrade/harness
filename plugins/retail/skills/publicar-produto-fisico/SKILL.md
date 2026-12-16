@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -34,6 +34,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade da campanha ativa do canal": ""
 # `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga cada produto aos canais em que ele está.
 "Banco das publicações de produto": ""
+# `Propriedade das marcas do produto` traz as marcas da coleção do produto: uma numa revenda ou na casa, mais de uma numa collab. O nome dela é do negócio. Vazia: o fornecedor e o tirar do ar por marca ficam como antes, e a resposta recomenda o campo uma vez.
+"Propriedade das marcas do produto": ""
+# `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
+"Propriedade da marca da casa": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -93,6 +97,8 @@ O estoque segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir at�
 
 Tirar do ar é desativar, nunca excluir: o canal guarda o produto, para religar depois. Vale para um produto, para uma coleção encerrada e para o fim do contrato com uma marca.
 
+Para uma marca, ache os produtos cuja `Propriedade das marcas do produto` inclui a marca pedida, em todas as coleções dela. Uma coleção de collab entra também, e a resposta diz que ela é de mais de uma marca antes do sim.
+
 Liste as publicações de cada produto no `Banco das publicações de produto` e procure cada um nos canais do `Banco dos canais de venda`, porque uma publicação pode não estar registrada. Mostre a lista por canal e espere o sim antes de desativar.
 
 Desative cada uma com `deactivate` e leia o `ok`, que vem da releitura. Canal que declara `deactivate` em `unsupported` fica na resposta, com o que a pessoa faz nele. Com o `ok`, marque a publicação como encerrada no banco das publicações. Sem o `ok`, mostre o estado que voltou e não marque.
@@ -124,6 +130,7 @@ A BlackZAP:
 A Shopify:
 
 - O `deactivate` arquiva o produto inteiro, com todas as variantes. Ele sai da loja e de todo canal ligado a ela, como o TikTok Shop, e fica no painel, para religar.
+- O fornecedor (`vendor`) é o campo que a Shopify mostra como marca, na loja e nos catálogos dos canais ligados. Ele recebe `productPort.brandName` das marcas do produto: só a parceira numa revenda, a casa e a parceira numa collab, como "Casa x Parceira", e só a casa nos outros casos. Quem fabricou a peça não entra nele. Ao criar, mande o `vendor`; ao atualizar, compare com `verify` e, diferente, mostre os dois e grave com `changeVendor` depois do sim.
 
 ### Passo 9
 
@@ -187,6 +194,13 @@ Se você excluir o produto do canal para tirá-lo do ar, perde a foto, a descri�
 1. Use `deactivate`.
 2. Exclua só com o pedido da pessoa.
 
+### Fábrica no lugar da marca
+
+Se você puser no fornecedor da Shopify quem fabricou a peça, a peça de uma marca parceira aparece na loja com o nome da fábrica, porque é esse campo que a Shopify mostra como marca.
+
+1. Preencha o `vendor` com `productPort.brandName` das marcas do produto.
+2. Deixe quem fabricou fora dele.
+
 ### Preço escolhido em silêncio
 
 Se você grava o primeiro preço que achou, o canal cobra um valor que a pessoa não decidiu.
@@ -209,6 +223,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 ## Casos-limite
 
 - Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
+- Produto sem coleção, ou coleção sem marca: trate como da marca da casa e diga que a coleção não tem marca.
 
 - Mais fotos na fonte que o limite: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
 - O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
@@ -230,12 +245,12 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Scripts disponíveis
 
-- `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)` e `compareFields(registro, canal)`, e o `productAdapters` que cada adaptador preenche.
+- `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)`, `compareFields(registro, canal)` e `brandName(marcas)`, que recebe `{ name, house }` de cada marca, e o `productAdapters` que cada adaptador preenche.
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
-- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura. Um teste ou uma página o liga com `connect(execute)`.
+- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
 - `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
-- `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador.
+- `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador, e `scripts/port.test.js`, os do porto.
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.

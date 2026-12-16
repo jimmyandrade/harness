@@ -16,11 +16,11 @@
    * @typedef {{query: string, variables: Record<string, unknown>}} Request
    * @typedef {{
    *   id: string, title: string, price: number, sku: string | null, quantity: number | null,
-   *   productId: string, productTitle: string, handle: string, status: string
+   *   productId: string, productTitle: string, handle: string, status: string, vendor: string | null
    * }} Item
    */
 
-  const VARIANT_FIELDS = "id title sku price inventoryQuantity product { id title handle status }";
+  const VARIANT_FIELDS = "id title sku price inventoryQuantity product { id title handle status vendor }";
   /** Fields read again after an update and compared with what was sent. */
   const CHECKED_FIELDS = ["price", "sku", "quantity", "status"];
 
@@ -53,6 +53,7 @@
       productTitle: variant.product?.title,
       handle: variant.product?.handle,
       status: variant.product?.status,
+      vendor: variant.product?.vendor ?? null,
     };
   }
 
@@ -138,6 +139,20 @@
         variables: { product: { id: productId, handle, redirectNewHandle: true } },
       }),
       parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate.product,
+    },
+    changeVendor: {
+      /**
+       * The vendor is the field Shopify shows as the brand, in the store and in the catalogs of its channels.
+       * It takes the brands of the product, never the maker of the piece.
+       * @param {string} productId
+       * @param {string} vendor
+       */
+      plan: (productId, vendor) => ({
+        query:
+          "mutation ChangeVendor($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id vendor } userErrors { field message } } }",
+        variables: { product: { id: productId, vendor } },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate?.product ?? null,
     },
     archive: {
       /**
@@ -253,6 +268,7 @@
       return { item, differences: differences(item, expected) };
     },
     deactivate,
+    changeVendor: (/** @type {string} */ productId, /** @type {string} */ vendor) => run("changeVendor", productId, vendor),
     changeHandle: (/** @type {string} */ productId, /** @type {string} */ handle) => run("changeHandle", productId, handle),
     redirectsTo: (/** @type {string} */ path) => run("redirectsTo", path),
     repointRedirect: (/** @type {string} */ id, /** @type {string} */ target) => run("repointRedirect", id, target),

@@ -18,7 +18,7 @@ const variant = {
   sku: "SHO-1-P",
   price: "160.00",
   inventoryQuantity: 2,
-  product: { id: "gid://shopify/Product/9", title: "Short", handle: "short", status: "ACTIVE" },
+  product: { id: "gid://shopify/Product/9", title: "Short", handle: "short", status: "ACTIVE", vendor: "Casa" },
 };
 
 /**
@@ -57,6 +57,7 @@ describe("the shopify adapter", () => {
         productTitle: "Short",
         handle: "short",
         status: "ACTIVE",
+        vendor: "Casa",
       });
     });
 
@@ -170,6 +171,28 @@ describe("the shopify adapter", () => {
         handle: "short-rio-azul",
         redirectNewHandle: true,
       });
+    });
+  });
+
+  describe("changeVendor", () => {
+    it("writes the brand in the vendor of the product", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { productUpdate: { product: { id: "gid://shopify/Product/9", vendor: "Casa x Parceira" }, userErrors: [] } },
+      }));
+
+      await shopify.changeVendor("gid://shopify/Product/9", "Casa x Parceira");
+
+      assert.deepEqual(plain(requests[0].variables), { product: { id: "gid://shopify/Product/9", vendor: "Casa x Parceira" } });
+    });
+  });
+
+  describe("verify", () => {
+    it("reports a vendor that differs from the brands of the registry", async () => {
+      const { shopify } = load(() => ({ data: { productVariant: variant } }));
+
+      const result = await shopify.verify(variant.id, { vendor: "Parceira" });
+
+      assert.deepEqual(plain(result.differences), { vendor: ["Parceira", "Casa"] });
     });
   });
 
