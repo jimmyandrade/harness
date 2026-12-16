@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.7.0"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -59,6 +59,8 @@ Depois de enviar e depois de receber, a troca entra num comentário datado na p�
 Com `Salvar contato sem número salvo` em `sim`, salve o número de uma conversa que ainda não está nos contatos, no `Padrão do nome do contato`, com o nome completo, sobrenome incluso, e a organização lidos da página da pessoa ou da conversa. Nome e sobrenome que a pessoa passou entram inteiros: nunca encurte para o primeiro nome.
 Salvar o contato não pede pergunta nem "sim" e não espera o rascunho: acontece assim que o número entra na conversa, antes de redigir, mesmo quando o envio ainda espera a aprovação. Só o envio de mensagem a terceiros espera o "sim".
 O contato salvo sem a organização recebe-a no nome. Sem a organização, pergunte à pessoa.
+
+O nome de uma empresa pode vir escrito de um jeito no registro público, de outro no perfil comercial do WhatsApp e de outro na conversa, como com ou sem acento, ou com ou sem o domínio no fim. Salve o contato com o nome da marca na grafia correta da língua e grave cada forma vista nas grafias alternativas da empresa, por `definir-empresa`, com a fonte de cada uma. A resposta diz qual forma ficou no contato e por quê, sem a pessoa perguntar.
 
 A conversa cujo nome de exibição é só o número é contato sem nome, e vale para qualquer leitura ou envio, inclusive a triagem e o pedido de outra sessão. Antes de salvar, procure a empresa e a pessoa no data source e confira o cadastro: o telefone com o 9, o link `wa.me` e a pessoa responsável. O que falta é cadastrado ou completado por `definir-pessoa` e `definir-empresa`. Depois de salvar, grave a nota com o link da página e mostre a lista do Passo 4 com o resultado de cada item. Sem o nome da pessoa, use o setor ou o papel que a conversa mostra, e pergunte só quando nem isso houver.
 

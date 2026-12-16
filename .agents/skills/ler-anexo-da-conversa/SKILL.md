@@ -3,7 +3,7 @@ name: ler-anexo-da-conversa
 description: Abre cada anexo de uma conversa, como áudio, vídeo com fala, PDF e foto, e o entrega a quem sabe lê-lo, gravando o resultado no registro e no cadastro do assunto. Usada ao ler uma conversa que tem anexo, mesmo só para registrar. Não serve para achar a conversa, transcrever um arquivo local nem ler o texto de uma imagem solta.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.2.0"
   related:
     - ler-conversa-no-whatsapp
     - definir-tecido
@@ -31,6 +31,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Liste os anexos da conversa lida, exportada, colada ou recebida, com quem mandou e quando. Baixe cada um, ou pegue-o no arquivo da exportação. No WhatsApp Web, o download segue `usar-whatsapp-web`. Não liste só o nome e o tamanho: o anexo é aberto na mesma leitura, em qualquer tarefa e sem esperar pedido.
 
+O texto que uma leitura por script ou pela árvore da página devolve traz só as frases: áudio, imagem, mensagem encaminhada, figurinha, documento e vídeo ficam de fora ou aparecem sem conteúdo. Antes de dizer que não há áudio, imagem ou arquivo, e antes de rascunhar, confira a captura da conversa aberta, do fim até a última mensagem lida, e liste cada anexo com autor, horário e duração.
+
 ```mermaid
 flowchart LR
   A{Tipo do anexo} -->|áudio ou vídeo com fala| B[transcrever-audio-e-video]
@@ -44,6 +46,8 @@ flowchart LR
 ### Passo 2
 
 Mostre o texto de um áudio inteiro, sem resumir, com a palavra que pode estar errada marcada como incerta. A transcrição entra no registro da conversa, como o comentário datado, e no que você conclui dela. Nunca escreva que o áudio "não foi transcrito" quando a transcrição roda local e sem custo: só a falha dela, dita com o que falhou, ou o programa ou o modelo por instalar, que pede o sim, deixam o áudio sem texto.
+
+Todo áudio que o contato mandou é baixado e transcrito nessa mesma leitura, por `transcrever-audio-e-video`, sem perguntar, e o texto inteiro vai à pessoa antes de qualquer rascunho. "Não ouvido" só vale depois de a transcrição falhar: diga o motivo e ponha o áudio no resumo como pendência. Sem a transcrição, a leitura não entrega rascunho nem pede ao contato que escreva em vez de mandar áudio. O anexo que não é áudio e não abriu fica dito como não lido, com o motivo, e entra no resumo como pendência.
 
 O texto do áudio vai também na mensagem final da resposta, que é a que a pessoa lê, e não só num trecho anterior ou no registro. Sem ele, a pessoa pergunta o que a outra pessoa falou.
 
@@ -102,6 +106,15 @@ Se você ler só o texto do PDF, a etiqueta ou a tabela que está como imagem de
 1. Procure imagens no documento depois de ler o texto.
 2. Leia cada uma por `reconhecer-imagem` e some o resultado aos dados do documento.
 
+### Mídia que a leitura de texto não mostra
+
+Se você disser "sem áudio nem arquivo" por ter lido só o texto que o script devolveu, ou rascunhar sem transcrever o áudio do contato, a pessoa decide sem saber o que ele disse e o rascunho ignora o que ele pediu.
+
+1. Confira a captura da conversa aberta, do fim até a última mensagem lida, antes de dizer que não há mídia e antes de rascunhar.
+2. Liste cada áudio, imagem, encaminhada, figurinha, documento e vídeo, com autor, horário e duração.
+3. Baixe e transcreva cada áudio por `transcrever-audio-e-video` e mostre o texto inteiro à pessoa. Só o que a transcrição não conseguiu, ou o anexo que não abriu, fica como não lido, com o motivo.
+4. Um rascunho feito antes dessa conferência, aprovado ou não, volta à pessoa, e nada sai sem o sim ao texto refeito.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -118,6 +131,10 @@ Baixei e li os três PDFs na mesma leitura, sem a pessoa pedir. Cadastrei cada t
 
 Abri o comprovante na mesma leitura, sem perguntar. Valor, data, horário, ID da transação e o CNPJ da recebedora batiam com a despesa e com o cadastro da empresa. Disse isso na primeira frase e não criei outra despesa.
 
+### a leitura por script trouxe só um "Oi" e um código, e a captura mostra um áudio e uma imagem encaminhada
+
+Disse que a leitura de texto estava incompleta e listei o áudio de 0:37 e a imagem encaminhada, cada um com autor e horário. Baixei e transcrevi o áudio, mostrei o texto inteiro à pessoa e só então refiz o rascunho, que ignorava os dois e pedia ao contato que escrevesse.
+
 ## Casos-limite
 
 - A exportação traz o áudio como arquivo, ou a conversa colada só cita o áudio: transcreva o arquivo; se a exportação veio sem mídia, diga que o áudio não veio e peça o arquivo.
@@ -128,6 +145,7 @@ Abri o comprovante na mesma leitura, sem perguntar. Valor, data, horário, ID da
 - Um anexo listado com nome e tamanho parece uma leitura feita. Sem abrir o conteúdo, o dado do documento não chegou ao cadastro e a pessoa tem de cobrar.
 - Perguntar se pode conferir o comprovante parece cuidado. O comprovante da própria empresa se abre e se confere sem pedir: o que pede sim é enviar e pagar.
 - Um PDF parece só texto. A etiqueta e a tabela de preços costumam estar em imagem dentro dele.
+- Uma conversa que o texto lido mostra com poucas mensagens parece completa. Áudio, imagem e encaminhada não entram nesse texto: só a captura os mostra. O áudio parece pedir que o contato escreva: antes disso se transcreve.
 
 ## Scripts disponíveis
 
