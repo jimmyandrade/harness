@@ -19,7 +19,6 @@ flowchart LR
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
-    acompanhar_veiculo["acompanhar-veiculo"]
     analisar_atendimento["analisar-atendimento"]
     analisar_perfil_social["analisar-perfil-social"]
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
@@ -50,7 +49,6 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     convidar_para_evento["convidar-para-evento"]
     corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
-    cotar_hospedagem["cotar-hospedagem"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
@@ -85,7 +83,6 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_historia_de_usuario["definir-historia-de-usuario"]
-    definir_hospedagem["definir-hospedagem"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
     definir_inscricao["definir-inscricao"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
@@ -114,7 +111,6 @@ flowchart LR
     definir_tarefa["definir-tarefa"]
     definir_tecido["definir-tecido"]
     definir_tipo_do_evento["definir-tipo-do-evento"]
-    definir_viagem["definir-viagem"]
     definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
@@ -168,7 +164,6 @@ flowchart LR
     pesquisar_compra["pesquisar-compra"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
-    prever_tempo_de_viagem["prever-tempo-de-viagem"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -196,7 +191,6 @@ flowchart LR
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
-    registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
@@ -248,7 +242,6 @@ flowchart LR
   acompanhar_itens_do_ponto_de_contato --> analisar_regulamento_da_oportunidade
   acompanhar_itens_do_ponto_de_contato --> definir_ativo_imobilizado
   acompanhar_itens_do_ponto_de_contato --> definir_tarefa
-  acompanhar_itens_do_ponto_de_contato --> definir_viagem
   acompanhar_itens_do_ponto_de_contato --> inscrever_na_oportunidade
   acompanhar_itens_do_ponto_de_contato --> organizar_ponto_de_contato
   acompanhar_itens_do_ponto_de_contato --> procurar_tarefa
@@ -268,7 +261,6 @@ flowchart LR
   acompanhar_resposta_no_whatsapp --> usar_whatsapp_web
   acompanhar_retornos_pendentes --> acompanhar_resposta_no_whatsapp
   acompanhar_retornos_pendentes --> contornar_falha_de_ferramenta
-  acompanhar_retornos_pendentes --> definir_hospedagem
   acompanhar_retornos_pendentes --> definir_negociacao
   acompanhar_retornos_pendentes --> definir_rotina
   acompanhar_retornos_pendentes --> definir_tarefa
@@ -276,11 +268,6 @@ flowchart LR
   acompanhar_retornos_pendentes --> organizar_emails
   acompanhar_retornos_pendentes --> rotular_item
   acompanhar_retornos_pendentes --> usar_whatsapp_web
-  acompanhar_veiculo --> acompanhar_retornos_pendentes
-  acompanhar_veiculo --> definir_viagem
-  acompanhar_veiculo --> escrever_valor_monetario
-  acompanhar_veiculo --> organizar_emails
-  acompanhar_veiculo --> sincronizar_cronograma
   analisar_atendimento --> consultar_vocabulario
   analisar_atendimento --> priorizar_itens
   analisar_atendimento --> procurar_antes_de_perguntar
@@ -294,7 +281,6 @@ flowchart LR
   analisar_regulamento_da_oportunidade --> consultar_responsavel_pela_oportunidade
   analisar_regulamento_da_oportunidade --> definir_grupo_de_oportunidades
   analisar_regulamento_da_oportunidade --> definir_tarefa
-  analisar_regulamento_da_oportunidade --> definir_viagem
   analisar_regulamento_da_oportunidade --> escrever_data
   analisar_regulamento_da_oportunidade --> inscrever_na_oportunidade
   analisar_regulamento_da_oportunidade --> organizar_ponto_de_contato
@@ -363,7 +349,6 @@ flowchart LR
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
   comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
   comunicar_novidade_do_produto --> redigir_com_tom_de_voz
-  conferir_mensagem_contra_a_conversa --> acompanhar_veiculo
   conferir_mensagem_contra_a_conversa --> consultar_responsavel_pela_oportunidade
   conferir_mensagem_contra_a_conversa --> definir_tarefa
   conferir_mensagem_contra_a_conversa --> enviar_mensagem_no_whatsapp
@@ -388,7 +373,6 @@ flowchart LR
   consultar_responsavel_pela_oportunidade --> definir_grupo_de_oportunidades
   consultar_responsavel_pela_oportunidade --> definir_negociacao
   consultar_responsavel_pela_oportunidade --> definir_pessoa
-  consultar_responsavel_pela_oportunidade --> definir_viagem
   consultar_responsavel_pela_oportunidade --> enviar_email
   consultar_responsavel_pela_oportunidade --> enviar_mensagem_no_whatsapp
   consultar_responsavel_pela_oportunidade --> prospectar_oportunidades
@@ -409,13 +393,6 @@ flowchart LR
   convidar_para_evento --> redigir_com_tom_de_voz
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
-  cotar_hospedagem --> definir_empresa
-  cotar_hospedagem --> definir_hospedagem
-  cotar_hospedagem --> definir_perfil_social
-  cotar_hospedagem --> definir_pessoa
-  cotar_hospedagem --> definir_viagem
-  cotar_hospedagem --> pesquisar_compra
-  cotar_hospedagem --> realizar_compra
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
@@ -488,7 +465,6 @@ flowchart LR
   definir_agenda --> definir_jornada_de_producao
   definir_agenda --> definir_reserva
   definir_agenda --> definir_tipo_do_evento
-  definir_agenda --> definir_viagem
   definir_agenda --> escrever_data
   definir_agenda --> organizar_ponto_de_contato
   definir_agenda --> procurar_agenda
@@ -496,7 +472,6 @@ flowchart LR
   definir_agenda --> sincronizar_cronograma
   definir_agenda_de_popstar --> definir_agenda
   definir_agenda_de_popstar --> definir_reserva
-  definir_agenda_de_popstar --> definir_viagem
   definir_agenda_de_popstar --> procurar_agenda
   definir_agenda_de_popstar --> revisar_uso_do_tempo
   definir_aplicacao_textil --> anexar_arquivo_no_notion
@@ -556,7 +531,6 @@ flowchart LR
   definir_cronograma --> criar_ponto_de_contato
   definir_cronograma --> definir_agenda
   definir_cronograma --> definir_jornada_de_producao
-  definir_cronograma --> definir_viagem
   definir_cronograma --> procurar_data_significativa
   definir_cronograma --> procurar_oportunidade
   definir_cronograma --> revisar_oportunidade
@@ -607,16 +581,6 @@ flowchart LR
   definir_historia_de_usuario --> escrever_documento_do_repositorio
   definir_historia_de_usuario --> procurar_tarefa
   definir_historia_de_usuario --> redigir_com_tom_de_voz
-  definir_hospedagem --> acompanhar_retornos_pendentes
-  definir_hospedagem --> acompanhar_veiculo
-  definir_hospedagem --> anexar_arquivo
-  definir_hospedagem --> cotar_hospedagem
-  definir_hospedagem --> definir_pessoa
-  definir_hospedagem --> definir_viagem
-  definir_hospedagem --> ler_conversa_no_whatsapp
-  definir_hospedagem --> procurar_email
-  definir_hospedagem --> realizar_compra
-  definir_hospedagem --> redigir_com_tom_de_voz
   definir_idioma_da_conversa --> definir_pessoa
   definir_inscricao --> anexar_arquivo_no_notion
   definir_inscricao --> definir_agenda
@@ -742,17 +706,9 @@ flowchart LR
   definir_tipo_do_evento --> definir_recurso_de_aprendizado
   definir_tipo_do_evento --> definir_reserva
   definir_tipo_do_evento --> definir_tarefa
-  definir_tipo_do_evento --> definir_viagem
   definir_tipo_do_evento --> organizar_ponto_de_contato
   definir_tipo_do_evento --> procurar_agenda
   definir_tipo_do_evento --> procurar_oportunidade
-  definir_viagem --> acompanhar_veiculo
-  definir_viagem --> definir_agenda
-  definir_viagem --> definir_inscricao
-  definir_viagem --> escrever_data
-  definir_viagem --> organizar_ponto_de_contato
-  definir_viagem --> procurar_oportunidade
-  definir_viagem --> sincronizar_cronograma
   definir_vocabulario --> classificar_estado_do_termo
   definir_vocabulario --> definir_empresa
   definir_vocabulario --> definir_pessoa
@@ -803,7 +759,6 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> corrigir_mensagem_enviada
   enviar_mensagem_no_whatsapp --> definir_janela_de_contato
   enviar_mensagem_no_whatsapp --> definir_negociacao
-  enviar_mensagem_no_whatsapp --> definir_viagem
   enviar_mensagem_no_whatsapp --> definir_vocabulario
   enviar_mensagem_no_whatsapp --> dividir_mensagem
   enviar_mensagem_no_whatsapp --> escrever_link
@@ -882,7 +837,6 @@ flowchart LR
   garantir_ingresso --> procurar_agenda
   garantir_ingresso --> procurar_oportunidade
   garantir_ingresso --> redigir_com_tom_de_voz
-  gerenciar_pedidos_de_delivery --> definir_viagem
   gerenciar_pedidos_de_delivery --> identificar_duplicata
   gerenciar_pedidos_de_delivery --> reconhecer_imagem
   gravar_termos_no_vocabulario --> criar_commit
@@ -936,7 +890,6 @@ flowchart LR
   ler_conversa_no_whatsapp --> definir_rotina
   ler_conversa_no_whatsapp --> definir_tarefa
   ler_conversa_no_whatsapp --> definir_tecido
-  ler_conversa_no_whatsapp --> definir_viagem
   ler_conversa_no_whatsapp --> definir_vocabulario
   ler_conversa_no_whatsapp --> diagnosticar_funil
   ler_conversa_no_whatsapp --> dividir_mensagem
@@ -1023,7 +976,6 @@ flowchart LR
   organizar_ponto_de_contato --> definir_agenda
   organizar_ponto_de_contato --> definir_grupo_de_oportunidades
   organizar_ponto_de_contato --> definir_tarefa
-  organizar_ponto_de_contato --> definir_viagem
   organizar_ponto_de_contato --> escrever_data
   organizar_ponto_de_contato --> procurar_oportunidade
   organizar_ponto_de_contato --> sincronizar_cronograma
@@ -1032,7 +984,6 @@ flowchart LR
   pedir_cotacao_ao_fornecedor --> definir_empresa
   pedir_cotacao_ao_fornecedor --> definir_negociacao
   pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
-  pedir_cotacao_ao_fornecedor --> definir_viagem
   pedir_cotacao_ao_fornecedor --> ler_conversa_no_whatsapp
   pedir_cotacao_ao_fornecedor --> pesquisar_compra
   pedir_revisao_de_pr_no_slack --> criar_pull_request
@@ -1046,12 +997,10 @@ flowchart LR
   perfilar_tom_de_voz --> enviar_mensagem_no_whatsapp
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
   perfilar_tom_de_voz --> rotular_item
-  pesquisar_compra --> cotar_hospedagem
   pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
   pesquisar_compra --> definir_negociacao
   pesquisar_compra --> definir_requisito_de_compra
-  pesquisar_compra --> definir_viagem
   pesquisar_compra --> identificar_duplicata
   pesquisar_compra --> ler_conversa_no_whatsapp
   pesquisar_compra --> pedir_cotacao_ao_fornecedor
@@ -1066,18 +1015,12 @@ flowchart LR
   preparar_tarefa_do_pull_request --> procurar_tarefa
   preparar_tarefa_do_pull_request --> redigir_com_tom_de_voz
   preparar_tarefa_do_pull_request --> sincronizar_status_da_tarefa
-  prever_tempo_de_viagem --> acompanhar_veiculo
-  prever_tempo_de_viagem --> definir_viagem
-  prever_tempo_de_viagem --> escrever_data
-  prever_tempo_de_viagem --> organizar_ponto_de_contato
-  prever_tempo_de_viagem --> sincronizar_cronograma
   procurar_agenda --> criar_oportunidade
   procurar_agenda --> definir_agenda
   procurar_agenda --> definir_agenda_de_popstar
   procurar_agenda --> definir_data_significativa
   procurar_agenda --> definir_grupo_de_oportunidades
   procurar_agenda --> definir_recurso_de_aprendizado
-  procurar_agenda --> definir_viagem
   procurar_agenda --> escrever_data
   procurar_agenda --> organizar_ponto_de_contato
   procurar_agenda --> procurar_oportunidade
@@ -1141,7 +1084,6 @@ flowchart LR
   prospectar_oportunidades --> definir_perfil_social
   prospectar_oportunidades --> definir_rotina
   prospectar_oportunidades --> definir_tarefa
-  prospectar_oportunidades --> definir_viagem
   prospectar_oportunidades --> inscrever_na_oportunidade
   prospectar_oportunidades --> procurar_oportunidade
   prospectar_oportunidades --> rotular_item
@@ -1213,11 +1155,6 @@ flowchart LR
   registrar_ciclo_do_ativo --> mesclar_registro
   registrar_evidencia_visual --> anexar_arquivo
   registrar_evidencia_visual --> criar_pull_request
-  registrar_preco_de_combustivel --> definir_empresa
-  registrar_preco_de_combustivel --> definir_viagem
-  registrar_preco_de_combustivel --> escrever_valor_monetario
-  registrar_preco_de_combustivel --> identificar_duplicata
-  registrar_preco_de_combustivel --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
@@ -1267,7 +1204,6 @@ flowchart LR
   sincronizar_cronograma --> definir_agenda
   sincronizar_cronograma --> definir_convidado
   sincronizar_cronograma --> definir_jornada_de_producao
-  sincronizar_cronograma --> definir_viagem
   sincronizar_cronograma --> procurar_agenda
   sincronizar_cronograma --> triar_conversas
   sincronizar_cronograma --> usar_whatsapp_web
@@ -1340,7 +1276,6 @@ flowchart LR
   validar_plano_de_vocabulario --> classificar_estado_do_termo
   validar_plano_de_vocabulario --> definir_vocabulario
   validar_plano_de_vocabulario --> gravar_termos_no_vocabulario
-  verificar_origem_do_link --> acompanhar_veiculo
   verificar_origem_do_link --> organizar_emails
   verificar_origem_do_link --> procurar_email
 ```
