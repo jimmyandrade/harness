@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.153.0](https://github.com/jimmyandrade/harness/compare/v1.152.1...v1.153.0) (2026-12-16)
+
+
+### Features
+
+* **auditar-publicacao-do-produto:** report a channel photo that has no counterpart in the photo source ([#2073](https://github.com/jimmyandrade/harness/issues/2073)) ([a970ea9](https://github.com/jimmyandrade/harness/commit/a970ea97a49f0723f540f56d032f9edcdb724b81))
+* **registrar-resultados-da-validacao-na-tarefa:** send the deploy run link while the preview builds ([#2074](https://github.com/jimmyandrade/harness/issues/2074)) ([406980f](https://github.com/jimmyandrade/harness/commit/406980fcc1ed31e380f6640f92fc0658b596c965))
+
 ## [1.152.1](https://github.com/jimmyandrade/harness/compare/v1.152.0...v1.152.1) (2026-12-16)
 
 
