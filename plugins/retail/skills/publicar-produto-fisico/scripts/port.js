@@ -41,7 +41,19 @@
     return differences;
   }
 
+  /**
+   * The brand a channel shows for a product, from the brands of its collection: the house first, then the
+   * others, joined by " x ". A partner's collection sold by the house names only the partner; a collab names both.
+   * @param {{name: string, house: boolean}[]} brands
+   * @returns {string | null} null when the product has no brand, so the caller keeps the house brand
+   */
+  function brandName(brands) {
+    if (!brands.length) return null;
+    const ordered = [...brands.filter((brand) => brand.house), ...brands.filter((brand) => !brand.house)];
+    return ordered.map((brand) => brand.name).join(" x ");
+  }
+
   const scope = /** @type {any} */ (typeof window !== "undefined" ? window : globalThis);
-  scope.productPort = { OPERATIONS, isValidSku, compareFields };
+  scope.productPort = { OPERATIONS, isValidSku, compareFields, brandName };
   scope.productAdapters = scope.productAdapters ?? {};
 })();
