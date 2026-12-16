@@ -3,7 +3,7 @@ name: rotular-item
 description: Aplica, troca e tira rótulos, etiquetas e tags de organização num item, como pull request, issue, e-mail, conversa ou página, pela escolha da habilidade de origem, sem duplicar rótulo nem mexer no de uma ferramenta. Usada quando outra habilidade rotula um item, lê ou responde uma conversa, ou o estado do item muda. Não serve para decidir o assunto do item, hashtags nem categorias de conteúdo.
 metadata:
   author: jimmyandrade
-  version: "0.10.2"
+  version: "0.10.3"
   related:
     - criar-pull-request
     - definir-filtro-de-email
@@ -13,6 +13,7 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - organizar-emails
     - triar-conversas
+    - usar-whatsapp-web
 ---
 
 # Rotular item
@@ -269,5 +270,6 @@ A pessoa enviou à mão o aviso da saída e queria ver quem já tinha recebido. 
 - `gh pr view <número> --repo <repositório> --json labels --jq '[.labels[].name]'`: leitura de volta do Passo 6.
 - No e-mail, as ferramentas de etiqueta do MCP conectado de e-mail, que listam, criam, aplicam e tiram etiquetas.
 - No WhatsApp Web, o filtro da lista de conversas mostra as listas, e Adicionar à lista, no cabeçalho da conversa, cria e aplica.
+- No WhatsApp Web, `findRow`, `setLists` e `confirmLists` do script de `usar-whatsapp-web`.
 
 1. Leia os rótulos, crie o que falta conforme o Passo 3, aplique, troque o de estado e leia de volta.

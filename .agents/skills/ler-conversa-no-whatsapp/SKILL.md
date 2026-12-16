@@ -3,7 +3,7 @@ name: ler-conversa-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.48.3"
+  version: "0.49.0"
   aliases:
     - conversar-no-whatsapp
     - redigir-mensagem-de-whatsapp
@@ -257,6 +257,6 @@ Registrei a Ana e o Caio como pessoas da gráfica, com o papel de cada um, e atr
 
 ## Scripts disponíveis
 
-- Nenhum.
+- No WhatsApp Web, `findRow` e `readSince` do script de `usar-whatsapp-web`.
 
-1. Não há script para executar.
+1. Rode o script em vez de escrever código na página.

@@ -1200,6 +1200,7 @@ flowchart LR
   rotular_item --> levantar_contexto_do_pull_request
   rotular_item --> organizar_emails
   rotular_item --> triar_conversas
+  rotular_item --> usar_whatsapp_web
   sincronizar_cronograma --> criar_ponto_de_contato
   sincronizar_cronograma --> definir_agenda
   sincronizar_cronograma --> definir_convidado
