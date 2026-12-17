@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.156.0](https://github.com/jimmyandrade/harness/compare/v1.155.0...v1.156.0) (2026-12-17)
+
+
+### Features
+
+* **definir-politica:** record who decided and when in the policy properties ([#2091](https://github.com/jimmyandrade/harness/issues/2091)) ([6b276cf](https://github.com/jimmyandrade/harness/commit/6b276cfd0451c791004d1824b3a6c5727ebf51c8))
+* **escrever-texto-da-revisao:** write review comments that stand on their own in plain words ([#2093](https://github.com/jimmyandrade/harness/issues/2093)) ([a26ee5d](https://github.com/jimmyandrade/harness/commit/a26ee5d066ae715fab495dc00565e35de9c6bee0))
+* **formalizar-decisao:** formalize the decisions that arrive in a document ([#2089](https://github.com/jimmyandrade/harness/issues/2089)) ([0476e14](https://github.com/jimmyandrade/harness/commit/0476e14a59d09ecdfee3f77a41db18996855c7b9))
+
+
+### Bug Fixes
+
+* **escrever-texto-da-revisao:** keep the approval without findings short ([#2092](https://github.com/jimmyandrade/harness/issues/2092)) ([10fb34c](https://github.com/jimmyandrade/harness/commit/10fb34cd64d2664b211b7255cfac442be0f19a4a))
+
 ## [1.155.0](https://github.com/jimmyandrade/harness/compare/v1.154.0...v1.155.0) (2026-12-16)
 
 
