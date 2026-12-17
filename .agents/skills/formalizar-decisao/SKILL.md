@@ -1,9 +1,9 @@
 ---
 name: formalizar-decisao
-description: Leva uma decisão de comportamento a quem decide, com a dúvida, a hipótese e o que já está definido, e formaliza a resposta na tarefa e no pull request, em qualquer canal e em qualquer momento, do refinamento ao desk check. Usada quando surge uma dúvida ou uma escolha de comportamento que não é sua, mesmo sem dizer decisão. Não serve para dúvida de código, status de entrega nem para escrever o texto da mensagem.
+description: Leva uma decisão de comportamento a quem decide, com a dúvida, a hipótese e o que já está definido, e formaliza a resposta na tarefa e no pull request, em qualquer canal ou documento e em qualquer momento, do refinamento ao desk check. Usada quando surge uma dúvida ou uma escolha de comportamento que não é sua, mesmo sem dizer decisão. Não serve para dúvida de código, status de entrega nem para escrever o texto da mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.6.7"
+  version: "0.7.0"
   aliases:
     - abrir-thread-de-decisao
   related:
@@ -13,6 +13,8 @@ metadata:
     - anexar-arquivo-no-whatsapp
     - enviar-mensagem-no-slack
     - preparar-tarefa-do-pull-request
+    - registrar-evidencia-visual
+    - escrever-link
 ---
 
 # Formalizar decisão
@@ -103,11 +105,16 @@ A pendência, com quem decide e o que depende dela, fica na conversa e na respos
 
 ### Passo 7
 
-Para decisões já tomadas numa conversa antiga, como a thread de status de uma entrega, leia a conversa inteira.
+Para decisões já tomadas, numa conversa antiga como a thread de status de uma entrega, ou num documento que quem decide enviou, como apontamentos de ajuste num Google Docs, leia a conversa ou o documento inteiro.
 Liste cada decisão e cada discussão.
 Leve cada uma ao card ou à issue que a implementa ou que ela afeta.
-Registre como no Passo 5, com o permalink de cada mensagem que a sustenta.
+Registre como no Passo 5, com o permalink de cada mensagem que a sustenta, ou com o link do documento, com o título dele como texto, como `escrever-link` manda.
 O que ficou ambíguo fica pendente, como o Passo 6 manda.
+
+Um documento não é o registro, e quem o escreveu não precisa mudar de canal: formalizar é de quem implementa.
+Trate os pontos antes de responder, porque um "recebi" não fecha o assunto.
+Cada card e cada pull request afetado recebe o link do documento e os critérios de aceite atualizados, cada ponto ganha teste e evidência visual, como `registrar-evidencia-visual` manda, e o link de preview ou de ambiente que vai à pessoa é aberto antes, para conferir que ela consegue acessá-lo, sem VPN, login ou permissão que falte.
+A resposta diz onde cada decisão ficou e traz esse link.
 
 ## Problemas comuns
 
@@ -191,6 +198,14 @@ Se você perguntar "o que acha?" sem dizer o que já está definido e sem mostra
 2. Mostre cada caso com a imagem ou o número.
 3. Termine com uma pergunta só.
 
+### Documento de ajustes respondido só com um recebi
+
+Se você responder com um "recebi" a um documento de apontamentos e deixar os pontos só nele, ninguém acha a decisão no card nem no pull request, e a pessoa ainda precisa montar o ambiente para testar.
+
+1. Leia o documento inteiro e leve cada ponto ao card ou ao pull request que ele afeta, como o Passo 7 manda, com o link do documento.
+2. Atualize os critérios de aceite, o teste e a evidência de cada ponto, e confira que o link que vai à pessoa abre para ela.
+3. Responda depois, dizendo onde cada decisão ficou. Não peça que ela passe a escrever no card.
+
 ### Decisão numa thread geral
 
 Se você levar a consulta para a thread de status de uma entrega, numa ferramenta com thread, a decisão se perde no meio do resto.
@@ -217,6 +232,10 @@ Antes de escrever para a Ana, procurei no arquivo do desenho: os comentários da
 O desenho trazia uma nota dela datada e nenhum comentário depois. O registro de refinamento deixava a mesma dúvida em aberto.
 Perguntei só o que as fontes não respondiam: "A nota de 12/03 é a versão final?", com o que procurei e onde, os links e uma pergunta no fim.
 
+### a designer mandou um documento com os ajustes do card ABC-12
+
+Li o documento inteiro e listei quatro pontos. Linkei o documento, com o título dele, no card ABC-12 e no pull request, e registrei cada ponto na área de decisões, com a Ana como quem decidiu e a data do documento. Atualizei os critérios de aceite, acrescentei um teste e uma imagem por ponto, e abri o link de preview na rede em que ela está, para ver que ele abre. Só então respondi à Ana, dizendo onde cada decisão ficou e com o link do preview. Ela continua mandando por documento.
+
 ## Casos-limite
 
 - A decisão sai numa reunião: formalize pela ata e pela tarefa, sem abrir thread.
@@ -227,6 +246,7 @@ Perguntei só o que as fontes não respondiam: "A nota de 12/03 é a versão fin
 - A ferramenta de tarefas não tem bloco de decisão: use a seção Decisões em texto, com os mesmos campos.
 - A ferramenta de tarefas aceita criar o bloco de decisão por API: crie por ela, no estado de decidido, e confira na tela.
 - A decisão aparece num artigo ou numa página de documentação: registre-a do mesmo jeito, no `Registro de decisão`, com os mesmos campos.
+- Quem decide manda os ajustes num documento, sem ter sido perguntada: siga o Passo 7 e não peça que ela use o card ou o pull request.
 - A tarefa ainda não existe: siga `preparar-tarefa-do-pull-request` antes de formalizar.
 - A dúvida é de código: ela vai para o pull request, não para esta habilidade.
 - A fonte que responde é mais antiga que uma mudança posterior no mesmo assunto: não a use como decisão. Leve a data das duas à pessoa.
@@ -243,6 +263,7 @@ Perguntei só o que as fontes não respondiam: "A nota de 12/03 é a versão fin
 - "O fulano ia olhar" parece um ponto em aberto novo. O trabalho pode já ter card, com causa e evidência, e a busca no rastreador acha antes de a pessoa precisar apontar.
 - Um joinha numa thread parece vir de quem foi consultado. A leitura da thread não diz quem reagiu: leia a lista antes de citar um nome.
 - O Slack parece a única ferramenta. O negócio pode conversar também em outra, com ou sem thread.
+- Um documento de apontamentos parece o registro, porque tem autor e data. Ele só vale como origem: a decisão entra no card e no pull request, com o link dele.
 - A resposta na conversa parece registrar a decisão. O registro é a área de decisões da tarefa e do pull request.
 - A decisão tomada no desk check parece pequena demais para formalizar. Ela muda o critério e a evidência do mesmo jeito.
 - Um post novo parece barulho no canal. Uma thread por assunto mantém cada decisão achável.

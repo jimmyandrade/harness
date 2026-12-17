@@ -823,8 +823,10 @@ flowchart LR
   formalizar_decisao --> criar_pull_request
   formalizar_decisao --> definir_registro_de_reuniao
   formalizar_decisao --> enviar_mensagem_no_slack
+  formalizar_decisao --> escrever_link
   formalizar_decisao --> ler_conversa_no_whatsapp
   formalizar_decisao --> preparar_tarefa_do_pull_request
+  formalizar_decisao --> registrar_evidencia_visual
   formatar_texto_no_navegador --> enviar_mensagem_no_slack
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
