@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.0](https://github.com/jimmyandrade/harness/compare/v1.158.0...v1.159.0) (2026-12-17)
+
+
+### Features
+
+* **definir-molde:** cover hybrid garments, necklines and new families ([#2102](https://github.com/jimmyandrade/harness/issues/2102)) ([1727b79](https://github.com/jimmyandrade/harness/commit/1727b793d1e20647a3e63040aac92d373960727a))
+
 ## [1.158.0](https://github.com/jimmyandrade/harness/compare/v1.157.0...v1.158.0) (2026-12-17)
 
 
