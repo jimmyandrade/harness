@@ -48,8 +48,30 @@
     // The lists are the run of capital lines at the end: a preview written in capitals is not a list.
     let start = rest.length;
     while (start > 0 && isList(rest[start - 1])) start -= 1;
-    const lists = rest.slice(start).filter((l) => l !== name.toLocaleUpperCase("pt-BR"));
-    const preview = rest.slice(0, start).filter((l) => !/^\d+$/.test(l)).join(" ").slice(0, 160);
+    let lists = rest.slice(start).filter((l) => l !== name.toLocaleUpperCase("pt-BR"));
+    let preview = rest.slice(0, start).filter((l) => !/^\d+$/.test(l)).join(" ");
+    // In a narrow window the list chips share a line with the preview, and the ones that do not fit hide
+    // behind a "+N" chip whose title names them. The chips are the leaf spans shown in capitals.
+    const chips = [...node.querySelectorAll("span")].filter(
+      (e) => !(e.children && e.children.length) && window.getComputedStyle(e).textTransform === "uppercase",
+    );
+    if (chips.length) {
+      const shown = chips.map((e) => String(e.innerText || e.textContent || "").trim()).filter((t) => !/^\+\d+$/.test(t));
+      const more = [...node.querySelectorAll("span")].filter((e) => /^\+\d+$/.test(String(e.innerText || e.textContent || "").trim()));
+      const hidden = more.flatMap((e) => String(e.getAttribute("title") || "").split(/,\s*/));
+      lists = [...new Set([...shown, ...hidden].filter(Boolean).map((t) => t.toLocaleUpperCase("pt-BR")))];
+      // The chips come at the end: strip them from there, so a word like "BH" in the preview stays.
+      const tails = [...shown, ...lists].filter(Boolean).sort((x, y) => y.length - x.length);
+      let text = rest.filter((l) => !/^\d+$/.test(l) && !/^\+\d+$/.test(l) && !tails.includes(l)).join(" ").trim();
+      for (let found = true; found; ) {
+        text = text.replace(/\s*\+\d+$/, "");
+        const t = tails.find((x) => text.endsWith(x));
+        found = Boolean(t);
+        if (t) text = text.slice(0, -t.length).trim();
+      }
+      preview = text;
+    }
+    preview = preview.slice(0, 160);
     // The sent ticks show that the last message is ours. The icon name is in data-icon or in the svg's title.
     const sent = [...node.querySelectorAll("[data-icon], svg title")].some((i) => SENT.test(i.getAttribute("data-icon") || i.textContent || i.innerText || ""));
     return { name, time, preview, lists, unread, sent };

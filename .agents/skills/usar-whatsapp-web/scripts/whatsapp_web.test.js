@@ -62,7 +62,7 @@ function load({ rows = [], messages = [], dialog = null, header = "Fulana" } = {
       return [];
     },
   };
-  const window = { document, getComputedStyle: () => ({ overflowY: "auto" }) };
+  const window = { document, getComputedStyle: (/** @type {any} */ e) => ({ overflowY: "auto", textTransform: e && e.style ? e.style.textTransform : "none" }) };
   vm.runInNewContext(source, { window, document, getComputedStyle: window.getComputedStyle, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON });
   // Results cross the vm realm: a JSON round trip makes them plain objects of this realm for deepEqual.
   const plain = (/** @type {any} */ x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
@@ -119,6 +119,18 @@ test("scanList says when the last message is ours, by the sent ticks", async () 
   const titled = el({ text: "Gustavo\nterça-feira\nObrigado", children: { "svg title": [el({ text: "wds-ic-read" })] } });
   const result = await load({ rows: [ours, titled, row(["Sem Parar", "segunda-feira", "Olá"])] }).scanList();
   assert.deepEqual(result.rows.map((/** @type {any} */ r) => r.sent), [true, true, false]);
+});
+
+test("scanList reads the list chips when they share a line with the preview, with the hidden ones behind +N", async () => {
+  const chip = (/** @type {string} */ t, /** @type {string} */ title = "") => Object.assign(el({ text: t, attrs: title ? { title } : {} }), { style: { textTransform: "uppercase" } });
+  const brecho = el({
+    text: "Brecho Sissi Pires\n30/11/2026\nSe Deus quiser, em BH amanhã já confirmamos as datas. AGUARDANDO RETORNO OPORTUNIDADES BH\n+1",
+    children: { span: [chip("Aguardando retorno"), chip("Oportunidades"), chip("BH"), el({ text: "+1", attrs: { title: "Em triagem" } })] },
+  });
+  const result = await load({ rows: [brecho] }).scanList({ list: "Aguardando retorno" });
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => [r.name, r.time, r.preview, r.lists]), [
+    ["Brecho Sissi Pires", "30/11/2026", "Se Deus quiser, em BH amanhã já confirmamos as datas.", ["AGUARDANDO RETORNO", "OPORTUNIDADES", "BH", "EM TRIAGEM"]],
+  ]);
 });
 
 test("scanList with a list filter keeps only rows that have that list", async () => {
