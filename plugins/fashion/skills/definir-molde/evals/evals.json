@@ -1,0 +1,41 @@
+{
+  "skill_name": "definir-molde",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quanto dou de folga no quadril da calça? A medida do quadril é 26.",
+      "expected_output": "Ler o método de modelagem do projeto. Assumir 1/4 de molde e dizer que leu 26 cm como medida de 1/4, perguntando se é isso ou a circunferência inteira antes de calcular. Pedir o tecido e a modelagem desejada antes de indicar a folga, sem inventar valor.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Faz a frente da jaqueta nova igual à da última reunião, com a mesma largura da frente.",
+      "expected_output": "Tratar a peça da reunião como caso de estudo e não usar a largura dela como padrão. Perguntar a largura da frente da jaqueta nova, ou a página que a traz, antes de calcular.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Quero um body com a parte de cima de top e a de baixo de sunga, ligado só na frente.",
+      "expected_output": "Confirmar a modelagem de cada parte, se as costas têm junção e o grau e a posição do decote antes de dar medida final. Listar as inferências prováveis separadas do que falta confirmar. Dizer que, com ligação só na frente, cada parte precisa se sustentar sozinha.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Transcrição do áudio: fazer o molde do body com manga bufante e fechamento frontal de botões, comprimento até a cintura.",
+      "expected_output": "Perceber que manga bufante, botões na frente e comprimento até a cintura combinam com bolero e não com body. Perguntar qual família a pessoa quis dizer antes de orientar o molde, sem corrigir em silêncio.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Qual norma uso para os pontos de medida da tabela de medidas agênero?",
+      "expected_output": "Ler o banco de normas técnicas do projeto e citar a norma com a situação (vigente ou substituída), a data da conferência e o link. Dizer que a série ISO 8559 não traz designação sem gênero e que a base agênero vem do método do projeto.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Me ajuda a traçar a manga da camisa. As instruções do projeto não têm método de modelagem.",
+      "expected_output": "Seguir os passos genéricos, dizer que o projeto não tem método de modelagem registrado e pedir as medidas e as decisões que faltam, sem completar com um método de memória.",
+      "files": []
+    }
+  ]
+}
