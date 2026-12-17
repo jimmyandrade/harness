@@ -12,6 +12,19 @@ Funcionalidade: Definir o cliente da loja de uma pessoa
       E grava o link do cliente no campo do cliente na loja
       E não cria outro cliente na loja
 
+  Regra: Os links da pessoa vão aos metacampos do cliente
+
+    Exemplo: Parâmetro de metacampos preenchido
+      Dado que Metacampos de link do cliente na loja liga Página no Notion a custom.notion_page e WhatsApp a custom.whatsapp
+      Quando a skill grava os links no cliente da loja
+      Então o link da página da pessoa vai a custom.notion_page e o link wa.me a custom.whatsapp
+      E a nota do cliente não recebe esses links
+
+    Exemplo: Parâmetro vazio
+      Dado que Metacampos de link do cliente na loja está vazio
+      Quando a skill grava os links no cliente da loja
+      Então os links ficam na nota do cliente
+
   Regra: A busca fica restrita à lista de pessoas
 
     Exemplo: Busca no workspace inteiro não alcança a lista

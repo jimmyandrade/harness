@@ -3,10 +3,11 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
+    - definir-cliente-da-loja
     - definir-empresa
     - definir-negociacao
     - definir-pessoa
@@ -55,6 +56,7 @@ A sessão que pede uma leitura ou um envio inclui no pedido o link da página da
 A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. Leia o campo antes e acrescente, sem apagar.
 
 Com `Notas de comunicação no contato` em `sim`, a nota, "Adicione notas sobre seu cliente." na conta comercial, guarda também o que a conversa ensinou sobre como falar com o contato: o caminho do menu, o horário do atendimento, a janela de resposta e o e-mail de apoio, com a data. Senha, código e documento de pessoa não entram.
+A pessoa com cliente na loja recebe o link da conversa e o da página nos metacampos de cliente de `Metacampos de link do cliente na loja`, por `definir-cliente-da-loja`, e não na nota do cliente. O parâmetro é das instruções do projeto, e esta habilidade só o lê.
 Contato sem o link o recebe assim que a dona abre a conversa, sem pedir. A pessoa ou a empresa sem página é cadastrada por `definir-pessoa` ou `definir-empresa` na mesma rodada, sem perguntar à pessoa se pode.
 Depois de enviar e depois de receber, a troca entra num comentário datado na página da pessoa e na da empresa, com o que foi dito e combinado, na mesma rodada. Nunca no corpo nem nas notas: a página forma a linha do tempo da relação só pelos comentários.
 
@@ -77,6 +79,7 @@ Ao abrir uma conversa, antes de redigir a primeira mensagem nossa, confira a lis
 - [ ] o nome do contato;
 - [ ] as etiquetas da pessoa, lidas em `Propriedade das etiquetas do contato`: cada uma tem a lista de mesmo nome aplicada à conversa, e a lista que falta é criada, como `rotular-item` manda, sem perguntar. O WhatsApp pode sugerir o nome, como "Pago", ao criar a lista;
 - [ ] a nota com o link da página;
+- [ ] os links no cliente da loja, quando a pessoa tem um, nos metacampos de `Metacampos de link do cliente na loja`, por `definir-cliente-da-loja`;
 - [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, abra e leia inteira a conversa da pessoa nos outros canais, como a DM do Instagram, e diga onde procurou. O que ficou sem resposta vira plano de ação. Com a conversa lida, perfile por `perfilar-tom-de-voz` antes de rascunhar. Só sem conversa, diga que falta;
 - [ ] o que a pessoa perguntou e o canal responde, como se o convite de colaboração de um post deu certo: abra o post, confira o estado e grave o link e a data em comentário da página dela. O texto afirma o que viu, nunca promete conferir;
 - [ ] o registro no data source, por `definir-negociacao`;
@@ -187,6 +190,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio Duarte (Casa 
 - Senha, código e documento de pessoa nunca entram na nota.
 - A lista de estado e a etiqueta da pessoa parecem a mesma coisa. Estado diz quem age agora e vem de `rotular-item`; a etiqueta da pessoa, como quem pagou, fica na página dela e continua depois que o estado muda.
 - A nota tem um só campo: leia antes e acrescente, nunca substitua.
+- A nota do contato e a nota do cliente da loja parecem o mesmo lugar do link. A do contato abre com o link da página; no cliente da loja, os links vão aos metacampos do parâmetro.
 - O grupo que a organização criou parece de leitura opcional. Sem a etiqueta de triagem ele fica fora da triagem, e a pessoa só o vê quando cobra.
 
 ## Scripts disponíveis
