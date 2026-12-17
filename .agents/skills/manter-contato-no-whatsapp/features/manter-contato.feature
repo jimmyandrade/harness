@@ -15,6 +15,15 @@ Funcionalidade: Manter o contato no WhatsApp
       Quando a dona confere a nota
       Então ela cadastra a página por definir-pessoa na mesma rodada, sem perguntar
 
+  Regra: O cliente da loja guarda os links nos metacampos
+
+    Exemplo: Pessoa com cliente na loja
+      Dado que a pessoa da conversa tem cliente na loja
+      E que Metacampos de link do cliente na loja nomeia custom.notion_page e custom.whatsapp
+      Quando a dona fecha a lista
+      Então o link da página e o da conversa vão a esses metacampos por definir-cliente-da-loja
+      E a nota do cliente na loja não recebe os links
+
   Regra: O número sem contato salvo segue o padrão do nome
 
     Exemplo: Salvar com a organização

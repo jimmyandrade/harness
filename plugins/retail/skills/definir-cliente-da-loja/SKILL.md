@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.9.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Tipo de público de quem demonstrou interesse": ""
 # `Campo do cliente na loja` é o nome da propriedade da lista de pessoas que guarda o link do cliente na base de clientes da loja. Vazio, o link fica nas notas.
 "Campo do cliente na loja": ""
+# `Metacampos de link do cliente na loja` liga cada link da pessoa ao metacampo de cliente da loja que o guarda, como `"Página no Notion": custom.notion_page` e `WhatsApp: custom.whatsapp`. Vazio, os links ficam na nota do cliente.
+"Metacampos de link do cliente na loja": {}
 # `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
 "Banco de interesses em produtos": ""
 # `Canais com cadastro de clientes` lista os canais em que a pessoa ganha cadastro de cliente, como a loja virtual e o meio de pagamento. Vazio, só a loja do projeto.
@@ -58,6 +60,8 @@ Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois d
 
 Grave o link do cliente da loja em `Campo do cliente na loja`, e o dos outros canais nas notas da pessoa, ou tudo nas notas da pessoa quando o parâmetro está vazio. Releia a página antes de dizer que gravou.
 O histórico das conversas fica nos comentários da página da pessoa, nunca na nota do cliente.
+
+Grave no cliente da loja cada link de `Metacampos de link do cliente na loja` no metacampo que o parâmetro nomeia, como o link da página da pessoa e o da conversa, `https://wa.me/<número>`. Leia o metacampo antes, troque só ele, e releia depois de gravar. A nota do cliente é da loja e não recebe esses links. Metacampo que a loja não tem vira pendência na resposta, sem ser criado. Só com o parâmetro vazio os links vão à nota do cliente.
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
 
 Interesse num produto também vira uma linha em `Banco de interesses em produtos`, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra.
@@ -85,6 +89,14 @@ Se você ler o cliente da loja e só disser se a pessoa já está na lista, ela 
 1. Busque na lista, restrita a ela, pelo nome e pelo telefone.
 2. Sem página, cadastre por `definir-pessoa` no mesmo turno, sem perguntar.
 3. Grave o link do cliente no campo.
+
+### Link na nota do cliente
+
+Se você gravar o link da página da pessoa ou o da conversa na nota do cliente com `Metacampos de link do cliente na loja` preenchido, o link se mistura com o que a loja escreve, e quem procura pelo metacampo não o acha.
+
+1. Leia `Metacampos de link do cliente na loja`.
+2. Grave cada link no metacampo que o parâmetro nomeia.
+3. Tire da nota o link que já está no metacampo, sem mexer no resto da nota.
 
 ### Cliente repetido na loja
 
@@ -153,6 +165,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 
 ## Pegadinhas
 
+- A nota do cliente parece o lugar dos links da pessoa. Com `Metacampos de link do cliente na loja` preenchido, cada link vai ao seu metacampo.
 - O cliente nasce na loja antes da pessoa na lista: uma compra ou um cadastro do site cria o cliente sozinho.
 - Loja parece só a loja virtual, e cliente parece só quem comprou. A loja pode ser física, e quem só demonstrou interesse também entra na base.
 - O número do WhatsApp parece completo. Num celular do Brasil ele pode vir sem o 9, e a loja recusa o de 8 dígitos: lá vai com o 9, e a lista fica como o WhatsApp mostra.
