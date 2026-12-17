@@ -69,3 +69,28 @@ test("each plugin lists its skills in the FEATURES.md at its root, and the core 
     assert.deepEqual(core.filter((name) => skills.includes(name)), [], `.agents/skills/FEATURES.md keeps ${plugin} skills`)
   }
 })
+
+const agentSkills = (path: string): string[] => {
+  const frontmatter = readFileSync(join(ROOT, path), "utf8").split(/^---$/m)[1] ?? ""
+  const block = (frontmatter.split(/^skills:\s*$/m)[1] ?? "").split(/^\S/m)[0] ?? ""
+  return [...block.matchAll(/^\s+-\s+(\S+)\s*$/gm)].map((match) => match[1] ?? "")
+}
+
+test("each agent of a plugin lists only skills that exist in the core or in a plugin", () => {
+  const skills = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+    .filter((path) => existsSync(join(ROOT, path)))
+    .flatMap(folders)
+  for (const plugin of readdirSync(join(ROOT, "plugins"))) {
+    const dir = `plugins/${plugin}/agents`
+    if (!existsSync(join(ROOT, dir))) continue
+    for (const file of readdirSync(join(ROOT, dir)).filter((name) => name.endsWith(".md"))) {
+      const missing = agentSkills(`${dir}/${file}`).filter((name) => !skills.includes(name))
+      assert.deepEqual(missing, [], `${dir}/${file}`)
+    }
+  }
+})
+
+test("the fashion plugin has the modelagem agent, loaded from its own agents folder", () => {
+  assert.ok(existsSync(join(ROOT, "plugins/fashion/agents/modelagem.md")))
+  assert.ok(agentSkills("plugins/fashion/agents/modelagem.md").includes("definir-molde"))
+})

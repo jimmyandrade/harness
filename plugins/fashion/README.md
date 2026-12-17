@@ -13,6 +13,7 @@ flowchart LR
   subgraph fashion["fashion"]
     definir_aviamento["definir-aviamento"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
+    definir_molde["definir-molde"]
   end
   subgraph core["Core"]
     definir_aplicacao_textil["definir-aplicacao-textil"]
@@ -45,4 +46,6 @@ flowchart LR
   definir_cuidados_de_conservacao --> definir_composicao_textil
   definir_cuidados_de_conservacao --> definir_tecido
   definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
+  definir_molde --> definir_tecido
+  definir_molde --> procurar_antes_de_perguntar
 ```
