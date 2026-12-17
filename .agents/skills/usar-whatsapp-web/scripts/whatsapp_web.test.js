@@ -102,6 +102,24 @@ test("scanList keeps a preview written in capitals out of the lists", async () =
   assert.deepEqual([result.rows[0].preview, result.rows[0].lists], ["BOM DIA olá", ["BH"]]);
 });
 
+test("scanList reads a row whose unread count or avatar initial comes before the name", async () => {
+  const rows = [
+    row(["1 mensagem não lida", "Atendimento (Embalarte)", "10:05", "Bom dia", "AGUARDANDO RETORNO"]),
+    row(["A", "Ana Carolina (Mercado Novo)", "28/11/2026", "De janeiro eu te falo"]),
+  ];
+  const result = await load({ rows }).scanList();
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => [r.name, r.time, r.unread, r.preview]), [
+    ["Atendimento (Embalarte)", "10:05", 1, "Bom dia"],
+    ["Ana Carolina (Mercado Novo)", "28/11/2026", 0, "De janeiro eu te falo"],
+  ]);
+});
+
+test("scanList says when the last message is ours, by the sent ticks", async () => {
+  const ours = el({ text: "Agência Jatobá.Co\nOntem\nOi, Mari!", children: { "[data-icon]": [el({ attrs: { "data-icon": "wds-ic-read" } })] } });
+  const result = await load({ rows: [ours, row(["Sem Parar", "segunda-feira", "Olá"])] }).scanList();
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => r.sent), [true, false]);
+});
+
 test("scanList with a list filter keeps only rows that have that list", async () => {
   const rows = [row(["A", "10:00", "x", "EM TRIAGEM"]), row(["B", "11:00", "y", "BH"])];
   const result = await load({ rows }).scanList({ list: "Em triagem" });
@@ -160,6 +178,16 @@ test("readSince gathers messages from the cut on, while the history scrolls up, 
   assert.equal(result.messages[1].system, true);
   assert.deepEqual(result.messages[2].media, ["image"]);
   assert.equal(result.messages[4].out, true);
+});
+
+test("readSince dates a voice note or photo without a header by its time, after the last dated message", async () => {
+  const messages = [
+    msg("[21:16, 16/12/2026] oRnii: ", "Vocês têm algum dos dois na loja?", { out: true }),
+    msg(null, "21:16"),
+    msg(null, "0:09\n1,0×\n08:53"),
+  ];
+  const result = await load({ messages }).readSince("2026-12-16T21:17");
+  assert.deepEqual(result.messages.map((/** @type {any} */ m) => [m.at, m.media]), [["2026-12-17 08:53", ["audio"]]]);
 });
 
 test("readSince without a cut keeps from our last message on", async () => {
