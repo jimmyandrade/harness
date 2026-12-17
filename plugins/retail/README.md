@@ -36,6 +36,7 @@ flowchart LR
     definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escrever_data["escrever-data"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
@@ -84,6 +85,7 @@ flowchart LR
   definir_politica --> definir_artigo_da_base_de_conhecimento
   definir_politica --> definir_tarefa
   definir_politica --> delegar_aviso_de_plataforma
+  definir_politica --> escrever_data
   definir_politica --> formalizar_decisao
   gerenciar_estoque --> definir_ativo_imobilizado
   gerenciar_estoque --> definir_lancamento_financeiro
