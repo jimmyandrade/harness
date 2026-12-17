@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.157.0](https://github.com/jimmyandrade/harness/compare/v1.156.0...v1.157.0) (2026-12-17)
+
+
+### Features
+
+* **definir-cliente-da-loja:** keep the person's links in the store customer's metafields ([#2098](https://github.com/jimmyandrade/harness/issues/2098)) ([21b042c](https://github.com/jimmyandrade/harness/commit/21b042cce29ac80cf92f5fe878315d10f9bed486))
+
 ## [1.156.0](https://github.com/jimmyandrade/harness/compare/v1.155.0...v1.156.0) (2026-12-17)
 
 
