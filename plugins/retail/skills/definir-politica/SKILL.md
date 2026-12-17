@@ -3,7 +3,7 @@ name: definir-politica
 description: Cria e atualiza as políticas do negócio, como venda, envio, atendimento, troca e devolução, com a fonte e a vigência, a partir de uma decisão ou de uma regra externa nova. Usada quando uma plataforma, um parceiro ou a pessoa muda uma regra, mesmo sem dizer política. NÃO serve para skill, instruções do projeto, artigo de como fazer nem tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   aliases:
     - definir-playbook
   related:
@@ -12,6 +12,7 @@ metadata:
     - definir-tarefa
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
+    - escrever-data
 ---
 
 # Definir política
@@ -28,9 +29,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A lista de políticas e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. A lista pode ser um banco que guarda também outros tipos de página, como estratégia ou guia: o mapeamento diz como separar as políticas. Se a lista não estiver nessa conexão, pare e peça. Este texto usa os conceitos: o título da política, a área, a fonte e a data da revisão.
+A lista de políticas e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. A lista pode ser um banco que guarda também outros tipos de página, como estratégia ou guia: o mapeamento diz como separar as políticas. Se a lista não estiver nessa conexão, pare e peça. Este texto usa os conceitos: o título da política, a área, a fonte, quem decidiu, a data da decisão e a data da revisão.
 
-Receba a regra nova, quem a definiu, a data de vigência e o link da fonte, como o aviso da plataforma ou a decisão da pessoa.
+Receba a regra nova, quem a definiu, a data da decisão, a data de vigência e o link da fonte, como o aviso da plataforma ou a decisão da pessoa. A data da decisão não é a data em que a página foi criada.
 
 ### Passo 2
 
@@ -56,7 +57,9 @@ A política diz a regra, não o passo a passo de tela. Quando cumprir a regra pe
 
 ### Passo 4
 
-Cada mudança deixa um comentário datado na página, com a data de vigência no `Formato da data com dia da semana`, a fonte e o que mudou. Os comentários formam o histórico. Atualize a data da revisão.
+Cada mudança deixa um comentário datado na página, com a data de vigência no `Formato da data com dia da semana`, a fonte e o que mudou. A data do comentário é a do fuso da pessoa, como `escrever-data` manda, nunca a de UTC. Os comentários formam o histórico. Atualize a data da revisão.
+
+Preencha quem decidiu e a data da decisão nas propriedades da política, quando o mapeamento as tem, e não só no corpo. Quem decidiu é a pessoa que a fonte nomeia. Quando a fonte não diz quem decidiu ou quando, deixe a propriedade vazia, diga isso no comentário e pergunte à pessoa. Uma decisão que substitui a anterior atualiza as duas propriedades.
 
 A regra que pede ação até uma data também vira tarefa por `definir-tarefa`.
 
@@ -107,6 +110,7 @@ A política de campanhas ganhou a regra de configurar os anúncios 7 dias antes 
 - A lista de políticas não está no mapeamento: pare e peça.
 - A regra vale só para uma plataforma: ela entra na política do processo, com a plataforma na condição.
 - A fonte não traz a data de vigência: use a data do aviso e diga isso.
+- A fonte não diz quem decidiu, ou diz só "a equipe": deixe quem decidiu vazio e pergunte.
 - A regra contradiz uma decisão da pessoa: siga `formalizar-decisao` antes de mudar.
 - A página achada é estratégia, guia ou texto-base, não política: não ponha a regra nela. Crie a política e ligue as duas.
 
@@ -114,6 +118,7 @@ A política de campanhas ganhou a regra de configurar os anúncios 7 dias antes 
 
 - Uma política por plataforma parece organizada. A pessoa procura pelo processo, como envio ou atendimento.
 - A regra da plataforma parece obrigar o negócio a participar. Ela vale para quem participa; a escolha fica com a pessoa.
+- A data de criação da página parece ser a data da decisão. A política pode ter sido escrita depois, ou a regra pode ter mudado; a data vem da fonte.
 - A decisão registrada na tarefa parece bastar. A tarefa fecha e a decisão some; a regra que ela criou fica na política.
 
 ## Scripts disponíveis
