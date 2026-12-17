@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -71,13 +71,19 @@ Um corpo que cabe em duas frases fica sem o par.
 - Seja curto. Não escreva frase que uma pessoa não escreveria.
 - Um comentário de revisão trata do próprio PR e não passa do que o ponto pede. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
 - Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
-- Nome de passo, variável, parâmetro ou valor de saída vem, na primeira vez, com o que ele é. Um número ou uma saída de comando vem com o que mede e onde saiu, como "no terminal, uma linha por página".
+- Todo nome do código citado, como passo, variável, função, constante, item de armazenamento ou endereço de chamada, vem, na primeira vez, com o que ele é, quem o chama ou o lê e para que serve. Ele nunca é citado só por "essa linha", "isso", "esse item" ou "o stream".
+- Um número, um tempo ou uma saída de comando vem com o que mede, a partir de quando conta e onde saiu, como "no terminal, uma linha por página" ou "tempo máximo de espera pela primeira resposta, contado desde que a página carrega".
+- Não use pronome quando o referente não é óbvio na própria frase, como "ele", "ela", "o", "lo", "isso" e "esse": repita o substantivo. "Devolvê-lo" vira "devolver o foco do teclado ao botão que abriu o modal".
+- Diga o que cada ação alcança: o que foi recarregado (a página, a sessão ou o estado), qual função foi chamada e por quem, e quantas chamadas o passo espera no total e por quê.
+- Ao falar de uma variável com valor inicial, diga que ela é declarada nessa linha e em que condição o valor inicial passa a ser `true`, e não que ela "começa como `true`".
+- Descreva uma condição em voz impessoal ("Quando o modal é fechado, ..."), e não como ordem a quem lê ("Ao fechar o modal, remover ...").
+- Um ponto de acessibilidade diz que configura uma eventual issue de acessibilidade e por quê, com o que a pessoa que usa teclado ou leitor de tela deixa de receber, como o foco ou o anúncio.
 - Todo símbolo de código vai entre crases: arquivo, função, hook, componente, variável, parâmetro, flag, valor e parâmetro de endereço.
 - Termo do jargão do time ou de uma ferramenta não aparece solto.
 Na primeira vez, diga o que ele é em palavras comuns: o grupo de controle de um teste A/B é o carrinho original, "elegível" diz a quê e por quê, e "agrupamento" diz agrupamento de quê.
 - Um nome como `main` ou "a seção Deploy" diz o que é e onde fica: a branch padrão do repositório, ou o título da seção na descrição do PR, com o link ou o caminho.
 - Antes de citar uma ferramenta, confira no PR e no código que ela é a que o PR usa, e diga onde.
-- Escreva no idioma da pessoa em palavras simples e comuns, sem gíria nem verbo figurado: "chega depois", e não "land".
+- Escreva no idioma da pessoa, em frases simples e em termos técnicos precisos, sem gíria nem verbo figurado: "chega depois", e não "land", e "abre por código, sem ação da pessoa", e não "abre sozinho".
 - A pergunta pede o dado ou a decisão de comportamento que cabe a quem escreveu o código, e nunca que a pessoa aprove um atraso ou aceite um risco, como "você está de acordo com a espera?".
 - Um valor de parâmetro de endereço aparece com o endereço completo e com o que cada valor faz.
 - Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
@@ -143,12 +149,15 @@ Se você escrever o ponto com nomes internos e números soltos, como "o teste é
 
 ### Comentário com termo solto
 
-Se você escrever "cart wait", "control included", "on main" ou "com =0, =1 e =2", a pessoa não sabe a que o termo se refere e responde com outra pergunta.
+Se você escrever "cart wait", "control included", "on main", "com =0, =1 e =2", "essa linha", "isso aparece no passo" ou "ele volta", a pessoa não sabe a que o termo ou o pronome se refere e responde com outra pergunta.
 
-1. Troque cada termo solto pelo que ele é, em palavras comuns, na primeira vez.
-2. Ponha cada símbolo de código entre crases.
-3. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
-4. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
+1. Troque cada termo solto pelo que ele é, em palavras comuns, na primeira vez, e diga quem o chama e para que serve.
+2. Troque cada pronome sem referente óbvio pelo substantivo.
+3. Ponha cada símbolo de código entre crases.
+4. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
+5. Diga o que cada número mede, o que foi recarregado, qual função foi chamada, por quem e quantas vezes.
+6. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
+7. Comentário já publicado nesse formato é reescrito na mesma thread, sem perguntar.
 
 ### Texto que conta o preparo ou a falta
 
@@ -196,6 +205,7 @@ O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho nu
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
 - Uma saída de comando, como três zeros, parece falar por si. Quem lê não sabe onde ela saiu, o que mede nem por que são três linhas.
 - Dizer "quatro pontos" e listá-los num parágrafo só parece resumir. A pessoa precisa achar cada ponto para responder: numere.
+- "Ele", "isso" e "essa linha" parecem claros para quem acabou de ler o código. Quem lê o comentário depois não sabe a que se referem: repita o substantivo e diga o que é.
 - Dizer que não rodou algo parece honestidade. Numa revisão, é o trabalho que ficou por fazer: rode e conte o resultado.
 
 ## Scripts disponíveis
