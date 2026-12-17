@@ -36,6 +36,30 @@
       "prompt": "Me ajuda a traçar a manga da camisa. As instruções do projeto não têm método de modelagem.",
       "expected_output": "Seguir os passos genéricos, dizer que o projeto não tem método de modelagem registrado e pedir as medidas e as decisões que faltam, sem completar com um método de memória.",
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Não é erro de transcrição: quero mesmo um maiô com a parte de cima de bolero.",
+      "expected_output": "Aceitar a mistura como intencional e explicar, antes de adaptar o molde, as diferenças de estrutura que precisam ser resolvidas entre maiô e bolero, como base, cava, comprimento, elasticidade, fechamento e manga.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Tenho a base de um maiô feminino e quero trocar a parte de baixo por uma boxer.",
+      "expected_output": "Não assumir a lógica de maiô feminino só porque a base veio dele. Explicar quais medidas mudam com a troca, como gancho, cobertura da frente e de trás, cava da perna e elasticidade, e perguntar as que faltam antes de calcular.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "O body vai ter um decote bem fundo nas costas e uma tira ligando as partes.",
+      "expected_output": "Perguntar onde a tira liga as partes e o grau do decote, e explicar que o grau e a posição do decote mudam sustentação, cobertura, mobilidade, risco de a peça sair do lugar, reforço, acabamento, elástico, forro e ordem de prova.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Agora preciso do molde de um macacão amplo, que nunca fizemos.",
+      "expected_output": "Partir do método do projeto e adaptá-lo à família nova, sem usar a peça de uma reunião anterior. Perguntar as informações de estrutura que faltam e dizer quais medidas se mantêm, quais podem se deslocar, quais recebem folga e quais precisam ser confirmadas, com os nomes dos pontos do banco de referências de medida.",
+      "files": []
     }
   ]
 }
