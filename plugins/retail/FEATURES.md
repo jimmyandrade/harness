@@ -78,7 +78,9 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Create and update the business policies, such as sale, shipping, service, exchange, and return, with source and validity, from a decision or a new external rule
 - **Properties**:
-  - Lives at `plugins/retail/skills/definir-politica/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.1
+  - Lives at `plugins/retail/skills/definir-politica/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.3.0
+  - Fills who decided and the decision date in the policy properties, and leaves them empty and asks when the source does not say
+  - Dates each change comment in the person's time zone
   - Does not change skills or the project instructions
 - **Test Criteria**:
   - [x] The skill is present at that path
