@@ -50,8 +50,8 @@
     while (start > 0 && isList(rest[start - 1])) start -= 1;
     const lists = rest.slice(start).filter((l) => l !== name.toLocaleUpperCase("pt-BR"));
     const preview = rest.slice(0, start).filter((l) => !/^\d+$/.test(l)).join(" ").slice(0, 160);
-    // The sent ticks show that the last message is ours.
-    const sent = [...node.querySelectorAll("[data-icon]")].some((i) => SENT.test(i.getAttribute("data-icon") || ""));
+    // The sent ticks show that the last message is ours. The icon name is in data-icon or in the svg's title.
+    const sent = [...node.querySelectorAll("[data-icon], svg title")].some((i) => SENT.test(i.getAttribute("data-icon") || i.textContent || i.innerText || ""));
     return { name, time, preview, lists, unread, sent };
   }
 

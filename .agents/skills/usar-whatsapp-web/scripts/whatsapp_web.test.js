@@ -116,8 +116,9 @@ test("scanList reads a row whose unread count or avatar initial comes before the
 
 test("scanList says when the last message is ours, by the sent ticks", async () => {
   const ours = el({ text: "Agência Jatobá.Co\nOntem\nOi, Mari!", children: { "[data-icon]": [el({ attrs: { "data-icon": "wds-ic-read" } })] } });
-  const result = await load({ rows: [ours, row(["Sem Parar", "segunda-feira", "Olá"])] }).scanList();
-  assert.deepEqual(result.rows.map((/** @type {any} */ r) => r.sent), [true, false]);
+  const titled = el({ text: "Gustavo\nterça-feira\nObrigado", children: { "svg title": [el({ text: "wds-ic-read" })] } });
+  const result = await load({ rows: [ours, titled, row(["Sem Parar", "segunda-feira", "Olá"])] }).scanList();
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => r.sent), [true, true, false]);
 });
 
 test("scanList with a list filter keeps only rows that have that list", async () => {
