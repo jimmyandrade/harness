@@ -72,3 +72,39 @@ O molde sai do método de modelagem do projeto, aplicado à peça que a pessoa p
 - Quando a habilidade responde
 - Então ela cita a norma do banco de normas técnicas com a situação, a data da conferência e o link
 - Mas não cita norma substituída como vigente
+
+## Regra: família nova parte do método
+
+### Exemplo: Macacão que nunca foi feito
+
+- Dado que a pessoa pede o molde de uma família que nenhum exemplo registrou
+- Quando a habilidade orienta o molde
+- Então ela adapta o método do projeto à família nova
+- E diz quais medidas se mantêm, se deslocam, recebem folga ou precisam de confirmação
+- Mas não responde como se fosse a peça de uma reunião anterior
+
+## Regra: a troca de uma parte muda as medidas dela
+
+### Exemplo: Base de maiô com boxer
+
+- Dado que a base é de um maiô feminino e a parte de baixo vira boxer
+- Quando a habilidade orienta o molde
+- Então ela explica que mudam o gancho, a cobertura, a cava da perna e a elasticidade
+- Mas não segue a lógica de maiô feminino só porque a base veio dele
+
+## Regra: o decote muda a construção
+
+### Exemplo: Decote fundo nas costas
+
+- Dado que a peça tem decote fundo nas costas e uma tira ligando as partes
+- Quando a habilidade orienta o molde
+- Então ela pergunta onde fica a ligação e o grau do decote
+- E explica o que o decote muda na sustentação, no reforço, no forro e na ordem de prova
+
+## Regra: mistura intencional é resolvida antes de adaptar
+
+### Exemplo: Maiô com parte de cima de bolero
+
+- Dado que a pessoa confirma que a mistura de famílias é intencional
+- Quando a habilidade orienta o molde
+- Então ela explica as diferenças de estrutura a resolver antes de adaptar

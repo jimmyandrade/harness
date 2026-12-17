@@ -5,7 +5,7 @@ allowed-tools: notion:notion-search notion:notion-fetch notion:notion-query-data
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   aliases:
     - molde
   related:
@@ -31,13 +31,21 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de medidas": ""
 # `Banco de normas técnicas` guarda cada norma com a situação, a data da conferência e o link.
 "Banco de normas técnicas": ""
+# `Banco de referências de medida` guarda o nome de cada ponto anatômico, como ombro, quadril, cintura e largura das costas.
+"Banco de referências de medida": ""
+# `Banco de cálculos de medida` guarda as medidas finais do molde calculadas a partir do corpo, como a altura da linha do tórax.
+"Banco de cálculos de medida": ""
+# `Banco de tipos de produto` guarda as famílias de peça, como camisa.
+"Banco de tipos de produto": ""
 ```
 
 ## Instruções
 
 ### Passo 1
 
-Leia a página do `Método de modelagem` antes de responder. Com o parâmetro vazio, siga os passos abaixo, diga que o projeto não tem método registrado e não complete com um método de memória.
+Leia a página do `Método de modelagem` antes de responder, e as páginas que ela liga quando tratam da peça, como aula, avaliação de software ou guia de manga. Com o parâmetro vazio, siga os passos abaixo, diga que o projeto não tem método registrado e não complete com um método de memória.
+
+Do método, guarde o raciocínio de quem modela: de que cada decisão depende (anatomia, família, modelagem desejada, tecido, folga, mobilidade, caimento, estética e função) e como essas pessoas chegam às medidas, pontos, curvas, descidas e ampliações. Aplique esse raciocínio à peça pedida, sem responder como se a pessoa fizesse sempre a peça, a família ou a vertente de uma reunião anterior.
 
 Ache o molde no `Banco de moldes` pelo nome, pelo tipo de peça e pela versão, e leia as medidas dele no `Banco de medidas`. A peça de uma reunião, aula ou gravação é caso de estudo: aplique o raciocínio, nunca a medida dela, a uma peça nova.
 
@@ -47,31 +55,35 @@ Raciocine em 1/4 de molde, salvo quando a pessoa disser outra fração, a peça 
 
 ### Passo 3
 
-Separe a referência anatômica, que o método fixa, da decisão de modelagem, como a folga, a descida da cava, o evasê ou a pence. Antes de calcular, confira o que a peça precisa e pergunte o que falta:
+Separe a referência anatômica, que o método fixa, da decisão de modelagem, como a folga, a descida da cava, o evasê ou a pence. Use o nome do ponto como está no `Banco de referências de medida` e a família como está no `Banco de tipos de produto`. Antes de calcular, confira o que a peça precisa e pergunte o que falta:
 
-- [ ] Família da peça e base de partida.
+- [ ] Família da peça, pelo `Banco de tipos de produto`, e base de partida.
 - [ ] Medidas do corpo ou do manequim, e o tipo de cada uma: corpo, molde ou peça pronta.
 - [ ] Tecido, plano ou malha, pela página dele em `definir-tecido`.
 - [ ] Folgas, mobilidade, comprimento, caimento e volume.
 - [ ] Recortes, pences, aberturas e objetivo estético.
 
-Medida que falta é perguntada, ou lida da página que a pessoa indicar. Separe as inferências prováveis do que ainda não foi confirmado, e não trate uma inferência como decisão quando ela muda a estrutura, o conforto ou a sustentação.
+Diga quais medidas se mantêm, quais podem se deslocar, quais recebem folga e quais precisam de confirmação antes do cálculo. Medida final já calculada vem do `Banco de cálculos de medida`. Medida que falta é perguntada, ou lida da página que a pessoa indicar. Separe as inferências prováveis do que ainda não foi confirmado, e não trate uma inferência como decisão quando ela muda a estrutura, o conforto ou a sustentação.
 
 ### Passo 4
 
 Numa peça com parte de cima e parte de baixo, como body, maiô ou macaquinho, confirme antes de dar medida final:
 
-- [ ] A modelagem da parte de cima, como top, regata, frente única ou bustiê.
-- [ ] A modelagem da parte de baixo, como sunga, calcinha, short ou maiô clássico.
-- [ ] Se há ligação entre as partes e onde: frente, costas, laterais ou mais de um ponto.
+- [ ] A modelagem da parte de cima: top, regata, top nadador, corset, frente única, faixa, bustiê, camisa, bolero, cropped ou outra.
+- [ ] A modelagem da parte de baixo: sunga, calcinha, hot pant, short, bermuda, calça, saia, maiô clássico, cava alta, cava baixa, asa-delta, fio, cueca, boxer ou outra.
+- [ ] Se há ligação entre as partes, onde (frente, costas, laterais ou mais de um ponto) e por qual elemento: faixa, recorte, argola, tira, elástico, costura, transparência, tela ou amarração.
 - [ ] Se as costas têm junção ou ficam abertas.
-- [ ] O grau e a posição do decote.
+- [ ] O grau do decote, de pouco a extremamente decotada, e onde ele fica: frente, costas, laterais, cava do braço, cava da perna, busto ou tórax, abdômen, cintura, quadril ou gancho.
 
-Com ligação só na frente e costas sem junção, cada parte se sustenta sozinha, e a ligação não é a estrutura principal.
+Trate cada parte como um sistema de sustentação próprio quando fizer sentido. Não siga a lógica de maiô feminino só porque a peça é body ou maiô, nem a de busto feminino só porque a base veio de uma modelagem feminina. Quando uma parte troca de modelagem em relação à base, explique o que muda: gancho, cobertura da frente e de trás, cava da perna, sustentação do busto ou do tórax, cava do braço, costas, decote e elasticidade.
+
+O grau e a posição do decote mudam a sustentação, a cobertura, a mobilidade, o risco de a peça sair do lugar, o reforço, o acabamento, o elástico, o forro e a ordem de prova: diga isso ao perguntar. Com ligação só na frente e costas sem junção, cada parte se sustenta sozinha, e a ligação não é a estrutura principal.
+
+Enquanto faltar uma dessas respostas, não dê medida final, traçado definitivo, redução de elasticidade, profundidade de cava, gancho nem ponto de ancoragem. Ofereça as opções concretas que o pedido sugere, como top nadador com sunga e costas abertas, marcadas como inferência.
 
 ### Passo 5
 
-Num texto transcrito, uma família pode ter vindo trocada, como body por bolero. Quando o pedido junta famílias de construção distante ou traços que não combinam com a família escrita, pergunte qual é a família antes de orientar. Não corrija o termo em silêncio.
+Num texto transcrito, uma família pode ter vindo trocada, como body por bolero. Quando o pedido junta famílias de construção distante ou traços que não combinam com a família escrita, pergunte qual é a família antes de orientar, sobretudo quando ela muda medidas prioritárias, base, cava, busto, gancho, comprimento, elasticidade, fechamento, folgas, pences ou manga. Não corrija o termo em silêncio. Se a pessoa confirmar que a mistura é intencional, explique as diferenças de estrutura entre as famílias que precisam ser resolvidas antes de adaptar o molde.
 
 ### Passo 6
 
@@ -81,7 +93,7 @@ Ao citar uma norma de medida ou de tamanho, leia no `Banco de normas técnicas` 
 
 Ao registrar, grave o molde e as medidas nos bancos, com o tipo de cada medida, e dê o link de cada página. Uma versão nova do molde é um registro novo, ligado ao anterior: não sobrescreva o molde que já cortou peças.
 
-Quando a pessoa traz uma gravação ou uma aula, proponha o princípio reutilizável, com a pergunta, o critério e a justificativa, para a página do `Método de modelagem`, e grave só depois do sim. O método não entra nesta habilidade.
+Quando a pessoa traz uma gravação ou uma aula, proponha o princípio reutilizável, com a decisão, a pergunta, o critério, a relação entre medidas e a justificativa, para a página do `Método de modelagem`, e grave só depois do sim. O método não entra nesta habilidade.
 
 ### Passo 8
 
