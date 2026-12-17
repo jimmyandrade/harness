@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.8"
+  version: "0.2.0"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -71,6 +71,14 @@ Um corpo que cabe em duas frases fica sem o par.
 - Um comentário de revisão trata do próprio PR e não passa do que o ponto pede. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
 - Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
 - Nome de passo, variável, parâmetro ou valor de saída vem, na primeira vez, com o que ele é. Um número ou uma saída de comando vem com o que mede e onde saiu, como "no terminal, uma linha por página".
+- Todo símbolo de código vai entre crases: arquivo, função, hook, componente, variável, parâmetro, flag, valor e parâmetro de endereço.
+- Termo do jargão do time ou de uma ferramenta não aparece solto.
+Na primeira vez, diga o que ele é em palavras comuns: o grupo de controle de um teste A/B é o carrinho original, "elegível" diz a quê e por quê, e "agrupamento" diz agrupamento de quê.
+- Um nome como `main` ou "a seção Deploy" diz o que é e onde fica: a branch padrão do repositório, ou o título da seção na descrição do PR, com o link ou o caminho.
+- Antes de citar uma ferramenta, confira no PR e no código que ela é a que o PR usa, e diga onde.
+- Escreva no idioma da pessoa em palavras simples e comuns, sem gíria nem verbo figurado: "chega depois", e não "land".
+- A pergunta pede o dado ou a decisão de comportamento que cabe a quem escreveu o código, e nunca que a pessoa aprove um atraso ou aceite um risco, como "você está de acordo com a espera?".
+- Um valor de parâmetro de endereço aparece com o endereço completo e com o que cada valor faz.
 - Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
 Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, como você viu, o que sugere.
 - Uma sugestão diz o que muda e mostra como fica, no código. Uma ideia em poucas palavras, como "contar fora da ferramenta", não é sugestão.
@@ -129,6 +137,15 @@ Se você escrever o ponto com nomes internos e números soltos, como "o teste é
 3. Separe em parágrafos curtos: onde está, o que acontece, como você viu, o que sugere.
 4. Mostre a sugestão em código, e não só em palavras.
 5. Comentário já publicado nesse formato confuso é reescrito na mesma thread, sem perguntar.
+
+### Comentário com termo solto
+
+Se você escrever "cart wait", "control included", "on main" ou "com =0, =1 e =2", a pessoa não sabe a que o termo se refere e responde com outra pergunta.
+
+1. Troque cada termo solto pelo que ele é, em palavras comuns, na primeira vez.
+2. Ponha cada símbolo de código entre crases.
+3. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
+4. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
 
 ### Texto que conta o preparo ou a falta
 
