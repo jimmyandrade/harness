@@ -62,7 +62,7 @@ function load({ rows = [], messages = [], dialog = null, header = "Fulana" } = {
       return [];
     },
   };
-  const window = { document, getComputedStyle: () => ({ overflowY: "auto" }) };
+  const window = { document, getComputedStyle: (/** @type {any} */ e) => ({ overflowY: "auto", textTransform: e && e.style ? e.style.textTransform : "none" }) };
   vm.runInNewContext(source, { window, document, getComputedStyle: window.getComputedStyle, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON });
   // Results cross the vm realm: a JSON round trip makes them plain objects of this realm for deepEqual.
   const plain = (/** @type {any} */ x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
@@ -100,6 +100,37 @@ test("scanList joins every row once, with time, preview, lists and unread count"
 test("scanList keeps a preview written in capitals out of the lists", async () => {
   const result = await load({ rows: [row(["Loja", "09:00", "BOM DIA", "olá", "BH"])] }).scanList();
   assert.deepEqual([result.rows[0].preview, result.rows[0].lists], ["BOM DIA olá", ["BH"]]);
+});
+
+test("scanList reads a row whose unread count or avatar initial comes before the name", async () => {
+  const rows = [
+    row(["1 mensagem não lida", "Atendimento (Embalarte)", "10:05", "Bom dia", "AGUARDANDO RETORNO"]),
+    row(["A", "Ana Carolina (Mercado Novo)", "28/11/2026", "De janeiro eu te falo"]),
+  ];
+  const result = await load({ rows }).scanList();
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => [r.name, r.time, r.unread, r.preview]), [
+    ["Atendimento (Embalarte)", "10:05", 1, "Bom dia"],
+    ["Ana Carolina (Mercado Novo)", "28/11/2026", 0, "De janeiro eu te falo"],
+  ]);
+});
+
+test("scanList says when the last message is ours, by the sent ticks", async () => {
+  const ours = el({ text: "Agência Jatobá.Co\nOntem\nOi, Mari!", children: { "[data-icon]": [el({ attrs: { "data-icon": "wds-ic-read" } })] } });
+  const titled = el({ text: "Gustavo\nterça-feira\nObrigado", children: { "svg title": [el({ text: "wds-ic-read" })] } });
+  const result = await load({ rows: [ours, titled, row(["Sem Parar", "segunda-feira", "Olá"])] }).scanList();
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => r.sent), [true, true, false]);
+});
+
+test("scanList reads the list chips when they share a line with the preview, with the hidden ones behind +N", async () => {
+  const chip = (/** @type {string} */ t, /** @type {string} */ title = "") => Object.assign(el({ text: t, attrs: title ? { title } : {} }), { style: { textTransform: "uppercase" } });
+  const brecho = el({
+    text: "Brecho Sissi Pires\n30/11/2026\nSe Deus quiser, em BH amanhã já confirmamos as datas. AGUARDANDO RETORNO OPORTUNIDADES BH\n+1",
+    children: { span: [chip("Aguardando retorno"), chip("Oportunidades"), chip("BH"), el({ text: "+1", attrs: { title: "Em triagem" } })] },
+  });
+  const result = await load({ rows: [brecho] }).scanList({ list: "Aguardando retorno" });
+  assert.deepEqual(result.rows.map((/** @type {any} */ r) => [r.name, r.time, r.preview, r.lists]), [
+    ["Brecho Sissi Pires", "30/11/2026", "Se Deus quiser, em BH amanhã já confirmamos as datas.", ["AGUARDANDO RETORNO", "OPORTUNIDADES", "BH", "EM TRIAGEM"]],
+  ]);
 });
 
 test("scanList with a list filter keeps only rows that have that list", async () => {
@@ -160,6 +191,16 @@ test("readSince gathers messages from the cut on, while the history scrolls up, 
   assert.equal(result.messages[1].system, true);
   assert.deepEqual(result.messages[2].media, ["image"]);
   assert.equal(result.messages[4].out, true);
+});
+
+test("readSince dates a voice note or photo without a header by its time, after the last dated message", async () => {
+  const messages = [
+    msg("[21:16, 16/12/2026] oRnii: ", "Vocês têm algum dos dois na loja?", { out: true }),
+    msg(null, "21:16"),
+    msg(null, "0:09\n1,0×\n08:53"),
+  ];
+  const result = await load({ messages }).readSince("2026-12-16T21:17");
+  assert.deepEqual(result.messages.map((/** @type {any} */ m) => [m.at, m.media]), [["2026-12-17 08:53", ["audio"]]]);
 });
 
 test("readSince without a cut keeps from our last message on", async () => {

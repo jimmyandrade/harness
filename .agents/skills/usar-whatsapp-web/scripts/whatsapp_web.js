@@ -17,6 +17,8 @@
   const LOAD_WAIT_MS = 900;
   const PART = 900;
   const UNREAD = /(\d+) mensage(?:m|ns) não lida/i;
+  const TIME = /^(\d\d:\d\d|ontem|hoje|\d\d\/\d\d\/\d{4}|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo)$/i;
+  const SENT = /ic-(read|delivered|sent)|msg-(dbl)?check/;
   const PRE = /^\[(\d\d):(\d\d), (\d\d)\/(\d\d)\/(\d{4})\] (.*?):\s*$/;
   // How the page marks a message of ours. The `.message-out` class is gone from current builds; the screen
   // reader prefix "Você:" is on every message of ours, and `tail-out` only on the first of a run.
@@ -37,16 +39,42 @@
    */
   function parseRow(node) {
     let ls = lines(node);
-    if (ls.length > 2 && ls[0].length <= 2 && isList(ls[0])) ls = ls.slice(1);
-    const [name = "", time = "", ...rest] = ls;
-    const unreadLine = rest.find((l) => UNREAD.test(l));
+    // The unread count can come before the name, and an avatar without a photo shows its initials first.
+    const unreadLine = ls.find((l) => UNREAD.test(l));
     const unread = unreadLine ? Number((unreadLine.match(UNREAD) || [])[1]) : 0;
+    ls = ls.filter((l) => l !== unreadLine);
+    if (ls.length > 2 && !TIME.test(ls[1]) && TIME.test(ls[2])) ls = ls.slice(1);
+    const [name = "", time = "", ...rest] = ls;
     // The lists are the run of capital lines at the end: a preview written in capitals is not a list.
     let start = rest.length;
     while (start > 0 && isList(rest[start - 1])) start -= 1;
-    const lists = rest.slice(start).filter((l) => l !== name.toLocaleUpperCase("pt-BR"));
-    const preview = rest.slice(0, start).filter((l) => l !== unreadLine && !/^\d+$/.test(l)).join(" ").slice(0, 160);
-    return { name, time, preview, lists, unread };
+    let lists = rest.slice(start).filter((l) => l !== name.toLocaleUpperCase("pt-BR"));
+    let preview = rest.slice(0, start).filter((l) => !/^\d+$/.test(l)).join(" ");
+    // In a narrow window the list chips share a line with the preview, and the ones that do not fit hide
+    // behind a "+N" chip whose title names them. The chips are the leaf spans shown in capitals.
+    const chips = [...node.querySelectorAll("span")].filter(
+      (e) => !(e.children && e.children.length) && window.getComputedStyle(e).textTransform === "uppercase",
+    );
+    if (chips.length) {
+      const shown = chips.map((e) => String(e.innerText || e.textContent || "").trim()).filter((t) => !/^\+\d+$/.test(t));
+      const more = [...node.querySelectorAll("span")].filter((e) => /^\+\d+$/.test(String(e.innerText || e.textContent || "").trim()));
+      const hidden = more.flatMap((e) => String(e.getAttribute("title") || "").split(/,\s*/));
+      lists = [...new Set([...shown, ...hidden].filter(Boolean).map((t) => t.toLocaleUpperCase("pt-BR")))];
+      // The chips come at the end: strip them from there, so a word like "BH" in the preview stays.
+      const tails = [...shown, ...lists].filter(Boolean).sort((x, y) => y.length - x.length);
+      let text = rest.filter((l) => !/^\d+$/.test(l) && !/^\+\d+$/.test(l) && !tails.includes(l)).join(" ").trim();
+      for (let found = true; found; ) {
+        text = text.replace(/\s*\+\d+$/, "");
+        const t = tails.find((x) => text.endsWith(x));
+        found = Boolean(t);
+        if (t) text = text.slice(0, -t.length).trim();
+      }
+      preview = text;
+    }
+    preview = preview.slice(0, 160);
+    // The sent ticks show that the last message is ours. The icon name is in data-icon or in the svg's title.
+    const sent = [...node.querySelectorAll("[data-icon], svg title")].some((i) => SENT.test(i.getAttribute("data-icon") || i.textContent || i.innerText || ""));
+    return { name, time, preview, lists, unread, sent };
   }
 
   /** @param {string | RegExp} want @param {string} name */
@@ -128,7 +156,8 @@
     const m = pre.match(PRE);
     const date = m ? new Date(Number(m[5]), Number(m[4]) - 1, Number(m[3]), Number(m[1]), Number(m[2])) : null;
     const media = [];
-    if (node.querySelector('audio') || node.querySelector('[data-icon*="audio"]') || node.querySelector('[data-icon*="ptt"]')) media.push("audio");
+    // A voice note shows its playback speed, like "1,0×", even when no audio element is rendered.
+    if (node.querySelector('audio') || node.querySelector('[data-icon*="audio"]') || node.querySelector('[data-icon*="ptt"]') || /\d,\d×/.test(lines(node).join(" "))) media.push("audio");
     if (node.querySelector('img[src^="blob:"]')) media.push("image");
     if (node.querySelector('[data-icon*="document"]')) media.push("doc");
     return {
@@ -174,6 +203,19 @@
       if (still >= 3) break;
     }
     scroller.scrollTop = scroller.scrollHeight;
+    // A photo or a voice note has no header: it takes its own time, on the day of the last dated message,
+    // or the day after when the time is earlier.
+    let lastDate = null;
+    for (const m of ordered) {
+      if (m.date) { lastDate = m.date; continue; }
+      const t = m.text.match(/(\d\d):(\d\d)$/);
+      if (!lastDate || !t) continue;
+      const d = new Date(lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate(), Number(t[1]), Number(t[2]));
+      if (d < lastDate) d.setDate(d.getDate() + 1);
+      const pad = (/** @type {number} */ n) => String(n).padStart(2, "0");
+      Object.assign(m, { date: d, system: false, at: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${t[1]}:${t[2]}` });
+      lastDate = d;
+    }
     let kept;
     if (cutDate) {
       let inRange = !reachedCut;
