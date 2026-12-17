@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.8"
+  version: "0.2.1"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -49,7 +49,8 @@ Antes de escrever, inclusive no rascunho agendado, consulte o vocabulário com `
 Antes de mostrar ou publicar, classifique o corpo, cada comentário e a tradução como `redigir-com-tom-de-voz` manda, e troque o que vier proibido.
 Um texto que não passou pela classificação não é mostrado.
 
-Uma aprovação sem achado não é a descrição do PR: abre com o `@login` de quem abriu, agradece a ajuda concreta deste PR, diz que a revisão não achou nada bloqueante e só então lista, em tópicos, o que o PR faz.
+Uma aprovação sem achado é curta: abre com o `@login` de quem abriu, agradece a ajuda concreta deste PR e diz que a revisão não achou nada bloqueante.
+Não descreve o que o PR faz nem lista o que foi conferido. O que foi verificado e o que não foi vai para quem chamou, no Passo 3, e não para o texto publicado.
 
 O agradecimento é por uma ajuda concreta deste PR, nunca por algo trivial, como avisar na descrição o que qualquer PR já diz. Sem ajuda concreta, agradeça só o PR, com a frase do vocabulário.
 
@@ -71,6 +72,14 @@ Um corpo que cabe em duas frases fica sem o par.
 - Um comentário de revisão trata do próprio PR e não passa do que o ponto pede. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
 - Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
 - Nome de passo, variável, parâmetro ou valor de saída vem, na primeira vez, com o que ele é. Um número ou uma saída de comando vem com o que mede e onde saiu, como "no terminal, uma linha por página".
+- Todo símbolo de código vai entre crases: arquivo, função, hook, componente, variável, parâmetro, flag, valor e parâmetro de endereço.
+- Termo do jargão do time ou de uma ferramenta não aparece solto.
+Na primeira vez, diga o que ele é em palavras comuns: o grupo de controle de um teste A/B é o carrinho original, "elegível" diz a quê e por quê, e "agrupamento" diz agrupamento de quê.
+- Um nome como `main` ou "a seção Deploy" diz o que é e onde fica: a branch padrão do repositório, ou o título da seção na descrição do PR, com o link ou o caminho.
+- Antes de citar uma ferramenta, confira no PR e no código que ela é a que o PR usa, e diga onde.
+- Escreva no idioma da pessoa em palavras simples e comuns, sem gíria nem verbo figurado: "chega depois", e não "land".
+- A pergunta pede o dado ou a decisão de comportamento que cabe a quem escreveu o código, e nunca que a pessoa aprove um atraso ou aceite um risco, como "você está de acordo com a espera?".
+- Um valor de parâmetro de endereço aparece com o endereço completo e com o que cada valor faz.
 - Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
 Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, como você viu, o que sugere.
 - Uma sugestão diz o que muda e mostra como fica, no código. Uma ideia em poucas palavras, como "contar fora da ferramenta", não é sugestão.
@@ -80,6 +89,7 @@ Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, c
 ### Passo 3
 
 Devolva a quem chamou o corpo e cada comentário inline, com a linha de cada um, e o idioma escolhido com a base dele.
+Numa aprovação sem achado, devolva também o que foi conferido e o que não foi, fora do texto publicado.
 
 ### Passo 4
 
@@ -87,15 +97,16 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Aprovação que só descreve o PR
+### Aprovação longa
 
-Se você publicar uma aprovação sem achado que não marca quem abriu, não diz que a revisão aprovou e só repete o que o PR faz, a pessoa não é avisada e o texto parece um resumo do diff.
+Se você publicar uma aprovação sem achado com a lista do que o PR faz e do que foi conferido, a pessoa lê um resumo do próprio PR e o que importa, a aprovação, some no meio do texto.
 
 1. Abra com o `@login` do GitHub de quem abriu o PR.
-2. Agradeça a ajuda concreta deste PR, diga que a revisão não achou nada bloqueante e só então liste, em tópicos, o que o PR faz. As frases vêm do vocabulário.
+2. Agradeça a ajuda concreta deste PR e diga que a revisão não achou nada bloqueante. As frases vêm do vocabulário.
 3. A frase de idioma fica num PS no fim, com a redação do vocabulário, e segue a quantidade.
-4. Corrija o comentário já publicado.
-5. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
+4. Não liste o que o PR faz nem o que foi conferido. Isso vai para quem chamou, fora do texto publicado.
+5. Corrija o comentário já publicado.
+6. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
 
 ### Corpo da revisão num parágrafo só
 
@@ -130,6 +141,15 @@ Se você escrever o ponto com nomes internos e números soltos, como "o teste é
 4. Mostre a sugestão em código, e não só em palavras.
 5. Comentário já publicado nesse formato confuso é reescrito na mesma thread, sem perguntar.
 
+### Comentário com termo solto
+
+Se você escrever "cart wait", "control included", "on main" ou "com =0, =1 e =2", a pessoa não sabe a que o termo se refere e responde com outra pergunta.
+
+1. Troque cada termo solto pelo que ele é, em palavras comuns, na primeira vez.
+2. Ponha cada símbolo de código entre crases.
+3. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
+4. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
+
 ### Texto que conta o preparo ou a falta
 
 Se você escrever "montei uma página para testar" ou "não rodei o Storybook", a pessoa estranha o método e entende que a revisão ficou pela metade.
@@ -151,7 +171,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Escreva a aprovação do PR da Ana, sem nenhum achado.
 
-O corpo abriu com o `@login` da Ana, agradeceu a ajuda concreta do PR, disse que a revisão não achou nada bloqueante e só então listou, em tópicos, o que o PR faz. As frases vieram do vocabulário, e a de idioma ficou num PS no fim.
+O corpo abriu com o `@login` da Ana, agradeceu a ajuda concreta do PR e disse que a revisão não achou nada bloqueante, em duas ou três frases. As frases vieram do vocabulário, e a de idioma ficou num PS no fim. O que foi conferido ficou na resposta a quem chamou.
 
 ### Escreva os comentários do PR aberto pelo bot de dependências.
 
@@ -170,7 +190,7 @@ O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho nu
 
 ## Pegadinhas
 
-- O primeiro nome parece marcar a pessoa. Só `@` mais o login do GitHub avisa. Um corpo que só descreve o PR não é a aprovação sem achado.
+- O primeiro nome parece marcar a pessoa. Só `@` mais o login do GitHub avisa. Um corpo que só descreve o PR não é a aprovação sem achado, e a aprovação também não lista o que foi conferido.
 - Uma review sem comentários inline não cobre um ponto de código: ele precisa de uma linha.
 - O corpo não repete o inline. A frase segue a quantidade, sem número.
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
