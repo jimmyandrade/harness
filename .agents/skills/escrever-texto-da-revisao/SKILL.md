@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -49,7 +49,8 @@ Antes de escrever, inclusive no rascunho agendado, consulte o vocabulário com `
 Antes de mostrar ou publicar, classifique o corpo, cada comentário e a tradução como `redigir-com-tom-de-voz` manda, e troque o que vier proibido.
 Um texto que não passou pela classificação não é mostrado.
 
-Uma aprovação sem achado não é a descrição do PR: abre com o `@login` de quem abriu, agradece a ajuda concreta deste PR, diz que a revisão não achou nada bloqueante e só então lista, em tópicos, o que o PR faz.
+Uma aprovação sem achado é curta: abre com o `@login` de quem abriu, agradece a ajuda concreta deste PR e diz que a revisão não achou nada bloqueante.
+Não descreve o que o PR faz nem lista o que foi conferido. O que foi verificado e o que não foi vai para quem chamou, no Passo 3, e não para o texto publicado.
 
 O agradecimento é por uma ajuda concreta deste PR, nunca por algo trivial, como avisar na descrição o que qualquer PR já diz. Sem ajuda concreta, agradeça só o PR, com a frase do vocabulário.
 
@@ -88,6 +89,7 @@ Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, c
 ### Passo 3
 
 Devolva a quem chamou o corpo e cada comentário inline, com a linha de cada um, e o idioma escolhido com a base dele.
+Numa aprovação sem achado, devolva também o que foi conferido e o que não foi, fora do texto publicado.
 
 ### Passo 4
 
@@ -95,15 +97,16 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
-### Aprovação que só descreve o PR
+### Aprovação longa
 
-Se você publicar uma aprovação sem achado que não marca quem abriu, não diz que a revisão aprovou e só repete o que o PR faz, a pessoa não é avisada e o texto parece um resumo do diff.
+Se você publicar uma aprovação sem achado com a lista do que o PR faz e do que foi conferido, a pessoa lê um resumo do próprio PR e o que importa, a aprovação, some no meio do texto.
 
 1. Abra com o `@login` do GitHub de quem abriu o PR.
-2. Agradeça a ajuda concreta deste PR, diga que a revisão não achou nada bloqueante e só então liste, em tópicos, o que o PR faz. As frases vêm do vocabulário.
+2. Agradeça a ajuda concreta deste PR e diga que a revisão não achou nada bloqueante. As frases vêm do vocabulário.
 3. A frase de idioma fica num PS no fim, com a redação do vocabulário, e segue a quantidade.
-4. Corrija o comentário já publicado.
-5. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
+4. Não liste o que o PR faz nem o que foi conferido. Isso vai para quem chamou, fora do texto publicado.
+5. Corrija o comentário já publicado.
+6. PR aberto por bot segue `Voz em PR aberto por bot` e não leva `@`.
 
 ### Corpo da revisão num parágrafo só
 
@@ -168,7 +171,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Escreva a aprovação do PR da Ana, sem nenhum achado.
 
-O corpo abriu com o `@login` da Ana, agradeceu a ajuda concreta do PR, disse que a revisão não achou nada bloqueante e só então listou, em tópicos, o que o PR faz. As frases vieram do vocabulário, e a de idioma ficou num PS no fim.
+O corpo abriu com o `@login` da Ana, agradeceu a ajuda concreta do PR e disse que a revisão não achou nada bloqueante, em duas ou três frases. As frases vieram do vocabulário, e a de idioma ficou num PS no fim. O que foi conferido ficou na resposta a quem chamou.
 
 ### Escreva os comentários do PR aberto pelo bot de dependências.
 
@@ -187,7 +190,7 @@ O comentário abriu dizendo onde estava o passo e o que ele faz, com o trecho nu
 
 ## Pegadinhas
 
-- O primeiro nome parece marcar a pessoa. Só `@` mais o login do GitHub avisa. Um corpo que só descreve o PR não é a aprovação sem achado.
+- O primeiro nome parece marcar a pessoa. Só `@` mais o login do GitHub avisa. Um corpo que só descreve o PR não é a aprovação sem achado, e a aprovação também não lista o que foi conferido.
 - Uma review sem comentários inline não cobre um ponto de código: ele precisa de uma linha.
 - O corpo não repete o inline. A frase segue a quantidade, sem número.
 - Aprovação sem texto não conta como o que a pessoa escreveu revisando, ao levantar o idioma.
