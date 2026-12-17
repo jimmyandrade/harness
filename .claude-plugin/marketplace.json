@@ -13,7 +13,7 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills for the fashion area, such as trims and care labels.",
+      "description": "Skills and agents for the fashion area, such as trims, care labels, and patterns.",
       "strict": false,
       "skills": [
         "./skills/"
