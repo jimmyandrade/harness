@@ -1,9 +1,9 @@
 ---
 name: levantar-gravacoes-de-reunioes
-description: Acha a fonte de uma reunião, o documento de anotações, o registro da ferramenta de reunião ou a gravação local, e diz o estado de cada gravação, se tem transcrição local, registro e página publicada. Usada quando a reunião não tem transcrição à mão ou a pessoa pede o levantamento das gravações, mesmo sem dizer gravação. NÃO serve para transcrever, registrar nem escrever a ata.
+description: Acha a fonte de uma reunião, o documento de anotações, o registro da ferramenta de reunião ou a gravação local, e diz de cada gravação se tem transcrição, registro e ata publicada e se já pode ser apagada. Usada quando a reunião não tem transcrição à mão ou a pessoa pede o levantamento das gravações. NÃO serve para transcrever, registrar nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.2.9"
+  version: "0.3.0"
   related:
     - definir-registro-de-reuniao
     - evoluir-habilidade
@@ -75,13 +75,17 @@ Cite cada reunião pela data, pelo horário e pelo assunto em poucas palavras, t
 A transcrição local é um registro em arquivo ou o texto que `transcrever-audio-e-video` deixou na pasta de saída.
 O registro e a página seguem o armazenamento de `definir-registro-de-reuniao`, pela data, pelo horário e pelo título.
 A página se procura em todos os destinos da `Árvore do destino da ata` de `publicar-ata-de-reuniao`, não só no do time: a reunião sem página no destino do time pode estar no espaço pessoal ou no de um chapter.
-Entregue uma tabela com uma linha por gravação.
-O levantamento só lê e lista: não transcreve, não registra nem publica.
+Entregue uma tabela com uma linha por gravação, com a coluna `Pode apagar`.
+`Pode apagar` é `sim` só quando a gravação tem a transcrição guardada no registro, o registro e a página da ata publicada. Senão, a coluna diz o que falta.
+A transcrição que ficou só na pasta de saída de `transcrever-audio-e-video` não conta: sem o registro, apagar a gravação perde a única fonte.
+O levantamento só lê e lista: não transcreve, não registra, não publica e nunca apaga. Quem apaga a gravação é a pessoa.
 
 ### Passo 4
 
 A gravação sem transcrição segue `transcrever-audio-e-video`, e só depois do pedido da pessoa para aquela gravação.
 Uma gravação longa leva tempo e espaço: diga quantas ficaram sem transcrição e pergunte quais transcrever.
+Quando a pessoa pede as atas dessas gravações, a transcrição não é o fim: guarde-a no registro com `definir-registro-de-reuniao` e publique a ata com `publicar-ata-de-reuniao`, uma por reunião, com a triagem e o sim de cada uma. A ata sozinha não basta, porque a transcrição guardada é o que sobra da gravação.
+Ao fim, diga quais gravações passaram a `Pode apagar`, com o caminho de cada uma, para a pessoa não precisar perguntar se o arquivo já entrou.
 O arquivo da gravação nunca sobe para serviço externo, repositório nem página, e fica onde está.
 
 ### Passo 5
@@ -157,6 +161,21 @@ Se você transcrever durante o levantamento, uma lista de gravações longas ocu
 1. Liste o estado de cada gravação.
 2. Transcreva só as que a pessoa escolher.
 
+### Gravação sobrando sem estado
+
+Se você transcrever ou publicar a ata e não disser o que a pessoa já pode apagar, ela fica sem saber se cada arquivo entrou e pergunta de novo a cada gravação.
+
+1. Ao fim, diga quais gravações passaram a `Pode apagar`, com o caminho de cada uma.
+2. Nas que não passaram, diga o que falta: a transcrição no registro, o registro ou a ata.
+3. Não apague nada: quem apaga é a pessoa.
+
+### Ata publicada sem a transcrição guardada
+
+Se você publicar só a ata e deixar a transcrição na pasta de saída, apagar a gravação perde a única fonte do que foi dito.
+
+1. Guarde a transcrição no registro antes de publicar a ata.
+2. Só marque `Pode apagar` com os três: transcrição no registro, registro e ata.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -171,7 +190,11 @@ Procurei no armazenamento dos registros e não achei. Procurei a reunião na fer
 
 ### A pessoa pergunta quais gravações ainda não foram para a página publicada.
 
-Listei as gravações das pastas configuradas, cruzei com os registros e com as páginas, e entreguei uma tabela com transcrição local, registro e página de cada uma. Perguntei quais das que estão sem transcrição ela quer transcrever.
+Listei as gravações das pastas configuradas, cruzei com os registros e com as páginas, e entreguei uma tabela com transcrição local, registro, página e `Pode apagar` de cada uma. Perguntei quais das que estão sem transcrição ela quer transcrever.
+
+### A pessoa pede as atas das gravações que ainda não estão no Confluence, e quer saber o que já pode apagar.
+
+Transcrevi cada gravação nesta máquina, guardei a transcrição no registro, publiquei uma ata por reunião depois do sim de cada uma e entreguei a tabela. Três gravações passaram a `Pode apagar`, com o caminho de cada uma. Uma ficou sem, porque a ata privada ainda esperava o sim. Não apaguei nenhuma.
 
 ## Casos-limite
 
@@ -192,6 +215,7 @@ Listei as gravações das pastas configuradas, cruzei com os registros e com as 
 - O identificador no link da reunião parece o identificador que a leitura aceita. Ele pode ser de outro objeto, como o das notas, ou nem ser um UUID, e a leitura direta responde "não encontrada" ou recusa o formato para uma reunião que a pessoa vê. O navegador pode redirecionar para um terceiro identificador, que também não é o da lista. O título e a data da página ligam o link à lista.
 - A ferramenta de reunião parece listar todas as reuniões da pessoa. Ela só lista as que recebeu, então a ausência não prova nada.
 - Uma transcrição local parece registro. Ela ainda não identifica quem fala e não está no armazenamento dos registros.
+- Uma ata publicada parece liberar a gravação. Sem a transcrição guardada no registro, apagar o arquivo perde o que foi dito, e a ata só traz o resumo.
 - Uma gravação sem página publicada parece pendência. Reunião pessoal ou de assunto interno pode ficar só no armazenamento privado, e a do chapter, no espaço do chapter. Procure nos destinos da árvore antes de listá-la como sem página.
 
 ## Scripts disponíveis
