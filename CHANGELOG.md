@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.158.0](https://github.com/jimmyandrade/harness/compare/v1.157.0...v1.158.0) (2026-12-17)
+
+
+### Features
+
+* **fashion:** add the definir-molde skill and the modelagem agent ([#2100](https://github.com/jimmyandrade/harness/issues/2100)) ([d1fa739](https://github.com/jimmyandrade/harness/commit/d1fa739174bcfdee6a9f69082bdee392d9e961b5))
+* **levantar-gravacoes-de-reunioes:** list which recordings can already be deleted ([#2094](https://github.com/jimmyandrade/harness/issues/2094)) ([03889bf](https://github.com/jimmyandrade/harness/commit/03889bf4e195e8e210b4cf5fe6a2ea8ce2f36948))
+
+
+### Bug Fixes
+
+* **escrever-texto-da-revisao:** name what each code term and number is, and repeat the noun instead of a vague pronoun ([#2096](https://github.com/jimmyandrade/harness/issues/2096)) ([43922b9](https://github.com/jimmyandrade/harness/commit/43922b9191132f149e8d84a313685582be90f9b5))
+* **usar-whatsapp-web:** read rows with the unread count first, our sent ticks and undated voice notes ([#2095](https://github.com/jimmyandrade/harness/issues/2095)) ([882a79e](https://github.com/jimmyandrade/harness/commit/882a79e514fc3ad8a83bd46c473a5060923264a4))
+
 ## [1.157.0](https://github.com/jimmyandrade/harness/compare/v1.156.0...v1.157.0) (2026-12-17)
 
 
