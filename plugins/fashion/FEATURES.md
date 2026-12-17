@@ -56,3 +56,25 @@ Skills of the `fashion` plugin, for the fashion area, such as trims and care lab
   - [x] Without `Onde gravar os cuidados`, the care is recorded on the variant as before
   - [x] With `tecido e aplicação`, the care is recorded on the fabric and appliqué, and no care property is created on the variant
   - [x] With `tecido e aplicação`, the batch plan sets apart the variants that only gain the sheet as source, and only the changed ones go to the label list
+
+### definir-molde
+- **Stability**: experimental
+- **Description**: Guide, review, and record the pattern of a garment by the project's pattern-making method, in a quarter pattern, and ask for the measure that is missing
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-molde/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0, with the alias `molde`
+  - Reads the project's method from the page in `Método de modelagem` and keeps no method in the skill; with that parameter empty, it says the project has no method recorded and does not fill one in from memory
+  - Works in a quarter pattern unless told otherwise, and says how it read each measure
+  - Treats a garment from a meeting, class, or recording as a case study, and never reuses its measures for a new garment
+  - Separates the fixed anatomical references from the pattern-making decisions, asks for each missing variable, and sets the likely inferences apart from what is still unconfirmed
+  - Confirms the top and bottom of a hybrid garment, the link between them, the back, and the neckline before giving a final measure
+  - Asks which garment family a transcription meant when the request mixes distant families
+  - Cites a measurement norm with its status, the date it was checked, and its link
+  - Records a new version of a pattern as a new record linked to the old one, and proposes what it learns from a recording for the method page, writing only after the yes
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] A measure without a fraction is read as a quarter, and the answer says so
+  - [x] A width from another garment is asked again, not reused
+  - [x] A body tied only at the front gets its parts, back, and neckline confirmed before any final measure
+  - [x] A body described like a bolero gets its family confirmed
+  - [x] A norm is cited with its status, date, and link
+  - [x] Without a method page, the skill says so and does not invent one
