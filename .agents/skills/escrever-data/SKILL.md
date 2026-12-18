@@ -3,7 +3,7 @@ name: escrever-data
 description: Escreve data e hora em qualquer texto no fuso da pessoa, com o dia da semana calculado, o período com início e fim e a data relativa resolvida. Usada sempre que uma resposta, tabela, mensagem ou agendamento traz data, hora, "hoje" ou "amanhã", mesmo sem dizer data. NÃO serve para criar o evento, contar prazo de regulamento nem escolher a data.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - evoluir-habilidade
 ---
@@ -38,6 +38,8 @@ Nunca deduza o dia de cabeça nem o copie de uma mensagem anterior. Ao achar um 
 ### Passo 3
 
 Uma tabela com o período de um evento, uma feira, uma inscrição ou um compromisso tem uma coluna de início e outra de fim, nunca uma só de dias, como "19 e 20/12". Uma data única se repete nas duas. A data segue a fonte, com o ano quando cruza o ano ou é ambígua, e o dia da semana só entra calculado.
+
+Um texto que trata de mais de uma data, como uma edição de feira e uma confraternização, separa cada data num parágrafo ou marcador próprio, em qualquer canal. A ordem vai da data mais próxima para a mais distante, e cada uma leva o dia da semana calculado.
 
 ### Passo 4
 
@@ -78,6 +80,14 @@ Se você escrever "19 e 20/12" numa coluna, a tabela não ordena nem filtra pelo
 1. Separe em início e fim.
 2. Repita a data única nas duas.
 
+### Datas misturadas na mesma frase
+
+Se você escrever "a feira é em 19 e 20/12 e a confraternização, em 05/12" numa frase só, e com a data mais distante primeiro, a pessoa lê duas datas sem separação e na ordem contrária à do calendário.
+
+1. Faça um parágrafo ou marcador por data.
+2. Ponha primeiro a data mais próxima de hoje.
+3. Calcule o dia da semana de cada data antes de escrever.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -102,6 +112,7 @@ A mensagem chegou de madrugada. Mostrei quarta-feira, 02/12/2026, e quinta-feira
 - O dia de um carimbo do `gh` parece o dia da pessoa. Ele é UTC, e no Brasil a noite já é o dia seguinte.
 - O dia da semana que outra mensagem trouxe parece conferido. Ele pode estar errado, e a cópia repete o erro.
 - "Amanhã" dito de madrugada parece o dia seguinte ao do relógio. Para quem ainda não dormiu, é o dia que já começou.
+- Seguir a ordem em que os assuntos surgiram na conversa parece natural. A ordem das datas no texto é a do calendário, da mais próxima para a mais distante.
 
 ## Scripts disponíveis
 
