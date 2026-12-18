@@ -853,6 +853,7 @@ flowchart LR
   inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
   inscrever_na_oportunidade --> acompanhar_retornos_pendentes
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
+  inscrever_na_oportunidade --> consultar_responsavel_pela_oportunidade
   inscrever_na_oportunidade --> criar_oportunidade
   inscrever_na_oportunidade --> definir_empresa
   inscrever_na_oportunidade --> definir_inscricao
