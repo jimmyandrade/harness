@@ -5,6 +5,7 @@ skills:
   - prospectar-oportunidades
   - procurar-oportunidade
   - criar-oportunidade
+  - preencher-propriedades-da-oportunidade
   - revisar-oportunidade
   - definir-grupo-de-oportunidades
   - analisar-regulamento-da-oportunidade
