@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.30.0"
+  version: "0.29.0"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -45,9 +45,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace.
-
-Este texto usa os conceitos: o título da edição, a sugestão de título, a data da edição, o grupo da edição, as variações de nome, os perfis da edição, o ingresso do visitante, a taxa do expositor, o link de inscrição, o e-mail da organização, os links não oficiais, a empresa ou local, a localidade, a etiqueta de e-mail da edição, os anexos da edição, a regra de participação por dia, as notas de curadoria e a decisão humana.
+A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, a data da edição, o grupo da edição, as variações de nome, os perfis da edição, o ingresso do visitante, a taxa do expositor, o link de inscrição, o e-mail da organização, os links não oficiais, a empresa ou local, a localidade, a etiqueta de e-mail da edição, os anexos da edição, as notas de curadoria e a decisão humana.
 
 Saber se já existe fica com `procurar-oportunidade`. Se a edição existe e o pedido é cadastrar, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, e pare. Não crie outra. Revisar, limpar, enriquecer, consolidar, reorganizar ou atualizar uma edição que já existe, o conteúdo, o corpo ou as anotações, segue `revisar-oportunidade`. O grupo fica com `definir-grupo-de-oportunidades`.
 
@@ -101,8 +99,6 @@ O ingresso do visitante é o que paga quem visita. A taxa do expositor é o que 
 
 Quando a taxa da marca varia entre 1 dia e 2 dias, preencha os dois campos numéricos de taxa por duração. O campo de texto da taxa só recebe taxa variável ou condicional, como a partir de, lote, porcentagem ou metragem. A propriedade de taxa é a fonte prioritária: o valor achado em notas, transcrição, PDF ou formulário migra para ela e some da nota quando fica redundante, mas a fonte fica se for preciso para auditoria. Taxa nunca vai no corpo.
 
-A regra de participação por dia diz se a edição aceita a marca numa parte dos dias ou exige todos. Grave o que a fonte afirma, como um formulário só com o pacote completo ou uma taxa de 1 dia, com a fonte num comentário datado. Sem fonte, grave o valor de não informado: a regra não se deduz do grupo nem de outra edição.
-
 Sem URL no texto, o link de inscrição fica vazio. O e-mail da organização vai na propriedade dele. Links não oficiais recebem só URL.
 
 Quando a pessoa envia o link completo de uma página específica de uma plataforma de ingressos e o link oficial ou o de inscrição está vazio, genérico ou menos específico, troque-o pelo específico na oportunidade existente, sem criar outra. Duas URLs da mesma plataforma com o mesmo identificador são a mesma oportunidade.
@@ -122,8 +118,6 @@ Revisar o conteúdo, o corpo ou as anotações de uma edição que já existe se
 Mostre o título, a data, o grupo, quando há, o nome da etiqueta de e-mail, os arquivos anexados e o link. Liste os valores que ficaram sem propriedade. Mostre o link do Google Maps do local, que `definir-local-fisico` devolve, para a pessoa ver como é o lugar.
 
 Procure por `procurar-inscricao` uma inscrição em outra oportunidade na mesma data da edição nova. Havendo, avise do conflito: diga as duas oportunidades, a data com o dia da semana e o status de cada inscrição, e que quem vai em cada uma é decisão da pessoa, caso a marca seja selecionada nas duas. Não decida isso e não crie tarefa.
-
-Mostre a regra de participação por dia e avise quando a pessoa quer uma parte dos dias e a regra exige todos.
 
 Na edição nova de um grupo, mostre as lições das notas do grupo, cada uma com a data, como pontos de atenção da próxima participação. A decisão humana fica vazia e não vira pergunta nem pendência na resposta: ela é da revisão das oportunidades, quando a pessoa quiser. Não organize a participação. Não crie tarefa. Com o link do formulário no comunicado, siga `inscrever-na-oportunidade` na mesma resposta. A resposta não pede para nomear a habilidade.
 

@@ -45,7 +45,7 @@ Prazo vencido, mesmo o que o comunicado diz: diga isso na hora, abra o formulár
 
 Antes de preencher, de pré-inscrever ou de aceitar o convite, leia para quem a oportunidade se declara, como um público por gênero, porte ou local. Se a descrição restringe o público e a pessoa dona da empresa pode não se enquadrar, não inscreva: diga a restrição, não suponha a identidade de ninguém e proponha à pessoa perguntar à organização se a marca pode participar.
 
-Antes de inscrever a marca numa parte dos dias, leia a regra de participação por dia da edição. Regra de todos os dias: não inscreva nem peça a exceção, e diga a regra e a fonte à pessoa. Regra não informada: grave o que o formulário e o regulamento mostram e, sem resposta neles, pare antes do envio e proponha `consultar-responsavel-pela-oportunidade`.
+Antes de inscrever a marca numa parte dos dias, leia a regra de participação por dia. Se exige todos, não inscreva nem peça exceção: diga a regra e a fonte. Se não informada e o formulário e o regulamento não a dizem, pare antes do envio e proponha `consultar-responsavel-pela-oportunidade`.
 
 Quando a exigência pede um projeto escrito, o texto vem pronto da produção cultural, pela tarefa que `analisar-regulamento-da-oportunidade` criou. Confira se a tarefa está feita e leia o texto entregue. Sem ele, não escreva o projeto aqui: prepare o resto, deixe o campo do projeto como pendência, diga o prazo e pare antes do envio.
 
