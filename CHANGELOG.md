@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.161.0](https://github.com/jimmyandrade/harness/compare/v1.160.0...v1.161.0) (2026-12-18)
+
+
+### Features
+
+* **usar-whatsapp-web:** read chats and messages from the page's own models before the screen ([#2108](https://github.com/jimmyandrade/harness/issues/2108)) ([65bc742](https://github.com/jimmyandrade/harness/commit/65bc742c23d7f0c8f7eb3d6fbd5d0e5c7e55106c))
+
 ## [1.160.0](https://github.com/jimmyandrade/harness/compare/v1.159.0...v1.160.0) (2026-12-18)
 
 
