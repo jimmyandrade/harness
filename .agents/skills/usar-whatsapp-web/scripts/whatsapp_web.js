@@ -7,6 +7,13 @@
 //   await waWeb.setLists({ remove: ["Aguardando retorno"], add: ["Ação pendente"] })
 //   waWeb.confirmLists()
 //   waWeb.out(result, 0)                                // part 0 of the result, safe for the extension
+// It also installs `waData`, which reads the page's own models instead of the screen: try it first.
+//   waData.chats({ list: "Em triagem" })                // every chat, newest first: name, time, unread, lists, sent
+//   waData.lists()                                      // each list with its number of chats
+//   waData.messages("Caio", { since: "2026-12-14T19:00" }) // loaded messages, as readSince; `complete: false` → readSince
+// waData uses window.require("WAWebCollections"), the internal modules libraries like whatsapp-web.js use. It is
+// not an official path and breaks when the page updates: on `reason: "no-modules"`, read through waWeb and say so.
+// It only reads. Change lists through waWeb: a direct write does not sync with the server.
 // Every function returns `ok` and, when it fails, a `reason`. Nothing here sends, reacts, favorites or deletes.
 // The Chrome extension refuses output with a URL or with `=&?%;` and cuts it near 1,000 characters: return
 // results through `out`, part by part. The list and the chat are virtualized: rows that leave the screen leave
@@ -293,4 +300,118 @@
   }
 
   /** @type {any} */ (window).waWeb = { scanList, findRow, readSince, checkedLists, setLists, confirmLists, out };
+
+  // waData reads the page's own models instead of the screen. Only getModelsArray and plain fields are read.
+  /** @param {number} seconds */
+  function stamp(seconds) {
+    const d = new Date(seconds * 1000);
+    const pad = (/** @type {number} */ n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  /** The Chat and Label collections, or null when the page no longer has them. */
+  function collections() {
+    try {
+      const req = /** @type {any} */ (window).require;
+      const c = typeof req === "function" ? req("WAWebCollections") : null;
+      return c && c.Chat && c.Label ? c : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** @param {any} c */
+  const labelNames = (c) => new Map(c.Label.getModelsArray().map((/** @type {any} */ l) => [String(l.id), String(l.name)]));
+
+  /** @param {any} chat */
+  const loaded = (chat) => (chat.msgs && typeof chat.msgs.getModelsArray === "function" ? chat.msgs.getModelsArray() : []);
+
+  /**
+   * Every chat, newest first, with name, time, unread count and lists. With `list`, only the chats in it.
+   * @param {{list?: string}} [options]
+   */
+  function chats({ list } = {}) {
+    const c = collections();
+    if (!c) return { ok: false, reason: "no-modules" };
+    const names = labelNames(c);
+    const wanted = list ? list.toLocaleLowerCase("pt-BR") : "";
+    const rows = c.Chat.getModelsArray()
+      .slice()
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => (b.t || 0) - (a.t || 0))
+      .map((/** @type {any} */ chat) => {
+        const lists = (chat.labels || []).map((/** @type {any} */ id) => names.get(String(id))).filter(Boolean);
+        const last = loaded(chat).slice(-1)[0];
+        /** @type {Record<string, unknown>} */
+        const row = { name: String(chat.formattedTitle || chat.name || ""), time: chat.t ? stamp(chat.t) : "", unread: Number(chat.unreadCount) || 0, lists };
+        if (last && last.id && last.id.fromMe) row.sent = true;
+        return row;
+      })
+      .filter((/** @type {any} */ r) => !wanted || r.lists.some((/** @type {string} */ l) => l.toLocaleLowerCase("pt-BR") === wanted));
+    return { ok: true, count: rows.length, rows };
+  }
+
+  /** Each list with the number of chats in it. */
+  function dataLists() {
+    const c = collections();
+    if (!c) return { ok: false, reason: "no-modules" };
+    /** @type {Map<string, number>} */
+    const count = new Map();
+    for (const chat of c.Chat.getModelsArray()) for (const id of chat.labels || []) count.set(String(id), (count.get(String(id)) || 0) + 1);
+    const lists = c.Label.getModelsArray().map((/** @type {any} */ l) => ({ name: String(l.name), count: count.get(String(l.id)) || 0 }));
+    return { ok: true, lists };
+  }
+
+  /** @param {any} m */
+  function media(m) {
+    const type = String(m.type || "");
+    if (type === "ptt" || type === "audio") return ["audio"];
+    if (type === "image" || type === "video") return [type];
+    if (type === "document") return ["doc"];
+    return [];
+  }
+
+  /**
+   * The loaded messages of the chat called `name`, in the shape of readSince. With `since` (an ISO local date and
+   * time), from the cut on; without it, from our last message on. `complete` is false when the loaded messages do
+   * not reach the cut: then open the chat and use waWeb.readSince.
+   * @param {string | RegExp} name
+   * @param {{since?: string}} [options]
+   */
+  function messages(name, { since } = {}) {
+    const c = collections();
+    if (!c) return { ok: false, reason: "no-modules" };
+    const found = c.Chat.getModelsArray().filter((/** @type {any} */ chat) => sameName(name, String(chat.formattedTitle || chat.name || "")));
+    if (!found.length) return { ok: false, reason: "not-found" };
+    if (found.length > 1) return { ok: false, reason: "ambiguous", count: found.length };
+    const chat = found[0];
+    const title = String(chat.formattedTitle || chat.name || "");
+    const all = loaded(chat).slice().sort((/** @type {any} */ a, /** @type {any} */ b) => a.t - b.t);
+    const noEarlier = Boolean(chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs);
+    let start = 0;
+    let reached = false;
+    if (since) {
+      const cut = new Date(since).getTime() / 1000;
+      start = all.findIndex((/** @type {any} */ m) => m.t >= cut);
+      if (start === -1) start = all.length;
+      reached = start > 0;
+    } else {
+      const lastOut = all.map((/** @type {any} */ m) => Boolean(m.id && m.id.fromMe)).lastIndexOf(true);
+      start = Math.max(0, lastOut);
+      reached = lastOut !== -1;
+    }
+    const kept = all.slice(start).map((/** @type {any} */ m) => {
+      const out = Boolean(m.id && m.id.fromMe);
+      return {
+        at: stamp(m.t),
+        author: out ? "Você" : String((m.senderObj && m.senderObj.formattedName) || title),
+        out,
+        system: !["chat", "ptt", "audio", "image", "video", "document", "sticker"].includes(String(m.type)),
+        text: String((m.type === "chat" ? m.body : m.caption) || ""),
+        media: media(m),
+      };
+    });
+    return { ok: true, chat: title, complete: reached || noEarlier, count: kept.length, messages: kept };
+  }
+
+  /** @type {any} */ (window).waData = { chats, lists: dataLists, messages };
 })();
