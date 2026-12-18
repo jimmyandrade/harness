@@ -406,12 +406,9 @@ How these skills relate is in `README.md`, in this folder.
   - Relates a profile on the edition only when that account belongs to that edition
   - Does not create an opportunity page for selection, registration, an edital, or a call
   - Does not write the poster in the page body
-  - Does not treat free entry for a restricted audience as the visitor ticket or the exhibitor fee
   - Checks that the edition year is covered by a cycle, creating the next cycle without duplicating and asking when the year is uncertain, and never promotes a past event to the future
-  - Fills both numeric fee fields when the fee varies by 1 or 2 days, uses the text field only for variable or conditional fees, and never writes the fee in the body
   - Titles the offer without saying it belongs to the business, keeping one canonical opportunity for several candidates
-  - Replaces a generic link with the specific ticketing page
-  - Hands the venue and its locality to definir-local-fisico instead of creating them
+  - Hands the visitor ticket, the exhibitor fee, the links, the venue, the e-mail label and the participation-by-day rule to preencher-propriedades-da-oportunidade, writing its values in the same save as the edition
   - Hands the schedule steps and the published programme to definir-cronograma and the review of an edition that already exists to revisar-oportunidade
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -436,6 +433,23 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses the trip, taking the step to the agenda, the production workday, signing up, and choosing the participation
+
+### preencher-propriedades-da-oportunidade
+- **Stability**: experimental
+- **Description**: Fill the properties of an opportunity edition from what the source says
+- **Properties**:
+  - Lives at `.agents/skills/preencher-propriedades-da-oportunidade/SKILL.md`
+  - Reads the property names from the data mapping of the project, and writes in the same save as the edition when criar-oportunidade calls it
+  - Does not treat free entry for a restricted audience as the visitor ticket or the exhibitor fee
+  - Fills both numeric fee fields when the fee varies by 1 or 2 days, uses the text field only for variable or conditional fees, and never writes the fee in the body
+  - Replaces a generic link with the specific ticketing page, and leaves the registration link empty without a URL
+  - Hands the venue and its locality to definir-local-fisico instead of creating them
+  - Writes the full name of the edition e-mail label, under the group label, from the registration on
+  - Writes the participation-by-day rule only from a source of this edition, cites it in a dated comment, counts a form that only offers every day as requiring every day, and leaves the rule not informed without a source
+  - Never copies the rule from another edition, and gives it to the group only when the organization says it holds for every edition
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses registering the edition, reviewing the body, creating the group, and registering the brand
 
 ### revisar-inscricoes
 - **Stability**: experimental

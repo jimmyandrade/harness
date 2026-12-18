@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   related:
     - criar-oportunidade
     - procurar-oportunidade
@@ -31,7 +31,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, o corpo da edição, o bloco de anotações, o callout de orientações, as notas de curadoria, a decisão humana e o grupo da edição.
+A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, o corpo da edição, o bloco de anotações, o callout de orientações, a regra de participação por dia, as notas de curadoria, a decisão humana e o grupo da edição.
 
 A edição precisa existir. Saber se ela existe fica com `procurar-oportunidade`, e cadastrá-la fica com `criar-oportunidade`. O grupo fica com `definir-grupo-de-oportunidades`. Não preencha fórmula, rollup nem botão. Não invente categoria nem prioridade.
 
@@ -80,6 +80,8 @@ Na edição entram prazo, status, resposta de curadoria, condição de participa
 
 Atualize antes as propriedades que já existem em cada destino. O contexto, a justificativa, a ressalva e o que não tem propriedade vão em comentário datado, com a data no texto e um fato por comentário. O comentário traz uma síntese fiel: quem enviou, o canal, a data, o conteúdo relevante, a leitura objetiva e o impacto na decisão. Não invente motivo de seleção ou de reprovação que a mensagem não trouxe.
 
+A regra de participação por dia que a fonte afirma vai na propriedade da edição, com quem afirmou e a data num comentário. O grupo só a recebe quando a organização diz que vale para todas as edições. Sem fonte, ela fica não informada e a pendência vai nas notas de curadoria.
+
 Prazo, data de envio, horário, mudança de programação e retorno recebido ficam no comentário, e as notas de curadoria só recebem a síntese estável. Na dúvida se a informação é estável ou do momento, trate como do momento.
 
 Diferencie o feedback da resposta oficial. Só a mensagem que confirma vaga, aceite, credenciamento ou instrução conclusiva é seleção. A inscrição enviada que a organização diz que não foi selecionada, ou que ficou em lista de espera sem confirmar a participação, é não seleção. Organização que vai avaliar, pede material ou dados, mostra interesse sem confirmar vaga ou encaminha a conversa a outra pessoa é negociação em análise.
@@ -90,7 +92,7 @@ Antes de concluir, releia as propriedades de observação e mova para comentári
 
 ### Passo 7
 
-Quando a pessoa pergunta se há oportunidade de um tipo, num lugar e numa data, diga a edição exata de cada uma: o grupo, o local, a data, o formato, a taxa e o prazo da seleção, e se a seleção já fechou. Confirme na fonte o que a nota só suspeita antes de responder, e não devolva a nota como resposta.
+Quando a pessoa pergunta se há oportunidade de um tipo, num lugar e numa data, diga a edição exata de cada uma: o grupo, o local, a data, o formato, a regra de participação por dia, a taxa e o prazo da seleção, e se a seleção já fechou. Confirme na fonte o que a nota só suspeita antes de responder, e não devolva a nota como resposta.
 
 Mostre a edição, o que passou do bloco para cada propriedade, o que ficou pendente nas notas de curadoria e o link. Data de evento, compromisso ou prazo sai no formato da data com dia da semana, calculado com a data, o horário e o fuso do evento. Sem horário ou sem fuso, e se o dia puder mudar, peça. Não invente.
 

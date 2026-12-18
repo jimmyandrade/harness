@@ -3,7 +3,7 @@ name: analisar-regulamento-da-oportunidade
 description: Lê o manual, o regulamento, o edital e o contrato de uma oportunidade e separa o que a empresa deve fazer, com prazo, o que o texto não diz e o que as fontes contradizem. Usada quando chega o manual da oportunidade aprovada. NÃO serve para perguntar ao responsável, redigir a tarefa, organizar a viagem nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.6.0"
   related:
     - acompanhar-edital
     - acompanhar-itens-do-ponto-de-contato
@@ -60,12 +60,13 @@ Cada exigência diz o prazo, quem cumpre e a fonte, com a página.
 Formulário, cadastro de pessoas e de veículo, necessidade de energia, cardápio e pagamento são exigências com prazo, mesmo quando chegam como aviso no meio de um grupo.
 Prazo relativo, como sete dias úteis antes, vira data: conte no calendário, com os feriados, e escreva no `Formato da data com dia da semana`, com o dia calculado por `escrever-data`.
 O prazo que já passou fica marcado como vencido, com a data de hoje.
+A regra de participação por dia, se o texto aceita uma parte dos dias ou exige todos, vai na propriedade da edição, com o trecho e a página num comentário datado.
 Quando a inscrição pede um projeto escrito, como justificativa, objetivos, orçamento ou cronograma, ele é uma exigência à parte: liste o prazo, o formato, o limite de tamanho e os critérios de avaliação, que são o que o projeto precisa atender.
 
 ### Passo 3
 
 Liste cada lacuna: o que a logística da empresa precisa saber e o texto não responde.
-Confira, no mínimo, o acesso e o horário de chegada na montagem e na desmontagem, a entrada de veículo, a carga e a descarga, a energia, o mapa do espaço e o que acontece se algo atrasar.
+Confira, no mínimo, a regra de participação por dia, o acesso e o horário de chegada na montagem e na desmontagem, a entrada de veículo, a carga e a descarga, a energia, o mapa do espaço e o que acontece se algo atrasar.
 Cada lacuna vira uma pergunta curta e o motivo pelo qual importa.
 Não preencha a lacuna por suposição: o que o texto não diz é pergunta, não hipótese.
 Perguntar ao responsável segue `consultar-responsavel-pela-oportunidade`, não esta habilidade.

@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.5.9"
+  version: "0.6.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -19,6 +19,7 @@ metadata:
     - procurar-inscricao
     - procurar-oportunidade
     - redigir-com-tom-de-voz
+    - consultar-responsavel-pela-oportunidade
 ---
 
 # Inscrever na oportunidade
@@ -43,6 +44,8 @@ Sem o link, peça à pessoa e pare. A inscrição que já foi feita e só falta 
 Prazo vencido, mesmo o que o comunicado diz: diga isso na hora, abra o formulário e, se ele ainda aceita respostas, preencha mesmo assim e, se o envio for recusado, proponha perguntar à organização se ainda aceita. Formulário fechado: diga e não preencha.
 
 Antes de preencher, de pré-inscrever ou de aceitar o convite, leia para quem a oportunidade se declara, como um público por gênero, porte ou local. Se a descrição restringe o público e a pessoa dona da empresa pode não se enquadrar, não inscreva: diga a restrição, não suponha a identidade de ninguém e proponha à pessoa perguntar à organização se a marca pode participar.
+
+Antes de inscrever a marca numa parte dos dias, leia a regra de participação por dia. Se exige todos, não inscreva nem peça exceção: diga a regra e a fonte. Se não informada e o formulário e o regulamento não a dizem, pare antes do envio e proponha `consultar-responsavel-pela-oportunidade`.
 
 Quando a exigência pede um projeto escrito, o texto vem pronto da produção cultural, pela tarefa que `analisar-regulamento-da-oportunidade` criou. Confira se a tarefa está feita e leia o texto entregue. Sem ele, não escreva o projeto aqui: prepare o resto, deixe o campo do projeto como pendência, diga o prazo e pare antes do envio.
 

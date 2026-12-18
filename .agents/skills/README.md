@@ -163,6 +163,7 @@ flowchart LR
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     pesquisar_compra["pesquisar-compra"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
+    preencher_propriedades_da_oportunidade["preencher-propriedades-da-oportunidade"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
@@ -421,17 +422,15 @@ flowchart LR
   criar_habilidade --> testar_habilidade
   criar_oportunidade --> anexar_arquivo_no_notion
   criar_oportunidade --> definir_cronograma
-  criar_oportunidade --> definir_empresa
   criar_oportunidade --> definir_grupo_de_oportunidades
   criar_oportunidade --> definir_inscricao
   criar_oportunidade --> definir_local_fisico
-  criar_oportunidade --> definir_localidade_geografica
   criar_oportunidade --> enviar_email
   criar_oportunidade --> enviar_mensagem_no_whatsapp
   criar_oportunidade --> escrever_data
   criar_oportunidade --> inscrever_na_oportunidade
   criar_oportunidade --> ler_conversa_no_whatsapp
-  criar_oportunidade --> organizar_emails
+  criar_oportunidade --> preencher_propriedades_da_oportunidade
   criar_oportunidade --> procurar_inscricao
   criar_oportunidade --> procurar_oportunidade
   criar_oportunidade --> reconhecer_imagem
@@ -853,6 +852,7 @@ flowchart LR
   inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
   inscrever_na_oportunidade --> acompanhar_retornos_pendentes
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
+  inscrever_na_oportunidade --> consultar_responsavel_pela_oportunidade
   inscrever_na_oportunidade --> criar_oportunidade
   inscrever_na_oportunidade --> definir_empresa
   inscrever_na_oportunidade --> definir_inscricao
@@ -1010,6 +1010,14 @@ flowchart LR
   planejar_calendario_de_conteudo --> criar_ideia_de_conteudo
   planejar_calendario_de_conteudo --> definir_campanha_de_conteudo
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
+  preencher_propriedades_da_oportunidade --> criar_oportunidade
+  preencher_propriedades_da_oportunidade --> definir_empresa
+  preencher_propriedades_da_oportunidade --> definir_grupo_de_oportunidades
+  preencher_propriedades_da_oportunidade --> definir_local_fisico
+  preencher_propriedades_da_oportunidade --> definir_localidade_geografica
+  preencher_propriedades_da_oportunidade --> escrever_data
+  preencher_propriedades_da_oportunidade --> organizar_emails
+  preencher_propriedades_da_oportunidade --> revisar_oportunidade
   preparar_tarefa_do_pull_request --> definir_tarefa
   preparar_tarefa_do_pull_request --> formalizar_decisao
   preparar_tarefa_do_pull_request --> levantar_contexto_do_pull_request

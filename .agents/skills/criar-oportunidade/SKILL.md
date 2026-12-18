@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.0"
+  version: "0.30.0"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -14,18 +14,16 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - enviar-email
     - redigir-com-tom-de-voz
-    - definir-empresa
     - definir-local-fisico
-    - definir-localidade-geografica
     - definir-grupo-de-oportunidades
     - definir-cronograma
     - revisar-oportunidade
     - definir-inscricao
     - inscrever-na-oportunidade
-    - organizar-emails
     - triar-conversas
     - anexar-arquivo-no-notion
     - escrever-data
+    - preencher-propriedades-da-oportunidade
 ---
 
 # Criar oportunidade
@@ -45,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, a data da edição, o grupo da edição, as variações de nome, os perfis da edição, o ingresso do visitante, a taxa do expositor, o link de inscrição, o e-mail da organização, os links não oficiais, a empresa ou local, a localidade, a etiqueta de e-mail da edição, os anexos da edição, as notas de curadoria e a decisão humana.
+A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, a data da edição, o grupo da edição, as variações de nome, os perfis da edição, a etiqueta de e-mail da edição, os anexos da edição, as notas de curadoria e a decisão humana.
 
 Saber se já existe fica com `procurar-oportunidade`. Se a edição existe e o pedido é cadastrar, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, e pare. Não crie outra. Revisar, limpar, enriquecer, consolidar, reorganizar ou atualizar uma edição que já existe, o conteúdo, o corpo ou as anotações, segue `revisar-oportunidade`. O grupo fica com `definir-grupo-de-oportunidades`.
 
@@ -95,19 +93,7 @@ As etapas do cronograma da edição, inclusive a programação publicada, seguem
 
 Não preencha fórmula, rollup nem botão. Não invente categoria nem prioridade.
 
-O ingresso do visitante é o que paga quem visita. A taxa do expositor é o que paga quem expõe. Gratuidade para um público restrito, como compradores credenciados, não preenche nenhuma das duas.
-
-Quando a taxa da marca varia entre 1 dia e 2 dias, preencha os dois campos numéricos de taxa por duração. O campo de texto da taxa só recebe taxa variável ou condicional, como a partir de, lote, porcentagem ou metragem. A propriedade de taxa é a fonte prioritária: o valor achado em notas, transcrição, PDF ou formulário migra para ela e some da nota quando fica redundante, mas a fonte fica se for preciso para auditoria. Taxa nunca vai no corpo.
-
-Sem URL no texto, o link de inscrição fica vazio. O e-mail da organização vai na propriedade dele. Links não oficiais recebem só URL.
-
-Quando a pessoa envia o link completo de uma página específica de uma plataforma de ingressos e o link oficial ou o de inscrição está vazio, genérico ou menos específico, troque-o pelo específico na oportunidade existente, sem criar outra. Duas URLs da mesma plataforma com o mesmo identificador são a mesma oportunidade.
-
-O local e a localidade seguem `definir-local-fisico`, que confirma o nome do espaço e o endereço e cadastra a empresa do local pelo `definir-empresa`. A empresa fora da lista, com o nome do espaço e o endereço vindos da fonte, é cadastrada na mesma resposta, sem perguntar. A localidade que falta segue `definir-localidade-geografica`. Esta habilidade não cria empresa nem localidade por conta própria: chama essas habilidades e vincula o resultado. Nunca use o estado como aproximação da cidade.
-
-A etiqueta de e-mail da edição guarda o nome inteiro da etiqueta que a caixa aplica às conversas desta data, não o identificador: a busca da caixa usa o nome, e o identificador muda de uma conta para outra. Quando a etiqueta é renomeada, o campo muda junto.
-
-Ao cadastrar a edição, grave na mesma gravação o nome da etiqueta de e-mail dela, mesmo sem conversa ainda: a etiqueta de e-mail do grupo, uma barra, a data da edição em AAAA-MM-DD, um hífen e o nome da edição, como `Projetos/Oportunidades/Festival Rota Sul/2026-09-29 - Festival Rota Sul`. A etiqueta em si é criada pela primeira conversa que a recebe, por `organizar-emails`, ou agora, quando a sessão tem o e-mail conectado. O Gmail não leva a etiqueta do grupo junto com a da edição: a conversa recebe as duas, e a que trata de mais de uma edição recebe a de cada uma.
+O ingresso, a taxa, os links, o e-mail da organização, o local, a localidade, a etiqueta de e-mail da edição e a regra de participação por dia seguem `preencher-propriedades-da-oportunidade`, e os valores entram na mesma gravação da edição.
 
 ### Passo 7
 
@@ -115,7 +101,7 @@ Revisar o conteúdo, o corpo ou as anotações de uma edição que já existe se
 
 ### Passo 8
 
-Mostre o título, a data, o grupo, quando há, o nome da etiqueta de e-mail, os arquivos anexados e o link. Liste os valores que ficaram sem propriedade. Mostre o link do Google Maps do local, que `definir-local-fisico` devolve, para a pessoa ver como é o lugar.
+Mostre o título, a data, o grupo, quando há, o nome da etiqueta de e-mail, a regra de participação por dia com a fonte, os arquivos anexados e o link. Liste os valores que ficaram sem propriedade. Mostre o link do Google Maps do local, que `definir-local-fisico` devolve, para a pessoa ver como é o lugar.
 
 Procure por `procurar-inscricao` uma inscrição em outra oportunidade na mesma data da edição nova. Havendo, avise do conflito: diga as duas oportunidades, a data com o dia da semana e o status de cada inscrição, e que quem vai em cada uma é decisão da pessoa, caso a marca seja selecionada nas duas. Não decida isso e não crie tarefa.
 
@@ -175,7 +161,7 @@ Se você colar o texto da imagem no corpo da página, a operação fica fora das
 
 1. O título, a data e o grupo vão nas propriedades.
 2. O corpo não recebe o cartaz, aviso de automação nem lista do que verificar.
-3. Sem URL, o link fica vazio.
+3. As outras propriedades seguem `preencher-propriedades-da-oportunidade`.
 
 ### Cartaz fora dos anexos
 
@@ -184,23 +170,6 @@ Se você usar o cartaz só para ler o texto e deixar o arquivo de fora, a ediç�
 1. Anexe o arquivo nos anexos da edição, na mesma gravação.
 2. Preserve os arquivos que já estão lá. Não anexe o mesmo de novo.
 3. Se o pedido só consulta, ofereça anexar e não grave.
-
-### Entrada trocada
-
-Se você marcar a taxa do expositor ou o ingresso do visitante porque um público restrito entra de graça, a taxa ou o ingresso sai errado.
-
-1. Gratuidade para um público restrito não preenche essas duas.
-2. Deixe as duas vazias quando o texto não disser a taxa de quem expõe nem o ingresso de quem visita.
-3. Não invente o valor.
-
-### Edição sem etiqueta de e-mail
-
-Se você cadastrar a edição com a etiqueta de e-mail vazia, as conversas dela ficam só na pasta geral das oportunidades e a pessoa não as acha por edição.
-
-1. Grave o nome da etiqueta na mesma gravação da edição.
-2. A etiqueta fica dentro da do grupo, com a data da edição em AAAA-MM-DD e o nome da edição.
-3. A etiqueta é criada pela primeira conversa que a recebe, ou agora, com o e-mail conectado.
-4. Grupo com a etiqueta de e-mail vazia: pare e passe para `definir-grupo-de-oportunidades`, que grava o nome dela.
 
 ### Data sem o dia da semana
 
@@ -217,10 +186,6 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### a oportunidade Festival Rota Sul não existe na lista de oportunidades. Datas 29 de setembro de 2026 a 30 de setembro de 2026, das 09h às 19h, no Centro de Eventos Aurora, Rua das Flores, 100, Cidade Exemplo. Entrada gratuita para compradores credenciados.
 
 a edição não existia. O grupo foi para `definir-grupo-de-oportunidades`. A edição entrou com a data, o endereço e o horário. No título e na resposta, terça-feira, 29/09/2026 e quarta-feira, 30/09/2026. A data da edição ficou o intervalo válido. Sem página de inscrição. O ingresso do visitante e a taxa do expositor ficaram vazios. O vínculo aponta para um grupo só.
-
-### cadastre o Festival Rota Sul de sábado, 12/12/2026 e domingo, 13/12/2026. O grupo existe, com a etiqueta de e-mail `Projetos/Oportunidades/Festival Rota Sul`.
-
-a edição entrou com a etiqueta de e-mail `Projetos/Oportunidades/Festival Rota Sul/2026-12-12 - Festival Rota Sul`, gravada na mesma gravação. A etiqueta no Gmail fica para a primeira conversa que a receber. A resposta mostrou o nome dela.
 
 ### Considerar grupos de oportunidades é não. Cadastre o Festival Rota Sul de 29 de setembro de 2026.
 
@@ -242,8 +207,7 @@ gravei a edição com o resto. No fim, listei o comentário sem propriedade e pr
 - O mapeamento não tem o título, a data ou, com `sim`, o grupo: pare antes de criar e diga qual.
 - A data é anterior à `Data mínima da edição`: não grave. Pergunte.
 - Dois dias com hora: a data da edição recebe o intervalo, com as horas. Cada data no texto leva o próprio dia da semana.
-- O texto não traz URL: o link de inscrição fica vazio.
-- A empresa do local não está na lista e a fonte traz o nome do espaço e o endereço: cadastre por `definir-local-fisico`, sem perguntar. Sem o endereço, ou com a localidade fora da lista, a pergunta é a dela.
+- O ingresso, a taxa, os links, o local, a etiqueta de e-mail ou a regra de participação por dia: `preencher-propriedades-da-oportunidade`.
 - A legenda não traz o dado, e a imagem traz: use a imagem e diga que veio dela. Legenda e imagem com datas diferentes: avise a organização, como o Passo 5 manda.
 - Já há inscrição em outra oportunidade na mesma data: avise do conflito. Não decida quem vai em cada uma.
 - A pessoa enviou cartaz, print ou comunicado da edição: o arquivo vai nos anexos da edição, sem duplicar. Na consulta, só ofereça.
@@ -253,18 +217,15 @@ gravei a edição com o resto. No fim, listei o comentário sem propriedade e pr
 
 ## Pegadinhas
 
-- Entrada gratuita para um público restrito parece o ingresso do visitante ou a taxa do expositor. Não é nenhuma das duas.
 - O corpo da página parece o lugar do texto do cartaz, ou do valor sem propriedade. As propriedades recebem o fato novo. O valor sem propriedade vai para a lista do fim. O bloco de anotações que já está lá fica.
 - Não gravar o cartaz no corpo parece dispensar o arquivo. O texto não vai ao corpo. O arquivo vai nos anexos da edição.
 - Começar o título pelo grupo deixa as linhas iguais. O nome da edição vem primeiro.
 - O nome do grupo parece bastar como título da edição. Com a sugestão de título no mapeamento, o título é o valor dela, com a data e a cidade.
 - A data numérica parece bastar. O título e a resposta levam o dia da semana, calculado com a data, o horário e o fuso. A data da edição continua um intervalo válido.
 - Data anterior à `Data mínima da edição`, ou à fundação do negócio, parece válida. A propriedade não aceita.
-- "Link na bio" parece um endereço. Sem URL, o campo fica vazio.
 - Uma propriedade ausente parece pedir para ser criada já. Esta habilidade propõe o nome, o tipo e a descrição, e cria só com o sim da pessoa.
 - Seleção, inscrição, edital e chamada parecem outra oportunidade. São conteúdo do grupo ou da edição.
 - Criar o grupo junto da edição parece um passo só. O grupo fica com `definir-grupo-de-oportunidades`.
-- A etiqueta de e-mail parece nascer quando chega a primeira conversa. O nome dela é da edição desde o cadastro.
 
 ## Scripts disponíveis
 

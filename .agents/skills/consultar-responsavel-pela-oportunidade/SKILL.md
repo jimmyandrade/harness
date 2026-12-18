@@ -3,7 +3,7 @@ name: consultar-responsavel-pela-oportunidade
 description: Pergunta ao responsável por uma oportunidade o que o regulamento não diz e a logística exige, pelos canais dele, e grava a resposta na oportunidade, no ponto de contato e nas notas do grupo. Usada quando a análise do regulamento deixa uma lacuna, ou antes de perguntar à organização sobre espaço ou formato. NÃO serve para ler o regulamento, redigir no tom da marca nem acompanhar resposta já pedida.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - prospectar-oportunidades
     - enviar-mensagem-no-whatsapp
@@ -59,6 +59,8 @@ Com `Pergunta de segmento` preenchida, a mensagem a uma organização que a marc
 
 A pergunta de segmento sai se a organização já respondeu, no manual, no formulário ou na conversa, ou se já aceitou a marca no mesmo espaço. Para quem já aceitou a marca, pergunte só se o espaço novo, ou o maior, está disponível.
 
+Antes de pedir que a marca participe de uma parte dos dias, leia a regra de participação por dia da edição. Regra de todos os dias: não peça a exceção sem a pessoa decidir, e diga a ela a regra e a fonte. Regra não informada: confira o regulamento e o formulário, e só sem resposta neles pergunte, nomeando os dias.
+
 Cada pergunta diz só o que a marca precisa saber. Não repita o valor nem outro dado que a organização já informou, e não junte ao item uma oração de outro assunto, como o mobiliário. A pergunta sobre o espaço nomeia o espaço, como "existe a possibilidade de a gente expor num espaço 3x3?".
 
 Reúna as lacunas numa mensagem por canal, em lista numerada, uma pergunta curta e concreta por item.
@@ -85,9 +87,10 @@ Resposta parcial: pergunte só o que faltou, no mesmo canal.
 Resposta completa: grave a resposta onde ela serve a quem organiza.
 
 1. Na página da oportunidade ou do ponto de contato, na propriedade que o mapeamento de dados indica. Sem propriedade para isso, diga a limitação e recomende a propriedade. Não crie nem renomeie propriedade em banco já cadastrado.
-2. No cronograma, na viagem e na agenda, quando a resposta muda um horário, por `definir-viagem`, `sincronizar-cronograma` e `definir-agenda`.
-3. Como lição nas notas do grupo de oportunidades, por `definir-grupo-de-oportunidades`, para a próxima edição.
-4. No histórico da negociação, por `definir-negociacao`.
+2. Na regra de participação por dia da edição, quando a resposta fala dela, com quem respondeu e a data num comentário.
+3. No cronograma, na viagem e na agenda, quando a resposta muda um horário, por `definir-viagem`, `sincronizar-cronograma` e `definir-agenda`.
+4. Como lição nas notas do grupo de oportunidades, por `definir-grupo-de-oportunidades`, para a próxima edição.
+5. No histórico da negociação, por `definir-negociacao`.
 
 Documento, senha e número pessoal nunca vão para o registro.
 A resposta vale para esta oportunidade e diz isso, até a pessoa dizer que vale para as outras.
