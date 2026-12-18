@@ -3,7 +3,7 @@ name: conferir-mensagem-contra-a-conversa
 description: Confere cada pergunta e cada afirmação de uma mensagem contra a conversa de destino e as fontes antes de mostrá-la, tirando o que já foi dito e separando pedidos e ofertas. Usada por quem escreve ou envia uma mensagem a uma pessoa ou organização. NÃO serve para escrever o tom, ler a conversa nem enviar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - acompanhar-veiculo
     - consultar-responsavel-pela-oportunidade
@@ -28,6 +28,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ## Instruções
 
 ### Passo 1
+
+Releia a conversa de destino no canal três vezes: antes de rascunhar, antes de mostrar o texto e pedir o sim, e imediatamente antes de enviar. Cada vez é uma leitura nova, desde a última mensagem lida, e não a de antes.
+
+Em cada leitura, confira se a mensagem, ou o pedido dela, já saiu, por quem e quando, inclusive por nós horas antes, e se a outra parte escreveu depois da última leitura. Já enviada: não rascunhe de novo, diga à pessoa o que saiu e o que a outra parte respondeu. Mensagem nova, inclusive depois do sim: o envio para, e o rascunho volta à pessoa respondendo a ela, sem o dado que a conversa já corrigiu.
+
+O que o contato escreveu depois da última mensagem nossa e ficou sem resposta, como uma pergunta, um convite, uma notícia ou um elogio, recebe resposta primeiro, de forma concreta e com o calor dele, e só depois vem o assunto novo. Se a espera passou de alguns dias, o texto pede desculpa pela demora e diz o que mudou desde então.
 
 Antes de escrever, confira cada pergunta do texto contra a conversa de destino inteira, inclusive a mensagem citada. A pergunta já respondida, pelo contato ou pela pessoa na conversa da sessão, sai, mesmo quando outra fonte mais antiga diverge: mostre a divergência à pessoa, não ao contato. Sai também a que o site ou o cadastro da empresa já responde, como o horário de funcionamento.
 
@@ -59,6 +65,10 @@ Quando o mesmo texto vai para vários destinos, como uma resposta a cada empresa
 Uma mensagem que diz que um trabalho está em andamento, foi registrado ou foi feito leva o link da tarefa, da página ou do pull request que mostra esse registro. Sem esse registro, crie-o antes, como `definir-tarefa` manda, ou pergunte onde ele está.
 
 O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu não entra.
+
+Quando o contato fez um pedido, no grupo, por e-mail ou por mensagem, liste o que ele pediu, item por item, antes de redigir: assunto, nome da marca no corpo, número e tipo de anexos, texto curto de apresentação, prazo e canal. Confira o rascunho contra a lista antes de pedir o sim e diga à pessoa o item que falta, em vez de mandar sem ele.
+
+Quando outra sessão ou ferramenta devolve reescrito um texto que a pessoa já aprovou, compare-o com o aprovado palavra por palavra e mostre a diferença à pessoa antes de enviar.
 
 ### Passo 3
 
@@ -96,6 +106,30 @@ Se você escrever "ontem" ou "hoje" sem comparar com o dia da mensagem que respo
 2. Responda à última mensagem do contato.
 3. Na dúvida sobre o dia, cite o conteúdo, sem dizer quando chegou.
 
+### Rascunho sobre conversa desatualizada
+
+Se você mostrar o texto e pedir o sim sem reler a conversa, ela pode já ter o mesmo pedido, enviado por nós, e mensagens novas da outra parte. O rascunho repete o pedido e traz um dado que a conversa já corrigiu.
+
+1. Releia a conversa no canal antes de rascunhar, antes de pedir o sim e imediatamente antes de enviar.
+2. Confira se a mensagem, ou o pedido dela, já saiu, por quem e quando, e se a outra parte escreveu depois da última leitura.
+3. Já enviada: não rascunhe, diga o que saiu e o que a outra parte respondeu. Mensagem nova: o rascunho responde a ela.
+
+### Rascunho que ignora o que ficou pendente
+
+Se você tratar só do assunto novo, a mensagem ignora o que o contato escreveu e ficou sem resposta, e soa distante de quem esperou dias.
+
+1. Leia a conversa desde a última mensagem nossa e liste o que ele perguntou ou contou.
+2. Responda a isso primeiro, de forma concreta e com o calor dele, e depois entregue o assunto novo.
+3. Com a espera de alguns dias ou mais, peça desculpa pela demora e diga o que mudou.
+
+### Pedido do contato esquecido
+
+Se você rascunhar sem listar o que o contato pediu, o texto sai sem um item, como o texto curto de apresentação, e o envio é refeito.
+
+1. Liste o pedido item por item: assunto, nome da marca no corpo, número e tipo de anexos, texto de apresentação, prazo e canal.
+2. Confira o rascunho contra a lista antes do sim.
+3. Diga à pessoa o item que falta.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -104,16 +138,31 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer janela. Citei à pessoa as palavras dele e o horário e tirei a pergunta do texto. Perguntei só o que faltava.
 
+### Peça o reenvio dos documentos à pousada, no chat da plataforma
+
+Reli o chat antes do texto: a pessoa já tinha pedido os documentos às 9h, e a pousada respondeu às 11h com a lista corrigida. Não rascunhei de novo: disse o que saiu e o que a pousada respondeu, e perguntei se ela queria responder à lista nova.
+
+### Confirme a Flora para a feira de março; ela perguntou como estamos e elogiou a última edição, há duas semanas
+
+Respondi primeiro ao que ela deixou: pedi desculpa pela demora, contei como estamos e agradeci o elogio, com o calor dela. Só depois confirmei março.
+
+### Mande as três fotos para a organização, que pediu também um texto apresentando a marca
+
+Listei o pedido: três fotos, texto curto de apresentação, assunto específico e nome da marca no corpo. O rascunho não tinha o texto de apresentação: disse isso à pessoa e só pedi o sim depois de ele entrar.
+
 ## Casos-limite
 
 - Tudo o que o texto diria já foi dito: não escreva e diga isso.
 - A fonte mais antiga diverge da resposta do contato: mostre a divergência à pessoa, não ao contato.
+- A outra parte escreveu depois do sim: não envie. Devolva o rascunho à pessoa com a mensagem nova.
 
 ## Pegadinhas
 
 - "A mesma mensagem para cada uma" parece pedir um texto só. Quem já recusou não precisa ouvir nossa recusa: leia cada conversa e prepare antes o texto à parte.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
 - O dado que o contato pede, como a placa do carro, parece pedir resposta da pessoa. Ele costuma estar no cadastro: procure antes por `acompanhar-veiculo` e `procurar-antes-de-perguntar`.
+
+- A leitura feita para rascunhar parece valer até o envio. Entre o rascunho e o sim, a conversa pode ter ganhado o mesmo pedido, mandado por nós, ou uma correção da outra parte: leia de novo.
 
 ## Scripts disponíveis
 

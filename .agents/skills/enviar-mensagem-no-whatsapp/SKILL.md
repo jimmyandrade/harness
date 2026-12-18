@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.12.2"
+  version: "0.13.0"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -94,7 +94,7 @@ Se a conversa estiver com um agente de IA, avise antes de enviar: ele responde �
 
 Uma conversa que está fluindo continua no WhatsApp, e a resposta sai rápido. Um e-mail, formulário ou telefone que o atendimento cite é dica, não motivo para trocar de canal: tente cada passo do fluxo na conversa. Só com a conversa parada, depois de dizer o tempo de espera, ofereça outro canal, como complemento.
 
-Antes de enviar, tire um print do campo e confira o texto, a lista e a mensagem citada. Se a formatação sair diferente do aprovado, limpe o campo e digite de novo.
+Imediatamente antes de enviar, releia a conversa como `conferir-mensagem-contra-a-conversa` manda: o mesmo pedido já enviado, ou mensagem nova desde o sim, suspende o envio e devolve o rascunho à pessoa. Depois tire um print do campo e confira o texto, a lista e a mensagem citada. Se a formatação sair diferente do aprovado, limpe o campo e digite de novo.
 Imagem e arquivo seguem `anexar-arquivo-no-whatsapp`, depois do sim. Abra essa habilidade antes de tocar no menu Anexar: o `file_upload` na entrada de arquivo que já existe na página envia figurinha, e a imagem nunca vai por ela.
 Depois de enviar, leia a conversa de novo, confira se a mensagem aparece e diga o horário.
 
