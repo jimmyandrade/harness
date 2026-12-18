@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.160.0](https://github.com/jimmyandrade/harness/compare/v1.159.0...v1.160.0) (2026-12-18)
+
+
+### Features
+
+* bring back the message rules left uncommitted in old copies ([#2105](https://github.com/jimmyandrade/harness/issues/2105)) ([ea45e85](https://github.com/jimmyandrade/harness/commit/ea45e85eb5bca71e1672943ea8c5d1258c6b6111))
+
 ## [1.159.0](https://github.com/jimmyandrade/harness/compare/v1.158.0...v1.159.0) (2026-12-17)
 
 
