@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -83,6 +83,8 @@ Quem é cordial e formal recebe o mesmo tom, e o calor não se oferece a quem n�
 Isso vale também quando a pessoa tem perfil de tom: os termos do perfil, como "te", entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
 
 A saudação com que ela abre uma conversa que recomeça volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
+
+Isso vale também quando a pessoa dita o conteúdo: o ditado fixa o fato, e não o tom. Ao mostrar o rascunho, diga em que pontos acompanhou o calor de quem recebe, como a saudação, a exclamação e o emoji.
 
 ### Passo 6
 

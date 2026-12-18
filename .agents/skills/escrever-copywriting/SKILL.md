@@ -3,7 +3,7 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes de ganchos": []
 # `Banco de copywriting` é onde o projeto guarda copies prontas, gatilhos e exemplos. Vazio, a habilidade segue só com as fontes de ganchos.
 "Banco de copywriting": ""
+# `Frases da marca` lista a frase ou as frases, como o slogan, que entram em todo texto que apresenta a marca, como release, bio, e-mail de apresentação e texto para organização. Vazia, nenhuma frase é obrigatória.
+"Frases da marca": []
 ```
 
 ## Instruções
@@ -81,7 +83,9 @@ Pedido com urgência e sem tempo de pesquisar: entregue com o que já está conf
 
 ### Passo 6
 
-Depois da escolha, passe o texto por `redigir-com-tom-de-voz`, que ajusta o vocabulário e a frase da marca. Quando o texto é de um post, passe-o também por `escrever-legenda-do-post`. Publicar, comentar ou enviar só com o sim da pessoa para aquele texto.
+Com `Frases da marca` preenchida, todo texto que apresenta a marca leva a frase, ou as frases, no fim ou onde o tom pedir, escrita como o projeto a grafa, sem sinônimo, salvo quando a pessoa disser que aquele texto não leva. Texto curto de interação, como comentário, resposta ou mensagem de conversa, leva a frase só quando ela se conecta ao assunto. Na dúvida, ela fica de fora, e você diz à pessoa que a deixou e por quê.
+
+Depois da escolha, passe o texto por `redigir-com-tom-de-voz`, que ajusta o vocabulário. Quando o texto é de um post, passe-o também por `escrever-legenda-do-post`. Publicar, comentar ou enviar só com o sim da pessoa para aquele texto.
 
 ## Problemas comuns
 
@@ -106,6 +110,14 @@ Se você entregar três opções que mudam só as palavras, a pessoa não tem o 
 1. Parta de um gancho diferente em cada opção.
 2. Diga em uma frase o que cada uma ganha.
 
+### Frase da marca esquecida
+
+Se você entregar um texto que apresenta a marca sem a frase de `Frases da marca`, a marca perde a lembrança que a pessoa decidiu construir. Se a puxar à força para um comentário sem conexão com o assunto, o texto soa artificial.
+
+1. Releia `Frases da marca` antes de mostrar o texto e veja se ele apresenta a marca.
+2. Texto que apresenta a marca leva a frase como o projeto a grafa, sem sinônimo.
+3. Texto curto de interação leva a frase só com conexão com o assunto. Na dúvida, deixe fora e diga à pessoa o que deixou e por quê.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -113,6 +125,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### escreva um comentário para o post de aniversário da loja coletiva
 
 Opção rasa, reprovada: "Parabéns pelo aniversário! A marca vai estar lá, venha conhecer!". Tem convite vazio e serviria para qualquer marca. Reescrita com gancho real, da ficha técnica de uma peça: "Cinco anos de loja coletiva. A camisa que dispensa passar, a mais pedida da casa, cabe dobrada numa mala de mão." A pessoa recebe mais um ângulo, pela história de criação, e um terceiro que pergunta se a marca terá algo ativo no dia, em vez de afirmar.
+
+### escreva o texto de apresentação da marca para a organização
+
+`Frases da marca` trazia uma frase. Ela entrou no fim do texto, com a pontuação e as letras do projeto. O comentário que parabeniza a organização pelo aniversário não a levou: disse à pessoa que a deixei de fora, por falta de conexão com o assunto.
 
 ### escreva a legenda do lançamento da jaqueta
 
