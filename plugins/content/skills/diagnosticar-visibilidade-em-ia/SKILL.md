@@ -1,9 +1,9 @@
 ---
 name: diagnosticar-visibilidade-em-ia
-description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
+description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
@@ -53,17 +53,27 @@ Superfície que você não conseguiu ler fica como não lida. Não vale como em 
 
 ### Passo 3
 
+Confira o nome de cada produto e de cada coleção que a janela vai promover. Busque o nome sozinho e junto do nome da marca, no país e no idioma do público, lidos nas instruções do projeto, com o filtro de conteúdo adulto da busca, como o SafeSearch, ligado e desligado. Sem o país e o idioma, pergunte.
+
+Leia só o título, o endereço e o trecho de cada resultado, por categoria: conteúdo adulto, personagem ou obra, outra marca, outro sentido da palavra, e o produto ou a marca. Não abra página de conteúdo adulto.
+
+Resultado oculto pelo filtro, com o nome junto da marca, é sinal de colisão com conteúdo adulto: confirme com o filtro desligado. Dê um veredito por nome, limpo, ambíguo ou colide, com as buscas feitas, o que apareceu, o país e o idioma. Uma busca é uma amostra: diga que o resultado varia por lugar e idioma.
+
+Para o nome ambíguo, proponha desambiguar com o tipo do produto e a marca no título, ou mudar o nome. Para o que colide, proponha mudar o nome. O nome é decisão da pessoa: o parecer de marca e a anterioridade vão para a `propriedade-industrial`, a origem da palavra para a `curadoria-de-referencias-culturais` e o novo nome para a `direcao-criativa`.
+
+### Passo 4
+
 Escolha os `Grupos de prompts-alvo` da janela como hipótese. Leia no mapeamento de dados do projeto, no workspace conectado, a lista de prompts monitorados. Sem a lista, proponha os grupos e diga que a lista final é dado do negócio.
 
 Se o negócio tem loja ou ponto físico, trate a presença física como hipótese de ativo de visibilidade: perfil em mapas, listas de locais, imprensa local e páginas de evento. Só a medição valida.
 
-### Passo 4
+### Passo 5
 
 Peça os números a `medir-visibilidade-em-ia`: as sessões, os pedidos, a receita e a visibilidade da janela anterior e do mês anterior. Não calcule nenhum.
 
 Sem medição, diga que a visibilidade não foi medida e ponha a medição da linha de base como primeira ação do plano.
 
-### Passo 5
+### Passo 6
 
 Monte o plano e mostre-o. Cada ação tem:
 
@@ -72,11 +82,11 @@ Monte o plano e mostre-o. Cada ação tem:
 3. a medida de `medir-visibilidade-em-ia` que vai mostrar o efeito;
 4. quem faz, e até quando, contando do início da janela.
 
-Ação sem medida não entra. Ordene primeiro o que impede a IA de ler a loja, como catálogo e políticas, depois o conteúdo da sazonalidade e por último a presença física.
+Ação sem medida não entra. Ordene primeiro o nome que colide ou é ambíguo, porque a página, o anúncio e a IA herdam o nome, depois o que impede a IA de ler a loja, como catálogo e políticas, depois o conteúdo da sazonalidade e por último a presença física.
 
 Texto vai a `redigir-com-tom-de-voz` e arte a quem a faz. Política, artigo da base de conhecimento e produto seguem a skill própria de cada um. Não decida mídia paga nem meta: devolva isso à pessoa.
 
-### Passo 6
+### Passo 7
 
 Responda com o plano, o estado de cada superfície e o que não foi lido nem medido.
 
@@ -106,6 +116,14 @@ Se você puser no plano uma ação que nenhuma métrica mostra, ninguém sabe de
 1. Ligue cada ação a uma métrica de `medir-visibilidade-em-ia`.
 2. Sem métrica, tire a ação.
 
+### Nome conferido só pelo dicionário
+
+Se você conferir o nome só pelo sentido da palavra, ou só com o filtro de conteúdo adulto ligado, o resultado escondido passa por limpo e a marca descobre a colisão depois de o produto estar à venda.
+
+1. Busque o nome sozinho e junto da marca, com o filtro ligado e desligado.
+2. Trate o resultado oculto como sinal de colisão e confirme.
+3. Dê o veredito por nome, com o que foi buscado.
+
 ### Loja alterada pelo diagnóstico
 
 Se você publicar o texto ou mudar um dado do catálogo, o diagnóstico vira execução sem decisão da pessoa.
@@ -126,8 +144,13 @@ achei a janela por `procurar-data-significativa` e disse quantos dias faltavam. 
 
 li o checklist como configuração e contei os 9 itens da base que faltavam. Disse que a prontidão só aparece na medição e entreguei as ações por prazo, sem alterar a loja.
 
+### casaco com nome de ave em tupi
+
+busquei o nome sozinho e junto da marca, no país e no idioma do público, com o filtro de conteúdo adulto ligado e desligado. Com o filtro ligado, a lista saiu oculta. Desligado, só apareciam resultados adultos, lidos só pelo título e pelo trecho. O veredito foi colide, com as buscas e a evidência. Propus mudar o nome, deixei a decisão com a pessoa e mandei o parecer de marca à `propriedade-industrial`.
+
 ## Casos-limite
 
+- O nome ainda não está definido: confira cada candidato antes da publicação.
 - A janela já passou: faça o plano da janela seguinte e diga isso.
 - Não há ferramenta de monitoramento de prompts: o diagnóstico sai, mas a visibilidade fica como não medida.
 - O negócio não usa canal agêntico: pule o checklist e confira as superfícies.
@@ -140,6 +163,8 @@ li o checklist como configuração e contei os 9 itens da base que faltavam. Dis
 - O checklist do canal de IA mede configuração. Item publicado não prova que a IA lê nem recomenda.
 - Superfície não lida não está em ordem.
 - Uma consulta manual a uma IA é uma amostra de uma: não prova que a marca aparece.
+- O filtro de conteúdo adulto da busca esconde o resultado em vez de mostrá-lo. Nome com resultado oculto não está limpo.
+- Uma busca do nome é uma amostra, e o resultado varia por lugar e idioma. O veredito vale para o público informado.
 - Presença física é hipótese de ativo. Nenhuma fonte diz que ela faz a IA recomendar a marca.
 - A Black Friday e o Natal mudam de dia no calendário: ache a janela antes de contar os dias.
 - O nome do negócio, a plataforma e as ferramentas ficam nos parâmetros e no data source, nunca neste texto.
