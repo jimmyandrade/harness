@@ -15,7 +15,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
-  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/` and `plugins/travel/skills/`, and the agents of `plugins/finance/agents/` and `plugins/retail/agents/`, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
+  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/` and `plugins/content/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/` and `plugins/content/agents/`, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
@@ -35,6 +35,19 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
 - **Test Criteria**:
   - [x] The marketplace lists both plugins with the core as dependency, and the core lists their skill folders and agent files
+  - [x] A skill name and an agent file live in one folder only
+
+### content
+- **Stability**: experimental
+- **Description**: Area plugin with the skills and agents of brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/content`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance`, `retail` and `travel`
+  - Holds the agents `copywriter`, `roteirista`, `especialista-de-seo-geo`, `estrategista-de-redes-sociais`, `gestao-de-redes-sociais` and `gestao-de-trafego`
+  - The voice of the brand stays in the core: the vocabulary engine, `redigir-com-tom-de-voz`, `perfilar-tom-de-voz` and the message skills, since more than 40 core skills use them, as ADR 0036 decides
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+  - Until 2.0 the core loads the same skills and agents, so a project enables it only from 2.0 on
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder and agent files
   - [x] A skill name and an agent file live in one folder only
 
 ### travel

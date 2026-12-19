@@ -33,10 +33,8 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
-    comentar_em_post["comentar-em-post"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    criar_enquete["criar-enquete"]
     criar_oportunidade["criar-oportunidade"]
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_agenda["definir-agenda"]
@@ -63,6 +61,10 @@ flowchart LR
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     rotular_item["rotular-item"]
     usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph content["content"]
+    comentar_em_post["comentar-em-post"]
+    criar_enquete["criar-enquete"]
   end
   subgraph retail["retail"]
     conciliar_venda["conciliar-venda"]

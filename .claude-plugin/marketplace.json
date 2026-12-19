@@ -54,6 +54,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "content",
+      "source": "./plugins/content",
+      "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

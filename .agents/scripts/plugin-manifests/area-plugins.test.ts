@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const AREAS = ["finance", "retail", "travel"]
+const AREAS = ["finance", "retail", "travel", "content"]
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
 type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }
