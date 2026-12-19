@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - rotular-item
     - transcrever-audio-e-video
@@ -100,6 +100,8 @@ Se aparecer o QR code, o WhatsApp Web não está conectado: pare, peça para a p
 Se a conversa mostrar o aviso para carregar mensagens antigas do celular, clique nele e diga que o histórico pode estar incompleto. Para achar um arquivo, abra os dados do contato, em Mídia, links e docs, na aba Documentos. O rodapé dessa aba diz a data antes da qual as mensagens só aparecem no celular. Sem o arquivo ali e com o pedido anterior a essa data, diga isso logo e peça que a pessoa encaminhe o arquivo, pelo celular, para uma conversa que o WhatsApp Web mostre, como a dela consigo mesma.
 
 Para varrer a lista e ler uma conversa, rode `scripts/whatsapp_web.js`, sem escrever código na hora: primeiro `waData`, dos dados da página, que nenhum MCP nem a Cloud API dão; se falhar, `waWeb`, pela tela. Troque listas só por `waWeb`.
+
+Para um backup, a pessoa cola `scripts/whatsapp_backup.js` no console do Chrome e roda `waBackup.run()`, sem ler uma a uma.
 
 Ao terminar, deixe a aba aberta, mesmo quando as outras abas da tarefa forem fechadas.
 
