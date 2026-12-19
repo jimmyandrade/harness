@@ -1,7 +1,7 @@
 // @ts-check
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { UNIT_TRANSITIONS, checkUnitTransition, replayVisit } from "./funil.js";
+import { UNIT_TRANSITIONS, checkUnitTransition, replayVisit } from "./funnel.js";
 
 /** A visit where the person stops, then the given unit events happen, then the person leaves. */
 const visit = (/** @type {{ state: string, unit: string }[]} */ unitEvents) => [

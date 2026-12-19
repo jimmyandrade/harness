@@ -124,7 +124,7 @@ Abri a visita na expografia vigente com Passando e Parou às 15h02. A saia azul 
 
 ## Scripts disponíveis
 
-- `scripts/funil.js`: valida uma visita. Lê pela entrada padrão um array JSON de eventos, cada um com `at` e `state`, mais `unit` nos estados de unidade, ou com `type: "presentation"`, `unit` e `by`. Devolve `errors`, com o índice e o motivo; `units`, o estado final de cada unidade; `outcome`, `bought`, `left` ou `null` enquanto a visita está aberta; `durationSeconds`; `presentations`, com o estado da unidade na hora; e `reached`, as etapas alcançadas. `UNIT_TRANSITIONS` é a tabela de transições. O teste é `scripts/funil.test.js`, em Node.
+- `scripts/funnel.js`: valida uma visita. Lê pela entrada padrão um array JSON de eventos, cada um com `at` e `state`, mais `unit` nos estados de unidade, ou com `type: "presentation"`, `unit` e `by`. Devolve `errors`, com o índice e o motivo; `units`, o estado final de cada unidade; `outcome`, `bought`, `left` ou `null` enquanto a visita está aberta; `durationSeconds`; `presentations`, com o estado da unidade na hora; e `reached`, as etapas alcançadas. `UNIT_TRANSITIONS` é a tabela de transições. O teste é `scripts/funnel.test.js`, em Node.
 
-1. Rode `node scripts/funil.js` com os eventos da visita na entrada padrão.
+1. Rode `node scripts/funnel.js` com os eventos da visita na entrada padrão.
 2. Para testar, rode `node --test` na pasta `scripts/`.
