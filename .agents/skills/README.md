@@ -76,7 +76,6 @@ flowchart LR
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
     definir_estampa["definir-estampa"]
-    definir_expografia["definir-expografia"]
     definir_feedback_de_cliente["definir-feedback-de-cliente"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
@@ -193,7 +192,6 @@ flowchart LR
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
-    registrar_funil_da_expografia["registrar-funil-da-expografia"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
@@ -244,7 +242,6 @@ flowchart LR
   acompanhar_fila_de_revisao --> redigir_com_tom_de_voz
   acompanhar_itens_do_ponto_de_contato --> analisar_regulamento_da_oportunidade
   acompanhar_itens_do_ponto_de_contato --> definir_ativo_imobilizado
-  acompanhar_itens_do_ponto_de_contato --> definir_expografia
   acompanhar_itens_do_ponto_de_contato --> definir_tarefa
   acompanhar_itens_do_ponto_de_contato --> inscrever_na_oportunidade
   acompanhar_itens_do_ponto_de_contato --> organizar_ponto_de_contato
@@ -552,10 +549,6 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_antes_de_perguntar
-  definir_expografia --> acompanhar_itens_do_ponto_de_contato
-  definir_expografia --> anexar_arquivo
-  definir_expografia --> organizar_ponto_de_contato
-  definir_expografia --> projetar_layout_de_feira
   definir_feedback_de_cliente --> definir_composicao_textil
   definir_feedback_de_cliente --> definir_perfil_social
   definir_feedback_de_cliente --> definir_pessoa
@@ -1172,7 +1165,6 @@ flowchart LR
   registrar_ciclo_do_ativo --> mesclar_registro
   registrar_evidencia_visual --> anexar_arquivo
   registrar_evidencia_visual --> criar_pull_request
-  registrar_funil_da_expografia --> definir_expografia
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
