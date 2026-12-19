@@ -4,12 +4,13 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.16.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
+    - publicar-produto-fisico-na-blackzap
     - sincronizar-estoque-dos-canais
     - auditar-publicacao-do-produto
     - lancar-venda
@@ -30,8 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""
-# `Propriedade da campanha ativa do canal` diz o código da campanha em que o canal vende agora, num canal que vende por campanha. O nome dela é do negócio. Vazia: pergunte uma vez e recomende o campo, sem criar a propriedade.
-"Propriedade da campanha ativa do canal": ""
 # `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga cada produto aos canais em que ele está.
 "Banco das publicações de produto": ""
 # `Propriedade das marcas do produto` traz as marcas da coleção do produto: uma numa revenda ou na casa, mais de uma numa collab. O nome dela é do negócio. Vazia: o fornecedor e o tirar do ar por marca ficam como antes, e a resposta recomenda o campo uma vez.
@@ -45,13 +44,19 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-O registro de produtos do projeto manda: nome, descrição, preço, custo, tamanhos e SKU saem dele, e o canal é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU. Produto sem custo no registro entra com o custo vazio, e a resposta diz que falta.
+O registro de produtos do projeto manda: nome, descrição, preço, custo, tamanhos e SKU saem dele, e o canal é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU: o que falta no registro segue os três parágrafos abaixo. O custo que a pessoa não deu na hora entra vazio, e a resposta diz que falta.
 
 Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
 
 Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome no título, na descrição e nos campos de SEO do registro e do canal. Achado, avise antes de enviar, mostre o trecho e proponha o texto com o nome atual, no registro e em cada canal. O canal que ainda mostra o nome antigo também entra no aviso, com o endereço antigo redirecionado onde o canal deixa.
 
 Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
+
+O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição ou o tecido, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
+
+Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
+
+Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso, as medidas da embalagem e a imagem da tabela de medidas que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 
 ### Passo 2
 
@@ -91,7 +96,7 @@ Leia `unexpected` depois de cada `update`: um campo nele diz que o canal gravou 
 
 Depois de gravar, rode `verify` com os campos do registro e confira a foto pelo endereço que a leitura devolve. Diga o que foi gravado, o que voltou diferente e por quê, e mande o link do produto no painel do canal.
 
-Diga ao fim o que o registro não tem e o canal aceita, como o GTIN, o alerta de estoque mínimo e a categoria. Não crie propriedade no registro para isso: informe a limitação e recomende o campo.
+Diga ao fim o que o canal aceita e o registro não tem, como o GTIN, o alerta de estoque mínimo e a categoria. Siga o Passo 1: pergunte o valor, recomende a propriedade e peça o OK, sem criá-la.
 
 O estoque segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir até a próxima sincronização. Venda cobrada no canal segue `lancar-venda`.
 
@@ -109,7 +114,7 @@ Diga ao fim o que saiu do ar em cada canal, o que ficou e por quê.
 
 ### Passo 8
 
-O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pago:
+O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Mercado Pago:
 
 - Cadastre sempre com variações, mesmo com uma variante só. O produto único não vira produto com variações, e refazer pede excluí-lo, com o sim da pessoa.
 - Só entra a variante com unidade em estoque, ou a que a pessoa pedir.
@@ -120,19 +125,7 @@ O que pede julgamento só num canal fica aqui, um bloco por canal. O Mercado Pag
 - Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
 - O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
-A BlackZAP:
-
-- Vende por campanha, e a mesma loja serve a todas. Leia o código da campanha na `Propriedade da campanha ativa do canal`, na página do canal, e passe-o ao adaptador. Produto de campanha passada volta desligado na nova: é existente, e entra pelo `activate`, nunca pelo `create`.
-- Cada produto aceita uma só subcategoria, que decide onde a oferta aparece no bot. Escolha com a pessoa, entre as da categoria, e mostre a troca antes de gravar.
-- O `price` é o preço cheio e o `offerPrice` é o da oferta, com o `discountPercent` entre os dois. A oferta é da campanha: pergunte o valor quando o registro não o tiver.
-- O nome tem até 120 caracteres, e o portal não tem SKU nem estoque.
-- O `deactivate` desliga a oferta só na campanha configurada. Encerrar em todas as campanhas pede um `deactivate` por campanha.
-- A pessoa entra no portal. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
-
-A Shopify:
-
-- O `deactivate` arquiva o produto inteiro, com todas as variantes. Ele sai da loja e de todo canal ligado a ela, como o TikTok Shop, e fica no painel, para religar.
-- O fornecedor (`vendor`) é o campo que a Shopify mostra como marca, na loja e nos catálogos dos canais ligados. Ele recebe `productPort.brandName` das marcas do produto: só a parceira numa revenda, a casa e a parceira numa collab, como "Casa x Parceira", e só a casa nos outros casos. Quem fabricou a peça não entra nele. Ao criar, mande o `vendor`; ao atualizar, compare com `verify` e, diferente, mostre os dois e grave com `changeVendor` depois do sim.
+A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela.
 
 ### Passo 9
 
@@ -196,6 +189,14 @@ Se você gravar um SKU que começa em hífen, tem acento ou repete o de outro pr
 1. Passe o SKU por `isValidSku` antes de gravar.
 2. Inválido: grave sem SKU e diga o que falta no registro.
 
+### Campo do canal vazio no registro
+
+Se você publicar sem o peso ou sem as medidas que o canal exige, ou inventar o valor, o canal recusa o produto ou fica com um dado falso, e o registro continua incompleto para o próximo canal.
+
+1. Leia todas as propriedades do produto e das variantes antes de preencher o canal.
+2. Pergunte o que falta e grave a resposta no registro, ou num comentário datado se faltar a propriedade.
+3. Recomende a propriedade e peça o OK, sem criá-la.
+
 ### Produto excluído para sair do ar
 
 Se você excluir o produto do canal para tirá-lo do ar, perde a foto, a descrição e o histórico, e religar vira um cadastro novo.
@@ -231,6 +232,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Casos-limite
 
+- O formulário do canal exige peso, medidas da embalagem e a imagem da tabela de medidas, e o registro não tem: pergunte os valores, comente-os datados na página do produto e peça o OK para a propriedade de cada um.
 - Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
 - Produto sem coleção, ou coleção sem marca: trate como da marca da casa e diga que a coleção não tem marca.
 
