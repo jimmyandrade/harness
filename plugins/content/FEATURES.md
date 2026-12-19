@@ -8,6 +8,24 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 
 ## Features
 
+### comentar-em-post
+- **Stability**: experimental
+- **Description**: Comment on another account's post on behalf of the brand, such as a fair, a partner or a media outlet
+- **Properties**:
+  - Lives at `plugins/content/skills/comentar-em-post/SKILL.md`
+  - Does not write the caption of the brand's own post, reply, like, or comment on a code review
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### criar-carrossel-do-instagram
+- **Stability**: experimental
+- **Description**: Create, review or register an Instagram carousel or single-image post, with its slides, caption, credits and collabs
+- **Properties**:
+  - Lives at `plugins/content/skills/criar-carrossel-do-instagram/SKILL.md`
+  - Does not cover a Reel or a Story, register only the idea, plan the calendar, or publish the post
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### criar-enquete
 - **Stability**: experimental
 - **Description**: Suggest a poll or question to learn about the audience of a business, with its learning goal, options, and the decision it supports
@@ -99,6 +117,15 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, writing the caption, registering the post, and generating the video with AI
 
+### diagnosticar-visibilidade-em-ia
+- **Stability**: experimental
+- **Description**: Diagnose what the brand lacks to show up, be cited and be recommended in search and in AI answers in a season, such as Black Friday or Christmas
+- **Properties**:
+  - Lives at `plugins/content/skills/diagnosticar-visibilidade-em-ia/SKILL.md`
+  - Does not measure the numbers, change the store, decide paid media, or set the goal
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### escrever-copywriting
 - **Stability**: experimental
 - **Description**: Write text that attracts, converts, or sells from real hooks of the brand, as options the person chooses from
@@ -114,6 +141,24 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing the brand voice, formatting the caption, publishing, and deciding for the person
+
+### escrever-legenda-do-post
+- **Stability**: experimental
+- **Description**: Write and review the caption of a post on any network, with the character limit, hashtags, main call to action, event data and credits
+- **Properties**:
+  - Lives at `plugins/content/skills/escrever-legenda-do-post/SKILL.md`
+  - Does not choose the words of the brand voice, write the script, or publish the post
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### medir-visibilidade-em-ia
+- **Stability**: experimental
+- **Description**: Measure sessions, orders and revenue from AI and the brand's visibility in AI answers, month by month and against the same season of the year before
+- **Properties**:
+  - Lives at `plugins/content/skills/medir-visibilidade-em-ia/SKILL.md`
+  - Does not decide what to change on the site, measure only traditional search, or set the goal
+- **Test Criteria**:
+  - [x] The skill is present at that path
 
 ### planejar-calendario-de-conteudo
 - **Stability**: experimental
@@ -132,4 +177,3 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
-
