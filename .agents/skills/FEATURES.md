@@ -983,6 +983,21 @@ How these skills relate is in `README.md`, in this folder.
   - [x] A new print without a photo is charged and left pending, and one before the cutoff date is not
   - [x] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
 
+### definir-expografia
+- **Stability**: experimental
+- **Description**: Register, change, and replicate the display of a physical contact point as a version with a date and time window, a hypothesis, and the reason of each piece on its support
+- **Properties**:
+  - Lives at `.agents/skills/definir-expografia/SKILL.md`
+  - Reads the display list and the pieces list from the project data mapping, and recommends them without creating them when they are missing
+  - Creates a new display, derived from the current one, whenever the setup changes, and closes the current window at the start of the new one
+  - Links each piece to the unit on display, not to the variant, with support, level, side, order, sizes on display, and the reason the person gave
+  - Replicates at the same time by adding the contact point, and at another time by deriving a new display with the pieces copied
+  - Validates the plan with `scripts/expografia.js` before saving: windows to close, overlaps on the same contact point, and pieces without a unit or a reason
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers closing the open window, overlaps, replication to another contact point, and incomplete pieces
+  - [ ] Three cases validated with the person
+
 ### definir-filtro-de-email
 - **Stability**: experimental
 - **Description**: Create, edit, and check email filters without hiding mail the person wants to see

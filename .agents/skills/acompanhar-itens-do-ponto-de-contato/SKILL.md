@@ -3,12 +3,13 @@ name: acompanhar-itens-do-ponto-de-contato
 description: Acompanha o que a empresa leva a um ponto de contato, do preparo à volta. Cria as linhas de itens, confere na ida, na montagem, na desmontagem e na volta, e acusa o que ficou para trás. Usada ao organizar um ponto físico ou ao conferir os bens antes, durante e depois dele. NÃO serve para cadastrar o bem, registrar o estado dele nem organizar a viagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   aliases:
     - preparar-itens-do-ponto-de-contato
   related:
     - analisar-regulamento-da-oportunidade
     - definir-ativo-imobilizado
+    - definir-expografia
     - definir-tarefa
     - definir-viagem
     - evoluir-habilidade
@@ -40,7 +41,7 @@ Sem essa lista no mapeamento, diga a limitação e recomende a lista. Não a cri
 Para preparar, junte, nesta ordem, o que o ponto leva:
 
 1. As linhas que o ponto já tem.
-2. Os suportes que a expografia do ponto cita, como uma arara.
+2. Os suportes que a expografia vigente do ponto cita, como uma arara, lidos de `definir-expografia`.
 3. O que o regulamento pede levar, como extensão, filtro de linha, adaptador e meio de pagamento próprio, lido da análise de `analisar-regulamento-da-oportunidade`.
 4. O material que a organização pediu para validar.
 5. As linhas dos pontos anteriores do mesmo grupo de oportunidades e as lições nas notas do grupo, como proposta, dizendo que vêm de lá.
