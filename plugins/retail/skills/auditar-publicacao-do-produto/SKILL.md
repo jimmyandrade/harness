@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -41,6 +41,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Ache a página do produto no registro de produtos. Use o nome que a pessoa deu, as variações de nome e o nome antigo, porque um canal pode mostrar um nome que o registro já trocou. Siga `definir-grafia` na dúvida de escrita.
+Na busca de cada canal, use o nome simples, sem curinga nem filtro de campo: uma busca com curinga pode não achar o produto que existe.
 Sem identificação segura, pergunte qual produto é antes de conferir qualquer canal.
 
 ### Passo 2
@@ -55,7 +56,8 @@ Antes de conferir, liste os canais e o meio de leitura que a sessão tem para ca
 ### Passo 4
 
 Em cada canal com meio, confira se o produto existe, se está ativo e visível, com qual nome, qual preço de venda e quais variantes. Compare com o produto de origem e com o link do registro.
-Confira também as fotos: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
+Confira também as fotos em todo canal com meio de leitura, sem exceção: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
+Abra o detalhe de cada variante: a miniatura vazia, um ícone de câmera ou as iniciais do nome no lugar da imagem contam como zero fotos. A variante sem foto que tem foto aprovada na fonte é divergência: diga qual foto aprovada falta no canal.
 Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
@@ -78,6 +80,14 @@ Se você contar as fotos do canal sem procurar cada uma na fonte, uma foto que n
 
 1. Procure o par de cada foto do canal em `Fonte da verdade das fotos`.
 2. Diga a que não tem par e proponha trazê-la para revisão.
+
+### Fotos puladas no canal conferido
+
+Se você conferir o nome, o preço e o estoque de um canal e entregar a tabela dizendo que não conferiu as fotos dele, a foto aprovada que falta no canal passa despercebida.
+
+1. Em todo canal com meio de leitura, abra o detalhe de cada variante e conte as fotos.
+2. Compare cada uma com `Fonte da verdade das fotos`, inclusive a foto aprovada que o canal não tem.
+3. Não entregue a linha do canal sem a situação das fotos.
 
 ### Não consegui conferir
 
