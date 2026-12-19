@@ -152,6 +152,9 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Reads the photo limit of the channel in the sales channels database before every upload
   - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
+  - Leaves what only the BlackZAP judges, such as the campaign and the offer price, to publicar-produto-fisico-na-blackzap
+  - Reads every property of the product and its variants and carries every useful fact to the channel, even when the channel does not require it
+  - Asks for a field the channel needs that the registry lacks and records the answer in the registry, or in a dated comment on the product page when the registry has no property, recommending the property without creating it
   - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
   - Finds every product of a brand through the brands of its collection, one brand or more in a collab, to take that brand off every channel
   - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
@@ -163,6 +166,18 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - [x] Every adapter's `deactivate` reports `ok` only when the item read again is off
   - [x] `productPort.brandName` names the partner of a resale, the house and the partner of a collab, and nothing for a product with no brand
 
+### publicar-produto-fisico-na-blackzap
+- **Stability**: experimental
+- **Description**: Publish, update, and take off a physical product in the BlackZAP retailer portal, with the campaign, the single subcategory, and the offer price
+- **Properties**:
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-blackzap/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Follows publicar-produto-fisico for every rule all channels share, and reaches the portal through the BlackZAP adapter of that skill
+  - Reads the active campaign code from the sales channel page and turns a product of a past campaign back on with `activate`, never `create`
+  - Asks for the offer price when the registry has none
+  - Turns the offer off in the configured campaign only, one `deactivate` per campaign
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### publicar-produto-fisico-na-shopify
 - **Stability**: experimental
 - **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop
@@ -172,6 +187,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Follows publicar-produto-fisico for every rule all channels share, and reaches the store through the Shopify adapter of that skill
   - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
   - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
+  - Asks for the weight, package size, and size chart image the TikTok Shop form requires when the registry lacks them, instead of inventing them
   - Does not register the product, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path
