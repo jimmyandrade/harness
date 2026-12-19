@@ -1,0 +1,191 @@
+// @ts-check
+// Backs up every chat of the open WhatsApp Web tab to JSON files. Paste this file in the Chrome DevTools console
+// of the WhatsApp Web tab (not through the Claude in Chrome extension): the result never passes through the model,
+// so it costs no tokens.
+//   await waBackup.run()                       // loads the earlier history of each chat and downloads one JSON per chat
+//                                              // plus `indice.json` (chats, messages, and the ones that came incomplete)
+//   await waBackup.run({ maxRounds: 400 })     // how many times to ask the page for earlier messages, per chat
+//   await waBackup.run({ limit: 5, maxRounds: 2 }) // a quick test: only the 5 newest chats, a little history each
+// Chrome may ask to allow multiple downloads: allow it, or the files after the first are dropped.
+// It reads the page's own models, like `waData` in whatsapp_web.js (window.require("WAWebCollections") and
+// "WAWebChatLoadMessages"): not an official path, it breaks when the page updates. It only reads: it sends, reacts,
+// deletes and marks nothing. The history that the phone never synced to the web is not in the page, so it is not here.
+// Media files are not downloaded: each message only records its kind (audio, image, video, doc).
+// `run` returns `ok`, `chats`, `messages`, `incomplete` ({name, reason}) and `failed` ({name, reason}); on failure,
+// `ok: false` and a `reason`, like `no-modules`.
+
+(() => {
+  const STEP_WAIT_MS = 250;
+  const DEFAULT_ROUNDS = 200;
+  const KNOWN = ["chat", "ptt", "audio", "image", "video", "document", "sticker"];
+
+  /** @param {number} ms */
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  /** @param {number} seconds */
+  function stamp(seconds) {
+    const d = new Date(seconds * 1000);
+    const pad = (/** @type {number} */ n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  /** @param {string} name */
+  function req(name) {
+    try {
+      const r = /** @type {any} */ (window).require;
+      return typeof r === "function" ? r(name) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** @param {any} chat */
+  const loaded = (chat) => (chat.msgs && typeof chat.msgs.getModelsArray === "function" ? chat.msgs.getModelsArray() : []);
+
+  /** @param {any} chat */
+  const titleOf = (chat) => String(chat.formattedTitle || chat.name || "");
+
+  /** @param {any} m */
+  function media(m) {
+    const type = String(m.type || "");
+    if (type === "ptt" || type === "audio") return ["audio"];
+    if (type === "image" || type === "video") return [type];
+    if (type === "document") return ["doc"];
+    return [];
+  }
+
+  /** A file name that is safe on any system, with no path separators. @param {string} name */
+  const safe = (name) => (name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "sem nome");
+
+  /** @param {any} chat @param {string} title */
+  function shape(chat, title) {
+    return loaded(chat)
+      .slice()
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => a.t - b.t)
+      .map((/** @type {any} */ m) => {
+        const out = Boolean(m.id && m.id.fromMe);
+        return {
+          ts: m.t,
+          at: stamp(m.t),
+          author: out ? "Você" : String((m.senderObj && m.senderObj.formattedName) || title),
+          out,
+          type: String(m.type || ""),
+          system: !KNOWN.includes(String(m.type)),
+          text: String((m.type === "chat" ? m.body : m.caption) || ""),
+          media: media(m),
+        };
+      });
+  }
+
+  // The page's loader changed its arguments between builds. The current one takes one object with the chat in
+  // `chat` (checked on the real page on 2026-12-19: given the chat, its message collection or its load state
+  // directly, it throws "reading 'pendingInitialLoading'"); older ones took the chat, with or without its messages.
+  // The first form that does not throw is kept for the next calls.
+  /** @type {((loader: any, chat: any) => any)[]} */
+  const CALLS = [
+    (loader, chat) => loader.loadEarlierMsgs({ chat, msgs: chat.msgs }),
+    (loader, chat) => loader.loadEarlierMsgs(chat, chat.msgs),
+    (loader, chat) => loader.loadEarlierMsgs(chat),
+  ];
+  let working = 0;
+
+  /** @param {any} loader @param {any} chat */
+  async function loadOnce(loader, chat) {
+    /** @type {any} */
+    let last;
+    for (let i = 0; i < CALLS.length; i += 1) {
+      const form = (working + i) % CALLS.length;
+      try {
+        await CALLS[form](loader, chat);
+        working = form;
+        return;
+      } catch (error) {
+        last = error;
+      }
+    }
+    throw last;
+  }
+
+  /**
+   * Asks the page for earlier messages until it says there are none, or it stops growing, or the rounds end.
+   * @param {any} chat @param {any} loader @param {number} maxRounds
+   * @returns {Promise<{complete: boolean, reason?: string}>}
+   */
+  async function loadHistory(chat, loader, maxRounds) {
+    const noEarlier = () => Boolean((chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs) || chat.noEarlierMsgs);
+    if (noEarlier()) return { complete: true };
+    if (!loader || typeof loader.loadEarlierMsgs !== "function") return { complete: false, reason: "no-loader" };
+    let still = 0;
+    for (let round = 0; round < maxRounds; round += 1) {
+      const before = loaded(chat).length;
+      try {
+        await loadOnce(loader, chat);
+      } catch (error) {
+        return { complete: false, reason: `loader-error: ${String(error && /** @type {any} */ (error).message ? /** @type {any} */ (error).message : error)}` };
+      }
+      await sleep(STEP_WAIT_MS);
+      if (noEarlier()) return { complete: true };
+      still = loaded(chat).length === before ? still + 1 : 0;
+      if (still >= 3) return { complete: false, reason: "history-stopped" };
+    }
+    return { complete: false, reason: "rounds-ended" };
+  }
+
+  /**
+   * Downloads a text file from the page.
+   * @param {string} name @param {string} text
+   */
+  async function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    await sleep(300);
+    URL.revokeObjectURL(url);
+  }
+
+  /**
+   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number}} [options]
+   */
+  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity } = {}) {
+    const c = req("WAWebCollections");
+    if (!c || !c.Chat) return { ok: false, reason: "no-modules" };
+    const loader = req("WAWebChatLoadMessages");
+    const chats = c.Chat.getModelsArray().slice().sort((/** @type {any} */ a, /** @type {any} */ b) => (b.t || 0) - (a.t || 0))
+      .slice(0, limit);
+    /** @type {Set<string>} */
+    const used = new Set(["indice"]);
+    /** @type {{name: string, file: string, messages: number, complete: boolean}[]} */
+    const rows = [];
+    /** @type {{name: string, reason: string}[]} */
+    const incomplete = [];
+    /** @type {{name: string, reason: string}[]} */
+    const failed = [];
+    let messages = 0;
+    for (const chat of chats) {
+      const name = titleOf(chat);
+      try {
+        const history = await loadHistory(chat, loader, maxRounds);
+        const list = shape(chat, name);
+        let base = safe(name);
+        for (let n = 2; used.has(base); n += 1) base = `${safe(name)} (${n})`;
+        used.add(base);
+        const file = `${base}.json`;
+        await save(file, JSON.stringify({ chat: name, id: String((chat.id && chat.id._serialized) || ""), complete: history.complete, messages: list }, null, 1));
+        rows.push({ name, file, messages: list.length, complete: history.complete });
+        messages += list.length;
+        if (!history.complete) incomplete.push({ name, reason: history.reason || "unknown" });
+      } catch (error) {
+        failed.push({ name, reason: String(error && /** @type {any} */ (error).message ? /** @type {any} */ (error).message : error) });
+      }
+    }
+    const when = stamp(Date.now() / 1000);
+    await save("indice.json", JSON.stringify({ at: when, chats: rows.length, messages, rows, incomplete, failed }, null, 1));
+    return { ok: true, chats: rows.length, messages, incomplete, failed };
+  }
+
+  /** @type {any} */ (window).waBackup = { run };
+})();
