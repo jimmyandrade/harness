@@ -193,6 +193,7 @@ flowchart LR
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
+    registrar_funil_da_expografia["registrar-funil-da-expografia"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
@@ -1171,6 +1172,7 @@ flowchart LR
   registrar_ciclo_do_ativo --> mesclar_registro
   registrar_evidencia_visual --> anexar_arquivo
   registrar_evidencia_visual --> criar_pull_request
+  registrar_funil_da_expografia --> definir_expografia
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais

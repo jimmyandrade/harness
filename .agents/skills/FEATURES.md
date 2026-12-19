@@ -2280,6 +2280,21 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses registering the asset, choosing stock, recording the payment, and creating the company
 
+### registrar-funil-da-expografia
+- **Stability**: experimental
+- **Description**: Record, during a physical contact point, the path of each person in front of the pieces, from passing by to buying or leaving, per unit and on the current display
+- **Properties**:
+  - Lives at `.agents/skills/registrar-funil-da-expografia/SKILL.md`
+  - Finds the current display through definir-expografia and registers it first when there is none
+  - Turns short sentences told during the event into timed events: passing, stopped, touched, in hand, mirror, trying on, back on the rack, bought, and left
+  - Keeps one state per unit, so the same person can have one piece in the fitting room and another in hand
+  - Records a product presentation as an event that changes no state, with who presented it
+  - Validates each visit with `scripts/funil.js` before saving, and closes the visits of the window with the sales found by procurar-venda
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers every allowed transition, refused transitions, leaving with a piece in hand, presentations, outcome, and time
+  - [ ] Three cases validated with the person
+
 ### registrar-resultados-da-validacao-na-tarefa
 - **Stability**: experimental
 - **Description**: Record on the task, in a single comment, the results of the validation at each stage of the work (local, pull request preview, pre-production, production), with the address of the environment, and edit that comment as the work moves on
