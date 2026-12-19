@@ -5,6 +5,8 @@ metadata:
   author: jimmyandrade
   version: "0.1.0"
   related:
+    - definir-vocabulario
+    - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - escrever-copywriting
     - diagnosticar-visibilidade-em-ia
@@ -85,7 +87,7 @@ Se você escrever só com o vocabulário, o texto passa no glossário e não soa
 
 ### Acessório abrindo o texto
 
-Se o texto começa pelo cinto de um colete, quem lê entende que o produto é o cinto.
+Se você começar o texto pelo cinto de um colete, quem lê entende que o produto é o cinto.
 
 1. Abra pelo produto vendido.
 2. Deixe o acessório incluso para o meio e os jeitos de usar para o fim.

@@ -8,6 +8,7 @@ metadata:
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
+    - escrever-texto-de-produto
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico-na-blackzap

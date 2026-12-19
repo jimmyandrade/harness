@@ -17,6 +17,7 @@ flowchart LR
     definir_cliente_da_loja["definir-cliente-da-loja"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
+    escrever_texto_de_produto["escrever-texto-de-produto"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
     procurar_venda["procurar-venda"]
@@ -29,6 +30,7 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
+    definir_composicao_textil["definir-composicao-textil"]
     definir_grafia["definir-grafia"]
     definir_janela_de_contato["definir-janela-de-contato"]
     definir_perfil_social["definir-perfil-social"]
@@ -36,7 +38,9 @@ flowchart LR
     definir_tarefa["definir-tarefa"]
     definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
+    diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escrever_copywriting["escrever-copywriting"]
     escrever_data["escrever-data"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -88,6 +92,14 @@ flowchart LR
   definir_politica --> delegar_aviso_de_plataforma
   definir_politica --> escrever_data
   definir_politica --> formalizar_decisao
+  escrever_texto_de_produto --> definir_composicao_textil
+  escrever_texto_de_produto --> definir_vocabulario
+  escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
+  escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> procurar_antes_de_perguntar
+  escrever_texto_de_produto --> publicar_produto_fisico
+  escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
+  escrever_texto_de_produto --> redigir_com_tom_de_voz
   gerenciar_estoque --> definir_ativo_imobilizado
   gerenciar_estoque --> definir_lancamento_financeiro
   gerenciar_estoque --> identificar_duplicata
@@ -112,6 +124,7 @@ flowchart LR
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
   publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
   publicar_produto_fisico --> procurar_antes_de_perguntar

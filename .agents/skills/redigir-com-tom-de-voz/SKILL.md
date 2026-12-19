@@ -3,10 +3,11 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.35.2"
+  version: "0.34.3"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
+    - escrever-texto-de-produto
     - enviar-mensagem-no-whatsapp
     - perfilar-tom-de-voz
     - definir-vocabulario
@@ -102,8 +103,6 @@ Prazo de quem escreve nunca vira ordem, como "me responda assim que puder": peç
 Assunto, prévia, cabeçalho ou chamada inicial de e-mail, quando a pessoa provavelmente vê o texto como banner no celular, fica curto, pessoal, específico e chamativo. Verbo no imperativo pode faltar. O texto gera gatilho de ação ou de curiosidade. Essa curiosidade não diz que a chance já passou. Clickbait vazio fica de fora.
 
 ### Passo 4
-
-O título, a descrição e o SEO de um produto seguem `escrever-texto-de-produto`, que pede a esta habilidade a conferência do vocabulário.
 
 Cliente, peça, oportunidade e histórico comercial vêm da fonte que a pessoa indicar. Sem essa consulta, pare. Não assuma o dado na copy.
 
