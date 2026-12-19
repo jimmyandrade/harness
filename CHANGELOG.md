@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.162.0](https://github.com/jimmyandrade/harness/compare/v1.161.0...v1.162.0) (2026-12-19)
+
+
+### Features
+
+* **oportunidades:** record and check the participation-by-day rule of each edition ([#2110](https://github.com/jimmyandrade/harness/issues/2110)) ([b675b44](https://github.com/jimmyandrade/harness/commit/b675b44fde31ef0158ef1f8f7548a2764f72127d))
+* **publicar-produto-fisico:** fill every channel from the full product registry ([#2115](https://github.com/jimmyandrade/harness/issues/2115)) ([9797d2a](https://github.com/jimmyandrade/harness/commit/9797d2a0b293bc54ff4b44257fd2173f8fc5953d))
+
+
+### Bug Fixes
+
+* **manter-contato-no-whatsapp:** keep the contact list when another session waives it ([#2112](https://github.com/jimmyandrade/harness/issues/2112)) ([f249e90](https://github.com/jimmyandrade/harness/commit/f249e90bd4ccecb84c17b441305c4dab61b91dfc))
+* **publicar-produto-fisico-na-blackzap:** list the skill in the retail FEATURES.md ([#2116](https://github.com/jimmyandrade/harness/issues/2116)) ([440778b](https://github.com/jimmyandrade/harness/commit/440778b5924019afcabd5396ba319a2fef860197))
+
 ## [1.161.0](https://github.com/jimmyandrade/harness/compare/v1.160.0...v1.161.0) (2026-12-18)
 
 
