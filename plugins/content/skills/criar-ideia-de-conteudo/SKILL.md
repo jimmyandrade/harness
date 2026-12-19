@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Criar ideia de conteúdo
@@ -22,7 +22,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A lista de ideias de conteúdo, o nome de cada propriedade e as opções de status vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: a ideia, que é o título, a descrição, a URL do conteúdo original, a data da captura, a data prevista e o status, com as opções em rascunho, em produção e transformado em conteúdo. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. O post com roteiro, legenda e data de publicação fica na lista de posts. Esta habilidade não cria essa página. Não escreva a legenda. Não agende. Não crie tarefa. Não cadastre o perfil.
+A lista de ideias de conteúdo, o nome de cada propriedade e as opções de status vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: a ideia, que é o título, a descrição, a URL do conteúdo original, a data da captura, a data prevista e o status, com as opções em rascunho, em produção e transformado em conteúdo. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace.
+
+O post com roteiro, legenda e data de publicação fica na lista de posts. Esta habilidade não cria essa página. Não escreva a legenda. Não agende. Não crie tarefa. Não cadastre o perfil.
 
 ### Passo 2
 

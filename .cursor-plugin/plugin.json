@@ -12,6 +12,7 @@
     "./.agents/skills/",
     "./plugins/finance/skills/",
     "./plugins/retail/skills/",
-    "./plugins/travel/skills/"
+    "./plugins/travel/skills/",
+    "./plugins/content/skills/"
   ]
 }

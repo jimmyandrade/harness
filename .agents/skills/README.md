@@ -36,7 +36,6 @@ flowchart LR
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
-    comentar_em_post["comentar-em-post"]
     comparar_interface_com_o_design["comparar-interface-com-o-design"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
@@ -49,12 +48,9 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     convidar_para_evento["convidar-para-evento"]
     corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
-    criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
-    criar_enquete["criar-enquete"]
     criar_habilidade["criar-habilidade"]
-    criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     criar_oportunidade["criar-oportunidade"]
     criar_ponto_de_contato["criar-ponto-de-contato"]
     criar_pull_request["criar-pull-request"]
@@ -65,7 +61,6 @@ flowchart LR
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_artista["definir-artista"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
-    definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
     definir_cartao["definir-cartao"]
     definir_codigo_fiscal["definir-codigo-fiscal"]
     definir_composicao_textil["definir-composicao-textil"]
@@ -101,12 +96,10 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     definir_post_mortem["definir-post-mortem"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_referencia_cultural["definir-referencia-cultural"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
     definir_requisito_de_compra["definir-requisito-de-compra"]
     definir_reserva["definir-reserva"]
-    definir_roteiro_de_video["definir-roteiro-de-video"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
     definir_tecido["definir-tecido"]
@@ -115,7 +108,6 @@ flowchart LR
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
     diagnosticar_funil["diagnosticar-funil"]
-    diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     dividir_mensagem["dividir-mensagem"]
     emitir_documento_oficial["emitir-documento-oficial"]
     enviar_email["enviar-email"]
@@ -123,10 +115,8 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
-    escrever_copywriting["escrever-copywriting"]
     escrever_data["escrever-data"]
     escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
-    escrever_legenda_do_post["escrever-legenda-do-post"]
     escrever_link["escrever-link"]
     escrever_teste["escrever-teste"]
     escrever_texto_da_revisao["escrever-texto-da-revisao"]
@@ -152,7 +142,6 @@ flowchart LR
     limpar_copias_de_trabalho["limpar-copias-de-trabalho"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     medir_habilidade["medir-habilidade"]
-    medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
@@ -162,7 +151,6 @@ flowchart LR
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     pesquisar_compra["pesquisar-compra"]
-    planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     preencher_propriedades_da_oportunidade["preencher-propriedades-da-oportunidade"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
     priorizar_itens["priorizar-itens"]
@@ -337,11 +325,6 @@ flowchart LR
   classificar_estado_do_termo --> gravar_termos_no_vocabulario
   classificar_estado_do_termo --> validar_plano_de_vocabulario
   classificar_melhoria_tecnica --> priorizar_itens
-  comentar_em_post --> contornar_falha_de_ferramenta
-  comentar_em_post --> definir_negociacao
-  comentar_em_post --> escrever_legenda_do_post
-  comentar_em_post --> redigir_com_tom_de_voz
-  comentar_em_post --> usar_gerenciador_de_senhas
   comparar_interface_com_o_design --> escrever_codigo
   comparar_interface_com_o_design --> publicar_revisao_de_codigo
   comparar_interface_com_o_design --> validar_acessibilidade_da_interface
@@ -394,9 +377,6 @@ flowchart LR
   convidar_para_evento --> redigir_com_tom_de_voz
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
-  criar_carrossel_do_instagram --> criar_ideia_de_conteudo
-  criar_carrossel_do_instagram --> escrever_legenda_do_post
-  criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
   criar_commit -.-> atualizar_branch_do_pull_request
   criar_commit -.-> criar_pull_request
   criar_commit -.-> fatiar_pull_request
@@ -407,13 +387,6 @@ flowchart LR
   criar_copia_de_trabalho --> criar_pull_request
   criar_copia_de_trabalho --> levantar_ambiente_do_repositorio
   criar_copia_de_trabalho --> limpar_copias_de_trabalho
-  criar_enquete --> criar_ideia_de_conteudo
-  criar_enquete --> definir_campanha_de_conteudo
-  criar_enquete --> definir_grafia
-  criar_enquete --> definir_localidade_geografica
-  criar_enquete --> enviar_mensagem_no_whatsapp
-  criar_enquete --> redigir_com_tom_de_voz
-  criar_enquete --> usar_whatsapp_web
   criar_habilidade --> criar_commit
   criar_habilidade --> criar_pull_request
   criar_habilidade --> definir_arquivos_da_habilidade
@@ -495,8 +468,6 @@ flowchart LR
   definir_ativo_imobilizado --> mesclar_registro
   definir_ativo_imobilizado --> reconhecer_imagem
   definir_ativo_imobilizado --> registrar_ciclo_do_ativo
-  definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
-  definir_campanha_de_conteudo --> planejar_calendario_de_conteudo
   definir_cartao --> definir_empresa
   definir_cartao --> definir_pessoa
   definir_cartao --> identificar_duplicata
@@ -657,10 +628,6 @@ flowchart LR
   definir_recurso_de_aprendizado --> definir_agenda
   definir_recurso_de_aprendizado --> escrever_data
   definir_recurso_de_aprendizado --> procurar_agenda
-  definir_reel_do_instagram --> criar_ideia_de_conteudo
-  definir_reel_do_instagram --> definir_roteiro_de_video
-  definir_reel_do_instagram --> escrever_legenda_do_post
-  definir_reel_do_instagram --> planejar_calendario_de_conteudo
   definir_referencia_cultural --> conferir_termo_de_outro_idioma
   definir_referencia_cultural --> definir_localidade_geografica
   definir_referencia_cultural --> escrever_link
@@ -716,7 +683,6 @@ flowchart LR
   definir_vocabulario --> procurar_variacao_de_termo
   definir_vocabulario --> redigir_com_tom_de_voz
   definir_vocabulario --> validar_plano_de_vocabulario
-  delegar_aviso_de_plataforma --> definir_campanha_de_conteudo
   delegar_aviso_de_plataforma --> definir_tarefa
   delegar_aviso_de_plataforma --> organizar_emails
   delegar_aviso_de_plataforma --> procurar_tarefa
@@ -728,9 +694,6 @@ flowchart LR
   diagnosticar_funil --> abordar_contato
   diagnosticar_funil --> definir_negociacao
   diagnosticar_funil --> definir_recurso_de_aprendizado
-  diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
-  diagnosticar_visibilidade_em_ia --> procurar_data_significativa
-  diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> enviar_mensagem_no_whatsapp
   enviar_email --> acompanhar_retornos_pendentes
@@ -780,14 +743,6 @@ flowchart LR
   escrever_codigo --> levantar_ambiente_do_repositorio
   escrever_codigo --> preparar_tarefa_do_pull_request
   escrever_codigo --> procurar_tarefa
-  escrever_copywriting --> criar_carrossel_do_instagram
-  escrever_copywriting --> criar_ideia_de_conteudo
-  escrever_copywriting --> definir_reel_do_instagram
-  escrever_copywriting --> escrever_legenda_do_post
-  escrever_copywriting --> redigir_com_tom_de_voz
-  escrever_legenda_do_post --> criar_carrossel_do_instagram
-  escrever_legenda_do_post --> definir_reel_do_instagram
-  escrever_legenda_do_post --> redigir_com_tom_de_voz
   escrever_link --> criar_pull_request
   escrever_link --> enviar_mensagem_no_slack
   escrever_link --> ler_conversa_no_whatsapp
@@ -858,7 +813,6 @@ flowchart LR
   inscrever_na_oportunidade --> definir_inscricao
   inscrever_na_oportunidade --> definir_pessoa
   inscrever_na_oportunidade --> definir_reserva
-  inscrever_na_oportunidade --> definir_roteiro_de_video
   inscrever_na_oportunidade --> definir_tarefa
   inscrever_na_oportunidade --> procurar_inscricao
   inscrever_na_oportunidade --> procurar_oportunidade
@@ -941,8 +895,6 @@ flowchart LR
   manter_contato_no_whatsapp --> triar_conversas
   manter_contato_no_whatsapp --> usar_whatsapp_web
   medir_habilidade --> testar_habilidade
-  medir_visibilidade_em_ia --> definir_medicao_de_metrica
-  medir_visibilidade_em_ia --> procurar_data_significativa
   mencionar_pessoa --> definir_pessoa
   mencionar_pessoa --> redigir_com_tom_de_voz
   mesclar_pull_request --> atender_revisao_de_pull_request
@@ -1007,9 +959,6 @@ flowchart LR
   pesquisar_compra --> ler_conversa_no_whatsapp
   pesquisar_compra --> pedir_cotacao_ao_fornecedor
   pesquisar_compra --> realizar_compra
-  planejar_calendario_de_conteudo --> criar_ideia_de_conteudo
-  planejar_calendario_de_conteudo --> definir_campanha_de_conteudo
-  planejar_calendario_de_conteudo --> definir_reel_do_instagram
   preencher_propriedades_da_oportunidade --> criar_oportunidade
   preencher_propriedades_da_oportunidade --> definir_empresa
   preencher_propriedades_da_oportunidade --> definir_grupo_de_oportunidades
@@ -1083,7 +1032,6 @@ flowchart LR
   projetar_layout_de_feira --> procurar_oportunidade
   projetar_layout_de_feira --> validar_layout_de_feira
   prospectar_oportunidades --> consultar_responsavel_pela_oportunidade
-  prospectar_oportunidades --> criar_ideia_de_conteudo
   prospectar_oportunidades --> criar_oportunidade
   prospectar_oportunidades --> definir_cronograma
   prospectar_oportunidades --> definir_empresa
@@ -1187,7 +1135,6 @@ flowchart LR
   revisar_inscricoes --> procurar_email
   revisar_inscricoes --> procurar_inscricao
   revisar_inscricoes --> procurar_oportunidade
-  revisar_oportunidade --> criar_ideia_de_conteudo
   revisar_oportunidade --> criar_oportunidade
   revisar_oportunidade --> definir_empresa
   revisar_oportunidade --> definir_grupo_de_oportunidades
