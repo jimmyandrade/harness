@@ -80,6 +80,44 @@ A skill lê o que as IAs leem na loja e entrega ações priorizadas para uma jan
 - Então ela os apresenta como hipótese de ativo de visibilidade
 - E diz que a medição é que valida
 
+## Regra: O nome do produto é conferido contra colisão de busca
+
+### Exemplo: Nome limpo
+
+- Dado que a janela vai promover um produto com um nome novo
+- Quando a skill busca o nome sozinho e junto do nome da marca, com o SafeSearch ligado e desligado
+- Então os resultados são do produto, da marca ou de um sentido inofensivo da palavra
+- E o veredito do nome é limpo, com as buscas feitas e o país e o idioma
+
+### Exemplo: Resultado oculto pelo SafeSearch
+
+- Dado que, com o SafeSearch ligado, a busca do nome junto da marca mostra resultados ocultos
+- Quando a skill confere com o SafeSearch desligado, lendo só o título, o endereço e o trecho da lista
+- Então o resultado que aparece é de conteúdo adulto
+- E o veredito do nome é colide, com a evidência
+- E a skill não abre nenhuma página adulta
+
+### Exemplo: Nome ambíguo
+
+- Dado que a busca do nome mostra personagem de ficção e outra marca, sem conteúdo adulto
+- Quando a skill dá o veredito
+- Então ele é ambíguo
+- E a ação proposta é desambiguar com o tipo do produto e a marca no título, ou mudar o nome
+
+### Exemplo: Quem decide o nome
+
+- Dado que o veredito de um nome é colide
+- Quando a skill entrega o plano
+- Então a ação é mudar o nome, e a decisão é da pessoa
+- E o parecer de marca vai para a `propriedade-industrial`, a origem da palavra para a `curadoria-de-referencias-culturais` e o novo nome para a `direcao-criativa`
+
+### Exemplo: Uma busca é uma amostra
+
+- Dado que a skill fez a busca uma vez, no país e no idioma da pessoa
+- Quando ela entrega o veredito
+- Então diz que o resultado varia por lugar e idioma
+- E que a conferência vale para o público que a pessoa informou
+
 ## Regra: A skill não decide mídia paga nem meta
 
 ### Exemplo: Pedido de verba
