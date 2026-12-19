@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
@@ -67,6 +67,8 @@ O título de SEO cabe em `Limite do título de SEO` e leva o nome do produto, o 
 Cada versão passa pelo vocabulário com `redigir-com-tom-de-voz`, inclusive o título, a meta descrição e o título da lista. Mostre o texto inteiro a cada pedido de aprovação, em citação, com o número de caracteres do título de SEO e da meta descrição.
 
 Uma correção da pessoa sobre uma palavra vira regra do vocabulário por `definir-vocabulario`, e uma correção sobre a estrutura do texto volta a esta habilidade por `evoluir-habilidade`.
+
+Quando o projeto tem o agente `copywriter`, a escrita dos Passos 1 a 5 vai para ele, que entrega de 2 a 3 ângulos, e esta sessão revisa o texto antes de mostrá-lo à pessoa.
 
 ### Passo 6
 

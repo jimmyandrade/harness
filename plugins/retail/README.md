@@ -38,9 +38,7 @@ flowchart LR
     definir_tarefa["definir-tarefa"]
     definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
-    diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escrever_copywriting["escrever-copywriting"]
     escrever_data["escrever-data"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -54,6 +52,10 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     rotular_item["rotular-item"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
+  end
+  subgraph content["content"]
+    diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
+    escrever_copywriting["escrever-copywriting"]
   end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
