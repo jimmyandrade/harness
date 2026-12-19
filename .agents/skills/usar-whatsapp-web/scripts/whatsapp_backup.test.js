@@ -54,10 +54,11 @@ function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}
     if (name === "WAWebChatLoadMessages" && loader) {
       return {
         loadEarlierMsgs: async (/** @type {any} */ first, /** @type {any} */ second) => {
-          // The real page function wants the message collection as the second argument: with only the chat it throws.
-          if (signature === "chat+msgs" && !second) throw new TypeError("Cannot read properties of undefined (reading 'pendingInitialLoading')");
+          // The current page function takes one object with the chat in `chat`: given the chat, its message
+          // collection or its load state directly, it throws (checked on the real page, 2026-12-19).
+          if (signature === "object" && !(first && first.chat)) throw new TypeError("Cannot read properties of undefined (reading 'pendingInitialLoading')");
           if (signature === "broken") throw new TypeError("always broken");
-          const c = first;
+          const c = signature === "object" ? first.chat : first;
           if (c._stuck) return;
           const batch = c._earlier.shift();
           if (!batch) { c.msgs.msgLoadState.noEarlierMsgs = true; return; }
@@ -192,7 +193,7 @@ describe("waBackup.run", () => {
     assert.equal(messages[1].text, "foto");
   });
 
-  it("passes the chat's message collection when the page loader needs it", async () => {
+  it("passes the chat inside an object when the page loader needs it", async () => {
     const calls = /** @type {string[]} */ ([]);
     const ana = chat({
       name: "Ana",
@@ -201,7 +202,7 @@ describe("waBackup.run", () => {
     }, calls);
     const saved = /** @type {string[]} */ ([]);
 
-    const result = plain(await load({ chats: [ana], calls, signature: "chat+msgs" }).run({ save: saver(saved) }));
+    const result = plain(await load({ chats: [ana], calls, signature: "object" }).run({ save: saver(saved) }));
 
     assert.deepEqual(result.incomplete, []);
     assert.deepEqual(JSON.parse(saved[1]).messages.map((/** @type {any} */ m) => m.text), ["antes", "oi"]);

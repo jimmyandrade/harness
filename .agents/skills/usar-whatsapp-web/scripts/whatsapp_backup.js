@@ -77,10 +77,16 @@
       });
   }
 
-  // The page's loader changed its arguments between builds: the current one wants the chat and its message
-  // collection, an older one only the chat. The first form that does not throw is kept for the next calls.
+  // The page's loader changed its arguments between builds. The current one takes one object with the chat in
+  // `chat` (checked on the real page on 2026-12-19: given the chat, its message collection or its load state
+  // directly, it throws "reading 'pendingInitialLoading'"); older ones took the chat, with or without its messages.
+  // The first form that does not throw is kept for the next calls.
   /** @type {((loader: any, chat: any) => any)[]} */
-  const CALLS = [(loader, chat) => loader.loadEarlierMsgs(chat, chat.msgs), (loader, chat) => loader.loadEarlierMsgs(chat)];
+  const CALLS = [
+    (loader, chat) => loader.loadEarlierMsgs({ chat, msgs: chat.msgs }),
+    (loader, chat) => loader.loadEarlierMsgs(chat, chat.msgs),
+    (loader, chat) => loader.loadEarlierMsgs(chat),
+  ];
   let working = 0;
 
   /** @param {any} loader @param {any} chat */
@@ -106,7 +112,7 @@
    * @returns {Promise<{complete: boolean, reason?: string}>}
    */
   async function loadHistory(chat, loader, maxRounds) {
-    const noEarlier = () => Boolean(chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs);
+    const noEarlier = () => Boolean((chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs) || chat.noEarlierMsgs);
     if (noEarlier()) return { complete: true };
     if (!loader || typeof loader.loadEarlierMsgs !== "function") return { complete: false, reason: "no-loader" };
     let still = 0;
