@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.35.1"
+  version: "0.35.2"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -103,13 +103,7 @@ Assunto, prévia, cabeçalho ou chamada inicial de e-mail, quando a pessoa prova
 
 ### Passo 4
 
-Descrição de produto abre pelo produto vendido, com o nome dele. Quando o produto vem com um acessório incluso, como um colete com cinto, o produto principal abre o texto, o acessório e a função, como o cinto ou a fenda, aparecem de leve no meio, e os jeitos de usar fecham o texto, numa lista curta. Um acessório vendido como produto próprio, como um cinto à venda sozinho, é o produto vendido e abre a descrição dele. A funcionalidade fica evidente: a poesia acompanha, não substitui.
-
-A ideia central da descrição, como a de chamar atenção, aparece uma vez. Repetida em outras imagens ao longo do texto, ela soa forçada.
-
-Leia as fontes de storytelling que as instruções do projeto ou a base de conhecimento trazem antes de escrever, e aplique o que elas pedem, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção.
-
-O texto não marca o gênero de quem lê, nem por adjetivo, como "despercebido", nem por objeto, como um item de beleza que só um gênero costuma usar.
+O título, a descrição e o SEO de um produto seguem `escrever-texto-de-produto`, que pede a esta habilidade a conferência do vocabulário.
 
 Cliente, peça, oportunidade e histórico comercial vêm da fonte que a pessoa indicar. Sem essa consulta, pare. Não assuma o dado na copy.
 

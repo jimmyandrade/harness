@@ -1,0 +1,124 @@
+---
+name: escrever-texto-de-produto
+description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - redigir-com-tom-de-voz
+    - escrever-copywriting
+    - diagnosticar-visibilidade-em-ia
+    - publicar-produto-fisico
+    - publicar-produto-fisico-na-shopify
+    - definir-composicao-textil
+    - evoluir-habilidade
+---
+
+# Escrever texto de produto
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Arquétipos da marca` lista os arquétipos da voz da marca com o peso de cada um no mix, como "Jester 60%". Vazio: use `procurar-antes-de-perguntar`, dizendo que a lista guarda os arquétipos e o peso de cada um.
+"Arquétipos da marca": []
+# `Fontes de storytelling` lista as páginas da base de conhecimento com o método de contar histórias e de vender que a marca segue. Vazio: procure na base de conhecimento por storytelling e venda antes de escrever.
+"Fontes de storytelling": []
+# `Propriedade da formatação da descrição` diz, na página do canal em `Banco dos canais de venda`, se a descrição aceita texto rico ou só texto simples. O nome dela é do negócio. Vazia: abra o campo de descrição no canal, diga o que viu e proponha gravar o valor, sem criar a propriedade.
+"Propriedade da formatação da descrição": ""
+"Banco dos canais de venda": ""
+"Limite do título de SEO": 60
+"Limite da meta descrição": 160
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Leia o produto inteiro no registro antes de escrever: a página, as variantes, a coleção e o conceito dela, a composição, as fotos aprovadas com as observações de fidelidade e os comentários datados. O texto só afirma o que essas fontes dizem. Detalhe que a fonte da coleção promete e a foto do produto não mostra fica de fora, e a resposta diz qual ficou e por quê. O nome do produto vem do registro, com a grafia dele.
+
+Fato que o texto precisa e o registro não tem, como a composição do tecido, segue `procurar-antes-de-perguntar` e depois é perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
+
+### Passo 2
+
+Leia os `Arquétipos da marca` e escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
+
+Leia as `Fontes de storytelling` antes de escrever e aplique o método delas, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção. O copywriting segue `escrever-copywriting`: o texto responde à dúvida que segura a compra, como o jeito de usar, com o que combina e o que vem junto.
+
+### Passo 3
+
+A descrição abre pelo produto vendido, com o nome dele. Quando o produto vem com um acessório incluso, como um colete com cinto, o produto principal abre o texto, o acessório e a função aparecem de leve no meio, e os jeitos de usar fecham o texto, numa lista curta. Um acessório vendido como produto próprio é o produto vendido e abre a descrição dele.
+
+A funcionalidade fica evidente: a poesia acompanha e não substitui. A ideia central, como a de chamar atenção, aparece uma vez. Repetida em outras imagens ao longo do texto, ela soa forçada.
+
+O texto não marca o gênero de quem lê, nem por adjetivo nem por objeto que só um gênero costuma usar. A descrição nunca diz os tamanhos à venda nem se um tamanho acabou.
+
+### Passo 4
+
+O título de SEO e a meta descrição ficam no produto, como o nome e a descrição. A publicação não guarda texto próprio.
+
+O título de SEO cabe em `Limite do título de SEO` e leva o nome do produto, o que ele é e a marca. A meta descrição cabe em `Limite da meta descrição` e diz o que o produto é, o material, o diferencial e a coleção. Para as respostas de IA, a descrição traz frases de fato que se citam sozinhas, como o que o produto é, do que é feito e como se usa. O diagnóstico de visibilidade segue `diagnosticar-visibilidade-em-ia`.
+
+### Passo 5
+
+Cada versão passa pelo vocabulário com `redigir-com-tom-de-voz`, inclusive o título, a meta descrição e o título da lista. Mostre o texto inteiro a cada pedido de aprovação, em citação, com o número de caracteres do título de SEO e da meta descrição.
+
+Uma correção da pessoa sobre uma palavra vira regra do vocabulário por `definir-vocabulario`, e uma correção sobre a estrutura do texto volta a esta habilidade por `evoluir-habilidade`.
+
+### Passo 6
+
+Com o sim, grave o texto no produto, no registro. Cada canal recebe a descrição adaptada na publicação: leia a `Propriedade da formatação da descrição` na página do canal. Com texto rico, o nome de cada produto e de cada coleção vai em negrito e a palavra estrangeira em itálico. Com texto simples, a descrição vai sem marcação, e a lista vai com hífens. Num canal com limite menor, mostre o corte antes de gravar. A publicação segue a habilidade do canal.
+
+### Passo 7
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Arquétipos ignorados
+
+Se você escrever só com o vocabulário, o texto passa no glossário e não soa como a marca.
+
+1. Leia o mix e a descrição de cada arquétipo.
+2. Diga onde cada um aparece no texto.
+
+### Acessório abrindo o texto
+
+Se o texto começa pelo cinto de um colete, quem lê entende que o produto é o cinto.
+
+1. Abra pelo produto vendido.
+2. Deixe o acessório incluso para o meio e os jeitos de usar para o fim.
+
+### Fato da coleção tomado como fato do produto
+
+Se você escrever o que o conceito da coleção promete sem conferir o produto, a descrição afirma um detalhe que a peça não tem.
+
+1. Confira o detalhe na foto aprovada e nas observações de fidelidade.
+2. Sem confirmação, deixe de fora e diga por quê.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### escreva a descrição do Colete Tsubaki
+
+Li o produto, a coleção tsuRu, a foto aprovada e os arquétipos Jester 60%, Mago 30% e Explorador 10%. A descrição abriu pelo colete e pela camélia bordada no ombro, citou as fendas e o cinto incluso no meio e fechou com os jeitos de usar o cinto. O título de SEO ficou com 49 caracteres e a meta descrição com menos de 160. A composição do tecido não estava no registro: perguntei.
+
+## Casos-limite
+
+- O produto não tem foto aprovada: escreva só com o registro e diga que nenhum detalhe visual foi conferido.
+- O canal não diz se aceita texto rico: abra o campo, diga o que viu e proponha gravar o valor.
+- A pessoa aprova a descrição e muda depois uma palavra: troque só a palavra e mostre o texto inteiro de novo.
+
+## Pegadinhas
+
+- O vocabulário aprova palavra por palavra e não avalia o mix de arquétipos. Um texto limpo no glossário ainda pode soar fora da marca.
+- O nome do produto antigo, guardado nas Variações de nome, parece um sinônimo útil para SEO. Ele não entra no texto.
+- "Peça" parece a palavra natural para roupa, mas o vocabulário pode proibi-la sozinha. Nomeie o produto ou a roupa.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.

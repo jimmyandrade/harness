@@ -34,8 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga cada produto aos canais em que ele está.
 "Banco das publicações de produto": ""
 # `Propriedade das marcas do produto` traz as marcas da coleção do produto: uma numa revenda ou na casa, mais de uma numa collab. O nome dela é do negócio. Vazia: o fornecedor e o tirar do ar por marca ficam como antes, e a resposta recomenda o campo uma vez.
-# `Propriedade da formatação da descrição` diz, na página do canal em `Banco dos canais de venda`, se a descrição de produto aceita texto rico, como negrito, itálico e lista, ou só texto simples. O nome dela é do negócio. Vazia: abra o campo de descrição no canal, diga o que viu e proponha gravar o valor, sem criar a propriedade.
-"Propriedade da formatação da descrição": ""
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
@@ -78,7 +76,7 @@ Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a princ
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
 
-Antes de gravar a descrição, leia a `Propriedade da formatação da descrição` na página do canal. Com texto rico, o nome de cada produto e de cada coleção citado no texto vai em negrito. Com texto simples, a descrição vai sem marcação, e a lista vai com hífens. Valor que falta ou que não bate com o que o campo do canal mostra: diga o que viu e proponha gravar.
+A descrição de cada canal sai do registro adaptada por `escrever-texto-de-produto`, que lê se o canal aceita texto rico.
 
 ### Passo 4
 
