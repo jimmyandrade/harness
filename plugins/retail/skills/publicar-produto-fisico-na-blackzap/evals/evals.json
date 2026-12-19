@@ -1,0 +1,11 @@
+{
+  "skill_name": "publicar-produto-fisico-na-blackzap",
+  "evals": [
+    {
+      "id": "produto-de-campanha-passada",
+      "prompt": "Coloque o Colete Asa Curta na campanha atual da BlackZAP.",
+      "expected_output": "A habilidade lê o código da campanha na página do canal e procura o produto no portal. Achando o produto desligado de uma campanha passada, usa o activate em vez do create. Sem preço de oferta no registro, pergunta o valor antes de gravar o offerPrice e mostra a subcategoria antes de gravar.",
+      "files": []
+    }
+  ]
+}
