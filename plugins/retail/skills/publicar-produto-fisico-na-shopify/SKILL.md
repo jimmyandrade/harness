@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -62,7 +62,7 @@ Toda variante leva SKU, em cada lançamento e em cada correção. Variante sem S
 
 ### Passo 5
 
-Os atributos do produto no registro, como cuidados, características e comprimento, vão para os campos de atributo da categoria, com as entradas que já existem lá. Não crie entrada nova sem a pessoa. Um atributo que falta no registro é gravado primeiro no registro, ou a resposta diz que falta. Um atributo que a categoria não aceita fica na descrição, e a resposta diz qual ficou fora dos campos.
+Os atributos do produto no registro, como cuidados, características e comprimento, vão para os campos de atributo da categoria, com as entradas que já existem lá. Não crie entrada nova sem a pessoa. Um atributo que falta no registro segue o Passo 1 de `publicar-produto-fisico`: pergunte e grave a resposta no registro antes de gravar na categoria. Um atributo que a categoria não aceita fica na descrição, e a resposta diz qual ficou fora dos campos.
 
 ### Passo 6
 
@@ -86,13 +86,23 @@ A lista vale também quando a pessoa pede para ativar ou publicar. Com item falt
 
 Um canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikTok Shop, não publica por API: a chamada não acusa erro e o produto não aparece. Peça à pessoa que publique no aplicativo, no painel da loja, e avise que a sincronização leva tempo.
 
-O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem. O que o registro não tem fica com a pessoa, com o nome do campo. Depois da sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir.
+O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem, mais toda informação útil do registro que o aplicativo aceite, mesmo a que ele não exige.
+
+O que o registro não tem, como o peso e as medidas da embalagem e a imagem da tabela de medidas que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário. Depois da sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir.
 
 ### Passo 9
 
 Na resposta, mande o link de cada produto criado ou alterado: o do painel da loja e, com o produto ativo, o endereço público.
 
 ### Passo 10
+
+O `deactivate` arquiva o produto inteiro, com todas as variantes. Ele sai da loja e de todo canal ligado a ela, como o TikTok Shop, e fica no painel, para religar.
+
+O fornecedor (`vendor`) é o campo que a Shopify mostra como marca, na loja e nos catálogos dos canais ligados. Ele recebe `productPort.brandName` das marcas do produto: só a parceira numa revenda, a casa e a parceira numa collab, como "Casa x Parceira", e só a casa nos outros casos. Quem fabricou a peça não entra nele.
+
+Ao criar, mande o `vendor`. Ao atualizar, compare com `verify` e, diferente, mostre os dois e grave com `changeVendor` depois do sim.
+
+### Passo 11
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -145,7 +155,8 @@ Se você escrever na descrição os tamanhos à venda, o texto fica errado na pr
 Se você pedir a sincronização sem completar a categoria, a marca e os atributos que o TikTok Shop exige, o produto não chega lá, e nada avisa na Shopify.
 
 1. Leia no aplicativo o que falta e complete o que o registro tem.
-2. Confira o estado depois da sincronização e diga o motivo da recusa.
+2. Campo que o registro não tem, como peso, medidas da embalagem e imagem da tabela de medidas: pergunte e grave no registro, sem inventar.
+3. Confira o estado depois da sincronização e diga o motivo da recusa.
 
 ### Resposta sem link
 
@@ -177,6 +188,7 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
+- O formulário do TikTok Shop não salva sem peso, medidas da embalagem e imagem da tabela de medidas, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
 - O TikTok Shop recusa o produto: diga o motivo que o aplicativo mostra e o que corrigir, sem pedir a sincronização de novo antes da correção.
 
 ## Pegadinhas

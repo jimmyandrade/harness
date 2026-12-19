@@ -21,6 +21,7 @@ flowchart LR
     lancar_venda["lancar-venda"]
     procurar_venda["procurar-venda"]
     publicar_produto_fisico["publicar-produto-fisico"]
+    publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
     publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
   end
   subgraph core["Core"]
@@ -114,9 +115,13 @@ flowchart LR
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
   publicar_produto_fisico --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> publicar_produto_fisico_na_blackzap
   publicar_produto_fisico --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> registrar_preco_de_produto_fisico
   publicar_produto_fisico --> sincronizar_estoque_dos_canais
+  publicar_produto_fisico_na_blackzap --> procurar_antes_de_perguntar
+  publicar_produto_fisico_na_blackzap --> publicar_produto_fisico
+  publicar_produto_fisico_na_blackzap --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_na_shopify --> consultar_vocabulario
   publicar_produto_fisico_na_shopify --> definir_vocabulario
   publicar_produto_fisico_na_shopify --> identificar_duplicata
