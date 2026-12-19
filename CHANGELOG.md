@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.163.0](https://github.com/jimmyandrade/harness/compare/v1.162.0...v1.163.0) (2026-12-19)
+
+
+### Features
+
+* **usar-whatsapp-web:** back up every chat to JSON from the DevTools console ([#2114](https://github.com/jimmyandrade/harness/issues/2114)) ([a4391d6](https://github.com/jimmyandrade/harness/commit/a4391d678075905554a15a7731b5412bd8882b48))
+
 ## [1.162.0](https://github.com/jimmyandrade/harness/compare/v1.161.0...v1.162.0) (2026-12-19)
 
 
