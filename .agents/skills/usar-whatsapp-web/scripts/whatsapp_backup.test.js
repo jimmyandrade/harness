@@ -218,4 +218,19 @@ describe("waBackup.run", () => {
     assert.equal(result.incomplete[0].reason, "loader-error: always broken");
     assert.equal(JSON.parse(saved[1]).messages.length, 1);
   });
+
+  it("with a limit, saves only the newest chats", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [
+      chat({ name: "Antiga", t: 1, noEarlier: true }, calls),
+      chat({ name: "Nova", t: 3, noEarlier: true }, calls),
+      chat({ name: "Meio", t: 2, noEarlier: true }, calls),
+    ];
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats, calls }).run({ save: saver(saved), limit: 2 }));
+
+    assert.equal(result.chats, 2);
+    assert.deepEqual(saved.filter((_, i) => i % 2 === 0), ["Nova.json", "Meio.json", "indice.json"]);
+  });
 });

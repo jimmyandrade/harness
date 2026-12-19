@@ -5,6 +5,7 @@
 //   await waBackup.run()                       // loads the earlier history of each chat and downloads one JSON per chat
 //                                              // plus `indice.json` (chats, messages, and the ones that came incomplete)
 //   await waBackup.run({ maxRounds: 400 })     // how many times to ask the page for earlier messages, per chat
+//   await waBackup.run({ limit: 5, maxRounds: 2 }) // a quick test: only the 5 newest chats, a little history each
 // Chrome may ask to allow multiple downloads: allow it, or the files after the first are dropped.
 // It reads the page's own models, like `waData` in whatsapp_web.js (window.require("WAWebCollections") and
 // "WAWebChatLoadMessages"): not an official path, it breaks when the page updates. It only reads: it sends, reacts,
@@ -141,13 +142,14 @@
   }
 
   /**
-   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number}} [options]
+   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number}} [options]
    */
-  async function run({ save = download, maxRounds = DEFAULT_ROUNDS } = {}) {
+  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity } = {}) {
     const c = req("WAWebCollections");
     if (!c || !c.Chat) return { ok: false, reason: "no-modules" };
     const loader = req("WAWebChatLoadMessages");
-    const chats = c.Chat.getModelsArray().slice().sort((/** @type {any} */ a, /** @type {any} */ b) => (b.t || 0) - (a.t || 0));
+    const chats = c.Chat.getModelsArray().slice().sort((/** @type {any} */ a, /** @type {any} */ b) => (b.t || 0) - (a.t || 0))
+      .slice(0, limit);
     /** @type {Set<string>} */
     const used = new Set(["indice"]);
     /** @type {{name: string, file: string, messages: number, complete: boolean}[]} */
