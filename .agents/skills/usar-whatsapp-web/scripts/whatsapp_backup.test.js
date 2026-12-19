@@ -47,13 +47,17 @@ const msg = ({ at, out = false, text = "", type = "chat", author, caption }) => 
  * Loads the page script with fake internal modules.
  * @param {{chats?: any[], calls?: string[], loader?: boolean}} page
  */
-function load({ chats = [], calls = [], loader = true } = {}) {
+function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}) {
   const window = /** @type {any} */ ({});
   window.require = (/** @type {string} */ name) => {
     if (name === "WAWebCollections") return { Chat: collection(chats, calls), Label: collection([], calls) };
     if (name === "WAWebChatLoadMessages" && loader) {
       return {
-        loadEarlierMsgs: async (/** @type {any} */ c) => {
+        loadEarlierMsgs: async (/** @type {any} */ first, /** @type {any} */ second) => {
+          // The real page function wants the message collection as the second argument: with only the chat it throws.
+          if (signature === "chat+msgs" && !second) throw new TypeError("Cannot read properties of undefined (reading 'pendingInitialLoading')");
+          if (signature === "broken") throw new TypeError("always broken");
+          const c = first;
           if (c._stuck) return;
           const batch = c._earlier.shift();
           if (!batch) { c.msgs.msgLoadState.noEarlierMsgs = true; return; }
@@ -186,5 +190,32 @@ describe("waBackup.run", () => {
       ["e2e_notification", [], true],
     ]);
     assert.equal(messages[1].text, "foto");
+  });
+
+  it("passes the chat's message collection when the page loader needs it", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const ana = chat({
+      name: "Ana",
+      msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })],
+      earlier: [[msg({ at: "2026-12-14T08:00", text: "antes" })]],
+    }, calls);
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [ana], calls, signature: "chat+msgs" }).run({ save: saver(saved) }));
+
+    assert.deepEqual(result.incomplete, []);
+    assert.deepEqual(JSON.parse(saved[1]).messages.map((/** @type {any} */ m) => m.text), ["antes", "oi"]);
+  });
+
+  it("when the loader always throws, still saves the loaded messages and says why", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const ana = chat({ name: "Ana", msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })] }, calls);
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [ana], calls, signature: "broken" }).run({ save: saver(saved) }));
+
+    assert.deepEqual(result.failed, []);
+    assert.equal(result.incomplete[0].reason, "loader-error: always broken");
+    assert.equal(JSON.parse(saved[1]).messages.length, 1);
   });
 });

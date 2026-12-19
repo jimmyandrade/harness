@@ -76,6 +76,29 @@
       });
   }
 
+  // The page's loader changed its arguments between builds: the current one wants the chat and its message
+  // collection, an older one only the chat. The first form that does not throw is kept for the next calls.
+  /** @type {((loader: any, chat: any) => any)[]} */
+  const CALLS = [(loader, chat) => loader.loadEarlierMsgs(chat, chat.msgs), (loader, chat) => loader.loadEarlierMsgs(chat)];
+  let working = 0;
+
+  /** @param {any} loader @param {any} chat */
+  async function loadOnce(loader, chat) {
+    /** @type {any} */
+    let last;
+    for (let i = 0; i < CALLS.length; i += 1) {
+      const form = (working + i) % CALLS.length;
+      try {
+        await CALLS[form](loader, chat);
+        working = form;
+        return;
+      } catch (error) {
+        last = error;
+      }
+    }
+    throw last;
+  }
+
   /**
    * Asks the page for earlier messages until it says there are none, or it stops growing, or the rounds end.
    * @param {any} chat @param {any} loader @param {number} maxRounds
@@ -88,7 +111,11 @@
     let still = 0;
     for (let round = 0; round < maxRounds; round += 1) {
       const before = loaded(chat).length;
-      await loader.loadEarlierMsgs(chat);
+      try {
+        await loadOnce(loader, chat);
+      } catch (error) {
+        return { complete: false, reason: `loader-error: ${String(error && /** @type {any} */ (error).message ? /** @type {any} */ (error).message : error)}` };
+      }
       await sleep(STEP_WAIT_MS);
       if (noEarlier()) return { complete: true };
       still = loaded(chat).length === before ? still + 1 : 0;
