@@ -137,7 +137,7 @@ export function plan(rows, profiles, people, { date }) {
 }
 
 /** Calls the public Notion API through the CLI. @param {string} path @param {unknown} [body] @param {string} [method] */
-function api(path, body, method) {
+export function api(path, body, method) {
   const args = ["api", path];
   if (body !== undefined) args.push("-d", JSON.stringify(body));
   if (method) args.push("-X", method);
@@ -145,7 +145,7 @@ function api(path, body, method) {
 }
 
 /** Every page of a data source. @param {string} id */
-function all(id) {
+export function all(id) {
   /** @type {any[]} */
   const pages = [];
   let cursor;
