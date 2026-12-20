@@ -19,6 +19,7 @@
     "./plugins/finance/agents/contabilidade.md",
     "./plugins/finance/agents/gestao-financeira.md",
     "./plugins/retail/agents/supervisao-de-vendas.md",
+    "./plugins/retail/agents/visual-merchandising.md",
     "./plugins/content/agents/copywriter.md",
     "./plugins/content/agents/especialista-de-seo-geo.md",
     "./plugins/content/agents/estrategista-de-redes-sociais.md",

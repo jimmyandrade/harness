@@ -94,3 +94,11 @@ test("the fashion plugin has the modelagem agent, loaded from its own agents fol
   assert.ok(existsSync(join(ROOT, "plugins/fashion/agents/modelagem.md")))
   assert.ok(agentSkills("plugins/fashion/agents/modelagem.md").includes("definir-molde"))
 })
+
+test("the retail plugin has the visual-merchandising agent, with the display skills", () => {
+  const skills = agentSkills("plugins/retail/agents/visual-merchandising.md")
+  assert.deepEqual(
+    ["definir-expografia", "registrar-funil-da-expografia", "analisar-expografia"].filter((name) => !skills.includes(name)),
+    [],
+  )
+})
