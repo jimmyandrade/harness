@@ -8,6 +8,7 @@
 //   await waBackup.run({ limit: 5, maxRounds: 2 }) // a quick test: only the 5 newest chats, a little history each
 //   await waBackup.run({ single: true })       // everything in one `whatsapp-backup-<date>.json`: for a Chrome that asks
 //                                              // where to save each file, even with the setting shown off (a policy)
+// After each chat it logs `[waBackup] 120/518 conversas · 3456 mensagens` to the console; pass `progress` to replace it.
 // Chrome may ask to allow multiple downloads: allow it, or the files after the first are dropped.
 // It reads the page's own models, like `waData` in whatsapp_web.js (window.require("WAWebCollections") and
 // "WAWebChatLoadMessages"): not an official path, it breaks when the page updates. It only reads: it sends, reacts,
@@ -133,6 +134,11 @@
     return { complete: false, reason: "rounds-ended" };
   }
 
+  /** @param {{done: number, total: number, messages: number}} step */
+  function logProgress({ done, total, messages }) {
+    if (typeof console !== "undefined") console.log(`[waBackup] ${done}/${total} conversas · ${messages} mensagens`);
+  }
+
   /**
    * Downloads a text file from the page.
    * @param {string} name @param {string} text
@@ -150,9 +156,9 @@
   }
 
   /**
-   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number, single?: boolean}} [options]
+   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number, single?: boolean, progress?: (step: {done: number, total: number, messages: number}) => unknown}} [options]
    */
-  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity, single = false } = {}) {
+  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity, single = false, progress = logProgress } = {}) {
     const c = req("WAWebCollections");
     if (!c || !c.Chat) return { ok: false, reason: "no-modules" };
     const loader = req("WAWebChatLoadMessages");
@@ -169,6 +175,7 @@
     /** @type {unknown[]} */
     const conversations = [];
     let messages = 0;
+    let done = 0;
     for (const chat of chats) {
       const name = titleOf(chat);
       try {
@@ -187,6 +194,8 @@
       } catch (error) {
         failed.push({ name, reason: String(error && /** @type {any} */ (error).message ? /** @type {any} */ (error).message : error) });
       }
+      done += 1;
+      progress({ done, total: chats.length, messages });
     }
     const when = stamp(Date.now() / 1000);
     const index = { at: when, chats: rows.length, messages, rows, incomplete, failed };

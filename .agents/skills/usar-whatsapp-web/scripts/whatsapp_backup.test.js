@@ -254,4 +254,17 @@ describe("waBackup.run", () => {
     assert.deepEqual(file.incomplete, [{ name: "Loja", reason: "no-loader" }]);
     assert.deepEqual(file.conversations.map((/** @type {any} */ c) => [c.chat, c.complete, c.messages.length]), [["Ana", true, 1], ["Loja", false, 1]]);
   });
+
+  it("reports the progress after each chat, with how many are done and the messages so far", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [
+      chat({ name: "Ana", t: 2, noEarlier: true, msgs: [msg({ at: "2026-12-15T09:00", text: "oi" }), msg({ at: "2026-12-15T09:01", text: "tudo?" })] }, calls),
+      chat({ name: "Loja", t: 1, noEarlier: true, msgs: [msg({ at: "2026-12-14T09:00", text: "ola" })] }, calls),
+    ];
+    const steps = /** @type {any[]} */ ([]);
+
+    await load({ chats, calls }).run({ save: saver([]), progress: (/** @type {any} */ p) => steps.push(plain(p)) });
+
+    assert.deepEqual(steps, [{ done: 1, total: 2, messages: 2 }, { done: 2, total: 2, messages: 3 }]);
+  });
 });
