@@ -47,7 +47,7 @@ const msg = ({ at, out = false, text = "", type = "chat", author, caption }) => 
  * Loads the page script with fake internal modules.
  * @param {{chats?: any[], calls?: string[], loader?: boolean}} page
  */
-function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}) {
+function load({ chats = [], calls = [], loader = true, signature = "chat", document = undefined } = {}) {
   const window = /** @type {any} */ ({});
   window.require = (/** @type {string} */ name) => {
     if (name === "WAWebCollections") return { Chat: collection(chats, calls), Label: collection([], calls) };
@@ -60,6 +60,13 @@ function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}
           if (signature === "broken") throw new TypeError("always broken");
           const c = signature === "object" ? first.chat : first;
           if (c._stuck) return;
+          // `_plan` scripts each call: null brings nothing, an array brings that batch, "end" says there is no more.
+          if (c._plan) {
+            const step = c._plan.shift();
+            if (step === "end") c.msgs.msgLoadState.noEarlierMsgs = true;
+            else if (Array.isArray(step)) c.msgs.getModelsArray().push(...step);
+            return;
+          }
           const batch = c._earlier.shift();
           if (!batch) { c.msgs.msgLoadState.noEarlierMsgs = true; return; }
           c.msgs.getModelsArray().push(...batch);
@@ -69,8 +76,24 @@ function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}
     }
     throw new Error(`no module ${name}`);
   };
-  vm.runInNewContext(source, { window, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON, Error });
+  vm.runInNewContext(source, { window, document, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON, Error });
   return window.waBackup;
+}
+
+/** A page with just enough DOM for the progress panel. */
+function fakeDocument() {
+  /** @type {Record<string, any>} */
+  const byId = {};
+  const make = (/** @type {string} */ tag) => {
+    const node = /** @type {any} */ ({ tag, style: {}, children: [], textContent: "", listeners: {} });
+    Object.defineProperty(node, "id", { set(v) { byId[v] = node; }, get() { return ""; } });
+    node.append = (/** @type {any[]} */ ...c) => { node.children.push(...c); };
+    node.replaceChildren = (/** @type {any[]} */ ...c) => { node.children = c; };
+    node.addEventListener = (/** @type {string} */ e, /** @type {Function} */ f) => { node.listeners[e] = f; };
+    return node;
+  };
+  const text = (/** @type {any} */ n) => [n.textContent, ...n.children.map(text)].filter(Boolean).join(" | ");
+  return { createElement: make, getElementById: (/** @type {string} */ id) => byId[id] || null, body: { appendChild() {} }, panelText: () => text(byId["wa-backup-panel"]), panel: () => byId["wa-backup-panel"] };
 }
 
 /** Copies a value out of the page's realm, so deepEqual compares plain objects. @param {any} x */
@@ -233,5 +256,189 @@ describe("waBackup.run", () => {
 
     assert.equal(result.chats, 2);
     assert.deepEqual(saved.filter((_, i) => i % 2 === 0), ["Nova.json", "Meio.json", "indice.json"]);
+  });
+
+  it("with single, saves every chat and the index in one file, for a Chrome that asks where to save each one", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [
+      chat({ name: "Ana", t: 2, noEarlier: true, msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })] }, calls),
+      chat({ name: "Loja", t: 1, msgs: [msg({ at: "2026-12-14T09:00", text: "ola" })] }, calls),
+    ];
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats, calls, loader: false }).run({ save: saver(saved), single: true }));
+
+    assert.equal(result.chats, 2);
+    assert.equal(saved.length, 2);
+    assert.match(saved[0], /^whatsapp-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    const file = JSON.parse(saved[1]);
+    assert.equal(file.chats, 2);
+    assert.equal(file.messages, 2);
+    assert.deepEqual(file.incomplete, [{ name: "Loja", reason: "no-loader" }]);
+    assert.deepEqual(file.conversations.map((/** @type {any} */ c) => [c.chat, c.complete, c.messages.length]), [["Ana", true, 1], ["Loja", false, 1]]);
+  });
+
+  it("reports the progress after each chat, with how many are done and the messages so far", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [
+      chat({ name: "Ana", t: 2, noEarlier: true, msgs: [msg({ at: "2026-12-15T09:00", text: "oi" }), msg({ at: "2026-12-15T09:01", text: "tudo?" })] }, calls),
+      chat({ name: "Loja", t: 1, noEarlier: true, msgs: [msg({ at: "2026-12-14T09:00", text: "ola" })] }, calls),
+    ];
+    const steps = /** @type {any[]} */ ([]);
+
+    await load({ chats, calls }).run({ save: saver([]), progress: (/** @type {any} */ p) => steps.push(plain(p)) });
+
+    assert.deepEqual(steps, [{ done: 1, total: 2, messages: 2 }, { done: 2, total: 2, messages: 3 }]);
+  });
+});
+
+/**
+ * A partial chat whose loader follows `plan`, one step per call.
+ * @param {string} name @param {number} time @param {any[]} plan @param {string[]} calls
+ */
+function partial(name, time, plan, calls) {
+  const c = /** @type {any} */ (chat({ name, t: time, msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })] }, calls));
+  c._plan = plan;
+  return c;
+}
+
+/** Three calls that bring nothing: one attempt that stops, with the default patience of 3. */
+const NOTHING = [null, null, null];
+
+/** One call that brings one earlier message. */
+const ONE = () => [msg({ at: "2026-12-13T08:00", text: "mais" })];
+
+/** An attempt that brings one message and then stops, at a patience of `still`. @param {number} still */
+const SOME = (still) => [ONE(), ...Array(still).fill(null)];
+
+describe("progress panel", () => {
+  it("draws the run progress on the page by default", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const doc = fakeDocument();
+    const ana = chat({ name: "Ana", msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })], noEarlier: true }, calls);
+
+    await load({ chats: [ana], calls, document: doc }).run({ save: saver([]), single: true });
+
+    assert.match(doc.panelText(), /Backup das conversas/);
+    assert.match(doc.panelText(), /1 de 1/);
+    assert.match(doc.panelText(), /salvo/);
+  });
+
+  it("draws the retry progress with a button that stops and saves", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const doc = fakeDocument();
+    const page = load({ chats: [partial("Ana", 1, ["end"], calls)], calls, document: doc });
+
+    await page.retry({ save: saver([]) });
+
+    assert.match(doc.panelText(), /1 de 1 completas/);
+    const button = doc.panel().children.find((/** @type {any} */ n) => n.tag === "button");
+    assert.ok(button === undefined || typeof button.listeners.click === "function");
+  });
+});
+
+describe("waBackup.retry", () => {
+  it("retries only the partial chats and saves them in one file, with how they ended", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const done = chat({ name: "Pronta", t: 3, noEarlier: true }, calls);
+    const ana = partial("Ana", 2, [[msg({ at: "2026-12-14T08:00", text: "antes" })], "end"], calls);
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [done, ana], calls }).retry({ save: saver(saved), progress: () => {} }));
+
+    assert.equal(result.retried, 1);
+    assert.equal(result.complete, 1);
+    assert.match(saved[0], /^whatsapp-backup-retentativa-\d{4}-\d{2}-\d{2}\.json$/);
+    const file = JSON.parse(saved[1]);
+    assert.deepEqual(file.conversations.map((/** @type {any} */ c) => [c.chat, c.complete, c.attempts, c.messages.length]), [["Ana", true, 1, 2]]);
+  });
+
+  it("tries a chat twice, then sends it to the end of the queue and goes to the next", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const lenta = partial("Lenta", 2, [...SOME(3), ...SOME(5), "end"], calls);
+    const rapida = partial("Rapida", 1, ["end"], calls);
+    const order = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [lenta, rapida], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => order.push(`${p.chat}:${p.attempt}:${p.complete}`) }));
+
+    assert.deepEqual(order, ["Lenta:1:false", "Lenta:2:false", "Rapida:1:true", "Lenta:3:true"]);
+    assert.equal(result.complete, 2);
+  });
+
+  it("gives up at once on a chat whose attempt brings nothing: the web has no more of its history", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const vazia = partial("Vazia", 2, [...NOTHING, "end"], calls);
+    const rapida = partial("Rapida", 1, ["end"], calls);
+    const order = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [vazia, rapida], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => order.push(`${p.chat}:${p.attempt}:${p.complete}`) }));
+
+    assert.deepEqual(order, ["Vazia:1:false", "Rapida:1:true"]);
+    assert.deepEqual(result.partial, [{ name: "Vazia", attempts: 1, reason: "sem-historico-no-web" }]);
+    assert.equal(result.passes, 1);
+  });
+
+  it("grows the patience on each new pass of the queue", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const lenta = partial("Lenta", 1, [...SOME(3), ...SOME(5), "end"], calls);
+    const steps = /** @type {any[]} */ ([]);
+
+    await load({ chats: [lenta], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => steps.push(p) });
+
+    const passOne = steps.filter((p) => p.pass === 1);
+    const passTwo = steps.filter((p) => p.pass === 2);
+    assert.ok(passTwo.length > 0);
+    assert.ok(passTwo[0].waitMs > passOne[0].waitMs);
+    assert.ok(passTwo[0].still > passOne[0].still);
+  });
+
+  it("grows the patience at once when an attempt that stopped still brought messages", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const ana = partial("Ana", 2, [ONE(), ...NOTHING, "end"], calls);
+    const bia = partial("Bia", 1, ["end"], calls);
+    const steps = /** @type {any[]} */ ([]);
+
+    await load({ chats: [ana, bia], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => steps.push(p) });
+
+    const anaFirst = steps.find((p) => p.chat === "Ana");
+    const biaStep = steps.find((p) => p.chat === "Bia");
+    assert.ok(biaStep.waitMs > anaFirst.waitMs);
+  });
+
+  it("stops after the last pass and lists the chats still partial", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const never = partial("Nunca", 1, [...SOME(3), ...SOME(5), ...SOME(9), ...SOME(11)], calls);
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [never], calls }).retry({ save: saver(saved), progress: () => {}, maxPasses: 2 }));
+
+    assert.equal(result.complete, 0);
+    assert.deepEqual(result.partial, [{ name: "Nunca", attempts: 4, reason: "history-stopped" }]);
+    assert.equal(JSON.parse(saved[1]).conversations[0].complete, false);
+  });
+
+  it("stop() ends the queue early and still saves what was loaded", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const a = partial("A", 2, ["end"], calls);
+    const b = partial("B", 1, ["end"], calls);
+    const page = load({ chats: [a, b], calls });
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await page.retry({ save: saver(saved), progress: () => page.stop() }));
+
+    assert.equal(result.stopped, true);
+    assert.equal(result.complete, 1);
+    assert.equal(saved.length, 2);
+  });
+
+  it("leaves broadcasts and the status out of the queue", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const status = /** @type {any} */ (chat({ name: "Status", t: 2 }, calls));
+    status.id._serialized = "status@broadcast";
+    const ana = partial("Ana", 1, ["end"], calls);
+
+    const result = plain(await load({ chats: [status, ana], calls }).retry({ save: saver([]), progress: () => {} }));
+
+    assert.equal(result.retried, 1);
   });
 });

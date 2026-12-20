@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Cadastrar, atualizar, validar ou consolidar uma empresa na lista de empresas é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de empresas do mapeamento de dados do projeto. O nome de cada propriedade e as opções vêm desse mapeamento.
 
-Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, o CNAE principal e os CNAEs secundários, a desambiguação, que diz o que um nome ou parte dele não é, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, o CNAE principal e os CNAEs secundários, a desambiguação, que diz o que um nome ou parte dele não é, a data e a versão da revisão pela IA, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
 
 Quando uma pessoa ou outra empresa indica esta empresa, ou esta empresa indica uma pessoa ou outra empresa, a indicação liga as duas páginas por relação, e o comentário não substitui a relação. Use a relação de indicação que o mapeamento de dados tem. Sem relação para o par, não crie propriedade: diga a limitação e recomende o campo na resposta, e registre quem indicou nas notas até lá.
 
@@ -67,7 +67,7 @@ flowchart LR
   E -->|não| H[Pergunte pelo contato operacional]
 ```
 
-Uma compra pontual, como uma refeição em restaurante, não exige conhecer o dono nem uma pessoa do atendimento. Não invente pessoa, não crie contato genérico e não bloqueie o cadastro nem o vínculo da despesa por essa ausência. A falta de contato nesse contexto não é pendência obrigatória.
+Uma compra pontual, como uma refeição em restaurante, não exige conhecer o dono nem uma pessoa do atendimento. Não invente pessoa, não crie contato genérico e não bloqueie o cadastro nem o vínculo da despesa por essa ausência.
 
 O cadastro mínimo de recebedora financeira não valida a fornecedora para relacionamento comercial. Nele, site e razão social completa ausentes ficam como pendências, sem impedir o vínculo com o pagamento. O contato responsável ausente só vira pendência quando há relacionamento continuado. Não invente esses dados nem trate a instituição de pagamento como recebedora.
 
@@ -91,11 +91,11 @@ Número que essa fonte não confirma não se grava nem se reenvia: corrija o reg
 
 Grave a inscrição como texto, com o tamanho que a UF define e com os zeros à esquerda. Uma fonte que mostra o número sem os zeros, como o cadastro nacional de contribuintes, pode estar cortando o início: confira o tamanho na página da Secretaria da Fazenda da UF e os dígitos verificadores antes de gravar ou de desconfiar do formulário.
 
-Número que a fonte confirma e o formulário recusa fica como está no registro, depois de conferir o tamanho: o formulário pode validar o formato de outro jeito, e a pessoa decide se tenta de novo ou fala com o suporte do site.
+Número que a fonte confirma e o formulário recusa fica como está, conferido o tamanho, e a pessoa decide se tenta de novo ou fala com o suporte do site.
 
 A consulta com captcha é da pessoa: peça que ela a resolva e leia o resultado depois.
 
-Consulta que o navegador embutido não abre, como uma conexão recusada, segue a ordem de meios das instruções do projeto até o Claude in Chrome, e a página da Secretaria da Fazenda da UF costuma levar à consulta quando o mapa do Sintegra nacional não abre.
+Consulta que o navegador embutido não abre segue a ordem de meios das instruções do projeto até o Claude in Chrome, e a página da Secretaria da Fazenda da UF costuma levar à consulta quando o mapa do Sintegra nacional não abre.
 
 Empresa sem inscrição, como um MEI isento, só se marca como isenta com a fonte ou com o sim da pessoa.
 
@@ -132,6 +132,8 @@ As pistas de memória são o que a pessoa lembra da empresa e ajuda a achá-la d
 Pista não é variação de grafia, nota nem endereço. A busca da empresa lê as pistas, como `identificar-duplicata` lê as variações. Sem a propriedade de pistas de memória na lista, avise, proponha a criação e não a crie antes do sim.
 
 O corpo da página fica só com o que o modelo da lista traz, como o aviso do modelo. Serviço, endereço, telefone, WhatsApp e site vão na propriedade que o esquema tem para cada um, e a fonte da informação vai nas notas. Dado sem propriedade própria não vai para o corpo: diga a limitação e recomende o campo, como o Passo 1 manda.
+
+Toda gravação da empresa põe a data de hoje na data da revisão pela IA e `definir-empresa` com a `metadata.version` do frontmatter, como `definir-empresa 0.13.0`, na versão da revisão pela IA, e tira a nota de que ela não passou por esta habilidade. A data vazia marca a empresa a revisar, e a rodada sobre as pendentes filtra por ela.
 
 ## Problemas comuns
 
@@ -226,10 +228,6 @@ Se você ligar a pessoa só nos donos, a fornecedora continua sem a pessoa respo
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
-
-### Cadastrei a fornecedora e a pessoa responsável só foi para as notas.
-
-Associei a pessoa nas pessoas responsáveis. A nota ficou com o papel. O tipo de público ganhou a opção de fornecedor. As empresas relacionadas na pessoa mostraram a empresa.
 
 ### cadastre a empresa de proteção veicular onde a atendente trabalha, sem cidade
 

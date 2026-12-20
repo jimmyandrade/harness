@@ -911,10 +911,12 @@ How these skills relate is in `README.md`, in this folder.
   - Adds the supplier option to the audience type when that fits, without removing the values already there
   - Checks the related companies on the person and relates the company when that inverse link is missing
   - Uses notes only to qualify the role, context, pending item, or certainty, and does not treat the owners or the reviewer as that person
+  - Records, on every run that writes the company, the run date and the skill name and version in the AI review date and version properties named by the data mapping, and treats a company with an empty review date as still to review
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses an existence-only check, spelling, social-profile normalization, merging the same item, and deleting without an order
   - [ ] A payment recipient identified by name and company identifier is registered without inventing a responsible contact and returned for linking to the payment
+  - [ ] A company the skill writes gets the run date and `definir-empresa` with its version in the AI review properties, and a run over pending companies filters by the empty review date
 
 ### definir-estampa
 - **Stability**: experimental
