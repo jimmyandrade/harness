@@ -141,7 +141,15 @@ export function api(path, body, method) {
   const args = ["api", path];
   if (body !== undefined) args.push("-d", JSON.stringify(body));
   if (method) args.push("-X", method);
-  return JSON.parse(execFileSync("ntn", args, { encoding: "utf8", maxBuffer: 1e9, stdio: ["ignore", "pipe", "pipe"] }));
+  // A request that fails, often for the rate limit, is tried again after 2, 4 and 8 s before the error goes up.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return JSON.parse(execFileSync("ntn", args, { encoding: "utf8", maxBuffer: 1e9, stdio: ["ignore", "pipe", "pipe"] }));
+    } catch (error) {
+      if (attempt >= 3) throw error;
+      execFileSync("sleep", [String(2 ** (attempt + 1))]);
+    }
+  }
 }
 
 /** Every page of a data source. @param {string} id */

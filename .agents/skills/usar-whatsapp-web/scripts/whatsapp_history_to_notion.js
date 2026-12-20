@@ -11,7 +11,8 @@
 // Without --write it prints the counts only. A chat finds its profile by the phone of the phones file, as
 // whatsapp_profiles_to_notion.js registered it; groups, chats with no message and chats with no profile are skipped and
 // counted. A page that already has the heading of this backup date is skipped, so running it again sends nothing twice;
-// a newer backup adds its own heading below. Each change goes to whatsapp-historico-<date>.log next to the backup.
+// a newer backup adds its own heading below. The profile's "Última sincronização com o WhatsApp" gets the backup date.
+// Each change goes to whatsapp-historico-<date>.log next to the backup.
 
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
@@ -19,6 +20,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { all, api, indexProfiles, phoneKey } from "./whatsapp_profiles_to_notion.js";
 
+const SYNCED = "Última sincronização com o WhatsApp";
 const MEDIA = { audio: "áudio", image: "imagem", video: "vídeo", doc: "documento" };
 
 /** "2026-12-14 08:05" → "14/12/2026". @param {string} at */
@@ -171,6 +173,7 @@ function main() {
           { type: "file", file: { type: "file_upload", file_upload: { id: file } } },
         ],
       }, "PATCH");
+      api(`v1/pages/${s.page}`, { properties: { [SYNCED]: { date: { start: date } } } }, "PATCH");
       appendFileSync(log, `send\t${s.page}\t${s.id}\n`);
       sent += 1;
     } catch (error) {
