@@ -3,7 +3,7 @@ name: definir-filtro-de-email
 description: Cria, edita e confere filtros de e-mail. Testa o critério na conta, escolhe as ações sem esconder o que a pessoa quer ver e lê o filtro salvo de volta. Usada quando a triagem pede um filtro ou a pessoa quer mudar um. Não serve para classificar mensagens nem cancelar assinatura.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - organizar-emails
     - evoluir-habilidade
@@ -75,6 +75,9 @@ Ao ler os filtros da conta no Passo 1, um filtro que pula a entrada de um remete
 A plataforma pode mandar o código de um endereço e o alerta de outro, com o mesmo nome em outro domínio, como `.com` e `.com.br`.
 Antes de criar o segundo filtro, procure os códigos e os alertas da plataforma pelo nome dela, sem o domínio, e liste no critério cada endereço achado, unido por `OR`.
 O filtro de domínio da plataforma, como o de compras, também tira esses assuntos do critério, para não pôr a etiqueta dele num alerta.
+Cada outro filtro da plataforma, inclusive o que arquiva ou aplica a etiqueta de concluída, tira a mesma lista de assuntos.
+A segurança inclui também o aviso de exclusão da conta e o de incidente, como "exclusão", "deletion", "incidente" e "security notice".
+O aviso de incidente pode vir do endereço de uma pessoa da plataforma. O segundo filtro só etiqueta e não esconde nada, então pode usar o domínio de envio inteiro.
 
 ### Passo 3
 
@@ -188,6 +191,7 @@ O filtro procurava o endereço antigo e os e-mails chegam de outro domínio. O c
 - A caixa pode deixar mensagem marcada como importante passar por cima de "pular a entrada". O filtro que pula a entrada precisa também de nunca marcar como importante.
 - Na interface atual do Gmail, editar um filtro abre primeiro a busca do critério: clique em Continuar para chegar às ações.
 - Na tela das ações, a opção "Também aplicar filtro às conversas correspondentes" aplica o filtro às conversas antigas, e ela vem desmarcada a cada edição.
+- Aplicar o filtro às conversas antigas põe a etiqueta, mas não troca a categoria. Mova cada conversa antiga para a categoria do filtro à parte e confira nos rótulos dela: a busca por `category:` pode não refletir a troca.
 - Um filtro sem ação na lista parece só inútil. Ele costuma ser o rastro de uma etiqueta apagada, e as conversas dele chegam sem etiqueta.
 - Importar filtros por arquivo XML cria muitos de uma vez, mas a importação recusa o filtro que categoriza como Promoções ou Atualizações. Importe sem a categoria e acerte a categoria na tela de edição.
 - A importação com "Aplicar os novos filtros aos e-mails existentes" pode mostrar erro e ainda salvar os filtros e etiquetar o histórico. Conte os filtros na lista e as conversas etiquetadas antes de refazer.
