@@ -5,12 +5,15 @@
 // (`ntn api`), so no chat passes through the model, and it spends no token per company.
 //
 //   node whatsapp_new_companies_to_notion.js --phones ~/Downloads/whatsapp-telefones-2026-12-20.json \
-//     --profiles <profiles data source id> --companies <companies data source id> [--write]
+//     --profiles <profiles data source id> --companies <companies data source id> --people <people data source id> \
+//     [--approved <tsv of profile id and company name>] [--write]
+// With --approved, only the profiles of that list are created, with its names; the rest goes to review.
 //
 // A business profile with no company is created as a company only when: no company has its phone or its exact name
 // (whatsapp_companies_to_notion.js links those), the Notion search by the first two words of its name finds no page of
-// the companies list, the profile is not linked to a person (it may be a person's business account) and the account
-// has a name. The rest goes to whatsapp-empresas-a-revisar-<date>.tsv, with the reason, for the skill. A new company
+// the companies list (nor the first word alone, which finds the company a unit like "Sebrae Informa" belongs to), the
+// profile is not linked to a person, the name is not only a duty like "Atendimento", it does not start with a first
+// name of the people list (it may be a person's business account) and no other account of the batch has the same name. The rest goes to whatsapp-empresas-a-revisar-<date>.tsv, with the reason, for the skill. A new company
 // gets the name, its WhatsApp number, the profile and a note that it has not passed through definir-empresa; its
 // "Revisada pela IA em" stays empty, which is how a company still to review is found. Running it again creates nothing
 // twice: the profile it linked now has a company.
@@ -33,6 +36,12 @@ export function searchWords(name) {
   return long.length ? long.join(" ") : name;
 }
 
+// Words that name a department or a duty, not a company: an account called only that is reviewed by hand.
+const GENERIC = new Set(["atendimento", "vendas", "suporte", "compras", "financeiro", "comercial", "sac", "orcamento", "orcamentos", "contato"]);
+
+/** A word with no accents or case. @param {string} word */
+const plainWord = (word) => word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 /** @param {string} iso */
 const brDate = (iso) => iso.split("-").reverse().join("/");
 
@@ -40,9 +49,11 @@ const brDate = (iso) => iso.split("-").reverse().join("/");
  * What to do with each row: create, review (with the reason) or skip. Pure but for `similar`, which counts the pages
  * of the companies list that the Notion search finds for some words.
  * @param {any[]} rows @param {Map<string, any[]>} profiles @param {{byPhone: Map<string, Set<string>>, byName: Map<string, Set<string>>}} companies
- * @param {{date: string, similar: (words: string) => number}} options
+ * @param {{date: string, similar: (words: string) => number, firstNames?: Set<string>, approved?: Map<string, string>}} options
  */
-export function planNewCompanies(rows, profiles, companies, { date, similar }) {
+export function planNewCompanies(rows, profiles, companies, { date, similar, firstNames = new Set(), approved }) {
+  /** @type {Set<string>} */
+  const batch = new Set();
   return rows.map((row) => {
     const base = { chat: row.chat };
     if (!row.empresa) return { ...base, action: "skip" };
@@ -50,25 +61,43 @@ export function planNewCompanies(rows, profiles, companies, { date, similar }) {
     if (found.length !== 1) return { ...base, action: "skip" };
     const page = found[0];
     if (page.properties["Empresa relacionada"].relation.length) return { ...base, action: "skip" };
-    const name = companyName(row);
+    // An approved list, written by a person or the skill after reading the names, decides alone: its name is used.
+    const chosen = approved && approved.get(page.id);
+    const name = chosen || companyName(row);
     const review = (/** @type {string} */ reason) => ({ ...base, action: "review", reason, profile: page.id, name });
+    if (chosen) return create(page.id, name, row, date);
     if (!name) return review("sem nome");
     if (companies.byPhone.has(phoneKey(row.telefone)) || companies.byName.has(nameKey(name))) return review("empresa com o mesmo nome ou telefone");
     if (page.properties.Pessoa && page.properties.Pessoa.relation.length) return review("perfil ligado a uma pessoa");
-    let count;
-    try { count = similar(searchWords(name)); } catch { return review("busca do Notion falhou"); }
+    const words = name.split(" ").map(plainWord).filter(Boolean);
+    if (words.every((w) => GENERIC.has(w))) return review("nome genérico");
+    if (firstNames.has(words[0])) return review("parece nome de pessoa");
+    if (batch.has(nameKey(name))) return review("nome repetido no lote");
+    batch.add(nameKey(name));
+    // The first two words find the company; the first word alone finds the company a unit belongs to, like Sebrae.
+    const first = name.split(" ").find((w) => w.length >= 4) || "";
+    const queries = [...new Set([searchWords(name), first].filter(Boolean))];
+    let count = 0;
+    try { for (const q of queries) count += similar(q); } catch { return review("busca do Notion falhou"); }
     if (count > 0) return review("empresa parecida");
-    return {
-      ...base,
-      action: "create",
-      fields: {
-        name,
-        whatsapp: phoneTitle(row.telefone),
-        profile: page.id,
-        note: `Cadastrada do backup do WhatsApp Web da oRnii em ${brDate(date)}, pelo nome e pelo telefone da conta comercial. Ainda não passou pela definir-empresa.`,
-      },
-    };
+    // Left out of an approved list, an account that passed every rule keeps that as its reason.
+    if (approved) return review("fora da lista aprovada");
+    return create(page.id, name, row, date);
   });
+}
+
+/** @param {string} profile @param {string} name @param {any} row @param {string} date */
+function create(profile, name, row, date) {
+  return {
+    chat: row.chat,
+    action: "create",
+    fields: {
+      name,
+      whatsapp: phoneTitle(row.telefone),
+      profile,
+      note: `Cadastrada do backup do WhatsApp Web da oRnii em ${brDate(date)}, pelo nome e pelo telefone da conta comercial. Ainda não passou pela definir-empresa.`,
+    },
+  };
 }
 
 /** @param {string[]} argv */
@@ -85,7 +114,7 @@ function parse(argv) {
 
 function main() {
   const args = parse(process.argv.slice(2));
-  for (const need of ["phones", "profiles", "companies"]) {
+  for (const need of ["phones", "profiles", "companies", "people"]) {
     if (!args[need]) { console.error(`falta --${need}`); process.exit(2); }
   }
   const phonesFile = String(args.phones);
@@ -94,7 +123,11 @@ function main() {
   const list = String(args.companies).replace(/-/g, "");
   const similar = (/** @type {string} */ words) => api("v1/search", { query: words, filter: { property: "object", value: "page" }, page_size: 20 })
     .results.filter((/** @type {any} */ p) => p.parent && String(p.parent.data_source_id || "").replace(/-/g, "") === list).length;
-  const steps = planNewCompanies(data.rows, indexProfiles(all(String(args.profiles))), indexCompanies(all(String(args.companies))), { date, similar });
+  const firstNames = new Set(all(String(args.people)).map((p) => plainWord(String((p.properties["Nome completo"].title[0] || {}).plain_text || "").split(" ")[0])).filter((w) => w.length >= 3));
+  const approved = args.approved
+    ? new Map(readFileSync(String(args.approved), "utf8").split("\n").slice(1).filter(Boolean).map((l) => /** @type {[string, string]} */ (l.split("\t"))))
+    : undefined;
+  const steps = planNewCompanies(data.rows, indexProfiles(all(String(args.profiles))), indexCompanies(all(String(args.companies))), { date, similar, firstNames, approved });
 
   const reviews = steps.filter((s) => s.action === "review");
   /** @type {Record<string, number>} */

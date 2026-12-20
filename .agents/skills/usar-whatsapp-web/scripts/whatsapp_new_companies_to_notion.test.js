@@ -37,6 +37,56 @@ describe("searchWords", () => {
   });
 });
 
+describe("planNewCompanies, stricter", () => {
+  it("creates one company when two accounts have the same name, and sends the second to review", () => {
+    const profiles = indexProfiles([profile({ id: "a", phone: "+5531987654321" }), profile({ id: "b", phone: "+5531911112222" })]);
+
+    const steps = planNewCompanies([row({ nome_verificado: "Sebrae" }), row({ telefone: "+5531911112222", nome_verificado: "SEBRAE" })], profiles, NONE, OPTIONS);
+
+    assert.deepEqual(steps.map((s) => [s.action, s.reason]), [["create", undefined], ["review", "nome repetido no lote"]]);
+  });
+
+  it("sends to review a generic name, like Atendimento or Vendas", () => {
+    const [step] = planNewCompanies([row({ nome_verificado: "Atendimento" })], PROFILES, NONE, OPTIONS);
+
+    assert.deepEqual([step.action, step.reason], ["review", "nome genérico"]);
+  });
+
+  it("sends to review a name that starts with a first name of the people list", () => {
+    const [step] = planNewCompanies([row({ nome_verificado: "Viviane Souza" })], PROFILES, NONE, { ...OPTIONS, firstNames: new Set(["viviane"]) });
+
+    assert.deepEqual([step.action, step.reason], ["review", "parece nome de pessoa"]);
+  });
+
+  it("also searches the first word alone, so a unit of a known company is not created apart", () => {
+    const searched = /** @type {string[]} */ ([]);
+    const similar = (/** @type {string} */ words) => { searched.push(words); return words === "Sebrae" ? 1 : 0; };
+
+    const [step] = planNewCompanies([row({ nome_verificado: "Sebrae Informa" })], PROFILES, NONE, { ...OPTIONS, similar });
+
+    assert.deepEqual(searched, ["Sebrae Informa", "Sebrae"]);
+    assert.deepEqual([step.action, step.reason], ["review", "empresa parecida"]);
+  });
+});
+
+describe("planNewCompanies with an approved list", () => {
+  it("creates only the approved profiles, with the approved name, and sends the rest to review", () => {
+    const profiles = indexProfiles([profile({ id: "a", phone: "+5531987654321" }), profile({ id: "b", phone: "+5531911112222" })]);
+    const approved = new Map([["a", "Del Rei Pedras"]]);
+
+    const steps = planNewCompanies([row({ nome_verificado: "Thanize | Del Rei Pedras" }), row({ telefone: "+5531911112222", nome_verificado: "Outra Loja" })], profiles, NONE, { ...OPTIONS, approved });
+
+    assert.deepEqual([steps[0].action, steps[0].fields.name], ["create", "Del Rei Pedras"]);
+    assert.deepEqual([steps[1].action, steps[1].reason], ["review", "fora da lista aprovada"]);
+  });
+
+  it("keeps the reason of the rules for an account left out of the approved list", () => {
+    const [step] = planNewCompanies([row({ nome_verificado: "Atendimento" })], PROFILES, NONE, { ...OPTIONS, approved: new Map() });
+
+    assert.deepEqual([step.action, step.reason], ["review", "nome genérico"]);
+  });
+});
+
 describe("planNewCompanies", () => {
   it("creates a company for a business profile with no company and nothing similar in Notion", () => {
     const [step] = planNewCompanies([row({})], PROFILES, NONE, OPTIONS);
