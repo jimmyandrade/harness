@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.164.0](https://github.com/jimmyandrade/harness/compare/v1.163.0...v1.164.0) (2026-12-20)
+
+
+### Features
+
+* **definir-expografia:** version the display of a contact point by time window ([#2122](https://github.com/jimmyandrade/harness/issues/2122)) ([cda21d4](https://github.com/jimmyandrade/harness/commit/cda21d48883feaf122000d324e641866c294184c))
+* **diagnosticar-visibilidade-em-ia:** check whether a product name collides in search ([#2129](https://github.com/jimmyandrade/harness/issues/2129)) ([9e4577d](https://github.com/jimmyandrade/harness/commit/9e4577dd787c6b50fd7528a2675d64166ce3c44a)), refs [#2128](https://github.com/jimmyandrade/harness/issues/2128)
+* move brand content skills and agents into the content plugin ([#2127](https://github.com/jimmyandrade/harness/issues/2127)) ([063dd45](https://github.com/jimmyandrade/harness/commit/063dd45deef7a8497a543780b80b673f2efb8a41))
+* **retail:** habilidade de texto de produto e uma descrição por produto ([#2126](https://github.com/jimmyandrade/harness/issues/2126)) ([47f51c7](https://github.com/jimmyandrade/harness/commit/47f51c7d5223f37ee9f8392637e1c0280637256c))
+* **retail:** record the stand funnel per unit and move the display skills to the retail plugin ([#2124](https://github.com/jimmyandrade/harness/issues/2124)) ([794eb0e](https://github.com/jimmyandrade/harness/commit/794eb0e6846885a3b7819342576221ffdb82aa5f))
+
+
+### Bug Fixes
+
+* **auditar-publicacao-do-produto:** conferir fotos em todo canal com meio de leitura ([#2125](https://github.com/jimmyandrade/harness/issues/2125)) ([7c3ab20](https://github.com/jimmyandrade/harness/commit/7c3ab20b852bddd8362270c38bb6e9072e20fea2))
+
 ## [1.163.0](https://github.com/jimmyandrade/harness/compare/v1.162.0...v1.163.0) (2026-12-19)
 
 
