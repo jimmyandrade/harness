@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.2"
+  version: "0.9.3"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -153,7 +153,9 @@ Onde registrar o preço de um ponto de venda é `Destino do preço de um ponto d
 
 ### Passo 8
 
-O preço novo vale em cada canal de `Canais que repetem o preço`, na mesma passada. O preço que vai aos canais é o de etiqueta, o cheio a prazo, e nunca o preço à vista. Antes de gravar, leia o produto em cada canal e mostre o preço que ele tem lá. A loja virtual segue `publicar-produto-fisico-na-shopify`.
+O preço novo vale em cada canal de `Canais que repetem o preço`, na mesma passada. O preço que vai aos canais é o de etiqueta, o cheio a prazo, e nunca o preço à vista. Antes de gravar, mostre o preço que o produto tem em cada canal. A loja virtual segue `publicar-produto-fisico-na-shopify`.
+
+Achado por nome antigo, o produto do canal está desatualizado: com o sim, renomeie título e endereço com redirecionamento, como `publicar-produto-fisico-na-shopify` manda, e acerte slug e link no registro.
 
 Produto que falta num canal é cadastrado nele sempre como produto com variações, uma variação por variante do registro, mesmo quando só uma existe. Cadastre só as variantes que já foram produzidas, com o preço do registro. Não invente custo nem SKU: o campo que o registro não traz fica vazio, e a resposta diz o que faltou. A quantidade em estoque segue `sincronizar-estoque-dos-canais`.
 
@@ -296,7 +298,6 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - O histórico de versões da página parece guardar tudo. O plano do Notion limita o prazo, e o preço mais antigo pode ficar fora dele.
 - A página do produto parece só ter o preço de hoje. As versões do produto e da variação guardam preços antigos que o banco do histórico ainda não tem.
 - O produto com uma variação só parece pedir o cadastro de produto único. O cadastro é sempre com variações, para a variação nova entrar no mesmo produto.
-- O custo na data parece recalculável. Ele é o custo copiado no dia da mudança.
 - O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
