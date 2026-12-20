@@ -4,10 +4,11 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
+    - escrever-texto-de-produto
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico-na-blackzap
@@ -75,6 +76,8 @@ A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo `
 Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
+
+A descrição de cada canal sai do registro adaptada por `escrever-texto-de-produto`, que lê se o canal aceita texto rico.
 
 ### Passo 4
 

@@ -15,7 +15,8 @@ metadata:
 - Segue a habilidade `escrever-copywriting`: responde a intenção do texto, lê os ganchos reais na base do projeto e entrega de 2 a 3 ângulos, cada um com gancho, fonte e o motivo de atrair quem não conhece a marca;
 - Reprova o texto que parece copy, como frase genérica, convite vazio e promessa que ninguém combinou;
 - Confere cada afirmação na fonte e transforma o que não está confirmado em pergunta;
-- Passa o texto escolhido por `redigir-com-tom-de-voz` e, quando é de um post, por `escrever-legenda-do-post`.
+- Passa o texto escolhido por `redigir-com-tom-de-voz` e, quando é de um post, por `escrever-legenda-do-post`;
+- Escreve o título, a descrição, o título de SEO e a meta descrição de um produto por `escrever-texto-de-produto`, com o mix de arquétipos da marca, e pede ao `especialista-de-seo-geo` a revisão do SEO antes de mostrar o texto.
 
 ## O que não faz
 

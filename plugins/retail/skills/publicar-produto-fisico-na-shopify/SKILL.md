@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -69,6 +69,8 @@ Os atributos do produto no registro, como cuidados, características e comprimen
 Quando a descrição muda no registro, valide o texto novo contra o vocabulário, com `redigir-com-tom-de-voz`, e leve-o à loja na mesma passada. Produto que ainda não está na loja: diga que não há o que sincronizar.
 
 A descrição nunca diz os tamanhos à venda nem se um tamanho acabou: a disponibilidade muda a cada venda, e a loja já mostra a variante esgotada riscada. Tire do texto a frase sobre tamanhos antes de gravar.
+
+A descrição da Shopify aceita texto rico: o nome de cada produto e de cada coleção citado no texto vai em negrito, e a palavra estrangeira, em itálico.
 
 ### Passo 7
 

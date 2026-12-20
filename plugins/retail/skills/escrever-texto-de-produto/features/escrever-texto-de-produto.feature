@@ -1,0 +1,31 @@
+# language: pt
+
+Funcionalidade: Escrever texto de produto
+  A habilidade escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, e adapta a descrição a cada canal.
+
+  Regra: o produto vendido abre a descrição
+
+    Exemplo: Produto com acessório incluso
+      Dado que o produto é um colete que vem com um cinto
+      Quando a habilidade escreve a descrição
+      Então o colete abre o texto
+      E o cinto aparece depois, com os jeitos de usar no fim
+
+    Exemplo: Acessório vendido sozinho
+      Dado que o produto é um cinto vendido como produto próprio
+      Quando a habilidade escreve a descrição
+      Então o cinto abre o texto
+
+  Regra: o texto segue o mix de arquétipos
+
+    Exemplo: Mix com um arquétipo principal
+      Dado que a marca tem um arquétipo com o maior peso no mix
+      Quando a habilidade mostra o texto para aprovação
+      Então ela diz onde cada arquétipo aparece no texto
+
+  Regra: o canal decide a formatação
+
+    Exemplo: Canal só com texto simples
+      Dado que o canal aceita só texto simples na descrição
+      Quando a descrição é adaptada ao canal
+      Então ela vai sem negrito e com a lista em hífens
