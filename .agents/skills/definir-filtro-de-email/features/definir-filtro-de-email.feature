@@ -31,3 +31,22 @@ Funcionalidade: Definir filtros de e-mail sem esconder o que a pessoa quer ver
       Então o critério une os dois endereços com OR
       E o assunto inclui "alerta de segurança" além de código e verificação
       E o filtro de domínio exclui esses assuntos
+
+  Regra: Todo aviso de segurança da plataforma fica de fora dos outros filtros dela
+    Exemplo: Aviso de exclusão da conta e de incidente num fornecedor
+      Dado que a plataforma manda o aviso de exclusão da conta pelo endereço de notificações
+      E que manda o aviso de incidente de segurança pelo endereço de uma pessoa do mesmo domínio
+      E que outros filtros dela arquivam e aplicam a etiqueta de concluída
+      Quando o filtro de segurança é ajustado
+      Então o assunto inclui exclusão da conta e aviso de incidente
+      E o critério do remetente cobre o domínio de envio da pessoa
+      E cada outro filtro da plataforma exclui a mesma lista de assuntos
+
+  Regra: Aplicar o filtro ao histórico não troca a categoria
+    Exemplo: Filtro de segurança aplicado às conversas antigas
+      Dado que o filtro aplica a etiqueta de segurança e categoriza como Principal
+      E que "Também aplicar filtro às conversas correspondentes" está marcada
+      Quando o filtro é salvo
+      Então as conversas antigas recebem a etiqueta
+      E a categoria Principal é aplicada a cada conversa antiga à parte
+      E a leitura de volta confere a categoria pelos rótulos da conversa
