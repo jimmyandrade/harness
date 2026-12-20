@@ -71,7 +71,6 @@ flowchart LR
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
     definir_estampa["definir-estampa"]
-    definir_expografia["definir-expografia"]
     definir_feedback_de_cliente["definir-feedback-de-cliente"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
@@ -231,7 +230,6 @@ flowchart LR
   acompanhar_fila_de_revisao --> redigir_com_tom_de_voz
   acompanhar_itens_do_ponto_de_contato --> analisar_regulamento_da_oportunidade
   acompanhar_itens_do_ponto_de_contato --> definir_ativo_imobilizado
-  acompanhar_itens_do_ponto_de_contato --> definir_expografia
   acompanhar_itens_do_ponto_de_contato --> definir_tarefa
   acompanhar_itens_do_ponto_de_contato --> inscrever_na_oportunidade
   acompanhar_itens_do_ponto_de_contato --> organizar_ponto_de_contato
@@ -522,10 +520,6 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_antes_de_perguntar
-  definir_expografia --> acompanhar_itens_do_ponto_de_contato
-  definir_expografia --> anexar_arquivo
-  definir_expografia --> organizar_ponto_de_contato
-  definir_expografia --> projetar_layout_de_feira
   definir_feedback_de_cliente --> definir_composicao_textil
   definir_feedback_de_cliente --> definir_perfil_social
   definir_feedback_de_cliente --> definir_pessoa

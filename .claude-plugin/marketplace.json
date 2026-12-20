@@ -34,7 +34,7 @@
     {
       "name": "retail",
       "source": "./plugins/retail",
-      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, and store policies. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
       "strict": false,
       "skills": [
         "./skills/"

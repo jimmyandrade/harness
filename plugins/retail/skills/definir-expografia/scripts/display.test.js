@@ -1,7 +1,7 @@
 // @ts-check
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { findOverlaps, windowsToClose, findIncompletePieces } from "./expografia.js";
+import { findOverlaps, windowsToClose, findIncompletePieces } from "./display.js";
 
 describe("findOverlaps", () => {
   describe("with two windows of the same contact point that overlap", () => {

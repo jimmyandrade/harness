@@ -4,7 +4,7 @@ locale: en
 
 # retail
 
-Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, and store policies. How they relate is in `README.md`, in this folder.
+Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. How they relate is in `README.md`, in this folder.
 
 ## Features
 
@@ -59,6 +59,21 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering the person in the list, sales, orders, products, and marketing consent
+
+### definir-expografia
+- **Stability**: experimental
+- **Description**: Register, change, and replicate the display of a physical contact point as a version with a date and time window, a hypothesis, and the reason of each piece on its support
+- **Properties**:
+  - Lives at `plugins/retail/skills/definir-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.1
+  - Reads the display list and the pieces list from the project data mapping, and recommends them without creating them when they are missing
+  - Creates a new display, derived from the current one, whenever the setup changes, and closes the current window at the start of the new one
+  - Links each piece to the unit on display, not to the variant, with support, level, side, order, sizes on display, and the reason the person gave
+  - Replicates at the same time by adding the contact point, and at another time by deriving a new display with the pieces copied
+  - Validates the plan with `scripts/display.js` before saving: windows to close, overlaps on the same contact point, and pieces without a unit or a reason
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers closing the open window, overlaps, replication to another contact point, and incomplete pieces
+  - [ ] Three cases validated with the person
 
 ### definir-formato-do-preco
 - **Stability**: experimental
@@ -205,3 +220,18 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Does not register the product, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### registrar-funil-da-expografia
+- **Stability**: experimental
+- **Description**: Record, during a physical contact point, the path of each person in front of the pieces, from passing by to buying or leaving, per unit and on the current display
+- **Properties**:
+  - Lives at `plugins/retail/skills/registrar-funil-da-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.0
+  - Finds the current display through definir-expografia and registers it first when there is none
+  - Turns short sentences told during the event into timed events: passing, stopped, touched, in hand, mirror, trying on, back on the rack, bought, and left
+  - Keeps one state per unit, so the same person can have one piece in the fitting room and another in hand
+  - Records a product presentation as an event that changes no state, with who presented it
+  - Validates each visit with `scripts/funnel.js` before saving, and closes the visits of the window with the sales found by procurar-venda
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers every allowed transition, refused transitions, leaving with a piece in hand, presentations, outcome, and time
+  - [ ] Three cases validated with the person

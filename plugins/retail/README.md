@@ -15,6 +15,7 @@ flowchart LR
     auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     conciliar_venda["conciliar-venda"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
+    definir_expografia["definir-expografia"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
@@ -24,8 +25,11 @@ flowchart LR
     publicar_produto_fisico["publicar-produto-fisico"]
     publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
     publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
+    registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
   subgraph core["Core"]
+    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
+    anexar_arquivo["anexar-arquivo"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
@@ -44,8 +48,10 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     mesclar_registro["mesclar-registro"]
+    organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
+    projetar_layout_de_feira["projetar-layout-de-feira"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -88,6 +94,10 @@ flowchart LR
   definir_cliente_da_loja --> identificar_duplicata
   definir_cliente_da_loja --> procurar_antes_de_perguntar
   definir_cliente_da_loja --> registrar_atendimento
+  definir_expografia --> acompanhar_itens_do_ponto_de_contato
+  definir_expografia --> anexar_arquivo
+  definir_expografia --> organizar_ponto_de_contato
+  definir_expografia --> projetar_layout_de_feira
   definir_formato_do_preco --> registrar_preco_de_produto_fisico
   definir_politica --> definir_artigo_da_base_de_conhecimento
   definir_politica --> definir_tarefa
@@ -145,4 +155,7 @@ flowchart LR
   publicar_produto_fisico_na_shopify --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_shopify --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_na_shopify --> sincronizar_estoque_dos_canais
+  registrar_funil_da_expografia --> definir_expografia
+  registrar_funil_da_expografia --> lancar_venda
+  registrar_funil_da_expografia --> procurar_venda
 ```

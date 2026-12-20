@@ -3,7 +3,7 @@ name: definir-expografia
 description: Cadastra, troca e replica a expografia de um ponto de contato físico como uma versão com janela de data e hora, hipótese e o motivo de cada peça no suporte. Usada quando a montagem do estande muda, como peças, araras ou manequim, mesmo sem dizer expografia. NÃO serve para listar os bens levados, projetar a planta da feira nem registrar o funil.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - acompanhar-itens-do-ponto-de-contato
     - anexar-arquivo
@@ -124,7 +124,7 @@ Li a expografia vigente do ponto, aberta desde as 10h. Criei uma nova, derivada 
 
 ## Scripts disponíveis
 
-- `scripts/expografia.js`: valida o plano. Lê em JSON, pela entrada padrão, `windows` (as expografias do ponto, cada uma com `id`, `points`, `start` e `end`), `next` (a expografia nova) e `pieces` (cada peça com `order`, `unit` e `reason`). Devolve `close`, as janelas a fechar e o fim de cada uma; `overlaps`, as janelas que se sobrepõem no mesmo ponto depois de fechar; e `incompletePieces`, as peças sem unidade ou sem motivo. O teste é `scripts/expografia.test.js`, em Node.
+- `scripts/display.js`: valida o plano. Lê em JSON, pela entrada padrão, `windows` (as expografias do ponto, cada uma com `id`, `points`, `start` e `end`), `next` (a expografia nova) e `pieces` (cada peça com `order`, `unit` e `reason`). Devolve `close`, as janelas a fechar e o fim de cada uma; `overlaps`, as janelas que se sobrepõem no mesmo ponto depois de fechar; e `incompletePieces`, as peças sem unidade ou sem motivo. O teste é `scripts/display.test.js`, em Node.
 
-1. Rode `node scripts/expografia.js` com o plano na entrada padrão.
+1. Rode `node scripts/display.js` com o plano na entrada padrão.
 2. Para testar, rode `node --test` na pasta `scripts/`.
