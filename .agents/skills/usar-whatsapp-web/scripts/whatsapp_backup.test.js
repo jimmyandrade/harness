@@ -234,4 +234,24 @@ describe("waBackup.run", () => {
     assert.equal(result.chats, 2);
     assert.deepEqual(saved.filter((_, i) => i % 2 === 0), ["Nova.json", "Meio.json", "indice.json"]);
   });
+
+  it("with single, saves every chat and the index in one file, for a Chrome that asks where to save each one", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [
+      chat({ name: "Ana", t: 2, noEarlier: true, msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })] }, calls),
+      chat({ name: "Loja", t: 1, msgs: [msg({ at: "2026-12-14T09:00", text: "ola" })] }, calls),
+    ];
+    const saved = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats, calls, loader: false }).run({ save: saver(saved), single: true }));
+
+    assert.equal(result.chats, 2);
+    assert.equal(saved.length, 2);
+    assert.match(saved[0], /^whatsapp-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    const file = JSON.parse(saved[1]);
+    assert.equal(file.chats, 2);
+    assert.equal(file.messages, 2);
+    assert.deepEqual(file.incomplete, [{ name: "Loja", reason: "no-loader" }]);
+    assert.deepEqual(file.conversations.map((/** @type {any} */ c) => [c.chat, c.complete, c.messages.length]), [["Ana", true, 1], ["Loja", false, 1]]);
+  });
 });

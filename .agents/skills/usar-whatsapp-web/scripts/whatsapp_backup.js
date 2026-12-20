@@ -6,6 +6,8 @@
 //                                              // plus `indice.json` (chats, messages, and the ones that came incomplete)
 //   await waBackup.run({ maxRounds: 400 })     // how many times to ask the page for earlier messages, per chat
 //   await waBackup.run({ limit: 5, maxRounds: 2 }) // a quick test: only the 5 newest chats, a little history each
+//   await waBackup.run({ single: true })       // everything in one `whatsapp-backup-<date>.json`: for a Chrome that asks
+//                                              // where to save each file, even with the setting shown off (a policy)
 // Chrome may ask to allow multiple downloads: allow it, or the files after the first are dropped.
 // It reads the page's own models, like `waData` in whatsapp_web.js (window.require("WAWebCollections") and
 // "WAWebChatLoadMessages"): not an official path, it breaks when the page updates. It only reads: it sends, reacts,
@@ -148,9 +150,9 @@
   }
 
   /**
-   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number}} [options]
+   * @param {{save?: (name: string, text: string) => unknown, maxRounds?: number, limit?: number, single?: boolean}} [options]
    */
-  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity } = {}) {
+  async function run({ save = download, maxRounds = DEFAULT_ROUNDS, limit = Infinity, single = false } = {}) {
     const c = req("WAWebCollections");
     if (!c || !c.Chat) return { ok: false, reason: "no-modules" };
     const loader = req("WAWebChatLoadMessages");
@@ -164,6 +166,8 @@
     const incomplete = [];
     /** @type {{name: string, reason: string}[]} */
     const failed = [];
+    /** @type {unknown[]} */
+    const conversations = [];
     let messages = 0;
     for (const chat of chats) {
       const name = titleOf(chat);
@@ -174,7 +178,9 @@
         for (let n = 2; used.has(base); n += 1) base = `${safe(name)} (${n})`;
         used.add(base);
         const file = `${base}.json`;
-        await save(file, JSON.stringify({ chat: name, id: String((chat.id && chat.id._serialized) || ""), complete: history.complete, messages: list }, null, 1));
+        const conversation = { chat: name, id: String((chat.id && chat.id._serialized) || ""), complete: history.complete, messages: list };
+        if (single) conversations.push(conversation);
+        else await save(file, JSON.stringify(conversation, null, 1));
         rows.push({ name, file, messages: list.length, complete: history.complete });
         messages += list.length;
         if (!history.complete) incomplete.push({ name, reason: history.reason || "unknown" });
@@ -183,7 +189,9 @@
       }
     }
     const when = stamp(Date.now() / 1000);
-    await save("indice.json", JSON.stringify({ at: when, chats: rows.length, messages, rows, incomplete, failed }, null, 1));
+    const index = { at: when, chats: rows.length, messages, rows, incomplete, failed };
+    if (single) await save(`whatsapp-backup-${when.slice(0, 10)}.json`, JSON.stringify({ ...index, conversations }));
+    else await save("indice.json", JSON.stringify(index, null, 1));
     return { ok: true, chats: rows.length, messages, incomplete, failed };
   }
 
