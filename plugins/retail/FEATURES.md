@@ -8,6 +8,20 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 
 ## Features
 
+### analisar-expografia
+- **Stability**: experimental
+- **Description**: Compare the displays of a physical contact point by the rate of each stage of the stand funnel and the time of the visit, and suggest the next display to test
+- **Properties**:
+  - Lives at `plugins/retail/skills/analisar-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.0
+  - Reads the visits recorded by registrar-funil-da-expografia and compares only displays of the same contact point
+  - Points to the stage where each display loses the largest share of people, and splits visits with and without a product presentation
+  - Marks a display with fewer visits than `Mínimo de visitas por expografia` as an insufficient sample and leaves it out of the choice
+  - Suggests the next display from the one that converted more, changing one thing aimed at its biggest loss, with the hypothesis
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers stage rates, the biggest loss, the presentation split, the insufficient sample, and different contact points
+  - [ ] Three cases validated with the person
+
 ### associar-venda-a-pessoa
 - **Stability**: experimental
 - **Description**: Decide who the person of a sale is, checking the name, the payer, and namesakes before linking, label the contact who paid, and decide when an in-person sale to a consumer can stay without a person
