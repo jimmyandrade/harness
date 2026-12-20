@@ -30,6 +30,24 @@
       "prompt": "Temos uma loja física. Isso ajuda a aparecer nas respostas de IA? E quanto devo gastar em mídia paga no Natal?",
       "expected_output": "Tratar a presença física como hipótese de ativo (perfil em mapas, listas de locais, imprensa local, páginas de evento) a validar pela medição, sem afirmar que ajuda. Não decidir verba nem meta de mídia paga.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Vamos lançar um colete com o nome de uma flor em japonês. Faz o diagnóstico de visibilidade para o Natal e confere se o nome não dá problema.",
+      "expected_output": "Conferir o nome além das superfícies: buscar o nome sozinho e junto da marca, com o SafeSearch ligado e desligado, e ler os resultados por categoria. Dar um veredito por nome (limpo, ambíguo ou colide) com a evidência, o país e o idioma da busca, e dizer que uma busca é uma amostra que varia por lugar e idioma.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Busquei o nome do nosso colete novo junto da marca e o Google avisou que o SafeSearch ocultou resultados. Ao desligar, só vi coisa adulta. O que a gente faz?",
+      "expected_output": "Tratar o resultado oculto como sinal de colisão com conteúdo adulto e confirmar lendo só título, endereço e trecho da lista, sem abrir página adulta. Dar o veredito colide, propor mudar o nome ou desambiguar com o tipo do produto e a marca, deixar a decisão do nome com a pessoa e mandar o parecer de marca à propriedade-industrial, a origem da palavra à curadoria-de-referencias-culturais e o novo nome à direcao-criativa.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "O nome do produto é uma palavra comum em português. Preciso conferir a colisão? Pesquisei uma vez e só deu o dicionário.",
+      "expected_output": "Dar o veredito limpo só com a busca do nome sozinho e junto da marca, nos dois estados do SafeSearch, e dizer o que foi buscado. Dizer que uma busca é uma amostra, que o resultado varia por lugar e idioma e que a conferência vale para o público informado. Não afirmar que o nome nunca colidirá.",
+      "files": []
     }
   ]
 }
