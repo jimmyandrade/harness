@@ -21,3 +21,13 @@ Funcionalidade: Definir filtros de e-mail sem esconder o que a pessoa quer ver
       Quando a triagem revisa os filtros existentes
       Então o filtro é mantido
       E a resposta não propõe excluí-lo por causa do volume
+
+  Regra: O filtro de código e alerta cobre todos os endereços da plataforma
+    Exemplo: Plataforma que manda o código de um domínio e o alerta de outro
+      Dado que a plataforma manda o código de verificação de um endereço com ".com"
+      E que manda o alerta de segurança do mesmo nome com ".com.br"
+      E que um filtro de domínio do ".com.br" aplica a etiqueta financeira
+      Quando o filtro de código e alerta é criado
+      Então o critério une os dois endereços com OR
+      E o assunto inclui "alerta de segurança" além de código e verificação
+      E o filtro de domínio exclui esses assuntos
