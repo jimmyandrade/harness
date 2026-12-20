@@ -4,7 +4,7 @@ description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou t
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -59,6 +59,8 @@ Sem a lista, diga a limitação e sugira a estrutura do Passo 4. Não crie banco
 
 Leia a evidência antes de perguntar: valor, data e hora no fuso da conta de origem, quem enviou e quem recebeu, as duas contas, o ID da transação e a finalidade que a pessoa disse. Confira, no cadastro da conta por `definir-conta-bancaria`, a conta de destino: o documento da chave Pix do comprovante tem de bater. Na entrada de dinheiro, ela é da empresa. No pagamento direto à terceira, o destino é a recebedora do gasto e a conta de origem é pessoal, pelo CPF do comprovante.
 
+Na entrada por cobrança no cartão, pela maquininha ou por link do meio de pagamento, abra o detalhe da cobrança: valor bruto, taxas, líquido, cartão, parcelas e o número da cobrança. O meio de pagamento chama essa cobrança de venda, mas ela não é venda: no registro, no comentário e na resposta, chame de cobrança.
+
 Sem a finalidade, ou sem saber se haverá devolução, pergunte uma vez. Não conclua a natureza pelo valor, redondo ou não.
 
 ### Passo 3
@@ -69,10 +71,11 @@ O parecer diz o que o enquadramento da empresa permite. Uma empresa sem sócio, 
 
 ### Passo 4
 
-Procure antes de criar, pelo ID da transação e, sem ele, por valor, data e pessoa. Achada, complete a página e não duplique. Crie uma página por movimentação, com os nomes de propriedade lidos nas instruções do projeto:
+Procure antes de criar, pelo ID da transação ou da cobrança e, sem eles, por valor, data e pessoa. Achada, complete a página e não duplique. Crie uma página por movimentação, com os nomes de propriedade lidos nas instruções do projeto:
 
 - título, sentido (entrada ou saída da empresa), natureza e valor;
-- data e hora, conta de origem, conta de destino (vazia no pagamento direto à terceira), pessoa e ID da transação;
+- data e hora, conta de origem, conta de destino (vazia no pagamento direto à terceira) e pessoa;
+- ID da transação no extrato e, em campo separado, ID da cobrança no cartão (vazio no Pix);
 - comprovante, finalidade, forma de devolução e situação de conciliação;
 - empréstimo que a devolução quita e saldo a devolver;
 - viagem, despesa ou venda relacionada.
@@ -84,6 +87,8 @@ Propriedade que falta não é criada. Diga a limitação, grave o dado num comen
 A devolução em dinheiro é outra movimentação, de sentido contrário, ligada ao empréstimo que quita. O saldo a devolver sai da soma lida na lista, nunca refeito pela conversa. A devolução em produtos é venda: siga `lancar-venda` com o parecer e ligue a venda à movimentação.
 
 A despesa que o dinheiro financia segue `lancar-despesa-da-empresa`. Paga pela conta da empresa, o dinheiro da pessoa não vira despesa. Paga direto pela pessoa, a despesa leva a pessoa como quem pagou, o caixa bancário da empresa não muda e a movimentação registra só a contrapartida. Histórico, decisão e conversa vão em comentário datado na página, nunca no corpo.
+
+A página citada no comentário, como a movimentação ligada ou a conta, entra como menção nativa da ferramenta, não como código nem link solto. Depois de gravar, releia o comentário e confira que cada menção virou menção. Se ela aparecer como texto, corrija o comentário.
 
 ### Passo 6
 
@@ -162,6 +167,7 @@ Criei uma movimentação de saída ligada ao empréstimo e li o saldo a devolver
 - A despesa que o dinheiro paga parece a própria movimentação. São duas páginas, e a despesa sai da conta da empresa ou direto da pessoa.
 - O pagamento direto da pessoa à terceira parece não ter movimentação, porque a conta da empresa não foi usada. A empresa passa a dever à pessoa, ou a receber uma doação, e isso é movimentação.
 - O nome do banco de movimentações não é padrão do core. Ele vem das instruções do projeto ou da pessoa.
+- A cobrança no cartão parece venda, porque o meio de pagamento a chama assim. É o caminho do dinheiro da pessoa até a empresa: o número dela fica separado do ID do extrato e nunca leva o nome de venda.
 - O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
 
 ## Scripts disponíveis
