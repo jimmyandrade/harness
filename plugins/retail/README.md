@@ -11,6 +11,7 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph retail["retail"]
+    analisar_expografia["analisar-expografia"]
     associar_venda_a_pessoa["associar-venda-a-pessoa"]
     auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     conciliar_venda["conciliar-venda"]
@@ -68,6 +69,8 @@ flowchart LR
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
   end
+  analisar_expografia --> definir_expografia
+  analisar_expografia --> registrar_funil_da_expografia
   associar_venda_a_pessoa --> definir_cliente_da_loja
   associar_venda_a_pessoa --> definir_janela_de_contato
   associar_venda_a_pessoa --> definir_pessoa
