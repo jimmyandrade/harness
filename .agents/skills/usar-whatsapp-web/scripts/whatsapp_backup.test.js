@@ -47,7 +47,7 @@ const msg = ({ at, out = false, text = "", type = "chat", author, caption }) => 
  * Loads the page script with fake internal modules.
  * @param {{chats?: any[], calls?: string[], loader?: boolean}} page
  */
-function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}) {
+function load({ chats = [], calls = [], loader = true, signature = "chat", document = undefined } = {}) {
   const window = /** @type {any} */ ({});
   window.require = (/** @type {string} */ name) => {
     if (name === "WAWebCollections") return { Chat: collection(chats, calls), Label: collection([], calls) };
@@ -76,8 +76,24 @@ function load({ chats = [], calls = [], loader = true, signature = "chat" } = {}
     }
     throw new Error(`no module ${name}`);
   };
-  vm.runInNewContext(source, { window, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON, Error });
+  vm.runInNewContext(source, { window, document, setTimeout: (/** @type {any} */ f) => f(), Promise, Array, String, Map, Set, Date, Math, Number, RegExp, Object, JSON, Error });
   return window.waBackup;
+}
+
+/** A page with just enough DOM for the progress panel. */
+function fakeDocument() {
+  /** @type {Record<string, any>} */
+  const byId = {};
+  const make = (/** @type {string} */ tag) => {
+    const node = /** @type {any} */ ({ tag, style: {}, children: [], textContent: "", listeners: {} });
+    Object.defineProperty(node, "id", { set(v) { byId[v] = node; }, get() { return ""; } });
+    node.append = (/** @type {any[]} */ ...c) => { node.children.push(...c); };
+    node.replaceChildren = (/** @type {any[]} */ ...c) => { node.children = c; };
+    node.addEventListener = (/** @type {string} */ e, /** @type {Function} */ f) => { node.listeners[e] = f; };
+    return node;
+  };
+  const text = (/** @type {any} */ n) => [n.textContent, ...n.children.map(text)].filter(Boolean).join(" | ");
+  return { createElement: make, getElementById: (/** @type {string} */ id) => byId[id] || null, body: { appendChild() {} }, panelText: () => text(byId["wa-backup-panel"]), panel: () => byId["wa-backup-panel"] };
 }
 
 /** Copies a value out of the page's realm, so deepEqual compares plain objects. @param {any} x */
@@ -289,6 +305,38 @@ function partial(name, time, plan, calls) {
 /** Three calls that bring nothing: one attempt that stops, with the default patience of 3. */
 const NOTHING = [null, null, null];
 
+/** One call that brings one earlier message. */
+const ONE = () => [msg({ at: "2026-12-13T08:00", text: "mais" })];
+
+/** An attempt that brings one message and then stops, at a patience of `still`. @param {number} still */
+const SOME = (still) => [ONE(), ...Array(still).fill(null)];
+
+describe("progress panel", () => {
+  it("draws the run progress on the page by default", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const doc = fakeDocument();
+    const ana = chat({ name: "Ana", msgs: [msg({ at: "2026-12-15T09:00", text: "oi" })], noEarlier: true }, calls);
+
+    await load({ chats: [ana], calls, document: doc }).run({ save: saver([]), single: true });
+
+    assert.match(doc.panelText(), /Backup das conversas/);
+    assert.match(doc.panelText(), /1 de 1/);
+    assert.match(doc.panelText(), /salvo/);
+  });
+
+  it("draws the retry progress with a button that stops and saves", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const doc = fakeDocument();
+    const page = load({ chats: [partial("Ana", 1, ["end"], calls)], calls, document: doc });
+
+    await page.retry({ save: saver([]) });
+
+    assert.match(doc.panelText(), /1 de 1 completas/);
+    const button = doc.panel().children.find((/** @type {any} */ n) => n.tag === "button");
+    assert.ok(button === undefined || typeof button.listeners.click === "function");
+  });
+});
+
 describe("waBackup.retry", () => {
   it("retries only the partial chats and saves them in one file, with how they ended", async () => {
     const calls = /** @type {string[]} */ ([]);
@@ -307,7 +355,7 @@ describe("waBackup.retry", () => {
 
   it("tries a chat twice, then sends it to the end of the queue and goes to the next", async () => {
     const calls = /** @type {string[]} */ ([]);
-    const lenta = partial("Lenta", 2, [...NOTHING, ...NOTHING, "end"], calls);
+    const lenta = partial("Lenta", 2, [...SOME(3), ...SOME(5), "end"], calls);
     const rapida = partial("Rapida", 1, ["end"], calls);
     const order = /** @type {string[]} */ ([]);
 
@@ -317,9 +365,22 @@ describe("waBackup.retry", () => {
     assert.equal(result.complete, 2);
   });
 
+  it("gives up at once on a chat whose attempt brings nothing: the web has no more of its history", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const vazia = partial("Vazia", 2, [...NOTHING, "end"], calls);
+    const rapida = partial("Rapida", 1, ["end"], calls);
+    const order = /** @type {string[]} */ ([]);
+
+    const result = plain(await load({ chats: [vazia, rapida], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => order.push(`${p.chat}:${p.attempt}:${p.complete}`) }));
+
+    assert.deepEqual(order, ["Vazia:1:false", "Rapida:1:true"]);
+    assert.deepEqual(result.partial, [{ name: "Vazia", attempts: 1, reason: "sem-historico-no-web" }]);
+    assert.equal(result.passes, 1);
+  });
+
   it("grows the patience on each new pass of the queue", async () => {
     const calls = /** @type {string[]} */ ([]);
-    const lenta = partial("Lenta", 1, [...NOTHING, ...NOTHING, null, null, null, null, "end"], calls);
+    const lenta = partial("Lenta", 1, [...SOME(3), ...SOME(5), "end"], calls);
     const steps = /** @type {any[]} */ ([]);
 
     await load({ chats: [lenta], calls }).retry({ save: saver([]), progress: (/** @type {any} */ p) => steps.push(p) });
@@ -331,10 +392,9 @@ describe("waBackup.retry", () => {
     assert.ok(passTwo[0].still > passOne[0].still);
   });
 
-  it("grows the patience at once when a second attempt still brings messages", async () => {
+  it("grows the patience at once when an attempt that stopped still brought messages", async () => {
     const calls = /** @type {string[]} */ ([]);
-    const more = [msg({ at: "2026-12-13T08:00", text: "mais" })];
-    const ana = partial("Ana", 2, [...NOTHING, more, null, null, null, "end"], calls);
+    const ana = partial("Ana", 2, [ONE(), ...NOTHING, "end"], calls);
     const bia = partial("Bia", 1, ["end"], calls);
     const steps = /** @type {any[]} */ ([]);
 
@@ -347,13 +407,13 @@ describe("waBackup.retry", () => {
 
   it("stops after the last pass and lists the chats still partial", async () => {
     const calls = /** @type {string[]} */ ([]);
-    const never = partial("Nunca", 1, [], calls);
+    const never = partial("Nunca", 1, [...SOME(3), ...SOME(5), ...SOME(9), ...SOME(11)], calls);
     const saved = /** @type {string[]} */ ([]);
 
     const result = plain(await load({ chats: [never], calls }).retry({ save: saver(saved), progress: () => {}, maxPasses: 2 }));
 
     assert.equal(result.complete, 0);
-    assert.deepEqual(result.partial, [{ name: "Nunca", attempts: 4 }]);
+    assert.deepEqual(result.partial, [{ name: "Nunca", attempts: 4, reason: "history-stopped" }]);
     assert.equal(JSON.parse(saved[1]).conversations[0].complete, false);
   });
 
