@@ -8,6 +8,11 @@
 //   await waBackup.run({ limit: 5, maxRounds: 2 }) // a quick test: only the 5 newest chats, a little history each
 //   await waBackup.run({ single: true })       // everything in one `whatsapp-backup-<date>.json`: for a Chrome that asks
 //                                              // where to save each file, even with the setting shown off (a policy)
+//   await waBackup.retry()                     // tries again the chats that stopped before the start of their history:
+//                                              // two attempts each, then to the end of the queue; the patience grows
+//                                              // on each pass and when an attempt still brought messages. One file,
+//                                              // whatsapp-backup-retentativa-<date>.json, with the chats it tried.
+//   waBackup.stop()                            // ends run or retry after the current attempt; what was loaded is saved
 // After each chat it logs `[waBackup] 120/518 conversas · 3456 mensagens` to the console; pass `progress` to replace it.
 // Chrome may ask to allow multiple downloads: allow it, or the files after the first are dropped.
 // It reads the page's own models, like `waData` in whatsapp_web.js (window.require("WAWebCollections") and
@@ -114,7 +119,7 @@
    * @param {any} chat @param {any} loader @param {number} maxRounds
    * @returns {Promise<{complete: boolean, reason?: string}>}
    */
-  async function loadHistory(chat, loader, maxRounds) {
+  async function loadHistory(chat, loader, maxRounds, patience = { waitMs: STEP_WAIT_MS, still: 3 }) {
     const noEarlier = () => Boolean((chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs) || chat.noEarlierMsgs);
     if (noEarlier()) return { complete: true };
     if (!loader || typeof loader.loadEarlierMsgs !== "function") return { complete: false, reason: "no-loader" };
@@ -126,10 +131,10 @@
       } catch (error) {
         return { complete: false, reason: `loader-error: ${String(error && /** @type {any} */ (error).message ? /** @type {any} */ (error).message : error)}` };
       }
-      await sleep(STEP_WAIT_MS);
+      await sleep(patience.waitMs);
       if (noEarlier()) return { complete: true };
       still = loaded(chat).length === before ? still + 1 : 0;
-      if (still >= 3) return { complete: false, reason: "history-stopped" };
+      if (still >= patience.still) return { complete: false, reason: "history-stopped" };
     }
     return { complete: false, reason: "rounds-ended" };
   }
@@ -176,7 +181,9 @@
     const conversations = [];
     let messages = 0;
     let done = 0;
+    stopping = false;
     for (const chat of chats) {
+      if (stopping) break;
       const name = titleOf(chat);
       try {
         const history = await loadHistory(chat, loader, maxRounds);
@@ -204,5 +211,88 @@
     return { ok: true, chats: rows.length, messages, incomplete, failed };
   }
 
-  /** @type {any} */ (window).waBackup = { run };
+  let stopping = false;
+  /** Ends run or retry after the current attempt. */
+  function stop() {
+    stopping = true;
+  }
+
+  const MAX_WAIT_MS = 8000;
+  const MAX_STILL = 15;
+  /** @param {{waitMs: number, still: number}} p */
+  const grow = (p) => ({ waitMs: Math.min(MAX_WAIT_MS, p.waitMs * 2), still: Math.min(MAX_STILL, p.still + 2) });
+
+  /** @param {any} step */
+  function logRetry(step) {
+    if (typeof console === "undefined") return;
+    const state = step.complete ? "completa" : "parcial";
+    console.log(`[waBackup] passada ${step.pass} · ${step.done}/${step.total} · tentativa ${step.attempt} ${state} · ${step.complete_total} completas · paciência ${step.waitMs} ms × ${step.still}`);
+  }
+
+  /**
+   * Tries again every chat that has not reached the start of its history, in a queue: two attempts each, then the
+   * chat goes to the end of the queue and the next one is tried. The patience (the wait after each request and how
+   * many requests in a row may bring nothing) grows on each new pass, and at once when an attempt that stopped still
+   * brought messages, a sign the patience was short. Saves one file with the chats it tried.
+   * @param {{save?: (name: string, text: string) => unknown, progress?: (step: any) => unknown, maxPasses?: number, attemptsPerTurn?: number, waitMs?: number, still?: number}} [options]
+   */
+  async function retry({ save = download, progress = logRetry, maxPasses = 5, attemptsPerTurn = 2, waitMs = 500, still = 3 } = {}) {
+    const c = req("WAWebCollections");
+    if (!c || !c.Chat) return { ok: false, reason: "no-modules" };
+    const loader = req("WAWebChatLoadMessages");
+    if (!loader || typeof loader.loadEarlierMsgs !== "function") return { ok: false, reason: "no-loader" };
+    const ended = (/** @type {any} */ chat) => Boolean((chat.msgs && chat.msgs.msgLoadState && chat.msgs.msgLoadState.noEarlierMsgs) || chat.noEarlierMsgs);
+    const kind = (/** @type {any} */ chat) => String((chat.id && chat.id._serialized) || "").split("@")[1] || "";
+    const targets = c.Chat.getModelsArray()
+      .slice()
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => (b.t || 0) - (a.t || 0))
+      .filter((/** @type {any} */ chat) => !ended(chat) && !["broadcast", "newsletter"].includes(kind(chat)));
+    /** @type {Map<any, {attempts: number, complete: boolean}>} */
+    const state = new Map(targets.map((/** @type {any} */ chat) => [chat, { attempts: 0, complete: false }]));
+    let patience = { waitMs, still };
+    let queue = targets.slice();
+    let pass = 1;
+    let complete = 0;
+    stopping = false;
+    while (queue.length && pass <= maxPasses && !stopping) {
+      /** @type {any[]} */
+      const next = [];
+      let done = 0;
+      const total = queue.length;
+      for (const chat of queue) {
+        if (stopping) { next.push(chat); continue; }
+        const entry = /** @type {{attempts: number, complete: boolean}} */ (state.get(chat));
+        for (let turn = 0; turn < attemptsPerTurn && !entry.complete && !stopping; turn += 1) {
+          const before = loaded(chat).length;
+          const used = patience;
+          let history;
+          try {
+            history = await loadHistory(chat, loader, DEFAULT_ROUNDS, used);
+          } catch (error) {
+            history = { complete: false, reason: String(error) };
+          }
+          entry.attempts += 1;
+          if (history.complete) { entry.complete = true; complete += 1; }
+          else if (loaded(chat).length > before) patience = grow(patience);
+          progress({ pass, done: done + (entry.complete || turn === attemptsPerTurn - 1 ? 1 : 0), total, chat: titleOf(chat), attempt: entry.attempts, complete: entry.complete, complete_total: complete, waitMs: used.waitMs, still: used.still });
+        }
+        done += 1;
+        if (!entry.complete) next.push(chat);
+      }
+      queue = next;
+      if (queue.length && !stopping) { patience = grow(patience); pass += 1; }
+    }
+    const conversations = targets.map((/** @type {any} */ chat) => {
+      const name = titleOf(chat);
+      const entry = /** @type {{attempts: number, complete: boolean}} */ (state.get(chat));
+      return { chat: name, id: String((chat.id && chat.id._serialized) || ""), complete: entry.complete, attempts: entry.attempts, messages: shape(chat, name) };
+    });
+    const partial = conversations.filter((x) => !x.complete).map((x) => ({ name: x.chat, attempts: x.attempts }));
+    const when = stamp(Date.now() / 1000);
+    const summary = { at: when, retried: targets.length, complete, partial, stopped: stopping, passes: Math.min(pass, maxPasses), waitMs: patience.waitMs, still: patience.still };
+    await save(`whatsapp-backup-retentativa-${when.slice(0, 10)}.json`, JSON.stringify({ ...summary, conversations }));
+    return { ok: true, ...summary };
+  }
+
+  /** @type {any} */ (window).waBackup = { run, retry, stop };
 })();
