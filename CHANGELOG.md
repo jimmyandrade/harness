@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.166.0](https://github.com/jimmyandrade/harness/compare/v1.165.0...v1.166.0) (2026-12-20)
+
+
+### Features
+
+* **retail:** add the visual-merchandising agent ([#2121](https://github.com/jimmyandrade/harness/issues/2121)) ([#2141](https://github.com/jimmyandrade/harness/issues/2141)) ([ba6f789](https://github.com/jimmyandrade/harness/commit/ba6f78998d4944b31d18399f1788a3d6f86f54f7))
+
 ## [1.165.0](https://github.com/jimmyandrade/harness/compare/v1.164.0...v1.165.0) (2026-12-20)
 
 
