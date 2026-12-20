@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.165.0](https://github.com/jimmyandrade/harness/compare/v1.164.0...v1.165.0) (2026-12-20)
+
+
+### Features
+
+* **analisar-expografia:** compare displays by the stand funnel ([#2120](https://github.com/jimmyandrade/harness/issues/2120)) ([#2132](https://github.com/jimmyandrade/harness/issues/2132)) ([0a85703](https://github.com/jimmyandrade/harness/commit/0a8570362bfe830a83c801e3aef22efb77fae394))
+* **definir-empresa:** record the AI review date and version on each company ([#2139](https://github.com/jimmyandrade/harness/issues/2139)) ([bd9cc28](https://github.com/jimmyandrade/harness/commit/bd9cc28bc8f2ef4b47ce43c440fd673a446af70b))
+* **definir-filtro-de-email:** cover every sender domain of a platform's codes and alerts ([#2133](https://github.com/jimmyandrade/harness/issues/2133)) ([9f57c72](https://github.com/jimmyandrade/harness/commit/9f57c72689ddd21493596839ab86ae200c4f4d18)), refs [#2134](https://github.com/jimmyandrade/harness/issues/2134)
+* **definir-filtro-de-email:** keep every platform security notice out of its other filters ([#2137](https://github.com/jimmyandrade/harness/issues/2137)) ([f40b029](https://github.com/jimmyandrade/harness/commit/f40b02968a998b6ba72276bd4b70ea981f934880)), refs [#2136](https://github.com/jimmyandrade/harness/issues/2136)
+* **registrar-aporte-ou-retirada:** keep card charge ID apart from statement ID ([#2130](https://github.com/jimmyandrade/harness/issues/2130)) ([dccd5cc](https://github.com/jimmyandrade/harness/commit/dccd5cc7e2c240d7669374cd93cb4fc49e080496))
+* **registrar-preco-de-produto-fisico:** rename a channel product found by its old name ([#2140](https://github.com/jimmyandrade/harness/issues/2140)) ([5de7420](https://github.com/jimmyandrade/harness/commit/5de74204d284f3d1ae5d936382c4fa113a086304))
+* **usar-whatsapp-web:** back up chats, retry partial ones and send profiles and history to Notion ([#2135](https://github.com/jimmyandrade/harness/issues/2135)) ([51eb80e](https://github.com/jimmyandrade/harness/commit/51eb80e198f16e083a978f7f2c2ac263af97f8a7))
+
 ## [1.164.0](https://github.com/jimmyandrade/harness/compare/v1.163.0...v1.164.0) (2026-12-20)
 
 
