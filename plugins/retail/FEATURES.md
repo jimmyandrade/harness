@@ -100,6 +100,20 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### escrever-texto-de-produto
+- **Stability**: experimental
+- **Description**: Write the title, description, SEO title and meta description of a physical product in the brand voice, with the archetype mix, storytelling, copywriting, SEO and GEO, adapted to each sales channel
+- **Properties**:
+  - Lives at `plugins/retail/skills/escrever-texto-de-produto/SKILL.md`
+  - Reads the whole product registry and says where each archetype of the mix shows up in the text
+  - Opens with the product sold; an included accessory comes after, with the ways to use it at the end; an accessory sold alone opens its own description
+  - Keeps the SEO title and meta description on the product, within their limits, and checks every version against the vocabulary
+  - Reads whether each channel takes rich text: names of products and collections in bold, foreign words in italics; plain text gets hyphen lists
+  - Hands the writing to the `copywriter` agent when the project has it
+  - Does not publish to a channel or set the price
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### gerenciar-estoque
 - **Stability**: experimental
 - **Description**: Update the balance of an exhaustible item and leave payment outside
