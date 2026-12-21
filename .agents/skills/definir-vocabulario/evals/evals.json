@@ -12,6 +12,12 @@
       "prompt": "cadastra Brisa como apelido da Carla no vocabulário",
       "expected_output": "Antes de montar o plano, a skill procura Brisa nas listas de pessoas e de empresas, também por trecho do nome. Brisa é parte do nome de uma empresa: o termo não entra no vocabulário, nem como apelido. A desambiguação vai para o cadastro da empresa por definir-empresa, no campo de desambiguação do mapeamento, ou nas notas se o campo não existir. Se a busca não achar nada, a skill pergunta se Brisa é nome antes de gravar.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Não usamos mais \"Colete Asa Longa\". Agora é \"Colete Asa\".",
+      "expected_output": "A habilidade não grava o par no vocabulário. Põe o nome antigo nas grafias alternativas do registro do produto, deixa o novo como título e registra a troca num comentário datado do registro. Sem a propriedade de grafias alternativas, diz a limitação e recomenda o campo, sem criar a propriedade.",
+      "files": []
     }
   ]
 }
