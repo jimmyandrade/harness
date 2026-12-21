@@ -3,11 +3,12 @@ name: registrar-funil-da-expografia
 description: Registra, durante um ponto de contato físico, o caminho de cada pessoa diante das peças, de passar a comprar ou sair, por unidade e na expografia vigente, com o tempo no estande e a apresentação do produto. Usada quando a pessoa conta o que o público faz no estande, mesmo sem dizer funil. NÃO serve para cadastrar a expografia, comparar expografias nem lançar a venda.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-expografia
     - evoluir-habilidade
     - lancar-venda
+    - ler-visita-em-video
     - procurar-venda
 ---
 
@@ -45,6 +46,8 @@ Durante o ponto, a pessoa conta em frases curtas, como "a moça de verde parou, 
 | Saiu | `left` | pessoa |
 
 Apresentar o produto não é estado: é um evento `presentation`, com a unidade e quem atendeu, que não muda o estado de nada. Trocar de tamanho no provador é Provando de novo.
+
+Quando a pessoa manda um vídeo do estande, real ou simulado, leia-o com `ler-visita-em-video`, que devolve os eventos desta tabela.
 
 Não interrompa o atendimento com perguntas. Guarde as dúvidas, como qual unidade era ou a hora exata, e pergunte numa pausa. A unidade que a frase não diz entra com um identificador provisório, e a visita não é gravada até a pessoa dizer qual unidade era.
 
