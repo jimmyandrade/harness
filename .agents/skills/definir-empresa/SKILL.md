@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Cadastrar, atualizar, validar ou consolidar uma empresa na lista de empresas é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de empresas do mapeamento de dados do projeto. O nome de cada propriedade e as opções vêm desse mapeamento.
 
-Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, o CNAE principal e os CNAEs secundários, a desambiguação, que diz o que um nome ou parte dele não é, a data e a versão da revisão pela IA, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+Este texto usa os conceitos: o nome da empresa, as pessoas responsáveis, os donos, quem verifica, o tipo de público com a opção de fornecedor, as notas, o CNAE principal e os CNAEs secundários, a desambiguação, que diz o que um nome ou parte dele não é, a data, a versão e a habilidade da revisão pela IA, e, na lista de pessoas, as empresas relacionadas. Se a lista não estiver no workspace conectado, pare. Não use a lista de outro workspace.
 
 Quando uma pessoa ou outra empresa indica esta empresa, ou esta empresa indica uma pessoa ou outra empresa, a indicação liga as duas páginas por relação, e o comentário não substitui a relação. Use a relação de indicação que o mapeamento de dados tem. Sem relação para o par, não crie propriedade: diga a limitação e recomende o campo na resposta, e registre quem indicou nas notas até lá.
 
@@ -133,7 +133,7 @@ Pista não é variação de grafia, nota nem endereço. A busca da empresa lê a
 
 O corpo da página fica só com o que o modelo da lista traz, como o aviso do modelo. Serviço, endereço, telefone, WhatsApp e site vão na propriedade que o esquema tem para cada um, e a fonte da informação vai nas notas. Dado sem propriedade própria não vai para o corpo: diga a limitação e recomende o campo, como o Passo 1 manda.
 
-Toda gravação da empresa põe a data de hoje na data da revisão pela IA e `definir-empresa` com a `metadata.version` do frontmatter, como `definir-empresa 0.13.0`, na versão da revisão pela IA, e tira a nota de que ela não passou por esta habilidade. A data vazia marca a empresa a revisar, e a rodada sobre as pendentes filtra por ela.
+Toda gravação da empresa põe a data de hoje na data da revisão pela IA e `definir-empresa` com a `metadata.version` do frontmatter, como `definir-empresa 0.14.0`, na versão, e tira a nota de que ela não passou por esta habilidade. Com a relação da habilidade da revisão, relacione esta habilidade e grave só o número na versão. A rodada sobre as empresas a revisar filtra a data vazia.
 
 ## Problemas comuns
 
@@ -257,9 +257,9 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 
 - O endereço que a busca mostra primeiro parece o canônico. Com `Praça prioritária do endereço`, vale o da praça, quando confirmado.
 - Quem verifica parece o contato da fornecedora. É um usuário do workspace, não uma página da lista de pessoas.
-- As pessoas responsáveis parecem preencher as empresas relacionadas. São relações diferentes. Confira a pessoa. Se a empresa não apareceu, relacione.
+- As pessoas responsáveis parecem preencher as empresas relacionadas. São relações diferentes: confira a pessoa e relacione a empresa que faltar.
 
-- O CNAE parece detalhe de nota. Ele tem propriedade própria, lida da fonte oficial, e quem usa o regime ou a atividade da empresa, como a contabilidade, lê dali.
+- O CNAE parece detalhe de nota. Ele tem propriedade própria, lida da fonte oficial, e a contabilidade lê dali.
 - A nota com a pista parece lugar da memória. A pista tem propriedade própria, e a nota qualifica o papel, o contexto, a pendência ou a certeza.
 - A inscrição estadual gravada parece confiável, e a recusa do formulário parece provar que está errada. Nenhuma das duas prova: só a consulta da UF do endereço decide.
 - O nome errado parece descartável depois da correção. Ele fica nas variações de grafia, porque a pessoa e as conversas antigas ainda o usam.
