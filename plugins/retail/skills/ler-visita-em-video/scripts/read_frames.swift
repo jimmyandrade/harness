@@ -1,10 +1,10 @@
 // Reads every .jpg in a folder with Vision, on the device, and prints one JSON line per frame:
-// the people in it (horizontal center and share of the frame height), where the highest hand is
+// the people in it (horizontal center, share of the frame height, and the feet from the top left), where the highest hand is
 // against the shoulders and hips, and the scene labels. Frames are named by second, as 001.jpg.
 import Foundation
 import Vision
 
-struct Person: Codable { let x: Double; let height: Double }
+struct Person: Codable { let x: Double; let height: Double; let foot: [Double] }
 struct Frame: Codable { let second: Int; let people: [Person]; let hands: String?; let scene: [String] }
 
 func round2(_ v: CGFloat) -> Double { (Double(v) * 100).rounded() / 100 }
@@ -37,7 +37,7 @@ for name in files {
 
   let frame = Frame(
     second: Int(name.prefix(while: { $0.isNumber })) ?? 0,
-    people: (people.results ?? []).map { Person(x: round2($0.boundingBox.midX), height: round2($0.boundingBox.height)) },
+    people: (people.results ?? []).map { Person(x: round2($0.boundingBox.midX), height: round2($0.boundingBox.height), foot: [round2($0.boundingBox.midX), round2(1 - $0.boundingBox.minY)]) },
     hands: hands,
     scene: (scene.results ?? []).filter { $0.confidence > 0.25 }.prefix(4).map { $0.identifier }
   )

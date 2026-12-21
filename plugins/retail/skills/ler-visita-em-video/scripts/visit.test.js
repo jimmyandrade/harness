@@ -1,7 +1,7 @@
 // @ts-check
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { labelFrame, findPhases, keyFrames, formatPhases } from "./visit.js";
+import { labelFrame, findPhases, keyFrames, formatPhases, zoneOf, mergeCameras, phasesFromLabels } from "./visit.js";
 
 /** A frame with one person at the given height, as the reader prints it. */
 const person = (/** @type {number} */ second, /** @type {object} */ extra = {}) => ({
@@ -102,5 +102,81 @@ describe("keyFrames", () => {
     it("keeps at most the limit, spread over the video", () => {
       assert.equal(keyFrames(many, 12).length, 12);
     });
+  });
+});
+
+/** Zones on a 10 by 10 grid over the frame, from the top left corner. */
+const zones = {
+  grid: 10,
+  zones: [
+    { name: "rack-1", polygon: [[5, 3], [10, 3], [10, 10], [5, 10]] },
+    { name: "mirror", polygon: [[2, 3], [4, 3], [4, 8], [2, 8]] },
+  ],
+};
+
+describe("zoneOf", () => {
+  describe("with the feet inside a zone", () => {
+    it("names the zone", () => {
+      assert.equal(zoneOf([0.7, 0.9], zones), "rack-1");
+    });
+  });
+
+  describe("with the feet outside every zone", () => {
+    it("says outside", () => {
+      assert.equal(zoneOf([0.1, 0.1], zones), "outside");
+    });
+  });
+});
+
+describe("labelFrame with zones", () => {
+  const at = (/** @type {number[]} */ foot, extra = {}) => person(1, { people: [{ x: foot[0], height: 0.7, foot }], ...extra });
+
+  describe("with the person standing in a zone", () => {
+    it("labels it by the zone, not by the height", () => {
+      assert.equal(labelFrame(at([0.3, 0.6]), zones), "mirror");
+    });
+  });
+
+  describe("with the hands raised in a zone", () => {
+    it("adds reaching to the zone", () => {
+      assert.equal(labelFrame(at([0.7, 0.9], { hands: "above_shoulder" }), zones), "rack-1 reaching");
+    });
+  });
+
+  describe("with nobody in the frame", () => {
+    it("labels it empty", () => {
+      assert.equal(labelFrame(empty(1), zones), "empty");
+    });
+  });
+});
+
+describe("phasesFromLabels with zones", () => {
+  describe("when the pose is seen without a box next to a zone", () => {
+    const labels = [
+      { second: 6, label: "rack-1" },
+      { second: 7, label: "reaching" },
+      { second: 8, label: "rack-1 reaching" },
+    ];
+
+    it("gives the zone of the next second to the bare reaching", () => {
+      assert.deepEqual(phasesFromLabels(labels).map((p) => p.label), ["rack-1", "rack-1 reaching"]);
+    });
+  });
+});
+
+describe("mergeCameras", () => {
+  const front = { offset: 0, labels: { 1: "empty", 2: "empty", 3: "rack-1" } };
+  const back = { offset: 1, labels: { 1: "mirror", 2: "rack-2 reaching" } };
+
+  it("lines up the cameras by the second each one started", () => {
+    assert.equal(mergeCameras([front, back])[2], "mirror");
+  });
+
+  it("keeps the first camera where both see the person", () => {
+    assert.equal(mergeCameras([front, back])[3], "rack-1");
+  });
+
+  it("stays empty where no camera sees anyone", () => {
+    assert.equal(mergeCameras([front, back])[1], "empty");
   });
 });
