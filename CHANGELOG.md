@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.167.0](https://github.com/jimmyandrade/harness/compare/v1.166.0...v1.167.0) (2026-12-21)
+
+
+### Features
+
+* **ler-visita-em-video:** read a stand visit from video on the device, by zone and camera ([#2146](https://github.com/jimmyandrade/harness/issues/2146)) ([b3caf66](https://github.com/jimmyandrade/harness/commit/b3caf66164084a7fa00070213f151950bd86affb))
+
+
+### Bug Fixes
+
+* **cadastrar-foto-de-moda:** show the full alt text in the reply before asking for the yes ([#2151](https://github.com/jimmyandrade/harness/issues/2151)) ([956a388](https://github.com/jimmyandrade/harness/commit/956a3883e53b309ab3964bc30d8569995dbe81a8))
+* **definir-vocabulario:** keep product renames out of the vocabulary ([#2152](https://github.com/jimmyandrade/harness/issues/2152)) ([740d658](https://github.com/jimmyandrade/harness/commit/740d658de96c77182432c5d50f86ffcbc501b25f))
+* **deps:** update dependency @modelcontextprotocol/sdk to v1.32.3 ([#2149](https://github.com/jimmyandrade/harness/issues/2149)) ([489df25](https://github.com/jimmyandrade/harness/commit/489df2590a3bcf84f7791904cbf0f7bcd3975fd2))
+* **manter-contato-no-whatsapp:** save a supplier contact under who answered, not the business profile name ([#2153](https://github.com/jimmyandrade/harness/issues/2153)) ([2281d18](https://github.com/jimmyandrade/harness/commit/2281d18da6a00075cc99a435b247153838ddcb44))
+
 ## [1.166.0](https://github.com/jimmyandrade/harness/compare/v1.165.0...v1.166.0) (2026-12-20)
 
 
