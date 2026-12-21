@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.9.2"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -69,6 +69,12 @@ O contato salvo sem a organização recebe-a no nome. Sem a organização, pergu
 O nome de uma empresa pode vir escrito de um jeito no registro público, de outro no perfil comercial do WhatsApp e de outro na conversa, como com ou sem acento, ou com ou sem o domínio no fim. Salve o contato com o nome da marca na grafia correta da língua e grave cada forma vista nas grafias alternativas da empresa, por `definir-empresa`, com a fonte de cada uma. A resposta diz qual forma ficou no contato e por quê, sem a pessoa perguntar.
 
 A conversa cujo nome de exibição é só o número é contato sem nome, e vale para qualquer leitura ou envio, inclusive a triagem e o pedido de outra sessão. Antes de salvar, procure a empresa e a pessoa no data source e confira o cadastro: o telefone com o 9, o link `wa.me` e a pessoa responsável. O que falta é cadastrado ou completado por `definir-pessoa` e `definir-empresa`. Depois de salvar, grave a nota com o link da página e mostre a lista do Passo 4 com o resultado de cada item. Sem o nome da pessoa, use o setor ou o papel que a conversa mostra, e pergunte só quando nem isso houver.
+
+O formulário de novo contato vem preenchido com o nome do perfil comercial do número, como "Caio" e "Casa Azul". Esse nome costuma ser o da empresa, mesmo quando parece o de uma pessoa: troque-o pelo nome de quem atendeu, lido na página da pessoa ou na conversa, e ponha a empresa na organização do `Padrão do nome do contato`. A empresa com nome de pessoa não vira pessoa, e a forma do perfil entra nas grafias alternativas da empresa.
+
+A nota de uma página que diz que o contato foi salvo não prova que ele está nos contatos. Abra os dados do contato e confira se o botão Adicionar ainda aparece: aparecendo, salve.
+
+Quando a pessoa pede uma passada pelas etiquetas ou pela lista e uma linha mostra só o número, salve o contato na mesma rodada. A leitura que proíbe abrir conversa só lista o número sem nome no relatório.
 
 Celular do Brasil costuma levar o 9 depois do DDD, mas o WhatsApp pode mostrar o número sem ele. O contato salvo, o link da conversa e o número da página da pessoa usam o número como o WhatsApp mostra. Ao procurar o contato pelo número, busque as duas formas.
 
@@ -153,6 +159,14 @@ Se você salvar "Ana (Casa Azul)" quando a pessoa passou "Ana Souza", o contato 
 2. Salve no `Padrão do nome do contato` com o nome inteiro, como "Ana Souza (Casa Azul)".
 3. Contato já salvo só com o primeiro nome: corrija o nome na mesma rodada e diga que corrigiu.
 
+### Empresa com nome de pessoa salva como pessoa
+
+Se você aceitar o nome que o formulário traz do perfil comercial, como "Casa Azul", o contato vira uma pessoa que não existe e perde quem atendeu e a empresa.
+
+1. Leia no perfil comercial e na página da empresa se aquele nome é o da empresa.
+2. Salve no `Padrão do nome do contato` com o nome de quem atendeu e a empresa entre parênteses, como "Caio Duarte (Casa Azul Estamparia)".
+3. Grave a forma do perfil nas grafias alternativas da empresa e confira o cadastro da pessoa.
+
 ### Etiqueta da pessoa que não chegou à conversa
 
 Se você deixar a conversa sem a lista de mesmo nome de uma etiqueta que a página da pessoa já tem, como quem pagou, quem filtra a conta comercial não acha a cliente.
@@ -207,6 +221,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio Duarte (Casa 
 - Salvar o contato parece uma ação que espera o "sim" do rascunho, junto com o envio. Não espera: só o envio a terceiros espera.
 - Salvar o contato parece o fim. Sem o cadastro conferido e a nota gravada, a pessoa não vê o que foi verificado.
 - A leitura de triagem parece só olhar, então deixar o número sem nome parece inofensivo. Abrir a conversa já pede o nome salvo.
+- A nota de uma página que diz que o contato foi salvo parece prova. O botão Adicionar nos dados do contato é a prova.
 - Senha, código e documento de pessoa nunca entram na nota.
 - A lista de estado e a etiqueta da pessoa parecem a mesma coisa. Estado diz quem age agora e vem de `rotular-item`; a etiqueta da pessoa, como quem pagou, fica na página dela e continua depois que o estado muda.
 - A nota tem um só campo: leia antes e acrescente, nunca substitua.
