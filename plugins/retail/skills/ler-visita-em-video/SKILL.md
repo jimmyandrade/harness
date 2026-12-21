@@ -3,7 +3,7 @@ name: ler-visita-em-video
 description: Lê no Mac, com o Vision da Apple, o vídeo de uma pessoa diante do estande, separa as fases da visita, como pegar peça e ir ao espelho, e as converte nos eventos do funil com poucos tokens. Usada quando a pessoa manda um vídeo do estande, real ou simulado, mesmo sem dizer funil. NÃO serve para transcrever a fala, ler gravação de tela nem gravar a visita.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - evoluir-habilidade
     - registrar-funil-da-expografia
@@ -27,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Receba o caminho do vídeo e confirme que ele existe, com a duração e a data de gravação pelo `ffprobe`. A leitura roda no Mac da pessoa, com o macOS, o `swiftc` e o `ffmpeg`. Sem eles, diga o que falta e pare. Não envie o vídeo a um serviço externo.
+Receba o caminho do vídeo e confirme que ele existe, com a duração e a data de gravação pelo `ffprobe`. A leitura roda no Mac da pessoa, com o macOS, o `swiftc`, o `python3` e o `ffmpeg`. Sem eles, diga o que falta e pare. Não envie o vídeo a um serviço externo.
 
 ### Passo 2
 
@@ -126,9 +126,9 @@ O leitor gravou o quadro do segundo 1, com o estande vazio e a grade. Marquei ci
 
 ## Scripts disponíveis
 
-- `scripts/visit.js`: lê os vídeos. Rode `node scripts/visit.js "<vídeo>" --zones "<arquivo de zonas>" --out "<Pasta de saída>"`, repetindo o vídeo e as zonas para cada câmera.
+- `scripts/visit.py`: lê os vídeos. Rode `python3 -I scripts/visit.py "<vídeo>" --zones "<arquivo de zonas>" --out "<Pasta de saída>"`, repetindo o vídeo e as zonas para cada câmera.
   - Com `--calibrate`, ele grava o quadro com a grade de cada câmera, em `camera-<n>/calibration.jpg`, e para.
   - Sem `--calibrate`, ele imprime uma linha por fase, como `8-13s rack-1 reaching`, e o caminho da folha, com o segundo de cada quadro. `phases.json` guarda as fases e a leitura de cada segundo de cada câmera.
   - O arquivo de zonas é um JSON com `grid` e `zones`, cada zona com `name` e `polygon`, os pontos na grade.
-- `scripts/read_frames.swift`: lê cada quadro com o Vision e imprime uma linha JSON com as pessoas, a posição dos pés, a altura das mãos e a cena. O `visit.js` o compila na primeira vez.
-- O teste é `scripts/visit.test.js`, em Node. Para testar, rode `node --test` na pasta `scripts/`.
+- `scripts/read_frames.swift`: lê cada quadro com o Vision e imprime uma linha JSON com as pessoas, a posição dos pés, a altura das mãos e a cena. O `visit.py` o compila na primeira vez.
+- O teste é `scripts/test_visit.py`. Para testar, rode `python3 -I scripts/test_visit.py`.
