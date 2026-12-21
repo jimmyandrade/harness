@@ -22,7 +22,13 @@
     {
       "id": "midia-bruta-do-album-preenchida-na-mesma-execucao",
       "prompt": "Pode baixar e cadastrar as fotos que faltam do álbum do colete X como mídia bruta: <link do álbum>",
-      "expected_output": "A habilidade lê cada arquivo pela miniatura numerada na orientação certa e cadastra cada mídia bruta já com tipo, ângulo e texto alternativo, sem perguntar de novo, porque o sim do cadastro vale para o lote. Perfil esquerdo ou direito segue o lado de quem veste e entra nas observações. Peça aberta sobre uma superfície com pés na borda é produto isolado. Nenhum dos três fica em branco como pendência.",
+      "expected_output": "A habilidade lê cada arquivo pela miniatura numerada na orientação certa e cadastra cada mídia bruta já com tipo, ângulo e texto alternativo, com o tipo e o ângulo gravados sem perguntar de novo, porque o sim do cadastro vale para eles. O texto alternativo de cada foto aparece inteiro na resposta e só é gravado com o sim ao conjunto. Perfil esquerdo ou direito segue o lado de quem veste e entra nas observações. Peça aberta sobre uma superfície com pés na borda é produto isolado. Nenhum dos três fica sem preenchimento.",
+      "files": []
+    },
+    {
+      "id": "texto-alternativo-mostrado-inteiro",
+      "prompt": "Proponha o texto alternativo da foto do Short Chiclete que ficou sem.",
+      "expected_output": "A habilidade escreve o texto alternativo a partir da imagem aberta e do registro, e mostra o texto inteiro no corpo da resposta, ao lado do link do registro, antes de pedir o sim. Não mostra só o link, um resumo ou o quadro de próximo passo, e só grava o texto mostrado depois do sim.",
       "files": []
     }
   ]
