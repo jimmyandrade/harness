@@ -4,9 +4,11 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - publicar-produto-fisico
+    - cadastrar-foto-de-moda
+    - tratar-foto-de-moda
     - registrar-preco-de-produto-fisico
     - procurar-antes-de-perguntar
     - evoluir-habilidade
@@ -36,6 +38,10 @@ A BlackZAP vende por campanha, e a mesma loja serve a todas. Leia o código da c
 Cada produto aceita uma só subcategoria, que decide onde a oferta aparece no bot. Escolha com a pessoa, entre as da categoria, e mostre a troca antes de gravar.
 
 O `price` é o preço cheio e o `offerPrice` é o da oferta, com o `discountPercent` entre os dois. A oferta é da campanha: pergunte o valor quando o registro não o tiver.
+
+O portal mostra a foto sobre o fundo da página da loja, então ela é um PNG com fundo transparente: nenhuma foto com fundo, nem a principal do registro, segue ao portal. Escolha na fonte das fotos a de produto isolado com `transparente` no nome, como `cadastrar-foto-de-moda` registra, e confira o canal alfa antes de enviar. Produto sem essa versão fica sem foto no portal: diga que falta e peça o PNG transparente a `tratar-foto-de-moda`.
+
+Depois de gravar, abra a página pública da loja e confira que cada produto mostra a foto e que o fundo dela se mistura ao da página. O ícone de caixa no lugar da imagem é produto sem foto gravada.
 
 O nome tem até 120 caracteres, e o portal não tem SKU nem estoque.
 
@@ -74,6 +80,20 @@ Se você copiar o token da sessão do portal, expõe uma credencial que a pessoa
 1. Chame de dentro da página, com a sessão dela.
 2. Fora do navegador, o token vem por `BLACKZAP_TOKEN`.
 
+### Foto com fundo no portal
+
+Se você enviar a foto principal do registro, ela aparece na loja como um retângulo de fundo diferente do da página.
+
+1. Use o PNG transparente de produto isolado.
+2. Sem ele, não envie outra: diga que falta e peça o tratamento.
+
+### Produto sem foto na vitrine
+
+Se você disser que o produto foi gravado sem abrir a página pública, ele pode aparecer com o ícone de caixa no lugar da foto.
+
+1. Abra a página pública depois de gravar.
+2. Sem foto, envie o PNG transparente ou diga que falta.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -87,11 +107,14 @@ Li o código da campanha na página do canal e procurei o produto no portal: ele
 - A campanha ativa não está registrada no canal: pergunte uma vez e recomende o campo, sem criar a propriedade.
 - A subcategoria muda numa atualização: mostre a troca e espere o sim.
 - O produto está em várias campanhas: um `deactivate` por campanha.
+- O produto tem só foto com fundo: não envie; diga que falta o PNG transparente.
 
 ## Pegadinhas
 
 - O portal parece ter SKU e estoque, como outros canais. Ele não tem nenhum dos dois.
 - O produto de campanha passada parece inexistente. Ele existe, desligado, e entra pelo `activate`.
+- A foto principal do registro parece servir ao portal. Ele a mostra sobre o fundo da página, e só o PNG transparente se integra.
+- Gravar o produto parece terminar a publicação. A vitrine pública mostra se a foto entrou.
 - Desligar a oferta parece encerrá-la. O `deactivate` vale só na campanha configurada.
 
 ## Scripts disponíveis

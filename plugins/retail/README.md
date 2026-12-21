@@ -65,7 +65,9 @@ flowchart LR
     extrair_historia["extrair-historia"]
   end
   subgraph fashion["fashion"]
+    cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
     definir_molde["definir-molde"]
+    tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
@@ -159,9 +161,11 @@ flowchart LR
   publicar_produto_fisico --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> registrar_preco_de_produto_fisico
   publicar_produto_fisico --> sincronizar_estoque_dos_canais
+  publicar_produto_fisico_na_blackzap --> cadastrar_foto_de_moda
   publicar_produto_fisico_na_blackzap --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_blackzap --> publicar_produto_fisico
   publicar_produto_fisico_na_blackzap --> registrar_preco_de_produto_fisico
+  publicar_produto_fisico_na_blackzap --> tratar_foto_de_moda
   publicar_produto_fisico_na_shopify --> consultar_vocabulario
   publicar_produto_fisico_na_shopify --> definir_vocabulario
   publicar_produto_fisico_na_shopify --> identificar_duplicata
