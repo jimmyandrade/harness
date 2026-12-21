@@ -101,7 +101,7 @@ Grave também a definição de preço e de custo num comentário datado na pági
 
 Antes de gravar o preço na página do produto, garanta o histórico completo: o produto e cada variante do pedido têm linha, e o que não tem recebe a carga inicial antes da gravação.
 
-Produto com preço e sem linha no histórico, inclusive a peça de acervo: assim que você o vê, mesmo sem mudança, acrescente a linha de carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
+Produto com preço e sem linha no histórico, até de acervo: ao vê-lo, mesmo sem mudança, acrescente a carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
 
 Sem fonte para o que veio antes, não invente preço nem data: a carga inicial leva o preço atual e a data da fonte, e a resposta diz que o histórico anterior não existe. Uma mudança mais antiga que uma fonte mostrar depois, como a publicação da ferramenta de sugestão, entra como linha própria, na ordem da vigência.
 
