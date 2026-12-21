@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -50,6 +50,8 @@ O registro de produtos do projeto manda: nome, descrição, preço, custo, taman
 Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
 
 Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome no título, na descrição e nos campos de SEO do registro e do canal. Achado, avise antes de enviar, mostre o trecho e proponha o texto com o nome atual, no registro e em cada canal. O canal que ainda mostra o nome antigo também entra no aviso, com o endereço antigo redirecionado onde o canal deixa.
+
+Peça de acervo, como a que ficou com alguém da equipe, também tem preço e é publicada em todos os canais, como qualquer produto do registro.
 
 Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
 

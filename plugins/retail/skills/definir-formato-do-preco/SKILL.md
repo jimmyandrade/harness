@@ -3,7 +3,7 @@ name: definir-formato-do-preco
 description: Use essa habilidade sempre que for decidir o formato de um preço de venda, redondo ou quebrado, a terminação e o arredondamento do preço à vista ou parcelado, mesmo sem dizer formato. NÃO use para registrar o preço, o histórico, a justificativa nem lançar a venda.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - registrar-preco-de-produto-fisico
     - evoluir-habilidade
@@ -43,6 +43,8 @@ Não termine todos os preços em `Terminação do preço quebrado` por hábito: 
 O formato vale para cada preço que a pessoa vai ver ou usar, como o cheio a prazo, o do débito e o do Pix. O preço que sai de uma taxa ou de um prazo, como o cheio que embute a taxa do parcelamento, não sai com os centavos da conta: arredonde para o preço redondo mais próximo acima, de modo que o valor líquido não fique abaixo do preço-base, e mostre essa conferência.
 
 O preço à vista que a pessoa comunica como desconto, como o do Pix e o do débito, cumpre a função de conversão. Com `Terminação do preço à vista` preenchida, ele termina assim, e o à vista derivado de outro, como o débito, é arredondado para cima até essa terminação. O preço cheio da etiqueta segue a decisão acima. Diga na resposta que o à vista é um preço de conversão.
+
+Produto com o preço cheio e sem o à vista: não pergunte o à vista, calcule e sugira. Tire do cheio a taxa do maior parcelamento que ele permite, pelo máximo de parcelas e pela parcela mínima, lidos na fonte das taxas de recebimento do projeto. Leve o resultado à `Terminação do preço à vista` e refaça a conta de ida: o cheio que ela devolve tem de ser o mesmo. Se a terminação muda o cheio, mostre as duas saídas, como manter o cheio com o à vista sem a terminação ou baixar o cheio. A sugestão só se grava com o sim da pessoa.
 
 Mudar um preço que a pessoa já definiu para ajustar o formato, como de 299 para 300, é uma proposta. Mostre o preço dela ao lado e pergunte antes de tratá-lo como final.
 
