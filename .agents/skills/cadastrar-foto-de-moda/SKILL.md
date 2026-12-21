@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   aliases:
     - definir-foto-de-moda
   related:
@@ -40,7 +40,7 @@ Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual pe�
 
 Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`, que procura no cadastro, confere o álbum contra as mídias brutas e pede o sim antes de baixar. O download e o cadastro de cada mídia bruta seguem esta habilidade.
 
-Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo, o ângulo e o texto alternativo, a partir da leitura visual do arquivo e, para a peça, o material e a pessoa, do registro, e grave tudo com o cadastro. Nenhum dos três fica em branco como pendência, e só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem MCP conectado nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
+Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo e o ângulo, a partir da leitura visual do arquivo, e grave os dois com o cadastro. Escreva também o texto alternativo de cada uma, com o material e a pessoa do registro, e mostre-o como o Passo 7 manda. Só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem MCP conectado nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
 Quando a fonte de dados é o Notion, envie o arquivo e crie a página da mídia pelo envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
 
@@ -106,7 +106,11 @@ Quando a peça é renomeada, revise o nome do arquivo, o texto alternativo e as 
 
 Uma foto sem texto alternativo recebe uma proposta, sem esperar o pedido. Numa sessão local num macOS 27 ou superior, gere o rascunho com o script de rascunho local, que usa a leitura do Vision e o modelo do Foundation Models com a imagem anexada, e dê como contexto a peça com o material do registro, o tipo, o ângulo e, com pessoa, as características dela. Fora disso, ou quando o script diz que o rascunho local não está disponível, escreva a proposta a partir da imagem aberta e diga isso.
 
-O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e contra o registro, e corrija antes de mostrar, em especial o material das peças e as características da pessoa. Mostre a proposta ao lado do link do registro e só grave o texto com o sim da pessoa. Numa mídia bruta cadastrada de um álbum, o sim ao cadastro, ou ao texto de uma foto do lote, autoriza o lote todo: grave o texto de cada uma sem perguntar de novo.
+O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e contra o registro, e corrija antes de mostrar, em especial o material das peças e as características da pessoa.
+
+Mostre cada texto alternativo inteiro no corpo da resposta, com o link do registro, antes de pedir o sim. Link, arquivo, resumo ou quadro não deixam a pessoa ler o que vai confirmar.
+
+Grave só o texto mostrado, depois do sim. Num lote de álbum, mostre todos na mesma resposta e peça um sim só.
 
 ### Passo 8
 
@@ -129,7 +133,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada imagem foi aberta e analisada, ou a limitação foi dita.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
 - [ ] O texto alternativo traz o nome e o material do registro de cada peça visível e, com pessoa, as características autorizadas.
-- [ ] Cada foto sem texto alternativo tem uma proposta conferida contra a imagem, ainda não gravada sem o sim. Numa mídia bruta de um álbum com o cadastro autorizado, o texto já está gravado, junto com o tipo e o ângulo.
+- [ ] Cada foto sem texto alternativo tem uma proposta conferida contra a imagem e mostrada inteira na resposta, não gravada antes do sim.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
@@ -178,7 +182,7 @@ Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor 
 
 1. Abra a imagem e confira cada afirmação do rascunho.
 2. Corrija o que a imagem contradiz, troque "peça" pelo nome da peça e o material que o modelo deduziu pelo do registro.
-3. Mostre a proposta e grave só com o sim da pessoa.
+3. Mostre a proposta inteira na resposta e grave só com o sim da pessoa.
 
 ### Material ou característica chutados
 
@@ -192,7 +196,7 @@ Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda v
 Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo, a pessoa recebe um lote para preencher à mão.
 
 1. Leia cada arquivo pela miniatura na orientação certa.
-2. Preencha os três na mesma execução, porque o sim do cadastro vale para o lote.
+2. Grave o tipo e o ângulo com o cadastro e mostre os textos alternativos inteiros, para um sim só.
 3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar, e mande a foto com a pergunta.
 
 ## Exemplos de entrada e saída
@@ -205,7 +209,7 @@ Abri as três. Criei dois registros: um da peça isolada com as duas originais e
 
 ### proponha o texto alternativo das fotos que ficaram sem
 
-Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o ângulo do registro como contexto. O rascunho do boné dizia "manga curta", e a imagem mostrava só o boné e a camiseta: corrigi. Mostrei cada proposta com o link do registro e não gravei nenhuma antes do sim.
+Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia "manga curta", e a imagem mostrava só o boné e a camiseta: corrigi. Mostrei cada texto inteiro na resposta, com o link do registro, e não gravei nenhum antes do sim.
 
 ## Casos-limite
 
@@ -225,7 +229,7 @@ Gerei um rascunho de cada foto no próprio computador, com a peça, o tipo e o �
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
 
-- Uma mídia bruta cadastrada sem tipo, ângulo e texto alternativo parece um cuidado para depois. O sim do cadastro já autorizou os três, e deixar em branco é pendência inventada.
+- Uma mídia bruta cadastrada sem tipo, ângulo e texto alternativo parece um cuidado para depois. O sim do cadastro autorizou o tipo e o ângulo, e o texto alternativo vem mostrado inteiro, para o sim ao conjunto.
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.

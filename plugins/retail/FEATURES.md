@@ -163,6 +163,23 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - [ ] A late store order goes to conciliar-venda
   - [ ] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
 
+### ler-visita-em-video
+- **Stability**: experimental
+- **Description**: Read, on the Mac, a video of a person in front of the stand with Apple Vision, split the visit into phases, and turn them into funnel events with the fewest tokens
+- **Properties**:
+  - Lives at `plugins/retail/skills/ler-visita-em-video/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.1
+  - Extracts one frame per second and reads each with Vision: people, where their feet are, hand height against the shoulders, and scene labels
+  - With zones marked once per display and camera on a grid over an empty frame, names the zone where the person stands, such as a rack, the mirror, or the fitting room
+  - Without zones, splits the visit into empty, present, reaching, and far phases, and joins a one-second detector miss
+  - Joins several cameras on one clock by the recording time of each video, the first camera winning where both see the person
+  - Does not count a mannequin pose without a person box as a person
+  - Opens one contact sheet with the middle frame of each phase instead of every frame
+  - Hands the events to registrar-funil-da-expografia and marks what the image does not show as inferred
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `scripts/test_visit.py` covers frame labels, the mannequin, phases, the detector gap, the key frames, the compact output, zones, and two cameras
+  - [ ] Three videos validated with the person
+
 ### procurar-venda
 - **Stability**: experimental
 - **Description**: Answer whether a sale was already registered and which sales happened on a day, of a product, or for a person, reading only
@@ -239,12 +256,13 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Record, during a physical contact point, the path of each person in front of the pieces, from passing by to buying or leaving, per unit and on the current display
 - **Properties**:
-  - Lives at `plugins/retail/skills/registrar-funil-da-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.0
+  - Lives at `plugins/retail/skills/registrar-funil-da-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.0
   - Finds the current display through definir-expografia and registers it first when there is none
   - Turns short sentences told during the event into timed events: passing, stopped, touched, in hand, mirror, trying on, back on the rack, bought, and left
   - Keeps one state per unit, so the same person can have one piece in the fitting room and another in hand
   - Records a product presentation as an event that changes no state, with who presented it
   - Validates each visit with `scripts/funnel.js` before saving, and closes the visits of the window with the sales found by procurar-venda
+  - Hands a video of the stand to ler-visita-em-video, which returns the events
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] `node --test` covers every allowed transition, refused transitions, leaving with a piece in hand, presentations, outcome, and time

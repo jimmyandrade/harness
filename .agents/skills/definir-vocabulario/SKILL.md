@@ -3,7 +3,7 @@ name: definir-vocabulario
 description: Use essa habilidade sempre que for cadastrar ou atualizar um ou mais termos do vocabulário do tom de voz, mesmo sem dizer glossário, lote ou estado. NÃO use para escrever, revisar ou aprovar o texto da marca, classificar uma frase, perguntar quais variações de gênero, número ou grafia foram cadastradas, nem inventar um termo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.39.1"
+  version: "0.39.2"
   related:
     - classificar-estado-do-termo
     - definir-empresa
@@ -39,6 +39,8 @@ Nome de pessoa ou de empresa, inteiro ou em parte, nunca entra no vocabulário, 
 O termo que é nome ou parte de um nome sai do plano. A desambiguação dele, como "é parte do nome de uma empresa, não apelido de pessoa", vai para o cadastro dessa pessoa ou empresa por `definir-pessoa` ou `definir-empresa`, no campo de desambiguação que o mapeamento liga.
 
 Sem esse campo no mapeamento, ela vai nas notas da empresa ou nas observações da pessoa, e a resposta sugere o campo.
+
+Mudança de nome de produto, como um produto que passa a se chamar de outro jeito, também nunca entra no vocabulário. O nome antigo vai para as grafias alternativas do registro do produto no data source do projeto, o nome novo vira o título dele, e a troca fica num comentário datado do registro, para auditoria. Sem a propriedade de grafias alternativas no mapeamento, diga a limitação e recomende o campo, sem criar a propriedade.
 
 Busca sem resultado e termo que pode ser nome, como uma palavra com maiúscula que não é palavra comum: pergunte se é nome antes de gravar.
 
@@ -108,6 +110,14 @@ Se você gravar o par como um termo só, ou só o depois, o antes continua valen
 2. O depois entra como `allowed` no mesmo lote, e os dois ficam em `related`.
 3. Não invente outra alternativa.
 
+### Nome de produto trocado gravado como termo
+
+Se você gravar no vocabulário que o produto não se chama mais de um jeito, o nome antigo vira regra de texto e deixa de ser achado no registro do produto, onde a pessoa audita.
+
+1. Tire o par do plano.
+2. Ponha o nome antigo nas grafias alternativas do registro do produto e o novo no título.
+3. Registre a troca num comentário datado do registro, e só então proponha corrigir os textos que ainda citam o antigo.
+
 ### Nome gravado como termo
 
 Se você gravar um nome, ou um trecho dele, como apelido ou termo, o vocabulário passa a tratar uma empresa como pessoa, e a desambiguação some do cadastro onde ela serve.
@@ -155,6 +165,7 @@ A busca achou `Brisa` como parte do nome de uma empresa na lista de empresas. O 
 - Trocar a palavra proibida parece só trocar o substantivo. O artigo, o pronome e o adjetivo concordam com o gênero do substituto: "o toggle ligado" vira "a feature toggle ligada".
 - Um `pt-BR.json` à mão parece o lugar de tudo. O e-mail inteiro em inglês mora em `en`, com a frase inteira.
 
+- O nome novo de um produto parece termo permitido, e o antigo, proibido. Os dois são cadastro do produto, não vocabulário.
 - Um apelido parece palavra do tom de voz. Apelido de pessoa e trecho do nome de empresa são cadastro, não vocabulário.
 - A tag de contexto de quem fala, como `maria-silva`, parece nome no vocabulário. Ela filtra a consulta e continua valendo. O que não entra é o nome como termo.
 

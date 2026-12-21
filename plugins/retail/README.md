@@ -22,6 +22,7 @@ flowchart LR
     escrever_texto_de_produto["escrever-texto-de-produto"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
+    ler_visita_em_video["ler-visita-em-video"]
     procurar_venda["procurar-venda"]
     publicar_produto_fisico["publicar-produto-fisico"]
     publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
@@ -59,6 +60,7 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     rotular_item["rotular-item"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
+    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
@@ -133,6 +135,8 @@ flowchart LR
   lancar_venda --> registrar_ciclo_do_ativo
   lancar_venda --> registrar_preco_de_produto_fisico
   lancar_venda --> sincronizar_estoque_dos_canais
+  ler_visita_em_video --> registrar_funil_da_expografia
+  ler_visita_em_video --> transcrever_audio_e_video
   procurar_venda --> conciliar_venda
   procurar_venda --> definir_grafia
   procurar_venda --> lancar_despesa_da_empresa
@@ -160,5 +164,6 @@ flowchart LR
   publicar_produto_fisico_na_shopify --> sincronizar_estoque_dos_canais
   registrar_funil_da_expografia --> definir_expografia
   registrar_funil_da_expografia --> lancar_venda
+  registrar_funil_da_expografia --> ler_visita_em_video
   registrar_funil_da_expografia --> procurar_venda
 ```
