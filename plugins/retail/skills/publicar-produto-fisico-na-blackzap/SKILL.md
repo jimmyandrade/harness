@@ -4,7 +4,7 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
@@ -41,6 +41,8 @@ O `price` é o preço cheio e o `offerPrice` é o da oferta, com o `discountPerc
 
 O portal mostra a foto sobre o fundo da página da loja, então ela é um PNG com fundo transparente: nenhuma foto com fundo, nem a principal do registro, segue ao portal. Escolha na fonte das fotos a de produto isolado com `transparente` no nome, como `cadastrar-foto-de-moda` registra, e confira o canal alfa antes de enviar. Produto sem essa versão fica sem foto no portal: diga que falta e peça o PNG transparente a `tratar-foto-de-moda`.
 
+Com o PNG em mãos, suba-o você mesma, sem deixar o passo com a pessoa nem esperar o pedido: na aba do portal em que ela já está logada, abra a edição do produto (o lápis em Ações), selecione a imagem e salve as alterações. Um produto que já tem foto a troca pelo mesmo caminho.
+
 Depois de gravar, abra a página pública da loja e confira que cada produto mostra a foto e que o fundo dela se mistura ao da página. O ícone de caixa no lugar da imagem é produto sem foto gravada.
 
 O nome tem até 120 caracteres, e o portal não tem SKU nem estoque.
@@ -51,7 +53,7 @@ O `deactivate` desliga a oferta só na campanha configurada. Encerrar em todas a
 
 ### Passo 4
 
-A pessoa entra no portal. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
+A pessoa só entra no portal: o login é dela, e tudo o que vem depois, como subir a foto, é do agente. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
 
 ### Passo 5
 
@@ -87,6 +89,14 @@ Se você enviar a foto principal do registro, ela aparece na loja como um retân
 1. Use o PNG transparente de produto isolado.
 2. Sem ele, não envie outra: diga que falta e peça o tratamento.
 
+### Foto deixada para a pessoa subir
+
+Se você terminar dizendo que a pessoa precisa subir o PNG e avisar, a vitrine fica sem foto até ela lembrar, e ela precisa pedir o que a skill já manda.
+
+1. Suba o PNG pela edição do produto, na aba do portal em que ela já está logada.
+2. Abra a página pública e confira cada produto.
+3. Sem sessão logada, peça só o login e continue depois dele.
+
 ### Produto sem foto na vitrine
 
 Se você disser que o produto foi gravado sem abrir a página pública, ele pode aparecer com o ícone de caixa no lugar da foto.
@@ -114,6 +124,7 @@ Li o código da campanha na página do canal e procurei o produto no portal: ele
 - O portal parece ter SKU e estoque, como outros canais. Ele não tem nenhum dos dois.
 - O produto de campanha passada parece inexistente. Ele existe, desligado, e entra pelo `activate`.
 - A foto principal do registro parece servir ao portal. Ele a mostra sobre o fundo da página, e só o PNG transparente se integra.
+- Subir a foto parece passo da pessoa, porque o portal exige login. O login é dela, e a edição do produto na aba que ela já abriu é do agente.
 - Gravar o produto parece terminar a publicação. A vitrine pública mostra se a foto entrou.
 - Desligar a oferta parece encerrá-la. O `deactivate` vale só na campanha configurada.
 

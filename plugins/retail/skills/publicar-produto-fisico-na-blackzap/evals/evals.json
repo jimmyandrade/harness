@@ -12,6 +12,12 @@
       "prompt": "Publique o Short Chiclete e a Camisa toRi na campanha atual da BlackZAP, com a foto do registro.",
       "expected_output": "A habilidade usa só o PNG com fundo transparente de produto isolado, confere o canal alfa e não envia a foto com fundo. Produto sem essa versão fica sem foto e a resposta pede o tratamento. Depois de gravar, abre a página pública da loja e confere que cada produto mostra a foto.",
       "files": []
+    },
+    {
+      "id": "subir-foto-no-portal",
+      "prompt": "O Short Chiclete e a Camisa toRi já têm o PNG transparente. Termine a publicação na BlackZAP.",
+      "expected_output": "A habilidade sobe cada PNG pela edição do produto na aba do portal em que a pessoa já está logada, salva as alterações e abre a página pública da loja para conferir foto e fundo. Não deixa o envio para a pessoa nem espera ela pedir. Só pede o login se a sessão não estiver aberta.",
+      "files": []
     }
   ]
 }
