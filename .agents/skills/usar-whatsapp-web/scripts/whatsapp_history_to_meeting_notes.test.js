@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { escapeText, meetingNotes, sameText, plainOf } from "./whatsapp_history_to_meeting_notes.js";
+import { escapeText, meetingNotes, sameText, plainOf, richTextOf } from "./whatsapp_history_to_meeting_notes.js";
 
 const conversation = {
   chat: "Loja $ul",
@@ -40,5 +40,12 @@ describe("sameText", () => {
     assert.equal(sameText(saved, plainOf(conversation, { name: conversation.chat, date: "2026-12-20" })), true);
     assert.equal(sameText(saved.replace("Fechado", "Fecha\u0301do\u200b"), plainOf({ ...conversation, messages: [conversation.messages[0], { ...conversation.messages[1], text: "Fechádo" }] }, { name: conversation.chat, date: "2026-12-20" })), true, "Notion saves accents composed and drops zero-width characters");
     assert.equal(sameText(saved.replace("Fechado", "Fechad"), plainOf(conversation, { name: conversation.chat, date: "2026-12-20" })), false);
+  });
+});
+
+describe("richTextOf", () => {
+  it("reads a Notion link that became a page mention by its address, as the chat wrote it", () => {
+    const url = "https://app.notion.com/p/e91be92ce11345179ee05445e8a4e06e";
+    assert.equal(richTextOf([{ type: "text", plain_text: "veja " }, { type: "mention", href: url, plain_text: "Kimona" }]), `veja ${url}`);
   });
 });

@@ -83,10 +83,16 @@ function children(id) {
 }
 
 /** All the text under a block, one line per block. @param {string} id @returns {string} */
+/**
+ * Text of a Notion rich text array. A link to a Notion page is saved as a page mention that shows the page title, so it is read by its address, as the chat wrote it.
+ * @param {any[]} richText
+ */
+export const richTextOf = (richText) => richText.map((t) => (t.type === "mention" && t.href ? t.href : t.plain_text)).join("");
+
 function textUnder(id) {
   return children(id)
     .map((b) => {
-      const own = ((b[b.type] && b[b.type].rich_text) || []).map((/** @type {any} */ t) => t.plain_text).join("");
+      const own = richTextOf((b[b.type] && b[b.type].rich_text) || []);
       return [own, b.has_children ? textUnder(b.id) : ""].filter(Boolean).join("\n");
     })
     .join("\n");
