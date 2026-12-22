@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.169.0](https://github.com/jimmyandrade/harness/compare/v1.168.0...v1.169.0) (2026-12-22)
+
+
+### Features
+
+* **responder-a-pessoa:** report every decision with its reason ([#2164](https://github.com/jimmyandrade/harness/issues/2164)) ([a751c71](https://github.com/jimmyandrade/harness/commit/a751c7123faf5a38c61ed8d5d7b323b3e912e20e))
+
 ## [1.168.0](https://github.com/jimmyandrade/harness/compare/v1.167.0...v1.168.0) (2026-12-22)
 
 
