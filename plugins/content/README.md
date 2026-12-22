@@ -32,6 +32,7 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escrever_link["escrever-link"]
     procurar_data_significativa["procurar-data-significativa"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -40,6 +41,7 @@ flowchart LR
   comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post
+  comentar_em_post --> escrever_link
   comentar_em_post --> redigir_com_tom_de_voz
   comentar_em_post --> usar_gerenciador_de_senhas
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
