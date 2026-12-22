@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { escapeText, meetingNotes, sameText, plainOf } from "./whatsapp_history_to_meeting_notes.js";
+
+const conversation = {
+  chat: "Loja $ul",
+  id: "1@lid",
+  complete: true,
+  messages: [
+    { at: "2026-12-14 08:05", out: false, author: "Ana", text: "Custa R$ 50 e R$ 30, *ok*? <b>\nsegunda linha" },
+    { at: "2026-12-14 08:07", out: true, text: "Fechado" },
+  ],
+};
+
+describe("escapeText", () => {
+  it("escapes what Notion would read as formatting, so the text shows as written", () => {
+    assert.equal(escapeText("R$ 5 *a* _b_ <c> [d] `e` ~f~ \\g"), "R\\$ 5 \\*a\\* \\_b\\_ \\<c> \\[d\\] \\`e\\` \\~f\\~ \\\\g");
+  });
+});
+
+describe("meetingNotes", () => {
+  it("wraps the chat Markdown in a meeting notes block, with the message text escaped", () => {
+    const out = meetingNotes(conversation, { name: conversation.chat, date: "2026-12-20" });
+
+    assert.ok(out.startsWith("<meeting-notes>Histórico do WhatsApp (backup de 20/12/2026)<meeting-notes-section-notes>\n# Conversa no WhatsApp com Loja \\$ul\n"));
+    assert.ok(out.includes("- 08:05 **Ana:** Custa R\\$ 50 e R\\$ 30, \\*ok\\*? \\<b>\n  segunda linha\n"));
+    assert.ok(out.includes("- 08:07 **Você (oRnii):** Fechado\n"));
+    assert.ok(out.endsWith("</meeting-notes-section-notes></meeting-notes>"));
+  });
+});
+
+describe("sameText", () => {
+  it("matches the text Notion saved against the chat, ignoring the Markdown marks and spaces", () => {
+    const saved = ["Conversa no WhatsApp com Loja $ul", "2 mensagens, em 14/12/2026. Histórico completo até o começo da conversa. Backup do WhatsApp Web da oRnii em 20/12/2026.", "14/12/2026", "08:05 Ana: Custa R$ 50 e R$ 30, *ok*? <b>\nsegunda linha", "08:07 Você (oRnii): Fechado"].join("\n");
+
+    assert.equal(sameText(saved, plainOf(conversation, { name: conversation.chat, date: "2026-12-20" })), true);
+    assert.equal(sameText(saved.replace("Fechado", "Fechad"), plainOf(conversation, { name: conversation.chat, date: "2026-12-20" })), false);
+  });
+});
