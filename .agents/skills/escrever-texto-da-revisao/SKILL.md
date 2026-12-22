@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -73,6 +73,10 @@ Um corpo que cabe em duas frases fica sem o par.
 - Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
 - Todo nome do código citado, como passo, variável, função, constante, item de armazenamento ou endereço de chamada, vem, na primeira vez, com o que ele é, quem o chama ou o lê e para que serve. Ele nunca é citado só por "essa linha", "isso", "esse item" ou "o stream".
 - Um número, um tempo ou uma saída de comando vem com o que mede, a partir de quando conta e onde saiu, como "no terminal, uma linha por página" ou "tempo máximo de espera pela primeira resposta, contado desde que a página carrega".
+- Um limite de tamanho, como `1024px`, diz se é largura ou altura, da janela ou do dispositivo, e o que define o limite, como uma media query. Uma parte visível diz de qual área, como os itens visíveis por inteiro numa lista que rola.
+- Um evento, uma propriedade, uma função ou uma opção diz qual dos quatro é, onde é definido, quem recebe o dado e como. Uma opção booleana diz o que muda com `true` e com `false`. Uma configuração da ferramenta de teste, como uma story, se distingue de uma propriedade do componente.
+- Um antes e um depois vão num bloco `diff`, uma linha removida e uma acrescentada, cada uma com a origem.
+- Um gesto diz como é feito, como toque, mouse ou touchpad, e usa o termo em inglês que o time usa, como swipe.
 - Não use pronome quando o referente não é óbvio na própria frase, como "ele", "ela", "o", "lo", "isso" e "esse": repita o substantivo. "Devolvê-lo" vira "devolver o foco do teclado ao botão que abriu o modal".
 - Diga o que cada ação alcança: o que foi recarregado (a página, a sessão ou o estado), qual função foi chamada e por quem, e quantas chamadas o passo espera no total e por quê.
 - Ao falar de uma variável com valor inicial, diga que ela é declarada nessa linha e em que condição o valor inicial passa a ser `true`, e não que ela "começa como `true`".
@@ -156,8 +160,9 @@ Se você escrever "cart wait", "control included", "on main", "com =0, =1 e =2",
 3. Ponha cada símbolo de código entre crases.
 4. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
 5. Diga o que cada número mede, o que foi recarregado, qual função foi chamada, por quem e quantas vezes.
-6. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
-7. Comentário já publicado nesse formato é reescrito na mesma thread, sem perguntar.
+6. Diga se o limite é largura ou altura, se o nome é evento, propriedade, função ou opção, e mostre o antes e o depois em `diff`.
+7. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
+8. Comentário já publicado nesse formato é reescrito na mesma thread, sem perguntar.
 
 ### Texto que conta o preparo ou a falta
 
