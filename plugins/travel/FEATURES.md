@@ -27,9 +27,10 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Quote and compare candidate lodgings for a trip before choosing the dates and booking, reading the travel policy, who travels and the lowest reviews, and record every candidate, refused ones included, with the reason
 - **Properties**:
-  - Lives at `plugins/travel/skills/cotar-hospedagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.3.0
+  - Lives at `plugins/travel/skills/cotar-hospedagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.3.1
   - Reads the lowest reviews of every candidate before presenting it, including a place the person already stayed in
   - On a trip by car, checks the plate of the vehicle against the driving restriction of the destination, and shows the saving of a restricted day next to its risk
+  - Links every lodging it cites to its listing, with the dates and guests filled in, and puts the link of the record next to it, never in its place
   - Records each candidate as an accommodation plus a stay in quotation, and looks up past refusals and addresses through the accommodation
   - Does not answer what the lodging asks after the booking, read the booking or pay
 - **Test Criteria**:

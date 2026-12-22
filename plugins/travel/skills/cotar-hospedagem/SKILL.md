@@ -3,7 +3,7 @@ name: cotar-hospedagem
 description: Cota e compara hospedagens candidatas de uma viagem antes de decidir a data e de reservar, lendo a política de viagem, o cadastro de quem viaja e as avaliações mais baixas, e guarda cada candidata, inclusive a recusada, com o motivo. Usada quando a pessoa quer achar, comparar ou escolher onde ficar, mesmo sem dizer cotar. Não serve para responder o que a hospedagem pede depois da reserva, ler a reserva nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - definir-empresa
     - definir-hospedagem
@@ -77,7 +77,9 @@ Confira na página de comodidades de cada candidata, uma a uma, se o que a polí
 
 Com poucas avaliações, leia todas, diga que a evidência é pouca e confira o anfitrião novo nos outros anúncios dele. Reprove a que cair numa regra da política ou numa sensibilidade de quem viaja, lida no cadastro de cada pessoa.
 
-Toda vez que citar uma hospedagem, na tabela ou no texto, cite-a como link, e todo link leva as datas da viagem e o número de hóspedes já preenchidos, como `?check_in=AAAA-MM-DD&check_out=AAAA-MM-DD&adults=N` no Airbnb, para a pessoa abrir o preço e a disponibilidade do período. Sem esse formato, mostre o link simples e avise que as datas não vêm.
+Toda vez que citar uma hospedagem, na tabela ou no texto, em toda resposta, o nome dela é o link do anúncio na plataforma, e esse link leva as datas da viagem e o número de hóspedes já preenchidos, como `?check_in=AAAA-MM-DD&check_out=AAAA-MM-DD&adults=N` no Airbnb, para a pessoa abrir o preço e a disponibilidade do período. Sem esse formato, mostre o link simples e avise que as datas não vêm.
+
+O link do registro no data source vem ao lado, com outro rótulo, como "cotação", e nunca no lugar do link do anúncio: o registro não mostra as fotos, o preço nem a disponibilidade. Antes de responder, confira linha por linha se cada hospedagem tem o link do anúncio, também quando uma mensagem anterior já o trouxe.
 
 O preço de uma candidata é o total lido na página do anúncio, não no cartão da busca; com desconto, cite o total e o original.
 
@@ -142,6 +144,13 @@ Se você apresentar a comparação e avisar no fim que não leu as avaliações 
 1. Leia as avaliações mais baixas de toda candidata antes de montar a tabela, inclusive a da hospedagem em que a pessoa já ficou.
 2. Refaça a comparação quando a leitura mudar a ordem.
 
+### Só o link do registro
+
+Se você ligar o nome da hospedagem só ao registro no data source, a pessoa não abre o anúncio para ver as fotos e o preço e precisa pedir o link.
+
+1. Ligue o nome ao anúncio, com as datas e os hóspedes.
+2. Ponha o link do registro ao lado, com outro rótulo.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -168,6 +177,7 @@ Li a placa no cadastro do veículo e conferi a restrição do destino: o final d
 
 - A exigência dita no meio da busca parece valer só para esta conversa. É critério do negócio: vai à política.
 - O filtro da plataforma parece garantir a comodidade. A página do anúncio pode listá-la como indisponível.
+- O link do anúncio parece dispensável quando a resposta anterior já o trouxe. A pessoa decide pela mensagem que está lendo.
 - O dia mais barato parece a melhor data. De carro, a placa pode não circular no destino nesse dia, e a multa entra na conta.
 - Ter ficado no lugar e gostado parece dispensar a leitura. A avaliação da pessoa vale para a data em que ela ficou.
 - A nota máxima com poucas avaliações parece segurança. É pouca evidência.
