@@ -21,7 +21,12 @@ import { heading, markdown, summary } from "./whatsapp_history_to_notion.js";
 const MEDIA = { audio: "áudio", image: "imagem", video: "vídeo", doc: "documento" };
 
 /** Escapes what Notion-flavored Markdown reads as formatting. @param {string} text */
-export const escapeText = (text) => text.replace(/[\\$*_<[\]`~]/g, (c) => `\\${c}`);
+export const escapeText = (text) =>
+  text
+    .replace(/[\\$*_<[\]`~]/g, (c) => `\\${c}`)
+    // A line that starts like a list or a quote ("1.", "2)", ">", "-", "+", "#") would lose the mark in Notion.
+    .replace(/^(\s*)(\d+)([.)])/gm, "$1$2\\$3")
+    .replace(/^(\s*)([>+#-])/gm, "$1\\$2");
 
 /** "2026-12-14 08:05" → "14/12/2026". @param {string} at */
 const day = (at) => at.slice(0, 10).split("-").reverse().join("/");
@@ -59,7 +64,8 @@ export const plainOf = (conversation, options) => markdown(conversation, options
 
 /** Same text, ignoring Markdown marks, escapes and spaces. @param {string} saved @param {string} expected */
 export function sameText(saved, expected) {
-  const key = (/** @type {string} */ s) => s.replace(/[\s*#\-\\]/g, "");
+  // Notion saves accents composed (NFC) and drops zero-width characters.
+  const key = (/** @type {string} */ s) => s.normalize("NFC").replace(/[\s*#\-\\\u200b-\u200d\u2060\ufeff]/g, "");
   return key(saved) === key(expected);
 }
 
