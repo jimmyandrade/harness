@@ -33,6 +33,8 @@ Uma execução parada na fila há mais tempo que o normal é dita com o link e h
 Quando a resposta fala do ambiente de preview de um pull request, seja para esperar o deploy, seja para contar o que se viu nele, ela traz o endereço do preview como link.
 O endereço vai em toda resposta que fala do preview, mesmo quando já foi dito antes na conversa.
 
+Toda decisão que você relata, como não ir, recusar, adiar ou desistir, vem com quem decidiu, quando e o porquê, na mesma frase ou na seguinte, sem a pessoa precisar perguntar. Leia o motivo na fonte do registro antes de escrever. Quando nenhuma fonte o traz, diga que o motivo não está registrado, pergunte-o e não o deduza.
+
 A data segue `escrever-data`, e cada item citado, `escrever-link`.
 
 Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
@@ -71,6 +73,13 @@ Se você abrir a resposta com o que achou e só no fim disser se a ação foi fe
 
 1. Diga na primeira frase se foi feito, quando e o resultado.
 2. Depois venham os achados.
+
+### Decisão sem o porquê
+
+Se você contar só que alguém decidiu não ir, recusou ou adiou, a pessoa precisa perguntar o motivo e não consegue explicá-lo a quem está do outro lado.
+
+1. Diga quem decidiu, quando e o porquê, juntos.
+2. Sem o motivo em nenhuma fonte, diga que ele não está registrado e pergunte.
 
 ### Passo da pessoa sem o caminho
 
@@ -182,6 +191,7 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 
 - Uma pendência do resumo da conversa parece atual. O resumo é de outro dia, e a fonte pode ter andado desde então.
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
+- A decisão com data e autor parece completa. Sem o porquê, a pessoa pergunta em seguida.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - "A pessoa pausa pelo nome" parece instrução completa. Sem o lugar e o nome exato a clicar, a pessoa não sabe por onde começar.
