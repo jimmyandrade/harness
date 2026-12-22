@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.168.0](https://github.com/jimmyandrade/harness/compare/v1.167.0...v1.168.0) (2026-12-22)
+
+
+### Features
+
+* **cotar-hospedagem:** read reviews first, weigh the plate restriction and link the listing ([#2159](https://github.com/jimmyandrade/harness/issues/2159)) ([e3d025f](https://github.com/jimmyandrade/harness/commit/e3d025ffcf20abef9d43c4456251a013e0ae08ad))
+* **definir-empresa:** relate the skill that reviewed the company ([#2145](https://github.com/jimmyandrade/harness/issues/2145)) ([d689827](https://github.com/jimmyandrade/harness/commit/d689827554206f6397f46b68d926587078f4cab1))
+* **skills:** AI suggestion follows the registry, price moves to history, archive pieces are priced and published ([#2154](https://github.com/jimmyandrade/harness/issues/2154)) ([ab7e62c](https://github.com/jimmyandrade/harness/commit/ab7e62c3c154edf43168e0db7ac1b0e7b164db51))
+* **usar-whatsapp-web:** copy each chat history into a meeting notes block on its profile and check what Notion saved ([#2157](https://github.com/jimmyandrade/harness/issues/2157)) ([4f41afd](https://github.com/jimmyandrade/harness/commit/4f41afdb61a5843adb078e3b3ea6b418a7f40b69))
+
+
+### Bug Fixes
+
+* escape currency signs and link addresses in Notion comments ([#2160](https://github.com/jimmyandrade/harness/issues/2160)) ([7e02137](https://github.com/jimmyandrade/harness/commit/7e02137647dc8b548dae0585b91ca8754f2bfeda))
+
 ## [1.167.0](https://github.com/jimmyandrade/harness/compare/v1.166.0...v1.167.0) (2026-12-21)
 
 
