@@ -2,7 +2,7 @@
 name: comparativo-de-hospedagens
 description: Formato do comparativo entre hospedagens candidatas, com uma coluna por candidata, as linhas de preço, cama, comodidades, estacionamento, avaliação, risco, anfitrião, distância e o que falta, e a leitura final.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 ## Contexto
@@ -11,7 +11,7 @@ Use este modelo quando duas ou mais candidatas seguem vivas e a pessoa precisa d
 
 ## Formato
 
-Uma tabela com uma coluna por candidata, cada nome como link com as datas da viagem e o número de hóspedes, e estas linhas:
+Uma tabela com uma coluna por candidata, cada nome como link do anúncio na plataforma, com as datas da viagem e o número de hóspedes, o link do registro ao lado, com outro rótulo, e estas linhas:
 
 | Linha | O que entra |
 |---|---|
