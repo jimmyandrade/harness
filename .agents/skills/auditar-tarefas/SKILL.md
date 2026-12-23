@@ -3,8 +3,9 @@ name: auditar-tarefas
 description: Use essa habilidade sempre que um gatilho em um cronograma, de página adicionada à base de dados ou de propriedade atualizada pedir a revisão de tarefas, ou quando for varrer a lista de tarefas, mesmo sem dizer auditar. NÃO use para cadastrar, revisar a pedido, editar ou mesclar uma tarefa, nem para marcar tarefa como concluída.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
+    - concluir-tarefa
     - definir-tarefa
 ---
 
@@ -25,7 +26,7 @@ A lista, o nome de cada propriedade e as opções de status vêm do mapeamento d
 
 ### Passo 2
 
-Se o gatilho for recorrente, em um cronograma, varra a lista. Não leia o workspace inteiro. Sinalize e não grave. Sinalize título com prazo, prazo no lugar errado, campo crítico faltando, tarefa que é só boa prática, e definição de concluído ausente, vaga ou que não dá para verificar.
+Se o gatilho for recorrente, em um cronograma, varra a lista. Não leia o workspace inteiro. Sinalize e não grave. Sinalize título com prazo, prazo no lugar errado, campo crítico faltando, tarefa que é só boa prática, e definição de concluído ausente, vaga ou que não dá para verificar. Sinalize também a tarefa concluída sem, nas evidências, a prova de cada item da definição de concluído, como `concluir-tarefa` manda.
 
 ### Passo 3
 
