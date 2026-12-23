@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.170.0](https://github.com/jimmyandrade/harness/compare/v1.169.0...v1.170.0) (2026-12-23)
+
+
+### Features
+
+* **criar-carrossel-do-instagram:** bring over the acceptance criteria left in the legacy skill ([#2167](https://github.com/jimmyandrade/harness/issues/2167)) ([05463df](https://github.com/jimmyandrade/harness/commit/05463df4e7b03b90053768003f0d66ad965c1c3a))
+
 ## [1.169.0](https://github.com/jimmyandrade/harness/compare/v1.168.0...v1.169.0) (2026-12-22)
 
 
