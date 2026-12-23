@@ -29,6 +29,10 @@ The glossary is `.agents/glossary/` of the project that is open: the plugin pass
 { "env": { "HARNESS_GLOSSARY_DIR": "/path/to/glossary" } }
 ```
 
+A project of a business that keeps its glossary in another repository, the business harness, sets the same key in its own `.claude/settings.local.json`, with the absolute path of that `.agents/glossary/`. Use the project file, not the user one, on a machine that works for more than one business: the user file would give every project the glossary of one of them. The path belongs to one machine, so keep that file out of git. Writes go to that folder, so commit them in the harness repository. Restart the session after the change. Check: `lookup_term` returns a term of that glossary.
+
+The server does not look for the business harness by itself. When the folder it reads is missing, its error names the folder and this variable.
+
 When the server cannot start, the `core` skills still load. The cause can be a Node.js older than 24.22.1 on the `PATH`, no npm, no network on the first start, or a `node_modules` that an older launcher left half-installed, as `TROUBLESHOOTING.md` describes. Claude Code lists `plugin:core:vocabulary` as failed in `/mcp`, and the launcher says why on stderr. Use the steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on, which do not depend on the plugin.
 
 To make a Node.js 24.22.1 or newer the one the plugin finds, make it the default of your version manager and start the app again, because an app keeps the `PATH` it was opened with. With `nvm`:
