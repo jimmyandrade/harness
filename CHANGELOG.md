@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.171.0](https://github.com/jimmyandrade/harness/compare/v1.170.0...v1.171.0) (2026-12-23)
+
+
+### Features
+
+* **concluir-tarefa:** record the proof of each done item before closing a task ([#2169](https://github.com/jimmyandrade/harness/issues/2169)) ([1760aea](https://github.com/jimmyandrade/harness/commit/1760aea8f51fdbd794001cd98c76c60c1a1b218a))
+
 ## [1.170.0](https://github.com/jimmyandrade/harness/compare/v1.169.0...v1.170.0) (2026-12-23)
 
 
