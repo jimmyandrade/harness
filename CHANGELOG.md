@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.171.1](https://github.com/jimmyandrade/harness/compare/v1.171.0...v1.171.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **vocabulary:** say how to point at the glossary when the folder is missing ([#2172](https://github.com/jimmyandrade/harness/issues/2172)) ([8a8528f](https://github.com/jimmyandrade/harness/commit/8a8528f7f716d3397d2aff70cd84cb6cbe7fee10))
+
 ## [1.171.0](https://github.com/jimmyandrade/harness/compare/v1.170.0...v1.171.0) (2026-12-23)
 
 
