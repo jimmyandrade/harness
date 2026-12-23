@@ -22,6 +22,11 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Description**: Create, review or register an Instagram carousel or single-image post, with its slides, caption, credits and collabs
 - **Properties**:
   - Lives at `plugins/content/skills/criar-carrossel-do-instagram/SKILL.md`
+  - Asks for the topic, and whatever else is missing, before writing, and merges into an existing post unless the person asks to replace it
+  - Compares the 7-day window with the goal of the format and says which objective the post serves, without blocking the registration
+  - Makes the slides in `Slides em vídeo` a video, and says which one still has none
+  - Never tells the public that the brand is testing or validating a piece
+  - Keeps the final media in the media property, in publishing order, and only text in the page body
   - Does not cover a Reel or a Story, register only the idea, plan the calendar, or publish the post
 - **Test Criteria**:
   - [x] The skill is present at that path
