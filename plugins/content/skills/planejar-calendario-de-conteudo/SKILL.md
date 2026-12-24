@@ -1,12 +1,14 @@
 ---
 name: planejar-calendario-de-conteudo
-description: Use essa habilidade sempre que for sugerir o que postar, planejar uma semana de posts, divulgar um evento em vários posts ou conferir o mix do calendário por formato, eixo narrativo e campanha, mesmo sem dizer calendário. NÃO use para definir a estratégia da campanha, escrever roteiro, legenda ou o post de um Reel, cadastrar só a ideia, nem publicar.
+description: Use essa habilidade sempre que for sugerir o que postar, planejar uma semana de posts, divulgar um evento em vários posts ou retomar o calendário atrasado ou conferir o mix por formato, eixo narrativo e campanha, mesmo sem dizer calendário. NÃO use para definir a estratégia da campanha, escrever roteiro, legenda ou o post de um Reel, cadastrar só a ideia, nem publicar.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.3"
+  version: "0.8.0"
   related:
+    - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
+    - definir-data-significativa
     - definir-campanha-de-conteudo
     - definir-reel-do-instagram
     - evoluir-habilidade
@@ -25,13 +27,17 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Perfis por praça": "não"
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
+# `Posts por semana no Instagram` é a frequência mínima. A estratégia da marca pode pedir outra.
+"Posts por semana no Instagram": 3
+# `Stories por sequência` é a quantidade fixa de uma sequência de stories.
+"Stories por sequência": 4
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
 ### Passo 1
 
-As listas e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. A lista de posts, a lista de formatos de conteúdo e a lista de eixos narrativos são obrigatórias. Se uma delas não estiver nessa conexão, pare. As fontes que sustentam a pauta entram quando o mapeamento as tem: campanhas de conteúdo, ideias de conteúdo, oportunidades, pontos de contato, datas significativas, viagens, peças e feedbacks.
+As listas e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. A lista de posts, a lista de formatos de conteúdo e a lista de eixos narrativos são obrigatórias. Se uma delas não estiver nessa conexão, pare. As fontes que sustentam a pauta entram quando o mapeamento as tem: campanhas de conteúdo, datas significativas, ideias de conteúdo, feedbacks, oportunidades, pontos de contato, viagens, base de conhecimento, marcas, coleções, drops, peças, tendências e tarefas.
 
 ```mermaid
 flowchart LR
@@ -44,18 +50,27 @@ flowchart LR
   P4 --> P3
   P3 --> P5[Passo 5]
   P5 -->|Reel aprovado| R[definir-reel-do-instagram]
+  P5 -->|carrossel aprovado| K[criar-carrossel-do-instagram]
   P5 -->|só guardar a ideia| I[criar-ideia-de-conteudo]
 ```
 
 ### Passo 2
 
-Planejamento não é improviso. Antes de sugerir pauta nova, levante na janela pedida:
+Planejamento não é improviso. Antes de sugerir pauta nova, investigue nesta ordem e pare de criar quando houver material que sirva:
 
-1. O que já existe na lista de posts e em que status.
-2. O que dá para reaproveitar: ideia de conteúdo guardada, post em design existente ou em rascunho.
-3. O que sustenta a decisão: as `Referências da estratégia de conteúdo`, datas significativas, pontos de contato, viagens, coleções, drops, peças e feedbacks.
+1. O que está agendado na data pedida. Havendo, mostre antes de qualquer proposta.
+2. O publicado ou planejado em datas próximas e no mesmo dia e mês de outros anos.
+3. O que dá para atualizar, completar ou levar a outro formato: design existente e rascunho.
+4. As datas significativas. Uma data anual vale mesmo cadastrada com outro ano, e uma data relevante vem antes de um ritual genérico do calendário. Data que falta segue `definir-data-significativa`.
+5. Ideias de conteúdo, feedbacks, pontos de contato, viagens, coleções, drops, peças, tendências e tarefas, à luz das `Referências da estratégia de conteúdo`.
 
-Cada sugestão cita a página que a sustenta. Só o status publicado, ou a URL da postagem, prova que o post saiu. Agendado tem data e hora. Planejado, design existente e rascunho são intenção. Registro sem status não conta como publicado.
+Cada sugestão cita a página que a sustenta e diz por que ela serve melhor que uma pauta nova. Sem fonte, não preencha o dia: uma sugestão de emergência é chamada de contingência, com o dado que a sustenta.
+
+Antes de dizer que um conteúdo não existe, busque por título, tema, formato, projeto, legenda e roteiro, e separe o item exato dos parecidos.
+
+Os status são rascunho, ainda sem decisão; design existente, material visual sem postagem confirmada; planejado, pauta decidida; agendado, com data e hora; e publicado, com prova de que saiu. Registro sem status, ou que contradiz o resto da página, é incerto e não conta como publicado.
+
+A prova de publicado é a URL da postagem. Em canal sem link público, como WhatsApp ou e-mail, vale o link ou o arquivo que comprova o envio. Publicado sem prova não é publicação confirmada, salvo justificativa registrada; mudar um post para publicado pede a URL no mesmo passo. URL em post não publicado é inconsistência a resolver, e link de referência não substitui a URL.
 
 ### Passo 3
 
@@ -64,6 +79,10 @@ Monte o mix da janela numa tabela.
 - Por formato: a contagem contra a meta mínima e a máxima de 7 dias da página do formato.
 - Por eixo narrativo: os eixos e sub-eixos presentes, o eixo que falta e os posts sem eixo.
 - Por narrativa: a campanha ou o evento que já ocupa cada semana. A campanha ocupa a janela entre o início e o fim, mesmo antes de ter posts. Um post é da campanha pela relação com ela, quando o mapeamento a tem, ou pela data dentro da janela. Uma semana ocupada por uma narrativa não recebe outra de imediato. Sugira outra janela.
+
+Confira a frequência contra `Posts por semana no Instagram`.
+
+A tabela traz, por post, data, status, assunto, formato, canal e próximo passo, com "a confirmar" no que falta. No celular, ou quando a tabela ficaria larga, use uma lista por data com os mesmos campos.
 
 As datas saem no `Formato da data com dia da semana`.
 
@@ -77,11 +96,25 @@ Para divulgar um evento, os fatos vêm da página do evento na lista de oportuni
 
 ### Passo 5
 
-Mostre a janela e os posts propostos, cada um com formato, eixo, perfil autor, data, objetivo e fonte. O perfil autor padrão é o perfil da `Empresa do negócio` no canal do formato. Com `Perfis por praça` em `sim`, ele vem da praça do post ou do evento. Não crie nada antes do sim da pessoa.
+Mostre a janela e os posts propostos, cada um com formato, canal, eixo, perfil autor, data, objetivo, fonte, por que agora e o próximo passo. Diga o que falta para decidir e a alternativa mais segura. Diga se é emergência, recuperação de pauta ou calendário; depois de uma emergência, proponha planejar os próximos dias.
 
-Com o sim, cada Reel segue `definir-reel-do-instagram`. Outro formato entra na lista de posts como rascunho, com assunto, formato, eixo, perfil autor, data aprovada e observações editoriais. Não escreva a legenda desse post.
+Cada post para o Instagram diz que posicionamento da marca comunica, que história conta e que bastidor mostra, como processo, pesquisa ou decisão criativa, e não só o produto pronto. Uma ideia com cara de perfil de hobby vira pauta de valor de marca.
+
+Uma sequência de stories tem `Stories por sequência`, na ordem da estratégia sanduíche: abertura de conexão leve, conteúdo de alto interesse, conversa no Direct e fechamento. O que não couber é condensado ou vira outro formato, salvo se a pessoa pedir exceção.
+
+Quando o formato pedido conflita com outro citado, como carrossel num pedido de stories, confirme qual é antes de seguir. Formato que falta entra na lista de formatos de conteúdo, com o canal, e nunca em outra lista, como a de meios de pagamento.
+
+Perfil de UGC que publica é o perfil autor, e não collab.
+
+Diga que o que está só na conversa ainda não foi registrado. O perfil autor padrão é o perfil da `Empresa do negócio` no canal do formato. Com `Perfis por praça` em `sim`, ele vem da praça do post ou do evento. Não crie nada antes do sim da pessoa.
+
+Com o sim, cada Reel segue `definir-reel-do-instagram`, e cada carrossel, `criar-carrossel-do-instagram`. Outro formato entra na lista de posts como rascunho, com assunto, formato, eixo, perfil autor, data aprovada e observações editoriais. Não escreva a legenda desse post. Post de campanha leva a relação com ela e guarda só a execução da peça, não a estratégia.
 
 ### Passo 6
+
+Na retomada de um calendário atrasado, post planejado com data passada não fica na data antiga: reagende, reaproveite, transforme em ideia ou aprendizado, ou apague, com o sim da pessoa. Chamada de véspera e cobertura de evento que passou viram bastidor, checklist ou insumo para o próximo evento. A retomada parte de hoje, explica a nova direção e não tenta repor os dias perdidos.
+
+### Passo 7
 
 Valide antes de mostrar. Corrija e repita até passar.
 
@@ -91,8 +124,10 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] O eixo que falta e os posts sem eixo foram ditos.
 - [ ] Nenhuma semana recebeu duas narrativas.
 - [ ] Os fatos do evento vieram da página do evento.
+- [ ] O agendado da data foi conferido antes de qualquer pauta nova.
+- [ ] Cada linha tem formato e canal.
 
-### Passo 7
+### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -102,14 +137,14 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Se você sugerir um tema novo sem olhar a lista de posts e as fontes, o calendário repete o que já existe e perde o que já estava pronto.
 
-1. Levante o que existe, o que está planejado e o que dá para reaproveitar.
+1. Investigue na ordem do Passo 2.
 2. Cite a fonte de cada sugestão.
 
 ### Rascunho contado como publicado
 
 Se você contar rascunho, planejado ou design existente como post que saiu, o mix parece cheio e a semana fica vazia.
 
-1. Conte como publicado só o status publicado ou a URL da postagem.
+1. Conte como publicado só o post com a prova de publicação.
 2. Separe intenção de agendado e de publicado na tabela.
 
 ### Narrativas misturadas
@@ -148,7 +183,7 @@ Os fatos vieram da página do evento. A semana atual já tinha outra narrativa, 
 
 ## Pegadinhas
 
-- A lista de posts pode guardar registros antigos ou de planos futuros. Só o status publicado, ou a URL, prova que saiu.
+- A lista de posts pode guardar registros antigos ou de planos futuros. Só a prova de publicação mostra que saiu, e o status publicado sozinho não basta.
 - Uma semana sem Reels parece livre. Ela pode já estar ocupada por outra narrativa em outro formato.
 - Um evento aprovado parece pedir post imediato. A janela respeita a narrativa que já ocupa a semana.
 - Eixo e sub-eixo estão na mesma lista. O sub-eixo complementa um eixo.

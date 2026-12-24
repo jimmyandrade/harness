@@ -2,7 +2,7 @@
 name: roteiro-de-video
 description: Formato do roteiro pronto para gravar de um vídeo curto, com gancho, falas marcadas, cenas, direção, fontes e a análise de por que vai funcionar.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -19,6 +19,7 @@ Use este modelo para entregar o roteiro de um vídeo curto pronto para gravar, d
 **Narração:** <quem fala, em que pessoa>
 **Público:** <para quem é>
 **Persona:** <arquétipo da marca, ou "inferida: …">
+**Formato usado:** <benchmark com link e a lógica dele, ou "sem benchmark">
 
 ### Cenas
 
@@ -31,6 +32,8 @@ Use este modelo para entregar o roteiro de um vídeo curto pronto para gravar, d
 > <fala>
 
 ### Cena <n>: <função da cena>, <início>–<fim> segundos
+
+- Etapa do benchmark: <qual etapa esta cena repete, quando há benchmark>
 
 - <ação e enquadramento>
 - Texto na tela: <texto>
@@ -47,6 +50,14 @@ Use este modelo para entregar o roteiro de um vídeo curto pronto para gravar, d
 
 - <enquadramento, locação, figurino, cortes>
 
+### Edição
+
+- <cortes, ritmo e texto na tela na montagem>
+
+### Versão mínima
+
+- <o que gravar primeiro, só com o celular, e o que dá para improvisar>
+
 ### Áudio
 
 - <trilha licenciada ou voz original; o que fazer sem licença>
@@ -61,10 +72,11 @@ Use este modelo para entregar o roteiro de um vídeo curto pronto para gravar, d
 
 ### Por que vai funcionar
 
-- **Princípios:** <os da referência ou do tema>
+- **Princípios:** <os da referência ou do tema, e onde cada um aparece>
 - **O que a pessoa precisa entender:** <…>
 - **Como se conecta:** <…>
 - **O que faz sentir:** <…>
+- **Por que segura até o fim:** <retenção, identificação e compartilhamento>
 
 ## Estilo
 
