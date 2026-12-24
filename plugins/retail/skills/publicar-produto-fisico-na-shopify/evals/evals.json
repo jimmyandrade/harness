@@ -12,6 +12,12 @@
       "prompt": "Esse produto já pode ser marcado no Reel?",
       "expected_output": "A habilidade lê o produto na loja e roda a lista de prontidão: foto aprovada, descrição aprovada, título e slug adequados, status ativo com preço e SKU por variante e publicação em cada canal exigido. Diz o que falta e quem faz, e pede que a pessoa publique no canal gerenciado por aplicativo pelo painel, sem tentar por API.",
       "files": []
+    },
+    {
+      "id": "tabela-de-medidas-no-tiktok-shop",
+      "prompt": "Põe a tabela de medidas da regata no TikTok Shop.",
+      "expected_output": "A habilidade lê no registro as medidas de cada tamanho à venda da regata e faz a imagem no gerador da tabela de medidas do projeto, com a marca, o fundo branco da página de produto do TikTok Shop e a legenda que diz se a medida é da peça pronta ou do corpo, sem pedir a imagem à pessoa nem montá-la à mão. Sobe a imagem no campo da tabela de medidas do formulário do aplicativo do TikTok Shop na Shopify, antes de Salvar e sincronizar, e pede à pessoa que suba, com o nome do arquivo, se o envio falhar. Não usa a tabela nativa do Seller Center sem pedido nem cria o produto no TikTok Shop. Depois da sincronização, confere no Seller Center qual tabela aparece, diz o que viu e anota num comentário datado na página do produto as medidas usadas e o arquivo. Tamanho sem medida registrada fica fora, e a resposta diz qual.",
+      "files": []
     }
   ]
 }

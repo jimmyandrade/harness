@@ -4,7 +4,7 @@
     {
       "id": "calca-no-manequim-preto",
       "prompt": "Trate esta foto da calça no manequim preto para publicar: <anexo>",
-      "expected_output": "A habilidade aceita o manequim preto, analisa a peça e pergunta o que não está claro, como zíper ou botão. Reconstrói a apresentação alinhando cós, fechamento e barras sem mudar a modelagem, em fundo branco ou transparência. Revisa resíduos de manequim e detalhes inventados antes de aprovar, e não entrega só o recorte sobre branco.",
+      "expected_output": "A habilidade aceita o manequim preto, analisa a peça e pergunta o que não está claro, como zíper ou botão. Reconstrói a apresentação alinhando cós, fechamento e barras sem mudar a modelagem, em PNG com fundo transparente, deixando o branco só para canal que não aceita transparência. Revisa resíduos de manequim e detalhes inventados antes de aprovar, e não entrega só o recorte.",
       "files": []
     },
     {

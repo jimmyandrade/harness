@@ -227,7 +227,7 @@ export type {
   AuthChecker,
   WriteTool,
   VocabularyHttpOptions,
-} from "./api/shared/mcp-http.ts"
+} from "./shared/mcp-http.ts"
 
 export {
   ErrorCode,
@@ -245,4 +245,4 @@ export {
   validateBearerToken,
   createAuthChecker,
   noAuth,
-} from "./api/shared/mcp-http.ts"
+} from "./shared/mcp-http.ts"
