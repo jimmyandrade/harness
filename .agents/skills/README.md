@@ -146,6 +146,7 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
+    migrar_habilidade_legada["migrar-habilidade-legada"]
     organizar_emails["organizar-emails"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
@@ -915,6 +916,7 @@ flowchart LR
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
+  migrar_habilidade_legada --> criar_habilidade
   organizar_emails --> criar_oportunidade
   organizar_emails --> definir_agenda
   organizar_emails --> definir_filtro_de_email
