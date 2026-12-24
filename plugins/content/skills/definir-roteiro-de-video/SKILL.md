@@ -1,10 +1,10 @@
 ---
 name: definir-roteiro-de-video
-description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, nem gerar o vídeo por IA.
-compatibility: Precisa de internet.
+description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, montar a prévia com as gravações, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, nem gerar o vídeo por IA.
+compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
+# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada), `size`, `fill`, `stroke` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `maxWidth`, `frameColor` e `frameWidth`. Chave ausente usa o padrão do script: fonte do sistema em negrito, branca com contorno preto.
+"Estilo da prévia de vídeo": {}
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -46,6 +48,7 @@ flowchart LR
   B -->|não| P3[Passo 3]
   E -->|roteiro de referência| P2[Passo 2]
   E -->|roteiro para revisar| P6[Passo 6]
+  E -->|gravações para a prévia| P7[Passo 7]
   P2 --> P3
   P3 --> T[Habilidade de tom de voz]
   T --> P4[Passo 4]
@@ -120,6 +123,14 @@ Valide antes de mostrar. Corrija e repita até passar.
 
 ### Passo 7
 
+A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
+
+Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+
+Antes de mostrar, olhe um quadro de cada corte e a capa: o texto não cobre o rosto nem a peça, nada sai da borda e cada aviso do script vai na resposta.
+
+### Passo 8
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -161,6 +172,13 @@ Se você escolher áudio viral ou meme fora do nicho, o vídeo atrai quem não �
 1. Use áudio licenciado e ligado ao tema.
 2. Sem licença, recrie com voz original ou trilha instrumental discreta.
 
+### Prévia montada à mão
+
+Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a prévia muda de um dia para o outro e os mesmos erros voltam.
+
+1. Escreva só a lista de cortes e rode o script.
+2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -175,6 +193,8 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Casos-limite
 
+- A pessoa pede a prévia sem gravação: entregue o roteiro e diga o que gravar primeiro.
+- Sem `swiftc`, fora do macOS: tire o texto da lista de cortes, monte a prévia sem texto na tela e diga isso.
 - A referência usa pessoa famosa e a busca não acha história segura: pergunte quem usar.
 - A pessoa diz que não tem tempo ou equipamento: o roteiro já traz a versão possível com o que há.
 - O áudio da referência não está liberado: recrie com voz original.
@@ -192,6 +212,6 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg` monta a prévia e, com `--cover`, a capa. O formato da lista de cortes está no `--help`.
 
-1. Não há script para executar.
+1. No Passo 7, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.
