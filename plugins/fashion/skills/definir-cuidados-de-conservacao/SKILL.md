@@ -1,17 +1,18 @@
 ---
 name: definir-cuidados-de-conservacao
-description: Define, corrige e revisa os cuidados de conservação da etiqueta de uma peça têxtil pela NBR NM ISO 3758, com os símbolos de lavagem, alvejamento, secagem, passadoria e limpeza profissional. Usada quando alguém pede os cuidados ou os símbolos de lavagem de uma peça, mesmo sem citar a norma. NÃO serve para cadastrar o tecido, montar a composição nem imprimir a etiqueta.
+description: Define, corrige e revisa os cuidados de conservação de uma peça têxtil pela NBR NM ISO 3758 e responde como conservá-la. Usada quando alguém pede os símbolos ou os cuidados de lavagem, ou pergunta como lavar, secar, passar ou guardar, mesmo sem citar a norma. NÃO serve para cadastrar o tecido, montar a composição nem imprimir a etiqueta.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
     - definir-tecido
     - evoluir-habilidade
     - procurar-antes-de-perguntar
+    - redigir-com-tom-de-voz
 ---
 
 # Definir cuidados de conservação
@@ -33,6 +34,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Onde gravar os cuidados": "variante"
 # `Banco de variantes`: com `variante` em `Onde gravar os cuidados`, a variante tem uma propriedade por processo de cuidado e a fonte de cada um.
 "Banco de variantes": ""
+# `Banco de cuidados` é a lista canônica de cuidados do projeto, cada um numa categoria, uma por processo. Vazio, o cuidado é gravado como o banco da peça ou do tecido já o guarda.
+"Banco de cuidados": ""
+# `Propriedade do cuidado padrão` marca no `Banco de cuidados` o padrão do projeto em cada categoria.
+"Propriedade do cuidado padrão": ""
+# `Propriedade do nível de permissividade` ordena os cuidados de uma categoria, do mais brando, 0, ao que mais aceita.
+"Propriedade do nível de permissividade": ""
 ```
 
 ## Instruções
@@ -45,7 +52,13 @@ Com `tecido e aplicação`, a variante não guarda cuidado: não crie nem sugira
 
 ### Passo 2
 
-Leia os cuidados de cada tecido e aplicação na página dele, com o link da fonte, que vem da ficha do fornecedor gravada por `definir-tecido`. Não escreva cuidado de memória nem copie de outro tecido, mesmo do mesmo fornecedor. Tecido sem cuidados na ficha: cobre do fornecedor por `definir-tecido`, diga que a variante fica sem cuidados gravados e pare nela.
+Leia os cuidados de cada tecido e aplicação na página dele, com o link da fonte, que vem da ficha do fornecedor gravada por `definir-tecido`, ou o comentário de quem informou o cuidado. Não escreva cuidado de memória nem copie de outro tecido, mesmo do mesmo fornecedor. Tecido sem cuidados na ficha: cobre do fornecedor por `definir-tecido`, diga que a variante fica sem cuidados gravados e pare nela.
+
+Com `Banco de cuidados`, ligue o cuidado da lista em vez de escrever texto solto. Cuidado que a ficha pede e a lista não tem é dito na resposta, e a pessoa decide se entra na lista.
+
+Cuidado que uma pessoa informa para uma peça, um tecido ou uma aplicação é gravado no mesmo fluxo, no campo e num comentário da página, com a data e a hora, quem informou e a orientação com as palavras dela. Responda na discussão da página, se já houver uma. Sem saber quem informou, pergunte, e não atribua à fonte mais frequente.
+
+Ele troca só o cuidado que contradiz, e os demais ficam. Contradisse a ficha, a norma ou um risco de dano conhecido: avise antes de trocar.
 
 ### Passo 3
 
@@ -56,6 +69,10 @@ Monte um cuidado só, que sirva para o produto como um todo. Em cada processo, o
 - [ ] Secagem em tambor não permitida: indique ao menos um símbolo de secagem natural.
 - [ ] Todos os processos principais não permitidos: informe "produto descartável".
 - [ ] Símbolo com texto junto: o texto corresponde ao símbolo.
+
+Com a `Propriedade do nível de permissividade`, o mais brando é o de menor nível na categoria.
+
+Processo que nenhuma parte define recebe o cuidado marcado na `Propriedade do cuidado padrão` da categoria. Nenhum marcado: peça a definição antes de preencher. Mais de um: diga o conflito e não escolha. O padrão aplicado não é orientação de pessoa e não leva autoria.
 
 Uma aplicação, como um bordado, que pede cuidado mais brando que o resto entra no cuidado do produto. Ela pode ganhar, além disso, uma informação separada, nunca no lugar da obrigatória.
 
@@ -70,6 +87,18 @@ Mostre os cinco processos com o símbolo, o texto quando houver, a parte que lim
 Na revisão em lote, como recriar as etiquetas pela edição nova, monte antes um plano com cada variante cujos cuidados mudam, o que muda e por quê. Com `tecido e aplicação`, o plano lista também os tecidos e as aplicações que vão ser gravados e separa as variantes que só ganham a ficha como fonte, sem mudar o resultado. Depois, confira o plano contra as fichas e grave só depois do sim da pessoa. Entregue a lista das variantes que mudaram, para recriar as etiquetas. A impressão fica fora desta habilidade.
 
 ### Passo 6
+
+Dúvida de cliente sobre conservar a peça, como lavagem, secadora, sol, calor, mancha, armazenamento ou uso seguro: responda com o que a peça, a ficha, o comentário registrado ou a norma sustentam. Sem fonte para o ponto perguntado, diga que não há orientação gravada e o limite da peça, sem completar com o que vale para a fibra.
+
+O texto que a cliente lê é uma lista de itens curtos, um cuidado por item, com cada alerta, como evitar sol ou secadora, num item próprio. Só conservação e uso seguro: descrição, história, composição, preço e SEO ficam nos campos deles, e um campo de cuidado que os mistura é separado. Escreva no tom da marca, por `redigir-com-tom-de-voz`.
+
+### Passo 7
+
+Ao criar ou revisar o `Banco de cuidados`, cada cuidado fica na categoria do processo do símbolo, afirmativo ou negativo: "não secar em tambor" é de secagem em tambor, não de uma categoria de proibições. Corrija a categoria antes de usar o cuidado.
+
+Em cada categoria, o nível começa em 0 no mais brando e sobe de um em um, sem repetir nem pular. Ao mover um cuidado de categoria, refaça a sequência das duas.
+
+### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -110,6 +139,20 @@ Se você completar o cuidado de um tecido sem ficha pelo que parece certo para a
 1. Cobre o cuidado do fornecedor por `definir-tecido`.
 2. Deixe a variante sem cuidados gravados até a ficha chegar.
 
+### Padrão escolhido em silêncio
+
+Se você preencher um processo sem padrão marcado, ou com dois marcados, a etiqueta leva uma escolha que ninguém fez.
+
+1. Sem padrão, peça a definição.
+2. Com dois, diga quais são e espere.
+
+### Cuidado informado só no campo
+
+Se você atualiza o campo sem o comentário, ninguém sabe depois quem mandou nem quando, e a próxima ficha apaga a orientação.
+
+1. Grave o campo e o comentário no mesmo fluxo.
+2. Sem autoria clara, pergunte antes.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -122,7 +165,13 @@ A frente em linho aceita lavagem a 40 °C e passadoria em temperatura alta, e o 
 
 Montei o plano com 12 variantes cujos cuidados mudam, quase todas pelo símbolo de passar sem vapor, que ganhou o texto junto porque o regulamento ainda cita a edição de 2013. Gravei depois do sim e entreguei a lista das 12 para recriar as etiquetas, sem imprimir nenhuma.
 
+### posso colocar essa regata na secadora?
+
+A resposta saiu em itens curtos, no tom da marca: não usar secadora, com o motivo na peça, e secar no varal à sombra. Sobre guardar pendurada, disse que não há orientação gravada.
+
 ## Casos-limite
+
+- A dúvida é sobre mancha e nenhuma fonte trata dela: diga isso, e ofereça perguntar a quem fez a peça.
 
 - Parte não têxtil, como um botão de metal: entra no cuidado do produto como um todo quando limita algum processo.
 - Peça dupla face: as duas faces entram no mesmo cuidado.
