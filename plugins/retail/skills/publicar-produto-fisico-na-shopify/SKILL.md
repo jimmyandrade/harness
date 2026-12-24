@@ -1,9 +1,9 @@
 ---
 name: publicar-produto-fisico-na-shopify
-description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
+description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop, com a imagem da tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -90,7 +90,13 @@ Um canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikTo
 
 O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem, mais toda informação útil do registro que o aplicativo aceite, mesmo a que ele não exige.
 
-O que o registro não tem, como o peso e as medidas da embalagem e a imagem da tabela de medidas que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário. Depois da sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir.
+O que o registro não tem, como o peso e as medidas da embalagem que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
+
+A tabela de medidas não se pergunta: é a imagem do Passo 1 de `publicar-produto-fisico`, feita no gerador com as medidas do registro e o fundo branco da página de produto do TikTok Shop. Suba-a no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Se o envio de arquivo no quadro do aplicativo falhar, peça à pessoa que suba, com o nome do arquivo.
+
+Não use a tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, sem a pessoa pedir: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
+
+Depois de cada sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir. Confira também no Seller Center qual tabela de medidas aparece no produto, diga o que viu e anote no comentário do produto.
 
 ### Passo 9
 
@@ -157,8 +163,31 @@ Se você escrever na descrição os tamanhos à venda, o texto fica errado na pr
 Se você pedir a sincronização sem completar a categoria, a marca e os atributos que o TikTok Shop exige, o produto não chega lá, e nada avisa na Shopify.
 
 1. Leia no aplicativo o que falta e complete o que o registro tem.
-2. Campo que o registro não tem, como peso, medidas da embalagem e imagem da tabela de medidas: pergunte e grave no registro, sem inventar.
+2. Campo que o registro não tem, como peso e medidas da embalagem: pergunte e grave no registro, sem inventar.
 3. Confira o estado depois da sincronização e diga o motivo da recusa.
+
+### Tabela de medidas pedida à pessoa
+
+Se você pedir à pessoa a imagem da tabela de medidas, ou montá-la à mão, o produto fica parado à espera de um arquivo que o gerador do projeto já faz, ou sai com medidas que não são as do registro.
+
+1. Faça a imagem no gerador, com as medidas do registro e o fundo branco.
+2. Suba no campo da tabela de medidas do formulário, antes de Salvar e sincronizar.
+3. Envio de arquivo que falha: peça à pessoa que suba, com o nome do arquivo.
+
+### Tabela nativa no lugar da imagem
+
+Se você montar a tabela pelos campos do Seller Center sem a pessoa pedir, ou não conferir a tabela depois da sincronização, a página do produto mostra uma imagem genérica, sem a marca.
+
+1. Use a tabela nativa só a pedido.
+2. Produto que já a tem: troque no Seller Center por Carregue uma imagem.
+3. Depois de cada sincronização, confira qual tabela aparece, diga o que viu e anote no comentário do produto.
+
+### Fábrica no lugar da marca
+
+Se você puser no fornecedor da Shopify quem fabricou a peça, a peça de uma marca parceira aparece na loja com o nome da fábrica, porque é esse campo que a Shopify mostra como marca.
+
+1. Preencha o `vendor` com `productPort.brandName` das marcas do produto.
+2. Deixe quem fabricou fora dele.
 
 ### Resposta sem link
 
@@ -183,6 +212,10 @@ Alertei que o slug omite "face", propus `calca-dupla-face-nhee`, troquei pelo `c
 
 Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as variantes que usam cada um, e propus renomear. Esperei o sim, porque o valor renomeado vale para todas as variantes que o usam. Depois reli as variantes e disse o que mudou.
 
+### põe a tabela de medidas da regata no TikTok Shop
+
+Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a imagem no gerador, com fundo branco e a legenda de peça pronta, e subi no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Depois da sincronização, o Seller Center mostrava a imagem do projeto. Anotei num comentário datado na página do produto as medidas usadas, o arquivo e o que vi. Não usei a tabela nativa nem criei o produto no TikTok Shop.
+
 ## Casos-limite
 
 - O registro não tem slug: derive do nome completo e mostre antes de gravar.
@@ -190,7 +223,11 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
-- O formulário do TikTok Shop não salva sem peso, medidas da embalagem e imagem da tabela de medidas, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
+- O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
+- O envio de arquivo no quadro do aplicativo falha: peça à pessoa que suba a imagem, com o nome do arquivo, e confira a tabela depois.
+- O produto já tem no TikTok Shop a tabela nativa, que ninguém pediu: troque no Seller Center por Carregue uma imagem, com a imagem do gerador, e diga o que trocou.
+- A pessoa pede a tabela nativa do Seller Center: monte-a com as medidas do registro e anote o pedido no comentário do produto.
+- A conferência depois da sincronização mostra outra tabela que a imagem subida: diga o que viu, suba a imagem de novo e anote no comentário do produto.
 - O TikTok Shop recusa o produto: diga o motivo que o aplicativo mostra e o que corrigir, sem pedir a sincronização de novo antes da correção.
 
 ## Pegadinhas
@@ -203,6 +240,8 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 - O preço volta da loja como texto, como "188.00". O adaptador o lê como número antes de comparar.
 - O campo de atributo com o mesmo nome parece valer para toda categoria. Cada categoria aceita só os seus.
 - O nome do arquivo, como "peça isolada", parece provar o que a foto mostra. Abra a imagem: ela pode mostrar o conjunto.
+- A tabela que o Seller Center monta por campos parece a tabela de medidas do produto. Na página do produto ela vira uma imagem genérica, sem a marca: a do projeto é a imagem do gerador.
+- A tabela subida uma vez parece ficar no produto. Confira no Seller Center depois de cada sincronização qual aparece.
 - O título da loja parece poder seguir a grafia que outro canal devolve. Ele segue a do registro, como tanGa.
 
 ## Scripts disponíveis

@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -14,6 +14,7 @@ metadata:
     - publicar-produto-fisico-na-blackzap
     - sincronizar-estoque-dos-canais
     - auditar-publicacao-do-produto
+    - definir-molde
     - lancar-venda
     - identificar-duplicata
     - procurar-antes-de-perguntar
@@ -38,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
+# `Gerador da tabela de medidas` é onde se faz a imagem da tabela de medidas do produto, como uma story do design system do projeto que recebe as medidas e exporta a imagem com a marca. Vazio: pergunte uma vez onde a imagem é feita e não monte a imagem à mão.
+"Gerador da tabela de medidas": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -59,7 +62,13 @@ O registro é a fonte da verdade e guarda toda informação possível do produto
 
 Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
 
-Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso, as medidas da embalagem e a imagem da tabela de medidas que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
+Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso e as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
+
+A tabela de medidas que um canal pede é o guia de tamanhos do projeto, em imagem, feita em `Gerador da tabela de medidas` com as medidas do registro, como o banco de medidas do molde que `definir-molde` mantém, nunca de memória nem de outra peça. A imagem leva a marca do projeto e o fundo da cor da página de produto do canal, para se integrar à loja, e a legenda diz se a medida é da peça pronta ou do corpo.
+
+Entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. A tabela que o próprio canal monta a partir de campos, como a nativa do TikTok Shop, só entra quando a pessoa pede, porque fica genérica e sem a marca.
+
+Anote num comentário datado na página do produto as medidas usadas e o arquivo da imagem, para a próxima publicação, em qualquer canal, usar a mesma tabela.
 
 ### Passo 2
 
@@ -150,7 +159,7 @@ Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a
 Se você enviar fotos pelo número que lembra, o canal recusa as que passam do limite ou fica com menos do que aceitava.
 
 1. Leia o limite no banco dos canais de venda antes de cada envio.
-2. Sem limite registrado, pergunte uma vez ou diga que falta, e recomende o campo.
+2. Sem limite registrado, diga que falta e recomende o campo.
 
 ### Produto achado só pelo título
 
@@ -209,13 +218,6 @@ Se você excluir o produto do canal para tirá-lo do ar, perde a foto, a descri�
 1. Use `deactivate`.
 2. Exclua só com o pedido da pessoa.
 
-### Fábrica no lugar da marca
-
-Se você puser no fornecedor da Shopify quem fabricou a peça, a peça de uma marca parceira aparece na loja com o nome da fábrica, porque é esse campo que a Shopify mostra como marca.
-
-1. Preencha o `vendor` com `productPort.brandName` das marcas do produto.
-2. Deixe quem fabricou fora dele.
-
 ### Preço escolhido em silêncio
 
 Se você grava o primeiro preço que achou, o canal cobra um valor que a pessoa não decidiu.
@@ -237,17 +239,12 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Casos-limite
 
-- O formulário do canal exige peso, medidas da embalagem e a imagem da tabela de medidas, e o registro não tem: pergunte os valores, comente-os datados na página do produto e peça o OK para a propriedade de cada um.
+- O formulário do canal exige peso e medidas da embalagem, e o registro não tem: pergunte os valores, comente-os datados na página do produto e peça o OK para a propriedade de cada um.
+- O registro tem as medidas de um tamanho só, e o canal vende outros: peça as medidas que faltam, sem fazer a tabela da grade com um tamanho só.
+- O canal oferece montar a tabela de medidas por campos, e a pessoa não pediu: suba a imagem do gerador.
 - Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
 - Produto sem coleção, ou coleção sem marca: trate como da marca da casa e diga que a coleção não tem marca.
-
-- Mais fotos na fonte que o limite: envie até o limite, a principal antes, e diga quais usou e quais ficaram de fora.
 - O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
-- O SKU já existe no canal: atualize e mostre a diferença.
-- O mesmo SKU aparece em produtos diferentes do registro: grave sem SKU e diga o conflito.
-- O SKU do canal difere do registro: mostre os dois e não grave em nenhum lado.
-- Sem navegador logado num canal que só se alcança por ele: peça à pessoa que entre.
-- O canal não tem adaptador: diga, siga a ordem de acesso e proponha o adaptador uma vez.
 - A variante está prevista no registro e não foi produzida: num canal que cobra na hora, ela não entra sem o pedido da pessoa.
 - O produto ainda não está no canal quando o preço muda: diga e pergunte se o lança, com o preço de etiqueta.
 
@@ -266,7 +263,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 - `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
 - `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
-- `scripts/mercado-pago.test.js`, `scripts/shopify.test.js` e `scripts/blackzap.test.js`: os testes de cada adaptador, e `scripts/port.test.js`, os do porto.
+- `scripts/<canal>.test.js` e `scripts/port.test.js`: os testes de cada adaptador e os do porto.
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
