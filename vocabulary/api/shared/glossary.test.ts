@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import test from "node:test"
 
-import { InvalidGlossary, canonicalLanguage, glossaryDirectory, initGlossary, load, register } from "./glossary.ts"
+import { InvalidGlossary, canonicalLanguage, glossaryDirectory, initGlossary, load, register, glossaryFile } from "./glossary.ts"
 import { FORMAT_VERSION, formatAddress, glossaryRowSchema } from "./schema.ts"
 
 const GLOSSARY = `{
@@ -123,6 +123,15 @@ test("a valid language without a glossary points to init", () => {
     { message: "No glossary for es yet. Create it with init." },
   )
   assert.equal(existsSync(join(root, "es.json")), false)
+})
+
+/** A session opened outside the business harness reads a folder that is not there. */
+test("a missing glossary folder names the folder and how to point at another", () => {
+  const root = join(mkdtempSync(join(tmpdir(), "glossary-")), ".agents", "glossary")
+  assert.throws(
+    () => glossaryFile(root, "pt-BR"),
+    (error: Error) => error.message.includes(root) && error.message.includes("HARNESS_GLOSSARY_DIR"),
+  )
 })
 
 const V1 = formatAddress(1)

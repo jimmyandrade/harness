@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Referências da estratégia de conteúdo` lista a página e outras referências com a estratégia de conteúdo da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
+# `Diferencial da marca` é o que a marca vende além do produto. Vazio quer dizer que a legenda segue só o material do post.
+"Diferencial da marca": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -43,6 +45,8 @@ O perfil autor é o perfil que publica. Collab e perfil convidado não entram ne
 A legenda complementa o post. Conta o que o vídeo, a imagem ou os slides não contaram e não repete o roteiro nem o texto da arte.
 
 Escreva para quem ainda não conhece o perfil: sem "como vocês já sabem", jargão interno nem referência a post anterior. Corte o que não acrescenta informação, desejo ou prova.
+
+Com `Diferencial da marca`, um post de produto, coleção, drop, bastidor ou campanha mostra esse diferencial. Texto que só descreve o produto ganha o contexto de criação, a intenção estética ou o significado antes de fechar.
 
 Marcação de tom, ação de cena e direção de gravação nunca entram na legenda, e a contagem de caracteres também não as conta.
 

@@ -3,12 +3,13 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
     - definir-reel-do-instagram
     - escrever-legenda-do-post
+    - extrair-historia
     - redigir-com-tom-de-voz
   models:
     - opcoes-de-copywriting
@@ -56,6 +57,8 @@ Um gancho é um destes, em conceito:
 - a conexão com o contexto do texto, como o evento, a data ou quem recebe.
 
 Anote a fonte de cada gancho. Um gancho sem fonte vira pergunta, não texto.
+
+Quando o gancho é a história de uma pessoa, como a de quem criou a marca ou a de uma pessoa cliente, e ela ainda não está estruturada na base, siga `extrair-historia` antes de escrever. O texto usa a história que ela entrega e não completa o que falta.
 
 ### Passo 3
 

@@ -4,9 +4,24 @@ locale: en
 
 # fashion
 
-Skills of the `fashion` plugin, for the fashion area, such as trims and care labels. How they relate is in `README.md`, in this folder.
+Skills of the `fashion` plugin, for the fashion area, such as trims, care labels, and the photos of the clothes. How they relate is in `README.md`, in this folder.
 
 ## Features
+
+### criar-estampa
+- **Stability**: experimental
+- **Description**: Create a print from a photo or an existing base, from the cut-out element to the distributed motif and the seamless repeat
+- **Properties**:
+  - Lives at `plugins/fashion/skills/criar-estampa/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Starts from a photo or an existing base, and redoes only the step that is missing
+  - Corrects color first, then cuts out and treats the element, and records the background decision
+  - Delivers the distributed motif as its own step, and does not close the repeat without a request
+  - Spreads motifs with a seeded script and draws each one in the nine neighbor positions to close the repeat
+  - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] What leaves one edge of the repeat enters on the opposite one
+  - [ ] A print made from a real photo is approved by the person
 
 ### definir-aviamento
 - **Stability**: experimental
@@ -78,3 +93,23 @@ Skills of the `fashion` plugin, for the fashion area, such as trims and care lab
   - [x] A body described like a bolero gets its family confirmed
   - [x] A norm is cited with its status, date, and link
   - [x] Without a method page, the skill says so and does not invent one
+
+### cadastrar-foto-de-moda
+- **Stability**: experimental
+- **Description**: Record and classify each fashion photo, with type, angle, scene, links, file name, alternative text, status, and history
+- **Properties**:
+  - Lives at `plugins/fashion/skills/cadastrar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.11.1
+  - Reads a photo and drafts its alternative text on the Mac with its own scripts
+  - Does not treat, recreate, or publish the photo
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### tratar-foto-de-moda
+- **Stability**: experimental
+- **Description**: Treat and recreate the photo of a garment or look from the photo sent, keeping the product, the model, and a professional presentation
+- **Properties**:
+  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.12.2
+  - Uses the contact sheet, the local receiver, and the Google Flow scripts of the `core`
+  - Records the photo and its history through cadastrar-foto-de-moda
+- **Test Criteria**:
+  - [x] The skill is present at that path

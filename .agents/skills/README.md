@@ -13,15 +13,12 @@ flowchart LR
   subgraph core["Core"]
     abordar_contato["abordar-contato"]
     abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
-    acompanhar_edital["acompanhar-edital"]
     acompanhar_fila_de_revisao["acompanhar-fila-de-revisao"]
-    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
     analisar_atendimento["analisar-atendimento"]
     analisar_perfil_social["analisar-perfil-social"]
-    analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
@@ -31,7 +28,6 @@ flowchart LR
     auditar_tarefas["auditar-tarefas"]
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
-    cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
     capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
@@ -39,11 +35,11 @@ flowchart LR
     comparar_interface_com_o_design["comparar-interface-com-o-design"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
+    concluir_tarefa["concluir-tarefa"]
     conferir_mensagem_contra_a_conversa["conferir-mensagem-contra-a-conversa"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
-    consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     convidar_para_evento["convidar-para-evento"]
@@ -51,8 +47,6 @@ flowchart LR
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
     criar_habilidade["criar-habilidade"]
-    criar_oportunidade["criar-oportunidade"]
-    criar_ponto_de_contato["criar-ponto-de-contato"]
     criar_pull_request["criar-pull-request"]
     definir_agenda["definir-agenda"]
     definir_agenda_de_popstar["definir-agenda-de-popstar"]
@@ -76,10 +70,8 @@ flowchart LR
     definir_fonograma["definir-fonograma"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
-    definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_historia_de_usuario["definir-historia-de-usuario"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
-    definir_inscricao["definir-inscricao"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     definir_issue_do_github["definir-issue-do-github"]
     definir_janela_de_contato["definir-janela-de-contato"]
@@ -130,7 +122,6 @@ flowchart LR
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     gravar_termos_no_vocabulario["gravar-termos-no-vocabulario"]
     identificar_duplicata["identificar-duplicata"]
-    inscrever_na_oportunidade["inscrever-na-oportunidade"]
     investigar_problema["investigar-problema"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
@@ -145,13 +136,12 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
+    migrar_habilidade_legada["migrar-habilidade-legada"]
     organizar_emails["organizar-emails"]
-    organizar_ponto_de_contato["organizar-ponto-de-contato"]
     pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     pesquisar_compra["pesquisar-compra"]
-    preencher_propriedades_da_oportunidade["preencher-propriedades-da-oportunidade"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
@@ -161,14 +151,10 @@ flowchart LR
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
-    procurar_inscricao["procurar-inscricao"]
-    procurar_oportunidade["procurar-oportunidade"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
-    projetar_layout_de_feira["projetar-layout-de-feira"]
-    prospectar_oportunidades["prospectar-oportunidades"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
     publicar_resposta_de_revisao["publicar-resposta-de-revisao"]
     publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
@@ -184,8 +170,6 @@ flowchart LR
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
     revisar_habilidade["revisar-habilidade"]
-    revisar_inscricoes["revisar-inscricoes"]
-    revisar_oportunidade["revisar-oportunidade"]
     revisar_respostas_salvas["revisar-respostas-salvas"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
@@ -195,12 +179,10 @@ flowchart LR
     testar_habilidade["testar-habilidade"]
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
-    tratar_foto_de_moda["tratar-foto-de-moda"]
     triar_conversas["triar-conversas"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
-    validar_layout_de_feira["validar-layout-de-feira"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
@@ -209,18 +191,8 @@ flowchart LR
   abordar_contato --> definir_negociacao
   abordar_contato --> definir_pessoa
   abordar_contato --> diagnosticar_funil
-  abordar_contato --> inscrever_na_oportunidade
-  abordar_contato --> procurar_oportunidade
   abordar_contato --> redigir_com_tom_de_voz
   abrir_vendas_na_tiqueteira --> definir_lote_de_ingresso
-  acompanhar_edital --> criar_oportunidade
-  acompanhar_edital --> definir_grafia
-  acompanhar_edital --> definir_grupo_de_oportunidades
-  acompanhar_edital --> definir_inscricao
-  acompanhar_edital --> definir_rotina
-  acompanhar_edital --> procurar_email
-  acompanhar_edital --> procurar_inscricao
-  acompanhar_edital --> procurar_oportunidade
   acompanhar_fila_de_revisao --> atender_revisao_de_pull_request
   acompanhar_fila_de_revisao --> enviar_mensagem_no_slack
   acompanhar_fila_de_revisao --> levantar_contexto_do_pull_request
@@ -228,13 +200,6 @@ flowchart LR
   acompanhar_fila_de_revisao --> procurar_pedido_de_revisao
   acompanhar_fila_de_revisao --> publicar_revisao_de_codigo
   acompanhar_fila_de_revisao --> redigir_com_tom_de_voz
-  acompanhar_itens_do_ponto_de_contato --> analisar_regulamento_da_oportunidade
-  acompanhar_itens_do_ponto_de_contato --> definir_ativo_imobilizado
-  acompanhar_itens_do_ponto_de_contato --> definir_tarefa
-  acompanhar_itens_do_ponto_de_contato --> inscrever_na_oportunidade
-  acompanhar_itens_do_ponto_de_contato --> organizar_ponto_de_contato
-  acompanhar_itens_do_ponto_de_contato --> procurar_tarefa
-  acompanhar_itens_do_ponto_de_contato --> registrar_ciclo_do_ativo
   acompanhar_producao_de_produto_fisico --> definir_tarefa
   acompanhar_producao_de_produto_fisico --> identificar_duplicata
   acompanhar_producao_de_produto_fisico --> procurar_antes_de_perguntar
@@ -264,16 +229,6 @@ flowchart LR
   analisar_atendimento --> registrar_atendimento
   analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
-  analisar_regulamento_da_oportunidade --> acompanhar_edital
-  analisar_regulamento_da_oportunidade --> acompanhar_itens_do_ponto_de_contato
-  analisar_regulamento_da_oportunidade --> anexar_arquivo_no_notion
-  analisar_regulamento_da_oportunidade --> consultar_responsavel_pela_oportunidade
-  analisar_regulamento_da_oportunidade --> definir_grupo_de_oportunidades
-  analisar_regulamento_da_oportunidade --> definir_tarefa
-  analisar_regulamento_da_oportunidade --> escrever_data
-  analisar_regulamento_da_oportunidade --> inscrever_na_oportunidade
-  analisar_regulamento_da_oportunidade --> organizar_ponto_de_contato
-  analisar_regulamento_da_oportunidade --> procurar_tarefa
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo --> anexar_arquivo_no_whatsapp
   anexar_arquivo_no_notion --> anexar_arquivo
@@ -304,6 +259,7 @@ flowchart LR
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
+  auditar_tarefas --> concluir_tarefa
   auditar_tarefas --> definir_tarefa
   avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
   avaliar_atualizacoes_de_dependencia --> criar_commit
@@ -312,10 +268,6 @@ flowchart LR
   bloquear_remetente_de_spam --> definir_filtro_de_email
   bloquear_remetente_de_spam --> organizar_emails
   bloquear_remetente_de_spam --> procurar_email
-  cadastrar_foto_de_moda --> definir_pessoa
-  cadastrar_foto_de_moda --> escrever_link
-  cadastrar_foto_de_moda --> procurar_fotos_do_produto
-  cadastrar_foto_de_moda --> tratar_foto_de_moda
   capturar_perfil_social --> analisar_perfil_social
   capturar_perfil_social --> definir_perfil_social
   capturar_perfil_social --> reconhecer_imagem
@@ -333,7 +285,8 @@ flowchart LR
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
   comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
   comunicar_novidade_do_produto --> redigir_com_tom_de_voz
-  conferir_mensagem_contra_a_conversa --> consultar_responsavel_pela_oportunidade
+  concluir_tarefa --> definir_tarefa
+  concluir_tarefa --> procurar_antes_de_perguntar
   conferir_mensagem_contra_a_conversa --> definir_tarefa
   conferir_mensagem_contra_a_conversa --> enviar_mensagem_no_whatsapp
   conferir_mensagem_contra_a_conversa --> procurar_antes_de_perguntar
@@ -350,18 +303,6 @@ flowchart LR
   configurar_harness_de_negocio --> definir_issue_do_github
   configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
-  consultar_responsavel_pela_oportunidade --> acompanhar_retornos_pendentes
-  consultar_responsavel_pela_oportunidade --> analisar_regulamento_da_oportunidade
-  consultar_responsavel_pela_oportunidade --> definir_agenda
-  consultar_responsavel_pela_oportunidade --> definir_empresa
-  consultar_responsavel_pela_oportunidade --> definir_grupo_de_oportunidades
-  consultar_responsavel_pela_oportunidade --> definir_negociacao
-  consultar_responsavel_pela_oportunidade --> definir_pessoa
-  consultar_responsavel_pela_oportunidade --> enviar_email
-  consultar_responsavel_pela_oportunidade --> enviar_mensagem_no_whatsapp
-  consultar_responsavel_pela_oportunidade --> prospectar_oportunidades
-  consultar_responsavel_pela_oportunidade --> redigir_com_tom_de_voz
-  consultar_responsavel_pela_oportunidade --> sincronizar_cronograma
   consultar_vocabulario --> definir_vocabulario
   consultar_vocabulario --> procurar_variacao_de_termo
   consultar_vocabulario --> redigir_com_tom_de_voz
@@ -393,32 +334,6 @@ flowchart LR
   criar_habilidade --> descrever_habilidade_ou_schema
   criar_habilidade --> medir_habilidade
   criar_habilidade --> testar_habilidade
-  criar_oportunidade --> anexar_arquivo_no_notion
-  criar_oportunidade --> definir_cronograma
-  criar_oportunidade --> definir_grupo_de_oportunidades
-  criar_oportunidade --> definir_inscricao
-  criar_oportunidade --> definir_local_fisico
-  criar_oportunidade --> enviar_email
-  criar_oportunidade --> enviar_mensagem_no_whatsapp
-  criar_oportunidade --> escrever_data
-  criar_oportunidade --> inscrever_na_oportunidade
-  criar_oportunidade --> ler_conversa_no_whatsapp
-  criar_oportunidade --> preencher_propriedades_da_oportunidade
-  criar_oportunidade --> procurar_inscricao
-  criar_oportunidade --> procurar_oportunidade
-  criar_oportunidade --> reconhecer_imagem
-  criar_oportunidade --> redigir_com_tom_de_voz
-  criar_oportunidade --> revisar_oportunidade
-  criar_oportunidade --> triar_conversas
-  criar_ponto_de_contato --> criar_oportunidade
-  criar_ponto_de_contato --> definir_agenda
-  criar_ponto_de_contato --> definir_grupo_de_oportunidades
-  criar_ponto_de_contato --> definir_local_fisico
-  criar_ponto_de_contato --> definir_negociacao
-  criar_ponto_de_contato --> escrever_data
-  criar_ponto_de_contato --> organizar_ponto_de_contato
-  criar_ponto_de_contato --> procurar_oportunidade
-  criar_ponto_de_contato --> usar_whatsapp_web
   criar_pull_request --> atualizar_branch_do_pull_request
   criar_pull_request --> criar_commit
   criar_pull_request --> escrever_link
@@ -438,7 +353,6 @@ flowchart LR
   definir_agenda --> definir_reserva
   definir_agenda --> definir_tipo_do_evento
   definir_agenda --> escrever_data
-  definir_agenda --> organizar_ponto_de_contato
   definir_agenda --> procurar_agenda
   definir_agenda --> revisar_uso_do_tempo
   definir_agenda --> sincronizar_cronograma
@@ -479,15 +393,11 @@ flowchart LR
   definir_composicao_textil --> definir_tecido
   definir_composicao_textil --> identificar_duplicata
   definir_composicao_textil --> procurar_antes_de_perguntar
-  definir_contrato --> cadastrar_foto_de_moda
-  definir_contrato --> criar_ponto_de_contato
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
   definir_contrato --> enviar_mensagem_no_whatsapp
-  definir_contrato --> procurar_oportunidade
   definir_contrato --> redigir_mensagem_para_uma_pessoa
   definir_convidado --> definir_agenda
-  definir_convidado --> definir_inscricao
   definir_convidado --> procurar_agenda
   definir_convidado --> revisar_uso_do_tempo
   definir_convidado --> sincronizar_cronograma
@@ -497,13 +407,9 @@ flowchart LR
   definir_cor --> definir_tecido
   definir_cor --> identificar_duplicata
   definir_cor --> procurar_antes_de_perguntar
-  definir_cronograma --> criar_oportunidade
-  definir_cronograma --> criar_ponto_de_contato
   definir_cronograma --> definir_agenda
   definir_cronograma --> definir_jornada_de_producao
   definir_cronograma --> procurar_data_significativa
-  definir_cronograma --> procurar_oportunidade
-  definir_cronograma --> revisar_oportunidade
   definir_cronograma --> sincronizar_cronograma
   definir_data_significativa --> escrever_data
   definir_data_significativa --> procurar_data_significativa
@@ -542,28 +448,12 @@ flowchart LR
   definir_grafia --> definir_pessoa
   definir_grafia --> identificar_duplicata
   definir_grafia --> mesclar_registro
-  definir_grupo_de_oportunidades --> criar_oportunidade
-  definir_grupo_de_oportunidades --> organizar_emails
-  definir_grupo_de_oportunidades --> procurar_oportunidade
-  definir_grupo_de_oportunidades --> triar_conversas
   definir_historia_de_usuario --> definir_issue_do_github
   definir_historia_de_usuario --> definir_tarefa
   definir_historia_de_usuario --> escrever_documento_do_repositorio
   definir_historia_de_usuario --> procurar_tarefa
   definir_historia_de_usuario --> redigir_com_tom_de_voz
   definir_idioma_da_conversa --> definir_pessoa
-  definir_inscricao --> anexar_arquivo_no_notion
-  definir_inscricao --> definir_agenda
-  definir_inscricao --> definir_grafia
-  definir_inscricao --> definir_negociacao
-  definir_inscricao --> definir_tarefa
-  definir_inscricao --> garantir_ingresso
-  definir_inscricao --> inscrever_na_oportunidade
-  definir_inscricao --> procurar_agenda
-  definir_inscricao --> procurar_email
-  definir_inscricao --> procurar_inscricao
-  definir_inscricao --> procurar_oportunidade
-  definir_inscricao --> rotular_item
   definir_instrucoes_do_projeto --> criar_habilidade
   definir_instrucoes_do_projeto --> escrever_link
   definir_issue_do_github --> criar_pull_request
@@ -572,7 +462,6 @@ flowchart LR
   definir_janela_de_contato --> escrever_data
   definir_jornada_de_producao --> definir_agenda
   definir_jornada_de_producao --> definir_agenda_de_popstar
-  definir_jornada_de_producao --> organizar_ponto_de_contato
   definir_jornada_de_producao --> procurar_agenda
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
@@ -587,17 +476,13 @@ flowchart LR
   definir_medicao_de_metrica --> reconhecer_imagem
   definir_negociacao --> abordar_contato
   definir_negociacao --> acompanhar_retornos_pendentes
-  definir_negociacao --> criar_ponto_de_contato
   definir_negociacao --> definir_agenda
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_negociacao --> diagnosticar_funil
-  definir_negociacao --> inscrever_na_oportunidade
-  definir_negociacao --> organizar_ponto_de_contato
   definir_negociacao --> perfilar_tom_de_voz
   definir_negociacao --> procurar_antes_de_perguntar
   definir_negociacao --> procurar_email
-  definir_negociacao --> procurar_oportunidade
   definir_negociacao --> redigir_com_tom_de_voz
   definir_negociacao --> registrar_atendimento
   definir_negociacao --> rotular_item
@@ -665,16 +550,12 @@ flowchart LR
   definir_tecido --> identificar_duplicata
   definir_tecido --> ler_conversa_no_whatsapp
   definir_tecido --> procurar_antes_de_perguntar
-  definir_tipo_do_evento --> criar_oportunidade
   definir_tipo_do_evento --> definir_agenda
   definir_tipo_do_evento --> definir_agenda_de_popstar
-  definir_tipo_do_evento --> definir_grupo_de_oportunidades
   definir_tipo_do_evento --> definir_recurso_de_aprendizado
   definir_tipo_do_evento --> definir_reserva
   definir_tipo_do_evento --> definir_tarefa
-  definir_tipo_do_evento --> organizar_ponto_de_contato
   definir_tipo_do_evento --> procurar_agenda
-  definir_tipo_do_evento --> procurar_oportunidade
   definir_vocabulario --> classificar_estado_do_termo
   definir_vocabulario --> definir_empresa
   definir_vocabulario --> definir_pessoa
@@ -734,7 +615,6 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> transcrever_audio_e_video
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
   escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
-  escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   escrever_codigo --> comparar_interface_com_o_design
   escrever_codigo --> criar_commit
   escrever_codigo --> criar_pull_request
@@ -788,10 +668,8 @@ flowchart LR
   garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa
-  garantir_ingresso --> definir_inscricao
   garantir_ingresso --> definir_pessoa
   garantir_ingresso --> procurar_agenda
-  garantir_ingresso --> procurar_oportunidade
   garantir_ingresso --> redigir_com_tom_de_voz
   gerenciar_pedidos_de_delivery --> identificar_duplicata
   gerenciar_pedidos_de_delivery --> reconhecer_imagem
@@ -804,19 +682,6 @@ flowchart LR
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
   identificar_duplicata --> mesclar_registro
-  inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
-  inscrever_na_oportunidade --> acompanhar_retornos_pendentes
-  inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
-  inscrever_na_oportunidade --> consultar_responsavel_pela_oportunidade
-  inscrever_na_oportunidade --> criar_oportunidade
-  inscrever_na_oportunidade --> definir_empresa
-  inscrever_na_oportunidade --> definir_inscricao
-  inscrever_na_oportunidade --> definir_pessoa
-  inscrever_na_oportunidade --> definir_reserva
-  inscrever_na_oportunidade --> definir_tarefa
-  inscrever_na_oportunidade --> procurar_inscricao
-  inscrever_na_oportunidade --> procurar_oportunidade
-  inscrever_na_oportunidade --> redigir_com_tom_de_voz
   investigar_problema --> acompanhar_retornos_pendentes
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
@@ -857,7 +722,6 @@ flowchart LR
   ler_conversa_no_whatsapp --> manter_contato_no_whatsapp
   ler_conversa_no_whatsapp --> procurar_agenda
   ler_conversa_no_whatsapp --> procurar_tarefa
-  ler_conversa_no_whatsapp --> prospectar_oportunidades
   ler_conversa_no_whatsapp --> reconhecer_imagem
   ler_conversa_no_whatsapp --> redigir_com_tom_de_voz
   ler_conversa_no_whatsapp --> rotular_item
@@ -911,29 +775,14 @@ flowchart LR
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
-  organizar_emails --> criar_oportunidade
+  migrar_habilidade_legada --> criar_habilidade
   organizar_emails --> definir_agenda
   organizar_emails --> definir_filtro_de_email
-  organizar_emails --> definir_inscricao
   organizar_emails --> definir_pessoa
   organizar_emails --> definir_tarefa
   organizar_emails --> delegar_aviso_de_plataforma
   organizar_emails --> procurar_email
-  organizar_emails --> procurar_inscricao
-  organizar_emails --> procurar_oportunidade
   organizar_emails --> rotular_item
-  organizar_ponto_de_contato --> acompanhar_itens_do_ponto_de_contato
-  organizar_ponto_de_contato --> analisar_regulamento_da_oportunidade
-  organizar_ponto_de_contato --> consultar_responsavel_pela_oportunidade
-  organizar_ponto_de_contato --> criar_oportunidade
-  organizar_ponto_de_contato --> criar_ponto_de_contato
-  organizar_ponto_de_contato --> definir_agenda
-  organizar_ponto_de_contato --> definir_grupo_de_oportunidades
-  organizar_ponto_de_contato --> definir_tarefa
-  organizar_ponto_de_contato --> escrever_data
-  organizar_ponto_de_contato --> procurar_oportunidade
-  organizar_ponto_de_contato --> sincronizar_cronograma
-  organizar_ponto_de_contato --> triar_conversas
   pedir_cotacao_ao_fornecedor --> anexar_arquivo_no_whatsapp
   pedir_cotacao_ao_fornecedor --> definir_empresa
   pedir_cotacao_ao_fornecedor --> definir_negociacao
@@ -959,14 +808,6 @@ flowchart LR
   pesquisar_compra --> ler_conversa_no_whatsapp
   pesquisar_compra --> pedir_cotacao_ao_fornecedor
   pesquisar_compra --> realizar_compra
-  preencher_propriedades_da_oportunidade --> criar_oportunidade
-  preencher_propriedades_da_oportunidade --> definir_empresa
-  preencher_propriedades_da_oportunidade --> definir_grupo_de_oportunidades
-  preencher_propriedades_da_oportunidade --> definir_local_fisico
-  preencher_propriedades_da_oportunidade --> definir_localidade_geografica
-  preencher_propriedades_da_oportunidade --> escrever_data
-  preencher_propriedades_da_oportunidade --> organizar_emails
-  preencher_propriedades_da_oportunidade --> revisar_oportunidade
   preparar_tarefa_do_pull_request --> definir_tarefa
   preparar_tarefa_do_pull_request --> formalizar_decisao
   preparar_tarefa_do_pull_request --> levantar_contexto_do_pull_request
@@ -974,15 +815,11 @@ flowchart LR
   preparar_tarefa_do_pull_request --> procurar_tarefa
   preparar_tarefa_do_pull_request --> redigir_com_tom_de_voz
   preparar_tarefa_do_pull_request --> sincronizar_status_da_tarefa
-  procurar_agenda --> criar_oportunidade
   procurar_agenda --> definir_agenda
   procurar_agenda --> definir_agenda_de_popstar
   procurar_agenda --> definir_data_significativa
-  procurar_agenda --> definir_grupo_de_oportunidades
   procurar_agenda --> definir_recurso_de_aprendizado
   procurar_agenda --> escrever_data
-  procurar_agenda --> organizar_ponto_de_contato
-  procurar_agenda --> procurar_oportunidade
   procurar_agenda --> revisar_uso_do_tempo
   procurar_antes_de_perguntar --> identificar_duplicata
   procurar_antes_de_perguntar --> procurar_tarefa
@@ -992,28 +829,10 @@ flowchart LR
   procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
   procurar_data_significativa --> escrever_data
-  procurar_email --> analisar_regulamento_da_oportunidade
   procurar_email --> definir_grafia
-  procurar_email --> definir_inscricao
-  procurar_email --> procurar_inscricao
   procurar_email --> redigir_com_tom_de_voz
   procurar_email --> rotular_item
-  procurar_fotos_do_produto --> cadastrar_foto_de_moda
   procurar_fotos_do_produto --> escrever_link
-  procurar_fotos_do_produto --> tratar_foto_de_moda
-  procurar_inscricao --> acompanhar_edital
-  procurar_inscricao --> definir_grafia
-  procurar_inscricao --> definir_inscricao
-  procurar_inscricao --> ler_conversa_no_whatsapp
-  procurar_inscricao --> procurar_email
-  procurar_oportunidade --> criar_oportunidade
-  procurar_oportunidade --> definir_agenda
-  procurar_oportunidade --> definir_grupo_de_oportunidades
-  procurar_oportunidade --> definir_inscricao
-  procurar_oportunidade --> escrever_data
-  procurar_oportunidade --> identificar_duplicata
-  procurar_oportunidade --> ler_conversa_no_whatsapp
-  procurar_oportunidade --> mesclar_registro
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
   procurar_pedido_de_revisao --> definir_pessoa
   procurar_pedido_de_revisao --> enviar_mensagem_no_slack
@@ -1024,27 +843,7 @@ flowchart LR
   procurar_resposta_pronta --> redigir_com_tom_de_voz
   procurar_resposta_pronta --> revisar_respostas_salvas
   procurar_resposta_pronta --> usar_whatsapp_web
-  procurar_tarefa --> procurar_inscricao
   procurar_variacao_de_termo --> definir_vocabulario
-  projetar_layout_de_feira --> analisar_regulamento_da_oportunidade
-  projetar_layout_de_feira --> definir_ativo_imobilizado
-  projetar_layout_de_feira --> escolher_ferramentas_de_imagem
-  projetar_layout_de_feira --> procurar_oportunidade
-  projetar_layout_de_feira --> validar_layout_de_feira
-  prospectar_oportunidades --> consultar_responsavel_pela_oportunidade
-  prospectar_oportunidades --> criar_oportunidade
-  prospectar_oportunidades --> definir_cronograma
-  prospectar_oportunidades --> definir_empresa
-  prospectar_oportunidades --> definir_grupo_de_oportunidades
-  prospectar_oportunidades --> definir_inscricao
-  prospectar_oportunidades --> definir_local_fisico
-  prospectar_oportunidades --> definir_localidade_geografica
-  prospectar_oportunidades --> definir_perfil_social
-  prospectar_oportunidades --> definir_rotina
-  prospectar_oportunidades --> definir_tarefa
-  prospectar_oportunidades --> inscrever_na_oportunidade
-  prospectar_oportunidades --> procurar_oportunidade
-  prospectar_oportunidades --> rotular_item
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
@@ -1074,10 +873,7 @@ flowchart LR
   realizar_compra --> pesquisar_compra
   realizar_compra --> redigir_com_tom_de_voz
   reconhecer_imagem --> contornar_falha_de_ferramenta
-  reconhecer_imagem --> criar_oportunidade
   reconhecer_imagem --> definir_grafia
-  reconhecer_imagem --> definir_inscricao
-  reconhecer_imagem --> procurar_oportunidade
   redigir_com_tom_de_voz --> consultar_vocabulario
   redigir_com_tom_de_voz --> definir_negociacao
   redigir_com_tom_de_voz --> definir_vocabulario
@@ -1128,20 +924,6 @@ flowchart LR
   revisar_habilidade --> criar_pull_request
   revisar_habilidade --> descrever_habilidade_ou_schema
   revisar_habilidade --> testar_habilidade
-  revisar_inscricoes --> criar_oportunidade
-  revisar_inscricoes --> definir_grafia
-  revisar_inscricoes --> definir_inscricao
-  revisar_inscricoes --> ler_conversa_no_whatsapp
-  revisar_inscricoes --> procurar_email
-  revisar_inscricoes --> procurar_inscricao
-  revisar_inscricoes --> procurar_oportunidade
-  revisar_oportunidade --> criar_oportunidade
-  revisar_oportunidade --> definir_empresa
-  revisar_oportunidade --> definir_grupo_de_oportunidades
-  revisar_oportunidade --> definir_inscricao
-  revisar_oportunidade --> definir_tarefa
-  revisar_oportunidade --> ler_conversa_no_whatsapp
-  revisar_oportunidade --> procurar_oportunidade
   revisar_respostas_salvas --> identificar_duplicata
   revisar_respostas_salvas --> procurar_antes_de_perguntar
   revisar_respostas_salvas --> procurar_resposta_pronta
@@ -1158,7 +940,6 @@ flowchart LR
   rotular_item --> organizar_emails
   rotular_item --> triar_conversas
   rotular_item --> usar_whatsapp_web
-  sincronizar_cronograma --> criar_ponto_de_contato
   sincronizar_cronograma --> definir_agenda
   sincronizar_cronograma --> definir_convidado
   sincronizar_cronograma --> definir_jornada_de_producao
@@ -1168,6 +949,7 @@ flowchart LR
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_status_da_tarefa --> concluir_tarefa
   sincronizar_status_da_tarefa --> criar_commit
   sincronizar_status_da_tarefa --> criar_pull_request
   sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request
@@ -1184,12 +966,6 @@ flowchart LR
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
   transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
-  tratar_foto_de_moda --> cadastrar_foto_de_moda
-  tratar_foto_de_moda --> escolher_ferramentas_de_imagem
-  tratar_foto_de_moda --> escrever_link
-  tratar_foto_de_moda --> procurar_fotos_do_produto
-  triar_conversas --> criar_oportunidade
-  triar_conversas --> definir_grupo_de_oportunidades
   triar_conversas --> definir_pessoa
   triar_conversas --> definir_rotina
   triar_conversas --> definir_tarefa
@@ -1201,8 +977,6 @@ flowchart LR
   triar_conversas --> ler_conversa_no_whatsapp
   triar_conversas --> manter_contato_no_whatsapp
   triar_conversas --> organizar_emails
-  triar_conversas --> organizar_ponto_de_contato
-  triar_conversas --> procurar_oportunidade
   triar_conversas --> procurar_pedido_de_revisao
   triar_conversas --> procurar_tarefa
   triar_conversas --> reconhecer_imagem
@@ -1223,14 +997,6 @@ flowchart LR
   usar_whatsapp_web --> triar_conversas
   validar_acessibilidade_da_interface --> levantar_ambiente_do_repositorio
   validar_acessibilidade_da_interface --> registrar_resultados_da_validacao_na_tarefa
-  validar_layout_de_feira --> anexar_arquivo_no_notion
-  validar_layout_de_feira --> definir_ativo_imobilizado
-  validar_layout_de_feira --> definir_negociacao
-  validar_layout_de_feira --> ler_anexo_da_conversa
-  validar_layout_de_feira --> ler_conversa_no_whatsapp
-  validar_layout_de_feira --> organizar_ponto_de_contato
-  validar_layout_de_feira --> procurar_oportunidade
-  validar_layout_de_feira --> projetar_layout_de_feira
   validar_plano_de_vocabulario --> classificar_estado_do_termo
   validar_plano_de_vocabulario --> definir_vocabulario
   validar_plano_de_vocabulario --> gravar_termos_no_vocabulario
