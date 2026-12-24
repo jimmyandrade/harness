@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Assemble a vertical 1080x1920, 30 fps video preview from a JSON list of cuts.
+
+Usage: render_video_preview.py SPEC.json OUTPUT.mp4 [--cover COVER.jpg]
+
+SPEC holds "source" (default video of every cut), "style" (optional) and "cuts". Each cut has
+"start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
+the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
+"rotation" (degrees, clockwise). "cover" has the fields of a cut, without "duration", and is
+required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+WIDTH, HEIGHT, FPS = 1080, 1920, 30
+STYLE = {
+    "font": "",
+    "size": 76,
+    "fill": "#FFFFFF",
+    "stroke": "#000000",
+    "strokeWidth": 22,
+    "maxWidth": 940,
+    "frameColor": "#FFFFFF",
+    "frameWidth": 16,
+}
+
+
+class SpecError(Exception):
+    pass
+
+
+def number(item, key, where, default=None, minimum=None):
+    value = item.get(key, default)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise SpecError(f'{where}: "{key}" must be a number')
+    if minimum is not None and value < minimum:
+        raise SpecError(f'{where}: "{key}" must be at least {minimum}')
+    return value
+
+
+def existing(base, value, where):
+    if not value:
+        raise SpecError(f"{where}: no file given")
+    path = (base / os.path.expanduser(value)).resolve()
+    if not path.is_file():
+        raise SpecError(f"{where}: file not found: {path}")
+    return path
+
+
+def load_shot(item, spec, base, where, duration_needed):
+    shot = {
+        "source": existing(base, item.get("source") or spec.get("source"), f'{where} "source"'),
+        "start": number(item, "start", where, default=0, minimum=0),
+        "text": item.get("text", ""),
+        "textY": number(item, "textY", where, default=HEIGHT / 2),
+        "images": [],
+    }
+    if duration_needed:
+        shot["duration"] = number(item, "duration", where, minimum=1 / FPS)
+    for index, image in enumerate(item.get("images", []), 1):
+        at = f"{where}, image {index}"
+        shot["images"].append(
+            {
+                "path": existing(base, image.get("path"), at),
+                "x": number(image, "x", at),
+                "y": number(image, "y", at),
+                "height": number(image, "height", at, minimum=2),
+                "rotation": number(image, "rotation", at, default=0),
+            }
+        )
+    return shot
+
+
+def load_spec(spec, base):
+    unknown = set(spec.get("style", {})) - set(STYLE)
+    if unknown:
+        raise SpecError(f"unknown style keys: {', '.join(sorted(unknown))}")
+    style = {**STYLE, **spec.get("style", {})}
+    if not spec.get("cuts"):
+        raise SpecError('"cuts" is empty')
+    cuts = [load_shot(c, spec, base, f"cut {i}", True) for i, c in enumerate(spec["cuts"], 1)]
+    cover = spec.get("cover")
+    if cover is not None:
+        cover = load_shot(cover, spec, base, "cover", False)
+    return style, cuts, cover
+
+
+def image_chain(image, info, style):
+    """Filters that turn one image input into its overlay, cropped to what is visible."""
+    filters = ["format=rgba"]
+    if info["crop"]:
+        filters.append(f"crop={info['crop']}")
+    filters.append(f"scale=-1:{round(image['height'])}")
+    frame = round(style["frameWidth"])
+    if not info["transparent"] and frame > 0:
+        color = "0x" + style["frameColor"].lstrip("#")
+        filters.append(f"pad=iw+{2 * frame}:ih+{2 * frame}:{frame}:{frame}:color={color}")
+    if image["rotation"]:
+        angle = f"{math.radians(image['rotation']):.6f}"
+        filters.append(f"rotate={angle}:c=none:ow=rotw({angle}):oh=roth({angle})")
+    return ",".join(filters)
+
+
+def filter_graph(shot, infos, style, has_text):
+    """Inputs are the video, then each image, then the text layer."""
+    parts = [
+        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+        f"crop={WIDTH}:{HEIGHT},setsar=1,fps={FPS}[base]"
+    ]
+    last = "base"
+    for index, (image, info) in enumerate(zip(shot["images"], infos), 1):
+        parts.append(f"[{index}:v]{image_chain(image, info, style)}[img{index}]")
+        parts.append(f"[{last}][img{index}]overlay={image['x']}-w/2:{image['y']}-h/2[over{index}]")
+        last = f"over{index}"
+    if has_text:
+        parts.append(f"[{last}][{len(shot['images']) + 1}:v]overlay=0:0[texted]")
+        last = "texted"
+    parts.append(f"[{last}]format=yuv420p[out]")
+    return ";".join(parts)
+
+
+def run(command):
+    done = subprocess.run(command, capture_output=True, text=True)
+    if done.returncode:
+        raise SpecError(f"{Path(command[0]).name} failed:\n{done.stderr[-2000:]}")
+    return done
+
+
+def inspect_image(path):
+    """Say whether the image has transparent pixels and, if so, where the visible ones are."""
+    log = run(
+        ["ffmpeg", "-hide_banner", "-i", str(path), "-frames:v", "1", "-vf",
+         "format=rgba,alphaextract,signalstats,metadata=print,bbox=min_val=1", "-f", "null", "-"]
+    ).stderr
+    lowest = re.search(r"signalstats\.YMIN=(\d+)", log)
+    transparent = bool(lowest) and int(lowest.group(1)) < 255
+    box = re.search(r"crop=(\d+:\d+:\d+:\d+)", log)
+    if transparent and not box:
+        raise SpecError(f"image has no visible pixel: {path}")
+    return {"transparent": transparent, "crop": box.group(1) if transparent else None}
+
+
+def has_audio(path):
+    return bool(
+        run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+             "stream=index", "-of", "csv=p=0", str(path)]).stdout.strip()
+    )
+
+
+def draw_text(shot, style, drawer, target, warnings):
+    done = run(
+        [str(drawer), str(target), str(shot["textY"]), shot["text"], style["font"],
+         str(style["size"]), style["fill"], style["stroke"], str(style["strokeWidth"]),
+         str(style["maxWidth"])]
+    )
+    note = done.stderr.strip()
+    if note and note not in warnings:
+        warnings.append(note)
+
+
+def render(shot, style, drawer, work, name, output, warnings, still=False):
+    command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    if sys.platform == "darwin":
+        command += ["-hwaccel", "videotoolbox"]
+    command += ["-ss", str(shot["start"])]
+    if not still:
+        command += ["-t", str(shot["duration"])]
+    command += ["-i", str(shot["source"])]
+    infos = [inspect_image(image["path"]) for image in shot["images"]]
+    for image in shot["images"]:
+        command += ["-i", str(image["path"])]
+    if shot["text"]:
+        layer = work / f"{name}.png"
+        draw_text(shot, style, drawer, layer, warnings)
+        command += ["-i", str(layer)]
+    silent = not still and not has_audio(shot["source"])
+    if silent:
+        # Every part needs the same streams, or the parts cannot be joined without re-encoding.
+        audio_input = len(shot["images"]) + (2 if shot["text"] else 1)
+        command += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+    command += ["-filter_complex", filter_graph(shot, infos, style, bool(shot["text"])),
+                "-map", "[out]"]
+    if still:
+        command += ["-frames:v", "1", "-q:v", "2", "-update", "1"]
+    else:
+        command += ["-map", f"{audio_input}:a" if silent else "0:a:0",
+                    "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-ar", "48000", "-ac", "2",
+                    "-t", str(shot["duration"])]
+    run(command + [str(output)])
+
+
+def build_drawer(work):
+    if not shutil.which("swiftc"):
+        raise SpecError("swiftc not found: drawing text needs macOS with the Swift compiler")
+    drawer = work / "draw_text"
+    run(["swiftc", "-O", str(Path(__file__).with_name("draw_text.swift")), "-o", str(drawer)])
+    return drawer
+
+
+def assemble(spec_path, output, cover_path=None):
+    spec_path = Path(spec_path).resolve()
+    style, cuts, cover = load_spec(
+        json.loads(spec_path.read_text(encoding="utf-8")), spec_path.parent
+    )
+    if cover_path and cover is None:
+        raise SpecError('--cover needs "cover" in the spec')
+    shots = cuts + ([cover] if cover_path else [])
+    inputs = {s["source"] for s in shots} | {i["path"] for s in shots for i in s["images"]}
+    targets = [Path(p).resolve() for p in (output, cover_path) if p]
+    if inputs & set(targets):
+        raise SpecError("an output path is also an input of the spec")
+    for tool in ("ffmpeg", "ffprobe"):
+        if not shutil.which(tool):
+            raise SpecError(f"{tool} not found in PATH")
+
+    warnings = []
+    with tempfile.TemporaryDirectory(prefix="video-preview-") as folder:
+        work = Path(folder)
+        drawer = build_drawer(work) if any(s["text"] for s in shots) else None
+        parts = []
+        for index, cut in enumerate(cuts, 1):
+            part = work / f"part{index:03d}.mp4"
+            render(cut, style, drawer, work, part.stem, part, warnings)
+            parts.append(part)
+        listing = work / "parts.txt"
+        listing.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
+             "-i", str(listing), "-c", "copy", "-movflags", "+faststart", str(targets[0])])
+        if cover_path:
+            render(cover, style, drawer, work, "cover", targets[1], warnings, still=True)
+    return {
+        "video": str(targets[0]),
+        "cover": str(targets[1]) if cover_path else None,
+        "cuts": len(cuts),
+        "seconds": round(sum(c["duration"] for c in cuts), 3),
+        "warnings": warnings,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("spec")
+    parser.add_argument("output")
+    parser.add_argument("--cover")
+    args = parser.parse_args(argv)
+    try:
+        result = assemble(args.spec, args.output, args.cover)
+    except (SpecError, OSError, json.JSONDecodeError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

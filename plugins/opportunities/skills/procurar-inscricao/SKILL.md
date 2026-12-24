@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search
 compatibility: Precisa de internet. A busca semântica na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.13.3"
+  version: "0.13.4"
   aliases:
     - responder-inscricao
   related:
@@ -31,7 +31,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-A pergunta é sobre inscrição ou retirada de ingresso. A lista de inscrições, a de pontos de contato, o nome de cada propriedade e as opções de status vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título, as observações, os participantes, quem fez a inscrição, o status da inscrição, a data da confirmação e a data do envio. Não responda a partir de uma tarefa. Se a pessoa afirmar que a inscrição foi feita ou confirmada, siga `definir-inscricao`. A comemoração fica junto da gravação. Não pare só na comemoração.
+A pergunta é sobre inscrição ou retirada de ingresso. A lista de inscrições, a de pontos de contato, o nome de cada propriedade e as opções de status vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace.
+
+Este texto usa os conceitos: o título, as observações, os participantes, quem fez a inscrição, o status da inscrição, a data da confirmação e a data do envio. Não responda a partir de uma tarefa. Se a pessoa afirmar que a inscrição foi feita ou confirmada, siga `definir-inscricao`. A comemoração fica junto da gravação. Não pare só na comemoração.
 
 ### Passo 2
 

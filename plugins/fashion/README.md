@@ -11,20 +11,28 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph fashion["fashion"]
+    cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    criar_estampa["criar-estampa"]
     definir_aviamento["definir-aviamento"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
     definir_molde["definir-molde"]
+    tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph core["Core"]
     definir_aplicacao_textil["definir-aplicacao-textil"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_cor["definir-cor"]
     definir_empresa["definir-empresa"]
+    definir_estampa["definir-estampa"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     definir_tecido["definir-tecido"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+    escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
+    procurar_fotos_do_produto["procurar-fotos-do-produto"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
@@ -33,6 +41,11 @@ flowchart LR
   subgraph retail["retail"]
     gerenciar_estoque["gerenciar-estoque"]
   end
+  cadastrar_foto_de_moda --> definir_pessoa
+  cadastrar_foto_de_moda --> escrever_link
+  cadastrar_foto_de_moda --> procurar_fotos_do_produto
+  cadastrar_foto_de_moda --> tratar_foto_de_moda
+  criar_estampa --> definir_estampa
   definir_aviamento --> definir_cor
   definir_aviamento --> definir_empresa
   definir_aviamento --> definir_grafia
@@ -46,6 +59,11 @@ flowchart LR
   definir_cuidados_de_conservacao --> definir_composicao_textil
   definir_cuidados_de_conservacao --> definir_tecido
   definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
+  definir_cuidados_de_conservacao --> redigir_com_tom_de_voz
   definir_molde --> definir_tecido
   definir_molde --> procurar_antes_de_perguntar
+  tratar_foto_de_moda --> cadastrar_foto_de_moda
+  tratar_foto_de_moda --> escolher_ferramentas_de_imagem
+  tratar_foto_de_moda --> escrever_link
+  tratar_foto_de_moda --> procurar_fotos_do_produto
 ```

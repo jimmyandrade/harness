@@ -1,0 +1,48 @@
+# Funcionalidade: Classificação, estado e versão da estampa
+
+## Regra: a linha da marca é conferida
+
+### Exemplo: Estampa que puxa para outra linha
+
+- Dado que o projeto tem linhas de marca
+- Quando a estampa puxa mais para outra linha
+- Então a habilidade não a classifica na primeira
+- E na indecisão registra Em dúvida com o motivo
+
+### Exemplo: Estampa bloqueada
+
+- Dado que a estampa está bloqueada para uma linha
+- Quando a pessoa prepara uma simulação dessa linha
+- Então a habilidade não usa a estampa
+
+## Regra: o estado diz se a estampa pode ser simulada
+
+### Exemplo: Cor em aberto
+
+- Dado que a cor da estampa ainda está em teste
+- Quando a habilidade registra o estado
+- Então ela marca em tratamento
+- Mas não a marca como pronta para simulação
+
+## Regra: mudança grande cria versão
+
+### Exemplo: Filtro que muda a aparência
+
+- Dado que uma manipulação altera muito a estampa
+- Quando a habilidade grava
+- Então ela cria a versão nova em registro próprio
+- E deixa a anterior como está
+
+## Regra: o nome e o acabamento são registrados
+
+### Exemplo: Estampa sem nome
+
+- Dado que a estampa não tem nome
+- Quando a habilidade cadastra
+- Então ela dá um nome provisório no formato do parâmetro
+
+### Exemplo: Acabamento pedido
+
+- Dado que a estampa pede um efeito, como glitter floculado
+- Quando a habilidade cadastra ou revisa
+- Então ela registra o acabamento

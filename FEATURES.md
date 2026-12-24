@@ -15,7 +15,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
-  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/` and `plugins/content/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/` and `plugins/content/agents/`, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
+  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/`, `plugins/content/skills/` and `plugins/opportunities/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/` and `plugins/content/agents/`, and `cadastrar-foto-de-moda` and `tratar-foto-de-moda` of the `fashion` plugin, each by its own folder, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
@@ -57,6 +57,18 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has no agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The output model `registro-da-hospedagem` stays in `.agents/assets/templates`, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
+  - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
+  - [x] A skill name lives in one folder only
+
+### opportunities
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of opportunities: fairs, public calls, events, applications, and the physical contact points that come from them (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has no agents
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+  - The ticket skills stay in the core, and `definir-pagamento-da-inscricao` stays in `finance`
   - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder

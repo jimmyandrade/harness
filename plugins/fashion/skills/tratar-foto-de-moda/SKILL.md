@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.12.2"
+  version: "0.13.0"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Preparo local da foto": "sim"
 # `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, procure no banco das fotos o equivalente antes de perguntar.
 "Feedbacks até a aprovação": ""
+# `Fundo do produto isolado`: `transparente` (PNG com alfa; branco só em canal sem alfa) ou `branco`.
+"Fundo do produto isolado": "transparente"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -65,9 +67,9 @@ Um tipo com pessoa modelo exige a foto de uma pessoa real fornecida. Nunca gere 
 
 ### Passo 4
 
-Na imagem de produto isolado, troque o fundo por branco puro `#FFFFFF` ou por transparência real, e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
+Na imagem de produto isolado, use o `Fundo do produto isolado` e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
 
-Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte e o fundo branco resolvem. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
+Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte resolve. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
 
 Nenhum nível passa sem a revisão do Passo 9. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam à geração. Com `não`, toda foto vai à geração.
 
@@ -151,7 +153,7 @@ Todo registro de foto que a resposta citar leva o link da página, como `escreve
 
 ### Recorte vendido como foto profissional
 
-Se você entregar o recorte sobre branco de uma foto que pedia mais, sem a revisão do Passo 9, a peça segue torta e amadora, e a pessoa reprova a imagem.
+Se você entregar só o recorte de uma foto que pedia mais, sem a revisão do Passo 9, a peça segue torta e amadora, e a pessoa reprova a imagem.
 
 1. Escolha o nível do tratamento pela foto, como o Passo 4 manda.
 2. Reconstrua a apresentação sem mudar a modelagem, com a ferramenta de geração, quando o preparo local não passa na revisão.
@@ -211,12 +213,12 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### trate esta foto da calça no manequim preto
 
-Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei cós e barras sem mudar a modelagem e gerei sobre fundo branco. A revisão achou um resíduo preto no gancho, regenerei e salvei como `Precisa revisar` até a comparação humana.
+Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei cós e barras sem mudar a modelagem e gerei sem fundo. A revisão achou um resíduo preto no gancho, regenerei e salvei como `Precisa revisar` até a comparação humana.
 
 ## Casos-limite
 
 - A foto vem sem anexo, só descrita: peça o anexo antes de gerar.
-- A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o branco.
+- A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o padrão.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
 - Não há ferramenta de imagem na sessão: procure antes nos MCPs conectados e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte que não passa na revisão.
 - O plano de uma ferramenta barra a geração depois de algumas peças: as outras seguem gerando, e só quando todas falharem diga quais peças ficaram sem foto, sem gerar só por texto.
@@ -230,7 +232,6 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 
 - A foto amadora parece motivo para pedir nova foto. Só um trecho que impede a leitura fiel pede foto complementar.
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
-- Um recorte limpo sobre branco basta numa foto boa, e nas outras é matéria-prima da geração até passar na revisão do Passo 9.
 - Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.

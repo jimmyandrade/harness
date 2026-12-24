@@ -198,8 +198,23 @@ function glossaryPath(directory: string, tag: string): string {
 export function glossaryFile(directory: string, language: string): string {
   const tag = canonicalLanguage(language)
   const path = glossaryPath(directory, tag)
-  if (!existsSync(path)) throw new InvalidGlossary(`No glossary for ${tag} yet. Create it with init.`)
-  return path
+  if (existsSync(path)) return path
+  if (!existsSync(dirname(path))) throw new InvalidGlossary(missingDirectory(tag, dirname(path)))
+  throw new InvalidGlossary(`No glossary for ${tag} yet. Create it with init.`)
+}
+
+/**
+ * A missing folder usually means the open project is not the business harness, so "create it with init"
+ * would start an empty vocabulary in the wrong repository. The server does not search for the harness:
+ * a machine can hold the harnesses of several businesses, and a wrong guess reads and writes another one's terms.
+ */
+function missingDirectory(tag: string, directory: string): string {
+  return (
+    `No glossary for ${tag}: there is no folder ${directory}. ` +
+    "Outside the harness of the business, do not run init. Point at its .agents/glossary/ folder instead: " +
+    'set HARNESS_GLOSSARY_DIR in "env" of .claude/settings.local.json and restart the session, or pass --glossary to the command line. ' +
+    "In the harness of a new business, create it with init."
+  )
 }
 
 /**

@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for perguntar à pessoa um fato, uma
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   aliases:
     - procurar-banco-de-dados
   related:
@@ -73,6 +73,8 @@ Um campo dentro do banco segue o mesmo caminho: um só do tipo esperado, devolva
 
 A primeira busca de um objeto, como uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode tê-lo apagado ou arquivado sem avisar. Mostre o objeto achado ali, com o link e onde está, e não o restaure nem o use sem o pedido da pessoa.
 
+Pedir à pessoa o link de uma página, como a da oportunidade, da empresa ou da pessoa, é perguntar onde está algo. Antes, busque no sistema de conhecimento pelo nome do assunto, da oportunidade, da empresa e da pessoa que a conversa ou a tarefa já citam, e leia o resultado. Achada, use-a e diga o link; várias candidatas, mostre cada uma e peça a escolha. Só peça o link depois da busca sem resultado, dizendo o que buscou.
+
 ### Passo 6
 
 Uma tarefa que uma habilidade cobre, como cadastrar uma pessoa, passa por ela antes de gravar um arquivo: à mão, ela pula as fontes e os campos que a habilidade exige.
@@ -113,6 +115,14 @@ Se você devolver um banco só porque o nome lembra o pedido, a escrita cai num 
 
 1. Leia a estrutura de cada candidato.
 2. Descarte o que não tem as propriedades essenciais.
+
+### Link pedido sem buscar a página
+
+Se você pedir à pessoa o link de uma página que o sistema de conhecimento já tem, ela a procura por você, e o registro atrasa.
+
+1. Busque pelo nome do assunto, da oportunidade, da empresa e da pessoa que a conversa já citou.
+2. Achada, use-a e diga o link. Várias, mostre e peça a escolha.
+3. Só peça o link se a busca não achou, dizendo o que buscou.
 
 ### Objeto dado como inexistente
 
@@ -171,6 +181,7 @@ Achei um banco com esse nome na lixeira, com as propriedades certas. Mostrei o l
 - A falta de um objeto ativo parece provar que ele não existe. Ele pode estar na lixeira ou arquivado por engano.
 - O valor achado parece poder ser gravado para a próxima vez. Quem fixa o parâmetro é a pessoa.
 - A lista inicial de habilidades parece completa. Ela pode não trazer uma habilidade que o catálogo tem.
+- Pedir o link da página parece mais seguro que buscar. A página costuma estar no sistema de conhecimento, e a busca pelo nome do assunto a acha.
 - Uma pergunta como "vale avisar?" parece pedir o envio. Ela pede a análise e o texto.
 - A lista que uma tarefa traz parece uma fonte conferida. Ela é a afirmação de quem escreveu a tarefa, em outra data: leia cada item no código antes de repeti-la num comentário.
 
