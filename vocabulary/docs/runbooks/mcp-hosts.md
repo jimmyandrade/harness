@@ -129,6 +129,10 @@ export const POST = handler
 export const OPTIONS = handler
 ```
 
+The function imports the package, so the project depends on it: `npm install --save-dev github:jimmyandrade/harness`, as [Install the package and write the project list](#install-the-package-and-write-the-project-list) does. `harness/vocabulary/mcp-http`, like `harness/vocabulary/mcp` and `harness/vocabulary/types`, resolves to the JavaScript and the type declarations that `prepare` writes in `dist/`, so do not install with `--ignore-scripts`.
+
+Check: `node -e 'import("harness/vocabulary/mcp-http").then(() => console.log("ok"))'` prints `ok`.
+
 Two environment variables of the deployment set what it allows:
 
 - `BEARER_TOKEN`: when set, a request needs `Authorization: Bearer <token>`, and any other gets 401.
