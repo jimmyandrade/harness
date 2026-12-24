@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.3"
+  version: "0.17.0"
   related:
     - criar-ideia-de-conteudo
     - definir-roteiro-de-video
@@ -67,7 +67,7 @@ Tenha o tema, o objetivo e a data. O que não der para inferir com segurança da
 
 Antes de redigir ou alterar o roteiro, leia as instruções do projeto inteiras, não só os parâmetros. Elas trazem as orientações gerais de uso da IA e as definições padrão do negócio e da pessoa fundadora. Quando o pedido não diz o perfil autor, quem fala ou a persona, parta dessas definições e diga que partiu delas. O perfil autor padrão é o perfil do Instagram ligado à `Empresa do negócio`. Com `Perfis por praça` em `sim`, ache o perfil pela praça do Reel. Sem empresa, sem perfil do canal, sem praça no pedido ou sem a praça no mapeamento, pergunte.
 
-Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue `Arquétipos da marca`. Sem arquétipo, infira do perfil autor e anote como inferida. Quando quem fala não é o dono do perfil autor e a página não diz se fala por si ou pela marca, pergunte. A voz decide:
+Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue `Arquétipos da marca`. Sem arquétipo, infira do perfil autor e anote como inferida. Quando a lista de personas de público está no mapeamento, escolha a persona de público pelo tema, pelo objetivo e pelo CTA. Sem confiança na escolha, pergunte com as opções. Quando quem fala não é o dono do perfil autor e a página não diz se fala por si ou pela marca, pergunte. A voz decide:
 
 - A primeira pessoa: a fala é de quem fala, e a legenda é do perfil autor.
 - O vocabulário: a consulta leva quem fala e o perfil autor como contexto.
@@ -79,9 +79,13 @@ A persona, o perfil autor e quem fala, com a pessoa gramatical, vão nas observa
 
 Escolha um ou mais eixos narrativos da lista de eixos, pela descrição de cada um. O sub-eixo complementa um eixo. Não crie eixo novo.
 
-Um Reel de evento tira nome, data, horário e endereço da página do evento na lista de oportunidades ou de pontos de contato. Sem essa página, pergunte. A data do post é anterior à do evento. A fala e a legenda dizem, cada uma sozinha, o que vai acontecer, a data, o horário, o endereço, por que vale ir e a ação. Nenhuma depende de comentário, de outro post nem de contexto externo.
+Um Reel de evento tira nome, data, horário e endereço da página do evento na lista de oportunidades ou de pontos de contato. Sem essa página, pergunte. A data do post é anterior à do evento. A fala segue três blocos, nesta ordem: o que, quando e onde; por que vale ir, em duas ou três provas concretas; e a ação. A fala e a legenda dizem, cada uma sozinha, o que vai acontecer, a data, o horário, o endereço, por que vale ir e a ação. Nenhuma depende de comentário, de outro post nem de contexto externo.
 
 O roteiro vem de `definir-roteiro-de-video`, com a largura e a altura do formato.
+
+O Reel busca quem ainda não segue o perfil: ensina ao menos uma coisa curta ou dá uma informação útil e nova, num assunto central que represente a marca, assinado por ela, e dá um motivo para acompanhar o perfil.
+
+O CTA liga o conteúdo a uma peça, um benefício ou uma ocasião real, sem virar anúncio frio.
 
 Para revisar um Reel que já existe, leia a página inteira antes de mudar: o corpo, as duas legendas, as hashtags e as observações editoriais. O que uma pessoa escreveu fica. Trecho do corpo sem autoria clara conta como humano. Para cada item que muda, entre gancho, roteiro, legenda, hashtags e CTA, mostre o antes, o depois e o que melhora: mais claro, mais curto, mais cativante ou dentro dos critérios de publicação. Item que não melhora fica como está. Grave só com o sim da pessoa. Trocar um trecho humano pede o sim para aquele trecho.
 
@@ -95,7 +99,7 @@ Conte os posts do `Formato do Reel` na janela de 7 dias que começa na data da p
 
 Compare o Reel com os posts dos 7 dias antes e depois. O mesmo tema, eixo ou narrativa em sequência pede outra data ou outro ângulo. Para conferir o mix do calendário inteiro, siga `planejar-calendario-de-conteudo`.
 
-Diga a qual objetivo o Reel serve, pelas `Referências da estratégia de conteúdo` ou pelo que a pessoa disse. Sem objetivo claro, pergunte antes de redigir. Não crie Reel sem intenção. Nada disso bloqueia o cadastro.
+Diga a qual objetivo o Reel serve, pela lista de objetivos quando o mapeamento a tem, pelas `Referências da estratégia de conteúdo` ou pelo que a pessoa disse. Sem objetivo claro, pergunte antes de redigir. Não crie Reel sem intenção. Nada disso bloqueia o cadastro.
 
 ### Passo 5
 
@@ -123,6 +127,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] Nenhuma marcação de tom, ação de cena ou direção de gravação está na legenda.
 - [ ] A contagem da janela de 7 dias foi dita, com os outros formatos.
 - [ ] O objetivo do Reel foi dito e ligado à estratégia ou ao pedido.
+- [ ] Quem não conhece a marca entende o Reel, aprende algo e tem um motivo para seguir.
 - [ ] Tema, eixo ou narrativa não repetem os posts vizinhos sem motivo.
 - [ ] O status bate com a data e com a URL.
 - [ ] O Reel tem ao menos um eixo narrativo.
