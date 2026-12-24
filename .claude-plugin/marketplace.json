@@ -13,7 +13,7 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills and agents for the fashion area, such as trims, care labels, and patterns.",
+      "description": "Skills and agents for the fashion area, such as trims, care labels, patterns, and the photos of the clothes. Until 2.0 the core also loads the two photo skills, so with both on each of them shows twice.",
       "strict": false,
       "skills": [
         "./skills/"
