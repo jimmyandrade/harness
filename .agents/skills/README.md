@@ -31,7 +31,6 @@ flowchart LR
     auditar_tarefas["auditar-tarefas"]
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
-    cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
     capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
@@ -197,7 +196,6 @@ flowchart LR
     testar_habilidade["testar-habilidade"]
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
-    tratar_foto_de_moda["tratar-foto-de-moda"]
     triar_conversas["triar-conversas"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
@@ -315,10 +313,6 @@ flowchart LR
   bloquear_remetente_de_spam --> definir_filtro_de_email
   bloquear_remetente_de_spam --> organizar_emails
   bloquear_remetente_de_spam --> procurar_email
-  cadastrar_foto_de_moda --> definir_pessoa
-  cadastrar_foto_de_moda --> escrever_link
-  cadastrar_foto_de_moda --> procurar_fotos_do_produto
-  cadastrar_foto_de_moda --> tratar_foto_de_moda
   capturar_perfil_social --> analisar_perfil_social
   capturar_perfil_social --> definir_perfil_social
   capturar_perfil_social --> reconhecer_imagem
@@ -484,7 +478,6 @@ flowchart LR
   definir_composicao_textil --> definir_tecido
   definir_composicao_textil --> identificar_duplicata
   definir_composicao_textil --> procurar_antes_de_perguntar
-  definir_contrato --> cadastrar_foto_de_moda
   definir_contrato --> criar_ponto_de_contato
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
@@ -739,7 +732,6 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> transcrever_audio_e_video
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
   escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
-  escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   escrever_codigo --> comparar_interface_com_o_design
   escrever_codigo --> criar_commit
   escrever_codigo --> criar_pull_request
@@ -1004,9 +996,7 @@ flowchart LR
   procurar_email --> procurar_inscricao
   procurar_email --> redigir_com_tom_de_voz
   procurar_email --> rotular_item
-  procurar_fotos_do_produto --> cadastrar_foto_de_moda
   procurar_fotos_do_produto --> escrever_link
-  procurar_fotos_do_produto --> tratar_foto_de_moda
   procurar_inscricao --> acompanhar_edital
   procurar_inscricao --> definir_grafia
   procurar_inscricao --> definir_inscricao
@@ -1191,10 +1181,6 @@ flowchart LR
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
   transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
-  tratar_foto_de_moda --> cadastrar_foto_de_moda
-  tratar_foto_de_moda --> escolher_ferramentas_de_imagem
-  tratar_foto_de_moda --> escrever_link
-  tratar_foto_de_moda --> procurar_fotos_do_produto
   triar_conversas --> criar_oportunidade
   triar_conversas --> definir_grupo_de_oportunidades
   triar_conversas --> definir_pessoa
