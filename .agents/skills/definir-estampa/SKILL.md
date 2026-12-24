@@ -1,11 +1,11 @@
 ---
 name: definir-estampa
-description: Use essa habilidade sempre que chegar a foto ou a descrição de um tecido estampado, ou for cadastrar, corrigir ou ligar uma estampa a um tecido, mesmo sem dizer estampa. NÃO use para cadastrar o tecido, a composição, a aplicação nem o produto.
+description: Use essa habilidade sempre que chegar a foto ou a descrição de um tecido estampado, ou for cadastrar, corrigir ou ligar uma estampa a um tecido, mesmo sem dizer estampa. NÃO use para criar o desenho, cadastrar o tecido, a composição, a aplicação nem o produto.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.3.0"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
@@ -30,11 +30,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo da foto da estampa": ""
 # `Data de corte para cadastro completo`: a estampa criada antes dela não é cobrada do que falta. Vazia, toda estampa é cobrada.
 "Data de corte para cadastro completo": ""
+# `Formato do nome provisório`: como nomear a estampa que ainda não tem nome.
+"Formato do nome provisório": "tema, elemento, versão e data"
 ```
 
 ## Instruções
 
 ### Passo 1
+
+Toda estampa criada, revisada ou escolhida para uso tem um registro, um só por estampa.
 
 A estampa é do tecido. Ela se liga ao tecido que a tem e nunca ao produto nem à variante: a variante chega à estampa pelo tecido dela. Um tecido que falta é cadastrado por `definir-tecido` antes da estampa.
 
@@ -42,7 +46,7 @@ Os nomes vêm das instruções do projeto. Com `Banco de estampas` vazio, use `p
 
 ### Passo 2
 
-Leia de novo o `Banco de estampas` agora, filtrado pelo nome e pelo motivo. Antes de criar, busque com `identificar-duplicata`. Se a estampa já existe, reaproveite-a e ligue ao tecido, sem criar outra.
+Leia de novo o `Banco de estampas` agora, filtrado pelo nome e pelo motivo. Antes de criar, busque com `identificar-duplicata`, comparando também a imagem, o arquivo e as variações, porque nomes parecidos e arquivos repetidos escondem a mesma estampa. Se a estampa já existe, reaproveite-a e ligue ao tecido, sem criar outra.
 
 O motivo, como uma flor, é um campo da estampa. Uma aplicação do mesmo motivo é outro registro, e a estampa não se relaciona com ela.
 
@@ -50,17 +54,31 @@ Uma flor pode ser a estampa de um tecido ou uma aplicação numa variante, e a a
 
 ### Passo 3
 
-Cadastre a estampa com o nome, o motivo, a foto e o tecido. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da estampa`. Com o campo vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
+Cadastre a estampa com o nome, o motivo, a foto e o tecido. Sem um nome, dê um provisório no `Formato do nome provisório` e diga que ele é provisório. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da estampa`. Com o campo vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
 
 Outra estampa na variante é outro tecido: cadastre a estampa no outro tecido e deixe a do tecido antigo como está. Corrigir uma estampa ligada a mais de um tecido muda todos eles, então avise antes de gravar.
 
 ### Passo 4
 
+Registre a linha da marca, quando o projeto tem linhas. Uma estampa não entra numa linha só por ser bonita: pergunte se ela sustenta a linguagem daquela linha ou puxa para outra. Na indecisão sobre a linha ou o uso, registre `Em dúvida` com o motivo, como para qual outra linha ela puxa e por quê. Antes de usar a estampa numa simulação, confira se ela está bloqueada para a linha.
+
+Registre o acabamento ou o efeito que a estampa pede, como textura, brilho ou granulação, porque ele muda os filtros e a finalização.
+
+Registre o estado: em tratamento ou pronta para simulação. Marque ao fim de cada rodada de ajuste. Com a cor ainda em teste, ela está em tratamento e não é simulada em peça como versão final.
+
+Os nomes desses campos e das linhas vêm do mapeamento de dados do projeto. Sem o campo no banco, diga o que ficou sem onde gravar e pergunte se anota no corpo da página.
+
+### Passo 5
+
+Uma mudança que altera muito a aparência, como um filtro ou uma manipulação, cria uma versão nova, `V1`, `V2`, num registro próprio, e a anterior fica para comparar. Versão nova não é duplicata. Corrigir um dado do cadastro continua no mesmo registro.
+
+### Passo 6
+
 Cobre da pessoa o que falta de cada estampa nova. Estampa nova é a criada depois de `Data de corte para cadastro completo`. Pergunte o nome, o motivo e o que mais o banco pede, e exija a foto. Não invente o que a foto não mostra.
 
 Sem a foto, a estampa fica pendente: diga o que falta. A estampa criada antes da data de corte não é cobrada e o que falta nela não vira pendência, porque muitas estampas antigas não têm foto isolada.
 
-### Passo 5
+### Passo 7
 
 Na resposta, dê o link de cada estampa criada ou mudada e do tecido ligado, e diga o que ficou pendente.
 
@@ -98,6 +116,20 @@ Se você usar um nome de banco que o projeto não definiu, a escrita cai no banc
 2. Vazio, use `procurar-antes-de-perguntar`.
 3. Não invente um nome.
 
+### Estampa na linha errada
+
+Se você classificar a estampa sem perguntar se ela sustenta a linguagem da linha, ela entra na coleção errada e ninguém lembra por que foi posta ali.
+
+1. Pergunte se ela puxa para outra linha.
+2. Na dúvida, registre `Em dúvida` com o motivo.
+
+### Versão que apaga a anterior
+
+Se você trocar a foto da estampa por uma muito diferente no mesmo registro, a comparação se perde e o tecido antigo passa a mostrar o desenho novo.
+
+1. Crie a versão nova.
+2. Deixe a anterior como está.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -115,6 +147,8 @@ Li o banco pelo nome e pelo motivo. A estampa existia: reaproveitei e liguei ao 
 - O tecido não está cadastrado: cadastre-o por `definir-tecido` antes.
 - A estampa é antiga e não tem foto: não cobre, se for anterior à data de corte.
 - A estampa serve a mais de um tecido: corrija com aviso, porque a correção vale para todos.
+- A pessoa pede para criar ou repetir o desenho: isso não é cadastro.
+- O projeto não tem linhas de marca: não pergunte a linha.
 - Um parâmetro de banco ou de campo está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
 
 ## Pegadinhas
@@ -123,6 +157,7 @@ Li o banco pelo nome e pelo motivo. A estampa existia: reaproveitei e liguei ao 
 - Estampa e aplicação do mesmo motivo parecem uma coisa só. São registros independentes.
 - Uma flor parece sempre estampa. Pode ser aplicação, e a aplicação de uma variante pode parecer a estampa do tecido de outra: confira qual é.
 - Uma correção parece valer para um tecido só. Vale para todos os que usam a estampa.
+- Duas versões da mesma estampa parecem duplicata. A mudança grande de aparência é versão, com registro próprio.
 - A foto do tecido não é a foto da estampa isolada. Muitas estampas antigas só têm a foto da peça.
 
 ## Scripts disponíveis

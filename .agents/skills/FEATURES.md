@@ -931,6 +931,9 @@ How these skills relate is in `README.md`, in this folder.
   - Warns that correcting a print linked to more than one fabric changes all of them
   - Calls the database lookup skill when the print database or the photo field is empty in the project instructions, and never asks for the name first
   - Checks whether a motif is the print of a fabric or an appliqué of a variant, since an appliqué of one variant can look like the print of another fabric
+  - Also compares the image, the file, and the variations when looking for a duplicate, and names a nameless print with a provisional name
+  - Records the brand line, the doubt with its reason, the block for a line, the finish, and whether the print is ready for simulation
+  - Creates a new version record for a change that alters the look a lot, and keeps the previous one
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The print is linked to the fabric and not to the product or the variant
