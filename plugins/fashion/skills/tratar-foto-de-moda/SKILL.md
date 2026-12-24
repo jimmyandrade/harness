@@ -28,7 +28,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Preparo local da foto": "sim"
 # `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, procure no banco das fotos o equivalente antes de perguntar.
 "Feedbacks até a aprovação": ""
-# `Fundo do produto isolado` vale `transparente`, PNG com alfa, ou `branco`. Com `transparente`, o branco fica só para canal sem transparência.
+# `Fundo do produto isolado`: `transparente` (PNG com alfa; branco só em canal sem alfa) ou `branco`.
 "Fundo do produto isolado": "transparente"
 "Modo de aprendizado": "perguntar"
 ```
@@ -69,7 +69,7 @@ Um tipo com pessoa modelo exige a foto de uma pessoa real fornecida. Nunca gere 
 
 Na imagem de produto isolado, use o `Fundo do produto isolado` e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
 
-Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte e o fundo resolvem. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
+Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte resolve. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
 
 Nenhum nível passa sem a revisão do Passo 9. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam à geração. Com `não`, toda foto vai à geração.
 
