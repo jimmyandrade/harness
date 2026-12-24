@@ -6,7 +6,8 @@ Usage: render_video_preview.py SPEC.json OUTPUT.mp4 [--cover COVER.jpg] [--check
 SPEC holds "source" (default video of every cut), "style" (optional) and "cuts". Each cut has
 "start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
 the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
-"rotation" (degrees, clockwise). "cover" has the fields of a cut, without "duration", and is
+"rotation" (degrees, clockwise). The lines of "text" break only at "\\n": the script never
+wraps, it shrinks the font until the widest line fits "maxWidth". "cover" has the fields of a cut, without "duration", and is
 required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
 
 Text and images that leave the Reel zones are listed in "warnings". --check writes one frame of
@@ -32,6 +33,8 @@ TEXT_CENTRE = (1000, 1150)
 TEXT_Y = 1075
 IMAGE_BOXES = ((230, 420), (1150, 1500))
 EYES_Y = 650
+# A line shrunk below this share of the size asked for is hard to read on a phone.
+SMALLEST_SHARE = 2 / 3
 STYLE = {
     "font": "",
     "size": 76,
@@ -155,6 +158,10 @@ def zone_warnings(shot, infos, style, where):
     return found
 
 
+def too_small(size, style):
+    return size < style["size"] * SMALLEST_SHARE
+
+
 def check_frame(video, at, target):
     """One frame with the margins shaded red, the text band in green and the eye line in yellow."""
     shade = "color=red@0.35:t=fill"
@@ -232,9 +239,11 @@ def draw_text(shot, style, drawer, target, warnings):
     note = done.stderr.strip()
     if note and note not in warnings:
         warnings.append(note)
+    size, height = (int(v) for v in done.stdout.split())
+    return {"size": size, "height": height}
 
 
-def render(shot, style, drawer, work, name, output, warnings, where, still=False):
+def render(shot, style, drawer, work, name, output, warnings, where, texts, still=False):
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
     if sys.platform == "darwin":
         command += ["-hwaccel", "videotoolbox"]
@@ -248,7 +257,15 @@ def render(shot, style, drawer, work, name, output, warnings, where, still=False
         command += ["-i", str(image["path"])]
     if shot["text"]:
         layer = work / f"{name}.png"
-        draw_text(shot, style, drawer, layer, warnings)
+        drawn = draw_text(shot, style, drawer, layer, warnings)
+        texts.append({"where": where, **drawn})
+        if too_small(drawn["size"], style):
+            warnings.append(
+                f"{where}: the font shrank to {drawn['size']}, break the longest line in two"
+            )
+        top = shot["textY"] - drawn["height"] / 2
+        if top < TOP or top + drawn["height"] > BOTTOM:
+            warnings.append(f"{where}: the text is too tall and reaches a margin")
         command += ["-i", str(layer)]
     silent = not still and not has_audio(shot["source"])
     if silent:
@@ -295,21 +312,21 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
         if not shutil.which(tool):
             raise SpecError(f"{tool} not found in PATH")
 
-    warnings = []
+    warnings, texts = [], []
     with tempfile.TemporaryDirectory(prefix="video-preview-") as folder:
         work = Path(folder)
         drawer = build_drawer(work) if any(s["text"] for s in shots) else None
         parts = []
         for index, cut in enumerate(cuts, 1):
             part = work / f"part{index:03d}.mp4"
-            render(cut, style, drawer, work, part.stem, part, warnings, f"cut {index}")
+            render(cut, style, drawer, work, part.stem, part, warnings, f"cut {index}", texts)
             parts.append(part)
         listing = work / "parts.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
              "-i", str(listing), "-c", "copy", "-movflags", "+faststart", str(targets[0])])
         if cover_path:
-            render(cover, style, drawer, work, "cover", targets[1], warnings, "cover", still=True)
+            render(cover, style, drawer, work, "cover", targets[1], warnings, "cover", texts, still=True)
         checks = []
         if check_folder:
             folder = Path(check_folder).resolve()
@@ -325,6 +342,7 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
         "cover": str(targets[1]) if cover_path else None,
         "cuts": len(cuts),
         "seconds": round(sum(c["duration"] for c in cuts), 3),
+        "texts": texts,
         "checks": [str(p) for p in checks],
         "warnings": warnings,
     }

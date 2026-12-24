@@ -130,6 +130,23 @@ class RenderTest(unittest.TestCase):
         )
         self.assertFalse(preview.inspect_image(self.base / "opaque.png")["transparent"])
 
+    def test_never_wraps_and_shrinks_the_font_instead(self):
+        drawer = preview.build_drawer(self.base)
+
+        def draw(text):
+            shot = {"text": text, "textY": 1075}
+            return preview.draw_text(shot, preview.STYLE, drawer, self.base / "t.png", [])
+
+        short = draw("Hi")
+        long = draw("a-very-long-hyphenated-word and more words that would have wrapped")
+        two = draw("Hi\nthere")
+        self.assertTrue(preview.too_small(long["size"], preview.STYLE))
+        self.assertFalse(preview.too_small(short["size"], preview.STYLE))
+        self.assertEqual(short["size"], 76)
+        self.assertLess(long["size"], 76)
+        self.assertLess(long["height"], short["height"])
+        self.assertAlmostEqual(two["height"], 2 * short["height"], delta=4)
+
     def test_renders_video_and_cover(self):
         images = [
             {"path": "opaque.png", "x": 300, "y": 1300, "height": 400, "rotation": -8},

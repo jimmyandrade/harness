@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -96,6 +96,12 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
 As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
 
+O texto na tela sai do roteiro já com as quebras de linha, uma linha do roteiro por linha do quadro, e quem monta o vídeo não quebra sozinho.
+
+- A quebra segue o sentido: uma unidade de ideia não se parte, como uma pergunta curta, o segundo membro de uma alternativa ou a fala curta de alguém.
+- Palavra com hífen nunca se parte no hífen: se não cabe, desce inteira.
+- Uma frase nova, ou a assinatura que fecha depois de uma saudação, começa em linha nova.
+
 Em todo Reel 1080×1920, a direção de gravação, a edição e a prévia seguem as mesmas zonas, medidas em pixels a partir do topo e da esquerda. Elas foram medidas a olho num Reel publicado, então são aproximadas.
 
 - Margens sem texto nem imagem: o topo até 210, as laterais de 160 cada e a base a partir de 1590, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
@@ -133,8 +139,9 @@ Valide antes de mostrar. Corrija e repita até passar.
 A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
 
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
-Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
+Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
 
 ### Passo 8
 
@@ -193,6 +200,13 @@ Se você puser a legenda ou uma figurinha na base ou na coluna da direita, os bo
 1. Deixe o texto com o centro entre y 1000 e 1150 e as imagens nas caixas do Passo 3.
 2. Confira os quadros com as zonas sobrepostas. Texto longo que invade a imagem pede frase menor.
 
+### Quebra de linha no meio da ideia
+
+Se você deixar o texto sem quebras e esperar que o programa as faça, ele corta uma pergunta, uma alternativa ou uma palavra com hífen ao meio.
+
+1. Escreva as quebras no roteiro, pelo sentido.
+2. Leia cada linha no quadro de conferência.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -220,6 +234,7 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 - O texto entre colchetes parece parte da fala. Ele nunca é falado, exibido nem publicado.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
+- O texto que cabe na largura parece pronto. A quebra pode ter separado duas metades de uma mesma ideia.
 - Um roteiro que viralizou parece pedir o mesmo tema. O que se reaproveita é a estrutura e os gatilhos.
 - Uma história plausível parece bastar. Sem fonte verificável, ela não entra.
 - Áudio em alta parece dar alcance. Fora do nicho, traz audiência sem fit.

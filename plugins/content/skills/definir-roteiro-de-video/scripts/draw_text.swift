@@ -1,4 +1,6 @@
 // Draws one caption, outlined and centred, on a transparent 1080x1920 PNG.
+// Lines break only where TEXT has a line break. The font shrinks until the widest line fits
+// MAX_WIDTH. Prints the size used and the height of the text block, as "SIZE HEIGHT".
 // Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH
 // CENTER_Y counts from the top. FILL and STROKE are #RRGGBB. STROKE_WIDTH is a percentage of SIZE.
 // An empty FONT, or one that is not installed, uses the bold system font, which draws emoji in colour.
@@ -25,14 +27,23 @@ func color(_ hex: String) -> NSColor {
 
 let width = 1080
 let height = 1920
-var font = NSFont.boldSystemFont(ofSize: size)
-if !args[4].isEmpty {
-  if let named = NSFont(name: args[4], size: size) {
-    font = named
-  } else {
-    FileHandle.standardError.write(Data("font not found, using the system font: \(args[4])\n".utf8))
-  }
+if !args[4].isEmpty && NSFont(name: args[4], size: size) == nil {
+  FileHandle.standardError.write(Data("font not found, using the system font: \(args[4])\n".utf8))
 }
+func fontOfSize(_ points: Double) -> NSFont {
+  NSFont(name: args[4], size: points) ?? NSFont.boldSystemFont(ofSize: points)
+}
+// The outline reaches half of its width beyond each side of a line.
+func widestLine(_ points: Double) -> Double {
+  let attributes: [NSAttributedString.Key: Any] = [.font: fontOfSize(points)]
+  let widths = args[3].components(separatedBy: "\n").map {
+    Double(($0 as NSString).size(withAttributes: attributes).width)
+  }
+  return widths.max()! + points * max(strokeWidth, 0) / 100
+}
+var used = size
+while used > 1 && widestLine(used) > maxWidth { used -= 1 }
+let font = fontOfSize(used)
 
 let rep = NSBitmapImageRep(
   bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height, bitsPerSample: 8,
@@ -43,6 +54,8 @@ NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
 
 let paragraph = NSMutableParagraphStyle()
 paragraph.alignment = .center
+// Clipping instead of wrapping: a line is never split, not even at a hyphen.
+paragraph.lineBreakMode = .byClipping
 func styled(_ extra: [NSAttributedString.Key: Any]) -> NSAttributedString {
   var attributes: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph]
   attributes.merge(extra) { _, new in new }
@@ -52,11 +65,11 @@ func styled(_ extra: [NSAttributedString.Key: Any]) -> NSAttributedString {
 let outline = styled([.strokeColor: color(args[7]), .strokeWidth: strokeWidth])
 let fill = styled([.foregroundColor: color(args[6])])
 let textHeight = fill.boundingRect(
-  with: NSSize(width: maxWidth, height: Double(height)), options: .usesLineFragmentOrigin
+  with: NSSize(width: Double(width), height: Double(height)), options: .usesLineFragmentOrigin
 ).height
 let box = NSRect(
-  x: (Double(width) - maxWidth) / 2, y: Double(height) - centerY - textHeight / 2,
-  width: maxWidth, height: textHeight)
+  x: 0, y: Double(height) - centerY - textHeight / 2,
+  width: Double(width), height: textHeight)
 if strokeWidth > 0 { outline.draw(with: box, options: .usesLineFragmentOrigin) }
 fill.draw(with: box, options: .usesLineFragmentOrigin)
 NSGraphicsContext.restoreGraphicsState()
@@ -66,3 +79,4 @@ do {
 } catch {
   fail("could not write \(args[1]): \(error)")
 }
+print("\(Int(used)) \(Int(textHeight.rounded(.up)))")
