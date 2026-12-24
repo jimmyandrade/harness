@@ -3,7 +3,7 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta a campanha, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - evoluir-habilidade
     - planejar-calendario-de-conteudo
@@ -31,7 +31,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 A lista de campanhas de conteúdo e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Este texto usa os conceitos: o nome da campanha, o status, o início e o fim. Os status são rascunho, planejada, em andamento e encerrada. A lista de posts e a lista de datas significativas entram quando o mapeamento as tem.
 
-A campanha é a narrativa estratégica de uma janela. Ela se desdobra em vários posts. Antes de criar, busque a campanha pelo nome e pela janela. Se já existe, revise essa página.
+A campanha é a narrativa estratégica de uma janela. Ela se desdobra em vários posts. É campanha a iniciativa com conceito, período, objetivo, público, promessa ou vários desdobramentos, como data comercial, lançamento, coleção ou drop; é post a peça única que se publica. Pedido com os dois cria a campanha primeiro e o post como desdobramento. Na dúvida, pergunte, explicando a diferença.
+
+Antes de criar, busque a campanha pelo nome, pela janela, pelo tema, pela coleção, pelo drop, pela oportunidade e pela data significativa. Se já existe, revise essa página.
 
 ```mermaid
 flowchart LR
@@ -96,6 +98,7 @@ Se você registrar a estratégia de uma campanha como um post na lista de posts,
 1. Crie a campanha na lista de campanhas.
 2. Registre a origem no corpo.
 3. Deixe os posts para `planejar-calendario-de-conteudo`.
+4. Se o post já foi criado, ajuste-o como desdobramento, sem justificar o registro errado.
 
 ### Janela sobreposta
 
