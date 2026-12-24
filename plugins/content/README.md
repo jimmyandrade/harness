@@ -21,6 +21,7 @@ flowchart LR
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     escrever_copywriting["escrever-copywriting"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
+    extrair_historia["extrair-historia"]
     medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
   end
@@ -62,6 +63,7 @@ flowchart LR
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
   definir_roteiro_de_video --> escrever_legenda_do_post
+  definir_roteiro_de_video --> extrair_historia
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
@@ -69,10 +71,16 @@ flowchart LR
   escrever_copywriting --> criar_ideia_de_conteudo
   escrever_copywriting --> definir_reel_do_instagram
   escrever_copywriting --> escrever_legenda_do_post
+  escrever_copywriting --> extrair_historia
   escrever_copywriting --> redigir_com_tom_de_voz
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
   escrever_legenda_do_post --> redigir_com_tom_de_voz
+  extrair_historia --> criar_carrossel_do_instagram
+  extrair_historia --> definir_reel_do_instagram
+  extrair_historia --> definir_roteiro_de_video
+  extrair_historia --> escrever_copywriting
+  extrair_historia --> escrever_legenda_do_post
   medir_visibilidade_em_ia --> definir_medicao_de_metrica
   medir_visibilidade_em_ia --> procurar_data_significativa
   planejar_calendario_de_conteudo --> criar_carrossel_do_instagram
