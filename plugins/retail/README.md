@@ -30,7 +30,6 @@ flowchart LR
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
   subgraph core["Core"]
-    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
     anexar_arquivo["anexar-arquivo"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
@@ -50,10 +49,8 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     mesclar_registro["mesclar-registro"]
-    organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    projetar_layout_de_feira["projetar-layout-de-feira"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -65,11 +62,20 @@ flowchart LR
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     escrever_copywriting["escrever-copywriting"]
+    extrair_historia["extrair-historia"]
+  end
+  subgraph fashion["fashion"]
+    definir_molde["definir-molde"]
   end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+  end
+  subgraph opportunities["opportunities"]
+    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
+    organizar_ponto_de_contato["organizar-ponto-de-contato"]
+    projetar_layout_de_feira["projetar-layout-de-feira"]
   end
   analisar_expografia --> definir_expografia
   analisar_expografia --> registrar_funil_da_expografia
@@ -113,6 +119,7 @@ flowchart LR
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> extrair_historia
   escrever_texto_de_produto --> procurar_antes_de_perguntar
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
@@ -143,6 +150,7 @@ flowchart LR
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
   publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> definir_molde
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda

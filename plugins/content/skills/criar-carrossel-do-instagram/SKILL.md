@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   related:
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
@@ -27,12 +27,22 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Altura mínima (px)": 1440
 # `Área inferior livre (%)` é a faixa da base de cada imagem que fica sem texto nem elemento importante, porque a interface do Instagram a cobre.
 "Área inferior livre (%)": 20
+# `Slides em vídeo` lista os slides do carrossel que são vídeo. O segundo slide pode ser vídeo mesmo fora da lista. Lista vazia quer dizer que nenhum slide precisa ser vídeo.
+"Slides em vídeo":
+  - "primeiro"
+  - "último"
+# `Consumo mínimo no feed (%)` é a parte do público que o ritmo do carrossel mira para consumir uma parte relevante dele no feed.
+"Consumo mínimo no feed (%)": 33
 # `Ajuste de foto fora da proporção` é o ajuste que o negócio já decidiu para uma foto do acervo que não tem a proporção do formato, como faixas laterais, fundo ou recorte. Vazio quer dizer que a skill sugere e a pessoa escolhe.
 "Ajuste de foto fora da proporção": ""
 # `Cor do fundo do ajuste` é a cor das faixas ou do fundo. Vazio quer dizer que a skill sugere uma cor da identidade visual do perfil e a pessoa escolhe.
 "Cor do fundo do ajuste": ""
 # `Habilidade de tom de voz` vazia quer dizer que a legenda e os textos dos slides seguem só esta habilidade.
 "Habilidade de tom de voz": ""
+# `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e anotada como inferida.
+"Arquétipos da marca": []
+# `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
+"Referências da estratégia de conteúdo": []
 # `Autorias que viram collab` lista quem produz o material visual e entra como collab quando produziu sozinho todas as fotos e os vídeos do post.
 "Autorias que viram collab":
   - "fotógrafo"
@@ -50,8 +60,14 @@ Se uma das listas não estiver no mapeamento, pare e diga qual falta.
 
 Confirme o formato do post: carrossel, com dois slides ou mais, ou imagem única.
 Reel e Story ficam fora desta habilidade.
+
+Sem o tema, pergunte antes de escrever qualquer slide ou legenda.
+Na mesma pergunta, peça o que mais faltar e não der para inferir com segurança das fontes, como o recorte, os dados do evento, a peça, o objetivo, o CTA e a data da postagem.
+
 Antes de criar, busque o assunto na lista de posts.
-Se o post já existe, revise essa página.
+Se o post já existe, revise essa página: leia o corpo e as legendas e pergunte se é para mesclar, o padrão, ou substituir.
+Mesclar mantém o que existe e só acrescenta o que falta.
+Substituir reescreve o conteúdo, e um trecho escrito por uma pessoa sai só com o sim para aquele trecho.
 
 ### Passo 2
 
@@ -60,6 +76,14 @@ O máximo de slides, a proporção, a largura, a altura e a área inferior livre
 Um valor de `Máximo de slides`, `Proporção da imagem`, `Largura mínima (px)`, `Altura mínima (px)` ou `Área inferior livre (%)` definido nas instruções do projeto substitui o do registro.
 Quando o registro não traz um desses valores, vale o padrão do parâmetro.
 Diga na resposta cada valor que não veio do registro e de onde veio.
+
+Conte os posts do mesmo formato na janela de 7 dias que começa na data da postagem. Sem data, a janela começa hoje.
+Compare com a meta mínima e a máxima do registro e diga se a janela está abaixo da mínima, dentro do intervalo ou acima da máxima.
+Fora do intervalo, sugira outra data ou outro formato.
+
+Diga, em uma ou duas linhas, a quais objetivos o post serve, pelas `Referências da estratégia de conteúdo`, pela lista de objetivos, quando o mapeamento a tem, ou pelo que a pessoa disse.
+Sem objetivo claro, avise que não achou nenhum.
+Nem a meta nem o objetivo bloqueiam o cadastro.
 
 ### Passo 3
 
@@ -70,6 +94,17 @@ Diga na resposta quantos slides o carrossel tem e o que cada um carrega.
 Estruture a narrativa partindo de uma tendência, pauta cultural, notícia ou comportamento do mundo real, e traduza esse contexto para o público-alvo.
 Responda "O que isso significa para o meu público?" na capa ou nos primeiros slides.
 Os dois primeiros slides funcionam como dobradinha de retenção: dois ganchos complementares que levam a pessoa a passar os slides, sem gastar o conteúdo principal no início.
+
+Cada slide leva um ponto só, com título grande, frases curtas e pouco texto, sem jargão nem ambiguidade.
+A sequência vai da promessa à prova e entrega valor ao longo do caminho, com um fechamento forte.
+A mensagem principal se entende em uma leitura rápida no celular, e o ritmo mira `Consumo mínimo no feed (%)`.
+
+Quando o tema permitir, faça do carrossel um material de consulta, como um checklist, um passo a passo ou o que fazer e o que evitar, para a pessoa ter motivo para salvar.
+
+Quando existe um Reel sobre o mesmo tema, o carrossel o continua: aprofunda com explicação, etapas, detalhes ou exemplos, mantém a promessa dele e usa um CTA coerente com o dele.
+
+Os slides de `Slides em vídeo` são vídeo, e o último fecha com o CTA em movimento.
+Sem vídeo para um deles, peça o vídeo à pessoa ou sugira animar a arte, e diga na resposta qual slide ainda está sem vídeo.
 
 Numa imagem única, a imagem é o gancho, e a legenda desenvolve o recorte.
 
@@ -85,6 +120,13 @@ Escolha pelo menos um eixo narrativo para ancorar a tendência: mercado, cases, 
 Evite conteúdo educativo genérico.
 Entregue um recorte específico, com contexto, vocabulário e implicações práticas para o público.
 
+Sustente cada afirmação com um conceito, um critério, um exemplo prático ou um bastidor bem explicado. Afirmação vaga sai.
+
+Fale com quem já considera a marca, a partir da dor e do contexto dessa pessoa, como qualidade, construção, identidade, processo e intenção.
+Quem ainda não conhece a marca também entende, mas o gancho e os exemplos não tentam agradar todo mundo.
+
+Num post que vai ser patrocinado, escreva para quem já segue ou interage com a marca: reforce a identidade e a promessa, com clareza e repetição, e use um CTA de salvar ou compartilhar.
+
 ### Passo 5
 
 O último slide do carrossel é um CTA direto, com uma ação clara e única.
@@ -99,15 +141,21 @@ Confira cada imagem pelas especificações do Passo 2:
 - Uma foto do acervo fora da proporção segue `Ajuste de foto fora da proporção` e `Cor do fundo do ajuste`, e, com os dois vazios, a sugestão espera a escolha da pessoa.
 - Nada sobreposto na área inferior livre do formato, para não conflitar com a interface do Instagram.
 - Texto sempre legível, sem prints de sites.
+- Bastidor com boa luz, enquadramento e acabamento, que mostra o cuidado com o material, a técnica ou a direção e se liga a um ponto de valor: o porquê, o como ou o resultado. Sem imagem assim, peça outra.
 - Na grade de prévia do perfil, os números de página do Instagram ficam fora das imagens, então não reserve espaço para eles.
 
 ### Passo 7
 
 Com `Habilidade de tom de voz` preenchida, os textos dos slides e a legenda seguem essa habilidade, com o perfil autor como contexto.
-Sem ela, pergunte qual perfil publica o post.
+Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue `Arquétipos da marca`, e diga quais usou.
+Sem segurança, pergunte antes de escrever, com as opções numa escolha única.
+
 A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e as hashtags do formato do carrossel.
-Perfil institucional ou coletivo escreve em terceira pessoa.
+Perfil institucional ou coletivo escreve em terceira pessoa e fala como marca, não como perfil pessoal.
 Perfil pessoal segue o tom da pessoa.
+
+Nenhum slide, legenda, CTA ou bastidor diz que a marca está testando, validando ou medindo a reação do público, mesmo quando uma fonte interna diz.
+Peça e coleção aparecem como prontas, sem afirmar o que a fonte não confirma, como uma data de venda.
 
 ### Passo 8
 
@@ -119,7 +167,13 @@ Marcação e collab novas entram só com o sim da pessoa.
 
 ### Passo 9
 
-Registre o post na lista de posts, com as propriedades do mapeamento: assunto, legenda, texto e orientação visual de cada slide, formato, perfil autor, créditos, collabs, hashtags e local quando houver, e o status.
+Registre o post na lista de posts, com as propriedades do mapeamento: assunto, legenda, formato, ao menos um eixo narrativo, perfil autor, créditos, collabs, hashtags e local quando houver, e o status.
+
+O corpo da página guarda só texto: o roteiro, o texto e a orientação visual de cada slide, as decisões criativas e o contexto. Ele não repete a legenda.
+
+As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo.
+Mídia que já está no corpo vai para essa propriedade e sai do corpo depois de conferida lá.
+Se a lista não tem a propriedade de mídias, não grave as mídias: diga que ela falta e espere a pessoa.
 
 ### Passo 10
 
@@ -155,6 +209,20 @@ Se você puser texto ou elemento gráfico na área inferior livre do slide, a in
 1. Tire os elementos importantes da área inferior livre do formato.
 2. Confira a legibilidade na tela do celular.
 
+### Conteúdo anterior apagado
+
+Se você reescrever um post que já existe sem perguntar, o que a pessoa tinha escrito se perde, como os dados de uma feira.
+
+1. Leia a página inteira e pergunte se é para mesclar ou substituir.
+2. Sem resposta, mescle: mantenha o que existe e só acrescente.
+
+### Mídia no corpo da página
+
+Se você puser as artes no corpo, a ordem de publicação se perde e a página fica com duas versões do post.
+
+1. Anexe as mídias na propriedade de mídias, na ordem de publicação.
+2. Deixe no corpo só o texto.
+
 ### Autoria sem crédito
 
 Se você usar fotos ou vídeos de alguém sem marcar essa pessoa, quem criou fica sem crédito.
@@ -180,6 +248,8 @@ Saída:
 - Slide 7: a conclusão ou a implicação prática.
 - Slide 8: o CTA direto.
 - A proporção e a resolução saíram do registro do formato do carrossel.
+- O acervo só tinha fotos, então a resposta pediu um vídeo para o primeiro e o último slide e sugeriu animar a arte.
+- A janela de 7 dias tinha 1 carrossel, abaixo da meta mínima, e o post serve ao objetivo de posicionamento da marca.
 - O fotógrafo está marcado na legenda e proposto como collab.
 
 ### Revisar uma imagem única com a resolução abaixo do formato
@@ -195,6 +265,8 @@ Saída:
 - O post tem um slide só: siga como imagem única.
 - O carrossel passa do máximo do formato: reduza ou confirme que ele não será patrocinado.
 - O perfil é institucional e o pedido está em primeira pessoa: confirme o perfil e escreva em terceira pessoa.
+- O pedido é só "crie um carrossel": pergunte o tema e o que mais faltar, de uma vez, antes de escrever.
+- A fonte interna diz que a coleção está em validação: o post não conta isso.
 - O carrossel não tem CTA: pergunte se o objetivo é só informar ou se ele leva CTA.
 - As fotos do acervo que vão compor o slide não têm a proporção do formato, como uma foto vertical 2:3, uma horizontal ou uma quadrada: siga `Ajuste de foto fora da proporção` e `Cor do fundo do ajuste`. Vazios, sugira o ajuste que preserva a foto sem corte e sem reduzir a resolução, como faixas laterais ou um fundo, com uma cor da identidade visual do perfil, e espere a pessoa escolher.
 - Duas autorias produziram o material: as duas recebem crédito na legenda, e a collab fica para a pessoa decidir.

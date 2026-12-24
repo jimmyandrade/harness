@@ -1,19 +1,24 @@
 import assert from "node:assert/strict"
-import { execFileSync, spawn } from "node:child_process"
+import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import test from "node:test"
+import test, { describe, it } from "node:test"
 
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm"
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url))
 
 type Frame = { id?: unknown; result?: { tools?: { name: string }[] } }
 
-// Installs the committed HEAD from git, as a project does, so the prepare script builds dist/.
-// Uncommitted changes are not part of that install.
-test("the command in examples/mcp.json lists the tools from an installed copy", { timeout: 300_000 }, async () => {
+let installed: string | undefined
+
+/**
+ * Installs the committed HEAD from git, once, as a project does, so the prepare script builds dist/.
+ * Uncommitted changes are not part of that install.
+ */
+function installedProject(): string {
+  if (installed) return installed
   const project = mkdtempSync(join(tmpdir(), "harness-install-"))
   writeFileSync(join(project, ".npmrc"), "save-exact=true\nallow-git=root\n")
   writeFileSync(join(project, "package.json"), `${JSON.stringify({ name: "scratch", private: true })}\n`)
@@ -23,6 +28,12 @@ test("the command in examples/mcp.json lists the tools from an installed copy", 
     stdio: ["ignore", "ignore", "inherit"],
   })
 
+  installed = project
+  return project
+}
+
+test("the command in examples/mcp.json lists the tools from an installed copy", { timeout: 300_000 }, async () => {
+  const project = installedProject()
   const config = JSON.parse(readFileSync(join(project, "node_modules/harness/vocabulary/examples/mcp.json"), "utf8")) as {
     mcpServers: Record<string, { command: string; args: string[] }>
   }
@@ -68,4 +79,42 @@ test("the command in examples/mcp.json lists the tools from an installed copy", 
   } finally {
     child.kill()
   }
+})
+
+describe("package exports", () => {
+  describe("when the package is installed under node_modules", { timeout: 300_000 }, () => {
+    for (const [specifier, name] of [
+      ["harness/vocabulary/mcp-http", "createVocabularyHttpHandler"],
+      ["harness/vocabulary/mcp", "createVocabularyServer"],
+      ["harness/vocabulary/types", "createVocabularyHttpHandler"],
+    ] as const) {
+      it(`imports ${specifier}`, () => {
+        const project = installedProject()
+
+        const exported = execFileSync(process.execPath, ["--input-type=module", "--eval", `console.log(Object.keys(await import("${specifier}")).join())`], { cwd: project, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+
+        assert.ok(exported.trim().split(",").includes(name), exported)
+      })
+    }
+
+    it("gives a TypeScript project the types of each export", () => {
+      const project = installedProject()
+      writeFileSync(join(project, "consumer.mts"), `import { createVocabularyServer } from "harness/vocabulary/mcp"
+import { createVocabularyHttpHandler } from "harness/vocabulary/mcp-http"
+import type { TermState } from "harness/vocabulary/types"
+
+// @ts-expect-error a directory is a string
+createVocabularyHttpHandler(1)
+// @ts-expect-error a directory is a string
+createVocabularyServer(1)
+// @ts-expect-error not a state
+const state: TermState = "unknown"
+`)
+      const options = ["--noEmit", "--strict", "--skipLibCheck", "--module", "nodenext", "--target", "es2022", "--typeRoots", join(ROOT, "node_modules/@types"), "--types", "node"]
+
+      const check = spawnSync(process.execPath, [join(ROOT, "node_modules/typescript/bin/tsc"), ...options, "consumer.mts"], { cwd: project, encoding: "utf8" })
+
+      assert.equal(check.status, 0, check.stdout)
+    })
+  })
 })

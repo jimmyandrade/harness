@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { setTimeout as delay } from "node:timers/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import test from "node:test"
@@ -199,3 +200,123 @@ test("a failed install says what to do, frees the lock, and leaves no marker", (
   assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
   assert.equal(existsSync(join(dir, "node_modules/.vocabulary-installed")), false)
 })
+
+/**
+ * Makes the stand-in npm take the given seconds and leave `npm-started` when it begins, so a test can act in the middle of an install.
+ * With `fastWait`, the `sleep` of the launcher returns almost at once, so hundreds of waits fit in a few seconds.
+ */
+function slowInstall(dir: string, seconds: number, fastWait = false) {
+  const npm = ["#!/bin/sh", `: > "${join(dir, "npm-started")}"`, `/bin/sleep ${seconds}`, `echo "pid=$$ $*" >> "${join(dir, "npm-calls.log")}"`, ""].join("\n")
+  writeFileSync(join(dir, "bin/npm"), npm)
+  if (!fastWait) return
+  writeFileSync(join(dir, "bin/sleep"), "#!/bin/sh\nexec /bin/sleep 0.01\n")
+  chmodSync(join(dir, "bin/sleep"), 0o755)
+}
+
+function startLauncher(dir: string) {
+  const child = spawn("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { env: launcherEnv(dir) })
+  const output = { stdout: "", stderr: "" }
+  child.stdout.on("data", (chunk: Buffer) => (output.stdout += chunk.toString("utf8")))
+  child.stderr.on("data", (chunk: Buffer) => (output.stderr += chunk.toString("utf8")))
+  const exited = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) => child.on("exit", (code, signal) => resolve({ code, signal })))
+  return { child, output, exited }
+}
+
+async function untilExists(path: string) {
+  for (let tries = 0; tries < 500; tries++) {
+    if (existsSync(path)) return
+    await delay(20)
+  }
+  assert.fail(`${path} did not appear in 10 seconds`)
+}
+
+/** Kills a launcher in the middle of its install, as a host does when it gives up, and returns once its orphaned npm is over. */
+async function abandonInstall(dir: string) {
+  slowInstall(dir, 1)
+  const abandoned = startLauncher(dir)
+  await untilExists(join(dir, "npm-started"))
+  abandoned.child.kill("SIGKILL")
+  await abandoned.exited
+  await untilExists(join(dir, "npm-calls.log"))
+  assert.ok(existsSync(join(dir, ".vocabulary-install.lock")), "the killed launcher leaves its lock behind")
+  writeFileSync(join(dir, "npm-calls.log"), "")
+}
+
+function installsSince(dir: string) {
+  return npmCalls(dir).filter((line) => line !== "")
+}
+
+test("the launcher takes over at once the lock of a launcher that died", { timeout: 60_000 }, async () => {
+  const dir = launcherCopy("24.22.1", false)
+  await abandonInstall(dir)
+  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
+  assert.equal(result.stdout.trim(), "started")
+  assert.equal(installsSince(dir).length, 1)
+  assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
+})
+
+test("launchers that find the same abandoned lock install once", { timeout: 60_000 }, async () => {
+  const dir = launcherCopy("24.22.1", false)
+  await abandonInstall(dir)
+  const launchers = Array.from({ length: 8 }, () => startLauncher(dir))
+  const deadline = setTimeout(() => launchers.forEach(({ child }) => child.kill("SIGKILL")), 15_000)
+  const exits = await Promise.all(launchers.map(({ exited }) => exited))
+  clearTimeout(deadline)
+  assert.deepEqual(exits.map(({ code }) => code), Array(8).fill(0))
+  assert.equal(installsSince(dir).length, 1)
+})
+
+/** The number of a dead process goes to a new one, such as after a restart of the computer. This test process stands in for it. */
+test("the launcher takes over a lock whose process number now belongs to another program", { timeout: 60_000 }, async () => {
+  const dir = launcherCopy("24.22.1", false)
+  mkdirSync(join(dir, ".vocabulary-install.lock"))
+  writeFileSync(join(dir, `.vocabulary-install.lock/pid-${process.pid}`), "")
+  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
+})
+
+/** Process numbers repeat often in a container. The `exec` keeps the number that the lock was given. */
+test("the launcher takes over a lock whose process number is now its own", { timeout: 60_000 }, () => {
+  const dir = launcherCopy("24.22.1", false)
+  const lock = join(dir, ".vocabulary-install.lock")
+  const script = 'mkdir "$1"; : > "$1/pid-$$"; exec sh "$2"'
+  const result = spawnSync("sh", ["-c", script, "sh", lock, join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
+})
+
+/** A launcher killed right after it creates the lock leaves an empty folder. */
+test("the launcher takes over a lock without an owner after a few waits", { timeout: 60_000 }, () => {
+  const dir = launcherCopy("24.22.1", false)
+  mkdirSync(join(dir, ".vocabulary-install.lock"))
+  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
+  assert.equal(result.status, 0, `the launcher did not start in 12 seconds: ${result.stderr}`)
+})
+
+test("the launcher waits for a live install past 300 waits and says so on stderr", { timeout: 60_000 }, async () => {
+  const dir = launcherCopy("24.22.1", false)
+  slowInstall(dir, 12, true)
+  const first = startLauncher(dir)
+  await untilExists(join(dir, "npm-started"))
+  const second = startLauncher(dir)
+  const exits = await Promise.all([first.exited, second.exited])
+  assert.deepEqual(exits.map(({ code }) => code), [0, 0])
+  assert.equal(installsSince(dir).length, 1)
+  assert.match(second.output.stderr, /waiting for another start of this server/)
+  assert.equal(second.output.stdout.trim(), "started", "stdout belongs to the MCP protocol")
+})
+
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  test(`the launcher stops its install on ${signal}, frees the lock, and does not start the server`, { timeout: 60_000 }, async () => {
+    const dir = launcherCopy("24.22.1", false)
+    slowInstall(dir, 3)
+    const launcher = startLauncher(dir)
+    await untilExists(join(dir, "npm-started"))
+    launcher.child.kill(signal)
+    assert.notEqual((await launcher.exited).code, 0)
+    assert.equal(launcher.output.stdout, "")
+    assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
+    assert.equal(existsSync(join(dir, "node_modules/.vocabulary-installed")), false)
+    assert.deepEqual(installsSince(dir), [], "npm was stopped before it finished")
+  })
+}

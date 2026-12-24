@@ -4,11 +4,12 @@ description: Use essa habilidade sempre que for comentar, em nome da marca, num 
 compatibility: Precisa de internet e de um meio que abra o Instagram com o perfil da marca, como o conector do Instagram Business, uma linha de comando, a API, o navegador do app ou a extensão do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - contornar-falha-de-ferramenta
     - definir-negociacao
     - escrever-legenda-do-post
+    - escrever-link
     - redigir-com-tom-de-voz
     - usar-gerenciador-de-senhas
 ---
@@ -45,6 +46,8 @@ Comentário não é resposta: não responda a outras pessoas nem curta nada sem 
 ### Passo 4
 
 Registre o comentário publicado, por `definir-negociacao`, como comentário datado na página do assunto, como o evento ou a empresa, com o texto e o link do post.
+
+O link é o título do post com o endereço, por `escrever-link`, e não a URL crua.
 
 ## Problemas comuns
 

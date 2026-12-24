@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Skills and checks shared by every project.",
-  "version": "1.167.0",
+  "version": "1.173.0",
   "author": {
     "name": "Jimmy Andrade",
     "url": "https://github.com/jimmyandrade"
@@ -13,6 +13,9 @@
     "./plugins/finance/skills/",
     "./plugins/retail/skills/",
     "./plugins/travel/skills/",
-    "./plugins/content/skills/"
+    "./plugins/content/skills/",
+    "./plugins/opportunities/skills/",
+    "./plugins/fashion/skills/cadastrar-foto-de-moda/",
+    "./plugins/fashion/skills/tratar-foto-de-moda/"
   ]
 }

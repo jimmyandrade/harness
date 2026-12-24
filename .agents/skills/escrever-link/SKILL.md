@@ -1,9 +1,9 @@
 ---
 name: escrever-link
-description: Escreve o link de um texto lido numa plataforma, como Jira, Confluence, GitHub, Slack, WhatsApp ou a conversa com a IA, com o endereço lido da fonte, o texto certo e a sintaxe que funciona nela. Usada sempre que um texto vai citar PR, issue, commit, card, página ou arquivo. Não serve para decidir o que o texto diz nem para enviá-lo.
+description: Escreve o link de um texto lido numa plataforma, como Jira, Confluence, Notion, GitHub, Slack, WhatsApp ou a conversa com a IA, com o endereço lido da fonte, o texto certo e a sintaxe que funciona nela. Usada sempre que um texto vai citar PR, issue, commit, card, página ou arquivo. Não serve para decidir o que o texto diz nem para enviá-lo.
 metadata:
   author: jimmyandrade
-  version: "0.5.4"
+  version: "0.5.5"
   related:
     - ler-conversa-no-whatsapp
     - criar-pull-request
@@ -65,10 +65,11 @@ flowchart LR
   A -->|Recap do wrap_up| R[Endereço completo em texto, sem colchetes]
   A -->|Outra plataforma sem regra aqui| P[Pergunte como o texto é exibido]
   A -->|Link do Atlassian sozinho no Jira ou no Confluence| S["Smart link em HTML, sem texto"]
-  A -->|Conversa, GitHub, Slack, ou o link no meio de uma frase| M["[texto](url) em markdown"]
+  A -->|Conversa, GitHub, Slack, Notion, ou o link no meio de uma frase| M["[texto](url) em markdown"]
 ```
 
 - Conversa com a IA, descrição e comentário no GitHub, mensagem no Slack pelo MCP conectado e um link no meio de uma frase no Jira ou no Confluence aceitam `[texto](url)`. O Slack e o Jira mostram uma URL crua como texto comprido, que quebra em duas linhas.
+- O texto do Notion, no corpo, numa propriedade de texto ou num comentário, aceita `[texto](url)`. Num comentário, a URL crua gravada pela ferramenta fica como texto, sem virar link. A propriedade do tipo URL recebe só o endereço.
 - Um link do Atlassian que fica sozinho numa linha, numa lista de referências, ou no fim de uma frase que termina em dois-pontos, vira smart link: `<a href="url" data-card-appearance="inline"></a>`, com o texto vazio. O Atlassian mostra o ícone e o título atual da página, e o título nunca fica desatualizado. No Jira, o comentário vai com `contentFormat` em `html`. No Confluence, o corpo da página é HTML. `block` serve para um link que a página destaca.
 - O WhatsApp não usa Markdown e não tem link entre colchetes. O texto que descreve o alvo vai numa linha e a URL inteira, sozinha, na linha seguinte, para o WhatsApp tornar clicável e mostrar a prévia.
 - O recap de um fim de turno não renderiza markdown nem torna o endereço clicável. Ele leva o endereço completo em texto, como `https://github.com/<dono>/<repo>/pull/123`, nunca só `dono/repo#123`. O texto escrito antes desse recap abre com uma linha só de links em markdown, que é a que a pessoa consegue clicar.
@@ -100,6 +101,14 @@ Se você escrever o endereço no meio da frase, ou entre crases, a plataforma o 
 1. Troque por `[texto](url)`, com o texto do Passo 2.
 2. No WhatsApp, ponha o texto numa linha e a URL inteira na linha de baixo.
 3. Releia o item publicado e confira.
+
+### URL crua no comentário do Notion
+
+Se você gravar "Post: https://…" num comentário do Notion, o endereço fica como texto e a pessoa tem de copiá-lo para abrir.
+
+1. Escreva `[título do post](url)`, com o texto do Passo 2.
+2. Comentário já gravado: edite-o, sem criar outro.
+3. Releia o comentário e confira que o link volta como `[texto](url)`.
 
 ### Site no lugar do link
 
@@ -208,6 +217,7 @@ Escrevi "PR 123: corrige o filtro" numa linha e a URL inteira na linha de baixo.
 - A leitura do comentário pela API mostra o smart link com a URL como texto e a marca `title="smart-link"`. O cartão com o título aparece na tela do Jira. Confirme pela marca e diga que o título só aparece na tela.
 - O smart link descarta o texto do link. Num link que precisa ler como parte da frase, use `[texto](url)`.
 - O Jira e o Slack não tornam o endereço cru um link com texto. A pessoa vê a URL inteira, comprida, quebrada em duas linhas.
+- O Notion torna clicável a URL que a pessoa cola na tela. A que a ferramenta grava num comentário fica como texto.
 - O WhatsApp mostra colchetes e parênteses como estão.
 - O recap de um fim de turno no app não renderiza markdown. O endereço dele só funciona completo.
 - O Slack só pré-visualiza os 5 primeiros links de uma mensagem.
