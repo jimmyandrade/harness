@@ -3,12 +3,13 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - escrever-copywriting
+    - extrair-historia
     - diagnosticar-visibilidade-em-ia
     - publicar-produto-fisico
     - publicar-produto-fisico-na-shopify
@@ -48,7 +49,7 @@ A descrição sugerida pela IA no registro também é texto do produto. Sempre q
 
 Leia os `Arquétipos da marca` e escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
 
-Leia as `Fontes de storytelling` antes de escrever e aplique o método delas, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção. O copywriting segue `escrever-copywriting`: o texto responde à dúvida que segura a compra, como o jeito de usar, com o que combina e o que vem junto.
+Leia as `Fontes de storytelling` antes de escrever e aplique o método delas, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção. A história de uma pessoa que o texto conta, como a de quem criou a peça, segue `extrair-historia`. O copywriting segue `escrever-copywriting`: o texto responde à dúvida que segura a compra, como o jeito de usar, com o que combina e o que vem junto.
 
 ### Passo 3
 

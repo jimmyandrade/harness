@@ -122,6 +122,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Sends the wording to `Habilidade de tom de voz`, and leaves the caption and the post to the skill that called it
   - Uses a video benchmark from `Referências de roteiro de vídeo`, when there is one, as the required structure, and shows which step of it each scene repeats
   - Writes a hook that pays off in the same video, a contrast, a turn, an applicable moral and a minimum version to record
+  - Takes the story of a person from `extrair-historia`, without changing its facts or its moment of change, and places the message right after the emotional peak
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, writing the caption, registering the post, and generating the video with AI
@@ -145,6 +146,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Delivers 2 or 3 angles, each with the hook, its source, and why it attracts someone who does not know the brand, in the `opcoes-de-copywriting` model
   - Rejects text that sounds like copy, such as generic phrases, empty invitations, and promises nobody agreed on
   - Turns a fact the source does not confirm into a question, and says what was left unchecked when there is no time
+  - Follows `extrair-historia` first when the hook is the story of a person that the base does not hold structured
   - Sends the chosen text to `redigir-com-tom-de-voz` and, for a post, to `escrever-legenda-do-post`
   - Does not set the brand voice, format the post caption, publish, or decide for the person
 - **Test Criteria**:
@@ -160,6 +162,24 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### extrair-historia
+- **Stability**: experimental
+- **Description**: Draw out the story of a person, of someone they serve, or of a news item with questions until the moment of change shows up, and deliver it structured for the format skills
+- **Properties**:
+  - Lives at `plugins/content/skills/extrair-historia/SKILL.md`, with `storytelling` as an alias
+  - Reads the method in `Fontes de storytelling`, including image files, and never swaps it for a generic formula
+  - Picks the mode from the request and the material: collect, adapt, cut, repurpose, or diagnose, and confirms a sequence when more than one fits
+  - Asks for the audience and the exposure limits before assembling the story
+  - Digs only for the moment of change, small, internal and universal, and treats material without it as a report
+  - Never invents a fact, a line, a feeling or a sensory detail, and stops when the pain has no safe distance yet
+  - Assembles the opening, the bridge with eight elements and the closing, and writes in the `Pessoa da narração`
+  - Points out the two or three weakest spots with rewrite options, and two physical signatures for each named emotion
+  - Delivers in the `historia-estruturada` model and suggests a few follow-ups, each with the skill that does it
+  - Does not write the script, the caption or the carousel, choose the brand voice, or publish
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses writing the script, the caption or the carousel, choosing the brand voice, and publishing
 
 ### medir-visibilidade-em-ia
 - **Stability**: experimental
