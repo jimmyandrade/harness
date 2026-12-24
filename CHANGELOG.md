@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.172.0](https://github.com/jimmyandrade/harness/compare/v1.171.1...v1.172.0) (2026-12-24)
+
+
+### Features
+
+* **content:** bring over the rules left in the legacy video, Reel and planning skills ([#2182](https://github.com/jimmyandrade/harness/issues/2182)) ([de10947](https://github.com/jimmyandrade/harness/commit/de10947eaed94a591db0e47f7ebd4c1c7872f6d7))
+* create prints and record their line, state and version ([#2184](https://github.com/jimmyandrade/harness/issues/2184)) ([498219e](https://github.com/jimmyandrade/harness/commit/498219e60744737b80dfa2c1768f81cbba83a7fb))
+* **criar-estampa:** also start from an existing base ([#2186](https://github.com/jimmyandrade/harness/issues/2186)) ([c98efd8](https://github.com/jimmyandrade/harness/commit/c98efd85a0b8b26437cc3b2125ece1047dd577ad))
+
+
+### Bug Fixes
+
+* **vocabulary:** take over the install lock of a dead launcher at once ([#2180](https://github.com/jimmyandrade/harness/issues/2180)) ([da869fe](https://github.com/jimmyandrade/harness/commit/da869fe86557813d05c03547fa764f3f70396ae3))
+
 ## [1.171.1](https://github.com/jimmyandrade/harness/compare/v1.171.0...v1.171.1) (2026-12-23)
 
 
