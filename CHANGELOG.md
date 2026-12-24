@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.173.0](https://github.com/jimmyandrade/harness/compare/v1.172.0...v1.173.0) (2026-12-24)
+
+
+### Features
+
+* **extrair-historia:** draw out a person's story around the moment of change ([#2190](https://github.com/jimmyandrade/harness/issues/2190)) ([1720c6a](https://github.com/jimmyandrade/harness/commit/1720c6a6270782d40a6e1c47e4ad2567706d46a4))
+* **migrar-habilidade-legada:** add the skill that migrates a legacy skill page ([#2189](https://github.com/jimmyandrade/harness/issues/2189)) ([56f4b8d](https://github.com/jimmyandrade/harness/commit/56f4b8d49edcb78e44aff346bc415b8ebe3847f0))
+* **retail:** treat the size chart as a project image ([#2193](https://github.com/jimmyandrade/harness/issues/2193)) ([8bf42cb](https://github.com/jimmyandrade/harness/commit/8bf42cb38254b153867091d78b50226906a1724c))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** ask about a plan as a plan, not as a settled fact ([#2166](https://github.com/jimmyandrade/harness/issues/2166)) ([f2588e9](https://github.com/jimmyandrade/harness/commit/f2588e90d8538ad07dc70f67caf197b3c906d991))
+* **vocabulary:** point the package exports at the compiled JavaScript ([#2188](https://github.com/jimmyandrade/harness/issues/2188)) ([f1ec5be](https://github.com/jimmyandrade/harness/commit/f1ec5bec9746571ea848459c2cd9ba496aff87b7))
+
 ## [1.172.0](https://github.com/jimmyandrade/harness/compare/v1.171.1...v1.172.0) (2026-12-24)
 
 
