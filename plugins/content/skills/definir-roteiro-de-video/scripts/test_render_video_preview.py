@@ -62,6 +62,43 @@ class FilterTest(unittest.TestCase):
         self.assertIn("[over1][2:v]overlay=0:0", graph)
 
 
+class ZoneTest(unittest.TestCase):
+    """The Reel zones: warnings for text and images that fall under the app interface."""
+
+    opaque = {"transparent": False, "crop": None, "size": (600, 400)}
+
+    def image(self, **values):
+        return {"path": Path("p.png"), "x": 540, "y": 1325, "height": 300, "rotation": 0, **values}
+
+    def warnings(self, text="Hi", text_y=1075, images=(), style=()):
+        shot = {"text": text, "textY": text_y, "images": list(images)}
+        return preview.zone_warnings(
+            shot, [self.opaque] * len(images), {**preview.STYLE, **dict(style)}, "cut 1"
+        )
+
+    def test_text_defaults_to_the_middle_of_the_reel(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "a.mp4").touch()
+            style, cuts, _ = preview.load_spec(
+                {"source": "a.mp4", "cuts": [{"duration": 1}]}, Path(folder)
+            )
+        self.assertEqual((cuts[0]["textY"], style["maxWidth"]), (1075, 760))
+
+    def test_inside_the_zones_there_is_no_warning(self):
+        self.assertEqual(self.warnings(images=[self.image()]), [])
+        self.assertEqual(self.warnings(images=[self.image(y=325, height=150)]), [])
+
+    def test_text_outside_the_middle_band_or_too_wide(self):
+        self.assertIn('"textY" 1700', self.warnings(text_y=1700)[0])
+        self.assertIn('"maxWidth" 940', self.warnings(style={"maxWidth": 940})[0])
+        self.assertEqual(self.warnings(text="", text_y=1700), [])
+
+    def test_image_in_a_margin_or_outside_both_boxes(self):
+        for values in ({"x": 300}, {"y": 800}, {"y": 1450}, {"rotation": 45}):
+            with self.subTest(values):
+                self.assertIn("cut 1, image 1", self.warnings(images=[self.image(**values)])[0])
+
+
 @unittest.skipUnless(
     FFMPEG and sys.platform == "darwin" and shutil.which("swiftc"), "needs macOS, ffmpeg and swiftc"
 )
@@ -89,7 +126,7 @@ class RenderTest(unittest.TestCase):
     def test_finds_the_visible_area(self):
         self.assertEqual(
             preview.inspect_image(self.base / "cut-out.png"),
-            {"transparent": True, "crop": "100:200:50:50"},
+            {"transparent": True, "crop": "100:200:50:50", "size": (100, 200)},
         )
         self.assertFalse(preview.inspect_image(self.base / "opaque.png")["transparent"])
 
@@ -108,8 +145,13 @@ class RenderTest(unittest.TestCase):
         }
         (self.base / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
         result = preview.assemble(
-            self.base / "spec.json", self.base / "out.mp4", self.base / "cover.jpg"
+            self.base / "spec.json", self.base / "out.mp4", self.base / "cover.jpg",
+            self.base / "check",
         )
+        self.assertEqual(
+            [Path(p).name for p in result["checks"]], ["cut001.jpg", "cut002.jpg", "cover.jpg"]
+        )
+        self.assertTrue(all(Path(p).stat().st_size for p in result["checks"]))
         probe = json.loads(subprocess.run(
             ["ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_format",
              result["video"]],

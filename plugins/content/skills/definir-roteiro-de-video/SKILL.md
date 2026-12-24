@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -96,6 +96,13 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
 As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
 
+Em todo Reel 1080×1920, a direção de gravação, a edição e a prévia seguem as mesmas zonas, medidas em pixels a partir do topo e da esquerda. Elas foram medidas a olho num Reel publicado, então são aproximadas.
+
+- Margens sem texto nem imagem: o topo até 210, as laterais de 160 cada e a base a partir de 1590, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
+- Legenda e texto principal: no meio, com o centro entre y 1000 e 1150, nunca embaixo, com até 760 de largura.
+- Imagens e figurinhas: dentro das margens, na caixa superior, de y 230 a 420, ou na inferior, de y 1150 a 1500.
+- Enquadramento: os olhos na altura do primeiro terço, cerca de y 650, e o texto não cobre o rosto.
+
 ### Passo 4
 
 Para cada empecilho provável de gravar, o roteiro já traz a saída executável: falta de tempo, de equipamento ou de locação, áudio sem licença, rosto ou imagem de terceiros, e quem não quer aparecer. Áudio sem licença vira recriação com voz original. Não deixe desculpa sem resposta.
@@ -127,7 +134,7 @@ A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps
 
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 
-Antes de mostrar, olhe um quadro de cada corte e a capa: o texto não cobre o rosto nem a peça, nada sai da borda e cada aviso do script vai na resposta.
+Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
 
 ### Passo 8
 
@@ -179,6 +186,13 @@ Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a 
 1. Escreva só a lista de cortes e rode o script.
 2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
 
+### Texto embaixo do Reel
+
+Se você puser a legenda ou uma figurinha na base ou na coluna da direita, os botões e a descrição do aplicativo cobrem o conteúdo.
+
+1. Deixe o texto com o centro entre y 1000 e 1150 e as imagens nas caixas do Passo 3.
+2. Confira os quadros com as zonas sobrepostas. Texto longo que invade a imagem pede frase menor.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -205,6 +219,7 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 ## Pegadinhas
 
 - O texto entre colchetes parece parte da fala. Ele nunca é falado, exibido nem publicado.
+- A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - Um roteiro que viralizou parece pedir o mesmo tema. O que se reaproveita é a estrutura e os gatilhos.
 - Uma história plausível parece bastar. Sem fonte verificável, ela não entra.
 - Áudio em alta parece dar alcance. Fora do nicho, traz audiência sem fit.
@@ -212,6 +227,6 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Scripts disponíveis
 
-- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg` monta a prévia e, com `--cover`, a capa. O formato da lista de cortes está no `--help`.
+- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
 
 1. No Passo 7, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.
