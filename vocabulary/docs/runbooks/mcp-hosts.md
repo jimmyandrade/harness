@@ -20,7 +20,7 @@ Cursor reads `.cursor/mcp.json`. Claude Code reads `.mcp.json` at the project ro
 The plugin declares a server named `vocabulary`. Claude Code shows it as `plugin:core:vocabulary` and starts it when the plugin is enabled, in every project. It runs `vocabulary/api/mcp/launch.sh`, which:
 
 1. Stops with a message on stderr when `node` is missing, when its version is older than 24.22.1, or when it does not strip TypeScript types by default. The message names the version found and the version required, and every message of the launcher ends with what to do, after `What to do:`. The plugin ships `api/` as TypeScript, with no `dist/`, and Node.js strips types outside `node_modules`, where the plugin does not live. The launcher cannot choose a Node.js: it runs the first `node` on the `PATH` of the app that started it, as `docs/adr/0020-require-node-24-22-1-for-the-vocabulary-server.md` decides.
-2. Runs `npm ci --omit=dev --ignore-scripts` inside the plugin folder when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it. `prepare` is skipped because it compiles with the development dependencies.
+2. Runs `npm ci --omit=dev --ignore-scripts` inside the plugin folder when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it and say so on stderr. The lock holds the process number of its launcher: a lock whose launcher died is taken over at once, and one whose launcher is alive is respected for as long as the install takes. A launcher that gets INT or TERM during the install stops npm, frees the lock, and exits without starting the server. `prepare` is skipped because it compiles with the development dependencies.
 3. Runs `node vocabulary/api/mcp/index.ts`.
 
 The glossary is `.agents/glossary/` of the project that is open: the plugin passes `HARNESS_ROOT=${CLAUDE_PROJECT_DIR}`. To read another directory, such as a glossary you keep for every project, set `HARNESS_GLOSSARY_DIR` in the environment Claude Code starts with, for example in the `env` of `~/.claude/settings.json`. The plugin reads it with an empty default, so it needs no edit.
@@ -28,6 +28,10 @@ The glossary is `.agents/glossary/` of the project that is open: the plugin pass
 ```json
 { "env": { "HARNESS_GLOSSARY_DIR": "/path/to/glossary" } }
 ```
+
+A project of a business that keeps its glossary in another repository, the business harness, sets the same key in its own `.claude/settings.local.json`, with the absolute path of that `.agents/glossary/`. Use the project file, not the user one, on a machine that works for more than one business: the user file would give every project the glossary of one of them. The path belongs to one machine, so keep that file out of git. Writes go to that folder, so commit them in the harness repository. Restart the session after the change. Check: `lookup_term` returns a term of that glossary.
+
+The server does not look for the business harness by itself. When the folder it reads is missing, its error names the folder and this variable.
 
 When the server cannot start, the `core` skills still load. The cause can be a Node.js older than 24.22.1 on the `PATH`, no npm, no network on the first start, or a `node_modules` that an older launcher left half-installed, as `TROUBLESHOOTING.md` describes. Claude Code lists `plugin:core:vocabulary` as failed in `/mcp`, and the launcher says why on stderr. Use the steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on, which do not depend on the plugin.
 
@@ -124,6 +128,10 @@ const handler = createVocabularyHttpHandler(fileURLToPath(new URL("../.agents/gl
 export const POST = handler
 export const OPTIONS = handler
 ```
+
+The function imports the package, so the project depends on it: `npm install --save-dev github:jimmyandrade/harness`, as [Install the package and write the project list](#install-the-package-and-write-the-project-list) does. `harness/vocabulary/mcp-http`, like `harness/vocabulary/mcp` and `harness/vocabulary/types`, resolves to the JavaScript and the type declarations that `prepare` writes in `dist/`, so do not install with `--ignore-scripts`.
+
+Check: `node -e 'import("harness/vocabulary/mcp-http").then(() => console.log("ok"))'` prints `ok`.
 
 Two environment variables of the deployment set what it allows:
 

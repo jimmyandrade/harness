@@ -931,6 +931,9 @@ How these skills relate is in `README.md`, in this folder.
   - Warns that correcting a print linked to more than one fabric changes all of them
   - Calls the database lookup skill when the print database or the photo field is empty in the project instructions, and never asks for the name first
   - Checks whether a motif is the print of a fabric or an appliqué of a variant, since an appliqué of one variant can look like the print of another fabric
+  - Also compares the image, the file, and the variations when looking for a duplicate, and names a nameless print with a provisional name
+  - Records the brand line, the doubt with its reason, the block for a line, the finish, and whether the print is ready for simulation
+  - Creates a new version record for a change that alters the look a lot, and keeps the previous one
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The print is linked to the fabric and not to the product or the variant
@@ -1822,6 +1825,15 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses avoiding a duplicate, registering the disambiguation relation, creating the record, locking spelling, and deleting without an order
+
+### migrar-habilidade-legada
+
+Moves what a legacy skill page teaches into the harness skills.
+
+- Lives at `.agents/skills/migrar-habilidade-legada/SKILL.md`
+- Reads the whole page, with its properties, comments, and history, without assuming a structure
+- Shows the tabela-de-migracao output model with the destination of each rule, and changes nothing before the choice
+- Strikes only what was migrated, records the migration status, and never deletes the page
 
 ### organizar-emails
 - **Stability**: experimental

@@ -4,8 +4,10 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.3"
+  version: "0.6.0"
   related:
+    - escrever-legenda-do-post
+    - extrair-historia
     - evoluir-habilidade
   models:
     - roteiro-de-video
@@ -21,6 +23,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e sai marcada como inferida.
 "Arquétipos da marca": []
+# `Referências de roteiro de vídeo` lista as fontes de formato e de técnica da marca, como o banco de benchmarking, os exemplos de formato editorial e os recursos de aprendizado sobre roteiro. Vazio quer dizer que o formato vem do pedido.
+"Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
 "Modo de aprendizado": "perguntar"
@@ -33,9 +37,13 @@ A saída padrão é um roteiro pronto para gravar no nicho da marca, rápido de 
 
 Antes de escrever, leia as `Referências da estratégia de conteúdo` e tenha o tema, quem narra, o perfil autor, o público e o objetivo. O roteiro serve à estratégia que elas descrevem. O que as fontes não deixam inferir com segurança, pergunte uma vez. Não invente.
 
+Quando o vídeo conta a história de uma pessoa, a história chega pronta de `extrair-historia`, com o público, o momento de mudança e a mensagem. Sem ela, siga `extrair-historia` antes de escrever a primeira cena. O roteiro não muda os fatos nem o momento de mudança que ela entregou.
+
 ```mermaid
 flowchart LR
-  E{A entrada é?} -->|tema, peça ou evento| P3[Passo 3]
+  E{A entrada é?} -->|tema, peça ou evento| B{Há benchmark de vídeo?}
+  B -->|sim| P2
+  B -->|não| P3[Passo 3]
   E -->|roteiro de referência| P2[Passo 2]
   E -->|roteiro para revisar| P6[Passo 6]
   P2 --> P3
@@ -47,8 +55,14 @@ flowchart LR
 
 Um roteiro de referência, com ou sem a análise, é referência direta.
 
+Sem referência no pedido, procure nas `Referências de roteiro de vídeo` um benchmark do formato de vídeo pedido, com roteiro, transcrição ou análise. Achado um, ele é a estrutura obrigatória: defina o formato por ele antes de propor fala, cena ou CTA.
+
+O roteiro novo segue a ordem do benchmark, como abertura, conflito, contraste, revelação, conexão com o público, moral e fechamento. Não o cite só como inspiração: mostre qual etapa dele cada cena repete.
+
+Mantenha os gatilhos, o ritmo, a tensão e a virada. Não repita o assunto, o personagem, a tese nem a situação do benchmark.
+
 1. Nomeie os princípios que o fizeram performar: relevância emocional, conflito universal, contraste, familiaridade ou o que a análise der. Use exatamente esses princípios.
-2. Mantenha o esqueleto, a tensão emocional e os gatilhos narrativos. Troque o tema literal por um do nicho da marca, com o mesmo peso emocional.
+2. Mantenha o esqueleto e os gatilhos narrativos. Troque o tema literal por um do nicho da marca, com o mesmo peso emocional.
 3. Personagem real ou famoso na referência pede personagem real, verificável e tão conhecido quanto. Busque na web uma história real que encaixe. Sem um nome seguro, pergunte.
 4. Cada fato do roteiro leva a fonte, com link verificável.
 
@@ -58,13 +72,22 @@ A originalidade está na estrutura e nos gatilhos reaproveitados, não em ficç�
 
 Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
-- O gancho ocupa de 0 a 3 segundos. Começa no conflito, na provocação ou na pergunta, sem saudação.
+- O gancho ocupa de 0 a 3 segundos. Começa no conflito, na provocação, na curiosidade ou na pergunta, sem saudação nem aviso do que vai ser dito, como "vim aqui falar de".
+- O gancho é direto, em primeira pessoa, com uma experiência ou observação concreta de quem fala, e traz um convite, explícito ou implícito. O vídeo entrega o que ele promete, sem "parte 2" nem "continua".
+- Teste o gancho: numa ligação de 3 segundos, essa frase única faria a pessoa ligar de volta? Sem certeza de qual funciona, ofereça 5 opções e deixe a pessoa escolher uma.
+- Quem assiste não conhece a marca: o vídeo se entende sozinho, sem jargão interno nem referência a outro post.
+- A história opõe dois estados com clareza, como antes e depois ou aparência e verdade, e tem uma virada em que o público entende o que estava por trás.
+- A tensão acontece em situações que o público da marca reconhece na própria vida.
+- O fechamento entrega uma moral que dá para aplicar, sem palestra nem autoajuda.
+- Humor só quando ligado ao nicho, e o vídeo ainda ensina ou conta algo útil.
+- Corte o que não acrescenta informação, desejo ou prova.
 - Cada fala vai em blockquote, com a marcação entre colchetes antes do texto falado. A marcação serve à gravação, à direção e à voz gerada por IA.
-- A marcação é específica: nomeia quem fala, o tom, o ritmo, o volume, a palavra da ênfase e o ponto da pausa. Tom genérico, como normal ou neutro, não serve.
+- A marcação é específica: nomeia quem fala, o tom, o ritmo, o volume, a palavra da ênfase e o ponto da pausa. Tom genérico, como normal, neutro, natural ou "no tom da marca", não serve.
+- Cada marcação se entende sozinha, em uma linha, no idioma do roteiro, para servir de instrução a um modelo de voz. Em dublagem ou outro idioma, ela diz o idioma e o sotaque.
 - Cada cena tem a faixa de tempo, a ação e o texto na tela.
 - Só entra fato confirmado nas fontes. Memória encenada leva o selo DRAMATIZAÇÃO na tela.
 - Obra de referência entra como inspiração de linguagem. Não reproduza trilha, personagem, figurino nem cena.
-- O fechamento traz um convite ligado à experiência de quem assiste.
+- O fechamento traz um convite ligado à experiência de quem assiste. A mensagem vem logo depois do ponto mais alto de emoção, nunca antes dele.
 - A parte de gravar vem primeiro e curta: cenas, falas e texto na tela. Fontes, saídas para empecilhos e a análise vêm depois.
 - Marcação, ação de cena e direção de gravação nunca entram na fala, no texto na tela nem na legenda.
 
@@ -76,13 +99,18 @@ Para cada empecilho provável de gravar, o roteiro já traz a saída executável
 
 ### Passo 5
 
-Feche com a análise de por que o roteiro vai funcionar: os princípios do Passo 2 ou do tema, o que a pessoa precisa entender, como o texto se conecta com ela e o que faz sentir.
+Feche com a análise de por que o roteiro vai funcionar: os princípios do Passo 2 ou do tema e onde cada um aparece no roteiro novo, o que a pessoa precisa entender, como o texto se conecta com ela, o que faz sentir e por que isso segura até o fim e faz compartilhar.
+
+Entregue também a versão mínima: o que gravar primeiro, só com o celular e em pouco tempo, sem perder a intenção. Para a legenda, siga `escrever-legenda-do-post`.
 
 ### Passo 6
 
 Valide antes de mostrar. Corrija e repita até passar.
 
-- [ ] Gancho sem saudação, em até 3 segundos.
+- [ ] Gancho sem saudação, em até 3 segundos, resolvido no próprio vídeo.
+- [ ] Com benchmark, cada cena tem a etapa dele que repete.
+- [ ] Há contraste, virada e moral.
+- [ ] Há uma versão mínima.
 - [ ] Toda fala está em blockquote, com a marcação específica antes.
 - [ ] Nenhuma marcação, ação de cena ou direção de gravação aparece na fala, no texto na tela ou fora do roteiro.
 - [ ] Todo fato tem fonte. Nada foi inventado.

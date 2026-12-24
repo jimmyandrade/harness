@@ -50,36 +50,104 @@ version_at_least "${FOUND%%[-+]*}" "$REQUIRED" ||
 MARKER="$ROOT/node_modules/.vocabulary-installed"
 # A host can start the server twice at once, and two npm ci in the same folder break each other.
 # mkdir is atomic, so only one launcher installs; the others wait for its marker.
+# The launcher that holds the lock leaves an empty file in it, pid-<its process number>.
 LOCK="$ROOT/.vocabulary-install.lock"
+held=0
+npm_pid=
+
+free_lock() {
+  [ "$held" -eq 1 ] || return 0
+  held=0
+  rm -f "$LOCK/pid-$$"
+  rmdir "$LOCK" 2>/dev/null || true
+}
+
+# Stops npm too: an npm that outlives its launcher would write under the install of the next one.
+stop() {
+  trap - INT TERM
+  if [ -n "$npm_pid" ]; then
+    kill "$npm_pid" 2>/dev/null || true
+    wait "$npm_pid" 2>/dev/null || true
+  fi
+  exit "$1"
+}
+
+lock_owner() {
+  for entry in "$LOCK"/pid-*; do
+    if [ -e "$entry" ]; then echo "${entry##*/pid-}"; fi
+  done
+}
+
+# The number of a dead launcher can belong to another program by now, so the command counts too.
+# A ps that cannot show the command leaves the answer to the process number.
+is_live_launcher() {
+  kill -0 "$1" 2>/dev/null || ps -p "$1" >/dev/null 2>&1 || return 1
+  case "$(ps -ww -p "$1" -o args= 2>/dev/null || true)" in
+    '' | *launch.sh*) return 0 ;;
+  esac
+  return 1
+}
+
 if [ ! -f "$MARKER" ]; then
   command -v npm >/dev/null 2>&1 || fail "npm is not on PATH, and the dependencies are not installed." "Install npm with Node.js, or put it on the PATH of the app, then quit and reopen the app."
-  held=0
-  waited=0
-  while :; do
+  trap free_lock EXIT
+  trap 'stop 130' INT
+  trap 'stop 143' TERM
+  warned=0
+  ownerless=0
+  while [ ! -f "$MARKER" ]; do
     if mkdir "$LOCK" 2>/dev/null; then
-      held=1
-      break
+      if touch "$LOCK/pid-$$" 2>/dev/null; then
+        held=1
+        break
+      fi
+      continue
     fi
-    [ -f "$MARKER" ] && break
-    # A lock older than five minutes belongs to a launcher that died: take it over.
-    if [ "$waited" -ge 300 ]; then
-      rmdir "$LOCK" 2>/dev/null || true
-      waited=0
+    owner="$(lock_owner)"
+    if [ -z "$owner" ]; then
+      # The owner file arrives right after the folder. A lock that stays without one
+      # belongs to a launcher that died in between; rmdir only removes an empty folder.
+      ownerless=$((ownerless + 1))
+      if [ "$ownerless" -gt 5 ]; then
+        rmdir "$LOCK" 2>/dev/null || true
+        ownerless=0
+        continue
+      fi
+    else
+      ownerless=0
+      # A dead launcher had the number this one has now.
+      if [ "$owner" = "$$" ]; then
+        held=1
+        break
+      fi
+      if ! is_live_launcher "$owner"; then
+        # Of all the launchers that see the dead owner, the rename succeeds for one, and that one takes the lock.
+        # rm does not work here: on APFS, several processes can succeed in removing the same file.
+        if mv "$LOCK/pid-$owner" "$LOCK/pid-$$" 2>/dev/null; then
+          held=1
+          break
+        fi
+        continue
+      fi
+      if [ "$warned" -eq 0 ]; then
+        echo "vocabulary: waiting for another start of this server, process $owner, to finish installing the dependencies." >&2
+        warned=1
+      fi
     fi
     sleep 1
-    waited=$((waited + 1))
   done
-  if [ "$held" -eq 1 ]; then
-    trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT INT TERM
-    if [ ! -f "$MARKER" ]; then
-      # --ignore-scripts skips prepare, which needs the development dependencies to compile.
-      (cd "$ROOT" && npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error >&2) ||
-        fail "npm ci failed in $ROOT; the npm error is above." "Check the network and the npm registry, remove $ROOT/node_modules, and start the server again, such as by reconnecting plugin:core:vocabulary in /mcp. TROUBLESHOOTING.md, in the case of the vocabulary server and ERR_MODULE_NOT_FOUND, has the steps."
-      : >"$MARKER"
-    fi
-    rmdir "$LOCK" 2>/dev/null || true
-    trap - EXIT INT TERM
+  if [ "$held" -eq 1 ] && [ ! -f "$MARKER" ]; then
+    # --ignore-scripts skips prepare, which needs the development dependencies to compile.
+    # npm runs in the background because sh handles a signal at once during wait, but only after a foreground command ends.
+    (cd "$ROOT" && exec npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error) >&2 &
+    npm_pid=$!
+    wait "$npm_pid" ||
+      fail "npm ci failed in $ROOT; the npm error is above." "Check the network and the npm registry, remove $ROOT/node_modules, and start the server again, such as by reconnecting plugin:core:vocabulary in /mcp. TROUBLESHOOTING.md, in the case of the vocabulary server and ERR_MODULE_NOT_FOUND, has the steps."
+    npm_pid=
+    : >"$MARKER"
   fi
+  free_lock
+  trap - EXIT INT TERM
 fi
 
 exec node "$ROOT/vocabulary/api/mcp/index.ts" "$@"

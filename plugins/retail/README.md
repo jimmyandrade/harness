@@ -65,6 +65,7 @@ flowchart LR
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     escrever_copywriting["escrever-copywriting"]
+    extrair_historia["extrair-historia"]
   end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
@@ -113,6 +114,7 @@ flowchart LR
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> extrair_historia
   escrever_texto_de_produto --> procurar_antes_de_perguntar
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify

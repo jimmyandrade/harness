@@ -123,6 +123,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Opens with the product sold; an included accessory comes after, with the ways to use it at the end; an accessory sold alone opens its own description
   - Keeps the SEO title and meta description on the product, within their limits, and checks every version against the vocabulary
   - Reads whether each channel takes rich text: names of products and collections in bold, foreign words in italics; plain text gets hyphen lists
+  - Follows `extrair-historia` for the story of a person the text tells
   - Hands the writing to the `copywriter` agent when the project has it
   - Does not publish to a channel or set the price
 - **Test Criteria**:

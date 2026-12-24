@@ -39,6 +39,7 @@ flowchart LR
     comparar_interface_com_o_design["comparar-interface-com-o-design"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
+    concluir_tarefa["concluir-tarefa"]
     conferir_mensagem_contra_a_conversa["conferir-mensagem-contra-a-conversa"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
@@ -145,6 +146,7 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
+    migrar_habilidade_legada["migrar-habilidade-legada"]
     organizar_emails["organizar-emails"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
@@ -304,6 +306,7 @@ flowchart LR
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
+  auditar_tarefas --> concluir_tarefa
   auditar_tarefas --> definir_tarefa
   avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
   avaliar_atualizacoes_de_dependencia --> criar_commit
@@ -333,6 +336,8 @@ flowchart LR
   comparar_mensagem_enviada --> redigir_com_tom_de_voz
   comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
   comunicar_novidade_do_produto --> redigir_com_tom_de_voz
+  concluir_tarefa --> definir_tarefa
+  concluir_tarefa --> procurar_antes_de_perguntar
   conferir_mensagem_contra_a_conversa --> consultar_responsavel_pela_oportunidade
   conferir_mensagem_contra_a_conversa --> definir_tarefa
   conferir_mensagem_contra_a_conversa --> enviar_mensagem_no_whatsapp
@@ -911,6 +916,7 @@ flowchart LR
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
+  migrar_habilidade_legada --> criar_habilidade
   organizar_emails --> criar_oportunidade
   organizar_emails --> definir_agenda
   organizar_emails --> definir_filtro_de_email
@@ -1168,6 +1174,7 @@ flowchart LR
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_status_da_tarefa --> concluir_tarefa
   sincronizar_status_da_tarefa --> criar_commit
   sincronizar_status_da_tarefa --> criar_pull_request
   sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request

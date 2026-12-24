@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.172.0](https://github.com/jimmyandrade/harness/compare/v1.171.1...v1.172.0) (2026-12-24)
+
+
+### Features
+
+* **content:** bring over the rules left in the legacy video, Reel and planning skills ([#2182](https://github.com/jimmyandrade/harness/issues/2182)) ([de10947](https://github.com/jimmyandrade/harness/commit/de10947eaed94a591db0e47f7ebd4c1c7872f6d7))
+* create prints and record their line, state and version ([#2184](https://github.com/jimmyandrade/harness/issues/2184)) ([498219e](https://github.com/jimmyandrade/harness/commit/498219e60744737b80dfa2c1768f81cbba83a7fb))
+* **criar-estampa:** also start from an existing base ([#2186](https://github.com/jimmyandrade/harness/issues/2186)) ([c98efd8](https://github.com/jimmyandrade/harness/commit/c98efd85a0b8b26437cc3b2125ece1047dd577ad))
+
+
+### Bug Fixes
+
+* **vocabulary:** take over the install lock of a dead launcher at once ([#2180](https://github.com/jimmyandrade/harness/issues/2180)) ([da869fe](https://github.com/jimmyandrade/harness/commit/da869fe86557813d05c03547fa764f3f70396ae3))
+
+## [1.171.1](https://github.com/jimmyandrade/harness/compare/v1.171.0...v1.171.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **vocabulary:** say how to point at the glossary when the folder is missing ([#2172](https://github.com/jimmyandrade/harness/issues/2172)) ([8a8528f](https://github.com/jimmyandrade/harness/commit/8a8528f7f716d3397d2aff70cd84cb6cbe7fee10))
+
+## [1.171.0](https://github.com/jimmyandrade/harness/compare/v1.170.0...v1.171.0) (2026-12-23)
+
+
+### Features
+
+* **concluir-tarefa:** record the proof of each done item before closing a task ([#2169](https://github.com/jimmyandrade/harness/issues/2169)) ([1760aea](https://github.com/jimmyandrade/harness/commit/1760aea8f51fdbd794001cd98c76c60c1a1b218a))
+
+## [1.170.0](https://github.com/jimmyandrade/harness/compare/v1.169.0...v1.170.0) (2026-12-23)
+
+
+### Features
+
+* **criar-carrossel-do-instagram:** bring over the acceptance criteria left in the legacy skill ([#2167](https://github.com/jimmyandrade/harness/issues/2167)) ([05463df](https://github.com/jimmyandrade/harness/commit/05463df4e7b03b90053768003f0d66ad965c1c3a))
+
 ## [1.169.0](https://github.com/jimmyandrade/harness/compare/v1.168.0...v1.169.0) (2026-12-22)
 
 
