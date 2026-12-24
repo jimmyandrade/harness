@@ -30,7 +30,6 @@ flowchart LR
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
   subgraph core["Core"]
-    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
     anexar_arquivo["anexar-arquivo"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
@@ -50,10 +49,8 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     mesclar_registro["mesclar-registro"]
-    organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    projetar_layout_de_feira["projetar-layout-de-feira"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -74,6 +71,11 @@ flowchart LR
     conciliar_recebimento["conciliar-recebimento"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+  end
+  subgraph opportunities["opportunities"]
+    acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
+    organizar_ponto_de_contato["organizar-ponto-de-contato"]
+    projetar_layout_de_feira["projetar-layout-de-feira"]
   end
   analisar_expografia --> definir_expografia
   analisar_expografia --> registrar_funil_da_expografia

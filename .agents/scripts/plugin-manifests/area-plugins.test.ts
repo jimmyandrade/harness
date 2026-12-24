@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const AREAS = ["finance", "retail", "travel", "content"]
+const AREAS = ["finance", "retail", "travel", "content", "opportunities"]
 
 /** The fashion skills that used to live in the core. It loads only these until 2.0, by their own folder, and no other skill of fashion. */
 const FROM_FASHION = ["cadastrar-foto-de-moda", "tratar-foto-de-moda"]

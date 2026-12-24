@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.3"
+  version: "0.22.4"
   aliases:
     - organizar-feira
   related:
@@ -70,7 +70,9 @@ Criar a página do ponto de contato, e corrigir o número, o ciclo, a ordem visu
 
 ### Passo 5
 
-Se a pessoa perguntar o que falta organizar, não crie tarefa nessa passada. Abra o ponto de contato e a oportunidade do nome. Leia o status do ponto, a data e hora, as passagens compradas, as tarefas e ações e a lista de inscrições. Liste cada tarefa aberta com o que ainda está nela, e diga se os responsáveis ou Prazo está vazio. Separe o que a página já registra e ainda não tem tarefa vinculada. Não invente pendência. Use a data do evento para propor uma ordem. Não preencha responsável, prazo nem status. Não altere inscrição. Se a inscrição já está confirmada ou o ingresso já foi retirado, diga isso. Não diga que o evento inteiro está confirmado. A resposta não pede para nomear a habilidade nem fala de créditos.
+Se a pessoa perguntar o que falta organizar, não crie tarefa nessa passada. Abra o ponto de contato e a oportunidade do nome. Leia o status do ponto, a data e hora, as passagens compradas, as tarefas e ações e a lista de inscrições. Liste cada tarefa aberta com o que ainda está nela, e diga se os responsáveis ou Prazo está vazio.
+
+Separe o que a página já registra e ainda não tem tarefa vinculada. Não invente pendência. Use a data do evento para propor uma ordem. Não preencha responsável, prazo nem status. Não altere inscrição. Se a inscrição já está confirmada ou o ingresso já foi retirado, diga isso. Não diga que o evento inteiro está confirmado. A resposta não pede para nomear a habilidade nem fala de créditos.
 
 Leia também o retorno das edições anteriores do mesmo grupo, no bloco de notas de reunião da página de cada edição, e diga o que ele ensina para esta, com o link. Sem retorno registrado, diga isso.
 
@@ -106,7 +108,9 @@ flowchart LR
   Q -->|ambíguo| P[Pergunte]
 ```
 
-O título da agenda pode estar desatualizado, porque data e participação mudam sem correção manual do nome. Número diferente não torna os dois eventos distintos. Antes de decidir, cruze data, horário, nome da feira ou do evento, local, cidade, grupo de oportunidades, oportunidade relacionada e o contexto da descrição. Correspondência confirmada: atualize o título da agenda para a numeração canônica do ponto. A gravação segue `definir-agenda`. Pedido só de diagnóstico: explique e não altere. Correspondência ambígua: diga o que bate e o que diverge e peça confirmação antes de renomear, criar ou alterar.
+O título da agenda pode estar desatualizado, porque data e participação mudam sem correção manual do nome. Número diferente não torna os dois eventos distintos. Antes de decidir, cruze data, horário, nome da feira ou do evento, local, cidade, grupo de oportunidades, oportunidade relacionada e o contexto da descrição.
+
+Correspondência confirmada: atualize o título da agenda para a numeração canônica do ponto. A gravação segue `definir-agenda`. Pedido só de diagnóstico: explique e não altere. Correspondência ambígua: diga o que bate e o que diverge e peça confirmação antes de renomear, criar ou alterar.
 
 ### Passo 9
 

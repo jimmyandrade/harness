@@ -14,6 +14,7 @@
     "./plugins/retail/skills/",
     "./plugins/travel/skills/",
     "./plugins/content/skills/",
+    "./plugins/opportunities/skills/",
     "./plugins/fashion/skills/cadastrar-foto-de-moda/",
     "./plugins/fashion/skills/tratar-foto-de-moda/"
   ],
