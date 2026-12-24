@@ -51,7 +51,11 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Define, correct, and review the care instructions on the label of a textile product variant by NBR NM ISO 3758, with the washing, bleaching, drying, ironing, and professional care symbols
 - **Properties**:
-  - Lives at `plugins/fashion/skills/definir-cuidados-de-conservacao/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Lives at `plugins/fashion/skills/definir-cuidados-de-conservacao/SKILL.md`, in the `fashion` plugin, at version 0.3.0
+  - Answers a customer question about keeping the piece in short bullets in the brand voice, only from the sheet, the recorded comment, or the standard
+  - Records a care informed by a person with a comment that has the date, the time, and who said it, asking when the author is unknown
+  - Fills a process that no part defines with the default of the canonical care list, and asks when the category has none or more than one
+  - Keeps the canonical list by the process of each symbol, with a level per category from 0, without repeats or gaps
   - Reads `Onde gravar os cuidados`: with `variante`, the default, it records the care on the variant, one property per process; with `tecido e aplicação`, it records the care from the sheet on each fabric and appliqué, computes the variant's care from its parts, says which process came from the project default, and never creates a care property on the variant
   - Treats the care as belonging to the variant, not the fabric, and reads the care of every fabric and appliqué of the variant from the supplier sheet, with the source link, never from memory
   - Asks the supplier for a missing care through the fabric skill and records no care for that variant until the sheet arrives
