@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.1"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -71,8 +71,12 @@ Um corpo que cabe em duas frases fica sem o par.
 - Seja curto. Não escreva frase que uma pessoa não escreveria.
 - Um comentário de revisão trata do próprio PR e não passa do que o ponto pede. Uma proposta que vai além dele, como mudar o processo ou a integração contínua, ou reunir várias ideias, vira uma proposta escrita à parte, numa issue ou numa página, no formato que o repositório usa, e o comentário só traz o link.
 - Um comentário se entende sozinho, por quem não rodou o que você rodou. Diga onde está o ponto, com o arquivo, o passo ou a função e as linhas, e o que o código faz ali. Diga o que acontece quando ele falha e onde isso aparece, como na tela, no log ou na resposta de um comando.
-- Todo nome do código citado, como passo, variável, função, constante, item de armazenamento ou endereço de chamada, vem, na primeira vez, com o que ele é, quem o chama ou o lê e para que serve. Ele nunca é citado só por "essa linha", "isso", "esse item" ou "o stream".
+- Todo nome do código citado, como passo, variável, função, constante, item de armazenamento ou endereço de chamada, vem, na primeira vez, com a categoria dele, como o evento ou a opção. O que o nome é, quem o chama ou o lê e para que serve vai numa seção recolhida `Termos usados aqui`, no fim do comentário, fora do raciocínio. O nome nunca é citado só por "essa linha", "isso", "esse item" ou "o stream".
 - Um número, um tempo ou uma saída de comando vem com o que mede, a partir de quando conta e onde saiu, como "no terminal, uma linha por página" ou "tempo máximo de espera pela primeira resposta, contado desde que a página carrega".
+- Um limite de tamanho, como `1024px`, diz se é largura ou altura, da janela ou do dispositivo, e o que define o limite, como uma media query. Uma parte visível diz de qual área, como os itens visíveis por inteiro numa lista que rola.
+- Um evento, uma propriedade, uma função ou uma opção é citado no texto com qual dos quatro é. Onde é definido, quem recebe o dado e como, e o que um booleano muda com `true` e com `false`, vão na seção `Termos usados aqui`. Uma configuração da ferramenta de teste, como uma story, se distingue de uma propriedade do componente.
+- Um antes e um depois vão num bloco `diff`, uma linha removida e uma acrescentada, cada uma com a origem.
+- Um gesto diz como é feito, como toque, mouse ou touchpad, e usa o termo em inglês que o time usa, como swipe.
 - Não use pronome quando o referente não é óbvio na própria frase, como "ele", "ela", "o", "lo", "isso" e "esse": repita o substantivo. "Devolvê-lo" vira "devolver o foco do teclado ao botão que abriu o modal".
 - Diga o que cada ação alcança: o que foi recarregado (a página, a sessão ou o estado), qual função foi chamada e por quem, e quantas chamadas o passo espera no total e por quê.
 - Ao falar de uma variável com valor inicial, diga que ela é declarada nessa linha e em que condição o valor inicial passa a ser `true`, e não que ela "começa como `true`".
@@ -80,7 +84,7 @@ Um corpo que cabe em duas frases fica sem o par.
 - Um ponto de acessibilidade diz que configura uma eventual issue de acessibilidade e por quê, com o que a pessoa que usa teclado ou leitor de tela deixa de receber, como o foco ou o anúncio.
 - Todo símbolo de código vai entre crases: arquivo, função, hook, componente, variável, parâmetro, flag, valor e parâmetro de endereço.
 - Termo do jargão do time ou de uma ferramenta não aparece solto.
-Na primeira vez, diga o que ele é em palavras comuns: o grupo de controle de um teste A/B é o carrinho original, "elegível" diz a quê e por quê, e "agrupamento" diz agrupamento de quê.
+A definição, em palavras comuns, vai na seção `Termos usados aqui`: o grupo de controle de um teste A/B é a versão original, "elegível" diz a quê e por quê, e "agrupamento" diz agrupamento de quê.
 - Um nome como `main` ou "a seção Deploy" diz o que é e onde fica: a branch padrão do repositório, ou o título da seção na descrição do PR, com o link ou o caminho.
 - Antes de citar uma ferramenta, confira no PR e no código que ela é a que o PR usa, e diga onde.
 - Escreva no idioma da pessoa, em frases simples e em termos técnicos precisos, sem gíria nem verbo figurado: "chega depois", e não "land", e "abre por código, sem ação da pessoa", e não "abre sozinho".
@@ -88,6 +92,7 @@ Na primeira vez, diga o que ele é em palavras comuns: o grupo de controle de um
 - Um valor de parâmetro de endereço aparece com o endereço completo e com o que cada valor faz.
 - Mostre em bloco de código o trecho de que o ponto trata, a saída que você viu e a mudança que sugere, cada um com uma frase curta antes.
 Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, como você viu, o que sugere.
+- Uma sugestão de mudança é testada antes de publicada, com o gesto que a mudança altera, como o swipe, e o texto conta o resultado.
 - Uma sugestão diz o que muda e mostra como fica, no código. Uma ideia em poucas palavras, como "contar fora da ferramenta", não é sugestão.
 - O texto conta o que foi conferido e o que se viu, não como a conferência foi montada. Diga "no celular, o último card termina a 16px da borda", e não "montei uma página para testar".
 - O texto nunca diz que não rodou, não abriu ou não comparou algo que a revisão devia rodar, abrir ou comparar. Faça antes de escrever. Se uma ferramenta falhou depois de tentar de verdade, diga o que falhou e o que fica por conferir.
@@ -142,7 +147,7 @@ Se você citar arquivo ou função no corpo geral, o ponto perde a linha onde a 
 Se você escrever o ponto com nomes internos e números soltos, como "o teste é diferente de zero" e "saiu 0, 0, 0", a pessoa não sabe que passo é aquele, que teste é aquele nem onde a saída apareceu, e pergunta o que você quis dizer.
 
 1. Diga onde está o ponto e o que o código faz ali, com o trecho num bloco de código.
-2. Explique cada nome na primeira vez, e diga onde cada número ou saída apareceu e o que mede, também num bloco de código.
+2. Cite cada nome com a categoria e defina na seção `Termos usados aqui`, e diga onde cada número ou saída apareceu e o que mede, também num bloco de código.
 3. Separe em parágrafos curtos: onde está, o que acontece, como você viu, o que sugere.
 4. Mostre a sugestão em código, e não só em palavras.
 5. Comentário já publicado nesse formato confuso é reescrito na mesma thread, sem perguntar.
@@ -151,13 +156,14 @@ Se você escrever o ponto com nomes internos e números soltos, como "o teste é
 
 Se você escrever "cart wait", "control included", "on main", "com =0, =1 e =2", "essa linha", "isso aparece no passo" ou "ele volta", a pessoa não sabe a que o termo ou o pronome se refere e responde com outra pergunta.
 
-1. Troque cada termo solto pelo que ele é, em palavras comuns, na primeira vez, e diga quem o chama e para que serve.
+1. Cite cada termo solto com a categoria dele e defina na seção recolhida `Termos usados aqui`.
 2. Troque cada pronome sem referente óbvio pelo substantivo.
 3. Ponha cada símbolo de código entre crases.
 4. Diga onde fica a seção ou o arquivo citado, com o link ou o caminho.
 5. Diga o que cada número mede, o que foi recarregado, qual função foi chamada, por quem e quantas vezes.
-6. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
-7. Comentário já publicado nesse formato é reescrito na mesma thread, sem perguntar.
+6. Diga se o limite é largura ou altura, se o nome é evento, propriedade, função ou opção, e mostre o antes e o depois em `diff`.
+7. Troque a pergunta que pede aprovação por uma que pede o dado ou a decisão de comportamento.
+8. Comentário já publicado nesse formato é reescrito na mesma thread, sem perguntar.
 
 ### Texto que conta o preparo ou a falta
 
