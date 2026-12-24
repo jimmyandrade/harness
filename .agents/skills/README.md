@@ -753,6 +753,7 @@ flowchart LR
   manter_contato_no_whatsapp --> definir_negociacao
   manter_contato_no_whatsapp --> definir_pessoa
   manter_contato_no_whatsapp --> enviar_mensagem_no_whatsapp
+  manter_contato_no_whatsapp --> identificar_duplicata
   manter_contato_no_whatsapp --> ler_conversa_no_whatsapp
   manter_contato_no_whatsapp --> perfilar_tom_de_voz
   manter_contato_no_whatsapp --> rotular_item
