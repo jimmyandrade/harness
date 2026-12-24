@@ -32,6 +32,7 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
@@ -58,6 +59,7 @@ flowchart LR
   definir_cuidados_de_conservacao --> definir_composicao_textil
   definir_cuidados_de_conservacao --> definir_tecido
   definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
+  definir_cuidados_de_conservacao --> redigir_com_tom_de_voz
   definir_molde --> definir_tecido
   definir_molde --> procurar_antes_de_perguntar
   tratar_foto_de_moda --> cadastrar_foto_de_moda

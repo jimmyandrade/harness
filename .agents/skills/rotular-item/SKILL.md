@@ -3,7 +3,7 @@ name: rotular-item
 description: Aplica, troca e tira rótulos, etiquetas e tags de organização num item, como pull request, issue, e-mail, conversa ou página, pela escolha da habilidade de origem, sem duplicar rótulo nem mexer no de uma ferramenta. Usada quando outra habilidade rotula um item, lê ou responde uma conversa, ou o estado do item muda. Não serve para decidir o assunto do item, hashtags nem categorias de conteúdo.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.11.0"
   related:
     - criar-pull-request
     - definir-filtro-de-email
@@ -56,6 +56,8 @@ flowchart LR
   E -->|o assunto acabou| C[Concluída]
   E -->|a marca decidiu que não há fit| F[Sem fit]
 ```
+
+O nome do estado nunca é inventado nem copiado de fora: o que chega com outro nome, numa planilha, no pedido de outra sessão ou numa proposta sua, como "Responder", "Fazer" ou "Aguardando", vira o estado correspondente de `Etiquetas de status` antes de propor, criar ou aplicar. Leia o parâmetro antes de propor qualquer nome. Sem estado que corresponda, pergunte.
 
 Um envio a grupo ou comunidade sem resposta esperada de alguém, como um comunicado ou uma enquete, não vira `Ação esperada`: ninguém tem a vez de agir. A conversa fica sem rótulo de estado, só com o de contexto, e a resposta diz isso. O grupo com a etiqueta de triagem que `triar-conversas` define, ou que a pessoa pede para acompanhar, segue o fluxo.
 
@@ -207,6 +209,14 @@ Se você criar o item e só depois escolher o rótulo, ele fica um tempo sem ró
 
 1. Receba a escolha antes de criar o item.
 2. Aplique na mesma operação que o cria.
+
+### Nome de estado vindo de fora
+
+Se você criar a lista com o nome que veio numa planilha ou no pedido de outra sessão, a conta ganha um segundo conjunto de estados ao lado do padrão do projeto, e a pessoa pede para refazer tudo.
+
+1. Leia `Etiquetas de status` antes de propor ou criar qualquer nome.
+2. Troque cada nome de fora pelo estado correspondente e diga na resposta o que virou o quê.
+3. Nome sem estado correspondente: pergunte.
 
 ## Exemplos de entrada e saída
 
