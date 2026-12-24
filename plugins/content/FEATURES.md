@@ -75,6 +75,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Keeps the status in line with the window, and records the origin when a post topic becomes a campaign without deleting that post
   - Starts the editorial goal from `Referências da estratégia de conteúdo`, and any reference the person gives
   - Leaves the posts of the campaign to planejar-calendario-de-conteudo
+  - Tells a campaign from a single post, and searches by theme, collection, opportunity and date before creating one
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses creating the campaign posts, checking the calendar mix, writing the script or the caption, and registering the significant date
@@ -102,6 +103,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reads the whole project instructions before writing, not only the parameters, and starts from the default definitions of the business and its founder when the request does not name the author profile, the speaker, or the persona
   - Takes the default author profile from the Instagram profile linked to `Empresa do negócio` in the list of companies, or, with `Perfis por praça` set to `sim`, from the list of social profiles by the place of the Reel, and asks when either is missing
   - Defines the voice before writing or changing the script: the speaker owns the lines, the author profile owns the caption, the delivery notes name the speaker, the call to action points to the author profile, and only the profiles the person named are tagged
+  - Writes for people who do not follow the profile yet: teaches one thing, signs as the brand and gives a reason to follow
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, registering only the idea, publishing the post, and creating a carousel
@@ -118,6 +120,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Ends with why the script will work, and follows `Arquétipos da marca` or marks the persona as inferred
   - Reads `Referências da estratégia de conteúdo`, and any reference the person gives, before writing, so the script serves the brand's content strategy
   - Sends the wording to `Habilidade de tom de voz`, and leaves the caption and the post to the skill that called it
+  - Uses a video benchmark from `Referências de roteiro de vídeo`, when there is one, as the required structure, and shows which step of it each scene repeats
+  - Writes a hook that pays off in the same video, a contrast, a turn, an applicable moral and a minimum version to record
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, writing the caption, registering the post, and generating the video with AI
@@ -153,6 +157,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/escrever-legenda-do-post/SKILL.md`
   - Does not choose the words of the brand voice, write the script, or publish the post
+  - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
   - [x] The skill is present at that path
 
@@ -179,6 +184,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Builds an event sequence before the event from the event page, with pieces ready for sale only, and each post says on its own what happens, the date, the time, the address, why it is worth going, and the action
   - Proposes the author profile of each post from the profiles linked to `Empresa do negócio`, by the channel of the format, or by the place of the post or event when `Perfis por praça` is `sim`
   - Creates nothing before the person approves, and sends each approved Reel to definir-reel-do-instagram
+  - Investigates scheduled, past and reusable content before any new idea, and counts as published only a post with proof
+  - Cleans up overdue planned posts, keeps story sequences at `Stories por sequência` and shows format and channel on every row
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing

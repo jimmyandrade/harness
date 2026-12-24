@@ -26,6 +26,7 @@ flowchart LR
   end
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+    definir_data_significativa["definir-data-significativa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
@@ -60,6 +61,7 @@ flowchart LR
   definir_reel_do_instagram --> definir_roteiro_de_video
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
+  definir_roteiro_de_video --> escrever_legenda_do_post
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
@@ -73,7 +75,9 @@ flowchart LR
   escrever_legenda_do_post --> redigir_com_tom_de_voz
   medir_visibilidade_em_ia --> definir_medicao_de_metrica
   medir_visibilidade_em_ia --> procurar_data_significativa
+  planejar_calendario_de_conteudo --> criar_carrossel_do_instagram
   planejar_calendario_de_conteudo --> criar_ideia_de_conteudo
   planejar_calendario_de_conteudo --> definir_campanha_de_conteudo
+  planejar_calendario_de_conteudo --> definir_data_significativa
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
 ```
