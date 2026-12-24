@@ -66,6 +66,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "opportunities",
+      "source": "./plugins/opportunities",
+      "description": "Skills for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }
