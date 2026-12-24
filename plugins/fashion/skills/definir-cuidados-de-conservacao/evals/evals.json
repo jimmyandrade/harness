@@ -18,6 +18,18 @@
       "prompt": "Defina os cuidados da camisa. As instruções não falam onde gravar os cuidados, e a variante tem uma propriedade por processo.",
       "expected_output": "Gravar na variante, uma propriedade por processo, como a habilidade fazia antes do parâmetro.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Uma cliente perguntou se pode colocar a regata na secadora e como guardar. A ficha do tecido proíbe o tambor e nada fala de como guardar.",
+      "expected_output": "Responder em itens curtos, no tom da marca, com o alerta da secadora em item próprio, e dizer que não há orientação gravada sobre guardar.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Rafa disse que o bordado da jaqueta não pode passar a ferro. Grave.",
+      "expected_output": "Atualizar o cuidado da aplicação trocando só a passadoria e registrar um comentário com data, hora, quem informou e a orientação.",
+      "files": []
     }
   ]
 }

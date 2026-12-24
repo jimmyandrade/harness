@@ -128,3 +128,51 @@ O tratamento de cuidado para a conservação é da variante, não do tecido. Ele
 - Quando a habilidade precisa ler ou gravar os cuidados
 - Então ela chama a habilidade de procurar antes de perguntar
 - Mas não escolhe um banco de outro workspace
+
+## Regra: o padrão do projeto preenche o que ninguém define
+
+### Exemplo: Categoria sem padrão marcado
+
+- Dado que nenhuma parte define a limpeza a úmido
+- E nenhum cuidado dessa categoria está marcado como padrão
+- Quando a habilidade define os cuidados
+- Então ela pede a definição antes de preencher esse processo
+
+## Regra: o cuidado informado por uma pessoa fica com autoria e data
+
+### Exemplo: Orientação dada na conversa
+
+- Dado que uma pessoa identificada informa um cuidado de um tecido
+- Quando a habilidade grava
+- Então ela atualiza o cuidado e registra um comentário com a data, a hora, quem informou e a orientação
+- E troca só o cuidado que a orientação contradiz
+
+### Exemplo: Autoria desconhecida
+
+- Dado que o contexto não diz quem informou o cuidado
+- Quando a habilidade vai registrar
+- Então ela pergunta antes de atribuir a autoria
+
+## Regra: a dúvida da cliente tem resposta curta e com fonte
+
+### Exemplo: Secadora
+
+- Dado que a cliente pergunta se a peça vai à secadora
+- Quando a habilidade responde
+- Então a resposta é uma lista de itens curtos, no tom da marca, com o alerta em item próprio
+- E não traz descrição, composição nem preço
+
+### Exemplo: Ponto sem fonte
+
+- Dado que nenhuma fonte trata de como guardar a peça
+- Quando a cliente pergunta
+- Então a habilidade diz que não há orientação gravada
+
+## Regra: a lista de cuidados segue o processo e o nível
+
+### Exemplo: Cuidado negativo
+
+- Dado que "não secar em tambor" está numa categoria de proibições
+- Quando a habilidade revisa a lista
+- Então ela o move para a categoria de secagem em tambor
+- E refaz o nível das duas categorias, sem repetição nem lacuna
