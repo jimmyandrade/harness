@@ -13,7 +13,7 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills and agents for the fashion area, such as trims, care labels, and patterns.",
+      "description": "Skills and agents for the fashion area, such as trims, care labels, patterns, and the photos of the clothes. Until 2.0 the core also loads the two photo skills, so with both on each of them shows twice.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -59,6 +59,18 @@
       "name": "content",
       "source": "./plugins/content",
       "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "opportunities",
+      "source": "./plugins/opportunities",
+      "description": "Skills for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
       "strict": false,
       "skills": [
         "./skills/"
