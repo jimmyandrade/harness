@@ -1,0 +1,13 @@
+{
+  "name": "harness-photos",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

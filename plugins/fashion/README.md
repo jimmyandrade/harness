@@ -31,12 +31,14 @@ flowchart LR
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_fotos_do_produto["procurar-fotos-do-produto"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+  end
+  subgraph photos["photos"]
+    procurar_fotos_do_produto["procurar-fotos-do-produto"]
   end
   subgraph retail["retail"]
     gerenciar_estoque["gerenciar-estoque"]

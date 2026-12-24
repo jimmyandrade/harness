@@ -150,7 +150,6 @@ flowchart LR
     procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
-    procurar_fotos_do_produto["procurar-fotos-do-produto"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
@@ -833,7 +832,6 @@ flowchart LR
   procurar_email --> definir_grafia
   procurar_email --> redigir_com_tom_de_voz
   procurar_email --> rotular_item
-  procurar_fotos_do_produto --> escrever_link
   procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
   procurar_pedido_de_revisao --> definir_pessoa
   procurar_pedido_de_revisao --> enviar_mensagem_no_slack
