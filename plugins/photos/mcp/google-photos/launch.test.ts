@@ -1,8 +1,9 @@
 import assert from "node:assert/strict"
 import { spawn, spawnSync } from "node:child_process"
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { basename, join } from "node:path"
+import { setTimeout as delay } from "node:timers/promises"
 import { after, before, describe, it } from "node:test"
 import { fileURLToPath } from "node:url"
 
@@ -49,8 +50,10 @@ describe("the server code", () => {
     assert.deepEqual(code.match(/\.listen\(.*/g), [".listen(0, LOOPBACK, resolve)"])
   })
 
-  it("never ends a process", () => {
-    assert.doesNotMatch(code, /\bkill\b|\blsof\b|pkill/)
+  /** kill -0 only asks whether a process exists. */
+  it("never ends a process other than the npm it started", () => {
+    const ends = code.replace(/#.*|\/\*.*?\*\//g, "").match(/\bp?kill\b(?! -0)[^\n]*|\blsof\b/g) ?? []
+    assert.deepEqual(ends, ['kill "$npm_pid" 2>/dev/null || true'])
   })
 })
 
@@ -135,25 +138,79 @@ function launchWith({ version = "24.22.1", npmExit = 0 }: { version?: string; np
   return { dir, ...spawnSync("sh", [join(dir, LAUNCHER)], { encoding: "utf8", env: { ...process.env, PATH: `${join(dir, "bin")}:/usr/bin:/bin` } }) }
 }
 
-/** The lock that a launcher ended in the middle of an install leaves, with the number of its process. */
-function launchWithLock(pid: number) {
+/** A copy ready to install, with a stand-in npm that takes some seconds, says when it starts, and logs when it ends. */
+function readyToInstall(seconds: number) {
   const { dir } = launchWith({ npmExit: 1 })
-  writeFileSync(join(dir, "bin/npm"), "#!/bin/sh\nexit 0\n")
-  mkdirSync(join(dir, ".photos-install.lock"))
-  writeFileSync(join(dir, ".photos-install.lock/pid"), `${pid}\n`)
-  return spawnSync("sh", [join(dir, LAUNCHER)], { encoding: "utf8", timeout: 4_000, env: { ...process.env, PATH: `${join(dir, "bin")}:/usr/bin:/bin` } })
+  writeFileSync(join(dir, "bin/npm"), `#!/bin/sh\n: > "${dir}/npm-started"\n/bin/sleep ${seconds}\necho done >> "${dir}/npm-calls.log"\n`)
+  const start = () => {
+    const child = spawn("sh", [join(dir, LAUNCHER)], { env: { ...process.env, PATH: `${join(dir, "bin")}:/usr/bin:/bin` } })
+    const output = { stdout: "", stderr: "" }
+    child.stdout.on("data", (chunk: Buffer) => (output.stdout += chunk.toString("utf8")))
+    child.stderr.on("data", (chunk: Buffer) => (output.stderr += chunk.toString("utf8")))
+    return { child, output, closed: new Promise<number | null>((resolve) => child.on("close", resolve)) }
+  }
+  const installs = () => (existsSync(join(dir, "npm-calls.log")) ? readFileSync(join(dir, "npm-calls.log"), "utf8").trim().split("\n").length : 0)
+  return { dir, start, installs }
 }
 
+async function until(path: string) {
+  for (let tries = 0; tries < 500 && !existsSync(path); tries++) await delay(20)
+  assert.ok(existsSync(path), `${path} did not appear`)
+}
+
+/** Ends a launcher in the middle of the install without warning, as a host that gives up, and waits for its npm to be over. */
+async function abandoned() {
+  const copy = readyToInstall(0.3)
+  const { child, closed } = copy.start()
+  await until(join(copy.dir, "npm-started"))
+  child.kill("SIGKILL")
+  await closed
+  await until(join(copy.dir, "npm-calls.log"))
+  assert.ok(existsSync(join(copy.dir, ".photos-install.lock")))
+  rmSync(join(copy.dir, "npm-calls.log"))
+  return copy
+}
+
+describe("the install lock", { timeout: 60_000 }, () => {
+  it("installs once when many starts find the same abandoned lock", async () => {
+    for (let round = 0; round < 4; round++) {
+      const { start, installs } = await abandoned()
+      const launchers = Array.from({ length: 8 }, start)
+      assert.deepEqual(await Promise.all(launchers.map(({ closed }) => closed)), Array(8).fill(0))
+      assert.equal(installs(), 1)
+    }
+  })
+
+  it("says that it waits for a start that is still installing", async () => {
+    const { dir, start } = readyToInstall(2)
+    const first = start()
+    await until(join(dir, "npm-started"))
+    const second = start()
+    await Promise.all([first.closed, second.closed])
+    assert.match(second.output.stderr, /waiting for another start/)
+  })
+
+  it("is taken when the number of the dead launcher belongs to another program", async () => {
+    const { dir, start } = readyToInstall(0)
+    mkdirSync(join(dir, ".photos-install.lock"))
+    writeFileSync(join(dir, `.photos-install.lock/pid-${process.pid}`), "")
+    const { child, closed } = start()
+    const timer = setTimeout(() => child.kill("SIGKILL"), 4_000)
+    assert.equal(await closed, 0)
+    clearTimeout(timer)
+  })
+
+  it("stops its own npm and frees the lock when the host stops the launcher", async () => {
+    const { dir, start, installs } = readyToInstall(2)
+    const { child, closed } = start()
+    await until(join(dir, "npm-started"))
+    child.kill("SIGTERM")
+    await closed
+    assert.deepEqual([existsSync(join(dir, ".photos-install.lock")), installs()], [false, 0])
+  })
+})
+
 describe("the launcher", () => {
-  it("takes over the lock of a launcher that is gone", () => {
-    const gone = spawnSync("true").pid
-    assert.equal(launchWithLock(gone).stdout.trim(), "started")
-  })
-
-  it("waits for a launcher that is still installing, and says so", () => {
-    assert.match(launchWithLock(process.pid).stderr, /waiting/i)
-  })
-
   it("starts the server after the install", () => {
     assert.equal(launchWith({}).stdout.trim(), "started")
   })

@@ -31,7 +31,7 @@ To remove everything, ask to disconnect, then run `security delete-generic-passw
 
 ## What protects the person
 
-- The MCP runs over stdio and opens no port. Only the login listens, on `127.0.0.1`, on a free port, for up to five minutes. It never ends another process.
+- The MCP runs over stdio and opens no port. Only the login listens, on `127.0.0.1`, on a free port, for up to five minutes. It never ends a process of another program; the launcher only stops the npm that it started itself.
 - The login uses PKCE and a state that works once, and refuses a request with another `Host`.
 - The refresh token stays in the macOS keychain and the access token only in memory. Neither goes to a log, an error, or an answer.
 - No tool takes an address, a path, or a folder. The token goes only to the Google addresses listed in the code, and never follows a redirect.
