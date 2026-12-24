@@ -67,6 +67,9 @@ flowchart LR
     escrever_copywriting["escrever-copywriting"]
     extrair_historia["extrair-historia"]
   end
+  subgraph fashion["fashion"]
+    definir_molde["definir-molde"]
+  end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
@@ -145,6 +148,7 @@ flowchart LR
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
   publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> definir_molde
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda

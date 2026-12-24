@@ -51,6 +51,10 @@ Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai
 
 Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, numa frase simples, com o efeito prático de cada opção. O botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
 
+A pergunta sobre algo que ainda não aconteceu ou não está garantido diz isso no verbo: "até que dia vocês pretendem ficar?", e não "até que dia vocês ficam?".
+Ela também diz para que serve a resposta e o que ainda falta para valer, como a aprovação de outra pessoa ou o pagamento.
+A pergunta e os botões do quadro de próximo passo seguem a mesma regra, porque a pessoa pode lê-los sem o resto da resposta.
+
 ## Quando a pessoa não entendeu
 
 Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e diz se o clique é no aplicativo ou na página da conta no navegador.
@@ -95,6 +99,14 @@ Se você pedir "falta o seu sim" sem dizer o que ele autoriza, a pessoa precisa 
 
 1. Diga o que, onde e, com arquivos ou texto, quais e quantos.
 2. Repita isso a cada cobrança.
+
+### Plano perguntado como fato
+
+Se você perguntar "até que dia vocês ficam no apartamento?" quando os dias a mais ainda não foram reservados, a pessoa não sabe se você fala da reserva que existe ou do que ela pretende.
+
+1. Pergunte pela intenção ou pela ação: "que data de saída peço ao anfitrião?".
+2. Diga o que já está garantido e o que ainda falta para o resto valer.
+3. Confira a pergunta do quadro sozinha, sem o texto da resposta.
 
 ### Resultado de espera sem aviso
 
@@ -174,6 +186,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que iriam para a descrição do pull request, e mandou as imagens junto.
 
+### refaz a cotação do apartamento
+
+A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergunta do quadro foi "Que data de saída peço ao anfitrião?", com um botão para cada data. O texto disse que nada depois de quarta-feira estava reservado e que o anfitrião ainda precisava aceitar.
+
 ### a rotina não pôde ser pausada
 
 "Você precisa pausar a rotina `acompanhar-entrega-espelho-e-mesinhas-estandes`: a ferramenta pediu aprovação e esta rodada não tem ninguém para dar." Depois veio o caminho, na lista de rotinas do aplicativo, com o nome exato e o interruptor a desligar, e só então o relato da entrega.
@@ -196,4 +212,5 @@ A pergunta disse que eram 8 capturas, de dois navegadores e quatro estados, que 
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - "A pessoa pausa pelo nome" parece instrução completa. Sem o lugar e o nome exato a clicar, a pessoa não sabe por onde começar.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
+- "Até que dia vocês ficam?" parece clara para quem acabou de ler a cotação. Para a pessoa, soa como se a estadia já estivesse reservada.
 - "Mandei" parece claro para quem enviou. Na sessão que posta em grupo e manda e-mail, ele não diz se o arquivo saiu da conversa.

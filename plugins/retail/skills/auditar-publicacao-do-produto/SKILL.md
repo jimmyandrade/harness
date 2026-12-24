@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -59,11 +59,12 @@ Em cada canal com meio, confira se o produto existe, se está ativo e visível, 
 Confira também as fotos em todo canal com meio de leitura, sem exceção: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
 Abra o detalhe de cada variante: a miniatura vazia, um ícone de câmera ou as iniciais do nome no lugar da imagem contam como zero fotos. A variante sem foto que tem foto aprovada na fonte é divergência: diga qual foto aprovada falta no canal.
 Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
+No canal que pede tabela de medidas, confira se o produto tem tabela, se ela é a imagem do projeto ou a que o canal monta a partir de campos, e se traz os tamanhos à venda com as medidas do registro. Produto sem tabela, tabela montada pelo canal sem a pessoa ter pedido, ou tamanho à venda fora dela é divergência.
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
 ### Passo 5
 
-Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado.
+Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado. A tabela de medidas entra na linha do canal que a pede: qual tabela o canal mostra, os tamanhos dela e a divergência.
 Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 A foto sem par entra como proposta de trazê-la à fonte, ligada ao produto e à espera de revisão, sem aprovar por ela.
@@ -120,6 +121,13 @@ Se você disser que as fotos de um canal estão certas por um número que lembra
 2. Compare com a contagem de fotos que o canal mostrou.
 3. Sem limite registrado, diga que falta e recomende o campo.
 
+### Tabela de medidas fora da conferência
+
+Se você conferir o nome, o preço e as fotos e não abrir a tabela de medidas, o canal continua com a tabela genérica que ele mesmo monta, ou sem um tamanho à venda.
+
+1. No canal que pede tabela, veja se ela é a imagem do projeto ou a montada pelo canal.
+2. Compare os tamanhos e as medidas dela com os do registro.
+
 ### Gravação sem sim
 
 Se você criar ou mudar a página do registro por conta própria, o registro passa a mostrar o que ninguém confirmou.
@@ -143,6 +151,7 @@ Achei o produto e as três publicações no banco. Conferi a loja virtual, que m
 - O produto tem páginas repetidas para o mesmo canal: mostre todas e não escolha.
 - O canal tem mais fotos que o limite de fotos do canal: mostre a contagem e o limite e não escolha quais tirar.
 - O banco dos canais de venda não tem a página do canal ou o limite dele: diga que o limite falta, recomende o campo e não presuma.
+- O canal mostra a tabela de medidas que ele mesmo monta, e a pessoa pediu essa tabela: não é divergência; diga que foi a pedido.
 - O banco de publicações não está no workspace conectado: pare e peça. Não use outro banco.
 
 ## Pegadinhas
