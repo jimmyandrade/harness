@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -39,8 +39,14 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
-# `Gerador da tabela de medidas` é onde se faz a imagem da tabela de medidas do produto, como uma story do design system do projeto que recebe as medidas e exporta a imagem com a marca. Vazio: pergunte uma vez onde a imagem é feita e não monte a imagem à mão.
-"Gerador da tabela de medidas": ""
+# Sem story, pergunte uma vez; não monte à mão. Sem fundo, a cor da página do canal. Sem logo, a marca do projeto. Tabela nativa: `só a pedido` ou `não usar`.
+"Story da tabela de medidas": ""
+"Repositório da tabela de medidas": ""
+"Caminho da story da tabela de medidas": ""
+"URL da story da tabela de medidas": ""
+"Fundo da tabela de medidas": ""
+"Logo da tabela de medidas": ""
+"Tabela nativa do canal": "só a pedido"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -64,9 +70,9 @@ Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e 
 
 Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso e as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 
-A tabela de medidas que um canal pede é o guia de tamanhos do projeto, em imagem, feita em `Gerador da tabela de medidas` com as medidas do registro, como o banco de medidas do molde que `definir-molde` mantém, nunca de memória nem de outra peça. A imagem leva a marca do projeto e o fundo da cor da página de produto do canal, para se integrar à loja, e a legenda diz se a medida é da peça pronta ou do corpo.
+A tabela de medidas que um canal pede é o guia de tamanhos do projeto, em imagem, feita pela story com as medidas do registro, como o banco do `definir-molde`, nunca de memória nem de outra peça. A imagem leva logo e fundo dos parâmetros; a legenda diz se a medida é da peça pronta ou do corpo.
 
-Entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. A tabela que o próprio canal monta a partir de campos, como a nativa do TikTok Shop, só entra quando a pessoa pede, porque fica genérica e sem a marca.
+Entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. A tabela que o próprio canal monta a partir de campos, como a nativa do TikTok Shop, segue `Tabela nativa do canal`, porque fica genérica e sem a marca.
 
 Anote num comentário datado na página do produto as medidas usadas e o arquivo da imagem, para a próxima publicação, em qualquer canal, usar a mesma tabela.
 
@@ -241,7 +247,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 - O formulário do canal exige peso e medidas da embalagem, e o registro não tem: pergunte os valores, comente-os datados na página do produto e peça o OK para a propriedade de cada um.
 - O registro tem as medidas de um tamanho só, e o canal vende outros: peça as medidas que faltam, sem fazer a tabela da grade com um tamanho só.
-- O canal oferece montar a tabela de medidas por campos, e a pessoa não pediu: suba a imagem do gerador.
+- Tabela por campos no canal: siga `Tabela nativa do canal`.
 - Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
 - Produto sem coleção, ou coleção sem marca: trate como da marca da casa e diga que a coleção não tem marca.
 - O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
