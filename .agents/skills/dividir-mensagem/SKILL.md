@@ -3,7 +3,7 @@ name: dividir-mensagem
 description: Decide como o rascunho de uma mensagem sai, em mensagens curtas por ideia, numa só ou em partes numeradas pelo limite de caracteres, e devolve as mensagens na ordem do envio com a contagem de cada uma. Usada quando um texto de WhatsApp vai ser mostrado ou enviado, ou quando passa do limite. Não serve para escrever o texto, enviar a mensagem nem decidir o tom.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - enviar-mensagem-no-whatsapp
     - comunicar-novidade-do-produto
@@ -39,13 +39,16 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
+O endereço vai numa mensagem própria, só com ele, para quem recebe copiar de uma vez: rua, número, complemento, bairro e, quando houver, cidade e CEP, sem saudação, frase de abertura nem pontuação no fim.
+Ela vem logo depois da mensagem que o anuncia, e vale para todo rascunho, também com `Dividir em mensagens curtas` em `não`, em tipo de `Mensagem única para`, no comunicado e na lista numerada.
+
 Com `Dividir em mensagens curtas` em `sim`, como as pessoas costumam escrever no WhatsApp, divida o rascunho em mensagens, uma por ideia.
 
 Dois assuntos, como uma análise que se espera e uma extensão que se pede, nunca dividem o mesmo parágrafo. Eles seguem `Vários assuntos no rascunho`, e não a divisão por ideia.
 
 Um aviso com o anexo, o pedido de confirmação dele e uma pergunta sobre outro tema são três assuntos. Com `mensagens separadas`, o aviso vai com o anexo numa mensagem, o pedido de confirmação noutra, e o outro tema numa terceira, nessa ordem. A saudação do período fica só na primeira.
 
-Um rascunho de um tipo listado em `Mensagem única para` não se divide por ideia: vai numa mensagem, com uma linha em branco entre as ideias, até o limite.
+Um rascunho de um tipo listado em `Mensagem única para` não se divide por ideia: vai numa mensagem, com uma linha em branco entre as ideias, até o limite, com o endereço à parte.
 
 Com `Comunicado numa mensagem só` em `sim`, o comunicado de produto também não se divide por ideia, como `comunicar-novidade-do-produto` manda. Um pedido que acompanha o anúncio vai em outra mensagem, depois do comunicado.
 
@@ -77,6 +80,14 @@ Mostre cada mensagem num bloco de código próprio, na ordem do envio, para o te
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Endereço dentro da frase
+
+Se você escrever o endereço no meio de um parágrafo, quem recebe precisa selecionar o trecho à mão ou copiar a mensagem inteira e apagar o resto.
+
+1. Tire o endereço da frase e deixe nela só o anúncio, como "A entrega pode ser neste endereço:".
+2. Ponha o endereço na mensagem seguinte, sozinho.
+3. Mostre as duas em blocos separados, com a contagem de cada uma.
 
 ### Texto acima do limite enviado inteiro
 
@@ -135,6 +146,7 @@ Passava do limite. Cortei entre parágrafos em duas partes, deixei a saudação 
 
 ## Casos-limite
 
+- O pedido diz "uma mensagem só" e o texto tem um endereço: o endereço vai à parte mesmo assim, e a resposta diz isso antes do sim.
 - O pedido diz "uma mensagem só" e o texto passa do limite: avise uma vez, antes do sim, e envie em partes. Só envie inteiro se a pessoa insistir por escrito.
 - O rascunho é de um tipo em `Mensagem única para` e passa do limite: o limite vale, e ele vai em partes.
 - A lista numerada passa do limite: corte entre itens e mantenha o número de cada item.
@@ -144,6 +156,7 @@ Passava do limite. Cortei entre parágrafos em duas partes, deixei a saudação 
 
 ## Pegadinhas
 
+- O endereço parece parte da frase que o anuncia. Junto dela, a cópia leva a frase inteira.
 - "Uma mensagem só" parece pedir para ignorar o limite. O limite vale para todo rascunho, e o aviso vem uma vez, antes do sim.
 - O comunicado numa mensagem só parece isento do limite. Ele também vai em partes quando passa.
 - A despedida sozinha parece o fechamento certo. Com `Última mensagem que convida a abrir` em `sim`, a despedida vai no fim da mensagem anterior, e o fechamento é a frase curta que desperta a vontade de abrir.
