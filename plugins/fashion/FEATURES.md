@@ -10,9 +10,10 @@ Skills of the `fashion` plugin, for the fashion area, such as trims and care lab
 
 ### criar-estampa
 - **Stability**: experimental
-- **Description**: Create a print from a photo, from the cut-out element to the distributed motif and the seamless repeat
+- **Description**: Create a print from a photo or an existing base, from the cut-out element to the distributed motif and the seamless repeat
 - **Properties**:
   - Lives at `plugins/fashion/skills/criar-estampa/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Starts from a photo or an existing base, and redoes only the step that is missing
   - Corrects color first, then cuts out and treats the element, and records the background decision
   - Delivers the distributed motif as its own step, and does not close the repeat without a request
   - Spreads motifs with a seeded script and draws each one in the nine neighbor positions to close the repeat

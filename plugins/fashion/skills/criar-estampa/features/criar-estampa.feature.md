@@ -10,6 +10,14 @@
 - E recorta e trata o elemento principal antes da composição
 - E diz qual fundo foi decidido
 
+### Exemplo: Base existente
+
+- Dado que a pessoa envia uma base existente em vez de uma foto
+- Quando a habilidade começa
+- Então ela confere as etapas anteriores, a começar pela cor
+- E refaz só a que falta
+- Mas não sobrescreve a base recebida
+
 ## Regra: o motivo distribuído é uma entrega própria
 
 ### Exemplo: IA monta a composição

@@ -1,10 +1,10 @@
 ---
 name: criar-estampa
-description: Cria o desenho de uma estampa a partir de uma foto, do recorte ao motivo distribuído e ao raporte sem emenda. Usada quando a pessoa quer criar, repetir ou variar uma estampa, mesmo sem dizer raporte. NÃO serve para cadastrar a estampa ou o tecido.
+description: Cria o desenho de uma estampa a partir de uma foto ou de uma base existente, do recorte ao motivo distribuído e ao raporte sem emenda. Usada quando a pessoa quer criar, repetir ou variar uma estampa, mesmo sem dizer raporte. NÃO serve para cadastrar a estampa ou o tecido.
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-estampa
     - evoluir-habilidade
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Siga as etapas na ordem e não pule nenhuma.
+
+O ponto de partida é uma foto ou uma base existente, como um motivo já recortado, uma composição ou uma estampa que vai ser revisada. Com uma base, confira cada etapa anterior à dela, a começar pela cor, e refaça só a que falta.
 
 ```mermaid
 flowchart LR
@@ -110,6 +112,7 @@ Perguntei onde entrariam os filtros, expandi a grade, repeti os motivos nas nove
 ## Casos-limite
 
 - A pessoa já tem o elemento recortado com a cor certa: comece no fundo.
+- A pessoa pede para revisar uma estampa que já existe: trabalhe numa cópia dela e não a sobrescreva.
 - O desenho é uma textura contínua, sem formas: o script não serve. Diga isso e não entregue mistura com fantasma como pronta.
 - O motivo é maior que o módulo: aumente o módulo ou reduza a escala.
 
