@@ -4,9 +4,10 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - escrever-legenda-do-post
+    - extrair-historia
     - evoluir-habilidade
   models:
     - roteiro-de-video
@@ -35,6 +36,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 A saída padrão é um roteiro pronto para gravar no nicho da marca, rápido de aplicar. Não é pauta, lista de ideias nem tema solto. Esta habilidade devolve o roteiro. Guardar o roteiro num post é de quem chamou.
 
 Antes de escrever, leia as `Referências da estratégia de conteúdo` e tenha o tema, quem narra, o perfil autor, o público e o objetivo. O roteiro serve à estratégia que elas descrevem. O que as fontes não deixam inferir com segurança, pergunte uma vez. Não invente.
+
+Quando o vídeo conta a história de uma pessoa, a história chega pronta de `extrair-historia`, com o público, o momento de mudança e a mensagem. Sem ela, siga `extrair-historia` antes de escrever a primeira cena. O roteiro não muda os fatos nem o momento de mudança que ela entregou.
 
 ```mermaid
 flowchart LR
@@ -84,7 +87,7 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 - Cada cena tem a faixa de tempo, a ação e o texto na tela.
 - Só entra fato confirmado nas fontes. Memória encenada leva o selo DRAMATIZAÇÃO na tela.
 - Obra de referência entra como inspiração de linguagem. Não reproduza trilha, personagem, figurino nem cena.
-- O fechamento traz um convite ligado à experiência de quem assiste.
+- O fechamento traz um convite ligado à experiência de quem assiste. A mensagem vem logo depois do ponto mais alto de emoção, nunca antes dele.
 - A parte de gravar vem primeiro e curta: cenas, falas e texto na tela. Fontes, saídas para empecilhos e a análise vêm depois.
 - Marcação, ação de cena e direção de gravação nunca entram na fala, no texto na tela nem na legenda.
 
