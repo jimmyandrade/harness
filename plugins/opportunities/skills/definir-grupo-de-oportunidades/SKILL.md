@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.8.3"
   aliases:
     - definir-grupo
   related:
@@ -40,7 +40,9 @@ flowchart LR
 
 ### Passo 2
 
-A lista de grupos, a lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: no grupo, o título do grupo, o nome canônico, os aliases, o organizador, a empresa ou local padrão, o local fixo, os perfis oficiais, a etiqueta de e-mail do grupo, a categoria e as notas do grupo; na edição, a data da edição, o grupo da edição e os perfis da edição. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. A edição, com data, fica com `criar-oportunidade`. Saber se a edição já existe fica com `procurar-oportunidade`.
+A lista de grupos, a lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Este texto usa os conceitos: no grupo, o título do grupo, o nome canônico, os aliases, o organizador, a empresa ou local padrão, o local fixo, os perfis oficiais, a etiqueta de e-mail do grupo, a categoria e as notas do grupo; na edição, a data da edição, o grupo da edição e os perfis da edição.
+
+Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. A edição, com data, fica com `criar-oportunidade`. Saber se a edição já existe fica com `procurar-oportunidade`.
 
 Se o mapeamento não tiver o título do grupo, ou a lista de oportunidades não tiver o grupo da edição, pare antes de criar e diga qual falta. Um valor que caberia numa propriedade opcional ausente do mapeamento não vai para o corpo. Grave o resto e, no fim, liste esse valor e proponha criar a propriedade, com o nome, o tipo e a descrição que explica a pessoas e a IAs por que ela existe, dentro do limite de tamanho da ferramenta. Crie só com o sim da pessoa.
 
@@ -62,7 +64,9 @@ Oficina ou curso recorrente do mesmo organizador usa um grupo só, nomeado pelo 
 
 ### Passo 6
 
-O que é estável fica no grupo. Regra geral, canal oficial que se repete e princípio de curadoria vão nas notas do grupo. Organizador e empresa ou local padrão só quando não mudam entre edições. Local fixo só quando o evento é daquele lugar. Perfil social oficial, como o do evento ou da organização, vai nos perfis oficiais. Só relacione página de perfil que já existe. Não crie o perfil. Conta própria de uma edição fica nos perfis da edição, com `criar-oportunidade`. Link oficial recorrente vai nas notas do grupo, quando o grupo não tem link oficial. Endereço, horário, valor, formulário e vaga de uma data ficam na edição. Não grave isso no corpo. A etiqueta de e-mail do grupo guarda o nome inteiro da etiqueta das conversas do grupo, sem ano e sem data, e a etiqueta de cada data fica na edição, com `criar-oportunidade`.
+O que é estável fica no grupo. Regra geral, canal oficial que se repete e princípio de curadoria vão nas notas do grupo. Organizador e empresa ou local padrão só quando não mudam entre edições. Local fixo só quando o evento é daquele lugar. Perfil social oficial, como o do evento ou da organização, vai nos perfis oficiais. Só relacione página de perfil que já existe. Não crie o perfil.
+
+Conta própria de uma edição fica nos perfis da edição, com `criar-oportunidade`. Link oficial recorrente vai nas notas do grupo, quando o grupo não tem link oficial. Endereço, horário, valor, formulário e vaga de uma data ficam na edição. Não grave isso no corpo. A etiqueta de e-mail do grupo guarda o nome inteiro da etiqueta das conversas do grupo, sem ano e sem data, e a etiqueta de cada data fica na edição, com `criar-oportunidade`.
 
 Ao criar o grupo, grave o nome da etiqueta de e-mail dele, mesmo sem conversa ainda: `Pasta das etiquetas de oportunidades`, uma barra e o título do grupo, como `Projetos/Oportunidades/Festival Rota Sul`. Grupo existente com a etiqueta vazia recebe o nome na revisão. O Gmail não leva a etiqueta do grupo junto com a da edição: a conversa recebe as duas, e `organizar-emails` aplica.
 
@@ -70,7 +74,9 @@ A lição que uma edição ensina para as próximas, como confirmar antes o loca
 
 ### Passo 7
 
-No grupo, bloco de anotações, reunião, transcrição, resumo ou outro bloco de notas da pessoa fica inteiro. Não sugira apagar, arquivar, substituir, ocultar nem remover. O bloco é evidência, mesmo quando um fato dele também cabe numa propriedade. Na revisão do conteúdo, do corpo ou das anotações, leia o bloco para preencher a propriedade que a lista já tem. O bloco não vira checklist, resumo nem texto operacional, e não se copia de novo no corpo. Se o bloco não basta para afirmar, a propriedade fica vazia e a pendência fica nas notas do grupo. Não invente o dado nem a propriedade. Não preencha fórmula, rollup nem botão. Não invente categoria nem prioridade, salvo a categoria de formação ou curso do grupo de oficinas recorrentes, quando a lista tiver essa opção.
+No grupo, bloco de anotações, reunião, transcrição, resumo ou outro bloco de notas da pessoa fica inteiro. Não sugira apagar, arquivar, substituir, ocultar nem remover. O bloco é evidência, mesmo quando um fato dele também cabe numa propriedade. Na revisão do conteúdo, do corpo ou das anotações, leia o bloco para preencher a propriedade que a lista já tem.
+
+O bloco não vira checklist, resumo nem texto operacional, e não se copia de novo no corpo. Se o bloco não basta para afirmar, a propriedade fica vazia e a pendência fica nas notas do grupo. Não invente o dado nem a propriedade. Não preencha fórmula, rollup nem botão. Não invente categoria nem prioridade, salvo a categoria de formação ou curso do grupo de oficinas recorrentes, quando a lista tiver essa opção.
 
 ### Passo 8
 
