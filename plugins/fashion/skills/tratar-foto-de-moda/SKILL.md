@@ -28,7 +28,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Preparo local da foto": "sim"
 # `Feedbacks até a aprovação` nomeia a propriedade da foto que guarda quantas rodadas de feedback ela precisou até ser aprovada. Vazia, procure no banco das fotos o equivalente antes de perguntar.
 "Feedbacks até a aprovação": ""
-# `Fundo do produto isolado` vale `transparente` ou `branco`. `transparente` entrega PNG com canal alfa real, que serve sobre qualquer fundo, inclusive escuro e vídeo. `branco` entrega em branco puro `#FFFFFF`.
+# `Fundo do produto isolado` vale `transparente`, PNG com alfa, ou `branco`. Com `transparente`, o branco fica só para canal sem transparência.
 "Fundo do produto isolado": "transparente"
 "Modo de aprendizado": "perguntar"
 ```
@@ -67,9 +67,7 @@ Um tipo com pessoa modelo exige a foto de uma pessoa real fornecida. Nunca gere 
 
 ### Passo 4
 
-Na imagem de produto isolado, entregue o fundo que `Fundo do produto isolado` manda, e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
-
-Com `transparente`, entregue PNG com canal alfa real, confira os pixels transparentes e veja o PNG sobre branco e sobre escuro antes de aprovar. O branco puro `#FFFFFF` é só a versão derivada para o canal que não aceita transparência ou exige fundo branco, depois de ler a regra dele, e não substitui o PNG.
+Na imagem de produto isolado, use o `Fundo do produto isolado` e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
 
 Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte e o fundo resolvem. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
 
@@ -95,7 +93,7 @@ Nunca entregue só o fundo removido sobre a mesma silhueta torta. Reconstrua a a
 
 ### Passo 6
 
-Em peça vazada ou transparente, a área vazada também fica transparente no PNG, e a revisão a vê sobre branco e sobre escuro. Quando a entrega precisa de fundo, o branco ou claro é o padrão para publicação. O fundo preto ou escuro é teste ou variação editorial: gere-o como teste, avalie se ele achata a renda ou esconde os vazados, e mantenha `Precisa revisar` até a comparação humana. Não troque a versão branca pela preta sem confirmação explícita, e guarde as duas quando a pessoa pediu comparar.
+Em peça vazada ou transparente, o fundo branco ou claro é o padrão para publicação. O fundo preto ou escuro é teste ou variação editorial: gere-o como teste, avalie se ele achata a renda ou esconde os vazados, e mantenha `Precisa revisar` até a comparação humana. Não troque a versão branca pela preta sem confirmação explícita, e guarde as duas quando a pessoa pediu comparar.
 
 Registre nas observações qual fundo foi usado e os riscos visuais abertos.
 
@@ -215,12 +213,12 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### trate esta foto da calça no manequim preto
 
-Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei cós e barras sem mudar a modelagem e gerei em PNG transparente. A revisão achou um resíduo preto no gancho, regenerei e salvei como `Precisa revisar` até a comparação humana.
+Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei cós e barras sem mudar a modelagem e gerei sem fundo. A revisão achou um resíduo preto no gancho, regenerei e salvei como `Precisa revisar` até a comparação humana.
 
 ## Casos-limite
 
 - A foto vem sem anexo, só descrita: peça o anexo antes de gerar.
-- A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o fundo padrão.
+- A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o padrão.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
 - Não há ferramenta de imagem na sessão: procure antes nos MCPs conectados e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte que não passa na revisão.
 - O plano de uma ferramenta barra a geração depois de algumas peças: as outras seguem gerando, e só quando todas falharem diga quais peças ficaram sem foto, sem gerar só por texto.
@@ -234,12 +232,10 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 
 - A foto amadora parece motivo para pedir nova foto. Só um trecho que impede a leitura fiel pede foto complementar.
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
-- Um recorte limpo basta numa foto boa, e nas outras é matéria-prima da geração até passar na revisão do Passo 9.
 - Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
-- O fundo branco parece o padrão do e-commerce. Com `transparente`, o branco é só a versão do canal que não aceita transparência.
 
 ## Scripts disponíveis
 
