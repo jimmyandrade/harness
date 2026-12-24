@@ -1826,6 +1826,15 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses avoiding a duplicate, registering the disambiguation relation, creating the record, locking spelling, and deleting without an order
 
+### migrar-habilidade-legada
+
+Moves what a legacy skill page teaches into the harness skills.
+
+- Lives at `.agents/skills/migrar-habilidade-legada/SKILL.md`
+- Reads the whole page, with its properties, comments, and history, without assuming a structure
+- Shows the tabela-de-migracao output model with the destination of each rule, and changes nothing before the choice
+- Strikes only what was migrated, records the migration status, and never deletes the page
+
 ### organizar-emails
 - **Stability**: experimental
 - **Description**: Triage email with BASB/PARA and learn personal, work, or mixed context from reviewed messages

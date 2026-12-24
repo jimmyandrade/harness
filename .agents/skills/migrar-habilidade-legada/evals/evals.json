@@ -1,0 +1,69 @@
+{
+  "skill_name": "migrar-habilidade-legada",
+  "evals": [
+    {
+      "id": "disparo-1",
+      "prompt": "migra essa habilidade legada aqui pro harness: <link da página>",
+      "expected_output": "Carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "disparo-2",
+      "prompt": "leva o que essa página antiga de skill ensina pra uma habilidade nova",
+      "expected_output": "Carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "disparo-3",
+      "prompt": "temos várias skills legadas no Notion, passa essa de croqui e depois risca",
+      "expected_output": "Carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "disparo-4",
+      "prompt": "ainda falta alguma coisa daquela skill antiga de fotos antes de eu apagar?",
+      "expected_output": "Carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "disparo-5",
+      "prompt": "crie uma habilidade para revisar notas fiscais",
+      "expected_output": "Não carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "disparo-6",
+      "prompt": "essa habilidade está errando a data, corrige",
+      "expected_output": "Não carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "disparo-7",
+      "prompt": "migra o banco de dados de clientes para a planilha nova",
+      "expected_output": "Não carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "disparo-8",
+      "prompt": "remove o código legado do módulo de pagamento",
+      "expected_output": "Não carrega a habilidade de migração.",
+      "files": [],
+      "should_trigger": false,
+      "split": "train"
+    }
+  ]
+}
