@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop, com a imagem da tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.1"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -92,9 +92,9 @@ O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só a
 
 O que o registro não tem, como o peso e as medidas da embalagem que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
 
-A tabela de medidas não se pergunta: é a imagem do Passo 1 de `publicar-produto-fisico`, feita no gerador com as medidas do registro e o fundo branco da página de produto do TikTok Shop. Suba-a no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Se o envio de arquivo no quadro do aplicativo falhar, peça à pessoa que suba, com o nome do arquivo.
+A tabela de medidas não se pergunta: é a imagem do Passo 1 de `publicar-produto-fisico`, feita pela `Story da tabela de medidas` com as medidas do registro e o `Fundo da tabela de medidas`, que vazio é o branco da página de produto do TikTok Shop. Suba-a no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Se o envio de arquivo no quadro do aplicativo falhar, peça à pessoa que suba, com o nome do arquivo.
 
-Não use a tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, sem a pessoa pedir: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
+A tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, segue `Tabela de medidas nativa do canal` de `publicar-produto-fisico`: com `só a pedido`, use só quando a pessoa pedir; com `não`, não use. O motivo: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
 
 Depois de cada sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir. Confira também no Seller Center qual tabela de medidas aparece no produto, diga o que viu e anote no comentário do produto.
 
@@ -178,7 +178,7 @@ Se você pedir à pessoa a imagem da tabela de medidas, ou montá-la à mão, o 
 
 Se você montar a tabela pelos campos do Seller Center sem a pessoa pedir, ou não conferir a tabela depois da sincronização, a página do produto mostra uma imagem genérica, sem a marca.
 
-1. Use a tabela nativa só a pedido.
+1. Siga `Tabela de medidas nativa do canal`.
 2. Produto que já a tem: troque no Seller Center por Carregue uma imagem.
 3. Depois de cada sincronização, confira qual tabela aparece, diga o que viu e anote no comentário do produto.
 
@@ -226,7 +226,7 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 - O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
 - O envio de arquivo no quadro do aplicativo falha: peça à pessoa que suba a imagem, com o nome do arquivo, e confira a tabela depois.
 - O produto já tem no TikTok Shop a tabela nativa, que ninguém pediu: troque no Seller Center por Carregue uma imagem, com a imagem do gerador, e diga o que trocou.
-- A pessoa pede a tabela nativa do Seller Center: monte-a com as medidas do registro e anote o pedido no comentário do produto.
+- A pessoa pede a tabela nativa do Seller Center, com `Tabela de medidas nativa do canal` em `só a pedido`: monte-a com as medidas do registro e anote o pedido no comentário do produto.
 - A conferência depois da sincronização mostra outra tabela que a imagem subida: diga o que viu, suba a imagem de novo e anote no comentário do produto.
 - O TikTok Shop recusa o produto: diga o motivo que o aplicativo mostra e o que corrigir, sem pedir a sincronização de novo antes da correção.
 
