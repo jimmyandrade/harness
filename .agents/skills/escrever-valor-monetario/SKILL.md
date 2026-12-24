@@ -3,7 +3,7 @@ name: escrever-valor-monetario
 description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - definir-formato-do-preco
     - evoluir-habilidade
@@ -43,7 +43,11 @@ flowchart LR
 
 Uma propriedade numérica recebe só o número, sem símbolo e com o separador decimal que a ferramenta espera. O formato de moeda fica na configuração da propriedade.
 
-Todo texto gravado no Notion, numa propriedade ou no corpo, escreve o cifrão com barra invertida, como `R\$ 62,87`. O Notion lê o trecho entre dois cifrões sem barra como fórmula, e o texto sai ilegível. Releia o campo depois de gravar.
+Todo texto gravado no Notion, numa propriedade, no corpo ou num comentário, escreve o cifrão com barra invertida, como `R\$ 62,87`. O Notion lê o trecho entre dois cifrões sem barra como fórmula, e o texto sai ilegível.
+
+Releia o campo ou o comentário depois de gravar. O cifrão certo volta da leitura com a barra, e o que volta sem ela pode ter virado fórmula: grave de novo com a barra.
+
+Ao editar um texto que já existe, como um comentário regravado inteiro, ponha a barra em cada cifrão, também nos trechos que você não mudou.
 
 ### Passo 3
 
@@ -68,8 +72,8 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Se você gravar "de R$ 10 a R$ 20" sem barra, o Notion mostra uma fórmula entre os dois cifrões, e o texto some.
 
-1. Escreva `R\$` em cada valor.
-2. Releia o campo depois de gravar.
+1. Escreva `R\$` em cada valor, também num comentário e no texto antigo que você regrava.
+2. Releia o campo ou o comentário depois de gravar e confira que cada cifrão volta com a barra.
 
 ### Símbolo na propriedade numérica
 
@@ -109,6 +113,10 @@ Gravei 62.87 na propriedade numérica do valor e escrevi "R\$ 62,87" na descriç
 
 O projeto não guarda a moeda do grupo da oportunidade e não há pista de outra moeda. Registrei o valor na `Moeda do cifrão sem sigla`, disse que foi essa a fonte e não perguntei a moeda à organização.
 
+### corrija o dia da semana no comentário da reserva
+
+O comentário trazia dois valores em reais, e a leitura os devolveu sem barra. Regravei o texto inteiro com o dia certo e `R\$` nos dois valores, e reli: os dois voltaram com a barra.
+
 ## Casos-limite
 
 - O texto tem um só cifrão no Notion: a barra continua, para o próximo valor não fechar uma fórmula.
@@ -120,6 +128,7 @@ O projeto não guarda a moeda do grupo da oportunidade e não há pista de outra
 ## Pegadinhas
 
 - Um texto com valores em reais parece seguro para colar no Notion. Dois cifrões na mesma linha viram uma fórmula.
+- O texto lido do Notion parece pronto para regravar. O cifrão sem barra que ele traz vira fórmula de novo.
 - Uma propriedade numérica parece aceitar o valor como ele é escrito. Ela quer o número cru.
 - Um valor redondo parece mais limpo. O valor de um comprovante tem os centavos dele.
 - O cifrão sozinho parece dólar ou real. Nenhum dos dois vale por palpite: a moeda vem da ordem do Passo 3, e só a dúvida que ela não resolve vai à pessoa, nunca ao contato.

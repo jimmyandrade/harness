@@ -4,10 +4,11 @@ description: Sincroniza o status de tarefas, cards ou issues com o estado do pul
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.5"
+  version: "0.12.0"
   models:
     - relato-de-status-da-tarefa
   related:
+    - concluir-tarefa
     - criar-commit
     - criar-pull-request
     - evoluir-habilidade
@@ -117,6 +118,7 @@ Sem `Fluxo de status`, o status de destino fica como está. Antes de executar, r
 
 Com `Fluxo de status`, execute uma tarefa por vez, um passo do fluxo por vez.
 Sem `Fluxo de status`, não mude o status.
+Concluir segue `concluir-tarefa`.
 Depois do sim do plano, grave a ligação da tarefa marcada para gravar. Não existe atalho: se o destino não é o próximo status, passe por cada um no meio. Depois de cada transição, leia o status que o retorno trouxe, e só então dê o próximo passo na mesma tarefa. Se o nome da transição não existir, a mensagem de erro lista as que existem: use essa lista para saber onde a tarefa está.
 
 Chamada negada ou com erro para a execução daquela tarefa. Anote "não feito" e o status em que ela ficou, lido do último retorno que deu certo. Não repita a chamada, não contorne por outra ferramenta e siga com as outras tarefas. Só repita com o ok da pessoa, depois de reler o status.

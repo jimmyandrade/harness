@@ -1,11 +1,13 @@
 ---
 name: definir-roteiro-de-video
-description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, nem gerar o vídeo por IA.
-compatibility: Precisa de internet.
+description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, montar a prévia com as gravações, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, nem gerar o vídeo por IA.
+compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.4.3"
+  version: "0.7.0"
   related:
+    - escrever-legenda-do-post
+    - extrair-historia
     - evoluir-habilidade
   models:
     - roteiro-de-video
@@ -21,8 +23,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e sai marcada como inferida.
 "Arquétipos da marca": []
+# `Referências de roteiro de vídeo` lista as fontes de formato e de técnica da marca, como o banco de benchmarking, os exemplos de formato editorial e os recursos de aprendizado sobre roteiro. Vazio quer dizer que o formato vem do pedido.
+"Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
+# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada), `size`, `fill`, `stroke` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `maxWidth`, `frameColor` e `frameWidth`. Chave ausente usa o padrão do script: fonte do sistema em negrito, branca com contorno preto.
+"Estilo da prévia de vídeo": {}
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -33,11 +39,16 @@ A saída padrão é um roteiro pronto para gravar no nicho da marca, rápido de 
 
 Antes de escrever, leia as `Referências da estratégia de conteúdo` e tenha o tema, quem narra, o perfil autor, o público e o objetivo. O roteiro serve à estratégia que elas descrevem. O que as fontes não deixam inferir com segurança, pergunte uma vez. Não invente.
 
+Quando o vídeo conta a história de uma pessoa, a história chega pronta de `extrair-historia`, com o público, o momento de mudança e a mensagem. Sem ela, siga `extrair-historia` antes de escrever a primeira cena. O roteiro não muda os fatos nem o momento de mudança que ela entregou.
+
 ```mermaid
 flowchart LR
-  E{A entrada é?} -->|tema, peça ou evento| P3[Passo 3]
+  E{A entrada é?} -->|tema, peça ou evento| B{Há benchmark de vídeo?}
+  B -->|sim| P2
+  B -->|não| P3[Passo 3]
   E -->|roteiro de referência| P2[Passo 2]
   E -->|roteiro para revisar| P6[Passo 6]
+  E -->|gravações para a prévia| P7[Passo 7]
   P2 --> P3
   P3 --> T[Habilidade de tom de voz]
   T --> P4[Passo 4]
@@ -47,8 +58,14 @@ flowchart LR
 
 Um roteiro de referência, com ou sem a análise, é referência direta.
 
+Sem referência no pedido, procure nas `Referências de roteiro de vídeo` um benchmark do formato de vídeo pedido, com roteiro, transcrição ou análise. Achado um, ele é a estrutura obrigatória: defina o formato por ele antes de propor fala, cena ou CTA.
+
+O roteiro novo segue a ordem do benchmark, como abertura, conflito, contraste, revelação, conexão com o público, moral e fechamento. Não o cite só como inspiração: mostre qual etapa dele cada cena repete.
+
+Mantenha os gatilhos, o ritmo, a tensão e a virada. Não repita o assunto, o personagem, a tese nem a situação do benchmark.
+
 1. Nomeie os princípios que o fizeram performar: relevância emocional, conflito universal, contraste, familiaridade ou o que a análise der. Use exatamente esses princípios.
-2. Mantenha o esqueleto, a tensão emocional e os gatilhos narrativos. Troque o tema literal por um do nicho da marca, com o mesmo peso emocional.
+2. Mantenha o esqueleto e os gatilhos narrativos. Troque o tema literal por um do nicho da marca, com o mesmo peso emocional.
 3. Personagem real ou famoso na referência pede personagem real, verificável e tão conhecido quanto. Busque na web uma história real que encaixe. Sem um nome seguro, pergunte.
 4. Cada fato do roteiro leva a fonte, com link verificável.
 
@@ -58,13 +75,22 @@ A originalidade está na estrutura e nos gatilhos reaproveitados, não em ficç�
 
 Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
-- O gancho ocupa de 0 a 3 segundos. Começa no conflito, na provocação ou na pergunta, sem saudação.
+- O gancho ocupa de 0 a 3 segundos. Começa no conflito, na provocação, na curiosidade ou na pergunta, sem saudação nem aviso do que vai ser dito, como "vim aqui falar de".
+- O gancho é direto, em primeira pessoa, com uma experiência ou observação concreta de quem fala, e traz um convite, explícito ou implícito. O vídeo entrega o que ele promete, sem "parte 2" nem "continua".
+- Teste o gancho: numa ligação de 3 segundos, essa frase única faria a pessoa ligar de volta? Sem certeza de qual funciona, ofereça 5 opções e deixe a pessoa escolher uma.
+- Quem assiste não conhece a marca: o vídeo se entende sozinho, sem jargão interno nem referência a outro post.
+- A história opõe dois estados com clareza, como antes e depois ou aparência e verdade, e tem uma virada em que o público entende o que estava por trás.
+- A tensão acontece em situações que o público da marca reconhece na própria vida.
+- O fechamento entrega uma moral que dá para aplicar, sem palestra nem autoajuda.
+- Humor só quando ligado ao nicho, e o vídeo ainda ensina ou conta algo útil.
+- Corte o que não acrescenta informação, desejo ou prova.
 - Cada fala vai em blockquote, com a marcação entre colchetes antes do texto falado. A marcação serve à gravação, à direção e à voz gerada por IA.
-- A marcação é específica: nomeia quem fala, o tom, o ritmo, o volume, a palavra da ênfase e o ponto da pausa. Tom genérico, como normal ou neutro, não serve.
+- A marcação é específica: nomeia quem fala, o tom, o ritmo, o volume, a palavra da ênfase e o ponto da pausa. Tom genérico, como normal, neutro, natural ou "no tom da marca", não serve.
+- Cada marcação se entende sozinha, em uma linha, no idioma do roteiro, para servir de instrução a um modelo de voz. Em dublagem ou outro idioma, ela diz o idioma e o sotaque.
 - Cada cena tem a faixa de tempo, a ação e o texto na tela.
 - Só entra fato confirmado nas fontes. Memória encenada leva o selo DRAMATIZAÇÃO na tela.
 - Obra de referência entra como inspiração de linguagem. Não reproduza trilha, personagem, figurino nem cena.
-- O fechamento traz um convite ligado à experiência de quem assiste.
+- O fechamento traz um convite ligado à experiência de quem assiste. A mensagem vem logo depois do ponto mais alto de emoção, nunca antes dele.
 - A parte de gravar vem primeiro e curta: cenas, falas e texto na tela. Fontes, saídas para empecilhos e a análise vêm depois.
 - Marcação, ação de cena e direção de gravação nunca entram na fala, no texto na tela nem na legenda.
 
@@ -76,13 +102,18 @@ Para cada empecilho provável de gravar, o roteiro já traz a saída executável
 
 ### Passo 5
 
-Feche com a análise de por que o roteiro vai funcionar: os princípios do Passo 2 ou do tema, o que a pessoa precisa entender, como o texto se conecta com ela e o que faz sentir.
+Feche com a análise de por que o roteiro vai funcionar: os princípios do Passo 2 ou do tema e onde cada um aparece no roteiro novo, o que a pessoa precisa entender, como o texto se conecta com ela, o que faz sentir e por que isso segura até o fim e faz compartilhar.
+
+Entregue também a versão mínima: o que gravar primeiro, só com o celular e em pouco tempo, sem perder a intenção. Para a legenda, siga `escrever-legenda-do-post`.
 
 ### Passo 6
 
 Valide antes de mostrar. Corrija e repita até passar.
 
-- [ ] Gancho sem saudação, em até 3 segundos.
+- [ ] Gancho sem saudação, em até 3 segundos, resolvido no próprio vídeo.
+- [ ] Com benchmark, cada cena tem a etapa dele que repete.
+- [ ] Há contraste, virada e moral.
+- [ ] Há uma versão mínima.
 - [ ] Toda fala está em blockquote, com a marcação específica antes.
 - [ ] Nenhuma marcação, ação de cena ou direção de gravação aparece na fala, no texto na tela ou fora do roteiro.
 - [ ] Todo fato tem fonte. Nada foi inventado.
@@ -91,6 +122,14 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] A persona segue `Arquétipos da marca`, ou sai marcada como inferida.
 
 ### Passo 7
+
+A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
+
+Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+
+Antes de mostrar, olhe um quadro de cada corte e a capa: o texto não cobre o rosto nem a peça, nada sai da borda e cada aviso do script vai na resposta.
+
+### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -133,6 +172,13 @@ Se você escolher áudio viral ou meme fora do nicho, o vídeo atrai quem não �
 1. Use áudio licenciado e ligado ao tema.
 2. Sem licença, recrie com voz original ou trilha instrumental discreta.
 
+### Prévia montada à mão
+
+Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a prévia muda de um dia para o outro e os mesmos erros voltam.
+
+1. Escreva só a lista de cortes e rode o script.
+2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -147,6 +193,8 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Casos-limite
 
+- A pessoa pede a prévia sem gravação: entregue o roteiro e diga o que gravar primeiro.
+- Sem `swiftc`, fora do macOS: tire o texto da lista de cortes, monte a prévia sem texto na tela e diga isso.
 - A referência usa pessoa famosa e a busca não acha história segura: pergunte quem usar.
 - A pessoa diz que não tem tempo ou equipamento: o roteiro já traz a versão possível com o que há.
 - O áudio da referência não está liberado: recrie com voz original.
@@ -164,6 +212,6 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg` monta a prévia e, com `--cover`, a capa. O formato da lista de cortes está no `--help`.
 
-1. Não há script para executar.
+1. No Passo 7, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.

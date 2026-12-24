@@ -35,9 +35,10 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Audit on which sales channels a physical product is published, comparing the project's publication record with what each channel shows, and propose what to record
 - **Properties**:
-  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.4.0
   - Does not publish or fix the product
   - Reads `Fonte da verdade das fotos` and reports each channel photo with no counterpart there, or with one not yet approved
+  - In a channel that asks for a size chart, checks that the product has one, whether it is the project's image or the one the channel builds, and that it has every size on sale with the measurements of the registry, and reports a missing chart, a channel-built chart nobody asked for, or a size on sale left out of it
 - **Test Criteria**:
   - [x] The skill is present at that path
 
@@ -123,6 +124,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Opens with the product sold; an included accessory comes after, with the ways to use it at the end; an accessory sold alone opens its own description
   - Keeps the SEO title and meta description on the product, within their limits, and checks every version against the vocabulary
   - Reads whether each channel takes rich text: names of products and collections in bold, foreign words in italics; plain text gets hyphen lists
+  - Follows `extrair-historia` for the story of a person the text tells
   - Hands the writing to the `copywriter` agent when the project has it
   - Does not publish to a channel or set the price
 - **Test Criteria**:
@@ -215,6 +217,8 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Leaves what only the BlackZAP judges, such as the campaign and the offer price, to publicar-produto-fisico-na-blackzap
   - Reads every property of the product and its variants and carries every useful fact to the channel, even when the channel does not require it
   - Asks for a field the channel needs that the registry lacks and records the answer in the registry, or in a dated comment on the product page when the registry has no property, recommending the property without creating it
+  - Treats the size chart a channel asks for as the project's size guide image, made in `Gerador da tabela de medidas` with the measurements of the registry, such as the measurements database definir-molde keeps, with the brand, the background of the channel's product page, and a caption saying whether a measurement is of the finished piece or of the body
+  - Puts every size on sale in the chart, leaves out and names a size with no recorded measurement, uses the chart a channel builds from fields only on request, and notes the measurements and the image file in a dated comment on the product page
   - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
   - Finds every product of a brand through the brands of its collection, one brand or more in a collab, to take that brand off every channel
   - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
@@ -240,14 +244,17 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 
 ### publicar-produto-fisico-na-shopify
 - **Stability**: experimental
-- **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop
+- **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop, with the size chart image
 - **Properties**:
   - Lives at `plugins/retail/skills/publicar-produto-fisico-na-shopify/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Keeps `publicar-produto-fisico-na-loja-virtual` and `definir-produto-na-loja` in `metadata.aliases`
   - Follows publicar-produto-fisico for every rule all channels share, and reaches the store through the Shopify adapter of that skill
   - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
   - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
-  - Asks for the weight, package size, and size chart image the TikTok Shop form requires when the registry lacks them, instead of inventing them
+  - Asks for the weight and package size the TikTok Shop form requires when the registry lacks them, instead of inventing them
+  - Makes the size chart image with the white background of the TikTok Shop product page and uploads it to the size chart field of the app form before saving and syncing, asking the person to upload it when the file upload fails
+  - Uses the native Seller Center size chart only on request, replaces one nobody asked for with the uploaded image, and never creates the product in TikTok Shop
+  - Checks in Seller Center which size chart shows after every sync, says what it saw, and notes it in the product comment
   - Does not register the product, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path

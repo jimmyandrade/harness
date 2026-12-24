@@ -1,5 +1,77 @@
 # Changelog
 
+## [1.173.0](https://github.com/jimmyandrade/harness/compare/v1.172.0...v1.173.0) (2026-12-24)
+
+
+### Features
+
+* **extrair-historia:** draw out a person's story around the moment of change ([#2190](https://github.com/jimmyandrade/harness/issues/2190)) ([1720c6a](https://github.com/jimmyandrade/harness/commit/1720c6a6270782d40a6e1c47e4ad2567706d46a4))
+* **migrar-habilidade-legada:** add the skill that migrates a legacy skill page ([#2189](https://github.com/jimmyandrade/harness/issues/2189)) ([56f4b8d](https://github.com/jimmyandrade/harness/commit/56f4b8d49edcb78e44aff346bc415b8ebe3847f0))
+* **retail:** treat the size chart as a project image ([#2193](https://github.com/jimmyandrade/harness/issues/2193)) ([8bf42cb](https://github.com/jimmyandrade/harness/commit/8bf42cb38254b153867091d78b50226906a1724c))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** ask about a plan as a plan, not as a settled fact ([#2166](https://github.com/jimmyandrade/harness/issues/2166)) ([f2588e9](https://github.com/jimmyandrade/harness/commit/f2588e90d8538ad07dc70f67caf197b3c906d991))
+* **vocabulary:** point the package exports at the compiled JavaScript ([#2188](https://github.com/jimmyandrade/harness/issues/2188)) ([f1ec5be](https://github.com/jimmyandrade/harness/commit/f1ec5bec9746571ea848459c2cd9ba496aff87b7))
+
+## [1.172.0](https://github.com/jimmyandrade/harness/compare/v1.171.1...v1.172.0) (2026-12-24)
+
+
+### Features
+
+* **content:** bring over the rules left in the legacy video, Reel and planning skills ([#2182](https://github.com/jimmyandrade/harness/issues/2182)) ([de10947](https://github.com/jimmyandrade/harness/commit/de10947eaed94a591db0e47f7ebd4c1c7872f6d7))
+* create prints and record their line, state and version ([#2184](https://github.com/jimmyandrade/harness/issues/2184)) ([498219e](https://github.com/jimmyandrade/harness/commit/498219e60744737b80dfa2c1768f81cbba83a7fb))
+* **criar-estampa:** also start from an existing base ([#2186](https://github.com/jimmyandrade/harness/issues/2186)) ([c98efd8](https://github.com/jimmyandrade/harness/commit/c98efd85a0b8b26437cc3b2125ece1047dd577ad))
+
+
+### Bug Fixes
+
+* **vocabulary:** take over the install lock of a dead launcher at once ([#2180](https://github.com/jimmyandrade/harness/issues/2180)) ([da869fe](https://github.com/jimmyandrade/harness/commit/da869fe86557813d05c03547fa764f3f70396ae3))
+
+## [1.171.1](https://github.com/jimmyandrade/harness/compare/v1.171.0...v1.171.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **vocabulary:** say how to point at the glossary when the folder is missing ([#2172](https://github.com/jimmyandrade/harness/issues/2172)) ([8a8528f](https://github.com/jimmyandrade/harness/commit/8a8528f7f716d3397d2aff70cd84cb6cbe7fee10))
+
+## [1.171.0](https://github.com/jimmyandrade/harness/compare/v1.170.0...v1.171.0) (2026-12-23)
+
+
+### Features
+
+* **concluir-tarefa:** record the proof of each done item before closing a task ([#2169](https://github.com/jimmyandrade/harness/issues/2169)) ([1760aea](https://github.com/jimmyandrade/harness/commit/1760aea8f51fdbd794001cd98c76c60c1a1b218a))
+
+## [1.170.0](https://github.com/jimmyandrade/harness/compare/v1.169.0...v1.170.0) (2026-12-23)
+
+
+### Features
+
+* **criar-carrossel-do-instagram:** bring over the acceptance criteria left in the legacy skill ([#2167](https://github.com/jimmyandrade/harness/issues/2167)) ([05463df](https://github.com/jimmyandrade/harness/commit/05463df4e7b03b90053768003f0d66ad965c1c3a))
+
+## [1.169.0](https://github.com/jimmyandrade/harness/compare/v1.168.0...v1.169.0) (2026-12-22)
+
+
+### Features
+
+* **responder-a-pessoa:** report every decision with its reason ([#2164](https://github.com/jimmyandrade/harness/issues/2164)) ([a751c71](https://github.com/jimmyandrade/harness/commit/a751c7123faf5a38c61ed8d5d7b323b3e912e20e))
+
+## [1.168.0](https://github.com/jimmyandrade/harness/compare/v1.167.0...v1.168.0) (2026-12-22)
+
+
+### Features
+
+* **cotar-hospedagem:** read reviews first, weigh the plate restriction and link the listing ([#2159](https://github.com/jimmyandrade/harness/issues/2159)) ([e3d025f](https://github.com/jimmyandrade/harness/commit/e3d025ffcf20abef9d43c4456251a013e0ae08ad))
+* **definir-empresa:** relate the skill that reviewed the company ([#2145](https://github.com/jimmyandrade/harness/issues/2145)) ([d689827](https://github.com/jimmyandrade/harness/commit/d689827554206f6397f46b68d926587078f4cab1))
+* **skills:** AI suggestion follows the registry, price moves to history, archive pieces are priced and published ([#2154](https://github.com/jimmyandrade/harness/issues/2154)) ([ab7e62c](https://github.com/jimmyandrade/harness/commit/ab7e62c3c154edf43168e0db7ac1b0e7b164db51))
+* **usar-whatsapp-web:** copy each chat history into a meeting notes block on its profile and check what Notion saved ([#2157](https://github.com/jimmyandrade/harness/issues/2157)) ([4f41afd](https://github.com/jimmyandrade/harness/commit/4f41afdb61a5843adb078e3b3ea6b418a7f40b69))
+
+
+### Bug Fixes
+
+* escape currency signs and link addresses in Notion comments ([#2160](https://github.com/jimmyandrade/harness/issues/2160)) ([7e02137](https://github.com/jimmyandrade/harness/commit/7e02137647dc8b548dae0585b91ca8754f2bfeda))
+
 ## [1.167.0](https://github.com/jimmyandrade/harness/compare/v1.166.0...v1.167.0) (2026-12-21)
 
 

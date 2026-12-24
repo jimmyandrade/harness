@@ -14,7 +14,7 @@
     "typescript": "7.0.2"
   },
   "name": "harness",
-  "version": "1.167.0",
+  "version": "1.173.0",
   "scripts": {
     "build": "tsc -p vocabulary/tsconfig.build.json",
     "prepare": "npm run build",
@@ -22,8 +22,17 @@
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "exports": {
-    "./vocabulary/types": "./vocabulary/types.ts",
-    "./vocabulary/mcp": "./vocabulary/api/mcp/index.ts",
-    "./vocabulary/mcp-http": "./vocabulary/api/shared/mcp-http.ts"
+    "./vocabulary/types": {
+      "types": "./vocabulary/dist/types.d.ts",
+      "default": "./vocabulary/dist/types.js"
+    },
+    "./vocabulary/mcp": {
+      "types": "./vocabulary/dist/mcp/index.d.ts",
+      "default": "./vocabulary/dist/mcp/index.js"
+    },
+    "./vocabulary/mcp-http": {
+      "types": "./vocabulary/dist/shared/mcp-http.d.ts",
+      "default": "./vocabulary/dist/shared/mcp-http.js"
+    }
   }
 }

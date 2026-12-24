@@ -11,6 +11,12 @@ Funcionalidade: Escrever valor monetário
       Então cada cifrão vai com barra invertida
       E ela relê o campo depois de gravar
 
+    Exemplo: Comentário regravado com valores em reais
+      Dado que um comentário do Notion traz dois valores em reais
+      Quando a habilidade corrige outro trecho e regrava o comentário inteiro
+      Então cada cifrão vai com barra invertida
+      E ela relê o comentário e confere que cada cifrão volta com a barra
+
   Regra: a propriedade numérica recebe o número
 
     Exemplo: Valor do combustível
