@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -27,9 +27,24 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada), `size`, `fill`, `stroke` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `maxWidth`, `frameColor` e `frameWidth`. Chave ausente usa o padrão do script: fonte do sistema em negrito, branca com contorno preto.
-"Estilo da prévia de vídeo": {}
-# `Zonas do Reel` são as medidas do quadro 1080×1920, em pixels a partir do topo e da esquerda.
+# `Quadro da prévia de vídeo` é o tamanho do vídeo em pixels, `width` e `height`, e os quadros por segundo, `fps`.
+# Chave que o projeto não define fica com o valor abaixo.
+"Quadro da prévia de vídeo":
+  width: 1080
+  height: 1920
+  fps: 30
+# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada, vazio é a do sistema em negrito),
+# `size`, `fill`, `stroke` e `frameColor` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `frameWidth` e, opcional, `maxWidth`.
+# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`. Chave que o projeto não define fica com o valor abaixo.
+"Estilo da prévia de vídeo":
+  font: ""
+  size: 76
+  fill: "#FFFFFF"
+  stroke: "#000000"
+  strokeWidth: 22
+  frameColor: "#FFFFFF"
+  frameWidth: 16
+# `Zonas do Reel` são as medidas sobre o `Quadro da prévia de vídeo`, em pixels a partir do topo e da esquerda.
 # `top`, `bottom`, `left` e `right` limitam a área que a interface do aplicativo não cobre.
 # `textCentre` é a faixa do centro do texto principal e `textY` a altura padrão dele.
 # `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
@@ -118,7 +133,7 @@ O texto na tela sai do roteiro já com as quebras de linha, uma linha do roteiro
 - Palavra com hífen nunca se parte no hífen: se não cabe, desce inteira.
 - Uma frase nova, ou a assinatura que fecha depois de uma saudação, começa em linha nova.
 
-Em todo Reel 1080×1920, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
+Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
 
 - Margens sem texto nem imagem: acima de `top`, à esquerda de `left`, à direita de `right` e abaixo de `bottom`, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
 - Legenda e texto principal: no meio, com o centro dentro de `textCentre`, nunca embaixo, com largura até a distância entre `left` e `right`.
@@ -152,9 +167,9 @@ Valide antes de mostrar. Corrija e repita até passar.
 
 ### Passo 7
 
-A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
+A prévia junta as gravações da pessoa num vídeo vertical no `Quadro da prévia de vídeo`, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
 
-Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, as zonas vêm de `Zonas do Reel`, escritas inteiras em `zones`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
 Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.

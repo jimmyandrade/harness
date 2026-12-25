@@ -123,8 +123,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Uses a video benchmark from `Referências de roteiro de vídeo`, when there is one, as the required structure, and shows which step of it each scene repeats
   - Writes a hook that pays off in the same video, a contrast, a turn, an applicable moral and a minimum version to record
   - Takes the story of a person from `extrair-historia`, without changing its facts or its moment of change, and places the message right after the emotional peak
-  - Assembles a 1080×1920, 30 fps preview from the person's recordings with `scripts/render_video_preview.py`, with on-screen text, overlaid images and an optional cover, styled by `Estilo da prévia de vídeo`
-  - Keeps text, images and the framing of a 1080×1920 Reel inside the zones of `Zonas do Reel`, clear of the app interface, and checks each cut with the zones drawn over one frame before delivering
+  - Assembles a vertical preview from the person's recordings with `scripts/render_video_preview.py`, with on-screen text, overlaid images and an optional cover, sized by `Quadro da prévia de vídeo` and styled by `Estilo da prévia de vídeo`
+  - Keeps text, images and the framing of a Reel inside the zones of `Zonas do Reel`, clear of the app interface, and checks each cut with the zones drawn over one frame before delivering
   - Writes the line breaks of the on-screen text by meaning, never splitting a hyphenated word, and the preview shrinks the font instead of wrapping
 - **Test Criteria**:
   - [x] The skill is present at that path

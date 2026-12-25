@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Assemble a vertical 1080x1920, 30 fps video preview from a JSON list of cuts.
+"""Assemble a vertical video preview from a JSON list of cuts.
 
 Usage: render_video_preview.py SPEC.json OUTPUT.mp4 [--cover COVER.jpg] [--check FOLDER]
 
-SPEC holds "source" (default video of every cut), "zones", "style" (optional) and "cuts". Each cut has
+SPEC holds "source" (default video of every cut), "frame", "zones", "style" and "cuts". Each cut has
 "start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
 the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
 "rotation" (degrees, clockwise). The lines of "text" break only at "\\n": the script never
 wraps, it shrinks the font until the widest line fits "maxWidth". "cover" has the fields of a cut, without "duration", and is
 required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
+
+"frame" holds "width" and "height" of the video, even numbers of pixels, and "fps". "style" holds
+"font" (empty for the bold system font), "size", "fill", "stroke", "strokeWidth" (percentage of
+the size), "frameColor", "frameWidth" and, optionally, "maxWidth". The script has no default for
+any of them.
 
 "zones" holds the Reel zones, in pixels from the top and the left, all required: "top", "bottom",
 "left" and "right" bound the area the app interface does not cover; "textCentre" is the band the
@@ -31,21 +36,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-WIDTH, HEIGHT, FPS = 1080, 1920, 30
+FRAME_KEYS = ("width", "height", "fps")
+STYLE_NUMBERS = ("size", "strokeWidth", "frameWidth")
+STYLE_KEYS = (*STYLE_NUMBERS, "font", "fill", "stroke", "frameColor")
 ZONE_NUMBERS = ("top", "bottom", "left", "right", "textY", "eyesY", "minFontShare")
 ZONE_KEYS = (*ZONE_NUMBERS, "textCentre", "imageBoxes")
-STYLE = {
-    "font": "",
-    "size": 76,
-    "fill": "#FFFFFF",
-    "stroke": "#000000",
-    "strokeWidth": 22,
-    "maxWidth": None,
-    "frameColor": "#FFFFFF",
-    "frameWidth": 16,
-}
-
-
 class SpecError(Exception):
     pass
 
@@ -74,15 +69,40 @@ def is_band(value):
             and value[0] < value[1])
 
 
-def load_zones(zones):
-    if not isinstance(zones, dict):
-        raise SpecError('"zones" is missing: give the Reel zones')
-    unknown = set(zones) - set(ZONE_KEYS)
+def group(spec, name, keys, kind, optional=()):
+    """The object "name" of the spec, with every one of the keys and no other but the optional."""
+    values = spec.get(name)
+    if not isinstance(values, dict):
+        raise SpecError(f'"{name}" is missing')
+    unknown = set(values) - set(keys) - set(optional)
     if unknown:
-        raise SpecError(f"unknown zone keys: {', '.join(sorted(unknown))}")
-    absent = [key for key in ZONE_KEYS if key not in zones]
+        raise SpecError(f"unknown {kind} keys: {', '.join(sorted(unknown))}")
+    absent = [key for key in keys if key not in values]
     if absent:
-        raise SpecError(f'"zones" is missing: {", ".join(absent)}')
+        raise SpecError(f'"{name}" is missing: {", ".join(absent)}')
+    return values
+
+
+def load_frame(spec):
+    frame = group(spec, "frame", FRAME_KEYS, "frame")
+    for key in ("width", "height"):
+        value = frame[key]
+        if not isinstance(value, int) or value < 2 or value % 2:
+            raise SpecError(f'frame: "{key}" must be an even number of pixels')
+    number(frame, "fps", "frame", minimum=1)
+    return frame
+
+
+def load_style(spec, zones):
+    style = group(spec, "style", STYLE_KEYS, "style", optional=("maxWidth",))
+    style = {"maxWidth": zones["right"] - zones["left"], **style}
+    for key in (*STYLE_NUMBERS, "maxWidth"):
+        number(style, key, "style", minimum=0)
+    return style
+
+
+def load_zones(spec):
+    zones = group(spec, "zones", ZONE_KEYS, "zone")
     for key in ZONE_NUMBERS:
         number(zones, key, "zones", minimum=0)
     if not is_band(zones["textCentre"]):
@@ -93,7 +113,7 @@ def load_zones(zones):
     return zones
 
 
-def load_shot(item, spec, base, where, duration_needed):
+def load_shot(item, spec, base, where, fps=None):
     shot = {
         "source": existing(base, item.get("source") or spec.get("source"), f'{where} "source"'),
         "start": number(item, "start", where, default=0, minimum=0),
@@ -101,8 +121,8 @@ def load_shot(item, spec, base, where, duration_needed):
         "textY": number(item, "textY", where, default=spec["zones"]["textY"]),
         "images": [],
     }
-    if duration_needed:
-        shot["duration"] = number(item, "duration", where, minimum=1 / FPS)
+    if fps:
+        shot["duration"] = number(item, "duration", where, minimum=1 / fps)
     for index, image in enumerate(item.get("images", []), 1):
         at = f"{where}, image {index}"
         shot["images"].append(
@@ -118,18 +138,15 @@ def load_shot(item, spec, base, where, duration_needed):
 
 
 def load_spec(spec, base):
-    unknown = set(spec.get("style", {})) - set(STYLE)
-    if unknown:
-        raise SpecError(f"unknown style keys: {', '.join(sorted(unknown))}")
-    zones = load_zones(spec.get("zones"))
-    style = {**STYLE, "maxWidth": zones["right"] - zones["left"], **spec.get("style", {})}
+    frame, zones = load_frame(spec), load_zones(spec)
+    style = load_style(spec, zones)
     if not spec.get("cuts"):
         raise SpecError('"cuts" is empty')
-    cuts = [load_shot(c, spec, base, f"cut {i}", True) for i, c in enumerate(spec["cuts"], 1)]
+    cuts = [load_shot(c, spec, base, f"cut {i}", frame["fps"]) for i, c in enumerate(spec["cuts"], 1)]
     cover = spec.get("cover")
     if cover is not None:
-        cover = load_shot(cover, spec, base, "cover", False)
-    return style, cuts, cover, zones
+        cover = load_shot(cover, spec, base, "cover")
+    return style, cuts, cover, zones, frame
 
 
 def image_chain(image, info, style):
@@ -188,15 +205,16 @@ def too_small(size, style, share):
     return size < style["size"] * share
 
 
-def check_frame(video, at, target, zones):
+def check_frame(video, at, target, zones, frame):
     """One frame with the margins shaded red, the text band in green and the eye line in yellow."""
     shade = "color=red@0.35:t=fill"
+    width, height = frame["width"], frame["height"]
     top, bottom, left, right = (zones[k] for k in ("top", "bottom", "left", "right"))
     boxes = [
-        f"drawbox=0:0:{WIDTH}:{top}:{shade}",
-        f"drawbox=0:{bottom}:{WIDTH}:{HEIGHT - bottom}:{shade}",
+        f"drawbox=0:0:{width}:{top}:{shade}",
+        f"drawbox=0:{bottom}:{width}:{height - bottom}:{shade}",
         f"drawbox=0:{top}:{left}:{bottom - top}:{shade}",
-        f"drawbox={right}:{top}:{WIDTH - right}:{bottom - top}:{shade}",
+        f"drawbox={right}:{top}:{width - right}:{bottom - top}:{shade}",
         *(f"drawbox={left}:{y}:{right - left}:4:color=green:t=fill" for y in zones["textCentre"]),
         f"drawbox={left}:{zones['eyesY']}:{right - left}:4:color=yellow:t=fill",
     ]
@@ -206,11 +224,12 @@ def check_frame(video, at, target, zones):
          "-vf", ",".join(boxes), "-frames:v", "1", "-q:v", "3", "-update", "1", str(target)])
 
 
-def filter_graph(shot, infos, style, has_text):
+def filter_graph(shot, infos, style, has_text, frame):
     """Inputs are the video, then each image, then the text layer."""
+    size = f'{frame["width"]}:{frame["height"]}'
     parts = [
-        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-        f"crop={WIDTH}:{HEIGHT},setsar=1,fps={FPS}[base]"
+        f"[0:v]scale={size}:force_original_aspect_ratio=increase,"
+        f"crop={size},setsar=1,fps={frame['fps']}[base]"
     ]
     last = "base"
     for index, (image, info) in enumerate(zip(shot["images"], infos), 1):
@@ -257,11 +276,11 @@ def has_audio(path):
     )
 
 
-def draw_text(shot, style, drawer, target, warnings):
+def draw_text(shot, style, frame, drawer, target, warnings):
     done = run(
         [str(drawer), str(target), str(shot["textY"]), shot["text"], style["font"],
          str(style["size"]), style["fill"], style["stroke"], str(style["strokeWidth"]),
-         str(style["maxWidth"])]
+         str(style["maxWidth"]), str(frame["width"]), str(frame["height"])]
     )
     note = done.stderr.strip()
     if note and note not in warnings:
@@ -270,7 +289,7 @@ def draw_text(shot, style, drawer, target, warnings):
     return {"size": size, "height": height}
 
 
-def render(shot, style, zones, drawer, work, name, output, warnings, where, texts, still=False):
+def render(shot, style, zones, frame, drawer, work, name, output, warnings, where, texts, still=False):
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
     if sys.platform == "darwin":
         command += ["-hwaccel", "videotoolbox"]
@@ -284,7 +303,7 @@ def render(shot, style, zones, drawer, work, name, output, warnings, where, text
         command += ["-i", str(image["path"])]
     if shot["text"]:
         layer = work / f"{name}.png"
-        drawn = draw_text(shot, style, drawer, layer, warnings)
+        drawn = draw_text(shot, style, frame, drawer, layer, warnings)
         texts.append({"where": where, **drawn})
         if too_small(drawn["size"], style, zones["minFontShare"]):
             warnings.append(
@@ -299,7 +318,7 @@ def render(shot, style, zones, drawer, work, name, output, warnings, where, text
         # Every part needs the same streams, or the parts cannot be joined without re-encoding.
         audio_input = len(shot["images"]) + (2 if shot["text"] else 1)
         command += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-    command += ["-filter_complex", filter_graph(shot, infos, style, bool(shot["text"])),
+    command += ["-filter_complex", filter_graph(shot, infos, style, bool(shot["text"]), frame),
                 "-map", "[out]"]
     if still:
         command += ["-frames:v", "1", "-q:v", "2", "-update", "1"]
@@ -320,7 +339,7 @@ def build_drawer(work):
 
 def assemble(spec_path, output, cover_path=None, check_folder=None):
     spec_path = Path(spec_path).resolve()
-    style, cuts, cover, zones = load_spec(
+    style, cuts, cover, zones, frame = load_spec(
         json.loads(spec_path.read_text(encoding="utf-8")), spec_path.parent
     )
     if cover_path and cover is None:
@@ -346,24 +365,24 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
         parts = []
         for index, cut in enumerate(cuts, 1):
             part = work / f"part{index:03d}.mp4"
-            render(cut, style, zones, drawer, work, part.stem, part, warnings, f"cut {index}", texts)
+            render(cut, style, zones, frame, drawer, work, part.stem, part, warnings, f"cut {index}", texts)
             parts.append(part)
         listing = work / "parts.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
              "-i", str(listing), "-c", "copy", "-movflags", "+faststart", str(targets[0])])
         if cover_path:
-            render(cover, style, zones, drawer, work, "cover", targets[1], warnings, "cover", texts, still=True)
+            render(cover, style, zones, frame, drawer, work, "cover", targets[1], warnings, "cover", texts, still=True)
         checks = []
         if check_folder:
             folder = Path(check_folder).resolve()
             folder.mkdir(parents=True, exist_ok=True)
             for index, (cut, part) in enumerate(zip(cuts, parts), 1):
                 checks.append(folder / f"cut{index:03d}.jpg")
-                check_frame(part, cut["duration"] / 2, checks[-1], zones)
+                check_frame(part, cut["duration"] / 2, checks[-1], zones, frame)
             if cover_path:
                 checks.append(folder / "cover.jpg")
-                check_frame(targets[1], 0, checks[-1], zones)
+                check_frame(targets[1], 0, checks[-1], zones, frame)
     return {
         "video": str(targets[0]),
         "cover": str(targets[1]) if cover_path else None,

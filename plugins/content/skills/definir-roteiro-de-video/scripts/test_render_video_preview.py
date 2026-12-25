@@ -16,6 +16,13 @@ ZONES = {
     "textCentre": [900, 1200], "imageBoxes": [[150, 500], [1100, 1600]], "eyesY": 600,
     "minFontShare": 0.5,
 }
+# Sample frame and text style of the tests, different from the real ones for the same reason.
+FRAME = {"width": 720, "height": 1280, "fps": 25}
+STYLE = {
+    "font": "", "size": 50, "fill": "#FFFFFF", "stroke": "#000000", "strokeWidth": 20,
+    "frameColor": "#FFFFFF", "frameWidth": 10,
+}
+BASE = {"zones": ZONES, "frame": FRAME, "style": STYLE}
 
 
 class SpecTest(unittest.TestCase):
@@ -26,11 +33,11 @@ class SpecTest(unittest.TestCase):
         (self.base / "a.mp4").touch()
 
     def load(self, **spec):
-        return preview.load_spec({"source": "a.mp4", "zones": ZONES, **spec}, self.base)[:3]
+        return preview.load_spec({"source": "a.mp4", **BASE, **spec}, self.base)[:3]
 
-    def test_style_overrides_only_what_is_given(self):
-        style, cuts, cover = self.load(style={"fill": "#FF0000"}, cuts=[{"duration": 1}])
-        self.assertEqual((style["fill"], style["size"]), ("#FF0000", 76))
+    def test_style_comes_from_the_spec(self):
+        style, cuts, cover = self.load(style={**STYLE, "fill": "#FF0000"}, cuts=[{"duration": 1}])
+        self.assertEqual((style["fill"], style["size"]), ("#FF0000", 50))
         self.assertEqual(cuts[0]["source"], self.base / "a.mp4")
         self.assertIsNone(cover)
 
@@ -39,10 +46,24 @@ class SpecTest(unittest.TestCase):
             ({"cuts": []}, "empty"),
             ({"cuts": [{}]}, 'cut 1: "duration"'),
             ({"cuts": [{"duration": 1, "source": "no.mp4"}]}, "not found"),
-            ({"cuts": [{"duration": 1}], "style": {"colour": "x"}}, "unknown style"),
+            ({"cuts": [{"duration": 1}], "style": {**STYLE, "colour": "x"}}, "unknown style"),
         ):
             with self.subTest(message), self.assertRaisesRegex(preview.SpecError, message):
                 self.load(**spec)
+
+    def test_frame_and_style_come_from_the_spec_and_are_all_required(self):
+        cuts = [{"duration": 1}]
+        for spec, message in (
+            ({"frame": None}, '"frame" is missing'),
+            ({"frame": {"width": 720, "height": 1280}}, '"frame" is missing: fps'),
+            ({"frame": {**FRAME, "width": 721}}, '"width" must be an even'),
+            ({"frame": {**FRAME, "extra": 1}}, "unknown frame keys: extra"),
+            ({"style": None}, '"style" is missing'),
+            ({"style": {k: v for k, v in STYLE.items() if k != "size"}}, '"style" is missing: size'),
+            ({"style": {**STYLE, "size": "1"}}, '"size"'),
+        ):
+            with self.subTest(message), self.assertRaisesRegex(preview.SpecError, message):
+                self.load(cuts=cuts, **spec)
 
     def test_zones_come_from_the_spec_and_are_all_required(self):
         cuts = [{"duration": 1}]
@@ -64,22 +85,23 @@ class FilterTest(unittest.TestCase):
 
     def test_transparent_image_is_cropped_and_not_framed(self):
         chain = preview.image_chain(
-            self.image, {"transparent": True, "crop": "5:6:1:2"}, preview.STYLE
+            self.image, {"transparent": True, "crop": "5:6:1:2"}, STYLE
         )
         self.assertEqual(chain, "format=rgba,crop=5:6:1:2,scale=-1:400")
 
     def test_opaque_image_gets_a_frame_and_rotation(self):
         chain = preview.image_chain(
-            {**self.image, "rotation": 90}, {"transparent": False, "crop": None}, preview.STYLE
+            {**self.image, "rotation": 90}, {"transparent": False, "crop": None}, STYLE
         )
-        self.assertIn("pad=iw+32:ih+32:16:16:color=0xFFFFFF", chain)
+        self.assertIn("pad=iw+20:ih+20:10:10:color=0xFFFFFF", chain)
         self.assertIn("rotate=1.570796:c=none", chain)
 
     def test_text_goes_over_the_images(self):
         graph = preview.filter_graph(
-            {"images": [self.image]}, [{"transparent": False, "crop": None}], preview.STYLE, True
+            {"images": [self.image]}, [{"transparent": False, "crop": None}], STYLE, True, FRAME
         )
         self.assertIn("[over1][2:v]overlay=0:0", graph)
+        self.assertIn("crop=720:1280,setsar=1,fps=25", graph)
 
 
 class ZoneTest(unittest.TestCase):
@@ -94,14 +116,14 @@ class ZoneTest(unittest.TestCase):
         shot = {"text": text, "textY": text_y, "images": list(images)}
         return preview.zone_warnings(
             shot, [self.opaque] * len(images),
-            {**preview.STYLE, "maxWidth": 800, **dict(style)}, "cut 1", zones,
+            {**STYLE, "maxWidth": 800, **dict(style)}, "cut 1", zones,
         )
 
     def test_text_height_and_width_default_to_the_zones(self):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "a.mp4").touch()
             style, cuts, *_ = preview.load_spec(
-                {"source": "a.mp4", "zones": ZONES, "cuts": [{"duration": 1}]}, Path(folder)
+                {"source": "a.mp4", **BASE, "cuts": [{"duration": 1}]}, Path(folder)
             )
         self.assertEqual((cuts[0]["textY"], style["maxWidth"]), (1000, 800))
 
@@ -155,19 +177,19 @@ class RenderTest(unittest.TestCase):
 
     def test_never_wraps_and_shrinks_the_font_instead(self):
         drawer = preview.build_drawer(self.base)
-        style = {**preview.STYLE, "maxWidth": 760}
+        style = {**STYLE, "maxWidth": 500}
 
         def draw(text):
             shot = {"text": text, "textY": ZONES["textY"]}
-            return preview.draw_text(shot, style, drawer, self.base / "t.png", [])
+            return preview.draw_text(shot, style, FRAME, drawer, self.base / "t.png", [])
 
         short = draw("Hi")
         long = draw("a-very-long-hyphenated-word and more words that would have wrapped")
         two = draw("Hi\nthere")
         self.assertTrue(preview.too_small(long["size"], style, 2 / 3))
         self.assertFalse(preview.too_small(short["size"], style, 2 / 3))
-        self.assertEqual(short["size"], 76)
-        self.assertLess(long["size"], 76)
+        self.assertEqual(short["size"], 50)
+        self.assertLess(long["size"], 50)
         self.assertLess(long["height"], short["height"])
         self.assertAlmostEqual(two["height"], 2 * short["height"], delta=4)
 
@@ -178,7 +200,7 @@ class RenderTest(unittest.TestCase):
         ]
         spec = {
             "source": "a.mp4",
-            "zones": ZONES,
+            **BASE,
             "cuts": [
                 {"start": 0.5, "duration": 1, "text": "Hello 🎄", "textY": 300, "images": images},
                 {"source": "mute.mp4", "duration": 1},
@@ -201,7 +223,7 @@ class RenderTest(unittest.TestCase):
         ).stdout)
         video, audio = sorted(probe["streams"], key=lambda s: s["codec_type"], reverse=True)
         self.assertEqual(
-            (video["width"], video["height"], video["r_frame_rate"]), (1080, 1920, "30/1")
+            (video["width"], video["height"], video["r_frame_rate"]), (720, 1280, "25/1")
         )
         self.assertEqual((audio["codec_name"], audio["sample_rate"]), ("aac", "48000"))
         self.assertAlmostEqual(float(probe["format"]["duration"]), 2, delta=0.15)

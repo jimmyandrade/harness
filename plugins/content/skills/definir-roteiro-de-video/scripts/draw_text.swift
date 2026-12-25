@@ -1,7 +1,7 @@
-// Draws one caption, outlined and centred, on a transparent 1080x1920 PNG.
+// Draws one caption, outlined and centred, on a transparent PNG the size of the frame.
 // Lines break only where TEXT has a line break. The font shrinks until the widest line fits
 // MAX_WIDTH. Prints the size used and the height of the text block, as "SIZE HEIGHT".
-// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH
+// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT
 // CENTER_Y counts from the top. FILL and STROKE are #RRGGBB. STROKE_WIDTH is a percentage of SIZE.
 // An empty FONT, or one that is not installed, uses the bold system font, which draws emoji in colour.
 import AppKit
@@ -12,9 +12,12 @@ func fail(_ message: String) -> Never {
 }
 
 let args = CommandLine.arguments
-guard args.count == 10, let centerY = Double(args[2]), let size = Double(args[5]),
-  let strokeWidth = Double(args[8]), let maxWidth = Double(args[9])
-else { fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH") }
+guard args.count == 12, let centerY = Double(args[2]), let size = Double(args[5]),
+  let strokeWidth = Double(args[8]), let maxWidth = Double(args[9]),
+  let width = Int(args[10]), let height = Int(args[11])
+else {
+  fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT")
+}
 
 func color(_ hex: String) -> NSColor {
   guard hex.count == 7, hex.hasPrefix("#"), let v = Int(hex.dropFirst(), radix: 16) else {
@@ -25,8 +28,6 @@ func color(_ hex: String) -> NSColor {
     blue: CGFloat(v & 255) / 255, alpha: 1)
 }
 
-let width = 1080
-let height = 1920
 if !args[4].isEmpty && NSFont(name: args[4], size: size) == nil {
   FileHandle.standardError.write(Data("font not found, using the system font: \(args[4])\n".utf8))
 }
