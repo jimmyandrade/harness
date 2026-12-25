@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -189,6 +189,12 @@ Valide antes de mostrar. Corrija e repita até passar.
 
 A prévia junta as gravações da pessoa num vídeo vertical no `Quadro da prévia de vídeo`, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
 
+Antes dos cortes, veja cada gravação a uns 4 quadros por segundo e marque mancha de luz que passa, olho fechado, expressão que cai e pessoa ou mão no fundo. Com um deles no trecho, tente outro take, depois um enquadramento mais fechado e por último encurtar, e diga o que trocou.
+
+A virada visual pode ser um clarão branco curto que abre num plano fechado e se afasta até a peça, feito nos arquivos antes do script.
+
+A edição final parte dos arquivos originais, para não perder resolução nem HDR: avise quando a prévia usou cópia comprimida.
+
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, e cada imagem com posição, altura e rotação. O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
@@ -257,13 +263,6 @@ Se você deixar o texto sem quebras e esperar que o programa as faça, ele corta
 
 1. Escreva as quebras no roteiro, pelo sentido.
 2. Leia cada linha no quadro de conferência.
-
-### Legenda igual ao lettering
-
-Se você escrever a fala e o comentário do vídeo com o mesmo visual, quem assiste não sabe o que foi dito e o que o vídeo está comentando.
-
-1. Fala vai em `caption`, e o texto acrescentado em `text`.
-2. Confira nos quadros que os dois se distinguem.
 
 ## Exemplos de entrada e saída
 
