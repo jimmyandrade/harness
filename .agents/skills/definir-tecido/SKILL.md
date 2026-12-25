@@ -69,7 +69,7 @@ Quando há uma demanda, como uma peça a fazer, registre num comentário datado,
 
 O tecido descartado fica no cadastro, com a razão e a demanda em que foi descartado. Não apague.
 
-Ao comparar, chame de alternativa, similar ou candidato. Não diga que um tecido é igual ao outro sem prova.
+Ao comparar alternativas com uma referência, olhe textura, composição, peso visual, toque, caimento, elasticidade, conforto térmico, cor, manutenção, largura, rendimento e disponibilidade. Chame de alternativa, similar ou candidato. Não diga que um tecido é igual ao outro sem prova.
 
 ### Passo 2
 
