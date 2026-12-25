@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -51,7 +51,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Situações da avaliação": ["Pesquisado", "Amostra avaliada", "Aprovado", "Descartado", "Comprado"]
 # `Campo das evidências visuais`: campo de arquivo para fotos da amostra, prints e etiquetas. Vazio, procure o campo de arquivo do banco com `procurar-antes-de-perguntar`.
 "Campo das evidências visuais": ""
-# `Campos dos metadados`: de cada dado para o campo do cadastro de tecidos. Os dados são código do artigo, código da cor, largura, gramatura, rendimento, fabricante, onde foi comprado, coleções candidatas e disponibilidade. Dado técnico sem campo vai no resumo do corpo; o que muda com o tempo, num comentário datado.
+# `Campos dos metadados`: de cada dado para o campo do cadastro. Os dados: código do artigo e da cor, nome na fabricante, apelido, variações de nome, ciclo, cores, padronagem, técnicas, largura, gramatura, rendimento, encolhimentos, fabricante, loja, remessa, data da pesquisa, coleções candidatas, disponibilidade e o que conferir.
 "Campos dos metadados": {}
 # `Siglas das fibras`: a sigla de cada fibra no nome da linha de composição.
 "Siglas das fibras": {"algodão": "CO", "viscose": "CV", "poliéster": "PES", "poliamida": "PA", "elastano": "PUE", "linho": "LI", "seda": "SE"}
@@ -75,7 +75,7 @@ Ao comparar alternativas com uma referência, olhe textura, composição, peso v
 
 ### Passo 2
 
-Muitas fotos de uma vez, como um álbum de pesquisa, se leem na máquina da pessoa, sem mandar imagem ao modelo: texto das etiquetas, horário e cópias quase iguais. Peça antes para baixar os arquivos originais. Vídeo fica de fora quando a pessoa disser.
+Muitas fotos, como um álbum, se leem na máquina da pessoa, sem mandar imagem ao modelo. Peça antes para baixar os arquivos originais. Vídeo fica de fora quando a pessoa disser.
 
 A pausa entre as fotos separa um tecido do outro, e as etiquetas costumam vir junto, antes ou depois. A semelhança entre imagens não liga etiqueta a tecido: ela só aponta a foto quase igual, como o mesmo desenho fotografado de novo. Mostre os grupos à pessoa em folhas de contato e grave só depois de ela conferir.
 
@@ -103,6 +103,10 @@ Cada cor de um tecido da ficha é uma página: o mesmo tecido em duas cores são
 
 A trama também é do tecido: a página liga até `Tramas por tecido` tramas. Pergunte a trama que a ficha não diz. Uma trama além do limite não entra: pergunte qual fica. Se a relação do banco aceita mais tramas que o parâmetro, avise a pessoa, sem mudar o banco.
 
+O nome que a fabricante dá ao artigo pode ser a trama, o formato ou só um nome dela. Guarde-o, pesquise na web o que ele é e confirme com a pessoa antes de preencher a trama. O formato de uma renda não diz a composição. A técnica do desenho, como jacquard, estampa digital, bordado maquinetado, paetê ou foil, é um dado à parte da trama: jacquard existe em malha e em tecido plano.
+
+Nome genérico, como o de uma renda, recebe o apelido que a pessoa der, no título e no campo, e o anterior vai nas variações de nome.
+
 A estampa é do tecido, não do produto: a página do tecido liga a estampa, e a variante do produto chega a ela pelo tecido. Pergunte qual é a estampa quando o tecido parece estampado e a ficha não diz. Estampa que falta em `Banco de estampas`, ou com o banco vazio, pergunte antes de criar, por `definir-estampa`. Não grave a estampa no produto nem na variante.
 
 Monte o plano numa tabela antes de gravar: página, ação (criar, corrigir ou completar), composição de agora e composição da ficha. Mostre o plano e siga.
@@ -123,9 +127,9 @@ Quando o tecido registrado veio de outra compra, como uma etiqueta antiga, a com
 
 ### Passo 6
 
-Leia o corpo de cada página antes de anexar. Se ela já tem a seção da ficha, atualize essa seção e não crie outra. Sem a seção, escreva no fim da página um título com o fornecedor, uma linha com o código, a nota fiscal e a data da ficha, e uma lista curta com a composição, as medidas, os cuidados e o alerta do fornecedor.
+Cada dado vai no seu campo, por `Campos dos metadados`, nunca só no corpo. Sem campo para um dado, proponha criá-lo. O que é incerto, deduzido ou visto pela IA na foto vai no campo do que conferir. O corpo fica para o que não cabe em campo, como o alerta do fornecedor, e a seção que existe é atualizada, sem criar outra.
 
-O PDF vai em `Campo do arquivo da ficha`, e o resumo diz que ele está lá. O arquivo local sobe como `anexar-arquivo-no-notion` manda. Com o parâmetro vazio, ou sem esse campo no cadastro, o PDF vai no fim do resumo. O mesmo PDF fica num lugar só. Cada página recebe o próprio envio do arquivo.
+O PDF vai em `Campo do arquivo da ficha`, e o arquivo local sobe como `anexar-arquivo-no-notion` manda. Sem esse campo, o PDF vai no corpo. O mesmo PDF fica num lugar só. Cada página recebe o próprio envio do arquivo.
 
 Na resposta, dê o link de cada página e de cada linha de composição criada, e a divergência que cabe à pessoa conferir.
 
@@ -160,12 +164,12 @@ Se você redigir o pedido da ficha ao fornecedor depois de olhar só o e-mail, o
 2. Mostre o que achou e o que falta.
 3. Peça ao fornecedor só o que falta.
 
-### Seção da ficha duplicada
+### Dado só no corpo
 
-Se você anexar a ficha sem ler a página, ela fica com duas seções iguais quando outra sessão já anexou.
+Se você escrever a ficha no corpo, o dado não filtra nem compara.
 
-1. Leia o corpo da página antes.
-2. Atualize a seção que existe.
+1. Grave cada dado no seu campo.
+2. Leia o corpo antes e não duplique a seção.
 
 ### Composição trocada entre tecidos
 

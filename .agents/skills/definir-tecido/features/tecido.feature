@@ -227,3 +227,14 @@ Funcionalidade: Tecido
       Quando a habilidade grava o tecido
       Então ela guarda o fabricante e a loja da compra separados
 
+  Cenário: Nome da fabricante não é a composição
+    Dado que um tecido a fabricante chama por um nome próprio
+    Quando o tecido é cadastrado
+    Então o nome vai no campo do nome na fabricante
+    E a trama só é preenchida depois de pesquisar o nome e de a pessoa confirmar
+
+  Cenário: Dado da ficha vai em campo
+    Dado que há uma etiqueta com largura, gramatura e encolhimento
+    Quando o tecido é cadastrado
+    Então cada dado vai no seu campo
+    E o dado sem campo não fica só no corpo: a habilidade propõe criar o campo
