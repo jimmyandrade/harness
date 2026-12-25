@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.177.0](https://github.com/jimmyandrade/harness/compare/v1.176.0...v1.177.0) (2026-12-25)
+
+
+### Features
+
+* **fashion:** add cadastrar-look from the legacy looks page ([#2211](https://github.com/jimmyandrade/harness/issues/2211)) ([9d8f6cd](https://github.com/jimmyandrade/harness/commit/9d8f6cd8b33a49509968d350c5acd5505c7f38a6))
+
 ## [1.176.0](https://github.com/jimmyandrade/harness/compare/v1.175.0...v1.176.0) (2026-12-25)
 
 
