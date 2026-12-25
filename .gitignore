@@ -5,3 +5,4 @@ node_modules/
 .DS_Store
 vocabulary/dist/
 .vocabulary-install.lock/
+.photos-install.lock/

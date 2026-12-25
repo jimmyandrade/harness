@@ -74,6 +74,13 @@ None. People reach the core through their agent (Claude Code, Cursor), GitHub, a
 - Deployment: the `core` plugin in Claude Code, through `vocabulary/api/mcp/launch.sh`; `node node_modules/harness/vocabulary/dist/mcp/index.js` from a project that installed the package, as every other host does. Node.js does not strip types under `node_modules`, so `prepare` compiles `dist/` on install, as `vocabulary/docs/adr/0007-build-on-install.md` decides.
 - Shared pieces: each lives in one place, and a new route test or check uses it instead of repeating it. The host of the HTTP server is `HOST`, in `vocabulary/api/shared/http.ts`. A route test starts the server with `withServer`, from `vocabulary/api/shared/testing.ts`, which stays out of the build. The checks of a write compose in `guarded`, in `vocabulary/api/shared/schema.ts`, and the real link check lives in `vocabulary/api/shared/links.ts`. Every entry point asks `isMain`, in `vocabulary/api/shared/main.ts`, whether it is the script Node.js started, comparing real paths so a call through a symbolic link still runs.
 
+#### 3.2.5. Google Photos MCP
+
+- Name: `google-photos`
+- Description: Brings the photos a person picks on the Google Photos page, as `docs/adr/0037-bring-photos-with-a-plugin-and-a-server-of-its-own.md` decides.
+- Technologies: TypeScript on Node.js 24, Zod, the MCP SDK, and the Google Photos Picker API
+- Deployment: the `photos` plugin in Claude Code, through `plugins/photos/mcp/google-photos/launch.sh`, on macOS
+
 ## 4. Data Stores
 
 ### 4.1. Files in git
@@ -119,6 +126,7 @@ None. People reach the core through their agent (Claude Code, Cursor), GitHub, a
 - Authorization: The Notion integration sees only the skills database shared with it.
 - Data Encryption: Delegated to GitHub secrets and the Notion API over HTTPS.
 - Vocabulary server: listens only on `127.0.0.1` and trusts the host that starts it. It takes no token. A business harness that serves it over HTTP uses `createVocabularyHttpHandler` of `vocabulary/api/shared/mcp-http.ts`, which checks the token in `BEARER_TOKEN` and offers no write tool while `BLOCK_WRITE_OPERATIONS` is `true`.
+- Google Photos server: runs over stdio, keeps its login in the macOS keychain, sends it only to fixed Google hosts, and saves only in the folder the person set. Details are in `plugins/photos/mcp/google-photos/README.md`.
 - Key Security Tools/Practices: This repository is public and holds no token, workspace, database, or business name. Details are in `SECURITY.md`.
 
 ## 8. Development & Testing Environment
