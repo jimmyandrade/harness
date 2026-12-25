@@ -1358,7 +1358,7 @@ How these skills relate is in `README.md`, in this folder.
   - Reads and writes with `node node_modules/harness/vocabulary/dist/cli.js lookup`, `exists`, and `terms` when there is a terminal, and with the MCP tools `lookup_term`, `exists_in_text`, and `write_terms` when there is not
   - Imports a batch from another tool with `terms --file`
   - Deletes a row, or drops the tags of one, only after the person says which row goes: it reads the row first, tests with a dry run, keeps the row the delete returns, and clears a link first when another row still names the spelling, with `delete` or the MCP tool `delete_terms`
-  - Checks the engine version with `version` or the MCP tool `get_version` against the version the project pins, and updates an outdated plugin or dependency before it reads or writes
+  - Checks the engine version with `version` or the MCP tool `get_version` of the local server against the version the project pins, and updates an outdated plugin or dependency before it reads or writes. It does not compare the version of a remote server
   - Stops without a terminal and without the MCP server
   - Creates the missing language file in the repository open in the session when `Glossário no repositório atual` is `sim`, and only in `Pasta do glossário` when it is `não`. That folder is the glossary, not the harness
   - Sends a question about a missing term or its variations to procurar-variacao-de-termo

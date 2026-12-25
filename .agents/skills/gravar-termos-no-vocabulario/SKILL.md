@@ -3,7 +3,7 @@ name: gravar-termos-no-vocabulario
 description: Use essa habilidade sempre que, ao cadastrar ou corrigir termos do vocabulário do tom de voz, for hora de pesquisar a grafia, testar, gravar o lote ou apagar uma linha, mesmo sem dizer gravar. NÃO use para decidir o nível, validar os campos, perguntar quais variações foram cadastradas, escrever o texto da marca, nem inventar um termo.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.15.2"
   related:
     - criar-commit
     - criar-pull-request
@@ -39,7 +39,8 @@ flowchart LR
   A -->|perguntar a variação| D[procurar-variacao-de-termo]
 ```
 
-Antes de pesquisar ou gravar, consulte a versão do vocabulário com `version` ou `get_version` e compare com a versão do core harness que o projeto fixa no manifesto. Diferente: diga que o plugin ou a dependência instalada está desatualizada, atualize e só então siga. Uma regra nova da escrita não vale num servidor antigo. Sem versão fixada no projeto, diga a versão que respondeu.
+Com o servidor local ou a CLI, antes de pesquisar ou gravar, leia a versão com `version` ou `get_version` e compare com a do core harness que o manifesto fixa. Diferente: diga que o plugin ou a dependência está desatualizada, atualize e só então siga. Sem versão fixada, diga a que respondeu.
+Servidor remoto, por HTTP, não se compara: quem usa não o atualiza.
 
 ### Passo 2
 
@@ -84,9 +85,8 @@ Para tirar só a tag, use `update` com `tags` `[]` quando a linha é a única da
 
 Se você gravar sem conferir a versão, um servidor antigo aceita o que a regra nova recusa, ou apaga o campo que a versão nova mantém.
 
-1. Consulte a versão com `version` ou `get_version`.
-2. Compare com a versão que o projeto fixa.
-3. Diferente: atualize o plugin ou a dependência antes de gravar.
+1. Com o servidor local ou a CLI, leia a versão. O remoto não se compara.
+2. Diferente da fixada no projeto: atualize antes de gravar.
 
 ### Lote pela metade
 
