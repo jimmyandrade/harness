@@ -288,6 +288,7 @@ flowchart LR
   concluir_tarefa --> procurar_antes_de_perguntar
   conferir_mensagem_contra_a_conversa --> definir_tarefa
   conferir_mensagem_contra_a_conversa --> enviar_mensagem_no_whatsapp
+  conferir_mensagem_contra_a_conversa --> ler_conversa_no_whatsapp
   conferir_mensagem_contra_a_conversa --> procurar_antes_de_perguntar
   conferir_mensagem_contra_a_conversa --> redigir_mensagem_para_uma_pessoa
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
