@@ -148,3 +148,77 @@ test("an HTTP error stops with the status and the answer", async () => {
 
   await assert.rejects(catalog.getVariant("MLB1"), /422.*Invalid values/);
 });
+
+/**
+ * A catalog with these variants, whose uploads answer a new picture id each time.
+ * @param {Record<string, any>[]} variants
+ * @param {{turnsOn?: boolean}} [options] whether a write turns a paused variant on, which the adapter must report
+ */
+function catalogWith(variants, { turnsOn = false } = {}) {
+  const items = new Map(variants.map((variant) => [variant.id, { ...variant }]));
+  let uploads = 0;
+  return load((url, init) => {
+    if (url.startsWith("https://")) return { body: "jpeg-bytes" };
+    if (url.endsWith("/file-upload")) return { body: { id: `PIC${(uploads += 1)}` } };
+    if (url.endsWith("/list/v1")) {
+      // The list answers the family as text and the photo as an address; the variant answers a number and an id.
+      const products = [...items.values()].map(({ picture_id, family_id, ...item }) => ({
+        ...item,
+        family_id: String(family_id),
+        thumbnail_url: picture_id ? `https://img/${picture_id}` : undefined,
+      }));
+      return { body: { products, pagination: { quantity_pages: 1 } } };
+    }
+    const id = String(url.split("/").pop());
+    if (init?.method === "PUT") items.set(id, { ...items.get(id), ...JSON.parse(String(init.body)), ...(turnsOn ? { status: "active" } : {}) });
+    return { body: items.get(id) };
+  });
+}
+
+const size = (/** @type {string} */ value) => [{ id: "SIZE", value_name: value }];
+const family = [
+  { ...paused, id: "MLB1", family_id: 7, attributes: size("P"), status: "active", quantity: 1 },
+  { ...paused, id: "MLB2", family_id: 7, attributes: size("M"), picture_id: undefined },
+  { ...paused, id: "MLB3", family_id: 8, attributes: size("G"), picture_id: undefined },
+];
+
+test("setPicture copies the photo to the variant and keeps it paused", async () => {
+  const { adapter } = catalogWith(family);
+
+  const result = await adapter.setPicture("MLB2", "https://cdn.example/photo.jpg", "photo.jpg");
+
+  assert.deepEqual([result.ok, result.after.picture_id, result.after.status], [true, "PIC1", "paused"]);
+});
+
+test("setPicture returns not ok when the catalog turns the variant on", async () => {
+  const { adapter } = catalogWith(family, { turnsOn: true });
+
+  const result = await adapter.setPicture("MLB2", "https://cdn.example/photo.jpg", "photo.jpg");
+
+  assert.equal(result.ok, false);
+});
+
+test("fillPictures gives the photo only to the variants of the same product that lack it", async () => {
+  const { adapter, calls } = catalogWith(family);
+
+  const results = await adapter.fillPictures("MLB1", "https://cdn.example/photo.jpg", "photo.jpg");
+
+  assert.deepEqual(plain(results).map((/** @type {any} */ result) => [result.after.id, result.ok]), [["MLB2", true]]);
+  assert.deepEqual(calls.filter((call) => call.method === "PUT").map((call) => call.url), ["/products/api/products/MLB2"]);
+});
+
+test("fillPictures refuses a product whose variants differ in more than the size", async () => {
+  const color = { id: "COLOR", value_name: "Azul" };
+  const { adapter, calls } = catalogWith(family.map((item) => ({ ...item, attributes: [...item.attributes, color] })));
+
+  await assert.rejects(adapter.fillPictures("MLB1", "https://cdn.example/photo.jpg", "photo.jpg"), /COLOR.*setPicture/);
+  assert.equal(calls.some((call) => call.method === "PUT"), false);
+});
+
+test("missingPictures lists every variant of the catalog without a photo", async () => {
+  const { adapter } = catalogWith(family);
+
+  const missing = await adapter.missingPictures();
+
+  assert.deepEqual(plain(missing).map((/** @type {any} */ item) => item.id), ["MLB2", "MLB3"]);
+});

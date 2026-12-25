@@ -218,6 +218,87 @@ describe("the shopify adapter", () => {
     });
   });
 
+  describe("with the pictures of a product", () => {
+    const media = [
+      { id: "gid://shopify/MediaImage/1", status: "READY", preview: { image: { url: "https://cdn.shopify.com/files/front.png?v=1" } } },
+      { id: "gid://shopify/MediaImage/2", status: "PROCESSING", preview: null },
+    ];
+
+    /**
+     * A product with two variants, P with the first photo and M with none, that keeps what the update sends.
+     * @param {{keeps?: boolean}} [options] whether the store keeps the photo sent
+     */
+    function product({ keeps = true } = {}) {
+      /** @type {Record<string, string | null>} */
+      const photos = { "gid://shopify/ProductVariant/1": media[0].id, "gid://shopify/ProductVariant/2": null };
+      return load(({ query, variables }) => {
+        if (query.includes("productVariantsBulkUpdate")) {
+          for (const { id, mediaId } of variables.variants) if (keeps) photos[id] = mediaId ?? "gid://shopify/MediaImage/3";
+          return { data: { productVariantsBulkUpdate: { userErrors: [] } } };
+        }
+        if (query.includes("productVariant(")) return { data: { productVariant: { ...variant, id: variables.id } } };
+        const nodes = Object.entries(photos).map(([id, photo]) => ({ id, title: id.slice(-1), media: { nodes: photo ? [{ id: photo }] : [] } }));
+        return { data: { product: { media: { nodes: media }, variants: { nodes } } } };
+      });
+    }
+
+    describe("pictures", () => {
+      it("lists the photos and the variants with no photo linked", async () => {
+        const { shopify } = product();
+
+        const result = await shopify.pictures("gid://shopify/Product/9");
+
+        assert.deepEqual(plain(result.media[0]), { id: media[0].id, status: "READY", url: "https://cdn.shopify.com/files/front.png?v=1" });
+        assert.deepEqual(plain(result.missing), ["gid://shopify/ProductVariant/2"]);
+      });
+    });
+
+    describe("setPicture", () => {
+      it("links the photo the product already has, without a second copy", async () => {
+        const { shopify, requests } = product();
+
+        const result = await shopify.setPicture("gid://shopify/ProductVariant/2", "https://cdn.shopify.com/files/front.png?v=2");
+
+        const mutation = requests.find((request) => request.query.includes("productVariantsBulkUpdate"));
+        assert.deepEqual(plain(mutation?.variables), {
+          productId: "gid://shopify/Product/9",
+          variants: [{ id: "gid://shopify/ProductVariant/2", mediaId: media[0].id }],
+          media: [],
+        });
+        assert.equal(result.ok, true);
+      });
+
+      it("adds a new photo to the product and links it to the variant", async () => {
+        const { shopify, requests } = product();
+
+        const result = await shopify.setPicture("gid://shopify/ProductVariant/2", "https://example.com/back.png");
+
+        const mutation = requests.find((request) => request.query.includes("productVariantsBulkUpdate"));
+        assert.deepEqual(plain(mutation?.variables.variants), [{ id: "gid://shopify/ProductVariant/2", mediaSrc: ["https://example.com/back.png"] }]);
+        assert.deepEqual(plain(mutation?.variables.media), [{ originalSource: "https://example.com/back.png", mediaContentType: "IMAGE" }]);
+        assert.equal(result.ok, true);
+      });
+
+      describe("when the store does not keep the photo", () => {
+        it("returns not ok", async () => {
+          const { shopify } = product({ keeps: false });
+
+          const result = await shopify.setPicture("gid://shopify/ProductVariant/2", "https://example.com/back.png");
+
+          assert.equal(result.ok, false);
+        });
+      });
+
+      it("links one photo to several variants in one request", () => {
+        const { shopify } = product();
+
+        const request = shopify.plan.setPicture(["V1", "V2"], "P1", { mediaId: "M1" });
+
+        assert.deepEqual(plain(request.variables.variants), [{ id: "V1", mediaId: "M1" }, { id: "V2", mediaId: "M1" }]);
+      });
+    });
+  });
+
   describe("redirectsTo", () => {
     it("lists the redirects whose target is the address", async () => {
       const { shopify, requests } = load(() => ({

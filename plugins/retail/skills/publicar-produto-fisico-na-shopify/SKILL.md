@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop, com a imagem da tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.14.2"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -246,7 +246,7 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 
 ## Scripts disponíveis
 
-- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `changeHandle`, `redirectsTo` e `repointRedirect`.
+- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `changeHandle`, `redirectsTo` e `repointRedirect`.
 
 1. Rode `node shopify.js plan <operação> <argumentos>` e mande a consulta e as variáveis pelo MCP conectado da Shopify.
 2. Passe a resposta a `node shopify.js parse <operação>`, ou a `node shopify.js verify '<campos do registro>'` depois de gravar, e leia as diferenças.

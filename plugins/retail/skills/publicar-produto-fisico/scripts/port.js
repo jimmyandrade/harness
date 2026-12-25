@@ -10,11 +10,13 @@
    * - `create(product)`: `{ ok, response }`.
    * - `update(id, changes)`: `{ before, after, changed, unexpected }`.
    * - `uploadPicture(url, name)`: the id of the picture copied from its source.
+   * - `setPicture(id, url, name)`: gives the item its photo in one call, copied from its source, and reads it again.
+   *   `{ before, after, ok }`, where `ok` says the photo is in the item and its status did not change.
    * - `verify(id, expected)`: `{ item, differences }`.
    * - `deactivate(id)`: takes the publication off the channel and keeps the item, to turn on again later.
    *   `{ before, after, ok }`, where `ok` says the item read again is off.
    */
-  const OPERATIONS = ["find", "read", "create", "update", "uploadPicture", "verify", "deactivate"];
+  const OPERATIONS = ["find", "read", "create", "update", "uploadPicture", "setPicture", "verify", "deactivate"];
 
   /**
    * A SKU is valid when it has no accent or space, does not start or end with a hyphen,

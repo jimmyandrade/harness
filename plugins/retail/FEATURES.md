@@ -209,9 +209,11 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Lives at `plugins/retail/skills/publicar-produto-fisico/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Keeps `publicar-produto-fisico-no-mercado-pago` in `metadata.aliases`, so its parameters and its Notion page still apply
   - Reaches each channel in the order of the execution channels, and turns a call found in the browser into an adapter operation with a test
-  - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
+  - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
   - Checks every SKU with `productPort.isValidSku` before writing it, and never overwrites a different channel SKU in silence
   - Reads the photo limit of the channel in the sales channels database before every upload
+  - Changes the photo of a variant in one adapter call, `setPicture`, that reads the item again and says whether the photo is there and the status is the same
+  - Finds the variants without a photo with `missingPictures` and `fillPictures` in the Mercado Pago and `pictures` in the Shopify
   - In a channel that keeps the photo per variant, gives the photo to every variant of the product that lacks it, including a paused one, without turning it on again
   - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
@@ -228,6 +230,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - [x] `scripts/contract.test.js` runs every adapter against a fake channel with `npm test`
   - [x] The Mercado Pago adapter keeps the SKU and the quantity it read on a photo-only update
   - [x] The Shopify adapter keeps only the exact SKU from a variant search and reads the price as a number
+  - [x] Every adapter's `setPicture` reports `ok` only when the item read again has the photo
   - [x] Every adapter's `deactivate` reports `ok` only when the item read again is off
   - [x] `productPort.brandName` names the partner of a resale, the house and the partner of a collab, and nothing for a product with no brand
 

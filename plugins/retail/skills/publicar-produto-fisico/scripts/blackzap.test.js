@@ -268,4 +268,37 @@ describe("the blackzap adapter", () => {
       ]);
     });
   });
+
+  describe("setPicture", () => {
+    const signed = { uploadUrl: "https://upload.example/x", fileUrl: "https://files.example/stores/S1/new.jpg" };
+
+    /** @param {{keeps?: boolean}} [options] whether the portal keeps the photo sent */
+    function portal({ keeps = true } = {}) {
+      let current = { ...product, images: ["https://assets.example/old.jpg", "https://assets.example/back.jpg"] };
+      return load((call) => {
+        if (call.url.endsWith("/uploads/presigned-url")) return { body: signed };
+        if (call.url.endsWith("/products/P1") && call.method === "PUT" && keeps) current = { ...current, .../** @type {any} */ (call.body) };
+        return { body: { products: [current] } };
+      });
+    }
+
+    it("replaces the main photo and keeps the others and the offer off", async () => {
+      const { blackzap } = portal();
+
+      const result = await blackzap.setPicture("P1", "https://cdn.example/new.jpg", "new.jpg");
+
+      assert.match(result.after.images[0], /\/stores\/S1\/new\.jpg$/);
+      assert.deepEqual([result.ok, result.after.images[1], result.after.isActive], [true, "https://assets.example/back.jpg", false]);
+    });
+
+    describe("when the portal keeps the old photo", () => {
+      it("returns not ok", async () => {
+        const { blackzap } = portal({ keeps: false });
+
+        const result = await blackzap.setPicture("P1", "https://cdn.example/new.jpg", "new.jpg");
+
+        assert.equal(result.ok, false);
+      });
+    });
+  });
 });

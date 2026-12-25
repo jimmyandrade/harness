@@ -31,7 +31,7 @@
    * @typedef {{
    *   id: string, title?: string, price?: number, description?: string, picture_id?: string,
    *   sku?: string | null, quantity?: number | null, unit_measure?: string, status?: string,
-   *   sub_status?: string[], family_id?: number, family_name?: string, type?: string
+   *   sub_status?: string[], family_id?: number | string, thumbnail_url?: string, attributes?: {id: string, value_name: string}[], family_name?: string, type?: string
    * }} Variant
    * @typedef {Record<string, [unknown, unknown]>} FieldChanges
    */
@@ -164,6 +164,44 @@
   }
 
   /**
+   * Copies a photo to the variant and reads it again. A paused variant must stay paused.
+   * @param {string} id
+   * @param {string} url
+   * @param {string} name
+   */
+  async function setPicture(id, url, name) {
+    const picture_id = await uploadPictureFromUrl(url, name);
+    const { before, after, unexpected } = await updateVariant(id, { picture_id });
+    return { before, after, ok: Object.keys(unexpected).length === 0 && after.status === before.status };
+  }
+
+  /**
+   * Gives the photo to every variant of the same product that lacks one, including a paused one.
+   * Only for a product whose variants differ in size alone: one that differs in color needs its own photo.
+   * @param {string} id any variant of the product
+   * @param {string} url
+   * @param {string} name
+   */
+  async function fillPictures(id, url, name) {
+    const { family_id } = await getVariant(id);
+    if (!family_id) throw new Error(`${id} has no family: use setPicture.`);
+    // The list answers the family as text, and the variant as a number.
+    const family = (await listAll()).filter((variant) => String(variant.family_id) === String(family_id));
+    const others = family.flatMap((variant) => variant.attributes ?? []).filter((attribute) => attribute.id !== "SIZE");
+    if (others.length) throw new Error(`The variants also differ in ${others[0].id}: use setPicture with the photo of each one.`);
+    const results = [];
+    for (const variant of family) {
+      if (!(await getVariant(variant.id)).picture_id) results.push(await setPicture(variant.id, url, name));
+    }
+    return results;
+  }
+
+  /** Every variant of the catalog without a photo. The list has the address of the photo, not its id. */
+  async function missingPictures() {
+    return (await listAll()).filter((variant) => !variant.thumbnail_url);
+  }
+
+  /**
    * Reads the variant and compares it with what the registry says, field by field.
    * @param {string} id
    * @param {Record<string, unknown>} expected
@@ -192,6 +230,9 @@
     create: createWithVariations,
     update: updateVariant,
     uploadPicture: uploadPictureFromUrl,
+    setPicture,
+    fillPictures,
+    missingPictures,
     verify,
     deactivate: pause,
   };
