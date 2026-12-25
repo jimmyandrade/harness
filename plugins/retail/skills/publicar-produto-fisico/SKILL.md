@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.2"
+  version: "0.20.3"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
