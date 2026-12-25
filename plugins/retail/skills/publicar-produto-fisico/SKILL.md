@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.1"
+  version: "0.20.2"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -90,7 +90,11 @@ Nunca leia nem copie o cookie ou o token da sessão para chamar de fora da pági
 
 A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo `uploadPicture`, sem baixar à mão. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
 
-Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
+Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
+
+Num canal que guarda a foto por variante, como o Mercado Pago, ao criar ou atualizar uma variante, leia todas as do produto no canal, inclusive a pausada e a sem estoque, e grave a foto em cada uma que está sem. Variantes que só diferem no tamanho usam a mesma foto; as que diferem na cor ou na estampa, a própria.
+
+Gravar a foto não religa a variante: releia o status, e a pausada continua pausada.
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
 
@@ -106,7 +110,7 @@ O preço do canal é o de etiqueta, o cheio a prazo, e nunca o preço à vista d
 
 ### Passo 5
 
-Antes de criar, procure o SKU no canal com `find`. Achou: é atualização; leia com `read`, mostre a diferença campo a campo e grave só o que a pessoa pediu, com `update`. Não achou: crie com `create`. Nunca crie um segundo produto com o mesmo SKU.
+Antes de criar, procure o SKU no canal com `find`. Achou: é atualização; leia com `read`, mostre a diferença campo a campo e grave só o que a pessoa pediu e a foto que falta, como o Passo 3 manda, com `update`. Não achou: crie com `create`. Nunca crie um segundo produto com o mesmo SKU.
 
 Canal sem SKU declara `find` em `unsupported`: procure pelo nome, com a operação que o adaptador dá, como `findByName`, e pelas Variações de nome. Achado um produto parecido, mostre-o e pergunte antes de criar.
 
@@ -114,7 +118,7 @@ Leia `unexpected` depois de cada `update`: um campo nele diz que o canal gravou 
 
 ### Passo 6
 
-Depois de gravar, rode `verify` com os campos do registro e confira a foto pelo endereço que a leitura devolve. Diga o que foi gravado, o que voltou diferente e por quê, e mande o link do produto no painel do canal.
+Depois de gravar, rode `verify` com os campos do registro e confira a foto de cada variante do produto pelo que a leitura devolve. Diga o que foi gravado, o que voltou diferente e por quê, e mande o link do produto no painel do canal.
 
 Diga ao fim o que o canal aceita e o registro não tem, como o GTIN, o alerta de estoque mínimo e a categoria. Siga o Passo 1: pergunte o valor, recomende a propriedade e peça o OK, sem criá-la.
 
@@ -159,6 +163,12 @@ Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a
 
 1. Copie da fonte com `uploadPicture`.
 2. Diga quais fotos usou quando a fonte passa do limite.
+
+### Foto só na variante nova
+
+Se você gravar a foto só na variante que está publicando, as outras do mesmo produto ficam sem imagem no canal.
+
+1. Siga o Passo 3 em todas as variantes do produto no canal.
 
 ### Limite de fotos presumido
 
@@ -245,21 +255,15 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Casos-limite
 
-- O formulário do canal exige peso e medidas da embalagem, e o registro não tem: pergunte os valores, comente-os datados na página do produto e peça o OK para a propriedade de cada um.
 - O registro tem as medidas de um tamanho só, e o canal vende outros: peça as medidas que faltam, sem fazer a tabela da grade com um tamanho só.
-- Tabela por campos no canal: siga `Tabela de medidas nativa do canal`.
-- Coleção encerrada ou contrato terminado: desative as publicações em todos os canais, sem excluir, e marque cada uma como encerrada.
 - Produto sem coleção, ou coleção sem marca: trate como da marca da casa e diga que a coleção não tem marca.
-- O canal não tem limite registrado, ou o banco não tem a página do canal: não presuma; envie só a principal e recomende o campo.
 - A variante está prevista no registro e não foi produzida: num canal que cobra na hora, ela não entra sem o pedido da pessoa.
 - O produto ainda não está no canal quando o preço muda: diga e pergunte se o lança, com o preço de etiqueta.
 
 ## Pegadinhas
 
-- O limite de fotos parece fixo, porque um canal já aceitou só uma. Ele é do canal e se lê no banco a cada envio.
 - A resposta 201 parece sucesso. No Mercado Pago, o sucesso está no `status` do corpo, e o adaptador já o lê.
 - Trocar só a foto parece pedir só o `picture_id`. O campo que falta no corpo é apagado, e o adaptador manda o corpo inteiro lido, com o SKU e a quantidade.
-- Um título diferente só na caixa parece erro. É a normalização do canal, e o nome do registro fica.
 - O painel parece ter API pública. Muitos canais só têm as chamadas do próprio painel, e o adaptador as guarda.
 
 ## Scripts disponíveis
