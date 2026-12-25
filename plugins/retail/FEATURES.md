@@ -212,6 +212,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
   - Checks every SKU with `productPort.isValidSku` before writing it, and never overwrites a different channel SKU in silence
   - Reads the photo limit of the channel in the sales channels database before every upload
+  - In a channel that keeps the photo per variant, gives the photo to every variant of the product that lacks it, including a paused one, without turning it on again
   - Has a Shopify adapter that builds each GraphQL operation for the connected MCP and reads its answer, from the command line with `plan`, `parse`, and `verify`
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
   - Leaves what only the BlackZAP judges, such as the campaign and the offer price, to publicar-produto-fisico-na-blackzap

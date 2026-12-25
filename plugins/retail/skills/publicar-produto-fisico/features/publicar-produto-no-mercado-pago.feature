@@ -25,6 +25,13 @@ Funcionalidade: Publicar um produto do registro no catálogo do Mercado Pago
       Então pergunta uma vez ou diz que o limite falta e envia só a principal
       E recomenda o campo, sem criar propriedade
 
+    Exemplo: Variante pausada sem foto no mesmo produto
+      Dado que o catálogo guarda a foto por variante
+      E o produto tem uma variante pausada sem foto
+      Quando a habilidade publica outro tamanho do produto com foto
+      Então grava a mesma foto na variante pausada
+      Mas não religa a variante pausada
+
   Regra: o registro tem os dados que o catálogo pede
 
     Exemplo: Campos que o registro não tem
