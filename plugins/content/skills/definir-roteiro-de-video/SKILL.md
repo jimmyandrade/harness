@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.11.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -27,8 +27,39 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada), `size`, `fill`, `stroke` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `maxWidth`, `frameColor` e `frameWidth`. Chave ausente usa o padrão do script: fonte do sistema em negrito, branca com contorno preto.
-"Estilo da prévia de vídeo": {}
+# `Quadro da prévia de vídeo` é o tamanho do vídeo em pixels, `width` e `height`, e os quadros por segundo, `fps`.
+# Chave que o projeto não define fica com o valor abaixo.
+"Quadro da prévia de vídeo":
+  width: 1080
+  height: 1920
+  fps: 30
+# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada, vazio é a do sistema em negrito),
+# `size`, `fill`, `stroke` e `frameColor` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `frameWidth` e, opcional, `maxWidth`.
+# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`. Chave que o projeto não define fica com o valor abaixo.
+"Estilo da prévia de vídeo":
+  font: ""
+  size: 76
+  fill: "#FFFFFF"
+  stroke: "#000000"
+  strokeWidth: 22
+  frameColor: "#FFFFFF"
+  frameWidth: 16
+# `Zonas do Reel` são as medidas sobre o `Quadro da prévia de vídeo`, em pixels a partir do topo e da esquerda.
+# `top`, `bottom`, `left` e `right` limitam a área que a interface do aplicativo não cobre.
+# `textCentre` é a faixa do centro do texto principal e `textY` a altura padrão dele.
+# `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
+# `minFontShare` não é pixel: é a fração do tamanho da fonte abaixo da qual a linha reduzida fica pequena demais.
+# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho num Reel publicado, então são aproximados.
+"Zonas do Reel":
+  top: 210
+  bottom: 1590
+  left: 160
+  right: 920
+  textCentre: [1000, 1150]
+  textY: 1075
+  imageBoxes: [[230, 420], [1150, 1500]]
+  eyesY: 650
+  minFontShare: 0.67
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -96,6 +127,19 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
 As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
 
+O texto na tela sai do roteiro já com as quebras de linha, uma linha do roteiro por linha do quadro, e quem monta o vídeo não quebra sozinho.
+
+- A quebra segue o sentido: uma unidade de ideia não se parte, como uma pergunta curta, o segundo membro de uma alternativa ou a fala curta de alguém.
+- Palavra com hífen nunca se parte no hífen: se não cabe, desce inteira.
+- Uma frase nova, ou a assinatura que fecha depois de uma saudação, começa em linha nova.
+
+Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
+
+- Margens sem texto nem imagem: acima de `top`, à esquerda de `left`, à direita de `right` e abaixo de `bottom`, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
+- Legenda e texto principal: no meio, com o centro dentro de `textCentre`, nunca embaixo, com largura até a distância entre `left` e `right`.
+- Imagens e figurinhas: dentro das margens, numa das caixas de `imageBoxes`.
+- Enquadramento: os olhos na altura do primeiro terço, em `eyesY`, e o texto não cobre o rosto.
+
 ### Passo 4
 
 Para cada empecilho provável de gravar, o roteiro já traz a saída executável: falta de tempo, de equipamento ou de locação, áudio sem licença, rosto ou imagem de terceiros, e quem não quer aparecer. Áudio sem licença vira recriação com voz original. Não deixe desculpa sem resposta.
@@ -123,11 +167,12 @@ Valide antes de mostrar. Corrija e repita até passar.
 
 ### Passo 7
 
-A prévia junta as gravações da pessoa num vídeo vertical 1080×1920 a 30 fps, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
+A prévia junta as gravações da pessoa num vídeo vertical no `Quadro da prévia de vídeo`, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
 
-Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O estilo vem de `Estilo da prévia de vídeo`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
-Antes de mostrar, olhe um quadro de cada corte e a capa: o texto não cobre o rosto nem a peça, nada sai da borda e cada aviso do script vai na resposta.
+Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
 
 ### Passo 8
 
@@ -179,6 +224,20 @@ Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a 
 1. Escreva só a lista de cortes e rode o script.
 2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
 
+### Texto embaixo do Reel
+
+Se você puser a legenda ou uma figurinha na base ou na coluna da direita, os botões e a descrição do aplicativo cobrem o conteúdo.
+
+1. Deixe o texto com o centro dentro de `textCentre` e as imagens nas caixas de `imageBoxes`.
+2. Confira os quadros com as zonas sobrepostas. Texto longo que invade a imagem pede frase menor.
+
+### Quebra de linha no meio da ideia
+
+Se você deixar o texto sem quebras e esperar que o programa as faça, ele corta uma pergunta, uma alternativa ou uma palavra com hífen ao meio.
+
+1. Escreva as quebras no roteiro, pelo sentido.
+2. Leia cada linha no quadro de conferência.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -205,6 +264,8 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 ## Pegadinhas
 
 - O texto entre colchetes parece parte da fala. Ele nunca é falado, exibido nem publicado.
+- A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
+- O texto que cabe na largura parece pronto. A quebra pode ter separado duas metades de uma mesma ideia.
 - Um roteiro que viralizou parece pedir o mesmo tema. O que se reaproveita é a estrutura e os gatilhos.
 - Uma história plausível parece bastar. Sem fonte verificável, ela não entra.
 - Áudio em alta parece dar alcance. Fora do nicho, traz audiência sem fit.
@@ -212,6 +273,6 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Scripts disponíveis
 
-- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg` monta a prévia e, com `--cover`, a capa. O formato da lista de cortes está no `--help`.
+- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
 
 1. No Passo 7, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.
