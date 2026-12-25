@@ -1,0 +1,23 @@
+{
+  "skill_name": "cadastrar-look",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Cadastra o look dessa foto.",
+      "expected_output": "Procurar candidatas no banco de produtos, dizer que são sugestões e pedir a confirmação antes de criar o look.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Cria o look Conjunto Aurora só com a jaqueta.",
+      "expected_output": "Não concluir o cadastro com uma peça e pedir pelo menos mais uma.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Renomeia o look Aurora para Alvorada.",
+      "expected_output": "Guardar o nome antigo nas variações, alinhar os registros de foto ligados e manter os vínculos.",
+      "files": []
+    }
+  ]
+}

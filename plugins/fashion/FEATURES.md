@@ -8,6 +8,18 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 
 ## Features
 
+### cadastrar-look
+- **Stability**: experimental
+- **Description**: Record, update, review, and read a look and the garments that make it up
+- **Properties**:
+  - Lives at `plugins/fashion/skills/cadastrar-look/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Treats visual similarity as a hypothesis and links only confirmed garments
+  - Requires the number of garments in `Mínimo de peças no look`, 2 by default
+  - Searches by name, name variants, and garments before creating
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real look is recorded in the project database
+
 ### criar-croqui
 - **Stability**: experimental
 - **Description**: Draw the base figure, a garment sketch, and the editorial sketch of a look
