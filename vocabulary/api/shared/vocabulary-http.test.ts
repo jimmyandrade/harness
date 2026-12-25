@@ -74,6 +74,14 @@ void describe("createVocabularyHttpHandler", () => {
     assert.equal(called.result.isError, true)
   })
 
+  void test("announces get_version without asking the client to compare or update versions", async () => {
+    const listed = (await (await createVocabularyHttpHandler(glossary())(post(listTools))).json()) as {
+      result: { tools: { name: string; description: string }[] }
+    }
+    const description = listed.result.tools.find((tool) => tool.name === "get_version")?.description ?? ""
+    assert.doesNotMatch(description, /compare|pins|update|plugin/i)
+  })
+
   void test("lists every tool when writes are allowed", async () => {
     const listed = (await (await createVocabularyHttpHandler(glossary())(post(listTools))).json()) as {
       result: { tools: { name: string }[] }
