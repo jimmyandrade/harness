@@ -545,6 +545,7 @@ flowchart LR
   definir_tecido --> acompanhar_producao_de_produto_fisico
   definir_tecido --> anexar_arquivo_no_notion
   definir_tecido --> definir_composicao_textil
+  definir_tecido --> definir_empresa
   definir_tecido --> definir_estampa
   definir_tecido --> definir_tarefa
   definir_tecido --> identificar_duplicata
