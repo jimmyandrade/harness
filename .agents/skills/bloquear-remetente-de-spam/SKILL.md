@@ -4,7 +4,7 @@ description: Classifica remetentes de spam por uma árvore de decisão, grava a 
 compatibility: Requer Python 3 para montar as listas.
 metadata:
   author: jimmyandrade
-  version: "0.4.3"
+  version: "0.5.0"
   related:
     - definir-filtro-de-email
     - organizar-emails
@@ -26,6 +26,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Plataforma compartilhada": "perguntar"
 "Marca imitada": "bloquear"
 "Domínio dedicado": "perguntar"
+# `Nó de assinatura cancelada` é o nome do nó que marca, no banco, o remetente legítimo de que a pessoa cancelou a assinatura. A linha dele registra o cancelamento e nunca bloqueia. O projeto aponta `Comunicações indesejadas`, de `organizar-emails`, para as linhas desse nó.
+"Nó de assinatura cancelada": "Assinatura cancelada"
 "Provedores gratuitos":
   - "gmail.com"
   - "hotmail.com"
@@ -64,6 +66,8 @@ Limpe a lista com o script de `Scripts disponíveis`, e não à mão. Ele tira o
 
 Leia o banco e tire da lista o que já tem decisão, por endereço ou por domínio, dando ao script o que o banco já tem como a lista do que existe. Um endereço sob um domínio já bloqueado também sai. Diga quantos saíram.
 
+A linha no `Nó de assinatura cancelada` não é bloqueio. Um remetente colado que está nesse nó fica na lista: diga que a assinatura dele foi cancelada, com o motivo gravado, e pergunte se a pessoa quer mesmo bloquear. Com o sim, a linha passa ao nó que a árvore der.
+
 Se a tela de remetentes estiver aberta no navegador, na conta certa, leia a lista que ela já tem, só para ler, e tire também o que já está lá. A tela de URL do Chrome vale o mesmo: leia a caixa de texto dela antes de entregar a lista, e compare as duas telas. Um domínio que está só no Chrome é uma lacuna dos remetentes. O que está só na tela e falta no banco é decisão antiga da pessoa: pergunte quem decidiu e quando antes de gravar.
 
 ### Passo 3
@@ -98,6 +102,8 @@ Pergunte quem decidiu antes de gravar, uma vez por execução, e nunca presuma a
 
 Grave cada decisão no banco antes de entregar as listas: o valor, se é endereço ou domínio, o nó da árvore, o motivo em uma frase, o nome de exibição, quem decidiu e a data. A URL do Chrome é uma escolha entre `sim`, `não` e `talvez`, nunca uma caixa de marcar: `sim` e `não` são decisões da pessoa, e `talvez` é a que ainda espera resposta.
 
+Uma assinatura que a pessoa diz ter cancelado, aqui ou em `organizar-emails`, é gravada no `Nó de assinatura cancelada`: o endereço, o motivo com como e quando foi cancelada, `não` na URL do Chrome, quem decidiu e a data. Sem a data do cancelamento, pergunte.
+
 Cada correção da pessoa sobre uma decisão já gravada atualiza a linha e não cria outra. Se o banco tiver um campo que a skill não conhece, deixe como está.
 
 Grave o valor sem que uma ferramenta possa torná-lo um link: troque cada ponto por `[.]` e cada arroba por `[@]`. Ao ler o banco, desfaça a troca antes de comparar.
@@ -106,7 +112,7 @@ Grave as linhas em lotes de até 70, e confira ao fim a contagem por nó e que n
 
 ### Passo 6
 
-Entregue duas listas, uma por tela do Admin, prontas para colar, uma entrada por linha, sempre ordenadas em ordem alfabética e sem repetidas, montadas pelo script: os endereços e os domínios para a tela de remetentes bloqueados do Gmail, e só os domínios com `sim` na URL do Chrome, com o ponto e o arroba de volta. Os de `talvez` ficam de fora e saem numa lista à parte, para a pessoa decidir. Com o espelhamento em `sim`, a lista de remetentes leva também os domínios da lista do Chrome, só o domínio de cada URL.
+Entregue duas listas, uma por tela do Admin, prontas para colar, uma entrada por linha, sempre ordenadas em ordem alfabética e sem repetidas, montadas pelo script: os endereços e os domínios para a tela de remetentes bloqueados do Gmail, e só os domínios com `sim` na URL do Chrome, com o ponto e o arroba de volta. Os de `talvez` ficam de fora e saem numa lista à parte, para a pessoa decidir. As linhas do `Nó de assinatura cancelada` não entram em nenhuma lista. Com o espelhamento em `sim`, a lista de remetentes leva também os domínios da lista do Chrome, só o domínio de cada URL.
 
 Grave cada lista num arquivo de texto, na pasta de rascunho da sessão e nunca no repositório, e entregue o link do arquivo em Markdown, para a pessoa abri-lo no painel. Um caminho só em formato de código não abre nada. Entregue também o link da tela, no mesmo trecho, antes de falar de qualquer outra coisa.
 
@@ -188,6 +194,7 @@ A skill tira o texto do botão, separa 180 endereços e 3 já registrados no ban
 
 - O remetente é um grupo ou uma lista de uma plataforma compartilhada: bloqueie só o endereço, nunca o domínio.
 - O domínio tem mais de um nome de exibição: grave um só registro do domínio e deixe os nomes no motivo.
+- O banco não tem a opção do `Nó de assinatura cancelada`: diga isso e peça o sim da pessoa antes de criá-la.
 - A pessoa pede para bloquear um provedor inteiro: não bloqueie. Explique que o domínio é de outras pessoas.
 - A busca na caixa volta vazia: o Gmail esconde da busca o que marcou como spam. Decida pelo site e pelo nome, e diga que não leu a mensagem.
 - Uma marca oficial manda do próprio domínio: o remetente não é marca imitada. Pergunte, não bloqueie.
