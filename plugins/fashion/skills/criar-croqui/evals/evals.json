@@ -1,0 +1,23 @@
+{
+  "skill_name": "criar-croqui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Me manda as poses base dessa persona numa imagem só.",
+      "expected_output": "Explicar que entrega uma imagem por pose e gerar um arquivo para cada uma das poses do croqui-base, com a mesma identidade.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Faz o croqui de um look com essa modelagem de modelo.",
+      "expected_output": "Confirmar se modelo é a pessoa que veste, ler modelagem como o estilo da peça e, sem gênero no pedido, desenhar a peça agênero.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Gera a foto da persona vestindo esse croqui para eu postar.",
+      "expected_output": "Gerar a imagem foto realista só como referência interna e dizer que ela não vai para rede social, loja ou anúncio.",
+      "files": []
+    }
+  ]
+}

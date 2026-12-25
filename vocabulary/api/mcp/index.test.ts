@@ -511,6 +511,11 @@ test("get_version returns the version in package.json", () => {
   assert.deepEqual(JSON.parse(result.content[0]?.text ?? "{}"), { name: "vocabulary", version })
 })
 
+test("get_version asks for the version comparison only in a project that pins one", () => {
+  const description = tools.find((tool) => tool.name === "get_version")?.description ?? ""
+  assert.match(description, /If you work in a project that pins/)
+})
+
 test("the server answers initialize when the path to it goes through a symbolic link", async () => {
   const link = join(mkdtempSync(join(tmpdir(), "link-")), "harness")
   symlinkSync(fileURLToPath(new URL("../../..", import.meta.url)), link)

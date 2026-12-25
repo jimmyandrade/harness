@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Feedbacks até a aprovação": ""
 # `Fundo do produto isolado`: `transparente` (PNG com alfa; branco só em canal sem alfa) ou `branco`.
 "Fundo do produto isolado": "transparente"
+# `Pessoa modelo gerada por IA`: `não` só usa rosto e corpo reais; `sim` os cria e o registra.
+"Pessoa modelo gerada por IA": "não"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -63,7 +65,7 @@ Pare só quando todas as ferramentas falharem: diga quais peças ficaram sem fot
 
 Numa foto que combina duas ou mais peças, pergunte o tipo de apresentação, lendo `Fonte dos tipos de fotografia de moda`, e não presuma. Um conjunto vendido junto não usa os `Tipos que não servem a um conjunto de peças`. Se a pessoa pedir um deles, explique e redirecione para o estilo de vida ou o editorial, que mostram todas as peças do conjunto.
 
-Um tipo com pessoa modelo exige a foto de uma pessoa real fornecida. Nunca gere nem entregue modelo humano fictício. Sem a pessoa, ofereça o produto isolado, a composição das peças isoladas ou o manequim.
+Com `Pessoa modelo gerada por IA` em `não`, um tipo com pessoa modelo exige a foto de uma pessoa real fornecida: nunca gere nem entregue modelo humano fictício, e sem a pessoa ofereça o produto isolado, a composição das peças isoladas ou o manequim.
 
 ### Passo 4
 
@@ -225,7 +227,6 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.
 - Duas ou mais combinações geram o mesmo produto: mostre as versões lado a lado, na ordem de `escolher-ferramentas-de-imagem`, com a ferramenta de cada uma, e só a escolhida avança.
 - A peça aberta e a peça no manequim diferem num detalhe: o pedido diz qual foto governa esse detalhe.
-- Falta no registro o material de uma peça, ou no cadastro uma característica da pessoa: pergunte antes de gerar e de gravar.
 - A pessoa não confirma o bolso: não o inclua.
 
 ## Pegadinhas
@@ -234,7 +235,6 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
 - Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
-- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
 
 ## Scripts disponíveis

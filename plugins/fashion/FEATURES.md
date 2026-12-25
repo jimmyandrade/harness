@@ -8,6 +8,31 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 
 ## Features
 
+### criar-croqui
+- **Stability**: experimental
+- **Description**: Draw the base figure, a garment sketch, and the editorial sketch of a look
+- **Properties**:
+  - Lives at `plugins/fashion/skills/criar-croqui/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Delivers one image file per pose, never a pose sheet, and no signature
+  - Keeps the base figure in the shape of the `croqui-base` output template
+  - Uses the default persona and the pose set from the project parameters
+  - Generates a realistic persona image only for internal use, with `Imagem de persona gerada por IA`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A base figure drawn for a real persona is approved by the person
+
+### cadastrar-croqui
+- **Stability**: experimental
+- **Description**: Record a sketch with its images, data, and links to product, persona, and base sketch
+- **Properties**:
+  - Lives at `plugins/fashion/skills/cadastrar-croqui/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Adds a new pose to the same record, without overwriting attachments
+  - Keeps images and data in properties, and takes the collection from the product
+  - Reads database and property names from the project
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real sketch is recorded in the project database
+
 ### criar-estampa
 - **Stability**: experimental
 - **Description**: Create a print from a photo or an existing base, from the cut-out element to the distributed motif and the seamless repeat
@@ -112,8 +137,9 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Treat and recreate the photo of a garment or look from the photo sent, keeping the product, the model, and a professional presentation
 - **Properties**:
-  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.12.2
+  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.14.0
   - Uses the contact sheet, the local receiver, and the Google Flow scripts of the `core`
   - Records the photo and its history through cadastrar-foto-de-moda
+  - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
 - **Test Criteria**:
   - [x] The skill is present at that path

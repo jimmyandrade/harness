@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.175.0](https://github.com/jimmyandrade/harness/compare/v1.174.1...v1.175.0) (2026-12-25)
+
+
+### Features
+
+* **bloquear-remetente-de-spam:** keep cancelled subscriptions in the sender database ([#2209](https://github.com/jimmyandrade/harness/issues/2209)) ([312faae](https://github.com/jimmyandrade/harness/commit/312faae28fe46db26c663ef46b08a2191f976579))
+* **fashion:** add criar-croqui and cadastrar-croqui from the legacy sketch page ([#2202](https://github.com/jimmyandrade/harness/issues/2202)) ([b294113](https://github.com/jimmyandrade/harness/commit/b2941130bcf78d7dceccf229309796b8715a320a))
+
+## [1.174.1](https://github.com/jimmyandrade/harness/compare/v1.174.0...v1.174.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **publicar-produto-fisico:** give every variant of the product its photo ([#2203](https://github.com/jimmyandrade/harness/issues/2203)) ([098ece8](https://github.com/jimmyandrade/harness/commit/098ece81465c581639d42bbc1d209b96aa679cae))
+* **publicar-produto-fisico:** say which panel screen can load the adapter ([#2205](https://github.com/jimmyandrade/harness/issues/2205)) ([570a4cc](https://github.com/jimmyandrade/harness/commit/570a4cccfc9d069426c4d4a737a7935a85094e41))
+* **vocabulary:** ask for the version comparison only to a client that can update ([#2201](https://github.com/jimmyandrade/harness/issues/2201)) ([c1d0327](https://github.com/jimmyandrade/harness/commit/c1d0327deb76f27aa3610567c7da2af36ee3fcb8))
+
 ## [1.174.0](https://github.com/jimmyandrade/harness/compare/v1.173.0...v1.174.0) (2026-12-25)
 
 
