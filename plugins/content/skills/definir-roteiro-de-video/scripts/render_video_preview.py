@@ -3,14 +3,20 @@
 
 Usage: render_video_preview.py SPEC.json OUTPUT.mp4 [--cover COVER.jpg] [--check FOLDER]
 
-SPEC holds "source" (default video of every cut), "style" (optional) and "cuts". Each cut has
+SPEC holds "source" (default video of every cut), "zones", "style" (optional) and "cuts". Each cut has
 "start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
 the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
 "rotation" (degrees, clockwise). The lines of "text" break only at "\\n": the script never
 wraps, it shrinks the font until the widest line fits "maxWidth". "cover" has the fields of a cut, without "duration", and is
 required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
 
-Text and images that leave the Reel zones are listed in "warnings". --check writes one frame of
+"zones" holds the Reel zones, in pixels from the top and the left, all required: "top", "bottom",
+"left" and "right" bound the area the app interface does not cover; "textCentre" is the band the
+centre of the text stays in and "textY" its default; "imageBoxes" lists the bands, from top to
+bottom, that hold images; "eyesY" is the eye line; "minFontShare" is the share of the font size
+under which a shrunk line is too small. "maxWidth" of the style defaults to right minus left.
+
+Text and images that leave the zones are listed in "warnings". --check writes one frame of
 each cut, and of the cover, with the margins shaded and the eye line and text band drawn.
 """
 
@@ -26,22 +32,15 @@ import tempfile
 from pathlib import Path
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-# Reel zones, measured by eye on a published Reel, so they are approximate. The app draws its
-# interface over the top, the sides and the bottom, so nothing goes there.
-TOP, BOTTOM, LEFT, RIGHT = 210, 1590, 160, 920
-TEXT_CENTRE = (1000, 1150)
-TEXT_Y = 1075
-IMAGE_BOXES = ((230, 420), (1150, 1500))
-EYES_Y = 650
-# A line shrunk below this share of the size asked for is hard to read on a phone.
-SMALLEST_SHARE = 2 / 3
+ZONE_NUMBERS = ("top", "bottom", "left", "right", "textY", "eyesY", "minFontShare")
+ZONE_KEYS = (*ZONE_NUMBERS, "textCentre", "imageBoxes")
 STYLE = {
     "font": "",
     "size": 76,
     "fill": "#FFFFFF",
     "stroke": "#000000",
     "strokeWidth": 22,
-    "maxWidth": RIGHT - LEFT,
+    "maxWidth": None,
     "frameColor": "#FFFFFF",
     "frameWidth": 16,
 }
@@ -69,12 +68,37 @@ def existing(base, value, where):
     return path
 
 
+def is_band(value):
+    return (isinstance(value, list) and len(value) == 2
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)
+            and value[0] < value[1])
+
+
+def load_zones(zones):
+    if not isinstance(zones, dict):
+        raise SpecError('"zones" is missing: give the Reel zones')
+    unknown = set(zones) - set(ZONE_KEYS)
+    if unknown:
+        raise SpecError(f"unknown zone keys: {', '.join(sorted(unknown))}")
+    absent = [key for key in ZONE_KEYS if key not in zones]
+    if absent:
+        raise SpecError(f'"zones" is missing: {", ".join(absent)}')
+    for key in ZONE_NUMBERS:
+        number(zones, key, "zones", minimum=0)
+    if not is_band(zones["textCentre"]):
+        raise SpecError('zones: "textCentre" must be two increasing numbers')
+    boxes = zones["imageBoxes"]
+    if not (isinstance(boxes, list) and boxes and all(is_band(box) for box in boxes)):
+        raise SpecError('zones: "imageBoxes" must list pairs of increasing numbers')
+    return zones
+
+
 def load_shot(item, spec, base, where, duration_needed):
     shot = {
         "source": existing(base, item.get("source") or spec.get("source"), f'{where} "source"'),
         "start": number(item, "start", where, default=0, minimum=0),
         "text": item.get("text", ""),
-        "textY": number(item, "textY", where, default=TEXT_Y),
+        "textY": number(item, "textY", where, default=spec["zones"]["textY"]),
         "images": [],
     }
     if duration_needed:
@@ -97,14 +121,15 @@ def load_spec(spec, base):
     unknown = set(spec.get("style", {})) - set(STYLE)
     if unknown:
         raise SpecError(f"unknown style keys: {', '.join(sorted(unknown))}")
-    style = {**STYLE, **spec.get("style", {})}
+    zones = load_zones(spec.get("zones"))
+    style = {**STYLE, "maxWidth": zones["right"] - zones["left"], **spec.get("style", {})}
     if not spec.get("cuts"):
         raise SpecError('"cuts" is empty')
     cuts = [load_shot(c, spec, base, f"cut {i}", True) for i, c in enumerate(spec["cuts"], 1)]
     cover = spec.get("cover")
     if cover is not None:
         cover = load_shot(cover, spec, base, "cover", False)
-    return style, cuts, cover
+    return style, cuts, cover, zones
 
 
 def image_chain(image, info, style):
@@ -136,42 +161,44 @@ def placed_size(image, info, style):
     return wide * cosine + high * sine, wide * sine + high * cosine
 
 
-def zone_warnings(shot, infos, style, where):
+def zone_warnings(shot, infos, style, where, zones):
+    left_edge, right_edge = zones["left"], zones["right"]
     found = []
     if shot["text"]:
-        low, high = TEXT_CENTRE
+        low, high = zones["textCentre"]
         if not low <= shot["textY"] <= high:
             found.append(f'{where}: "textY" {shot["textY"]} is outside {low} to {high}')
-        if style["maxWidth"] > RIGHT - LEFT:
-            found.append(f'"maxWidth" {style["maxWidth"]} is wider than {RIGHT - LEFT}')
+        if style["maxWidth"] > right_edge - left_edge:
+            found.append(f'"maxWidth" {style["maxWidth"]} is wider than {right_edge - left_edge}')
     for index, (image, info) in enumerate(zip(shot["images"], infos), 1):
         wide, high = placed_size(image, info, style)
         left, top = image["x"] - wide / 2, image["y"] - high / 2
         right, bottom = left + wide, top + high
-        boxed = any(top >= a - 1 and bottom <= b + 1 for a, b in IMAGE_BOXES)
-        if left < LEFT - 1 or right > RIGHT + 1 or not boxed:
-            boxes = " or ".join(f"y {a} to {b}" for a, b in IMAGE_BOXES)
+        boxed = any(top >= a - 1 and bottom <= b + 1 for a, b in zones["imageBoxes"])
+        if left < left_edge - 1 or right > right_edge + 1 or not boxed:
+            boxes = " or ".join(f"y {a} to {b}" for a, b in zones["imageBoxes"])
             found.append(
                 f"{where}, image {index}: covers x {left:.0f} to {right:.0f} and y {top:.0f} to "
-                f"{bottom:.0f}, keep it inside x {LEFT} to {RIGHT} and {boxes}"
+                f"{bottom:.0f}, keep it inside x {left_edge} to {right_edge} and {boxes}"
             )
     return found
 
 
-def too_small(size, style):
-    return size < style["size"] * SMALLEST_SHARE
+def too_small(size, style, share):
+    return size < style["size"] * share
 
 
-def check_frame(video, at, target):
+def check_frame(video, at, target, zones):
     """One frame with the margins shaded red, the text band in green and the eye line in yellow."""
     shade = "color=red@0.35:t=fill"
+    top, bottom, left, right = (zones[k] for k in ("top", "bottom", "left", "right"))
     boxes = [
-        f"drawbox=0:0:{WIDTH}:{TOP}:{shade}",
-        f"drawbox=0:{BOTTOM}:{WIDTH}:{HEIGHT - BOTTOM}:{shade}",
-        f"drawbox=0:{TOP}:{LEFT}:{BOTTOM - TOP}:{shade}",
-        f"drawbox={RIGHT}:{TOP}:{WIDTH - RIGHT}:{BOTTOM - TOP}:{shade}",
-        *(f"drawbox={LEFT}:{y}:{RIGHT - LEFT}:4:color=green:t=fill" for y in TEXT_CENTRE),
-        f"drawbox={LEFT}:{EYES_Y}:{RIGHT - LEFT}:4:color=yellow:t=fill",
+        f"drawbox=0:0:{WIDTH}:{top}:{shade}",
+        f"drawbox=0:{bottom}:{WIDTH}:{HEIGHT - bottom}:{shade}",
+        f"drawbox=0:{top}:{left}:{bottom - top}:{shade}",
+        f"drawbox={right}:{top}:{WIDTH - right}:{bottom - top}:{shade}",
+        *(f"drawbox={left}:{y}:{right - left}:4:color=green:t=fill" for y in zones["textCentre"]),
+        f"drawbox={left}:{zones['eyesY']}:{right - left}:4:color=yellow:t=fill",
     ]
     # Seeking a still image, such as the cover, would skip its only frame.
     seek = ["-ss", f"{at:.3f}"] if at else []
@@ -243,7 +270,7 @@ def draw_text(shot, style, drawer, target, warnings):
     return {"size": size, "height": height}
 
 
-def render(shot, style, drawer, work, name, output, warnings, where, texts, still=False):
+def render(shot, style, zones, drawer, work, name, output, warnings, where, texts, still=False):
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
     if sys.platform == "darwin":
         command += ["-hwaccel", "videotoolbox"]
@@ -252,19 +279,19 @@ def render(shot, style, drawer, work, name, output, warnings, where, texts, stil
         command += ["-t", str(shot["duration"])]
     command += ["-i", str(shot["source"])]
     infos = [inspect_image(image["path"]) for image in shot["images"]]
-    warnings.extend(w for w in zone_warnings(shot, infos, style, where) if w not in warnings)
+    warnings.extend(w for w in zone_warnings(shot, infos, style, where, zones) if w not in warnings)
     for image in shot["images"]:
         command += ["-i", str(image["path"])]
     if shot["text"]:
         layer = work / f"{name}.png"
         drawn = draw_text(shot, style, drawer, layer, warnings)
         texts.append({"where": where, **drawn})
-        if too_small(drawn["size"], style):
+        if too_small(drawn["size"], style, zones["minFontShare"]):
             warnings.append(
                 f"{where}: the font shrank to {drawn['size']}, break the longest line in two"
             )
         top = shot["textY"] - drawn["height"] / 2
-        if top < TOP or top + drawn["height"] > BOTTOM:
+        if top < zones["top"] or top + drawn["height"] > zones["bottom"]:
             warnings.append(f"{where}: the text is too tall and reaches a margin")
         command += ["-i", str(layer)]
     silent = not still and not has_audio(shot["source"])
@@ -293,7 +320,7 @@ def build_drawer(work):
 
 def assemble(spec_path, output, cover_path=None, check_folder=None):
     spec_path = Path(spec_path).resolve()
-    style, cuts, cover = load_spec(
+    style, cuts, cover, zones = load_spec(
         json.loads(spec_path.read_text(encoding="utf-8")), spec_path.parent
     )
     if cover_path and cover is None:
@@ -319,24 +346,24 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
         parts = []
         for index, cut in enumerate(cuts, 1):
             part = work / f"part{index:03d}.mp4"
-            render(cut, style, drawer, work, part.stem, part, warnings, f"cut {index}", texts)
+            render(cut, style, zones, drawer, work, part.stem, part, warnings, f"cut {index}", texts)
             parts.append(part)
         listing = work / "parts.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
              "-i", str(listing), "-c", "copy", "-movflags", "+faststart", str(targets[0])])
         if cover_path:
-            render(cover, style, drawer, work, "cover", targets[1], warnings, "cover", texts, still=True)
+            render(cover, style, zones, drawer, work, "cover", targets[1], warnings, "cover", texts, still=True)
         checks = []
         if check_folder:
             folder = Path(check_folder).resolve()
             folder.mkdir(parents=True, exist_ok=True)
             for index, (cut, part) in enumerate(zip(cuts, parts), 1):
                 checks.append(folder / f"cut{index:03d}.jpg")
-                check_frame(part, cut["duration"] / 2, checks[-1])
+                check_frame(part, cut["duration"] / 2, checks[-1], zones)
             if cover_path:
                 checks.append(folder / "cover.jpg")
-                check_frame(targets[1], 0, checks[-1])
+                check_frame(targets[1], 0, checks[-1], zones)
     return {
         "video": str(targets[0]),
         "cover": str(targets[1]) if cover_path else None,
