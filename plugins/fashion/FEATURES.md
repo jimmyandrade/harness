@@ -8,6 +8,18 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 
 ## Features
 
+### cadastrar-colecao
+- **Stability**: experimental
+- **Description**: Record, update, and review a collection or a drop, with its concept, summary, and change history
+- **Properties**:
+  - Lives at `plugins/fashion/skills/cadastrar-colecao/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Tells a collection, one concept with a start and an end, from a drop
+  - Fills the `resumo-de-colecao` template and keeps the narrative ahead of the garments
+  - Comments on every affected page when the collection architecture changes
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real collection is recorded in the project database
+
 ### cadastrar-look
 - **Stability**: experimental
 - **Description**: Record, update, review, and read a look and the garments that make it up

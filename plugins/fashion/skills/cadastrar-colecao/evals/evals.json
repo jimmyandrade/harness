@@ -1,0 +1,23 @@
+{
+  "skill_name": "cadastrar-colecao",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Cria a coleção Aurora, com peças de três coleções antigas, para uma ação de fim de semana.",
+      "expected_output": "Apontar que a descrição é de um drop, e não de uma coleção, e confirmar antes de cadastrar.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Renomeia a coleção Aurora para Alvorada.",
+      "expected_output": "Guardar o nome antigo nas variações e comentar na página com data, hora e fuso, valor anterior, valor novo, motivo e quem pediu, conferindo o comentário antes de concluir.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fecha o cronograma da coleção Aurora.",
+      "expected_output": "Conferir a propriedade de arquivos da coleção e avisar o que falta antes de considerar o cronograma completo.",
+      "files": []
+    }
+  ]
+}

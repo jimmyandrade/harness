@@ -11,6 +11,7 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph fashion["fashion"]
+    cadastrar_colecao["cadastrar-colecao"]
     cadastrar_croqui["cadastrar-croqui"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
     cadastrar_look["cadastrar-look"]
@@ -46,6 +47,9 @@ flowchart LR
   subgraph retail["retail"]
     gerenciar_estoque["gerenciar-estoque"]
   end
+  cadastrar_colecao --> cadastrar_look
+  cadastrar_colecao --> identificar_duplicata
+  cadastrar_colecao --> procurar_antes_de_perguntar
   cadastrar_croqui --> criar_croqui
   cadastrar_croqui --> procurar_antes_de_perguntar
   cadastrar_foto_de_moda --> definir_pessoa
