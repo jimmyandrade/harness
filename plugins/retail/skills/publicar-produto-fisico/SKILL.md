@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.3"
+  version: "0.21.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -80,7 +80,7 @@ Anote num comentário datado na página do produto as medidas usadas e o arquivo
 
 Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
 
-Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
 
 Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
 
@@ -88,13 +88,13 @@ Nunca leia nem copie o cookie ou o token da sessão para chamar de fora da pági
 
 ### Passo 3
 
-A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo `uploadPicture`, sem baixar à mão. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
+A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo adaptador, sem baixar à mão: `setPicture` troca a de uma variante e confere, numa chamada. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
 
 Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
 
-Num canal que guarda a foto por variante, como o Mercado Pago, ao criar ou atualizar uma variante, leia todas as do produto no canal, inclusive a pausada e a sem estoque, e grave a foto em cada uma que está sem. Variantes que só diferem no tamanho usam a mesma foto; as que diferem na cor ou na estampa, a própria.
+Num canal que guarda a foto por variante, ao criar ou atualizar uma, grave a foto também nas outras do produto que estão sem, inclusive a pausada e a sem estoque: `fillPictures` no Mercado Pago, `pictures` e `setPicture` na Shopify. Variantes que só diferem no tamanho usam a mesma foto; as que diferem na cor ou na estampa, a própria.
 
-Gravar a foto não religa a variante: releia o status, e a pausada continua pausada.
+Gravar a foto não religa a variante: sem o `ok`, mostre o que voltou.
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
 
@@ -161,7 +161,7 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a fonte já resolvia.
 
-1. Copie da fonte com `uploadPicture`.
+1. Copie da fonte com `setPicture`.
 2. Diga quais fotos usou quando a fonte passa do limite.
 
 ### Foto só na variante nova
@@ -263,7 +263,6 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 ## Pegadinhas
 
 - A resposta 201 parece sucesso. No Mercado Pago, o sucesso está no `status` do corpo, e o adaptador já o lê.
-- Trocar só a foto parece pedir só o `picture_id`. O campo que falta no corpo é apagado, e o adaptador manda o corpo inteiro lido, com o SKU e a quantidade.
 - O painel parece ter API pública. Muitos canais só têm as chamadas do próprio painel, e o adaptador as guarda.
 
 ## Scripts disponíveis
@@ -277,6 +276,6 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
-3. Chame as operações, como `await productAdapters["mercado-pago"].update(id, { picture_id })`, e leia `unexpected`.
+3. Chame as operações, como `await productAdapters["mercado-pago"].setPicture(id, url, nome)`, e leia `ok`.
 4. Num canal alcançado por uma ferramenta que o agente chama, como o MCP conectado, rode o `plan` da operação, mande pela ferramenta e passe a resposta ao `parse`, sem página.
 5. Adaptador novo: crie `scripts/<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente em `ADAPTERS` do `contract.test.js` o nome e a forma da resposta do canal a uma leitura.
