@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.178.0](https://github.com/jimmyandrade/harness/compare/v1.177.0...v1.178.0) (2026-12-25)
+
+
+### Features
+
+* **fashion:** add cadastrar-colecao from the legacy collections page ([#2213](https://github.com/jimmyandrade/harness/issues/2213)) ([c3e1ca7](https://github.com/jimmyandrade/harness/commit/c3e1ca7af474b992c05c84fc77bcf41fd95f7e7f))
+
 ## [1.177.0](https://github.com/jimmyandrade/harness/compare/v1.176.0...v1.177.0) (2026-12-25)
 
 
