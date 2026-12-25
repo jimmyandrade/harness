@@ -6,14 +6,17 @@ Usage: render_video_preview.py SPEC.json OUTPUT.mp4 [--cover COVER.jpg] [--check
 SPEC holds "source" (default video of every cut), "frame", "zones", "style" and "cuts". Each cut has
 "start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
 the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
-"rotation" (degrees, clockwise). The lines of "text" break only at "\\n": the script never
+"rotation" (degrees, clockwise). "text" is the lettering of the video; a cut may also have "caption",
+the closed caption of what is said, with "captionY", drawn in "captionStyle". The lines of "text" break only at "\\n": the script never
 wraps, it shrinks the font until the widest line fits "maxWidth". "cover" has the fields of a cut, without "duration", and is
 required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
 
 "frame" holds "width" and "height" of the video, even numbers of pixels, and "fps". "style" holds
 "font" (empty for the bold system font), "size", "fill", "stroke", "strokeWidth" (percentage of
 the size), "frameColor", "frameWidth" and, optionally, "maxWidth". The script has no default for
-any of them.
+any of them. "captionStyle" holds "font", "size", "fill", "stroke", "strokeWidth", "box" (colour of
+the translucent box behind the caption) and, optionally, "maxWidth"; it is required only when a cut
+or the cover has a "caption".
 
 "zones" holds the Reel zones, in pixels from the top and the left, all required: "top", "bottom",
 "left" and "right" bound the area the app interface does not cover; "textCentre" is the band the
@@ -39,6 +42,8 @@ from pathlib import Path
 FRAME_KEYS = ("width", "height", "fps")
 STYLE_NUMBERS = ("size", "strokeWidth", "frameWidth")
 STYLE_KEYS = (*STYLE_NUMBERS, "font", "fill", "stroke", "frameColor")
+CAPTION_NUMBERS = ("size", "strokeWidth")
+CAPTION_KEYS = (*CAPTION_NUMBERS, "font", "fill", "stroke", "box")
 ZONE_NUMBERS = ("top", "bottom", "left", "right", "textY", "eyesY", "minFontShare")
 ZONE_KEYS = (*ZONE_NUMBERS, "textCentre", "imageBoxes")
 class SpecError(Exception):
@@ -101,6 +106,14 @@ def load_style(spec, zones):
     return style
 
 
+def load_caption_style(spec, zones):
+    style = group(spec, "captionStyle", CAPTION_KEYS, "caption style", optional=("maxWidth",))
+    style = {"maxWidth": zones["right"] - zones["left"], **style}
+    for key in (*CAPTION_NUMBERS, "maxWidth"):
+        number(style, key, "captionStyle", minimum=0)
+    return style
+
+
 def load_zones(spec):
     zones = group(spec, "zones", ZONE_KEYS, "zone")
     for key in ZONE_NUMBERS:
@@ -119,6 +132,8 @@ def load_shot(item, spec, base, where, fps=None):
         "start": number(item, "start", where, default=0, minimum=0),
         "text": item.get("text", ""),
         "textY": number(item, "textY", where, default=spec["zones"]["textY"]),
+        "caption": item.get("caption", ""),
+        "captionY": number(item, "captionY", where, default=spec["zones"]["textY"]),
         "images": [],
     }
     if fps:
@@ -146,6 +161,8 @@ def load_spec(spec, base):
     cover = spec.get("cover")
     if cover is not None:
         cover = load_shot(cover, spec, base, "cover")
+    if any(shot and shot["caption"] for shot in (*cuts, cover)):
+        style["caption"] = load_caption_style(spec, zones)
     return style, cuts, cover, zones, frame
 
 
@@ -187,6 +204,10 @@ def zone_warnings(shot, infos, style, where, zones):
             found.append(f'{where}: "textY" {shot["textY"]} is outside {low} to {high}')
         if style["maxWidth"] > right_edge - left_edge:
             found.append(f'"maxWidth" {style["maxWidth"]} is wider than {right_edge - left_edge}')
+    if shot.get("caption"):
+        low, high = zones["textCentre"]
+        if not low <= shot["captionY"] <= high:
+            found.append(f'{where}: "captionY" {shot["captionY"]} is outside {low} to {high}')
     for index, (image, info) in enumerate(zip(shot["images"], infos), 1):
         wide, high = placed_size(image, info, style)
         left, top = image["x"] - wide / 2, image["y"] - high / 2
@@ -224,8 +245,8 @@ def check_frame(video, at, target, zones, frame):
          "-vf", ",".join(boxes), "-frames:v", "1", "-q:v", "3", "-update", "1", str(target)])
 
 
-def filter_graph(shot, infos, style, has_text, frame):
-    """Inputs are the video, then each image, then the text layer."""
+def filter_graph(shot, infos, style, layers, frame):
+    """Inputs are the video, then each image, then each text layer: lettering and caption."""
     size = f'{frame["width"]}:{frame["height"]}'
     parts = [
         f"[0:v]scale={size}:force_original_aspect_ratio=increase,"
@@ -236,9 +257,10 @@ def filter_graph(shot, infos, style, has_text, frame):
         parts.append(f"[{index}:v]{image_chain(image, info, style)}[img{index}]")
         parts.append(f"[{last}][img{index}]overlay={image['x']}-w/2:{image['y']}-h/2[over{index}]")
         last = f"over{index}"
-    if has_text:
-        parts.append(f"[{last}][{len(shot['images']) + 1}:v]overlay=0:0[texted]")
-        last = "texted"
+    for layer in range(int(layers)):
+        label = f"texted{layer or ''}"
+        parts.append(f"[{last}][{len(shot['images']) + 1 + layer}:v]overlay=0:0[{label}]")
+        last = label
     parts.append(f"[{last}]format=yuv420p[out]")
     return ";".join(parts)
 
@@ -276,11 +298,12 @@ def has_audio(path):
     )
 
 
-def draw_text(shot, style, frame, drawer, target, warnings):
+def draw_text(shot, style, frame, drawer, target, warnings, kind="text"):
+    box = [style["box"]] if style.get("box") else []
     done = run(
-        [str(drawer), str(target), str(shot["textY"]), shot["text"], style["font"],
+        [str(drawer), str(target), str(shot[f"{kind}Y"]), shot[kind], style["font"],
          str(style["size"]), style["fill"], style["stroke"], str(style["strokeWidth"]),
-         str(style["maxWidth"]), str(frame["width"]), str(frame["height"])]
+         str(style["maxWidth"]), str(frame["width"]), str(frame["height"]), *box]
     )
     note = done.stderr.strip()
     if note and note not in warnings:
@@ -301,24 +324,30 @@ def render(shot, style, zones, frame, drawer, work, name, output, warnings, wher
     warnings.extend(w for w in zone_warnings(shot, infos, style, where, zones) if w not in warnings)
     for image in shot["images"]:
         command += ["-i", str(image["path"])]
-    if shot["text"]:
-        layer = work / f"{name}.png"
-        drawn = draw_text(shot, style, frame, drawer, layer, warnings)
-        texts.append({"where": where, **drawn})
-        if too_small(drawn["size"], style, zones["minFontShare"]):
+    blocks = []
+    for kind, look in (("text", style), ("caption", style.get("caption"))):
+        if not shot[kind]:
+            continue
+        layer = work / f"{name}-{kind}.png"
+        drawn = draw_text(shot, look, frame, drawer, layer, warnings, kind)
+        texts.append({"where": where, "kind": kind, **drawn})
+        if too_small(drawn["size"], look, zones["minFontShare"]):
             warnings.append(
-                f"{where}: the font shrank to {drawn['size']}, break the longest line in two"
+                f"{where}: the {kind} font shrank to {drawn['size']}, break the longest line in two"
             )
-        top = shot["textY"] - drawn["height"] / 2
+        top = shot[f"{kind}Y"] - drawn["height"] / 2
         if top < zones["top"] or top + drawn["height"] > zones["bottom"]:
-            warnings.append(f"{where}: the text is too tall and reaches a margin")
+            warnings.append(f"{where}: the {kind} is too tall and reaches a margin")
+        blocks.append((top, top + drawn["height"]))
         command += ["-i", str(layer)]
+    if len(blocks) == 2 and blocks[0][0] < blocks[1][1] and blocks[1][0] < blocks[0][1]:
+        warnings.append(f"{where}: text and caption overlap, move one or split the cut")
     silent = not still and not has_audio(shot["source"])
     if silent:
         # Every part needs the same streams, or the parts cannot be joined without re-encoding.
-        audio_input = len(shot["images"]) + (2 if shot["text"] else 1)
+        audio_input = len(shot["images"]) + len(blocks) + 1
         command += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-    command += ["-filter_complex", filter_graph(shot, infos, style, bool(shot["text"]), frame),
+    command += ["-filter_complex", filter_graph(shot, infos, style, len(blocks), frame),
                 "-map", "[out]"]
     if still:
         command += ["-frames:v", "1", "-q:v", "2", "-update", "1"]
@@ -361,7 +390,7 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
     warnings, texts = [], []
     with tempfile.TemporaryDirectory(prefix="video-preview-") as folder:
         work = Path(folder)
-        drawer = build_drawer(work) if any(s["text"] for s in shots) else None
+        drawer = build_drawer(work) if any(s["text"] or s["caption"] for s in shots) else None
         parts = []
         for index, cut in enumerate(cuts, 1):
             part = work / f"part{index:03d}.mp4"

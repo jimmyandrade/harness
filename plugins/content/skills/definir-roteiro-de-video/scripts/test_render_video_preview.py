@@ -80,6 +80,38 @@ class SpecTest(unittest.TestCase):
                 self.load(cuts=cuts, zones=zones)
 
 
+class CaptionTest(unittest.TestCase):
+    """The spoken caption has its own style, apart from the lettering."""
+
+    caption = {"font": "", "size": 36, "fill": "#FFFFFF", "stroke": "#000000",
+               "strokeWidth": 0, "box": "#000000"}
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.base = Path(folder.name).resolve()
+        (self.base / "a.mp4").touch()
+
+    def load(self, **spec):
+        return preview.load_spec({"source": "a.mp4", **BASE, **spec}, self.base)
+
+    def test_a_caption_needs_its_own_style(self):
+        with self.assertRaisesRegex(preview.SpecError, '"captionStyle" is missing'):
+            self.load(cuts=[{"duration": 1, "caption": "Hi"}])
+
+    def test_caption_style_is_apart_from_the_lettering(self):
+        style, cuts, *_ = self.load(
+            captionStyle=self.caption, cuts=[{"duration": 1, "caption": "Hi"}]
+        )
+        self.assertEqual((style["size"], style["caption"]["size"]), (50, 36))
+        self.assertEqual((cuts[0]["captionY"], style["caption"]["maxWidth"]), (1000, 800))
+
+    def test_caption_outside_the_middle_band(self):
+        shot = {"text": "", "textY": 1000, "caption": "Hi", "captionY": 1700, "images": []}
+        found = preview.zone_warnings(shot, [], {**STYLE, "maxWidth": 800}, "cut 1", ZONES)
+        self.assertIn('"captionY" 1700', found[0])
+
+
 class FilterTest(unittest.TestCase):
     image = {"height": 400, "rotation": 0, "x": 10, "y": 20}
 
@@ -192,6 +224,18 @@ class RenderTest(unittest.TestCase):
         self.assertLess(long["size"], 50)
         self.assertLess(long["height"], short["height"])
         self.assertAlmostEqual(two["height"], 2 * short["height"], delta=4)
+
+    def test_draws_a_caption_box_and_warns_when_it_overlaps_the_lettering(self):
+        spec = {
+            "source": "a.mp4",
+            **BASE,
+            "captionStyle": CaptionTest.caption,
+            "cuts": [{"duration": 1, "text": "Big words", "caption": "spoken words"}],
+        }
+        (self.base / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
+        result = preview.assemble(self.base / "spec.json", self.base / "out.mp4")
+        self.assertIn("overlap", " ".join(result["warnings"]))
+        self.assertEqual([t["kind"] for t in result["texts"]], ["text", "caption"])
 
     def test_renders_video_and_cover(self):
         images = [
