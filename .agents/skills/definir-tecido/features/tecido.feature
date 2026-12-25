@@ -213,3 +213,17 @@ Funcionalidade: Tecido
       Quando a pessoa pede o orçamento com o tecido
       Então a habilidade lista o que falta
       E não dá o orçamento como fechado
+
+  Regra: a foto em lote se lê na máquina e se confere com a pessoa
+
+    Exemplo: Álbum de pesquisa
+      Dado que a pessoa pede o cadastro de um álbum de fotos de tecidos
+      Quando a habilidade lê as fotos
+      Então ela não manda imagem ao modelo
+      E mostra os grupos para a conferência antes de gravar
+
+    Exemplo: Comprado numa ponta de estoque
+      Dado que a etiqueta é de um fabricante e a compra foi noutra loja
+      Quando a habilidade grava o tecido
+      Então ela guarda o fabricante e a loja da compra separados
+
