@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop, com a imagem da tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.14.2"
+  version: "0.15.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -92,7 +92,11 @@ O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só a
 
 O que o registro não tem, como o peso e as medidas da embalagem que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
 
-A tabela de medidas não se pergunta: é a imagem do Passo 1 de `publicar-produto-fisico`, feita pela `Story da tabela de medidas` com as medidas do registro e o `Fundo da tabela de medidas`, que vazio é o branco da página de produto do TikTok Shop. Suba-a no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Se o envio de arquivo no quadro do aplicativo falhar, peça à pessoa que suba, com o nome do arquivo.
+A tabela de medidas não se pergunta: é a imagem do Passo 1 de `publicar-produto-fisico`, feita pela `Story da tabela de medidas` com as medidas do registro e o `Fundo da tabela de medidas`, que vazio é o branco da página de produto do TikTok Shop. Ela entra no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar.
+
+O formulário do aplicativo roda num quadro de outro site dentro do painel, e nenhuma ferramenta de navegador alcança o campo de arquivo dele. Procurar o campo, soltar a imagem, colar da área de transferência e abrir o quadro sozinho numa aba não funcionam, e o aplicativo não puxa a tabela das fotos do produto. Não repita essas tentativas: preencha o resto do formulário, peça à pessoa só o envio do arquivo, com o nome e a pasta, e clique em Salvar e sincronizar depois que ela disser que enviou.
+
+O arquivo sai da aba de exportação da story, e não de uma captura de tela, que perde resolução. Antes de gerar a imagem, leia as fotos do produto na Shopify. A tabela que já está lá é trocada sem navegador, pelo adaptador: `stageUpload` dá o endereço de envio, o arquivo vai por `curl`, com cada campo em `--form-string` e o arquivo por último, e `replacePicture` troca o conteúdo no mesmo endereço. Releia a foto e confira a largura, a altura e a imagem. Produto sem tabela nas fotos: pergunte antes de acrescentá-la, com `uploadPicture` do `resourceUrl` e `attachPicture`.
 
 A tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, segue `Tabela de medidas nativa do canal` de `publicar-produto-fisico`: com `só a pedido`, use só quando a pessoa pedir; com `não`, não use. O motivo: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
 
@@ -171,8 +175,8 @@ Se você pedir a sincronização sem completar a categoria, a marca e os atribut
 Se você pedir à pessoa a imagem da tabela de medidas, ou montá-la à mão, o produto fica parado à espera de um arquivo que o gerador do projeto já faz, ou sai com medidas que não são as do registro.
 
 1. Faça a imagem no gerador, com as medidas do registro e o fundo branco.
-2. Suba no campo da tabela de medidas do formulário, antes de Salvar e sincronizar.
-3. Envio de arquivo que falha: peça à pessoa que suba, com o nome do arquivo.
+2. Nas fotos do produto na Shopify, troque a tabela pelo adaptador, sem navegador.
+3. No formulário do aplicativo, peça à pessoa só o envio do arquivo, com o nome e a pasta, sem tentar o campo de novo.
 
 ### Tabela nativa no lugar da imagem
 
@@ -214,7 +218,7 @@ Mostrei cada valor da loja ao lado do nome do tamanho no registro, com as varian
 
 ### põe a tabela de medidas da regata no TikTok Shop
 
-Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a imagem no gerador, com fundo branco e a legenda de peça pronta, e subi no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Depois da sincronização, o Seller Center mostrava a imagem do projeto. Anotei num comentário datado na página do produto as medidas usadas, o arquivo e o que vi. Não usei a tabela nativa nem criei o produto no TikTok Shop.
+Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a imagem no gerador, com fundo branco e a legenda de peça pronta, troquei pelo adaptador a tabela antiga que estava nas fotos do produto e pedi à pessoa o envio do arquivo no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar. Depois da sincronização, o Seller Center mostrava a imagem do projeto. Anotei num comentário datado na página do produto as medidas usadas, o arquivo e o que vi. Não usei a tabela nativa nem criei o produto no TikTok Shop.
 
 ## Casos-limite
 
@@ -224,7 +228,8 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
 - O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
-- O envio de arquivo no quadro do aplicativo falha: peça à pessoa que suba a imagem, com o nome do arquivo, e confira a tabela depois.
+- O campo de arquivo do formulário do aplicativo: peça à pessoa que suba a imagem, com o nome do arquivo e a pasta, e confira a tabela depois.
+- O produto já tem nas fotos da Shopify uma tabela de outra versão: troque o conteúdo com `replacePicture`, sem criar uma segunda foto.
 - O produto já tem no TikTok Shop a tabela nativa, que ninguém pediu: troque no Seller Center por Carregue uma imagem, com a imagem do gerador, e diga o que trocou.
 - A pessoa pede a tabela nativa do Seller Center, com `Tabela de medidas nativa do canal` em `só a pedido`: monte-a com as medidas do registro e anote o pedido no comentário do produto.
 - A conferência depois da sincronização mostra outra tabela que a imagem subida: diga o que viu, suba a imagem de novo e anote no comentário do produto.
@@ -246,7 +251,7 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 
 ## Scripts disponíveis
 
-- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `changeHandle`, `redirectsTo` e `repointRedirect`.
+- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `stageUpload`, `replacePicture` e `attachPicture`, que levam um arquivo local às fotos do produto, `changeHandle`, `redirectsTo` e `repointRedirect`.
 
 1. Rode `node shopify.js plan <operação> <argumentos>` e mande a consulta e as variáveis pelo MCP conectado da Shopify.
 2. Passe a resposta a `node shopify.js parse <operação>`, ou a `node shopify.js verify '<campos do registro>'` depois de gravar, e leia as diferenças.

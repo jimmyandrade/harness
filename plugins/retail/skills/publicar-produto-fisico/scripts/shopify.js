@@ -127,6 +127,54 @@
       }),
       parse: (/** @type {any} */ answer) => data(answer, "fileCreate").fileCreate.files[0].id,
     },
+    stageUpload: {
+      /**
+       * Where to send a file that only exists on this machine, like the size chart exported from the story. Send it
+       * as a multipart POST to `url`, every field first and the file last, then use `resourceUrl` as the source.
+       * @param {string} name
+       * @param {string} mimeType
+       */
+      plan: (name, mimeType) => ({
+        query:
+          "mutation Stage($input: [StagedUploadInput!]!) { stagedUploadsCreate(input: $input) { stagedTargets { url resourceUrl parameters { name value } } userErrors { field message } } }",
+        variables: { input: [{ resource: "IMAGE", filename: name, mimeType, httpMethod: "POST" }] },
+      }),
+      parse: (/** @type {any} */ answer) => {
+        const target = data(answer, "stagedUploadsCreate").stagedUploadsCreate.stagedTargets[0];
+        return {
+          url: target.url,
+          resourceUrl: target.resourceUrl,
+          fields: target.parameters.map((/** @type {any} */ p) => [p.name, p.value]),
+        };
+      },
+    },
+    replacePicture: {
+      /**
+       * Swaps the content of a file the store already has. Its address and its place in the product stay.
+       * @param {string} fileId
+       * @param {string} source a public address or the `resourceUrl` of a staged upload
+       * @param {string} [alt]
+       */
+      plan: (fileId, source, alt) => ({
+        query:
+          "mutation Replace($files: [FileUpdateInput!]!) { fileUpdate(files: $files) { files { id fileStatus } userErrors { field message } } }",
+        variables: { files: [{ id: fileId, originalSource: source, ...(alt ? { alt } : {}) }] },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "fileUpdate").fileUpdate.files[0],
+    },
+    attachPicture: {
+      /**
+       * Adds a file of the store to the photos of a product. The product uses the same file, with no copy.
+       * @param {string} fileId
+       * @param {string} productId
+       */
+      plan: (fileId, productId) => ({
+        query:
+          "mutation Attach($files: [FileUpdateInput!]!) { fileUpdate(files: $files) { files { id fileStatus } userErrors { field message } } }",
+        variables: { files: [{ id: fileId, referencesToAdd: [productId] }] },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "fileUpdate").fileUpdate.files[0],
+    },
     pictures: {
       /**
        * The photos of the product, and the variants with no photo linked. The store shows the main photo of the
@@ -323,6 +371,10 @@
     update,
     uploadPicture: (/** @type {string} */ url, /** @type {string} */ name) => run("uploadPicture", url, name),
     pictures: (/** @type {string} */ productId) => run("pictures", productId),
+    stageUpload: (/** @type {string} */ name, /** @type {string} */ mimeType) => run("stageUpload", name, mimeType),
+    replacePicture: (/** @type {string} */ fileId, /** @type {string} */ source, /** @type {string} */ alt) =>
+      run("replacePicture", fileId, source, alt),
+    attachPicture: (/** @type {string} */ fileId, /** @type {string} */ productId) => run("attachPicture", fileId, productId),
     setPicture,
     verify: async (/** @type {string} */ id, /** @type {Record<string, unknown>} */ expected) => {
       const item = await run("read", id);
