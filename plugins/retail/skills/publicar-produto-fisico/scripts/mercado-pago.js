@@ -21,6 +21,7 @@
  * Each item of the list is a variant: `type`, `attributes` with the size, `family_id`, `family_name`.
  * The name and the description belong to the family: the variant PUT accepts them and keeps the old ones,
  * and the family screen, which blocks eval and reloads the page, is the only way to change them.
+ * The variant screen, `/products/variations/{id}`, blocks eval too: load the adapter from `/products/list`.
  * A new variation in an existing product goes through the screen too, whose price field takes typed input only.
  * Each creation takes a few seconds, so write in batches of about 10 and list again at the end.
  */
