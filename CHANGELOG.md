@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.176.0](https://github.com/jimmyandrade/harness/compare/v1.175.0...v1.176.0) (2026-12-25)
+
+
+### Features
+
+* **conferir-mensagem-contra-a-conversa:** check what others in the organization already answered ([#2207](https://github.com/jimmyandrade/harness/issues/2207)) ([b4eba48](https://github.com/jimmyandrade/harness/commit/b4eba4807f49fb95a769f0e64807938f831673ab))
+* **publicar-produto-fisico:** change the photo of a variant in one adapter call ([#2206](https://github.com/jimmyandrade/harness/issues/2206)) ([bdb8bdc](https://github.com/jimmyandrade/harness/commit/bdb8bdccfd044083736bd5d6ef909ca704359be8))
+
 ## [1.175.0](https://github.com/jimmyandrade/harness/compare/v1.174.1...v1.175.0) (2026-12-25)
 
 
