@@ -230,6 +230,19 @@
   }
 
   /**
+   * Replaces the main photo of the product, keeps the others, and reads it again.
+   * @param {string} id
+   * @param {string} url
+   * @param {string} name
+   */
+  async function setPicture(id, url, name) {
+    const { images } = await read(id);
+    const picture = await uploadPicture(url, name);
+    const { before, after, unexpected } = await update(id, { images: [picture, ...images.slice(1)] });
+    return { before, after, ok: after.images[0] === picture && Object.keys(unexpected).length === 0 };
+  }
+
+  /**
    * @param {string} id
    * @param {Record<string, unknown>} expected
    */
@@ -252,6 +265,7 @@
     activate,
     deactivate,
     uploadPicture,
+    setPicture,
     verify,
   };
 
@@ -264,7 +278,7 @@
     const [name, ...rest] = node.argv.slice(2);
     const operation = scope.productAdapters.blackzap[name];
     if (typeof operation !== "function" || name === "configure") {
-      throw new Error("Use: node blackzap.js list|read|findByName|create|update|activate|deactivate|uploadPicture|verify [arguments]");
+      throw new Error("Use: node blackzap.js list|read|findByName|create|update|activate|deactivate|uploadPicture|setPicture|verify [arguments]");
     }
     const args = rest.map((/** @type {string} */ arg) => (/^[[{]/.test(arg) || arg === "true" || arg === "false" ? JSON.parse(arg) : arg));
     operation(...args).then(

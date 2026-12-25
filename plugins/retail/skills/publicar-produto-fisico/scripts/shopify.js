@@ -127,6 +127,44 @@
       }),
       parse: (/** @type {any} */ answer) => data(answer, "fileCreate").fileCreate.files[0].id,
     },
+    pictures: {
+      /**
+       * The photos of the product, and the variants with no photo linked. The store shows the main photo of the
+       * product for those, but a channel connected to the store may read only the photo of the variant.
+       * @param {string} productId
+       */
+      plan: (productId) => ({
+        query:
+          "query Pictures($id: ID!) { product(id: $id) { media(first: 100) { nodes { id status preview { image { url } } } } variants(first: 100) { nodes { id title media(first: 1) { nodes { id } } } } } }",
+        variables: { id: productId },
+      }),
+      parse: (/** @type {any} */ answer) => {
+        const product = data(answer).product;
+        if (!product) throw new Error("The product was not found");
+        const media = product.media.nodes.map((/** @type {any} */ item) => ({ id: item.id, status: item.status, url: item.preview?.image?.url ?? null }));
+        const variants = product.variants.nodes.map((/** @type {any} */ item) => ({ id: item.id, title: item.title, mediaId: item.media.nodes[0]?.id ?? null }));
+        const missing = variants.filter((/** @type {any} */ item) => !item.mediaId).map((/** @type {any} */ item) => item.id);
+        return { media, variants, missing };
+      },
+    },
+    setPicture: {
+      /**
+       * Links one photo to one or more variants: `mediaId` for a photo the product already has, `url` for a new one.
+       * @param {string | string[]} ids
+       * @param {string} productId
+       * @param {{mediaId?: string, url?: string}} picture
+       */
+      plan: (ids, productId, { mediaId, url }) => ({
+        query:
+          "mutation SetPicture($productId: ID!, $variants: [ProductVariantsBulkInput!]!, $media: [CreateMediaInput!]) { productVariantsBulkUpdate(productId: $productId, variants: $variants, media: $media) { userErrors { field message } } }",
+        variables: {
+          productId,
+          variants: [ids].flat().map((id) => (mediaId ? { id, mediaId } : { id, mediaSrc: [url] })),
+          media: mediaId ? [] : [{ originalSource: url, mediaContentType: "IMAGE" }],
+        },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "productVariantsBulkUpdate").productVariantsBulkUpdate,
+    },
     changeHandle: {
       /**
        * Changes the handle and asks the store to redirect the old address to the new one.
@@ -238,6 +276,27 @@
     return { before, after, changed, unexpected };
   }
 
+  /** @param {string | null} url */
+  const fileName = (url) => url?.split("?")[0].split("/").pop() ?? null;
+
+  /**
+   * Links the photo to the variant and reads it again. A photo the product already has, by its file name, is
+   * reused, so the product does not get a second copy.
+   * @param {string} id the variant
+   * @param {string} url
+   */
+  async function setPicture(id, url) {
+    const { productId, status } = await run("read", id);
+    const photoOf = (/** @type {any} */ pictures) => pictures.variants.find((/** @type {any} */ item) => item.id === id);
+    const pictures = await run("pictures", productId);
+    const mediaId = pictures.media.find((/** @type {any} */ item) => fileName(item.url) === fileName(url))?.id;
+    await run("setPicture", id, productId, mediaId ? { mediaId } : { url });
+    const before = photoOf(pictures);
+    const after = photoOf(await run("pictures", productId));
+    const linked = mediaId ? after.mediaId === mediaId : Boolean(after.mediaId) && after.mediaId !== before.mediaId;
+    return { before, after, ok: linked && (await run("read", id)).status === status };
+  }
+
   /**
    * Archives the product of the variant and reads it again.
    * @param {string} id the variant
@@ -263,6 +322,8 @@
     create: (/** @type {Record<string, unknown>} */ input) => run("create", input),
     update,
     uploadPicture: (/** @type {string} */ url, /** @type {string} */ name) => run("uploadPicture", url, name),
+    pictures: (/** @type {string} */ productId) => run("pictures", productId),
+    setPicture,
     verify: async (/** @type {string} */ id, /** @type {Record<string, unknown>} */ expected) => {
       const item = await run("read", id);
       return { item, differences: differences(item, expected) };

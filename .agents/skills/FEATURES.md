@@ -179,6 +179,7 @@ How these skills relate is in `README.md`, in this folder.
   - Blocks the address and the domain of a brand imitation without asking, and asks about each dedicated domain after looking for evidence in the mailbox and on the company site
   - Mirrors every domain of the browser URL block into the sender block, without scheme or path, when the project asks for it
   - Builds every list with a tested script, sorted alphabetically, without repeats and without what the admin screen already has
+  - Keeps a cancelled subscription in the same database under its own node, never in a block list, and asks before blocking a sender that is only there
   - Asks who decided and never assumes it, stores the value so no tool turns it into a link, keeps the browser URL block as yes, no or maybe, and records each decision with the node, the reason, and when, and hands over one list per admin screen, with the link of each screen read from the project instructions, without changing the admin console
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -1358,7 +1359,7 @@ How these skills relate is in `README.md`, in this folder.
   - Reads and writes with `node node_modules/harness/vocabulary/dist/cli.js lookup`, `exists`, and `terms` when there is a terminal, and with the MCP tools `lookup_term`, `exists_in_text`, and `write_terms` when there is not
   - Imports a batch from another tool with `terms --file`
   - Deletes a row, or drops the tags of one, only after the person says which row goes: it reads the row first, tests with a dry run, keeps the row the delete returns, and clears a link first when another row still names the spelling, with `delete` or the MCP tool `delete_terms`
-  - Checks the engine version with `version` or the MCP tool `get_version` against the version the project pins, and updates an outdated plugin or dependency before it reads or writes
+  - Checks the engine version with `version` or the MCP tool `get_version` of the local server against the version the project pins, and updates an outdated plugin or dependency before it reads or writes. It does not compare the version of a remote server
   - Stops without a terminal and without the MCP server
   - Creates the missing language file in the repository open in the session when `Glossário no repositório atual` is `sim`, and only in `Pasta do glossário` when it is `não`. That folder is the glossary, not the harness
   - Sends a question about a missing term or its variations to procurar-variacao-de-termo
@@ -1682,7 +1683,7 @@ Moves what a legacy skill page teaches into the harness skills.
   - Separates the purpose of a historical obligation from a later intention to separate personal and business finances
   - Reads the protected account in recovery copies, and keeps the security filter thematic rather than automatically personal
   - Preserves inbox and read state on security alerts, verifies applied labels and filters, and does not promise automatic archiving after human reading
-  - Keeps account intent and unwanted newsletter preferences in project parameters, without copying email bodies or financial identifiers into the skill
+  - Keeps account intent in project parameters and reads unwanted newsletter preferences from a list or a database the project names, without copying email bodies or financial identifiers into the skill
   - Reads the contexts and the context of each organization from project parameters, so a past or paused professional activity is not classified as current work
   - Files automatic confirmations with no pending action, such as unsubscribes, under an archive subfolder by type without asking whether to keep them
   - Finds the obligation of a billing message by sender, keeps open bills visible with their due date and amount, moves negotiation offers of a postponed debt out of the inbox, and never hides a formal notice or a debt still to verify

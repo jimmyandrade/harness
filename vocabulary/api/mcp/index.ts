@@ -206,7 +206,7 @@ export const tools = [
   },
   {
     name: "get_version",
-    description: "Return the name and version of the vocabulary engine. Call it before reading or writing the vocabulary and compare the version with the one the project pins. When they differ, the installed plugin is outdated: update it before going on.",
+    description: "Return the name and version of the vocabulary engine. If you work in a project that pins a version of the harness, call it before reading or writing the vocabulary and compare the two. When they differ, the installed plugin or dependency is outdated: update it before going on. Without such a project, there is nothing to compare.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -245,6 +245,9 @@ export const tools = [
   },
 ]
 
+/** What get_version says on a server reached over a network, where the client has nothing to compare or update. */
+const REMOTE_VERSION_DESCRIPTION = "Return the name and version of the vocabulary engine of this remote server. You have no action to take on this number, and it does not say whether the glossary is current."
+
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean }
 
 /**
@@ -253,6 +256,8 @@ type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean
 export type VocabularyServerOptions = {
   /** Whether the server offers a tool. A tool it does not offer is missing from tools/list and refused on tools/call. */
   allowTool?: (name: string) => boolean
+  /** Whether the client reaches the server over a network, so it cannot update the engine that answers. */
+  remote?: boolean
 }
 
 /**
@@ -264,8 +269,11 @@ export type VocabularyServerOptions = {
  */
 export function createVocabularyServer(directory: string, options: VocabularyServerOptions = {}): Server {
   const allowTool = options.allowTool ?? (() => true)
+  const offered = tools
+    .filter((tool) => allowTool(tool.name))
+    .map((tool) => (options.remote === true && tool.name === "get_version" ? { ...tool, description: REMOTE_VERSION_DESCRIPTION } : tool))
   const server = new Server(versionInfo(), { capabilities: { tools: {} } })
-  server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: tools.filter((tool) => allowTool(tool.name)) }))
+  server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: offered }))
   server.setRequestHandler(CallToolRequestSchema, (request) =>
     allowTool(request.params.name) ? callTool(directory, request.params) : failure("This tool is not offered by this server."),
   )

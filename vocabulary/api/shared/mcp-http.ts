@@ -258,7 +258,7 @@ export function createVocabularyHttpHandler(
     if (authError !== null) return withCors(Response.json(authError.body, { status: authError.status }))
 
     const writable = !shouldBlockWriteOperations()
-    const server = createVocabularyServer(glossaryDir, { allowTool: (name) => writable || !isWriteTool(name) })
+    const server = createVocabularyServer(glossaryDir, { allowTool: (name) => writable || !isWriteTool(name), remote: true })
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
     await server.connect(transport)
     try {
