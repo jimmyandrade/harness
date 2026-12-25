@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.175.0](https://github.com/jimmyandrade/harness/compare/v1.174.1...v1.175.0) (2026-12-25)
+
+
+### Features
+
+* **bloquear-remetente-de-spam:** keep cancelled subscriptions in the sender database ([#2209](https://github.com/jimmyandrade/harness/issues/2209)) ([312faae](https://github.com/jimmyandrade/harness/commit/312faae28fe46db26c663ef46b08a2191f976579))
+* **fashion:** add criar-croqui and cadastrar-croqui from the legacy sketch page ([#2202](https://github.com/jimmyandrade/harness/issues/2202)) ([b294113](https://github.com/jimmyandrade/harness/commit/b2941130bcf78d7dceccf229309796b8715a320a))
+
 ## [1.174.1](https://github.com/jimmyandrade/harness/compare/v1.174.0...v1.174.1) (2026-12-25)
 
 
