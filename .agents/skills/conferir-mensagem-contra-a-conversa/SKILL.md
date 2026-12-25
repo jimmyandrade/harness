@@ -3,12 +3,13 @@ name: conferir-mensagem-contra-a-conversa
 description: Confere cada pergunta e cada afirmação de uma mensagem contra a conversa de destino e as fontes antes de mostrá-la, tirando o que já foi dito e separando pedidos e ofertas. Usada por quem escreve ou envia uma mensagem a uma pessoa ou organização. NÃO serve para escrever o tom, ler a conversa nem enviar.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - acompanhar-veiculo
     - consultar-responsavel-pela-oportunidade
     - definir-tarefa
     - enviar-mensagem-no-whatsapp
+    - ler-conversa-no-whatsapp
     - procurar-antes-de-perguntar
     - redigir-mensagem-para-uma-pessoa
     - evoluir-habilidade
@@ -36,6 +37,10 @@ Em cada leitura, confira se a mensagem, ou o pedido dela, já saiu, por quem e q
 O que o contato escreveu depois da última mensagem nossa e ficou sem resposta, como uma pergunta, um convite, uma notícia ou um elogio, recebe resposta primeiro, de forma concreta e com o calor dele, e só depois vem o assunto novo. Se a espera passou de alguns dias, o texto pede desculpa pela demora e diz o que mudou desde então.
 
 Antes de escrever, confira cada pergunta do texto contra a conversa de destino inteira, inclusive a mensagem citada. A pergunta já respondida, pelo contato ou pela pessoa na conversa da sessão, sai, mesmo quando outra fonte mais antiga diverge: mostre a divergência à pessoa, não ao contato. Sai também a que o site ou o cadastro da empresa já responde, como o horário de funcionamento.
+
+Quando o contato fala por uma organização, a resposta pode estar na conversa de outra pessoa dela. Antes de perguntar ou cobrar, leia as conversas de todas as pessoas da organização que já falaram conosco, no canal e no histórico que o projeto guarda, como o backup da conversa, os comentários da página do assunto e as notas de reunião. O canal que perdeu mensagens não prova que nada foi dito.
+
+A confirmação vale para a data, o lugar e a edição de que ela falava. Quando um deles mudou depois, o ponto volta a ser pergunta, e o texto diz o que mudou.
 
 Tire o que já foi dito ou confirmado, inclusive o que o contato contou de si, sem listar de volta, e diga antes o que o texto acrescenta. O dado que ele traz sem pergunta nossa e vai na mensagem, como a chave de pagamento, entra como confirmação, não como pergunta. Se tudo já foi dito, não escreva e diga isso.
 
@@ -83,6 +88,14 @@ Se você disser que a resposta não cobre o dia ou a janela, e a pergunta não o
 1. Compare a resposta com a pergunta como foi escrita, e não com o que você gostaria de saber.
 2. Diga à pessoa a resposta do contato, com as palavras dele e o horário.
 3. Pergunte de novo só o que a pergunta anterior não cobria.
+
+### Cobrança do que outra pessoa da organização já respondeu
+
+Se você ler só a conversa de quem vai receber a mensagem, ou só o que o aplicativo ainda mostra, o texto cobra o que uma colega dela já confirmou, ou repete como certo o que deixou de valer.
+
+1. Liste as pessoas da organização que já falaram conosco e leia a conversa de cada uma, no canal e no histórico guardado.
+2. Para cada pergunta, anote quem respondeu, quando e sobre qual data ou edição.
+3. Tire a já respondida. A que valia para outra data ou outro lugar fica, com o que mudou.
 
 ### Pedidos misturados com o mesmo contato
 
@@ -137,6 +150,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### o Pedro respondeu "Pode sim, já adicionamos aqui" à pergunta sobre o carro entrar na montagem, sem citar o dia
 
 Li a resposta como a da pergunta: o carro pode entrar na montagem, em qualquer janela. Citei à pessoa as palavras dele e o horário e tirei a pergunta do texto. Perguntei só o que faltava.
+
+### Cobre da Ana a confirmação da feira remarcada; o Caio, da mesma organização, também fala conosco, e o aplicativo perdeu o histórico
+
+Li o backup das duas conversas. A Ana já tinha garantido o valor pago na nova data, e essa pergunta saiu. O Caio tinha confirmado o endereço, mas o da data cancelada, que foi interditado: perguntei qual é o novo.
 
 ### Peça o reenvio dos documentos à pousada, no chat da plataforma
 
