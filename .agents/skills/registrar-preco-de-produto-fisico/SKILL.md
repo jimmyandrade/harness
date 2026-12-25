@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
   related:
+    - cadastrar-look
     - definir-formato-do-preco
     - evoluir-habilidade
     - gerenciar-estoque
@@ -61,7 +62,7 @@ Produto que não aparece num canal, como a loja virtual, também não prova que 
 
 O look liga os produtos que o compõem e guarda o tamanho, mas não tem campo de preço: não cadastre um produto novo para o conjunto, informe a limitação e recomende o campo. O preço do conjunto parte da soma dos preços dos produtos, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
 
-Não há habilidade para cadastrar nem renomear look: diga isso à pessoa.
+Para cadastrar ou renomear um look, siga `cadastrar-look`.
 
 ```mermaid
 flowchart LR

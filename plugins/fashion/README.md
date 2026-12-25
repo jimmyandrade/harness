@@ -13,6 +13,7 @@ flowchart LR
   subgraph fashion["fashion"]
     cadastrar_croqui["cadastrar-croqui"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    cadastrar_look["cadastrar-look"]
     criar_croqui["criar-croqui"]
     criar_estampa["criar-estampa"]
     definir_aviamento["definir-aviamento"]
@@ -51,6 +52,9 @@ flowchart LR
   cadastrar_foto_de_moda --> escrever_link
   cadastrar_foto_de_moda --> procurar_fotos_do_produto
   cadastrar_foto_de_moda --> tratar_foto_de_moda
+  cadastrar_look --> cadastrar_foto_de_moda
+  cadastrar_look --> identificar_duplicata
+  cadastrar_look --> procurar_antes_de_perguntar
   criar_croqui --> cadastrar_croqui
   criar_croqui --> definir_molde
   criar_croqui --> procurar_antes_de_perguntar
