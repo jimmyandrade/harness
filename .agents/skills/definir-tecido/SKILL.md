@@ -1,16 +1,17 @@
 ---
 name: definir-tecido
-description: Use essa habilidade sempre que chegar uma ficha técnica, uma etiqueta ou a composição de um tecido, para cadastrar, corrigir ou completar o tecido, com uma página por cor, a composição em percentuais e a ficha anexada, mesmo sem dizer cadastro. NÃO use para mover o estoque, lançar a compra nem acompanhar a produção do produto.
+description: Use essa habilidade sempre que chegar um tecido ou uma amostra pesquisada, uma ficha técnica, uma etiqueta ou uma composição, para cadastrar, avaliar, corrigir ou completar o tecido, mesmo sem dizer cadastro. NÃO use para mover o estoque, lançar a compra nem acompanhar a produção do produto.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.3"
+  version: "0.10.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
     - ler-conversa-no-whatsapp
     - definir-composicao-textil
+    - definir-empresa
     - definir-estampa
     - definir-tarefa
     - evoluir-habilidade
@@ -44,6 +45,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Tramas por tecido": 1
 # `Campo da situação do pedido`: campo do cadastro de tecidos que guarda se o tecido foi encomendado, em quais cores, se foi pago e se chegou. Vazio, a situação vai no corpo da página, na seção do pedido.
 "Campo da situação do pedido": ""
+# `Campo da situação da avaliação`: campo de seleção do cadastro de tecidos com o ponto da avaliação. Vazio, a situação vai num comentário datado.
+"Campo da situação da avaliação": ""
+# `Situações da avaliação`: os valores desse campo, na ordem. O que está em estoque vem do estoque, não daqui.
+"Situações da avaliação": ["Pesquisado", "Amostra avaliada", "Aprovado", "Descartado", "Comprado"]
+# `Campo das evidências visuais`: campo de arquivo para fotos da amostra, prints e etiquetas. Vazio, procure o campo de arquivo do banco com `procurar-antes-de-perguntar`.
+"Campo das evidências visuais": ""
 # `Siglas das fibras`: a sigla de cada fibra no nome da linha de composição.
 "Siglas das fibras": {"algodão": "CO", "viscose": "CV", "poliéster": "PES", "poliamida": "PA", "elastano": "PUE", "linho": "LI", "seda": "SE"}
 ```
@@ -51,6 +58,20 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ## Instruções
 
 ### Passo 1
+
+Tecido ou amostra pesquisada antes da compra, vista num print, num link, numa indicação ou numa loja, também se cadastra, sem esperar a ficha e sem criar estoque: estoque nasce da posse do material. Ligue a fornecedora já cadastrada; a que falta segue `definir-empresa` antes da ligação.
+
+Grave o ponto da avaliação em `Campo da situação da avaliação`, com um valor de `Situações da avaliação`. Foto da amostra, print e etiqueta vão em `Campo das evidências visuais`, e a foto usada para a estampa, em `Campo da foto do tecido`. Sem campo de arquivo, proponha criar um antes de pôr a imagem no corpo, e avise quando não der para mover o arquivo. Preço, disponibilidade e o que mais mudar com o tempo vão num comentário datado, com a fonte.
+
+Etiqueta cortada ou desfocada: separe o que está certo do que está incerto. Não grave o incerto em propriedade sem a pessoa confirmar, e peça a confirmação sempre que ele mexer em compra, orçamento, produção ou promessa a cliente.
+
+Quando há uma demanda, como uma peça a fazer, registre num comentário datado, com o link da demanda, se o tecido atende, não atende ou precisa de teste, e o motivo, como conforto, caimento, composição, textura, cor, disponibilidade, preço, calor, elasticidade ou manutenção.
+
+O tecido descartado fica no cadastro, com a razão e a demanda em que foi descartado. Não apague.
+
+Ao comparar, chame de alternativa, similar ou candidato. Não diga que um tecido é igual ao outro sem prova.
+
+### Passo 2
 
 Peça a ficha técnica ou a etiqueta e o fornecedor. Quando o fornecedor a mandou numa conversa, ela já está lá: a conversa lida por `ler-conversa-no-whatsapp` traz o PDF, e você o abre sem esperar pedido. Sem a ficha à mão, procure antes de pedir ao fornecedor: a cotação e a despesa da compra, a nota fiscal, as páginas dos produtos que usam o tecido, as fotos do tecido, as conversas com o fornecedor, inclusive os documentos delas, e o e-mail.
 
@@ -60,7 +81,7 @@ Os nomes dos bancos vêm das instruções do projeto. Com `Banco de tecidos` ou 
 
 Leia o arquivo inteiro. Uma ficha de nota fiscal traz vários tecidos, cada um a partir de um cabeçalho de dados técnicos com o código e o nome do tecido. De cada tecido da ficha, tire o código, o nome, a composição, a largura, a gramatura, o rendimento, o encolhimento e os cuidados de lavar, passar e costurar.
 
-### Passo 2
+### Passo 3
 
 Leia de novo agora o `Banco de tecidos` filtrado pela empresa e pelo nome do tecido. A pessoa pode ter renomeado ou criado páginas desde a última leitura. Antes de criar uma página, busque com `identificar-duplicata`.
 
@@ -72,7 +93,7 @@ A estampa é do tecido, não do produto: a página do tecido liga a estampa, e a
 
 Monte o plano numa tabela antes de gravar: página, ação (criar, corrigir ou completar), composição de agora e composição da ficha. Mostre o plano e siga.
 
-### Passo 3
+### Passo 4
 
 A composição é a relação com linhas do `Banco de composição de fibras`, uma por fibra. O nome da linha é o percentual com ponto decimal e a sigla de `Siglas das fibras`, como `90.5% CO`. O percentual da fibra é a fração, como 0,905, e a linha liga a fibra. Use a linha que já existe com o mesmo nome e a mesma fibra. Crie só a que falta.
 
@@ -86,7 +107,7 @@ flowchart LR
 
 Quando o tecido registrado veio de outra compra, como uma etiqueta antiga, a composição dele fica como está. Comente no tecido o que diverge e por quê, e abra a tarefa de conferência por `definir-tarefa`, com o link da tarefa no comentário.
 
-### Passo 4
+### Passo 5
 
 Leia o corpo de cada página antes de anexar. Se ela já tem a seção da ficha, atualize essa seção e não crie outra. Sem a seção, escreva no fim da página um título com o fornecedor, uma linha com o código, a nota fiscal e a data da ficha, e uma lista curta com a composição, as medidas, os cuidados e o alerta do fornecedor.
 
@@ -94,12 +115,12 @@ O PDF vai em `Campo do arquivo da ficha`, e o resumo diz que ele está lá. O ar
 
 Na resposta, dê o link de cada página e de cada linha de composição criada, e a divergência que cabe à pessoa conferir.
 
-### Passo 5
+### Passo 6
 
 Quando a lista de preços ou a ficha cita um tecido que a pessoa encomendou, pergunte a situação do pedido: as cores encomendadas, se foi pago e se chegou. Grave a resposta em `Campo da situação do pedido`, com a data, na página de cada cor. Não deduza a situação da lista de preços.
 
 
-### Passo 6
+### Passo 7
 
 Antes de encerrar, cobre da pessoa o que falta de cada tecido novo. Tecido novo é o criado depois de `Data de corte para cadastro completo`. Não grave como completo o que está incompleto.
 
@@ -107,9 +128,11 @@ Antes de encerrar, cobre da pessoa o que falta de cada tecido novo. Tecido novo 
 - [ ] Os dados técnicos que a ficha não traz: largura, gramatura, rendimento, encolhimento e cuidados.
 - [ ] A foto do tecido, em `Campo da foto do tecido`, para cadastrar a estampa dele.
 
+Antes de orçamento, compra ou produção, liste o que falta de composição, largura, metragem, preço, unidade de venda, fornecedora e disponibilidade. Quando a falta compromete custo, rendimento, conforto ou prazo, diga isso e não dê o orçamento nem a recomendação como fechados.
+
 Com a foto de um tecido estampado, cadastre a estampa por `definir-estampa`, ligada ao tecido. Sem a foto, o tecido fica pendente: diga o que falta e não invente. O tecido criado antes da data de corte não é cobrado e o que falta nele não vira pendência, porque a foto e a ficha de muitos tecidos antigos não existem.
 
-### Passo 7
+### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -119,7 +142,7 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 Se você redigir o pedido da ficha ao fornecedor depois de olhar só o e-mail, o pedido repete o que a cotação, o produto ou a conversa já respondem.
 
-1. Procure em cada fonte do Passo 1.
+1. Procure em cada fonte do Passo 2.
 2. Mostre o que achou e o que falta.
 3. Peça ao fornecedor só o que falta.
 
@@ -159,6 +182,13 @@ Se você usar um nome de banco que o projeto não definiu, a escrita cai no banc
 2. Vazios, use `procurar-antes-de-perguntar`.
 3. Não invente um nome.
 
+### Amostra tratada como estoque
+
+Se você lançar no estoque um tecido só pesquisado, o saldo mostra material que não existe.
+
+1. Cadastre o tecido com a situação da avaliação.
+2. Deixe o estoque para quando o material for adquirido.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -173,6 +203,8 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 
 ## Casos-limite
 
+- A pessoa manda o print de uma loja com o preço: cadastre como pesquisado, com o preço num comentário datado. Preço visto não é compra.
+- A pessoa descarta uma amostra: grave a situação e a razão, e mantenha a página.
 - A ficha não diz a cor: pergunte. Não crie página sem cor quando o tecido tem mais de uma.
 - O mesmo tecido em duas cores tem duas páginas, mas conta uma vez na etiqueta da variante, como `definir-composicao-textil` monta.
 - A ficha diz que o tecido é estampado e a estampa não está em `Banco de estampas`: pergunte antes de criar.

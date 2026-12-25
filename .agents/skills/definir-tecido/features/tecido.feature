@@ -183,3 +183,33 @@ Funcionalidade: Tecido
       Dado que as instruções do projeto não definem a data de corte para cadastro completo
       Quando a habilidade termina de gravar
       Então ela cobra o que falta de todo tecido
+
+  Regra: o tecido pesquisado se cadastra antes da compra
+
+    Exemplo: Amostra pesquisada
+      Dado que a pessoa envia um print de um tecido que ainda não comprou
+      Quando a habilidade cadastra o tecido
+      Então ela grava a situação da avaliação como pesquisado
+      Mas não cria estoque
+
+    Exemplo: Etiqueta desfocada
+      Dado que parte da etiqueta não se lê
+      Quando a habilidade monta o plano
+      Então ela separa o que está certo do que está incerto
+      Mas não grava o incerto em propriedade sem a confirmação
+
+    Exemplo: Avaliação para uma demanda
+      Dado que a pessoa avalia o tecido para uma peça
+      Quando a habilidade registra a avaliação
+      Então ela comenta, com o link da demanda, se atende, não atende ou precisa de teste, e o motivo
+
+    Exemplo: Descarte
+      Dado que a pessoa descarta uma amostra
+      Quando a habilidade grava
+      Então ela mantém a página com a razão do descarte
+
+    Exemplo: Dados que faltam antes do orçamento
+      Dado que falta um dado que muda o custo ou o rendimento
+      Quando a pessoa pede o orçamento com o tecido
+      Então a habilidade lista o que falta
+      E não dá o orçamento como fechado
