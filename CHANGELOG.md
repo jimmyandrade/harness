@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.174.0](https://github.com/jimmyandrade/harness/compare/v1.173.0...v1.174.0) (2026-12-25)
+
+
+### Features
+
+* **definir-cuidados-de-conservacao:** answer care questions and record informed care ([#2197](https://github.com/jimmyandrade/harness/issues/2197)) ([01cd457](https://github.com/jimmyandrade/harness/commit/01cd45738acb10d9fe6f51827a54d117c960f328))
+* **definir-roteiro-de-video:** assemble the vertical video preview with a script ([#2192](https://github.com/jimmyandrade/harness/issues/2192)) ([20f86ec](https://github.com/jimmyandrade/harness/commit/20f86ec373e155ecc0dabff72487f8755dcf48dd))
+* **definir-roteiro-de-video:** keep Reel text in safe zones with explicit line breaks ([#2199](https://github.com/jimmyandrade/harness/issues/2199)) ([2382d9d](https://github.com/jimmyandrade/harness/commit/2382d9d4fa5abc59f270132036c83c62a87c3927))
+* **dividir-mensagem:** send an address in its own message so it can be copied ([#2163](https://github.com/jimmyandrade/harness/issues/2163)) ([d6bff58](https://github.com/jimmyandrade/harness/commit/d6bff58807c52f8e8f9786135c798553e81490c1))
+* **escrever-texto-da-revisao:** explain thresholds and terms, and test suggestions in review comments ([#2161](https://github.com/jimmyandrade/harness/issues/2161)) ([99c278f](https://github.com/jimmyandrade/harness/commit/99c278fa6af0c63f9ea064bcf2192b082b374858))
+* **manter-contato-no-whatsapp:** check contact, pages, note and labels on every conversation ([#2162](https://github.com/jimmyandrade/harness/issues/2162)) ([0691394](https://github.com/jimmyandrade/harness/commit/06913944e6cb458771f3a7b2c5db542ee779c6a9))
+* **photos:** bring Google Photos with a server of our own in a photos plugin ([#2176](https://github.com/jimmyandrade/harness/issues/2176)) ([bc18dac](https://github.com/jimmyandrade/harness/commit/bc18dac9d96bd758001c8e50a0a78f97e4951cfc))
+* **publicar-produto-fisico:** split the size chart parameters ([#2198](https://github.com/jimmyandrade/harness/issues/2198)) ([3c7436e](https://github.com/jimmyandrade/harness/commit/3c7436e96b39899469e484c358ebb2dae1621df4))
+* **rotular-item:** name conversation states only from the project's status labels ([#2158](https://github.com/jimmyandrade/harness/issues/2158)) ([4f8c7a1](https://github.com/jimmyandrade/harness/commit/4f8c7a15a8d6dfd15b6e1dab41471a253f2b4572))
+* **tratar-foto-de-moda:** default isolated product photos to transparent PNG ([#2194](https://github.com/jimmyandrade/harness/issues/2194)) ([714beef](https://github.com/jimmyandrade/harness/commit/714beef65b73331fae173d4997e2f7f990808311))
+
+
+### Bug Fixes
+
+* **procurar-antes-de-perguntar:** search the knowledge system before asking for a page link ([#2156](https://github.com/jimmyandrade/harness/issues/2156)) ([5449714](https://github.com/jimmyandrade/harness/commit/5449714a4007506d7f1a35ccdf94da6f7346be1b))
+* require a transparent PNG photo for BlackZAP and upload it ([#2143](https://github.com/jimmyandrade/harness/issues/2143)) ([44be238](https://github.com/jimmyandrade/harness/commit/44be238da1e8e091ad2cd207b00ea13a69243262))
+
 ## [1.173.0](https://github.com/jimmyandrade/harness/compare/v1.172.0...v1.173.0) (2026-12-24)
 
 
