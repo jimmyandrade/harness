@@ -138,6 +138,8 @@ Two environment variables of the deployment set what it allows:
 - `BEARER_TOKEN`: when set, a request needs `Authorization: Bearer <token>`, and any other gets 401.
 - `BLOCK_WRITE_OPERATIONS`: when `true`, the server offers no write tool, such as `write_terms`, in `tools/list`, and refuses a call to one.
 
+Over HTTP, `get_version` does not ask the client to compare versions, as the local server does: the client cannot update the engine that answers.
+
 The transport answers the protocol: the methods it takes, the body and its size limit, and the JSON-RPC errors. The handler adds the CORS headers of `VOCABULARY_CORS`, or the ones passed as `cors`, to every response.
 
 ## Confirm in a host

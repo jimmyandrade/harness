@@ -52,7 +52,7 @@ A term or an example takes no real link: write a placeholder, such as `[task lin
 
 ### Versions
 
-`version` in the CLI, `GET /v1/version`, and the MCP tool `get_version` return the name and version of the engine. An agent compares it with the version the project pins before it reads or writes, so an outdated plugin does not apply old rules.
+`version` in the CLI, `GET /v1/version`, and the MCP tool `get_version` return the name and version of the engine. An agent with the command or the local server compares it with the version the project pins before it reads or writes, so an outdated plugin does not apply old rules. Over HTTP the client cannot update the engine, so the server does not ask it to compare, and the version does not say whether the published glossary is current.
 
 A glossary file may name its format in `$schema`, its first key, as `vocabulary/docs/adr/0018-version-the-glossary-file-format.md` decides. A file without it is format 1. The engine refuses a file of a newer format and says to update the plugin or the dependency.
 
