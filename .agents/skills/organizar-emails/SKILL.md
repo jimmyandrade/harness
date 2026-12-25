@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.25.3"
+  version: "0.26.0"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -134,7 +134,7 @@ A escolha da etiqueta é desta habilidade. Para aplicar, trocar ou tirar uma eti
 
 Preserve as etiquetas válidas; não transforme toda newsletter em referência.
 
-Consulte `Comunicações indesejadas` para reconhecer assinaturas que a pessoa já rejeitou, sem repetir cancelamento ou criar bloqueio por esse relato sozinho.
+Consulte `Comunicações indesejadas`, lista ou banco, para reconhecer assinaturas que a pessoa já rejeitou, sem repetir cancelamento nem bloquear só por esse relato.
 
 Confirmação automática sem ação pendente, como descadastro ou inscrição em lista, vai para `Destino de confirmações automáticas`, com o tipo no lugar de `{tipo}`, no plural: `Arquivos/Descadastros`. Não pergunte se vale conservá-la. Pergunte o contexto só quando a resposta mudar o que a pessoa faz depois.
 

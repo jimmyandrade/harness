@@ -38,6 +38,13 @@ Funcionalidade: Organizar e-mails a partir de decisões confirmadas
       Então o destino é Arquivos/Descadastros
       E o agente não pergunta se vale conservar a mensagem
 
+  Regra: A assinatura rejeitada pode estar no banco de remetentes
+    Exemplo: Remetente gravado como assinatura cancelada
+      Dado que o banco de remetentes tem o remetente no nó de assinatura cancelada
+      Quando chega outra mensagem desse remetente
+      Então o agente reconhece a assinatura já rejeitada
+      E não repete o cancelamento nem propõe bloqueio só por esse registro
+
   Regra: A decisão confirmada vai para a árvore de decisão
     Exemplo: Caso novo sem pergunta que bata
       Dado que a árvore de decisão está definida e nenhuma pergunta dela bate com a mensagem
