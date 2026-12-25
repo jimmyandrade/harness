@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -101,7 +101,7 @@ Leia de novo agora o `Banco de tecidos` filtrado pela empresa e pelo nome do tec
 
 Cada cor de um tecido da ficha é uma página: o mesmo tecido em duas cores são duas páginas, com a mesma composição e a mesma ficha. Pergunte a cor que a ficha não diz. O nome segue o das páginas vizinhas, com o nome do tecido e a cor. A página leva a empresa.
 
-A trama também é do tecido: a página liga até `Tramas por tecido` tramas. Pergunte a trama que a ficha não diz. Uma trama além do limite não entra: pergunte qual fica. Se a relação do banco aceita mais tramas que o parâmetro, avise a pessoa, sem mudar o banco.
+A trama também é do tecido: a página liga até `Tramas por tecido` tramas. Com subitens no banco de tramas, ligue só o tipo mais específico que se sabe, como um tipo de renda, e a geral quando o tipo é desconhecido. Trama nova que é um tipo de outra nasce como subitem dela; técnica, composição e nome de cor não são tipos de trama. Pergunte a trama que a ficha não diz. Uma trama além do limite não entra: pergunte qual fica. Se a relação do banco aceita mais tramas que o parâmetro, avise a pessoa, sem mudar o banco.
 
 O nome que a fabricante dá ao artigo pode ser a trama, o formato ou só um nome dela. Guarde-o, pesquise na web o que ele é e confirme com a pessoa antes de preencher a trama. O formato de uma renda não diz a composição. A técnica do desenho, como jacquard, estampa digital, bordado maquinetado, paetê ou foil, é um dado à parte da trama: jacquard existe em malha e em tecido plano.
 

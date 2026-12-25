@@ -238,3 +238,8 @@ Funcionalidade: Tecido
     Quando o tecido é cadastrado
     Então cada dado vai no seu campo
     E o dado sem campo não fica só no corpo: a habilidade propõe criar o campo
+
+  Cenário: A trama ligada é o subitem
+    Dado que o banco de tramas tem um tipo de renda como subitem de renda
+    Quando um tecido desse tipo é cadastrado
+    Então a página liga só o subitem
