@@ -1,0 +1,17 @@
+{
+  "skill_name": "cadastrar-croqui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Registra essa nova pose do croqui da jaqueta.",
+      "expected_output": "Achar o registro existente, acrescentar a imagem às da IA sem apagar as anteriores, marcar a pose e aumentar a versão da geração.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Salva o croqui dessa peça que ainda não tem coleção.",
+      "expected_output": "Vincular a peça sem exigir coleção e não relacionar o croqui direto com coleção.",
+      "files": []
+    }
+  ]
+}
