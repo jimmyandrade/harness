@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -39,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo do arquivo da ficha": ""
 # `Campo da foto do tecido`: campo de arquivo que guarda a foto do tecido. Vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco.
 "Campo da foto do tecido": ""
+# `Comando da amostra do tecido`: comando que gera o ícone recortado e a capa a partir da foto. Vazio, recorte só o tecido e use a imagem nos dois.
+"Comando da amostra do tecido": ""
 # `Data de corte para cadastro completo`: o tecido criado antes dela não é cobrado do que falta. Vazia, todo tecido é cobrado.
 "Data de corte para cadastro completo": ""
 # `Tramas por tecido`: quantas tramas a página de um tecido liga, como sarja ou cetim. `sem limite` serve a quem usa tecido de mais de uma trama.
@@ -63,7 +65,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Tecido ou amostra pesquisada antes da compra, vista num print, num link, numa indicação ou numa loja, também se cadastra, sem esperar a ficha e sem criar estoque: estoque nasce da posse do material. Ligue a fornecedora já cadastrada; a que falta segue `definir-empresa` antes da ligação.
 
-Grave o ponto da avaliação em `Campo da situação da avaliação`, com um valor de `Situações da avaliação`. Foto da amostra, print e etiqueta vão em `Campo das evidências visuais`, e a foto usada para a estampa, em `Campo da foto do tecido`. Sem campo de arquivo, proponha criar um antes de pôr a imagem no corpo, e avise quando não der para mover o arquivo. Preço, disponibilidade e o que mais mudar com o tempo vão num comentário datado, com a fonte.
+Grave o ponto da avaliação em `Campo da situação da avaliação`, com um valor de `Situações da avaliação`. Foto da amostra, print e etiqueta vão em `Campo das evidências visuais`, e a foto usada para a estampa, em `Campo da foto do tecido`. Sem campo de arquivo, proponha criar um antes de pôr a imagem no corpo, e avise quando não der para mover o arquivo. Preço, disponibilidade e o que mais mudar com o tempo vão no campo, e a mudança, num comentário datado com a fonte.
 
 Etiqueta cortada ou desfocada: separe o que está certo do que está incerto. Não grave o incerto em propriedade sem a pessoa confirmar, e peça a confirmação sempre que ele mexer em compra, orçamento, produção ou promessa a cliente.
 
@@ -127,7 +129,13 @@ Quando o tecido registrado veio de outra compra, como uma etiqueta antiga, a com
 
 ### Passo 6
 
-Cada dado vai no seu campo, por `Campos dos metadados`, nunca só no corpo. Sem campo para um dado, proponha criá-lo. O que é incerto, deduzido ou visto pela IA na foto vai no campo do que conferir. O corpo fica para o que não cabe em campo, como o alerta do fornecedor, e a seção que existe é atualizada, sem criar outra.
+Cada dado vai no seu campo, por `Campos dos metadados`, e o corpo da página fica vazio. Sem campo para um dado, crie-o com o sim da pessoa. O que é incerto, deduzido ou visto pela IA na foto vai no campo do que conferir.
+
+Cada migração ou alteração de dado ganha um comentário na página, com a data, o que mudou, o valor anterior e a fonte. Texto que está no corpo só sai depois de estar nos campos e copiado nesse comentário.
+
+A capa e o ícone da página são a imagem só do tecido, sem mão, etiqueta nem fundo, feitos por `Comando da amostra do tecido` a partir de uma foto das evidências. A foto original fica. Confira o recorte numa folha de contato, inclusive no tamanho pequeno, antes de aplicar.
+
+Quando o banco tem um modelo de página padrão, ele traz um quadro com estas regras. Regra que muda aqui muda também nesse quadro.
 
 O PDF vai em `Campo do arquivo da ficha`, e o arquivo local sobe como `anexar-arquivo-no-notion` manda. Sem esse campo, o PDF vai no corpo. O mesmo PDF fica num lugar só. Cada página recebe o próprio envio do arquivo.
 
@@ -135,7 +143,7 @@ Na resposta, dê o link de cada página e de cada linha de composição criada, 
 
 ### Passo 7
 
-Quando a lista de preços ou a ficha cita um tecido que a pessoa encomendou, pergunte a situação do pedido: as cores encomendadas, se foi pago e se chegou. Grave a resposta em `Campo da situação do pedido`, com a data, na página de cada cor. Não deduza a situação da lista de preços.
+Quando a lista de preços ou a ficha cita um tecido que a pessoa encomendou, pergunte a situação do pedido: as cores encomendadas, se foi pago e se chegou. Grave a resposta em `Campo da situação do pedido`, com a data, na página de cada cor, e a mudança num comentário. Não deduza a situação da lista de preços.
 
 
 ### Passo 8
@@ -169,7 +177,7 @@ Se você redigir o pedido da ficha ao fornecedor depois de olhar só o e-mail, o
 Se você escrever a ficha no corpo, o dado não filtra nem compara.
 
 1. Grave cada dado no seu campo.
-2. Leia o corpo antes e não duplique a seção.
+2. Copie o texto do corpo num comentário e só então o apague.
 
 ### Composição trocada entre tecidos
 
@@ -244,6 +252,7 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 
 - A ficha escreve o percentual com três casas, como `90.500%`. É 90,5%.
 - A ficha diz elastano e o banco usa a sigla PUE. A sigla vem de `Siglas das fibras`, não da ficha.
+- A foto de etiqueta costuma ser a mais nítida e é a pior capa: a detecção de texto não vê etiqueta pequena ou fundo liso.
 - O envio do arquivo ao Notion vale para um anexo só. Duas páginas com a mesma ficha pedem dois envios.
 - O PDF anexado no corpo de uma página não muda de lugar sozinho quando o campo de arquivo é criado. Mova-o para o campo e tire-o do corpo.
 - Num cadastro fora do Notion, o campo de arquivo pode ter outro nome ou não existir. `Campo do arquivo da ficha` decide.
