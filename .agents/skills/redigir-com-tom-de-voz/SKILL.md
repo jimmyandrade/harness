@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.34.3"
+  version: "0.35.0"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -106,9 +106,9 @@ Assunto, prévia, cabeçalho ou chamada inicial de e-mail, quando a pessoa prova
 
 Cliente, peça, oportunidade e histórico comercial vêm da fonte que a pessoa indicar. Sem essa consulta, pare. Não assuma o dado na copy.
 
-Texto que apresenta a marca a quem ainda não a conhece, como abordagem, inscrição, mensagem direta ou apresentação, nasce da narrativa da marca, não do tipo de negócio. Leia as `Fontes da apresentação da marca` antes de redigir: quem representa a marca, como a fonte a descreve, o conceito da coleção ou da linha que toca o assunto e os valores que a marca defende. Cruze isso com o que o destinatário faz ou defende, e o texto nomeia, em poucas frases, o ponto em que as duas narrativas se encontram, com o dado da fonte.
+Texto que apresenta a marca a quem ainda não a conhece, como abordagem, inscrição ou mensagem direta, nasce da narrativa da marca, não do tipo de negócio. Antes de redigir, leia as `Fontes da apresentação da marca`: quem a representa, o conceito da coleção ou linha e os valores. O texto diz, em poucas frases, onde eles encontram o que o destinatário faz ou defende, com o dado da fonte.
 
-Traço pessoal de quem representa a marca, como identidade ou ancestralidade, entra com as palavras que a fonte usa, nunca deduzido. Descrever a marca só pela categoria, como "marca que vende em feiras", não vale.
+Na conversa que começa com quem organiza evento ou pode ser parceria, a marca fala como empresa: o que é e o que vende. A história e os traços pessoais de quem a representa entram só conforme a pessoa perguntar. Noutro texto, traço como identidade ou ancestralidade leva as palavras da fonte, nunca deduzido. A categoria sozinha, como "marca que vende em feiras", não apresenta a marca.
 
 ### Passo 5
 
@@ -202,11 +202,17 @@ Se você preencher cliente, peça, oportunidade ou histórico comercial de memó
 
 ### Marca reduzida à categoria
 
-Se você apresentar a marca só pelo tipo de negócio, como "marca que vende em feiras", quem lê não vê o que liga a marca a ela, e a marca parece mais uma barraca.
+Se você apresentar a marca só pelo tipo de negócio, quem lê não vê o que a liga a ela.
 
-1. Leia as `Fontes da apresentação da marca` antes de redigir. Sem elas, procure a narrativa no workspace e, sem achar, pare e peça.
-2. Escreva quem representa a marca, o conceito da coleção ou da linha e o valor que encontra o do destinatário, cada um com o dado da fonte.
-3. O fato de apoio, como a venda em feiras, entra depois da narrativa, nunca no lugar dela.
+1. Leia as `Fontes da apresentação da marca`. Sem elas, procure a narrativa no workspace e, sem achar, pare e peça.
+2. Escreva o conceito e o valor que encontram o destinatário, com o dado da fonte.
+
+### História pessoal cedo demais
+
+Se você abrir a conversa com quem organiza contando a história de quem representa a marca, ela soa pessoal onde se esperava uma empresa.
+
+1. Diga o que a marca é e o que vende.
+2. Deixe a história para quando a pessoa perguntar.
 
 ### Formato de conteúdo alterado
 
@@ -266,7 +272,7 @@ O título ficou específico, com o nome canônico que a fonte já tinha. Não vi
 
 ### Escreva a mensagem que apresenta a marca a um festival de arte.
 
-Li as fontes da narrativa da marca antes de redigir. A mensagem trouxe quem representa a marca, como a fonte a descreve, o conceito da coleção e o valor que o festival também defende, cada um com o dado da fonte. A venda em feiras ficou como fato de apoio, depois da narrativa. Classifiquei o texto inteiro no vocabulário.
+Li as fontes antes de redigir. A marca falou como empresa: o que vende, o conceito e o valor que o festival também defende. A história pessoal ficou para quando perguntarem.
 
 ## Casos-limite
 
