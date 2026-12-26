@@ -1,0 +1,181 @@
+---
+name: editar-video-curto
+description: Monta a prévia e edita um vídeo curto a partir das gravações, com cortes, texto na tela, cor, trilha e exportação. Usada quando as gravações viram Reel, mesmo sem dizer editar. NÃO serve para escrever roteiro ou legenda, publicar, nem gerar vídeo por IA.
+compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - definir-roteiro-de-video
+    - definir-reel-do-instagram
+    - evoluir-habilidade
+---
+
+# Editar vídeo curto
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Quadro da prévia de vídeo` é o tamanho do vídeo em pixels, `width` e `height`, e os quadros por segundo, `fps`.
+# Chave que o projeto não define fica com o valor abaixo.
+"Quadro da prévia de vídeo":
+  width: 1080
+  height: 1920
+  fps: 30
+# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada, vazio é a do sistema em negrito),
+# `size`, `fill`, `stroke` e `frameColor` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `frameWidth` e, opcional, `maxWidth`.
+# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`. Chave que o projeto não define fica com o valor abaixo.
+"Estilo da prévia de vídeo":
+  font: ""
+  size: 76
+  fill: "#FFFFFF"
+  stroke: "#000000"
+  strokeWidth: 22
+  frameColor: "#FFFFFF"
+  frameWidth: 16
+# `Estilo da legenda de fala` é o visual do closed caption, o texto do que é dito. `box` é a cor da caixa translúcida atrás dele.
+# Fica diferente do `Estilo da prévia de vídeo`, que é o do lettering. Chave que o projeto não define fica com o valor abaixo.
+"Estilo da legenda de fala":
+  font: ""
+  size: 50
+  fill: "#FFFFFF"
+  stroke: "#000000"
+  strokeWidth: 0
+  box: "#000000"
+# `Zonas do Reel` são as medidas sobre o `Quadro da prévia de vídeo`, em pixels a partir do topo e da esquerda.
+# `top`, `bottom`, `left` e `right` limitam a área que a interface do aplicativo não cobre.
+# `textCentre` é a faixa do centro do texto principal quando o rosto deixa o meio livre e `textY` a altura padrão dele.
+# `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
+# `minFontShare` não é pixel: é a fração do tamanho da fonte abaixo da qual a linha reduzida fica pequena demais.
+# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho num Reel publicado, então são aproximados.
+"Zonas do Reel":
+  top: 210
+  bottom: 1590
+  left: 160
+  right: 920
+  textCentre: [1000, 1150]
+  textY: 1075
+  imageBoxes: [[230, 420], [1150, 1500]]
+  eyesY: 650
+  minFontShare: 0.67
+"Modo de aprendizado": "perguntar"
+```
+## Instruções
+
+### Passo 1
+
+A edição junta as gravações da pessoa num vídeo vertical, com o texto na tela e as imagens sobrepostas de cada cena. Só entra com gravação: sem ela, diga o que falta gravar. O roteiro, com as cenas e as palavras do texto na tela, vem de `definir-roteiro-de-video`. Não gera cena nova nem publica.
+
+```mermaid
+flowchart LR
+  Q{O pedido é?} -->|prévia| P2[Passos 2 a 4]
+  Q -->|versão final| F[Passos 2 a 5]
+  Q -->|roteiro| R[definir-roteiro-de-video]
+```
+
+### Passo 2
+
+A edição parte dos arquivos originais, para não perder resolução nem cor. De um álbum, baixe os originais, não a reprodução. Avise quando usou cópia comprimida.
+
+Original em HDR vira SDR com o mapeamento de tom da Apple, que mantém o visual da Pré-Visualização. A prévia, a edição e a exportação partem dessa conversão e seguem em SDR. A conversão pelo FFmpeg deixa a pele chapada, e a exportação em HDR pode sair estourada.
+
+### Passo 3
+
+Antes dos cortes, veja cada gravação a uns 4 quadros por segundo e marque mancha de luz que passa, olho fechado, expressão que cai e pessoa ou mão no fundo. Com um deles no trecho, tente outro take, depois um enquadramento mais fechado e por último encurtar, e diga o que trocou.
+
+Em cada corte, confira quadro a quadro onde o rosto está, do começo ao fim do trecho.
+
+O texto na tela não cobre o rosto: ele vai em cima ou embaixo, dentro da zona segura. A altura é de cada corte, não do vídeo inteiro.
+
+Um texto com duas frases pode virar dois blocos, como um no alto e outro embaixo, para o rosto ficar livre entre eles.
+
+A legenda de fala e o lettering têm estilos diferentes e não se sobrepõem. Cada linha do roteiro é uma linha no quadro.
+
+A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo.
+
+Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
+
+- Margens sem texto nem imagem: acima de `top`, à esquerda de `left`, à direita de `right` e abaixo de `bottom`, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
+- Legenda e texto principal: com o meio livre, o centro fica dentro de `textCentre`; com o rosto no meio, acima ou abaixo dele. A largura vai até a distância entre `left` e `right`.
+- Imagens e figurinhas: dentro das margens, numa das caixas de `imageBoxes`.
+- Enquadramento: os olhos na altura do primeiro terço, em `eyesY`.
+
+### Passo 4
+
+A prévia mostra o ritmo antes da versão final, no `Quadro da prévia de vídeo`.
+
+Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, a faixa do rosto em `face`, e cada imagem com posição, altura e rotação. Texto em blocos vai em `text` como lista, cada um com a sua altura.
+O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
+
+Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
+
+### Passo 5
+
+A versão final parte dos mesmos cortes, no editor de vídeo.
+
+- Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
+- Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
+- Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
+- Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
+
+### Passo 6
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Prévia montada à mão
+
+Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a prévia muda de um dia para o outro e os mesmos erros voltam.
+
+1. Escreva só a lista de cortes e rode o script.
+2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
+
+### Texto sobre o rosto
+
+Se você fixar uma altura para o vídeo inteiro, o texto cai no rosto em algum corte.
+
+1. Veja onde o rosto está em cada corte e informe a faixa em `face`.
+2. Suba ou desça o texto daquele corte, ou divida as frases em dois blocos.
+
+### Texto embaixo do Reel
+
+Se você puser a legenda ou uma figurinha na base ou na coluna da direita, os botões e a descrição do aplicativo cobrem o conteúdo.
+
+1. Deixe o texto dentro de `top` e `bottom` e as imagens nas caixas de `imageBoxes`.
+2. Confira os quadros com as zonas sobrepostas. Texto longo que invade a imagem pede frase menor.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### monte o Reel com essas gravações
+
+As gravações em HDR foram convertidas, a prévia saiu com o texto acima do rosto em dois cortes e abaixo em um, e a versão final ganhou uma música na cena cômica e outra no desfecho. A resposta pediu que a pessoa ouvisse antes de aprovar.
+
+## Casos-limite
+
+- A pessoa pede a prévia sem gravação: diga o que gravar primeiro.
+- Sem `swiftc`, fora do macOS: tire o texto da lista de cortes, monte a prévia sem texto na tela e diga isso.
+- O corte tem fala e lettering ao mesmo tempo: dê alturas que não se sobrepõem ou divida o corte.
+- O rosto toma o quadro quase inteiro: use um enquadramento mais aberto, outro trecho ou texto mais curto.
+- Sem o mapeamento de tom da Apple, fora do macOS, e original em HDR: peça uma cópia em SDR feita num aparelho da Apple.
+
+## Pegadinhas
+
+- A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
+- O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
+- O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
+- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular: negrito e contorno pedem o texto como PNG, desenhado pelo `draw_text.swift`.
+- No app Edits, trocar uma mídia parece exigir remontar a linha do tempo. `replaceElementMedia` seguido de `slipClip` mantém a montagem.
+- O quadro que o FFmpeg extrai de um vídeo HLG sai lavado, e não é o que se vê. Confira com `AVAssetImageGenerator` e `dynamicRangePolicy = .forceSDR`.
+
+## Scripts disponíveis
+
+- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
+- `scripts/draw_text.swift` desenha o texto em PNG, chamado pelo script acima e usado sozinho quando o editor não tem o estilo.
+- `avconvert -p Preset1920x1080 -s <original> -o <sdr>.mp4` converte o original HDR em SDR, no macOS.
+
+1. No Passo 2, converta o original em HDR. No Passo 4, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.

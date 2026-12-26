@@ -19,6 +19,7 @@ flowchart LR
     definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
+    editar_video_curto["editar-video-curto"]
     escrever_copywriting["escrever-copywriting"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
     extrair_historia["extrair-historia"]
@@ -62,11 +63,14 @@ flowchart LR
   definir_reel_do_instagram --> definir_roteiro_de_video
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
+  definir_roteiro_de_video --> editar_video_curto
   definir_roteiro_de_video --> escrever_legenda_do_post
   definir_roteiro_de_video --> extrair_historia
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
+  editar_video_curto --> definir_reel_do_instagram
+  editar_video_curto --> definir_roteiro_de_video
   escrever_copywriting --> criar_carrossel_do_instagram
   escrever_copywriting --> criar_ideia_de_conteudo
   escrever_copywriting --> definir_reel_do_instagram

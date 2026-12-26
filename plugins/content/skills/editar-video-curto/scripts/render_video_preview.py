@@ -7,7 +7,10 @@ SPEC holds "source" (default video of every cut), "frame", "zones", "style" and 
 "start" and "duration" in seconds and may have its own "source", a "text" with "textY" (centre of
 the text, from the top) and "images", each with "path", "x" and "y" (centre), "height" and
 "rotation" (degrees, clockwise). "text" is the lettering of the video; a cut may also have "caption",
-the closed caption of what is said, with "captionY", drawn in "captionStyle". The lines of "text" break only at "\\n": the script never
+the closed caption of what is said, with "captionY", drawn in "captionStyle". "text" may also be a list of blocks, each with its
+own "text" and "textY", such as one above and one below a face. A cut may have "face", the band [top, bottom]
+the face takes in it: a text or caption over it is warned, and when the face takes "textCentre" the text may
+leave that band. The lines of "text" break only at "\\n": the script never
 wraps, it shrinks the font until the widest line fits "maxWidth". "cover" has the fields of a cut, without "duration", and is
 required by --cover. Relative paths start at the folder of SPEC. Prints the result as JSON.
 
@@ -126,12 +129,43 @@ def load_zones(spec):
     return zones
 
 
+def load_lettering(item, default, where):
+    """The lettering blocks of a cut: "text" as one string, or a list with a height for each."""
+    text = item.get("text", "")
+    if not isinstance(text, list):
+        return [{"text": text, "textY": default}] if text else []
+    blocks = []
+    for index, block in enumerate(text, 1):
+        at = f"{where}, text {index}"
+        if not isinstance(block, dict) or not isinstance(block.get("text"), str) or not block["text"]:
+            raise SpecError(f'{at}: "text" is missing')
+        blocks.append({"text": block["text"], "textY": number(block, "textY", at, default=default)})
+    return blocks
+
+
+def load_face(item, where):
+    face = item.get("face")
+    if face is not None and not is_band(face):
+        raise SpecError(f'{where}: "face" must be two increasing numbers')
+    return face
+
+
+def text_blocks(shot):
+    """Kind, words and height of every text the cut draws: lettering first, then the caption."""
+    found = [("text", block["text"], block["textY"]) for block in shot["lettering"]]
+    if shot.get("caption"):
+        found.append(("caption", shot["caption"], shot["captionY"]))
+    return found
+
+
 def load_shot(item, spec, base, where, fps=None):
     shot = {
         "source": existing(base, item.get("source") or spec.get("source"), f'{where} "source"'),
         "start": number(item, "start", where, default=0, minimum=0),
-        "text": item.get("text", ""),
-        "textY": number(item, "textY", where, default=spec["zones"]["textY"]),
+        "lettering": load_lettering(
+            item, number(item, "textY", where, default=spec["zones"]["textY"]), where
+        ),
+        "face": load_face(item, where),
         "caption": item.get("caption", ""),
         "captionY": number(item, "captionY", where, default=spec["zones"]["textY"]),
         "images": [],
@@ -198,16 +232,14 @@ def placed_size(image, info, style):
 def zone_warnings(shot, infos, style, where, zones):
     left_edge, right_edge = zones["left"], zones["right"]
     found = []
-    if shot["text"]:
-        low, high = zones["textCentre"]
-        if not low <= shot["textY"] <= high:
-            found.append(f'{where}: "textY" {shot["textY"]} is outside {low} to {high}')
-        if style["maxWidth"] > right_edge - left_edge:
-            found.append(f'"maxWidth" {style["maxWidth"]} is wider than {right_edge - left_edge}')
-    if shot.get("caption"):
-        low, high = zones["textCentre"]
-        if not low <= shot["captionY"] <= high:
-            found.append(f'{where}: "captionY" {shot["captionY"]} is outside {low} to {high}')
+    low, high = zones["textCentre"]
+    face = shot.get("face")
+    face_takes_middle = bool(face) and face[0] < high and face[1] > low
+    for kind, _, y in text_blocks(shot):
+        if not face_takes_middle and not low <= y <= high:
+            found.append(f'{where}: "{kind}Y" {y} is outside {low} to {high}')
+    if shot["lettering"] and style["maxWidth"] > right_edge - left_edge:
+        found.append(f'"maxWidth" {style["maxWidth"]} is wider than {right_edge - left_edge}')
     for index, (image, info) in enumerate(zip(shot["images"], infos), 1):
         wide, high = placed_size(image, info, style)
         left, top = image["x"] - wide / 2, image["y"] - high / 2
@@ -325,23 +357,27 @@ def render(shot, style, zones, frame, drawer, work, name, output, warnings, wher
     for image in shot["images"]:
         command += ["-i", str(image["path"])]
     blocks = []
-    for kind, look in (("text", style), ("caption", style.get("caption"))):
-        if not shot[kind]:
-            continue
-        layer = work / f"{name}-{kind}.png"
-        drawn = draw_text(shot, look, frame, drawer, layer, warnings, kind)
+    for index, (kind, words, y) in enumerate(text_blocks(shot)):
+        look = style if kind == "text" else style["caption"]
+        layer = work / f"{name}-{kind}{index}.png"
+        block = {kind: words, f"{kind}Y": y}
+        drawn = draw_text(block, look, frame, drawer, layer, warnings, kind)
         texts.append({"where": where, "kind": kind, **drawn})
         if too_small(drawn["size"], look, zones["minFontShare"]):
             warnings.append(
                 f"{where}: the {kind} font shrank to {drawn['size']}, break the longest line in two"
             )
-        top = shot[f"{kind}Y"] - drawn["height"] / 2
-        if top < zones["top"] or top + drawn["height"] > zones["bottom"]:
+        top, bottom = y - drawn["height"] / 2, y + drawn["height"] / 2
+        if top < zones["top"] or bottom > zones["bottom"]:
             warnings.append(f"{where}: the {kind} is too tall and reaches a margin")
-        blocks.append((top, top + drawn["height"]))
+        face = shot["face"]
+        if face and top < face[1] and face[0] < bottom:
+            warnings.append(f"{where}: the {kind} at {y} covers the face, move it above or below")
+        for other, start, end in blocks:
+            if top < end and start < bottom:
+                warnings.append(f"{where}: {other} and {kind} overlap, move one or split the cut")
+        blocks.append((kind, top, bottom))
         command += ["-i", str(layer)]
-    if len(blocks) == 2 and blocks[0][0] < blocks[1][1] and blocks[1][0] < blocks[0][1]:
-        warnings.append(f"{where}: text and caption overlap, move one or split the cut")
     silent = not still and not has_audio(shot["source"])
     if silent:
         # Every part needs the same streams, or the parts cannot be joined without re-encoding.
@@ -390,7 +426,7 @@ def assemble(spec_path, output, cover_path=None, check_folder=None):
     warnings, texts = [], []
     with tempfile.TemporaryDirectory(prefix="video-preview-") as folder:
         work = Path(folder)
-        drawer = build_drawer(work) if any(s["text"] or s["caption"] for s in shots) else None
+        drawer = build_drawer(work) if any(text_blocks(s) for s in shots) else None
         parts = []
         for index, cut in enumerate(cuts, 1):
             part = work / f"part{index:03d}.mp4"
