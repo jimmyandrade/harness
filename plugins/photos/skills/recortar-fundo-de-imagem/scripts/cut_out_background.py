@@ -11,7 +11,8 @@ is lost.
 
 A white, grey, beige, pastel or silver piece that reaches the background is eaten: raise `--min-light` or
 lower `--max-spread`, and check `kept_share`. It is not for a photo with an uneven background. The halo does
-not show over white, so check the edge at 100% over a dark background, such as the `--preview` file.
+not show over white, so check the edge at 100% over a dark background, such as the `--preview` file. A dark
+piece does not show over dark grey: give `--preview-colour` a strong colour, such as 255,0,255.
 It prints JSON. It only reads the original. Decoding the image runs on macOS with swiftc.
 """
 
@@ -155,15 +156,23 @@ def cut_out(
     return bytes(rgba), {"border_share": round(border_share, 3), "kept_share": round(sum(kept) / len(kept), 3)}
 
 
-def over_dark(rgba: bytes) -> bytes:
-    """The image over a dark grey, where a light halo shows."""
+def over(rgba: bytes, colour: tuple = (DARK, DARK, DARK)) -> bytes:
+    """The image over a flat colour: dark grey shows a light halo, and a strong colour shows a dark piece."""
     out = bytearray(rgba)
     for start in range(0, len(out), 4):
         alpha = out[start + 3]
-        for i in range(start, start + 3):
-            out[i] = (out[i] * alpha + DARK * (255 - alpha)) // 255
+        for channel in range(3):
+            out[start + channel] = (out[start + channel] * alpha + colour[channel] * (255 - alpha)) // 255
         out[start + 3] = 255
     return bytes(out)
+
+
+def colour_of(text: str) -> tuple | None:
+    """Three channels from 0 to 255, written as `r,g,b`."""
+    parts = text.split(",")
+    if len(parts) != 3 or not all(part.strip().isdigit() and int(part) <= 255 for part in parts):
+        return None
+    return tuple(int(part) for part in parts)
 
 
 def write_png(path: Path, rgba: bytes, width: int, height: int) -> None:
@@ -219,8 +228,15 @@ def main() -> int:
     parser.add_argument("--shave", type=int, default=SHAVE, help="pixels removed from the outline")
     parser.add_argument("--smooth", type=int, default=SMOOTH, help="radius that smooths the outline, 0 to 7")
     parser.add_argument("--min-border", type=float, default=MIN_BORDER, help="share of the border that is background")
-    parser.add_argument("--preview", type=Path, help="also write the result over a dark grey, to check the edge")
+    parser.add_argument("--preview", type=Path, help="also write the result over a flat colour, to check the edge")
+    parser.add_argument(
+        "--preview-colour", default=f"{DARK},{DARK},{DARK}", help="r,g,b behind the preview; a dark piece needs a strong one"
+    )
     args = parser.parse_args()
+    preview_colour = colour_of(args.preview_colour)
+    if preview_colour is None:
+        print("--preview-colour is r,g,b, each from 0 to 255", file=sys.stderr)
+        return 2
     outputs = [path for path in (args.out, args.preview) if path]
     if any(path.resolve() == args.image.resolve() for path in outputs):
         print("the cut out is a new file: an output cannot be the original", file=sys.stderr)
@@ -253,7 +269,7 @@ def main() -> int:
         return 4
     write_png(args.out, rgba, width, height)
     if args.preview:
-        write_png(args.preview, over_dark(rgba), width, height)
+        write_png(args.preview, over(rgba, preview_colour), width, height)
     report = {"source": str(args.image), "output": str(args.out), "width": width, "height": height, **shares}
     print(json.dumps(report, sort_keys=True))
     return 0

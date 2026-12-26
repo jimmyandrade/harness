@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from cut_out_background import NothingLeft, UnevenBackground, cut_out, write_png  # noqa: E402
+from cut_out_background import NothingLeft, UnevenBackground, cut_out, over, write_png  # noqa: E402
 
 SCRIPT = HERE / "cut_out_background.py"
 
@@ -145,6 +145,18 @@ class PngTest(unittest.TestCase):
         self.assertEqual(zlib.decompress(data[start + 4 : start + 4 + length]), b"\x00" + rgba)
 
 
+class PreviewTest(unittest.TestCase):
+    def test_a_dark_piece_is_checked_over_a_colour_that_shows_it(self) -> None:
+        black, clear, half = (0, 0, 0, 255), (255, 255, 255, 0), (0, 0, 0, 128)
+        shown = over(bytes(black + clear + half), (255, 0, 255))
+        self.assertEqual(tuple(shown[0:4]), (0, 0, 0, 255))
+        self.assertEqual(tuple(shown[4:8]), (255, 0, 255, 255))
+        self.assertEqual(tuple(shown[8:12]), (127, 0, 127, 255))
+
+    def test_the_preview_is_dark_grey_by_default(self) -> None:
+        self.assertEqual(tuple(over(bytes((255, 255, 255, 0)))), (32, 32, 32, 255))
+
+
 class CommandLineTest(unittest.TestCase):
     def run_script(self, *arguments: str) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, "-I", str(SCRIPT), *arguments], capture_output=True, text=True)
@@ -163,6 +175,14 @@ class CommandLineTest(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("original", done.stderr)
         self.assertEqual(photo.read_bytes(), b"not read")
+
+    def test_the_preview_colour_is_three_channels(self) -> None:
+        photo = Path(tempfile.mkdtemp()) / "piece.png"
+        photo.write_bytes(b"not read")
+        for colour in ("magenta", "255,0", "255,0,256"):
+            done = self.run_script(str(photo), "--out", str(photo.with_name("cut.png")), "--preview-colour", colour)
+            self.assertEqual(done.returncode, 2, colour)
+            self.assertIn("--preview-colour", done.stderr)
 
     def test_the_output_is_a_png(self) -> None:
         photo = Path(tempfile.mkdtemp()) / "piece.png"
