@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Propriedade da formatação da descrição` diz, na página do canal em `Banco dos canais de venda`, se a descrição aceita texto rico ou só texto simples. O nome dela é do negócio. Vazia: abra o campo de descrição no canal, diga o que viu e proponha gravar o valor, sem criar a propriedade.
 "Propriedade da formatação da descrição": ""
 "Banco dos canais de venda": ""
+# `Nome comercial do material no texto público` é `não` ou `sim`. Com `não`, o texto diz a composição e o aspecto do material. Com `sim`, pode dizer o nome comercial, como numa revenda em que ele ajuda a vender.
+"Nome comercial do material no texto público": "não"
 "Limite do título de SEO": 60
 "Limite da meta descrição": 160
 "Modo de aprendizado": "perguntar"
@@ -42,6 +44,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Leia o produto inteiro no registro antes de escrever: a página, as variantes, a coleção e o conceito dela, a composição, as fotos aprovadas com as observações de fidelidade e os comentários datados. O texto só afirma o que essas fontes dizem. Detalhe que a fonte da coleção promete e a foto do produto não mostra fica de fora, e a resposta diz qual ficou e por quê. O nome do produto vem do registro, com a grafia dele.
 
 Fato que o texto precisa e o registro não tem, como a composição do tecido, segue `procurar-antes-de-perguntar` e depois é perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
+
+Com `Nome comercial do material no texto público` em `não`, nenhum texto que o público lê diz o nome comercial do tecido ou do material, o código do artigo, a fabricante nem a fornecedora, porque o nome leva um concorrente até a fornecedora. Isso vale para o título, a descrição, a sugestão da IA, os campos de SEO, o texto alternativo e as etiquetas de busca. Procure esses nomes na ficha do material antes de escrever e troque cada um pela composição e pelo aspecto que a ficha ou a pessoa informa, como "malha verde texturizada". O nome genérico da fibra, da trama ou do tipo de tecido, como algodão, tule e renda, continua no texto. O nome comercial continua nas fichas internas.
 
 A descrição sugerida pela IA no registro também é texto do produto. Sempre que o nome, o tipo, a coleção ou outro fato do produto muda, ou que você passa pelo produto e ela contradiz o registro, reescreva-a na mesma passada pelas regras desta habilidade e mostre o texto novo. Sugestão que diz outro nome, outro tipo ou outra coleção não fica gravada.
 
@@ -103,6 +107,13 @@ Se você escrever o que o conceito da coleção promete sem conferir o produto, 
 
 1. Confira o detalhe na foto aprovada e nas observações de fidelidade.
 2. Sem confirmação, deixe de fora e diga por quê.
+
+### Nome comercial do tecido no texto
+
+Se você copiar do registro o nome comercial do tecido, um concorrente acha a fornecedora e copia o produto.
+
+1. Leia na ficha do material o nome comercial, o código e a fabricante.
+2. Procure cada um no texto pronto e troque pela composição e pelo aspecto.
 
 ## Exemplos de entrada e saída
 

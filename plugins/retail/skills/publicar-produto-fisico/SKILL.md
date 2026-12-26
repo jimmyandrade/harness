@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.22.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -64,7 +64,7 @@ Peça de acervo, como a que ficou com alguém da equipe, também tem preço e é
 
 Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
 
-O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição ou o tecido, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
+O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. O nome comercial do material, o código do artigo, a fabricante e a fornecedora ficam no registro, como `escrever-texto-de-produto` manda: antes de enviar, procure cada um no título, na descrição, nos campos de SEO, no texto alternativo e nas etiquetas, e avise o que achar. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
 
 Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
 

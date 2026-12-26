@@ -124,6 +124,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Opens with the product sold; an included accessory comes after, with the ways to use it at the end; an accessory sold alone opens its own description
   - Keeps the SEO title and meta description on the product, within their limits, and checks every version against the vocabulary
   - Reads whether each channel takes rich text: names of products and collections in bold, foreign words in italics; plain text gets hyphen lists
+  - Keeps the commercial name of a material, its article code, its manufacturer, and its supplier out of every text the public reads, and states the composition and the look instead, unless `Nome comercial do material no texto público` is `sim`
   - Follows `extrair-historia` for the story of a person the text tells
   - Hands the writing to the `copywriter` agent when the project has it
   - Does not publish to a channel or set the price
@@ -219,6 +220,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Leaves what only the Shopify judges, such as the slug and post readiness, to publicar-produto-fisico-na-shopify
   - Leaves what only the BlackZAP judges, such as the campaign and the offer price, to publicar-produto-fisico-na-blackzap
   - Reads every property of the product and its variants and carries every useful fact to the channel, even when the channel does not require it
+  - Looks for the commercial name of the material, its article code, its manufacturer, and its supplier in the texts before sending them, and warns when it finds one
   - Asks for a field the channel needs that the registry lacks and records the answer in the registry, or in a dated comment on the product page when the registry has no property, recommending the property without creating it
   - Treats the size chart a channel asks for as the project's size guide image, made by the story in `Story da tabela de medidas`, found through its repository, file, and address parameters, with the measurements of the registry, such as the measurements database definir-molde keeps, with the brand and background of their parameters, by default the project brand and the channel page color, the channel native table following `Tabela de medidas nativa do canal`, and a caption saying whether a measurement is of the finished piece or of the body
   - Puts every size on sale in the chart, leaves out and names a size with no recorded measurement, uses the chart a channel builds from fields only on request, and notes the measurements and the image file in a dated comment on the product page
