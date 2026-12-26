@@ -17,7 +17,13 @@ request.recognitionLevel = .accurate
 request.recognitionLanguages = languages
 request.usesLanguageCorrection = true
 let handler = VNImageRequestHandler(ciImage: ci, options: [:])
-try handler.perform([request])
+do {
+    try handler.perform([request])
+} catch {
+    // The accurate reader fails to compile its model on some Macs; the fast one still reads print.
+    request.recognitionLevel = .fast
+    try handler.perform([request])
+}
 for obs in request.results ?? [] {
     if let line = obs.topCandidates(1).first?.string {
         print(line)

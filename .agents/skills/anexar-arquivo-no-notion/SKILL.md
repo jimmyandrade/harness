@@ -1,10 +1,10 @@
 ---
 name: anexar-arquivo-no-notion
 description: Anexa um arquivo local a uma página do Notion com a linha de comando `ntn`, na propriedade de arquivos, sem apagar o anexo que já está. Usada quando outra habilidade precisa subir comprovante, foto, PDF ou print do computador para o Notion. NÃO serve para ler a página, criar o banco nem anexar em e-mail ou mensagem.
-compatibility: Precisa de terminal e da linha de comando `ntn`.
+compatibility: Precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - anexar-arquivo
     - evoluir-habilidade
@@ -41,6 +41,8 @@ O arquivo sobe por upload e entra numa atualização da página depois de criá-
 Ponha o envio na propriedade de arquivos com `ntn api -X PATCH v1/pages/<id>`. Rode o `ntn api` com a entrada padrão em `/dev/null`, senão ele trava.
 Leia a propriedade antes. Para somar a um anexo que já existe, mande no `PATCH` a lista que a leitura da página devolveu mais o arquivo novo, senão o antigo some.
 Leia a página depois e confira que o anexo novo e os antigos estão lá.
+
+O script de `Scripts disponíveis` faz o envio, a soma e a conferência para um ou vários arquivos. Sem Python, siga o Passo 2 e este à mão.
 
 ### Passo 4
 
@@ -108,7 +110,8 @@ Li a lista da propriedade e mandei no `PATCH` o comprovante que já estava mais 
 
 ## Scripts disponíveis
 
+- `scripts/attach_files.py <id da página> <propriedade> <arquivos...>`: envia, soma aos anexos que já estão, pula o que tem o mesmo nome e confere. Devolve em JSON o que entrou e o que faltou.
 - `ntn files create --filename <nome> --content-type <tipo> < <arquivo>` envia o arquivo e devolve o id do envio.
 - `ntn api -X PATCH v1/pages/<id> -d <json> < /dev/null` põe o envio na propriedade de arquivos da página.
 
-1. Envie o arquivo, leia a propriedade, ponha o envio somado aos anexos que já estão e leia a página de novo.
+1. Rode `python3 scripts/attach_files.py` com a página, a propriedade e os arquivos.
