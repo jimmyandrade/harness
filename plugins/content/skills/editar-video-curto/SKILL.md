@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -49,15 +49,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `textCentre` é a faixa do centro do texto principal quando o rosto deixa o meio livre e `textY` a altura padrão dele.
 # `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
 # `minFontShare` não é pixel: é a fração do tamanho da fonte abaixo da qual a linha reduzida fica pequena demais.
-# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho num Reel publicado, então são aproximados.
+# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho em Reels publicados, então são aproximados. `top` vem do Facebook, onde o feed mostra só o 4:5 central do mesmo Reel, de 285 a 1635.
 "Zonas do Reel":
-  top: 210
+  top: 285
   bottom: 1590
   left: 160
   right: 920
   textCentre: [1000, 1150]
   textY: 1075
-  imageBoxes: [[230, 420], [1150, 1500]]
+  imageBoxes: [[285, 475], [1150, 1500]]
   eyesY: 650
   minFontShare: 0.67
 "Modo de aprendizado": "perguntar"
@@ -101,6 +101,7 @@ Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas
 - Legenda e texto principal: com o meio livre, o centro fica dentro de `textCentre`; com o rosto no meio, acima ou abaixo dele. A largura vai até a distância entre `left` e `right`.
 - Imagens e figurinhas: dentro das margens, numa das caixas de `imageBoxes`.
 - Enquadramento: os olhos na altura do primeiro terço, em `eyesY`.
+- Outra rede: o mesmo Reel pode sair no Facebook, que corta o topo e o pé. Texto, rosto e marca ficam no 4:5 central, inclusive os do encerramento.
 
 ### Passo 4
 
@@ -129,7 +130,7 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
 - Encerramento: com despedida ou marca no fim, a última frase fica sozinha até a tela escurecer, como num fade de 0,8 segundo. A despedida e o isologo entram juntos, só com a tela já preta, com a música seguindo e saindo em fade.
 - Capa: proponha um quadro do vídeo, como um em que a pessoa olha para a câmera, ou uma foto própria da mesma ocasião, e entregue a imagem escolhida, sem a legenda de fala nem a frase do meio do vídeo.
-- Formato da capa: 9:16, com o rosto, o texto e a marca dentro do 3:4 central, que é o corte da grade do perfil, e o mesmo tratamento de cor do vídeo. Confira antes o feed da marca, para o tom combinar.
+- Formato da capa: 9:16, com o rosto, o texto e a marca dentro do 4:5 central, que o feed do Facebook mostra e que cabe no 3:4 da grade do perfil, e o mesmo tratamento de cor do vídeo. Confira antes o feed da marca, para o tom combinar.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
 - Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
 
