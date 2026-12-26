@@ -20,6 +20,7 @@ flowchart LR
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
+    gerar_modelo_3d_de_produto["gerar-modelo-3d-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
@@ -131,6 +132,8 @@ flowchart LR
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
   escrever_texto_de_produto --> redigir_com_tom_de_voz
+  gerar_modelo_3d_de_produto --> procurar_antes_de_perguntar
+  gerar_modelo_3d_de_produto --> publicar_produto_fisico_na_shopify
   gerar_tabela_de_medidas --> definir_molde
   gerar_tabela_de_medidas --> procurar_antes_de_perguntar
   gerenciar_estoque --> definir_ativo_imobilizado
