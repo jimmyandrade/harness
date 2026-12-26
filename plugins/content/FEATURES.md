@@ -120,7 +120,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Uses PNG text only in the preview, and the native text elements of the editor in the final version, keeping images for the brand mark
   - Never animates the entrance of a spoken caption, keeps it at the smallest size still readable on a phone, and gives the lettering a heavier and larger look with a shadow and no box
   - Ends with the last line alone until the fade, then the farewell and the brand mark together on black, proposes a 9:16 cover, a frame or a photo of the same occasion, with the essentials inside the central 3:4 and the colour of the video, and leaves publishing to the person
-  - Removes a coloured light cast from the face only, with a soft mask and without changing any feature, in the video and on the cover
+  - Removes only the excess of a coloured light from the face, channel by channel and without repainting the skin or changing any feature, in the video and on the cover, with a subtle vignette on the background
   - Warms the present-day parts, leaves a part with a past-time effect as it is, and keeps a flash between scenes short
   - Proposes one track per part of the story from the royalty-free library of the editor, under the lines, and asks the person to listen before approving
 - **Test Criteria**:

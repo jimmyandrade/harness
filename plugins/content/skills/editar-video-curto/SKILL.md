@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -120,7 +120,9 @@ O texto em PNG é só da prévia. No editor, o lettering e a legenda são elemen
 A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitura. Um preset de texto pode trazer animação e mudar o tamanho: confira os dois depois de aplicá-lo.
 
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
-- Luz colorida no rosto, como a de um LED do local: corrija no vídeo e na capa, sem esperar o pedido. Corrija só a região do rosto, com máscara suave, levando o matiz para o da pele e preservando a luminosidade, com menos saturação nas áreas escuras, para cabelo e barba não ficarem avermelhados. É correção de cor: nenhum traço muda. Antes de mostrar, confira um recorte aproximado do rosto.
+- Luz colorida no rosto, como a de um LED do local: corrija no vídeo e na capa, sem esperar o pedido. Tire canal a canal só o excesso da cor da luz, sem repintar a pele, e dê ao rosto um tratamento mais leve que o da roupa e do fundo. Para manchas, borre só a cor, nunca a textura. É correção de cor: nenhum traço muda.
+- Conferência do rosto: antes de mostrar, olhe de perto a testa, os olhos, os dentes, a boca, o colo e o pescoço.
+- Vinheta: no fundo, escura e bem sutil, sem borda marcada nos cantos.
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
 - Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
 - Encerramento: com despedida ou marca no fim, a última frase fica sozinha até a tela escurecer, como num fade de 0,8 segundo. A despedida e o isologo entram juntos, só com a tela já preta, com a música seguindo e saindo em fade.
@@ -184,6 +186,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 - A despedida junto da última frase parece economizar tempo. Ela disputa a atenção com a fala, e entra só depois da tela preta.
 - No app Edits, filtro e correção de cor não se aplicam a uma foto. Converta a foto num clipe curto em 1080 × 1920 e exporte um quadro.
 - O ajuste global de matiz ou temperatura parece tirar a luz colorida do rosto. Ele não resolve e ainda muda a cor da roupa e do fundo.
+- Levar a pele a um matiz só parece limpar a luz colorida. O rosto perde a vida, e um filtro forte por cima deixa os dentes e o canto da boca esverdeados.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
