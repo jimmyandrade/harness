@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.182.0](https://github.com/jimmyandrade/harness/compare/v1.181.0...v1.182.0) (2026-12-26)
+
+
+### Features
+
+* **escrever-texto-de-produto:** keep the commercial name of a material out of public text ([#2227](https://github.com/jimmyandrade/harness/issues/2227)) ([da199ce](https://github.com/jimmyandrade/harness/commit/da199ce6c631220e2e6c672d597261e9c0421659))
+* **gerar-tabela-de-medidas:** generate the size chart with a project rounding rule and a variation notice ([#2229](https://github.com/jimmyandrade/harness/issues/2229)) ([e7052e2](https://github.com/jimmyandrade/harness/commit/e7052e215b771f6b1ab06b303b279409c22e96fd))
+
 ## [1.181.0](https://github.com/jimmyandrade/harness/compare/v1.180.0...v1.181.0) (2026-12-26)
 
 
