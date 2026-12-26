@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -106,7 +106,7 @@ Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas
 A prévia mostra o ritmo antes da versão final, no `Quadro da prévia de vídeo`.
 
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, a faixa do rosto em `face`, e cada imagem com posição, altura e rotação. Texto em blocos vai em `text` como lista, cada um com a sua altura.
-O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa da prévia vai em `cover`. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
 Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
@@ -122,7 +122,10 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
 - Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
+- Encerramento: com despedida ou marca no fim, a última frase fica sozinha até a tela escurecer, como num fade de 0,8 segundo. A despedida e o isologo entram juntos, só com a tela já preta, com a música seguindo e saindo em fade.
+- Capa: proponha o quadro, como um em que a pessoa olha para a câmera, e entregue a imagem do quadro escolhido.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
+- Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
 
 ### Passo 6
 
@@ -176,6 +179,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 
 ## Pegadinhas
 
+- A despedida junto da última frase parece economizar tempo. Ela disputa a atenção com a fala, e entra só depois da tela preta.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
