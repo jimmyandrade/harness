@@ -15,6 +15,7 @@ flowchart LR
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_enquete["criar-enquete"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
+    criar_imagem_para_rede_social["criar-imagem-para-rede-social"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
     definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
@@ -43,6 +44,9 @@ flowchart LR
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
+  subgraph photos["photos"]
+    gerar_imagem_com_ia["gerar-imagem-com-ia"]
+  end
   comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post
@@ -60,6 +64,11 @@ flowchart LR
   criar_enquete --> enviar_mensagem_no_whatsapp
   criar_enquete --> redigir_com_tom_de_voz
   criar_enquete --> usar_whatsapp_web
+  criar_imagem_para_rede_social --> criar_carrossel_do_instagram
+  criar_imagem_para_rede_social --> escrever_copywriting
+  criar_imagem_para_rede_social --> escrever_link
+  criar_imagem_para_rede_social --> gerar_imagem_com_ia
+  criar_imagem_para_rede_social --> procurar_antes_de_perguntar
   definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
   definir_campanha_de_conteudo --> planejar_calendario_de_conteudo
   definir_reel_do_instagram --> criar_ideia_de_conteudo

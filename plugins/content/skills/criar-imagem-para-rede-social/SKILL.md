@@ -1,0 +1,119 @@
+---
+name: criar-imagem-para-rede-social
+description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - gerar-imagem-com-ia
+    - criar-carrossel-do-instagram
+    - escrever-copywriting
+    - procurar-antes-de-perguntar
+    - escrever-link
+    - evoluir-habilidade
+  models:
+    - pedido-de-imagem-para-rede-social
+---
+
+# Criar imagem para rede social
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Referências da identidade visual` lista as páginas ou arquivos com cores, tipografia, formas, texturas e logotipo da marca. Vazia, procure antes de perguntar.
+"Referências da identidade visual": []
+# `Referências da estratégia de conteúdo` lista a estratégia de conteúdo da marca. Sem nenhuma, o objetivo vem só da pessoa.
+"Referências da estratégia de conteúdo": []
+# `Área máxima do texto (%)` é a parte da imagem que o texto embutido pode ocupar.
+"Área máxima do texto (%)": 25
+# `Habilidade de tom de voz` vazia quer dizer que o texto da peça segue só esta habilidade.
+"Habilidade de tom de voz": ""
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Leia o pedido e o que ele aponta. Quando parte de um conteúdo ou de uma campanha já registrada, leia o registro, e atualize-o só quando a pessoa pedir. Leia o perfil social autor, a persona quando há público-alvo, e as `Referências da estratégia de conteúdo`, pelo mapeamento de dados do projeto.
+
+### Passo 2
+
+Leia o modelo de saída `pedido-de-imagem-para-rede-social` quando for gerar a saída. Preencha-o com o que o pedido e os registros dão, infira só o que for seguro e pergunte apenas o indispensável que falta. Detalhe opcional não trava a criação.
+
+Não invente preço, desconto, prazo, data, local, disponibilidade, condição nem alegação. O que não está confirmado e é indispensável vira pergunta.
+
+### Passo 3
+
+Defina o objetivo, a etapa do funil, o público, o canal, o posicionamento e a proporção. A proporção e a resolução saem do registro do formato na lista de formatos do projeto. No feed, quadrado ou vertical. Nos Stories, vertical 9:16. Nunca horizontal nos dois. Numa sequência de Stories, cada tela é uma imagem, com a mesma identidade.
+
+### Passo 4
+
+Consulte as `Referências da identidade visual`: cores, tipografia, formas, texturas, imagens, logotipo e nível de maximalismo seguem a marca, salvo quando a pessoa pedir outra coisa.
+
+Escolha uma única mensagem principal, a hierarquia, o foco, uma ação e os elementos de apoio. Sem excesso de chamadas, selos ou elementos que concorrem.
+
+O texto embutido é curto, de leitura rápida, e ocupa no máximo a `Área máxima do texto (%)`. Gancho e chamada que vendem seguem `escrever-copywriting`, e as palavras, a `Habilidade de tom de voz`.
+
+### Passo 5
+
+Gere a imagem final por `gerar-imagem-com-ia`, já com a composição e o texto. Entregar só o pedido escrito não conclui a tarefa, salvo sem ferramenta de imagem nenhuma.
+
+### Passo 6
+
+Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou gere de novo o que falhar:
+
+- [ ] Cada palavra se lê, com contraste mínimo de 4,5:1 no texto normal e de 3:1 no texto grande.
+- [ ] A palavra destacada por cor, brilho, textura, contorno, transparência ou efeito metálico tem contraste por si, sem parecer apagada. Corrija cor, opacidade, peso, contorno, sombra ou área de fundo.
+- [ ] A ortografia está certa.
+- [ ] A proporção, a resolução e as áreas de segurança servem ao posicionamento.
+- [ ] A identidade visual confere com as referências.
+- [ ] Não há deformação nem artefato.
+
+### Passo 7
+
+Entregue uma imagem final por variação pedida, com uma nota curta: formato, finalidade, decisões essenciais e limitações. Todo registro citado leva o link, como `escrever-link` manda.
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Prompt no lugar da imagem
+
+Se você entregar o pedido escrito com a ferramenta de imagem disponível, a pessoa precisa gerar a peça em outro lugar.
+
+1. Gere por `gerar-imagem-com-ia`.
+2. Entregue a imagem revisada.
+
+### Palavra bonita que não se lê
+
+Se você destacar uma palavra com efeito e olhar só ampliado, ela some no tamanho da rede.
+
+1. Confira no tamanho de visualização, sobre o fundo final.
+2. Corrija até cada palavra ter contraste por si.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### faz uma arte pro story anunciando a feira de sábado
+
+Li o registro da feira para data e local, perguntei só a chamada para ação, gerei em 9:16 com a identidade da marca, revisei contraste e ortografia e entreguei a imagem com a nota do formato.
+
+## Casos-limite
+
+- O pedido é um carrossel: siga `criar-carrossel-do-instagram`, que registra o post e os slides.
+- Falta só um detalhe opcional: decida e diga na nota.
+- A pessoa pede formato horizontal para feed ou Stories: explique e proponha quadrado ou vertical.
+
+## Pegadinhas
+
+- O preço da conversa antiga parece confirmado. Condição comercial pode ter mudado: confirme antes de escrever na arte.
+- A imagem ampliada na tela parece legível. A pessoa a vê pequena, no celular.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.
