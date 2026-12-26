@@ -3,7 +3,7 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - publicar-produto-fisico-na-shopify
     - procurar-antes-de-perguntar
@@ -16,7 +16,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio: entregue o arquivo na conversa e diga que ele não está registrado.
+# `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado, com a descrição do projeto 3D. Vazio: entregue o arquivo e a descrição na conversa e diga que não estão registrados.
 "Fonte da verdade dos modelos 3D": ""
 "Modo de aprendizado": "perguntar"
 ```
@@ -34,6 +34,12 @@ A foto de frente esconde a profundidade: um arame que abraça as duas faces pare
 Antes de modelar, escreva para cada peça como ela é construída: o que passa por onde, quais faces ela ocupa, a espessura, a seção, onde dobra e onde é costurada. Confira cada frase numa foto e pergunte o que nenhuma mostra.
 
 A medida sai do registro do produto. Sem ela, estime e diga que é estimada.
+
+Essas frases são a descrição do projeto 3D, que fica junto do modelo. Antes de modelar, leia a que já existe. Cada instrução e cada correção da pessoa entra nela no mesmo turno, reescrevendo a frase que mudou.
+
+O que dá para validar, como medida, peças, altura do relevo e posição de um componente interno, como uma tag, fica em campos numa seção separada do texto, com os nomes do mapeamento de dados. Campo que não existe se propõe à pessoa antes de criar.
+
+O que vale para todas as variantes é do produto. Cor, tecido e textura que mudam são da variante.
 
 ### Passo 3
 
@@ -53,7 +59,7 @@ Feche a conferência com a lista das peças, cada uma conferida ou com a diferen
 
 Entregue o GLB para a web, com as normais, e a imagem das vistas. Arquivo de impressão é outro pedido: parede fina e arame precisam ser engrossados e as peças unidas.
 
-A aprovação é da pessoa, peça a peça. Peça apontada como errada volta ao Passo 2, com foto nova quando a que há não decide. O modelo aprovado vai para `Fonte da verdade dos modelos 3D`, e a publicação segue `publicar-produto-fisico-na-shopify`.
+A aprovação é da pessoa, peça a peça. Peça apontada como errada volta ao Passo 2, com foto nova quando a que há não decide. O modelo aprovado e a descrição do projeto vão para `Fonte da verdade dos modelos 3D`, e a publicação segue `publicar-produto-fisico-na-shopify`.
 
 ### Passo 6
 
@@ -88,6 +94,13 @@ Se você entregar o tecido só com a cor, o relevo do fio e da trama some, e o p
 
 1. Pergunte ou veja num close que partes são mais altas.
 2. Confira o relevo com luz lateral, para ver se o alto ficou alto.
+
+### Correção que fica só na conversa
+
+Se você corrigir a malha e não a descrição do projeto, a próxima versão repete o erro.
+
+1. Reescreva na descrição a frase da peça corrigida.
+2. Confira o modelo novo contra a descrição inteira.
 
 ## Exemplos de entrada e saída
 
