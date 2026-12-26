@@ -138,7 +138,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
   - Asks which garment family a transcription meant when the request mixes distant families
   - Cites a measurement norm with its status, the date it was checked, and its link
   - Records a new version of a pattern as a new record linked to the old one, and proposes what it learns from a recording for the method page, writing only after the yes
-  - Records the exact measure and leaves the rounding of the store's size chart to publicar-produto-fisico
+  - Records the exact measure and leaves the rounding of the store's size chart to gerar-tabela-de-medidas
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] A measure without a fraction is read as a quarter, and the answer says so

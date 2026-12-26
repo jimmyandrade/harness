@@ -45,8 +45,8 @@ flowchart LR
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
   end
   subgraph retail["retail"]
+    gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
-    publicar_produto_fisico["publicar-produto-fisico"]
   end
   cadastrar_colecao --> cadastrar_look
   cadastrar_colecao --> identificar_duplicata
@@ -80,8 +80,8 @@ flowchart LR
   definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
   definir_cuidados_de_conservacao --> redigir_com_tom_de_voz
   definir_molde --> definir_tecido
+  definir_molde --> gerar_tabela_de_medidas
   definir_molde --> procurar_antes_de_perguntar
-  definir_molde --> publicar_produto_fisico
   tratar_foto_de_moda --> cadastrar_foto_de_moda
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link

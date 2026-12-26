@@ -20,6 +20,7 @@ flowchart LR
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
+    gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
     ler_visita_em_video["ler-visita-em-video"]
@@ -93,6 +94,7 @@ flowchart LR
   associar_venda_a_pessoa --> rotular_item
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
+  auditar_publicacao_do_produto --> gerar_tabela_de_medidas
   auditar_publicacao_do_produto --> procurar_antes_de_perguntar
   auditar_publicacao_do_produto --> publicar_produto_fisico
   auditar_publicacao_do_produto --> publicar_produto_fisico_na_shopify
@@ -126,6 +128,8 @@ flowchart LR
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
   escrever_texto_de_produto --> redigir_com_tom_de_voz
+  gerar_tabela_de_medidas --> definir_molde
+  gerar_tabela_de_medidas --> procurar_antes_de_perguntar
   gerenciar_estoque --> definir_ativo_imobilizado
   gerenciar_estoque --> definir_lancamento_financeiro
   gerenciar_estoque --> identificar_duplicata
@@ -152,8 +156,8 @@ flowchart LR
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
   publicar_produto_fisico --> auditar_publicacao_do_produto
-  publicar_produto_fisico --> definir_molde
   publicar_produto_fisico --> escrever_texto_de_produto
+  publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
   publicar_produto_fisico --> procurar_antes_de_perguntar
@@ -168,6 +172,7 @@ flowchart LR
   publicar_produto_fisico_na_blackzap --> tratar_foto_de_moda
   publicar_produto_fisico_na_shopify --> consultar_vocabulario
   publicar_produto_fisico_na_shopify --> definir_vocabulario
+  publicar_produto_fisico_na_shopify --> gerar_tabela_de_medidas
   publicar_produto_fisico_na_shopify --> identificar_duplicata
   publicar_produto_fisico_na_shopify --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_shopify --> publicar_produto_fisico

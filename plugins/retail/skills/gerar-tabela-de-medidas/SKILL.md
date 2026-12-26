@@ -1,0 +1,126 @@
+---
+name: gerar-tabela-de-medidas
+description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela. NÃO serve para calcular o molde nem publicar o produto.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - definir-molde
+    - procurar-antes-de-perguntar
+    - evoluir-habilidade
+---
+
+# Gerar tabela de medidas
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+
+```yaml
+# `Story da tabela de medidas` é a story do design system que desenha a tabela. Vazia: pergunte uma vez, sem montar a tabela à mão. Os três parâmetros seguintes dizem onde ela está.
+"Story da tabela de medidas": ""
+"Repositório da story da tabela de medidas": ""
+"Caminho da story da tabela de medidas": ""
+"Endereço da story da tabela de medidas": ""
+# Vazio: a cor da página do canal.
+"Fundo da tabela de medidas": ""
+# Vazia: a marca do projeto.
+"Marca da tabela de medidas": ""
+# `Arredondamento da tabela de medidas` é a regra da medida mostrada, como `até 0,5 para baixo, acima de 0,5 para cima`. Vazio: a tabela mostra o valor exato.
+"Arredondamento da tabela de medidas": ""
+# `Propriedade da medida arredondada` é a fórmula do registro com a medida já arredondada. O nome dela é do negócio. Vazia: calcule pela regra.
+"Propriedade da medida arredondada": ""
+# `Aviso da tabela de medidas` é o texto do rodapé de toda tabela, como a variação de uma peça feita à mão. Vazio: sem aviso.
+"Aviso da tabela de medidas": ""
+# `Tabela de medidas nativa do canal`, a que o canal monta a partir de campos, é `só a pedido` ou `não`.
+"Tabela de medidas nativa do canal": "só a pedido"
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Leia as medidas do produto no registro, como as que `definir-molde` guarda, nunca de memória nem de outra peça. Veja se cada uma é da peça pronta ou do corpo.
+
+Entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. Com medidas de um tamanho só e outros à venda, peça as que faltam antes de gerar.
+
+### Passo 2
+
+Com `Arredondamento da tabela de medidas` preenchido, arredonde cada medida por essa regra só para a tabela. O registro continua com o valor exato: não grave o arredondado por cima dele.
+
+Com `Propriedade da medida arredondada` preenchida, leia dela o valor da tabela e confira-o com a regra. Se um não bater, mostre os dois à pessoa antes de gerar. Sem a propriedade, calcule pela regra e recomende a fórmula no registro, sem criá-la.
+
+### Passo 3
+
+Gere a imagem pela `Story da tabela de medidas`, com o fundo e a marca dos parâmetros e a legenda que diz se a medida é da peça pronta ou do corpo. Não desenhe a tabela à parte: o que a story não faz vira proposta de mudança nela.
+
+Com `Aviso da tabela de medidas` preenchido, o rodapé traz esse texto, palavra por palavra, em toda tabela. Não diga que o aviso cumpre uma lei ou uma norma sem a fonte conferida.
+
+### Passo 4
+
+Abra a imagem e confira antes de entregar:
+
+- [ ] Cada número, contra a medida do registro depois do arredondamento.
+- [ ] Todos os tamanhos à venda com medida, na ordem da grade.
+- [ ] A marca, o fundo, a legenda e o aviso, sem corte nem sobreposição.
+- [ ] A leitura no tamanho em que o canal mostra a imagem no celular.
+
+### Passo 5
+
+Entregue o arquivo e anote num comentário datado na página do produto as medidas usadas, a exata e a da tabela, e o arquivo, para todo canal usar a mesma tabela.
+
+Levar a imagem ao canal é da habilidade que publica nele. A tabela que o canal monta a partir de campos segue `Tabela de medidas nativa do canal`, porque fica genérica e sem a marca. Quando ela for pedida, leva as mesmas medidas arredondadas e, se o canal tiver onde receber o texto, o aviso.
+
+Quando a regra, o aviso ou a story muda, as tabelas já publicadas continuam como estavam: diga quais produtos têm a antiga e refaça as que a pessoa pedir.
+
+### Passo 6
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Meio centímetro arredondado para o lado errado
+
+Se você usar a função comum de arredondar numa regra que leva até 0,5 para baixo, 82,5 vira 83 e a tabela contradiz o projeto.
+
+1. Aplique a regra do parâmetro, e não a da função.
+2. Confira as medidas que terminam em 0,5.
+
+### Medida exata perdida
+
+Se você gravar o valor da tabela no registro, a medida exata do molde se perde.
+
+1. Arredonde só na tabela, ou numa fórmula à parte.
+
+### Tabela montada à mão
+
+Se você desenhar a tabela fora da story, cada produto fica com uma aparência e a correção do design system não chega a ela.
+
+1. Use a `Story da tabela de medidas`.
+2. Sem acesso à story, diga isso e pare.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### faz a tabela de medidas da camisa
+
+Li P, M e G no registro, os três à venda. O comprimento do M era 82,5 e entrou como 82, pela regra do projeto. Gerei a imagem pela story, com o aviso no rodapé, conferi os números e anotei no produto as medidas e o arquivo. O registro continua com 82,5.
+
+## Casos-limite
+
+- O produto tem medida do corpo e da peça pronta: não misture as duas na mesma tabela sem a legenda dizer qual é cada uma.
+- A medida já é inteira: entra como está.
+- A tabela com muitos tamanhos não cabe com a letra legível: diga isso e proponha a mudança na story, sem tirar tamanho.
+
+## Pegadinhas
+
+- O valor de uma fórmula pode não vir na leitura do registro por API. Vazio na leitura não quer dizer que a fórmula está vazia: confira na tela ou calcule pela regra.
+- A captura de tela da story perde resolução. Use a exportação dela, quando houver.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.

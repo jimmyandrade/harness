@@ -14,7 +14,7 @@ metadata:
     - publicar-produto-fisico-na-blackzap
     - sincronizar-estoque-dos-canais
     - auditar-publicacao-do-produto
-    - definir-molde
+    - gerar-tabela-de-medidas
     - lancar-venda
     - identificar-duplicata
     - procurar-antes-de-perguntar
@@ -39,20 +39,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
-# Sem story, pergunte; não monte à mão. Sem fundo, a cor do canal. Sem marca, a do projeto. Tabela nativa: `só a pedido` ou `não`.
-"Story da tabela de medidas": ""
-"Repositório da story da tabela de medidas": ""
-"Caminho da story da tabela de medidas": ""
-"Endereço da story da tabela de medidas": ""
-"Fundo da tabela de medidas": ""
-"Marca da tabela de medidas": ""
-"Tabela de medidas nativa do canal": "só a pedido"
-# Regra da medida mostrada na tabela, como `até 0,5 para baixo, acima de 0,5 para cima`. Vazia: o valor exato.
-"Arredondamento da tabela de medidas": ""
-# Fórmula do registro com a medida já arredondada. Vazia: calcule pela regra.
-"Propriedade da medida arredondada": ""
-# Texto do rodapé de toda tabela, como a variação de uma peça feita à mão. Vazio: sem aviso.
-"Aviso da tabela de medidas": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -76,7 +62,7 @@ Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e 
 
 Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso e as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 
-Antes de gerar ou corrigir a tabela de medidas que um canal pede, leia `references/tabela-de-medidas.md`: a imagem da story com as medidas do registro, o arredondamento, que vale só na tabela, e o aviso do rodapé.
+A tabela de medidas que um canal pede é a imagem feita por `gerar-tabela-de-medidas`, que também diz quando a tabela nativa do canal pode entrar.
 
 ### Passo 2
 

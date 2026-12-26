@@ -10,7 +10,7 @@ metadata:
     - molde
   related:
     - definir-tecido
-    - publicar-produto-fisico
+    - gerar-tabela-de-medidas
     - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
@@ -94,7 +94,7 @@ Ao citar uma norma de medida ou de tamanho, leia no `Banco de normas técnicas` 
 
 Ao registrar, grave o molde e as medidas nos bancos, com o tipo de cada medida, e dê o link de cada página. Uma versão nova do molde é um registro novo, ligado ao anterior: não sobrescreva o molde que já cortou peças.
 
-Grave a medida exata, com a casa decimal. O arredondamento da tabela de medidas da loja acontece só ao gerar a tabela, como `publicar-produto-fisico` manda, e nunca volta para o `Banco de medidas`. Uma propriedade com o valor da tabela é uma fórmula sobre a medida exata, criada só com o sim da pessoa.
+Grave a medida exata, com a casa decimal. O arredondamento da tabela de medidas da loja acontece só ao gerar a tabela, como `gerar-tabela-de-medidas` manda, e nunca volta para o `Banco de medidas`. Uma propriedade com o valor da tabela é uma fórmula sobre a medida exata, criada só com o sim da pessoa.
 
 Quando a pessoa traz uma gravação ou uma aula, proponha o princípio reutilizável, com a decisão, a pergunta, o critério, a relação entre medidas e a justificativa, para a página do `Método de modelagem`, e grave só depois do sim. O método não entra nesta habilidade.
 

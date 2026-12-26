@@ -132,6 +132,21 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### gerar-tabela-de-medidas
+- **Stability**: experimental
+- **Description**: Generate the size chart of a product as an image, from the measurements of the registry, with the project's rounding and notice
+- **Properties**:
+  - Lives at `plugins/retail/skills/gerar-tabela-de-medidas/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Makes the image with the story in `Story da tabela de medidas`, found through its repository, file, and address parameters, never by hand, with the brand and background of their parameters, by default the project brand and the channel page color, and a caption saying whether a measurement is of the finished piece or of the body
+  - Puts every size on sale in the chart, and leaves out and names a size with no recorded measurement
+  - Rounds each measurement by `Arredondamento da tabela de medidas` only in the chart, reads the rounded value from `Propriedade da medida arredondada` when the registry has it, and never writes the rounded value over the exact one
+  - Puts the text of `Aviso da tabela de medidas` word for word in the footer of every chart, and no notice when it is empty
+  - Uses the chart a channel builds from fields only as `Tabela de medidas nativa do canal` says
+  - Checks each number of the image against the registry, and notes the exact and the shown measurements and the image file in a dated comment on the product page
+  - Does not calculate the pattern or publish the product
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### gerenciar-estoque
 - **Stability**: experimental
 - **Description**: Update the balance of an exhaustible item and leave payment outside
@@ -223,11 +238,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Reads every property of the product and its variants and carries every useful fact to the channel, even when the channel does not require it
   - Looks for the commercial name of the material, its article code, its manufacturer, and its supplier in the texts before sending them, and warns when it finds one
   - Asks for a field the channel needs that the registry lacks and records the answer in the registry, or in a dated comment on the product page when the registry has no property, recommending the property without creating it
-  - Treats the size chart a channel asks for as the project's size guide image, made by the story in `Story da tabela de medidas`, found through its repository, file, and address parameters, with the measurements of the registry, such as the measurements database definir-molde keeps, with the brand and background of their parameters, by default the project brand and the channel page color, the channel native table following `Tabela de medidas nativa do canal`, and a caption saying whether a measurement is of the finished piece or of the body
-  - Puts every size on sale in the chart, leaves out and names a size with no recorded measurement, uses the chart a channel builds from fields only on request, and notes the measurements and the image file in a dated comment on the product page
-  - Keeps the rules of the size chart in `references/tabela-de-medidas.md`, read only when a channel asks for a chart
-  - Rounds each measurement by `Arredondamento da tabela de medidas` only when it generates the chart, reads the rounded value from `Propriedade da medida arredondada` when the registry has it, and never writes the rounded value over the exact one
-  - Puts the text of `Aviso da tabela de medidas` word for word in the footer of every chart, and no notice when it is empty
+  - Leaves the size chart image a channel asks for to gerar-tabela-de-medidas
   - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
   - Finds every product of a brand through the brands of its collection, one brand or more in a collab, to take that brand off every channel
   - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
