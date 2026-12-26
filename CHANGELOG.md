@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.185.1](https://github.com/jimmyandrade/harness/compare/v1.185.0...v1.185.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **gerar-imagem-com-ia:** attach Flow references through prepareUpload ([#2245](https://github.com/jimmyandrade/harness/issues/2245)) ([ed412d8](https://github.com/jimmyandrade/harness/commit/ed412d895a77ebba24442e283b8faa1c7996ab34))
+
 ## [1.185.0](https://github.com/jimmyandrade/harness/compare/v1.184.1...v1.185.0) (2026-12-26)
 
 
