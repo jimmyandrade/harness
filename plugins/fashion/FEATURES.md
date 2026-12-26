@@ -162,9 +162,10 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Treat and recreate the photo of a garment or look from the photo sent, keeping the product, the model, and a professional presentation
 - **Properties**:
-  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.14.0
+  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.15.0
   - Uses the contact sheet, the local receiver, and the Google Flow scripts of the `core`
   - Records the photo and its history through cadastrar-foto-de-moda
+  - Takes the background out of a finished image through recortar-fundo-de-imagem
   - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
 - **Test Criteria**:
   - [x] The skill is present at that path

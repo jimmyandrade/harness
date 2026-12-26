@@ -43,6 +43,7 @@ flowchart LR
   end
   subgraph photos["photos"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
+    recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph retail["retail"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
@@ -86,4 +87,5 @@ flowchart LR
   tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link
   tratar_foto_de_moda --> procurar_fotos_do_produto
+  tratar_foto_de_moda --> recortar_fundo_de_imagem
 ```

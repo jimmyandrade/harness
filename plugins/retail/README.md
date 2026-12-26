@@ -80,6 +80,9 @@ flowchart LR
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     projetar_layout_de_feira["projetar-layout-de-feira"]
   end
+  subgraph photos["photos"]
+    recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
+  end
   analisar_expografia --> definir_expografia
   analisar_expografia --> registrar_funil_da_expografia
   associar_venda_a_pessoa --> definir_cliente_da_loja
@@ -168,6 +171,7 @@ flowchart LR
   publicar_produto_fisico_na_blackzap --> cadastrar_foto_de_moda
   publicar_produto_fisico_na_blackzap --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_blackzap --> publicar_produto_fisico
+  publicar_produto_fisico_na_blackzap --> recortar_fundo_de_imagem
   publicar_produto_fisico_na_blackzap --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_na_blackzap --> tratar_foto_de_moda
   publicar_produto_fisico_na_shopify --> consultar_vocabulario

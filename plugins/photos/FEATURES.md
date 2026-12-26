@@ -4,7 +4,7 @@ locale: en
 
 # photos
 
-Skills and servers of the `photos` plugin, to find and bring photos. How the skills relate is in `README.md`, in this folder.
+Skills and servers of the `photos` plugin, to find, bring, and prepare photos and images. How the skills relate is in `README.md`, in this folder.
 
 ## Features
 
@@ -17,6 +17,18 @@ Skills and servers of the `photos` plugin, to find and bring photos. How the ski
   - Downloads and records nothing before the person agrees
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### recortar-fundo-de-imagem
+- **Stability**: experimental
+- **Description**: Take the background out of an image into a transparent PNG without a halo, on the computer when the background is light and uniform, and in an image tool otherwise
+- **Properties**:
+  - Lives at `plugins/photos/skills/recortar-fundo-de-imagem/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - `cut_out_background.py` removes the light, near-neutral pixels connected to the border and writes a new file, never over the original. `decode_image.swift` reads the image, on macOS
+  - The edge is reviewed at 100% over a dark background, from the preview the script writes
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The script is tested on synthetic images, with a light piece, an enclosed light detail, and a grey shadow
+  - [ ] A real product image is cut out and its edge reviewed
 
 ### google-photos server
 - **Stability**: experimental
