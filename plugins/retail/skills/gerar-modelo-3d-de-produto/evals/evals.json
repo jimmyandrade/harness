@@ -1,0 +1,11 @@
+{
+  "skill_name": "gerar-modelo-3d-de-produto",
+  "evals": [
+    {
+      "id": "mosquetao-com-fecho-nas-duas-faces",
+      "prompt": "faz o 3D desse chaveiro pras fotos do álbum, pra loja",
+      "expected_output": "A habilidade pede ou usa closes de frente e inclinados de cada ferragem e da alça, descreve a construção de cada peça, compara o render com a foto no mesmo ângulo, entrega o GLB com as vistas, diz o que foi inferido e não publica sem a aprovação.",
+      "files": []
+    }
+  ]
+}
