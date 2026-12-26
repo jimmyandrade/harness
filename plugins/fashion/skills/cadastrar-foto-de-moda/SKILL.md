@@ -4,13 +4,14 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.11.5"
+  version: "0.12.0"
   aliases:
     - definir-foto-de-moda
   related:
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - procurar-fotos-do-produto
+    - cadastrar-midia-bruta
     - definir-pessoa
     - escrever-link
     - evoluir-habilidade
@@ -39,13 +40,7 @@ Salve cada foto original na hora, quando a peça ou o look puder ser identificad
 
 Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual peça é ou se foi gerada por IA, leva a foto junto: envie o arquivo, ou uma folha de contato com os nomes na ordem, pela ferramenta de envio de arquivo da sessão, na mesma resposta da pergunta.
 
-Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`, que procura no cadastro, confere o álbum contra as mídias brutas e pede o sim antes de baixar. O download e o cadastro de cada mídia bruta seguem esta habilidade.
-
-Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo e o ângulo, a partir da leitura visual do arquivo, e grave os dois com o cadastro. Escreva também o texto alternativo de cada uma, com o material e a pessoa do registro, e mostre-o como o Passo 7 manda. Só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem MCP conectado nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
-
-O título da mídia bruta e o arquivo enviado levam o nome original, como veio da câmera ou do álbum. O nome amigável do Passo 7 é do registro da foto de moda. Arquivo que chega sem o nome original: leia-o na origem, como o álbum, antes de gravar.
-
-Quando a fonte de dados é o Notion, envie o arquivo e crie a página da mídia pelo envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
+Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`. A foto como foi captada entra como mídia bruta por `cadastrar-midia-bruta`, com o arquivo e o nome originais. Foto bruta nunca vai para o campo da foto tratada.
 
 ### Passo 2
 
@@ -144,7 +139,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
 - [ ] Um PNG com fundo transparente tem o fundo dito nas observações e `transparente` no nome, depois de conferido o canal alfa.
-- [ ] O produto com álbum segue `procurar-fotos-do-produto`, e só depois do sim as mídias que faltam entram como brutas, nunca no campo da tratada.
+- [ ] O produto com álbum segue `procurar-fotos-do-produto`, e a mídia bruta, `cadastrar-midia-bruta`, nunca no campo da tratada.
 - [ ] Cada registro que a resposta cita, inclusive os de um lote, leva o link da página, como `escrever-link` manda.
 
 ### Passo 11
@@ -196,14 +191,6 @@ Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda v
 1. Leia nome e material no registro e as características no cadastro da pessoa.
 2. Sem fonte, pergunte antes de gravar.
 
-### Mídia bruta cadastrada em branco
-
-Se você cadastrar as mídias de um álbum sem tipo, ângulo e texto alternativo, a pessoa recebe um lote para preencher à mão.
-
-1. Leia cada arquivo pela miniatura na orientação certa.
-2. Grave o tipo e o ângulo com o cadastro e mostre os textos alternativos inteiros, para um sim só.
-3. Peça só o que a imagem e o registro não dão, como uma peça, um material ou uma pessoa que você não consegue identificar, e mande a foto com a pergunta.
-
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -234,7 +221,6 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
 
-- Uma mídia bruta cadastrada sem tipo, ângulo e texto alternativo parece um cuidado para depois. O sim do cadastro autorizou o tipo e o ângulo, e o texto alternativo vem mostrado inteiro, para o sim ao conjunto.
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.

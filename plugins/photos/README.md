@@ -20,14 +20,14 @@ flowchart LR
     escrever_link["escrever-link"]
   end
   subgraph fashion["fashion"]
-    cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    cadastrar_midia_bruta["cadastrar-midia-bruta"]
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem
   gerar_imagem_com_ia --> escrever_link
   gerar_imagem_com_ia --> recortar_fundo_de_imagem
-  procurar_fotos_do_produto --> cadastrar_foto_de_moda
+  procurar_fotos_do_produto --> cadastrar_midia_bruta
   procurar_fotos_do_produto --> escrever_link
   procurar_fotos_do_produto --> gerar_foto_de_moda
   procurar_fotos_do_produto --> tratar_foto_de_moda
