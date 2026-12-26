@@ -4,7 +4,7 @@ description: Tira o fundo de uma imagem e grava um PNG transparente sem aura. Us
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - escolher-ferramentas-de-imagem
     - evoluir-habilidade
@@ -45,7 +45,7 @@ Ele para quando menos de 75% da borda é fundo. Não baixe esse mínimo para for
 
 ### Passo 3
 
-Veja a borda em 100% sobre fundo escuro, na prévia: a aura clara não aparece sobre branco. Compare o contorno e a fração mantida com o original, para achar pedaço que faltou. Objeto branco, cinza, bege, pastel ou prateado que encosta no fundo pode ser comido: aceite menos fundo, com o mínimo de claridade mais alto ou a diferença entre canais mais baixa, ou leve à ferramenta.
+Veja a borda em 100% sobre fundo escuro, na prévia: a aura clara não aparece sobre branco. Peça escura, como a preta, some no cinza escuro: grave a prévia sobre uma cor forte, com a cor da prévia. Compare o contorno e a fração mantida com o original, para achar pedaço que faltou. Objeto branco, cinza, bege, pastel ou prateado que encosta no fundo pode ser comido: aceite menos fundo, com o mínimo de claridade mais alto ou a diferença entre canais mais baixa, ou leve à ferramenta.
 
 Aura que sobra em objeto de cor saturada, como vermelho, laranja ou amarelo, sai com o mínimo de claridade em 88 e a diferença entre canais em 105. Nunca use esses valores em objeto claro.
 
@@ -89,6 +89,7 @@ Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG 
 ## Pegadinhas
 
 - Um quadriculado desenhado, um fundo branco ou um `.jpg` parecem transparência. Só o canal alfa é.
+- A prévia sobre cinza escuro parece mostrar toda borda. A de uma peça preta não aparece nela.
 - O branco em volta parece o único fundo. O vão fechado pelo objeto não encosta na borda e continua opaco.
 
 ## Scripts disponíveis
@@ -97,3 +98,4 @@ Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG 
 
 1. `python3 -I scripts/cut_out_background.py "<imagem>" --out "<recorte.png>" --preview "<previa.png>"`.
 2. Limites, quando a revisão pedir: `--min-light`, `--max-spread`, `--shave`, `--smooth` (raio de 0 a 7, padrão 5) e `--min-border`.
+3. Cor da prévia, para peça escura: `--preview-colour 255,0,255`. O padrão é o cinza escuro.
