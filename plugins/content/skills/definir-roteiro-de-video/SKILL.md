@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -141,7 +141,7 @@ As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
 
 O texto na tela é de dois tipos, e o roteiro e a edição marcam cada um.
 
-- A legenda de fala, o closed caption, repete o que é dito, com as palavras ditas, no `Estilo da legenda de fala`.
+- A legenda de fala, o closed caption, repete o que é dito, com as palavras ditas, no `Estilo da legenda de fala`. Cada falante ganha a própria legenda, e falas ao mesmo tempo saem juntas, uma linha com travessão para cada uma.
 - O lettering é o texto que o vídeo acrescenta, como o gancho escrito, o nome da peça ou o comentário, no `Estilo da prévia de vídeo`.
 - Os dois nunca têm a mesma formatação, e não se sobrepõem.
 
