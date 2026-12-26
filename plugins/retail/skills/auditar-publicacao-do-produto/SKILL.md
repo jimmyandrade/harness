@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -60,6 +60,7 @@ Confira também as fotos em todo canal com meio de leitura, sem exceção: conte
 Abra o detalhe de cada variante: a miniatura vazia, um ícone de câmera ou as iniciais do nome no lugar da imagem contam como zero fotos. A variante sem foto que tem foto aprovada na fonte é divergência: diga qual foto aprovada falta no canal.
 Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
 No canal que pede tabela de medidas, confira se o produto tem tabela, se ela é a imagem do projeto ou a que o canal monta a partir de campos, e se traz os tamanhos à venda com as medidas do registro. Produto sem tabela, tabela montada pelo canal sem a pessoa ter pedido, ou tamanho à venda fora dela é divergência.
+Compare cada medida depois de aplicar o `Arredondamento da tabela de medidas` de `publicar-produto-fisico`: o 82 da tabela e o 82,5 do registro batem numa regra que leva até 0,5 para baixo. Tabela que mostra o valor sem arredondar, ou sem o `Aviso da tabela de medidas` quando o projeto tem um, também é divergência.
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
 ### Passo 5
@@ -126,7 +127,7 @@ Se você disser que as fotos de um canal estão certas por um número que lembra
 Se você conferir o nome, o preço e as fotos e não abrir a tabela de medidas, o canal continua com a tabela genérica que ele mesmo monta, ou sem um tamanho à venda.
 
 1. No canal que pede tabela, veja se ela é a imagem do projeto ou a montada pelo canal.
-2. Compare os tamanhos e as medidas dela com os do registro.
+2. Compare os tamanhos e as medidas dela com os do registro, com o arredondamento do projeto, e procure o aviso no rodapé.
 
 ### Gravação sem sim
 
