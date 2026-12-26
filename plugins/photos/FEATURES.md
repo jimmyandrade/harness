@@ -10,9 +10,11 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
 
 ### procurar-fotos-do-produto
 - **Stability**: experimental
-- **Description**: Look for the photos of a product in the records and check its album against the raw media, saying how many photos it has, how many are recorded, and which are missing
+- **Description**: Look for photos through the album kept in the record of a product, an event, an opportunity, or a collection, and check the album of a product against the raw media, saying how many photos it has, how many are recorded, and which are missing
 - **Properties**:
-  - Lives at `plugins/photos/skills/procurar-fotos-do-produto/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Lives at `plugins/photos/skills/procurar-fotos-do-produto/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, at version 0.3.0
+  - Reads the album fields of the record, then of the records related to it, before asking the person for an address
+  - Keeps the album already recorded and adds another one next to it
   - Reads an album by its link with `google_photos.js`, in the browser of the person, or brings the photos the person picks through the `google-photos` server
   - Downloads and records nothing before the person agrees
 - **Test Criteria**:
