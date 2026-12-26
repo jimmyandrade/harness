@@ -23,6 +23,20 @@ Funcionalidade: Escrever texto de produto
       Quando a habilidade mostra o texto para aprovação
       Então ela diz onde cada arquétipo aparece no texto
 
+  Regra: o texto público não diz o nome comercial do material
+
+    Exemplo: Tecido com nome comercial na ficha
+      Dado que a ficha do tecido tem um nome comercial e a composição 100% algodão
+      E o parâmetro do nome comercial está em "não"
+      Quando a habilidade escreve a descrição
+      Então o texto diz 100% algodão
+      E o texto não diz o nome comercial nem a fabricante
+
+    Exemplo: Nome genérico do tecido
+      Dado que a ficha do tecido diz que ele é um tule
+      Quando a habilidade escreve a descrição
+      Então o texto pode dizer tule
+
   Regra: o canal decide a formatação
 
     Exemplo: Canal só com texto simples
