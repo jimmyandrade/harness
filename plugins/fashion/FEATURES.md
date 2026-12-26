@@ -158,6 +158,19 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### cadastrar-midia-bruta
+- **Stability**: experimental
+- **Description**: Register each photo as it was captured, the raw media, with the original file, the original name, the source, the type, the angle, and the alternative text
+- **Properties**:
+  - Lives at `plugins/fashion/skills/cadastrar-midia-bruta/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Asks for the album or the original file when the image came through the conversation, which is a reduced copy
+  - Puts the original in the same record that held a reduced copy, with no second record
+  - Reads the authorship from the person, not from the owner of the device
+  - Does not check the album, record the fashion photo, treat, or publish the image
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real album is registered with the original files
+
 ### gerar-foto-de-moda
 - **Stability**: experimental
 - **Description**: Create a new image of a garment or look from real photos, keeping the product and the model
