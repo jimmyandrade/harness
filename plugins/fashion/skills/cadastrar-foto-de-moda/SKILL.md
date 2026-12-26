@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   aliases:
     - definir-foto-de-moda
   related:
@@ -220,6 +220,8 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
+- Duas versões da mesma foto em revisão, com o mesmo título, parecem um registro só no link. Ao pedir a aprovação, diga o que distingue cada uma, e quando o link que a pessoa manda não é o da versão em pauta, pergunte antes de gravar.
+- A leitura de uma página com `ntn api` parece terminar sozinha. Sem a entrada padrão fechada, ela trava, e o comando seguinte do mesmo bloco nunca roda.
 
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 
