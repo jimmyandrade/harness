@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.7.1"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
@@ -23,8 +23,8 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Arquétipos da marca` lista os arquétipos da voz da marca com o peso de cada um no mix, como "Jester 60%". Vazio: use `procurar-antes-de-perguntar`, dizendo que a lista guarda os arquétipos e o peso de cada um.
-"Arquétipos da marca": []
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+"Arquétipos da marca": ""
 # `Fontes de storytelling` lista as páginas da base de conhecimento com o método de contar histórias e de vender que a marca segue. Vazio: procure na base de conhecimento por storytelling e venda antes de escrever.
 "Fontes de storytelling": []
 # `Propriedade da formatação da descrição` diz, na página do canal em `Banco dos canais de venda`, se a descrição aceita texto rico ou só texto simples. O nome dela é do negócio. Vazia: abra o campo de descrição no canal, diga o que viu e proponha gravar o valor, sem criar a propriedade.
@@ -53,7 +53,7 @@ A descrição sugerida pela IA no registro também é texto do produto. Sempre q
 
 ### Passo 2
 
-Leia os `Arquétipos da marca` e escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
+Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-antes-de-perguntar` para achar o banco. Escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
 
 Leia as `Fontes de storytelling` antes de escrever e aplique o método delas, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção. A história de uma pessoa que o texto conta, como a de quem criou a peça, segue `extrair-historia`. O copywriting segue `escrever-copywriting`: o texto responde à dúvida que segura a compra, como o jeito de usar, com o que combina e o que vem junto.
 

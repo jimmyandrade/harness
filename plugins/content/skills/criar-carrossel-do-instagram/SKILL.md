@@ -3,8 +3,9 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.6.1"
   related:
+    - procurar-antes-de-perguntar
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
     - evoluir-habilidade
@@ -39,8 +40,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Cor do fundo do ajuste": ""
 # `Habilidade de tom de voz` vazia quer dizer que a legenda e os textos dos slides seguem só esta habilidade.
 "Habilidade de tom de voz": ""
-# `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e anotada como inferida.
-"Arquétipos da marca": []
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+"Arquétipos da marca": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
 # `Autorias que viram collab` lista quem produz o material visual e entra como collab quando produziu sozinho todas as fotos e os vídeos do post.
@@ -147,7 +148,7 @@ Confira cada imagem pelas especificações do Passo 2:
 ### Passo 7
 
 Com `Habilidade de tom de voz` preenchida, os textos dos slides e a legenda seguem essa habilidade, com o perfil autor como contexto.
-Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue `Arquétipos da marca`, e diga quais usou.
+Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue os arquétipos da marca, e diga quais usou. Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-antes-de-perguntar` para achar o banco. Sem banco, infira do perfil autor e anote como inferida.
 Sem segurança, pergunte antes de escrever, com as opções numa escolha única.
 
 A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e as hashtags do formato do carrossel.
