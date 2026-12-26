@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -177,7 +177,9 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
-- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular, sem negrito nem contorno. O texto segue como elemento de texto do app, e não como PNG.
+- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular, em que o negrito não muda o desenho, e o texto não tem contorno próprio. O texto segue como elemento de texto do app, e não como PNG.
+- No app Edits, o texto sem contorno fica legível com `setEmphasis` no estilo `backgroundPill`, na cor `#00000099` nas falas e `#00000066` no lettering.
+- Os presets de texto com caixa do app Edits parecem resolver a legibilidade. Eles trocam a fonte e animam o texto, e o `Typewriter Box` não completa uma frase curta.
 - No app Edits, trocar uma mídia parece exigir remontar a linha do tempo. `replaceElementMedia` seguido de `slipClip` mantém a montagem.
 - O quadro que o FFmpeg extrai de um vídeo HLG sai lavado, e não é o que se vê. Confira com `AVAssetImageGenerator` e `dynamicRangePolicy = .forceSDR`.
 
