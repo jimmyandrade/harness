@@ -3,7 +3,7 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - publicar-produto-fisico-na-shopify
     - procurar-antes-de-perguntar
@@ -38,6 +38,8 @@ A medida sai do registro do produto. Sem ela, estime e diga que é estimada.
 ### Passo 3
 
 Modele uma malha por peça, na escala real e em metros. O contorno sai da foto de frente, a profundidade sai das inclinadas, e a textura sai das próprias fotos.
+
+Textura só de cor fica chapada. Veja nas fotos o que é mais alto, como um fio sobre o fundo de um jacquard: o relevo que muda o contorno entra na malha, por deslocamento, e a trama fina entra num mapa de normais, porque o GLB não tem mapa de bump nem de deslocamento.
 
 O modelo é uma reconstrução, não um escaneamento: diga o que foi inferido.
 
@@ -79,6 +81,13 @@ Se você conferir o render sem a foto ao lado, a diferença de construção pass
 
 1. Ponha cada peça ao lado da foto, no mesmo ângulo.
 2. Entregue só depois de corrigir o que diverge.
+
+### Tecido chapado
+
+Se você entregar o tecido só com a cor, o relevo do fio e da trama some, e o produto parece uma impressão.
+
+1. Pergunte ou veja num close que partes são mais altas.
+2. Confira o relevo com luz lateral, para ver se o alto ficou alto.
 
 ## Exemplos de entrada e saída
 
