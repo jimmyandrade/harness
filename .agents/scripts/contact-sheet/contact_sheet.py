@@ -2,7 +2,8 @@
 """Put several photos side by side in one JPEG, each with its file name, to compare them.
 
 Used to show the person the crops of a product, or the versions of a generated photo, in one image.
-Long names wrap under their photo instead of overlapping. It runs on macOS with swiftc, and compiles
+When the person has to choose, a large number goes above each version, the original goes first, and the
+face close-ups go in a row below. Long names wrap under their photo instead of overlapping. It runs on macOS with swiftc, and compiles
 the Swift drawing once per version of the source.
 """
 
@@ -27,6 +28,20 @@ def grid(count: int, most_columns: int) -> tuple[int, int]:
     return columns, -(-count // columns)
 
 
+def cells(
+    photos: list[str], original: str | None, faces: list[str], number: bool
+) -> tuple[list[tuple[str, str]], int | None]:
+    """Return the (header, photo) cells and, when there is a face row, how many columns it forces."""
+    heads = [str(index + 1) if number else "" for index in range(len(photos))]
+    if original is not None:
+        heads, photos = ["Original" if number else "", *heads], [original, *photos]
+    if not faces:
+        return list(zip(heads, photos)), None
+    if len(faces) != len(photos):
+        raise ValueError("--faces needs one close-up for the original, if any, and one for each version")
+    return [*zip(heads, photos), *zip(heads, faces)], len(photos)
+
+
 def binary() -> Path:
     digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()[:16]
     program = Path(tempfile.gettempdir()) / "contact-sheet" / digest / "sheet"
@@ -48,6 +63,9 @@ def main() -> int:
     parser.add_argument("photos", nargs="*", type=Path)
     parser.add_argument("--columns", type=int, default=6, help="most photos in a row")
     parser.add_argument("--side", type=int, default=1600, help="longest side of the JPEG")
+    parser.add_argument("--number", action="store_true", help="a large number above each version")
+    parser.add_argument("--original", help="the source photo, drawn first and not numbered")
+    parser.add_argument("--faces", nargs="+", default=[], help="close-ups, original first, drawn in a row below")
     args = parser.parse_args()
     if not args.photos:
         parser.print_usage(sys.stderr)
@@ -55,9 +73,13 @@ def main() -> int:
     if platform.system() != "Darwin" or shutil.which("swiftc") is None:
         print(SHEET_UNAVAILABLE, file=sys.stderr)
         return 3
-    columns, _ = grid(len(args.photos), args.columns)
+    try:
+        sheet, forced = cells([str(photo) for photo in args.photos], args.original, args.faces, args.number)
+    except ValueError as error:
+        parser.error(str(error))
+    columns = forced or grid(len(sheet), args.columns)[0]
     done = subprocess.run(
-        [str(binary()), str(args.output), str(columns), str(args.side), *map(str, args.photos)],
+        [str(binary()), str(args.output), str(columns), str(args.side), *(value for cell in sheet for value in cell)],
         capture_output=True, text=True, stdin=subprocess.DEVNULL,
     )
     if done.returncode != 0:

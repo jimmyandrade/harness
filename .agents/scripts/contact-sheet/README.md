@@ -7,6 +7,14 @@ python3 .agents/scripts/contact-sheet/contact_sheet.py sheet.jpg photo-a.jpg pho
 # sheet.jpg
 ```
 
+When the person has to choose between versions, number them, put the original first and the face close-ups below, in the same order:
+
+```sh
+python3 .agents/scripts/contact-sheet/contact_sheet.py sheet.jpg v1.jpg v2.jpg --number --original original.jpg --faces face-original.jpg face-1.jpg face-2.jpg
+```
+
+- `--number` draws a large number above each version, and "Original" above the `--original` photo.
+- `--faces` takes one close-up for the original, if any, and one for each version.
 - Output: the path of the JPEG. The longest side is `--side`, so the sheet is ready to send.
 - A photo that does not open leaves an empty cell with its name.
 - Exit code: 0 on success, 2 without photos, 3 outside macOS or when the sheet cannot be drawn.
