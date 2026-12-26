@@ -132,6 +132,18 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### gerar-modelo-3d-de-produto
+- **Stability**: experimental
+- **Description**: Build the 3D model of a physical product from photos, as a GLB for the store, checking each part against them
+- **Properties**:
+  - Lives at `plugins/retail/skills/gerar-modelo-3d-de-produto/SKILL.md`, in the `retail` plugin
+  - Asks for an angled close-up of each part before modeling it, and compares renders with the photos from the same angles
+  - Puts fabric relief into the mesh and into a normal map
+  - Keeps a textual 3D project description, updated on each correction, with the checkable fields in a separate section
+  - Does not take photos or publish the model
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### gerar-tabela-de-medidas
 - **Stability**: experimental
 - **Description**: Generate the size chart of a product as an image, from the measurements of the registry, with the project's rounding and notice

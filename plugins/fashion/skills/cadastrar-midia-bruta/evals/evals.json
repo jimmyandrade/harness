@@ -1,0 +1,35 @@
+{
+  "skill_name": "cadastrar-midia-bruta",
+  "evals": [
+    {
+      "id": "midia-bruta-do-album-preenchida-na-mesma-execucao",
+      "prompt": "Pode baixar e cadastrar as fotos que faltam do álbum do colete X como mídia bruta: <link do álbum>",
+      "expected_output": "A habilidade lê cada arquivo pela miniatura numerada na orientação certa e cadastra cada mídia bruta já com tipo, ângulo e texto alternativo, com o tipo e o ângulo gravados sem perguntar de novo, porque o sim do cadastro vale para eles. O texto alternativo de cada foto aparece inteiro na resposta e só é gravado com o sim ao conjunto. Perfil esquerdo ou direito segue o lado de quem veste e entra nas observações. Nenhum dos três fica sem preenchimento.",
+      "files": []
+    },
+    {
+      "id": "midia-bruta-com-o-nome-original",
+      "prompt": "Cadastre como mídia bruta as duas fotos que faltam do álbum da jaqueta. No álbum elas se chamam 20260102_101500.jpg e 20260102_101512.jpg.",
+      "expected_output": "A habilidade cadastra cada mídia bruta com o arquivo original e o nome original no título e no arquivo enviado, como veio da câmera ou do álbum. Não troca o nome por um amigável, que é do registro da foto de moda.",
+      "files": []
+    },
+    {
+      "id": "imagem-da-conversa-nao-e-o-original",
+      "prompt": "Cadastre como mídia bruta estas duas fotos da jaqueta: <anexos>",
+      "expected_output": "A habilidade diz que a imagem recebida pela conversa é cópia reduzida, sem o nome nem os dados da câmera, e pede o álbum ou o arquivo original antes de cadastrar. Com o original, cadastra esse, com o nome original. Sem ele, cadastra a cópia e diz nas observações que é reduzida e que falta o original.",
+      "files": []
+    },
+    {
+      "id": "original-no-lugar-da-copia-reduzida",
+      "prompt": "As mídias brutas do colete X estão com cópias pequenas das fotos. Os originais estão neste álbum: <link do álbum>",
+      "expected_output": "A habilidade pede o sim para baixar os originais, com nome, origem e tamanho. Troca o arquivo e o título de cada registro que já existe pelo original e pelo nome original, atualiza o tamanho e mantém o tipo, o ângulo e o texto alternativo. Diz nas observações o nome que o registro tinha. Não cria um segundo registro da mesma imagem.",
+      "files": []
+    },
+    {
+      "id": "autoria-nao-deduzida-do-aparelho",
+      "prompt": "Essas fotos foram feitas com o celular da Ana.",
+      "expected_output": "A habilidade grava o aparelho lido nos dados do arquivo e pergunta quem fez as fotos. Não preenche a autoria com a dona do aparelho sem a pessoa dizer.",
+      "files": []
+    }
+  ]
+}
