@@ -53,6 +53,10 @@ Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio
 
 A escolha entre versões de uma imagem vai numa imagem só, com as versões lado a lado, um número grande em cima de cada uma e a original ao lado. Quando há pessoa, ela traz também o rosto de perto de cada uma. A pergunta e os botões citam esses números.
 
+Cada versão tem um número só na conversa toda, dado na ordem em que ela nasceu, e a geração descartada também conta: nenhuma fica sem número nem passa o número a outra.
+O texto da resposta lista toda versão citada com o número, o link dela e o que a distingue, como o modelo e o fundo. Versão sem link próprio diz onde ela está.
+A ordem da lista de uma ferramenta muda: confira que o link abre a imagem daquele número antes de escrevê-lo.
+
 A pergunta sobre algo que ainda não aconteceu ou não está garantido diz isso no verbo: "até que dia vocês pretendem ficar?", e não "até que dia vocês ficam?".
 Ela também diz para que serve a resposta e o que ainda falta para valer, como a aprovação de outra pessoa ou o pagamento.
 A pergunta e os botões do quadro de próximo passo seguem a mesma regra, porque a pessoa pode lê-los sem o resto da resposta.
@@ -108,6 +112,13 @@ Se você mandar arquivos separados, chamados de "versão 1" e "versão 2", a pes
 
 1. Junte as versões e a original numa imagem só, com o número grande em cima de cada versão.
 2. Com pessoa na imagem, ponha o rosto de perto de cada uma.
+
+### Versão citada sem link ou com número trocado
+
+Se você citar "a versão 2" sem link, ou pular uma geração na contagem, a pessoa não consegue abrir a imagem nem saber de qual você fala.
+
+1. Numere toda geração, inclusive a descartada, e mantenha o número.
+2. Liste cada uma com o link que você conferiu e o que a distingue.
 
 ### Plano perguntado como fato
 
