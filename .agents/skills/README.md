@@ -46,6 +46,7 @@ flowchart LR
     corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
+    criar_estereograma["criar-estereograma"]
     criar_habilidade["criar-habilidade"]
     criar_pull_request["criar-pull-request"]
     definir_agenda["definir-agenda"]
