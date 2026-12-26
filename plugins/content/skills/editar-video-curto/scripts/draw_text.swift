@@ -1,7 +1,8 @@
-// Draws one caption, outlined and centred, on a transparent PNG the size of the frame.
+// Draws one block of text, outlined and centred, on a transparent PNG the size of the frame.
 // Lines break only where TEXT has a line break. The font shrinks until the widest line fits
 // MAX_WIDTH. Prints the size used and the height of the text block, as "SIZE HEIGHT".
-// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT
+// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT [BOX]
+// BOX, when given, is the #RRGGBB of a translucent rounded box behind the text, as closed captions have.
 // CENTER_Y counts from the top. FILL and STROKE are #RRGGBB. STROKE_WIDTH is a percentage of SIZE.
 // An empty FONT, or one that is not installed, uses the bold system font, which draws emoji in colour.
 import AppKit
@@ -12,11 +13,11 @@ func fail(_ message: String) -> Never {
 }
 
 let args = CommandLine.arguments
-guard args.count == 12, let centerY = Double(args[2]), let size = Double(args[5]),
+guard args.count == 12 || args.count == 13, let centerY = Double(args[2]), let size = Double(args[5]),
   let strokeWidth = Double(args[8]), let maxWidth = Double(args[9]),
   let width = Int(args[10]), let height = Int(args[11])
 else {
-  fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT")
+  fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT [BOX]")
 }
 
 func color(_ hex: String) -> NSColor {
@@ -71,6 +72,19 @@ let textHeight = fill.boundingRect(
 let box = NSRect(
   x: 0, y: Double(height) - centerY - textHeight / 2,
   width: Double(width), height: textHeight)
+if args.count == 13 {
+  let pad = used * 0.35
+  let wide = widestLine(used) + 2 * pad
+  color(args[12]).withAlphaComponent(0.65).setFill()
+  NSBezierPath(
+    roundedRect: NSRect(
+      x: (Double(width) - wide) / 2, y: Double(box.minY) - pad / 2,
+      width: wide, height: Double(box.height) + pad),
+    xRadius: pad / 2, yRadius: pad / 2
+  ).fill()
+}
+// Round joins: a mitred outline grows spikes on sharp letters such as M.
+NSGraphicsContext.current?.cgContext.setLineJoin(.round)
 if strokeWidth > 0 { outline.draw(with: box, options: .usesLineFragmentOrigin) }
 fill.draw(with: box, options: .usesLineFragmentOrigin)
 NSGraphicsContext.restoreGraphicsState()

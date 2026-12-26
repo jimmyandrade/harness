@@ -108,6 +108,25 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, registering only the idea, publishing the post, and creating a carousel
 
+### editar-video-curto
+- **Stability**: experimental
+- **Description**: Assemble the preview and edit a short video from the person's recordings
+- **Properties**:
+  - Lives at `plugins/content/skills/editar-video-curto/SKILL.md`
+  - Assembles a vertical preview with `scripts/render_video_preview.py`, with on-screen text, overlaid images and an optional cover, sized by `Quadro da prévia de vídeo` and styled by `Estilo da prévia de vídeo` and `Estilo da legenda de fala`
+  - Checks where the face is in each cut and places the text above or below it, inside `Zonas do Reel`, splitting two sentences into two blocks when that leaves the face clear
+  - Shrinks the font instead of wrapping a line, and draws one frame of each cut with the zones over it
+  - Converts an HDR original to SDR with the Apple tone mapping before the preview, the edit and the export
+  - Uses PNG text only in the preview, and the native text elements of the editor in the final version, keeping images for the brand mark
+  - Never animates the entrance of a spoken caption, keeps it at the smallest size still readable on a phone, and gives the lettering a heavier and larger look with a shadow and no box
+  - Ends with the last line alone until the fade, then the farewell and the brand mark together on black, proposes a 9:16 cover, a frame or a photo of the same occasion, with the essentials inside the central 3:4 and the colour of the video, and leaves publishing to the person
+  - Fixes a coloured light on an adult's face on the cover or photo with an AI image edit that changes only the light colour and keeps the identity, says there is no validated method for video, and keeps a subtle background vignette
+  - Warms the present-day parts, leaves a part with a past-time effect as it is, and keeps a flash between scenes short
+  - Proposes one track per part of the story from the royalty-free library of the editor, under the lines, and asks the person to listen before approving
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses writing the script or the caption, publishing, and generating video with AI
+
 ### definir-roteiro-de-video
 - **Stability**: experimental
 - **Description**: Write, review, or adapt a ready-to-record script for a short video
@@ -123,9 +142,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Uses a video benchmark from `Referências de roteiro de vídeo`, when there is one, as the required structure, and shows which step of it each scene repeats
   - Writes a hook that pays off in the same video, a contrast, a turn, an applicable moral and a minimum version to record
   - Takes the story of a person from `extrair-historia`, without changing its facts or its moment of change, and places the message right after the emotional peak
-  - Assembles a vertical preview from the person's recordings with `scripts/render_video_preview.py`, with on-screen text, overlaid images and an optional cover, sized by `Quadro da prévia de vídeo` and styled by `Estilo da prévia de vídeo`
-  - Keeps text, images and the framing of a Reel inside the zones of `Zonas do Reel`, clear of the app interface, and checks each cut with the zones drawn over one frame before delivering
-  - Writes the line breaks of the on-screen text by meaning, never splitting a hyphenated word, and the preview shrinks the font instead of wrapping
+  - Writes the line breaks of the on-screen text by meaning, never splitting a hyphenated word, and leaves the preview, the zones and the final edit to editar-video-curto
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, writing the caption, registering the post, and generating the video with AI

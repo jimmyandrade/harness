@@ -1,12 +1,13 @@
 ---
 name: definir-roteiro-de-video
-description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, montar a prévia com as gravações, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, nem gerar o vídeo por IA.
-compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
+description: Use essa habilidade sempre que for criar, revisar ou adaptar o roteiro de um vídeo curto, inclusive gancho, falas com direção de entonação, cenas e texto na tela, ou partir de um roteiro que performou, mesmo sem dizer roteiro. NÃO use para escolher as palavras no tom de voz, escrever legenda, cadastrar o post, editar as gravações, nem gerar vídeo por IA.
+compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.17.0"
   related:
     - escrever-legenda-do-post
+    - editar-video-curto
     - extrair-historia
     - evoluir-habilidade
   models:
@@ -27,39 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-# `Quadro da prévia de vídeo` é o tamanho do vídeo em pixels, `width` e `height`, e os quadros por segundo, `fps`.
-# Chave que o projeto não define fica com o valor abaixo.
-"Quadro da prévia de vídeo":
-  width: 1080
-  height: 1920
-  fps: 30
-# `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada, vazio é a do sistema em negrito),
-# `size`, `fill`, `stroke` e `frameColor` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `frameWidth` e, opcional, `maxWidth`.
-# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`. Chave que o projeto não define fica com o valor abaixo.
-"Estilo da prévia de vídeo":
-  font: ""
-  size: 76
-  fill: "#FFFFFF"
-  stroke: "#000000"
-  strokeWidth: 22
-  frameColor: "#FFFFFF"
-  frameWidth: 16
-# `Zonas do Reel` são as medidas sobre o `Quadro da prévia de vídeo`, em pixels a partir do topo e da esquerda.
-# `top`, `bottom`, `left` e `right` limitam a área que a interface do aplicativo não cobre.
-# `textCentre` é a faixa do centro do texto principal e `textY` a altura padrão dele.
-# `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
-# `minFontShare` não é pixel: é a fração do tamanho da fonte abaixo da qual a linha reduzida fica pequena demais.
-# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho num Reel publicado, então são aproximados.
-"Zonas do Reel":
-  top: 210
-  bottom: 1590
-  left: 160
-  right: 920
-  textCentre: [1000, 1150]
-  textY: 1075
-  imageBoxes: [[230, 420], [1150, 1500]]
-  eyesY: 650
-  minFontShare: 0.67
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -79,7 +47,7 @@ flowchart LR
   B -->|não| P3[Passo 3]
   E -->|roteiro de referência| P2[Passo 2]
   E -->|roteiro para revisar| P6[Passo 6]
-  E -->|gravações para a prévia| P7[Passo 7]
+  E -->|gravações para montar| V[editar-video-curto]
   P2 --> P3
   P3 --> T[Habilidade de tom de voz]
   T --> P4[Passo 4]
@@ -108,9 +76,11 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 
 - O gancho ocupa de 0 a 3 segundos. Começa no conflito, na provocação, na curiosidade ou na pergunta, sem saudação nem aviso do que vai ser dito, como "vim aqui falar de".
 - O gancho é direto, em primeira pessoa, com uma experiência ou observação concreta de quem fala, e traz um convite, explícito ou implícito. O vídeo entrega o que ele promete, sem "parte 2" nem "continua".
+- Uma situação inusitada da gravação, perguntada em voz alta por quem está na cena, é candidata forte a gancho: quem vê quer saber a resposta, comentar e mandar a alguém.
 - Teste o gancho: numa ligação de 3 segundos, essa frase única faria a pessoa ligar de volta? Sem certeza de qual funciona, ofereça 5 opções e deixe a pessoa escolher uma.
 - Quem assiste não conhece a marca: o vídeo se entende sozinho, sem jargão interno nem referência a outro post.
 - A história opõe dois estados com clareza, como antes e depois ou aparência e verdade, e tem uma virada em que o público entende o que estava por trás.
+- A virada pode ser visual: o trecho engraçado corta para uma imagem bonita e de impacto, com a peça ou o produto, sem anunciar antes. A quebra de expectativa segura quem veio pelo humor e apresenta o produto.
 - A tensão acontece em situações que o público da marca reconhece na própria vida.
 - O fechamento entrega uma moral que dá para aplicar, sem palestra nem autoajuda.
 - Humor só quando ligado ao nicho, e o vídeo ainda ensina ou conta algo útil.
@@ -121,11 +91,18 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 - Cada cena tem a faixa de tempo, a ação e o texto na tela.
 - Só entra fato confirmado nas fontes. Memória encenada leva o selo DRAMATIZAÇÃO na tela.
 - Obra de referência entra como inspiração de linguagem. Não reproduza trilha, personagem, figurino nem cena.
+- Slogan e assinatura da marca não entram por padrão: só quando continuam o tom e a virada do vídeo, ou quando a pessoa pede. A imagem de impacto pode fechar sozinha.
 - O fechamento traz um convite ligado à experiência de quem assiste. A mensagem vem logo depois do ponto mais alto de emoção, nunca antes dele.
 - A parte de gravar vem primeiro e curta: cenas, falas e texto na tela. Fontes, saídas para empecilhos e a análise vêm depois.
 - Marcação, ação de cena e direção de gravação nunca entram na fala, no texto na tela nem na legenda.
 
 As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
+
+O texto na tela é de dois tipos, e o roteiro e a edição marcam cada um.
+
+- A legenda de fala, o closed caption, repete o que é dito, com as palavras ditas. Cada falante ganha a própria legenda, e falas ao mesmo tempo saem juntas, uma linha com travessão para cada uma. Nenhuma se repete.
+- O lettering é o texto que o vídeo acrescenta, como o gancho escrito, o nome da peça ou o comentário.
+- Os dois têm formatações diferentes.
 
 O texto na tela sai do roteiro já com as quebras de linha, uma linha do roteiro por linha do quadro, e quem monta o vídeo não quebra sozinho.
 
@@ -133,12 +110,7 @@ O texto na tela sai do roteiro já com as quebras de linha, uma linha do roteiro
 - Palavra com hífen nunca se parte no hífen: se não cabe, desce inteira.
 - Uma frase nova, ou a assinatura que fecha depois de uma saudação, começa em linha nova.
 
-Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
-
-- Margens sem texto nem imagem: acima de `top`, à esquerda de `left`, à direita de `right` e abaixo de `bottom`, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
-- Legenda e texto principal: no meio, com o centro dentro de `textCentre`, nunca embaixo, com largura até a distância entre `left` e `right`.
-- Imagens e figurinhas: dentro das margens, numa das caixas de `imageBoxes`.
-- Enquadramento: os olhos na altura do primeiro terço, em `eyesY`, e o texto não cobre o rosto.
+A direção de gravação segue o enquadramento e as zonas de `editar-video-curto`: o texto na tela não cobre o rosto.
 
 ### Passo 4
 
@@ -157,6 +129,8 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] Gancho sem saudação, em até 3 segundos, resolvido no próprio vídeo.
 - [ ] Com benchmark, cada cena tem a etapa dele que repete.
 - [ ] Há contraste, virada e moral.
+- [ ] Legenda de fala e lettering estão marcados e com formatação diferente.
+- [ ] Slogan ou assinatura só onde continua o tom do vídeo ou a pessoa pediu.
 - [ ] Há uma versão mínima.
 - [ ] Toda fala está em blockquote, com a marcação específica antes.
 - [ ] Nenhuma marcação, ação de cena ou direção de gravação aparece na fala, no texto na tela ou fora do roteiro.
@@ -166,15 +140,6 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] A persona segue `Arquétipos da marca`, ou sai marcada como inferida.
 
 ### Passo 7
-
-A prévia junta as gravações da pessoa num vídeo vertical no `Quadro da prévia de vídeo`, com o texto na tela e as imagens sobrepostas de cada cena, para ela ver o ritmo antes de editar e publicar. Só entra quando a pessoa pede a prévia e há gravação. Sem gravação, entregue o roteiro e diga o que falta gravar. A prévia não gera cena nova nem publica.
-
-Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o texto na tela e a altura dele, e cada imagem com posição, altura e rotação. O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
-O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
-
-Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas do Passo 3 a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso de zona e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
-
-### Passo 8
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
@@ -217,26 +182,12 @@ Se você escolher áudio viral ou meme fora do nicho, o vídeo atrai quem não �
 1. Use áudio licenciado e ligado ao tema.
 2. Sem licença, recrie com voz original ou trilha instrumental discreta.
 
-### Prévia montada à mão
-
-Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a prévia muda de um dia para o outro e os mesmos erros voltam.
-
-1. Escreva só a lista de cortes e rode o script.
-2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
-
-### Texto embaixo do Reel
-
-Se você puser a legenda ou uma figurinha na base ou na coluna da direita, os botões e a descrição do aplicativo cobrem o conteúdo.
-
-1. Deixe o texto com o centro dentro de `textCentre` e as imagens nas caixas de `imageBoxes`.
-2. Confira os quadros com as zonas sobrepostas. Texto longo que invade a imagem pede frase menor.
-
 ### Quebra de linha no meio da ideia
 
 Se você deixar o texto sem quebras e esperar que o programa as faça, ele corta uma pergunta, uma alternativa ou uma palavra com hífen ao meio.
 
 1. Escreva as quebras no roteiro, pelo sentido.
-2. Leia cada linha no quadro de conferência.
+2. Uma linha do roteiro é uma linha no quadro.
 
 ## Exemplos de entrada e saída
 
@@ -252,8 +203,7 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Casos-limite
 
-- A pessoa pede a prévia sem gravação: entregue o roteiro e diga o que gravar primeiro.
-- Sem `swiftc`, fora do macOS: tire o texto da lista de cortes, monte a prévia sem texto na tela e diga isso.
+- A pessoa pede a prévia ou a edição: siga `editar-video-curto`.
 - A referência usa pessoa famosa e a busca não acha história segura: pergunte quem usar.
 - A pessoa diz que não tem tempo ou equipamento: o roteiro já traz a versão possível com o que há.
 - O áudio da referência não está liberado: recrie com voz original.
@@ -264,8 +214,8 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 ## Pegadinhas
 
 - O texto entre colchetes parece parte da fala. Ele nunca é falado, exibido nem publicado.
-- A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O texto que cabe na largura parece pronto. A quebra pode ter separado duas metades de uma mesma ideia.
+- O slogan parece o fecho natural de todo vídeo da marca. Depois de humor e de uma imagem de impacto, ele muda o tom e não entra.
 - Um roteiro que viralizou parece pedir o mesmo tema. O que se reaproveita é a estrutura e os gatilhos.
 - Uma história plausível parece bastar. Sem fonte verificável, ela não entra.
 - Áudio em alta parece dar alcance. Fora do nicho, traz audiência sem fit.
@@ -273,6 +223,6 @@ O roteiro mantém a estrutura e os gatilhos que a análise apontou e troca o tem
 
 ## Scripts disponíveis
 
-- `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
+- Nenhum.
 
-1. No Passo 7, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.
+1. Não há script para executar.
