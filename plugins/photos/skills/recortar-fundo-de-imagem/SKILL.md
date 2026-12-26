@@ -4,7 +4,7 @@ description: Tira o fundo de uma imagem e grava um PNG transparente sem aura. Us
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - escolher-ferramentas-de-imagem
     - evoluir-habilidade
@@ -38,6 +38,8 @@ O script não serve para foto real de fundo irregular, como sobre um lençol, um
 ### Passo 2
 
 No script, é fundo o pixel claro, quase neutro e ligado à borda da imagem. O detalhe claro cercado pelo objeto fica. Comece pelos limites padrão, que tiram o branco e a sombra cinza clara, e grave a prévia sobre fundo escuro.
+
+O script alisa o contorno antes de aparar, o que tira os dentes do serrilhado. Parte mais fina que o raio, como um fio solto ou a ponta de uma alça, pode sumir: baixe o raio, e 0 desliga.
 
 Ele para quando menos de 75% da borda é fundo. Não baixe esse mínimo para forçar o recorte: leve a imagem à ferramenta.
 
@@ -94,4 +96,4 @@ Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG 
 - `cut_out_background.py`: grava o PNG transparente e a prévia sobre fundo escuro, e imprime `border_share` e `kept_share`. Compila `decode_image.swift`.
 
 1. `python3 -I scripts/cut_out_background.py "<imagem>" --out "<recorte.png>" --preview "<previa.png>"`.
-2. Limites, quando a revisão pedir: `--min-light`, `--max-spread`, `--shave` e `--min-border`.
+2. Limites, quando a revisão pedir: `--min-light`, `--max-spread`, `--shave`, `--smooth` (raio de 0 a 7, padrão 5) e `--min-border`.

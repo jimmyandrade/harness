@@ -98,6 +98,27 @@ class LimitsTest(unittest.TestCase):
         self.assertEqual(at(shaved, 11, 20)[3], 0)
 
 
+def teeth() -> bytes:
+    """A red square whose right edge has teeth 2 pixels deep and 2 pixels tall."""
+    return canvas((10, 10, 30, 30, RED), *((30, y, 32, y + 2, RED) for y in range(10, 30, 4)))
+
+
+class SmoothTest(unittest.TestCase):
+    def right_edge(self, rgba: bytes) -> set:
+        """Where the solid pixels end, on each row away from the corners."""
+        return {max(x for x in range(SIDE) if at(rgba, x, y)[3] >= 128) for y in range(16, 24)}
+
+    def test_a_jagged_edge_becomes_straight(self) -> None:
+        jagged, _ = cut_out(teeth(), SIDE, SIDE, smooth=0)
+        smooth, _ = cut_out(teeth(), SIDE, SIDE)
+        self.assertGreater(len(self.right_edge(jagged)), 1)
+        self.assertEqual(len(self.right_edge(smooth)), 1)
+
+    def test_a_filled_notch_never_shows_the_background_colour(self) -> None:
+        rgba, _ = cut_out(teeth(), SIDE, SIDE, shave=0)
+        self.assertEqual(visible_colours(rgba), {RED})
+
+
 class BackgroundTest(unittest.TestCase):
     def test_a_background_that_is_not_light_stops(self) -> None:
         with self.assertRaises(UnevenBackground):
@@ -127,6 +148,13 @@ class PngTest(unittest.TestCase):
 class CommandLineTest(unittest.TestCase):
     def run_script(self, *arguments: str) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, "-I", str(SCRIPT), *arguments], capture_output=True, text=True)
+
+    def test_the_smoothing_has_a_limit(self) -> None:
+        photo = Path(tempfile.mkdtemp()) / "piece.png"
+        photo.write_bytes(b"not read")
+        done = self.run_script(str(photo), "--out", str(photo.with_name("cut.png")), "--smooth", "8")
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--smooth", done.stderr)
 
     def test_it_never_writes_over_the_original(self) -> None:
         photo = Path(tempfile.mkdtemp()) / "piece.png"
