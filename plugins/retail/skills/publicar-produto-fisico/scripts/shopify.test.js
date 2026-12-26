@@ -158,6 +158,65 @@ describe("the shopify adapter", () => {
     });
   });
 
+  describe("stageUpload", () => {
+    it("returns where to send a local file and the address the store reads it from", async () => {
+      const { shopify, requests } = load(() => ({
+        data: {
+          stagedUploadsCreate: {
+            stagedTargets: [
+              {
+                url: "https://staged.example/",
+                resourceUrl: "https://staged.example/tmp/tabela.png",
+                parameters: [{ name: "key", value: "tmp/tabela.png" }],
+              },
+            ],
+            userErrors: [],
+          },
+        },
+      }));
+
+      const target = await shopify.stageUpload("tabela.png", "image/png");
+
+      assert.deepEqual(plain(target), {
+        url: "https://staged.example/",
+        resourceUrl: "https://staged.example/tmp/tabela.png",
+        fields: [["key", "tmp/tabela.png"]],
+      });
+      assert.deepEqual(plain(requests[0].variables.input), [
+        { resource: "IMAGE", filename: "tabela.png", mimeType: "image/png", httpMethod: "POST" },
+      ]);
+    });
+  });
+
+  describe("replacePicture", () => {
+    it("swaps the content of a file the product already shows, keeping its address", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { fileUpdate: { files: [{ id: "gid://shopify/MediaImage/5", fileStatus: "READY" }], userErrors: [] } },
+      }));
+
+      const file = await shopify.replacePicture("gid://shopify/MediaImage/5", "https://staged.example/tmp/tabela.png", "Tabela de medidas");
+
+      assert.deepEqual(plain(file), { id: "gid://shopify/MediaImage/5", fileStatus: "READY" });
+      assert.deepEqual(plain(requests[0].variables.files), [
+        { id: "gid://shopify/MediaImage/5", originalSource: "https://staged.example/tmp/tabela.png", alt: "Tabela de medidas" },
+      ]);
+    });
+  });
+
+  describe("attachPicture", () => {
+    it("adds a file of the store to the photos of a product, without copying it", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { fileUpdate: { files: [{ id: "gid://shopify/MediaImage/5", fileStatus: "READY" }], userErrors: [] } },
+      }));
+
+      await shopify.attachPicture("gid://shopify/MediaImage/5", "gid://shopify/Product/1");
+
+      assert.deepEqual(plain(requests[0].variables.files), [
+        { id: "gid://shopify/MediaImage/5", referencesToAdd: ["gid://shopify/Product/1"] },
+      ]);
+    });
+  });
+
   describe("changeHandle", () => {
     it("asks the store to redirect the old address to the new one", async () => {
       const { shopify, requests } = load(() => ({
