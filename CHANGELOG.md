@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.183.0](https://github.com/jimmyandrade/harness/compare/v1.182.0...v1.183.0) (2026-12-26)
+
+
+### Features
+
+* **recortar-fundo-de-imagem:** take the background out into a transparent PNG without a halo ([#2230](https://github.com/jimmyandrade/harness/issues/2230)) ([4fb9dd0](https://github.com/jimmyandrade/harness/commit/4fb9dd0a129a5f30c40bf3c49463c5309e54d103))
+
 ## [1.182.0](https://github.com/jimmyandrade/harness/compare/v1.181.0...v1.182.0) (2026-12-26)
 
 
