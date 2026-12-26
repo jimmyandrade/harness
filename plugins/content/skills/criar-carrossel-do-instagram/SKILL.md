@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
@@ -41,6 +41,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e anotada como inferida.
 "Arquétipos da marca": []
+# `Banco de arquétipos` é a lista de arquétipos do projeto, com a descrição e o peso de cada um na voz da marca. Preenchido, vale no lugar de `Arquétipos da marca`, sem cópia nas instruções.
+"Banco de arquétipos": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
 # `Autorias que viram collab` lista quem produz o material visual e entra como collab quando produziu sozinho todas as fotos e os vídeos do post.
@@ -147,7 +149,7 @@ Confira cada imagem pelas especificações do Passo 2:
 ### Passo 7
 
 Com `Habilidade de tom de voz` preenchida, os textos dos slides e a legenda seguem essa habilidade, com o perfil autor como contexto.
-Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue `Arquétipos da marca`, e diga quais usou.
+Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue os arquétipos da marca, e diga quais usou. Os arquétipos da marca são os de peso acima de zero no `Banco de arquétipos`; sem ele, os de `Arquétipos da marca`. Se o banco não estiver no workspace conectado, pare.
 Sem segurança, pergunte antes de escrever, com as opções numa escolha única.
 
 A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e as hashtags do formato do carrossel.

@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Diferencial da marca": ""
 # `Referências de arquétipo da marca` lista as páginas com os arquétipos da marca e o peso de cada um, que dão o jeito de contar uma história. Vazio: procure na base de conhecimento por arquétipo antes de perguntar.
 "Referências de arquétipo da marca": []
+# `Banco de arquétipos` é a lista de arquétipos do projeto, com a descrição e o peso de cada um na voz da marca. Preenchido, vale no lugar de `Referências de arquétipo da marca`, sem cópia nas instruções.
+"Banco de arquétipos": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -49,7 +51,7 @@ A legenda complementa o post. Conta o que o vídeo, a imagem ou os slides não c
 
 Escreva para quem ainda não conhece o perfil: sem "como vocês já sabem", jargão interno, piada interna nem referência a post anterior. Termo de ofício ou de negócio que o público talvez não conheça, como o nome de uma máquina, sai ou vem explicado em palavras comuns. Corte o que não acrescenta informação, desejo ou prova.
 
-Quando o material conta uma história, como uma cena, uma lembrança ou a origem de algo, a legenda é escrita como história, mesmo que um produto apareça, e não descreve o produto. O método é o de `extrair-historia`, com fatos e cena vindos da pessoa. O jeito de contar segue o arquétipo de maior peso em `Referências de arquétipo da marca`. O slogan da marca só entra quando a história pede.
+Quando o material conta uma história, como uma cena, uma lembrança ou a origem de algo, a legenda é escrita como história, mesmo que um produto apareça, e não descreve o produto. O método é o de `extrair-historia`, com fatos e cena vindos da pessoa. O jeito de contar segue o arquétipo de maior peso no `Banco de arquétipos` ou, sem ele, em `Referências de arquétipo da marca`. O slogan da marca só entra quando a história pede.
 
 Sem história, com `Diferencial da marca`, um post de produto, coleção, drop, bastidor ou campanha mostra esse diferencial. Texto que só descreve o produto ganha o contexto de criação, a intenção estética ou o significado antes de fechar.
 

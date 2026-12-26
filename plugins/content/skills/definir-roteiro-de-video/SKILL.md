@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   related:
     - escrever-legenda-do-post
     - editar-video-curto
@@ -24,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e sai marcada como inferida.
 "Arquétipos da marca": []
+# `Banco de arquétipos` é a lista de arquétipos do projeto, com a descrição e o peso de cada um na voz da marca. Preenchido, vale no lugar de `Arquétipos da marca`, sem cópia nas instruções.
+"Banco de arquétipos": ""
 # `Referências de roteiro de vídeo` lista as fontes de formato e de técnica da marca, como o banco de benchmarking, os exemplos de formato editorial e os recursos de aprendizado sobre roteiro. Vazio quer dizer que o formato vem do pedido.
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
@@ -137,7 +139,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] Todo fato tem fonte. Nada foi inventado.
 - [ ] O áudio é licenciado ou recriado, e está no nicho.
 - [ ] Cada empecilho tem saída.
-- [ ] A persona segue `Arquétipos da marca`, ou sai marcada como inferida.
+- [ ] A persona segue os arquétipos do `Banco de arquétipos` ou, sem ele, de `Arquétipos da marca`, ou sai marcada como inferida.
 
 ### Passo 7
 

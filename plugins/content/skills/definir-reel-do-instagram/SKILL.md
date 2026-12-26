@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   related:
     - criar-ideia-de-conteudo
     - definir-roteiro-de-video
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Arquétipos da marca` lista os arquétipos que a voz da marca assume. Vazio quer dizer que a persona é inferida do perfil autor e anotada como inferida.
 "Arquétipos da marca": []
+# `Banco de arquétipos` é a lista de arquétipos do projeto, com a descrição e o peso de cada um na voz da marca. Preenchido, vale no lugar de `Arquétipos da marca`, sem cópia nas instruções.
+"Banco de arquétipos": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
 # `Empresa do negócio` é o nome do registro do próprio negócio na lista de empresas. Os perfis padrão, um por canal, saem dos perfis sociais dessa empresa.
@@ -67,7 +69,9 @@ Tenha o tema, o objetivo e a data. O que não der para inferir com segurança da
 
 Antes de redigir ou alterar o roteiro, leia as instruções do projeto inteiras, não só os parâmetros. Elas trazem as orientações gerais de uso da IA e as definições padrão do negócio e da pessoa fundadora. Quando o pedido não diz o perfil autor, quem fala ou a persona, parta dessas definições e diga que partiu delas. O perfil autor padrão é o perfil do Instagram ligado à `Empresa do negócio`. Com `Perfis por praça` em `sim`, ache o perfil pela praça do Reel. Sem empresa, sem perfil do canal, sem praça no pedido ou sem a praça no mapeamento, pergunte.
 
-Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue `Arquétipos da marca`. Sem arquétipo, infira do perfil autor e anote como inferida. Quando a lista de personas de público está no mapeamento, escolha a persona de público pelo tema, pelo objetivo e pelo CTA. Sem confiança na escolha, pergunte com as opções. Quando quem fala não é o dono do perfil autor e a página não diz se fala por si ou pela marca, pergunte. A voz decide:
+Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue os arquétipos da marca. Os arquétipos da marca são os de peso acima de zero no `Banco de arquétipos`; sem ele, os de `Arquétipos da marca`. Se o banco não estiver no workspace conectado, pare. Sem arquétipo, infira do perfil autor e anote como inferida.
+
+Quando a lista de personas de público está no mapeamento, escolha a persona de público pelo tema, pelo objetivo e pelo CTA. Sem confiança na escolha, pergunte com as opções. Quando quem fala não é o dono do perfil autor e a página não diz se fala por si ou pela marca, pergunte. A voz decide:
 
 - A primeira pessoa: a fala é de quem fala, e a legenda é do perfil autor.
 - O vocabulário: a consulta leva quem fala e o perfil autor como contexto.
