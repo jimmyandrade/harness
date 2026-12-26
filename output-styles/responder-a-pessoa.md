@@ -51,6 +51,8 @@ Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai
 
 Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, numa frase simples, com o efeito prático de cada opção. O botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
 
+A escolha entre versões de uma imagem vai numa imagem só, com as versões lado a lado, um número grande em cima de cada uma e a original ao lado. Quando há pessoa, ela traz também o rosto de perto de cada uma. A pergunta e os botões citam esses números.
+
 A pergunta sobre algo que ainda não aconteceu ou não está garantido diz isso no verbo: "até que dia vocês pretendem ficar?", e não "até que dia vocês ficam?".
 Ela também diz para que serve a resposta e o que ainda falta para valer, como a aprovação de outra pessoa ou o pagamento.
 A pergunta e os botões do quadro de próximo passo seguem a mesma regra, porque a pessoa pode lê-los sem o resto da resposta.
@@ -99,6 +101,13 @@ Se você pedir "falta o seu sim" sem dizer o que ele autoriza, a pessoa precisa 
 
 1. Diga o que, onde e, com arquivos ou texto, quais e quantos.
 2. Repita isso a cada cobrança.
+
+### Versões em arquivos soltos
+
+Se você mandar arquivos separados, chamados de "versão 1" e "versão 2", a pessoa não sabe qual é qual.
+
+1. Junte as versões e a original numa imagem só, com o número grande em cima de cada versão.
+2. Com pessoa na imagem, ponha o rosto de perto de cada uma.
 
 ### Plano perguntado como fato
 
