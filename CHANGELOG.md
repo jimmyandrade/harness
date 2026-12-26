@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.181.0](https://github.com/jimmyandrade/harness/compare/v1.180.0...v1.181.0) (2026-12-26)
+
+
+### Features
+
+* **editar-video-curto:** move the video edit to its own skill and separate captions from lettering ([#2219](https://github.com/jimmyandrade/harness/issues/2219)) ([7a99ddf](https://github.com/jimmyandrade/harness/commit/7a99ddf0a813aa1ed0c3ccb92b854a20a98cdc99))
+* **escrever-legenda-do-post:** tell the story when the post material tells one ([#2225](https://github.com/jimmyandrade/harness/issues/2225)) ([fab8fa2](https://github.com/jimmyandrade/harness/commit/fab8fa22c02bf42e0ea26854d44de4777850b71a))
+* **responder-a-pessoa:** show versions to choose in one numbered image ([#2223](https://github.com/jimmyandrade/harness/issues/2223)) ([7b82b4f](https://github.com/jimmyandrade/harness/commit/7b82b4f7a0af81aaef224d88d7951c39003f6b3b))
+
 ## [1.180.0](https://github.com/jimmyandrade/harness/compare/v1.179.0...v1.180.0) (2026-12-26)
 
 
