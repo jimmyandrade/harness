@@ -3,7 +3,7 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
@@ -49,6 +49,8 @@ Guardar o link não muda quem abre o álbum. Quem tem o link de um álbum compar
 Quando o produto tem um álbum de fotos, seja o link no registro do produto ou um link que a pessoa passa, grave o link no campo do álbum do produto e confira o álbum contra as mídias brutas, sem esperar o material pedir.
 
 Liste as fotos do álbum e as mídias brutas já cadastradas do produto, e compare por nome de arquivo ou por conteúdo, sem baixar o que já existe. Só as mídias brutas ligadas ao produto contam.
+
+A mídia bruta menor que a foto do álbum é cópia reduzida e conta como falta. O original entra no lugar dela, no mesmo registro, e a resposta não oferece deixá-la como está.
 
 O caminho até as fotos depende do que a sessão alcança:
 
