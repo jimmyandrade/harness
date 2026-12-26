@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -115,6 +115,8 @@ Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as
 
 A versão final parte dos mesmos cortes, no editor de vídeo.
 
+O texto em PNG é só da prévia. No editor, o lettering e a legenda são elementos de texto dele, para a pessoa editar à mão. Sem o estilo no editor, como negrito ou contorno, use o mais próximo e diga o que faltou. Imagem, só para a marca, como o logotipo ou o isologo.
+
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
 - Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
@@ -139,6 +141,13 @@ Se você fixar uma altura para o vídeo inteiro, o texto cai no rosto em algum c
 
 1. Veja onde o rosto está em cada corte e informe a faixa em `face`.
 2. Suba ou desça o texto daquele corte, ou divida as frases em dois blocos.
+
+### Texto como imagem no editor
+
+Se você levar à versão final o texto em PNG da prévia, a pessoa não consegue corrigir uma palavra nem mover uma linha à mão.
+
+1. Recrie cada texto com o recurso de texto do editor.
+2. Deixe como imagem só a marca.
 
 ### Texto embaixo do Reel
 
@@ -168,14 +177,14 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
-- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular: negrito e contorno pedem o texto como PNG, desenhado pelo `draw_text.swift`.
+- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular, sem negrito nem contorno. O texto segue como elemento de texto do app, e não como PNG.
 - No app Edits, trocar uma mídia parece exigir remontar a linha do tempo. `replaceElementMedia` seguido de `slipClip` mantém a montagem.
 - O quadro que o FFmpeg extrai de um vídeo HLG sai lavado, e não é o que se vê. Confira com `AVAssetImageGenerator` e `dynamicRangePolicy = .forceSDR`.
 
 ## Scripts disponíveis
 
 - `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
-- `scripts/draw_text.swift` desenha o texto em PNG, chamado pelo script acima e usado sozinho quando o editor não tem o estilo.
+- `scripts/draw_text.swift` desenha o texto da prévia em PNG, chamado pelo script acima.
 - `avconvert -p Preset1920x1080 -s <original> -o <sdr>.mp4` converte o original HDR em SDR, no macOS.
 
 1. No Passo 2, converta o original em HDR. No Passo 4, grave a lista de cortes numa pasta temporária, fora do repositório, e rode o script. No Notion, sem o script, diga que a prévia precisa de uma sessão com o harness no computador.
