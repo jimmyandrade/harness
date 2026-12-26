@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.180.0](https://github.com/jimmyandrade/harness/compare/v1.179.0...v1.180.0) (2026-12-26)
+
+
+### Features
+
+* **definir-tecido:** keep fabric data in fields, audit changes and show only fabric on cover and icon ([#2220](https://github.com/jimmyandrade/harness/issues/2220)) ([8988f02](https://github.com/jimmyandrade/harness/commit/8988f02aa74e6d08a8acb5bf16f4bc45b3427ea8))
+
 ## [1.179.0](https://github.com/jimmyandrade/harness/compare/v1.178.0...v1.179.0) (2026-12-26)
 
 
