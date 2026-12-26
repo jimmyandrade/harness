@@ -37,6 +37,7 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
+    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -51,6 +52,7 @@ flowchart LR
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
+  criar_carrossel_do_instagram --> procurar_antes_de_perguntar
   criar_enquete --> criar_ideia_de_conteudo
   criar_enquete --> definir_campanha_de_conteudo
   criar_enquete --> definir_grafia
@@ -64,9 +66,11 @@ flowchart LR
   definir_reel_do_instagram --> definir_roteiro_de_video
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
+  definir_reel_do_instagram --> procurar_antes_de_perguntar
   definir_roteiro_de_video --> editar_video_curto
   definir_roteiro_de_video --> escrever_legenda_do_post
   definir_roteiro_de_video --> extrair_historia
+  definir_roteiro_de_video --> procurar_antes_de_perguntar
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
@@ -82,6 +86,7 @@ flowchart LR
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
   escrever_legenda_do_post --> extrair_historia
+  escrever_legenda_do_post --> procurar_antes_de_perguntar
   escrever_legenda_do_post --> redigir_com_tom_de_voz
   extrair_historia --> criar_carrossel_do_instagram
   extrair_historia --> definir_reel_do_instagram
