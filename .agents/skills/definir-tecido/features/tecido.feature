@@ -243,3 +243,18 @@ Funcionalidade: Tecido
     Dado que o banco de tramas tem um tipo de renda como subitem de renda
     Quando um tecido desse tipo é cadastrado
     Então a página liga só o subitem
+
+  Regra: o dado vai no campo e a mudança fica registrada
+
+    Exemplo: Ficha escrita no corpo da página
+      Dado que a página do tecido tem a ficha técnica no corpo
+      Quando a habilidade migra os dados
+      Então ela grava cada dado no seu campo
+      E copia o texto do corpo num comentário com a data e a fonte
+      E só depois apaga o corpo
+
+    Exemplo: Foto com a mão segurando o tecido
+      Dado que a única foto do tecido mostra uma mão
+      Quando a habilidade monta o ícone e a capa
+      Então os dois mostram só o tecido
+      E a foto original fica nas evidências
