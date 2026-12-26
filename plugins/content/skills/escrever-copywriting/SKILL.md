@@ -3,7 +3,7 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -66,7 +66,7 @@ Entregue 2 ou 3 ângulos diferentes, não a mesma frase com palavras trocadas. C
 
 Leia o modelo de saída `opcoes-de-copywriting` quando for gerar a saída.
 
-Termo de ofício que o público pode não conhecer vem explicado em palavras comuns na primeira vez, como “ribana, uma malha canelada e elástica”.
+Termo de ofício que o público pode não conhecer vem, na primeira vez, depois das palavras comuns, como “uma malha canelada e elástica, conhecida como ribana”.
 
 ### Passo 4
 

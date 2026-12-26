@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
@@ -92,7 +92,7 @@ Dúvida de cliente sobre conservar a peça, como lavagem, secadora, sol, calor, 
 
 O texto que a cliente lê é uma lista de itens curtos, um cuidado por item, com cada alerta, como evitar sol ou secadora, num item próprio. Só conservação e uso seguro: descrição, história, composição, preço e SEO ficam nos campos deles, e um campo de cuidado que os mistura é separado. Escreva no tom da marca, por `redigir-com-tom-de-voz`.
 
-Termo de ofício que a cliente pode não conhecer vem explicado no próprio item, como “não alvejar: não usar alvejante nem água sanitária”.
+Termo de ofício que a cliente pode não conhecer vem no próprio item depois das palavras comuns, como “não usar alvejante nem água sanitária (não alvejar)”.
 
 ### Passo 7
 
