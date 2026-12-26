@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -35,10 +35,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   frameColor: "#FFFFFF"
   frameWidth: 16
 # `Estilo da legenda de fala` é o visual do closed caption, o texto do que é dito. `box` é a cor da caixa translúcida atrás dele.
-# Fica diferente do `Estilo da prévia de vídeo`, que é o do lettering. Chave que o projeto não define fica com o valor abaixo.
+# Fica diferente do `Estilo da prévia de vídeo`, que é o do lettering. `size` é o menor ainda legível no celular, um piso de blogs de ferramentas, sem número oficial do Instagram. Chave que o projeto não define fica com o valor abaixo.
 "Estilo da legenda de fala":
   font: ""
-  size: 50
+  size: 48
   fill: "#FFFFFF"
   stroke: "#000000"
   strokeWidth: 0
@@ -90,7 +90,7 @@ O texto na tela não cobre o rosto: ele vai em cima ou embaixo, dentro da zona s
 
 Um texto com duas frases pode virar dois blocos, como um no alto e outro embaixo, para o rosto ficar livre entre eles.
 
-A legenda de fala e o lettering têm estilos diferentes e não se sobrepõem. Cada linha do roteiro é uma linha no quadro.
+A legenda de fala e o lettering não se sobrepõem nem têm a mesma cara. A legenda fica no menor tamanho ainda legível no celular. O lettering usa a mesma família, com mais peso, maior, sem a caixa preta e com sombra. Cada linha do roteiro é uma linha no quadro.
 
 A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo.
 
@@ -116,6 +116,8 @@ Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as
 A versão final parte dos mesmos cortes, no editor de vídeo.
 
 O texto em PNG é só da prévia. No editor, o lettering e a legenda são elementos de texto dele, para a pessoa editar à mão. Sem o estilo no editor, como negrito ou contorno, use o mais próximo e diga o que faltou. Imagem, só para a marca, como o logotipo ou o isologo.
+
+A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitura. Um preset de texto pode trazer animação e mudar o tamanho: confira os dois depois de aplicá-lo.
 
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
@@ -177,8 +179,9 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
-- No app Edits, o catálogo de fontes pode mostrar só a Instrument Sans Regular, em que o negrito não muda o desenho, e o texto não tem contorno próprio. O texto segue como elemento de texto do app, e não como PNG.
-- No app Edits, o texto sem contorno fica legível com `setEmphasis` no estilo `backgroundPill`, na cor `#00000099` nas falas e `#00000066` no lettering.
+- No app Edits, a lista de fontes pode parecer ter só a Instrument Sans Regular, e o negrito não muda o desenho. Os pesos `InstrumentSans-Regular_Medium` e `InstrumentSans-Regular_SemiBold` existem em `setTextFont`.
+- No app Edits, contorno e sombra saem de `setEmphasis`, com `outline` e `liftShadow`. A legenda fica legível com `backgroundPill` na cor `#00000099`; o lettering, sem caixa, com `liftShadow`.
+- No app Edits, a legenda no menor tamanho legível é o tamanho 16, perto de 48 px num quadro de 1080 × 1920.
 - Os presets de texto com caixa do app Edits parecem resolver a legibilidade. Eles trocam a fonte e animam o texto, e o `Typewriter Box` não completa uma frase curta.
 - No app Edits, trocar uma mídia parece exigir remontar a linha do tempo. `replaceElementMedia` seguido de `slipClip` mantém a montagem.
 - O quadro que o FFmpeg extrai de um vídeo HLG sai lavado, e não é o que se vê. Confira com `AVAssetImageGenerator` e `dynamicRangePolicy = .forceSDR`.

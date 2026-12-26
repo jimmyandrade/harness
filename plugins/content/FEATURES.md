@@ -118,6 +118,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Shrinks the font instead of wrapping a line, and draws one frame of each cut with the zones over it
   - Converts an HDR original to SDR with the Apple tone mapping before the preview, the edit and the export
   - Uses PNG text only in the preview, and the native text elements of the editor in the final version, keeping images for the brand mark
+  - Never animates the entrance of a spoken caption, keeps it at the smallest size still readable on a phone, and gives the lettering a heavier and larger look with a shadow and no box
   - Warms the present-day parts, leaves a part with a past-time effect as it is, and keeps a flash between scenes short
   - Proposes one track per part of the story from the royalty-free library of the editor, under the lines, and asks the person to listen before approving
 - **Test Criteria**:
