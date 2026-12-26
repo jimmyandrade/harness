@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.180.0](https://github.com/jimmyandrade/harness/compare/v1.179.0...v1.180.0) (2026-12-26)
+
+
+### Features
+
+* **definir-tecido:** keep fabric data in fields, audit changes and show only fabric on cover and icon ([#2220](https://github.com/jimmyandrade/harness/issues/2220)) ([8988f02](https://github.com/jimmyandrade/harness/commit/8988f02aa74e6d08a8acb5bf16f4bc45b3427ea8))
+
+## [1.179.0](https://github.com/jimmyandrade/harness/compare/v1.178.0...v1.179.0) (2026-12-26)
+
+
+### Features
+
+* **definir-tecido:** learn from reading and registering a real fabric album ([#2218](https://github.com/jimmyandrade/harness/issues/2218)) ([cf57bfb](https://github.com/jimmyandrade/harness/commit/cf57bfb4b5e4696132b6631cf67035184ccb9e9f))
+* **definir-tecido:** register researched fabrics and samples before purchase ([#2216](https://github.com/jimmyandrade/harness/issues/2216)) ([5c4ca36](https://github.com/jimmyandrade/harness/commit/5c4ca368c28586535892f44302226619dac9eaab))
+* **publicar-produto-fisico-na-shopify:** send the size chart file to the store without a browser ([#2215](https://github.com/jimmyandrade/harness/issues/2215)) ([5fe4bcf](https://github.com/jimmyandrade/harness/commit/5fe4bcf8ac36971419d606b6f84992d5d37edef8))
+
 ## [1.178.0](https://github.com/jimmyandrade/harness/compare/v1.177.0...v1.178.0) (2026-12-25)
 
 
