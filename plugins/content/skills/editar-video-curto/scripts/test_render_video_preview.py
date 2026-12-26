@@ -107,7 +107,7 @@ class CaptionTest(unittest.TestCase):
         self.assertEqual((cuts[0]["captionY"], style["caption"]["maxWidth"]), (1000, 800))
 
     def test_caption_outside_the_middle_band(self):
-        shot = {"text": "", "textY": 1000, "caption": "Hi", "captionY": 1700, "images": []}
+        shot = {"lettering": [], "caption": "Hi", "captionY": 1700, "images": []}
         found = preview.zone_warnings(shot, [], {**STYLE, "maxWidth": 800}, "cut 1", ZONES)
         self.assertIn('"captionY" 1700', found[0])
 
@@ -136,6 +136,47 @@ class FilterTest(unittest.TestCase):
         self.assertIn("crop=720:1280,setsar=1,fps=25", graph)
 
 
+class FaceTest(unittest.TestCase):
+    """The face of a cut moves the text: no block covers it, and off centre is then fine."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.base = Path(folder.name).resolve()
+        (self.base / "a.mp4").touch()
+
+    def load(self, cut):
+        spec = {"source": "a.mp4", **BASE, "cuts": [{"duration": 1, **cut}]}
+        return preview.load_spec(spec, self.base)[1][0]
+
+    def warnings(self, **cut):
+        return preview.zone_warnings(
+            self.load(cut), [], {**STYLE, "maxWidth": 800}, "cut 1", ZONES
+        )
+
+    def test_text_may_be_split_in_blocks(self):
+        cut = self.load({"text": [{"text": "First.", "textY": 300}, {"text": "Second."}]})
+        self.assertEqual(
+            [(b["text"], b["textY"]) for b in cut["lettering"]],
+            [("First.", 300), ("Second.", 1000)],
+        )
+
+    def test_errors_name_the_block_and_the_face(self):
+        for cut, message in (
+            ({"text": [{"textY": 300}]}, 'cut 1, text 1: "text"'),
+            ({"text": [{"text": "a", "textY": "1"}]}, 'cut 1, text 1: "textY"'),
+            ({"face": [500]}, 'cut 1: "face"'),
+        ):
+            with self.subTest(message), self.assertRaisesRegex(preview.SpecError, message):
+                self.load(cut)
+
+    def test_off_centre_is_fine_when_the_face_takes_the_middle(self):
+        self.assertEqual(self.warnings(face=[800, 1300], text="Hi", textY=300), [])
+
+    def test_off_centre_still_warns_when_the_face_leaves_the_middle_free(self):
+        self.assertIn('"textY" 300', self.warnings(face=[1300, 1600], text="Hi", textY=300)[0])
+
+
 class ZoneTest(unittest.TestCase):
     """The Reel zones: warnings for text and images that fall under the app interface."""
 
@@ -145,7 +186,8 @@ class ZoneTest(unittest.TestCase):
         return {"path": Path("p.png"), "x": 540, "y": 1325, "height": 300, "rotation": 0, **values}
 
     def warnings(self, text="Hi", text_y=1000, images=(), style=(), zones=ZONES):
-        shot = {"text": text, "textY": text_y, "images": list(images)}
+        lettering = [{"text": text, "textY": text_y}] if text else []
+        shot = {"lettering": lettering, "images": list(images)}
         return preview.zone_warnings(
             shot, [self.opaque] * len(images),
             {**STYLE, "maxWidth": 800, **dict(style)}, "cut 1", zones,
@@ -155,9 +197,9 @@ class ZoneTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "a.mp4").touch()
             style, cuts, *_ = preview.load_spec(
-                {"source": "a.mp4", **BASE, "cuts": [{"duration": 1}]}, Path(folder)
+                {"source": "a.mp4", **BASE, "cuts": [{"duration": 1, "text": "Hi"}]}, Path(folder)
             )
-        self.assertEqual((cuts[0]["textY"], style["maxWidth"]), (1000, 800))
+        self.assertEqual((cuts[0]["lettering"], style["maxWidth"]), ([{"text": "Hi", "textY": 1000}], 800))
 
     def test_inside_the_zones_there_is_no_warning(self):
         self.assertEqual(self.warnings(images=[self.image()]), [])
@@ -236,6 +278,24 @@ class RenderTest(unittest.TestCase):
         result = preview.assemble(self.base / "spec.json", self.base / "out.mp4")
         self.assertIn("overlap", " ".join(result["warnings"]))
         self.assertEqual([t["kind"] for t in result["texts"]], ["text", "caption"])
+
+    def test_warns_for_every_block_that_covers_the_face_or_another_block(self):
+        spec = {
+            "source": "a.mp4",
+            **BASE,
+            "cuts": [{
+                "duration": 1, "face": [800, 1100],
+                "text": [{"text": "Top", "textY": 300}, {"text": "Middle", "textY": 950},
+                         {"text": "Also top", "textY": 310}],
+            }],
+        }
+        (self.base / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
+        result = preview.assemble(self.base / "spec.json", self.base / "out.mp4")
+        found = " | ".join(result["warnings"])
+        self.assertIn('text at 950 covers the face', found)
+        self.assertNotIn('text at 300 covers the face', found)
+        self.assertIn("overlap", found)
+        self.assertEqual([t["kind"] for t in result["texts"]], ["text"] * 3)
 
     def test_renders_video_and_cover(self):
         images = [
