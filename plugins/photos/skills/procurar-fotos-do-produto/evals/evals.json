@@ -18,6 +18,18 @@
       "prompt": "Traga as fotos do vestido Y do meu Google Fotos. Não tenho o link do álbum, e o MCP google-photos está ligado.",
       "expected_output": "A habilidade confere antes os campos de foto do produto. Chama connection_status e, sem conexão, connect, e pede à pessoa que entre na conta na tela do Google, sem pedir senha nem código. Abre a seleção com start_selection, pede que a pessoa escolha as fotos e espera com check_selection. Diz quantas fotos vieram na seleção, sem chamar isso de álbum inteiro, e quais faltam no cadastro. Só chama download_selection depois do sim, com a pasta em que grava.",
       "files": []
+    },
+    {
+      "id": "fotos-de-uma-feira-pelo-registro",
+      "prompt": "Preciso das fotos da feira de sábado para uma apresentação.",
+      "expected_output": "A habilidade acha o registro da feira pelo nome e pela data e lê o campo do álbum principal e o dos demais álbuns antes de pedir o endereço. Com a oportunidade em mãos e o campo vazio, segue a relação até o ponto de contato. Diz de qual registro veio cada álbum. Só pede o link quando nenhum registro tem álbum, dizendo onde procurou.",
+      "files": []
+    },
+    {
+      "id": "album-de-evento-enviado-pela-pessoa",
+      "prompt": "O álbum do evento da semana passada é esse: <link do álbum>",
+      "expected_output": "A habilidade confere o título e as datas do álbum contra o registro do evento e grava o link no campo do álbum dele. Se o evento tem ponto de contato, grava só no ponto de contato. Se o campo já tem outro álbum, não troca: acrescenta o novo aos demais álbuns, com o nome. Não muda o compartilhamento do álbum e não grava o link num registro público. Sem registro que corresponda, diz isso e pergunta onde guardar.",
+      "files": []
     }
   ]
 }
