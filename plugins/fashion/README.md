@@ -94,12 +94,14 @@ flowchart LR
   definir_molde --> gerar_tabela_de_medidas
   definir_molde --> procurar_antes_de_perguntar
   gerar_foto_de_moda --> cadastrar_foto_de_moda
+  gerar_foto_de_moda --> cadastrar_midia_bruta
   gerar_foto_de_moda --> escolher_ferramentas_de_imagem
   gerar_foto_de_moda --> escrever_link
   gerar_foto_de_moda --> gerar_imagem_com_ia
   gerar_foto_de_moda --> procurar_fotos_do_produto
   gerar_foto_de_moda --> tratar_foto_de_moda
   tratar_foto_de_moda --> cadastrar_foto_de_moda
+  tratar_foto_de_moda --> cadastrar_midia_bruta
   tratar_foto_de_moda --> escrever_link
   tratar_foto_de_moda --> gerar_foto_de_moda
   tratar_foto_de_moda --> gerar_imagem_com_ia
