@@ -20,6 +20,7 @@ flowchart LR
     definir_aviamento["definir-aviamento"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
     definir_molde["definir-molde"]
+    gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph core["Core"]
@@ -42,6 +43,7 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
   end
   subgraph photos["photos"]
+    gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
@@ -56,6 +58,7 @@ flowchart LR
   cadastrar_croqui --> procurar_antes_de_perguntar
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
+  cadastrar_foto_de_moda --> gerar_foto_de_moda
   cadastrar_foto_de_moda --> procurar_fotos_do_produto
   cadastrar_foto_de_moda --> tratar_foto_de_moda
   cadastrar_look --> cadastrar_foto_de_moda
@@ -63,6 +66,7 @@ flowchart LR
   cadastrar_look --> procurar_antes_de_perguntar
   criar_croqui --> cadastrar_croqui
   criar_croqui --> definir_molde
+  criar_croqui --> gerar_imagem_com_ia
   criar_croqui --> procurar_antes_de_perguntar
   criar_croqui --> tratar_foto_de_moda
   criar_estampa --> definir_estampa
@@ -83,9 +87,16 @@ flowchart LR
   definir_molde --> definir_tecido
   definir_molde --> gerar_tabela_de_medidas
   definir_molde --> procurar_antes_de_perguntar
+  gerar_foto_de_moda --> cadastrar_foto_de_moda
+  gerar_foto_de_moda --> escolher_ferramentas_de_imagem
+  gerar_foto_de_moda --> escrever_link
+  gerar_foto_de_moda --> gerar_imagem_com_ia
+  gerar_foto_de_moda --> procurar_fotos_do_produto
+  gerar_foto_de_moda --> tratar_foto_de_moda
   tratar_foto_de_moda --> cadastrar_foto_de_moda
-  tratar_foto_de_moda --> escolher_ferramentas_de_imagem
   tratar_foto_de_moda --> escrever_link
+  tratar_foto_de_moda --> gerar_foto_de_moda
+  tratar_foto_de_moda --> gerar_imagem_com_ia
   tratar_foto_de_moda --> procurar_fotos_do_produto
   tratar_foto_de_moda --> recortar_fundo_de_imagem
 ```

@@ -3,10 +3,11 @@ name: procurar-fotos-do-produto
 description: Procura as fotos de um produto no cadastro e confere o álbum contra as mídias brutas, dizendo quantas fotos tem, quantas existem e quais faltam. Usada quando um trabalho precisa das fotos de um produto ou ele tem álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
+    - gerar-foto-de-moda
     - escrever-link
     - evoluir-habilidade
 ---

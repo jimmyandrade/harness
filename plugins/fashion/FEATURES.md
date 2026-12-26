@@ -158,14 +158,22 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### gerar-foto-de-moda
+- **Stability**: experimental
+- **Description**: Create a new image of a garment or look from real photos, keeping the product and the model
+- **Properties**:
+  - Lives at `plugins/fashion/skills/gerar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Generates through gerar-imagem-com-ia and reviews with the `revisao-de-foto-de-moda` template
+  - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### tratar-foto-de-moda
 - **Stability**: experimental
-- **Description**: Treat and recreate the photo of a garment or look from the photo sent, keeping the product, the model, and a professional presentation
+- **Description**: Improve a fashion photo that already exists, without creating another image
 - **Properties**:
-  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.15.0
-  - Uses the contact sheet, the local receiver, and the Google Flow scripts of the `core`
-  - Records the photo and its history through cadastrar-foto-de-moda
-  - Takes the background out of a finished image through recortar-fundo-de-imagem
-  - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
+  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.16.0
+  - Cuts the garment with its own script and takes the background out through recortar-fundo-de-imagem
+  - Sends a photo that does not exist yet to gerar-foto-de-moda
 - **Test Criteria**:
   - [x] The skill is present at that path
