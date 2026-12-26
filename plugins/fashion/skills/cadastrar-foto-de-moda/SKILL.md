@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.11.4"
   aliases:
     - definir-foto-de-moda
   related:
@@ -112,6 +112,8 @@ O rascunho local é ponto de partida: confira cada afirmação dele contra a ima
 Mostre cada texto alternativo inteiro no corpo da resposta, com o link do registro, antes de pedir o sim. Link, arquivo, resumo ou quadro não deixam a pessoa ler o que vai confirmar.
 
 Grave só o texto mostrado, depois do sim. Num lote de álbum, mostre todos na mesma resposta e peça um sim só.
+
+No texto alternativo, o termo de ofício vem depois das palavras comuns, como “a faixa da cintura (cós)”.
 
 ### Passo 8
 

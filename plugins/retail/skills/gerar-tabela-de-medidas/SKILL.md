@@ -3,7 +3,7 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.2"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -56,6 +56,8 @@ Com `Propriedade da medida arredondada` preenchida, leia dela o valor da tabela 
 Gere a imagem pela `Story da tabela de medidas`, com o fundo e a marca dos parâmetros e a legenda que diz se a medida é da peça pronta ou do corpo. Não desenhe a tabela à parte: o que a story não faz vira proposta de mudança nela.
 
 Com `Aviso da tabela de medidas` preenchido, o rodapé traz esse texto, palavra por palavra, em toda tabela. Não diga que o aviso cumpre uma lei ou uma norma sem a fonte conferida.
+
+O nome de medida que quem compra pode não conhecer, como “gancho” ou “cós”, vem depois das palavras comuns que dizem onde ela é tirada na peça, como “faixa da cintura (cós)”.
 
 ### Passo 4
 
