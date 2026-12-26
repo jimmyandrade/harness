@@ -19,6 +19,7 @@ Leia este material quando a geração ou a edição rodar no Google Flow com o N
 
 - Peça o fundo transparente no pedido, baixe como PNG e confira com `download` e `checkAlpha`, que diz se há pixel transparente.
 - Um quadriculado desenhado, um fundo branco ou um `.jpg` não são transparência.
+- O modelo decide o resultado. Com a mesma referência, o Nano Banana 2.1 devolveu fundo branco e um quadriculado desenhado, sem pixel transparente, e o Nano Banana 3 devolveu transparência real nas duas candidatas. Para produto isolado transparente, gere no Nano Banana 3.
 - Numa foto que já existe, o editor interativo extrai o objeto como PNG transparente, sem regerar a foto.
 - Veja o PNG sobre branco e sobre escuro antes de aprovar. Numa peça vazada a área vazada transparente se confunde com o recorte, e vale o Passo 6.
 
