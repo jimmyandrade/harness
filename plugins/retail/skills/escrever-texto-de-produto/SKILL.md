@@ -45,7 +45,9 @@ Leia o produto inteiro no registro antes de escrever: a página, as variantes, a
 
 Fato que o texto precisa e o registro não tem, como a composição do tecido, segue `procurar-antes-de-perguntar` e depois é perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
 
-Com `Nome comercial do material no texto público` em `não`, nenhum texto que o público lê diz o nome comercial do tecido ou do material, o código do artigo, a fabricante nem a fornecedora, porque o nome leva um concorrente até a fornecedora. Isso vale para o título, a descrição, a sugestão da IA, os campos de SEO, o texto alternativo e as etiquetas de busca. Procure esses nomes na ficha do material antes de escrever e troque cada um pela composição e pelo aspecto que a ficha ou a pessoa informa, como "malha verde texturizada". O nome genérico da fibra, da trama ou do tipo de tecido, como algodão, tule e renda, continua no texto. O nome comercial continua nas fichas internas.
+Com `Nome comercial do material no texto público` em `não`, nenhum texto que o público lê diz o nome comercial do tecido ou do material, o código do artigo, a fabricante nem a fornecedora, porque o nome leva um concorrente até a fornecedora. Vale para o título, a descrição, a sugestão da IA, os campos de SEO, o texto alternativo e as etiquetas de busca.
+
+Procure esses nomes na ficha do material antes de escrever e troque cada um pela composição e pelo aspecto que a ficha ou a pessoa informa, como "malha verde texturizada". O nome genérico da fibra, da trama ou do tipo de tecido, como algodão, tule e renda, continua no texto. O nome comercial continua nas fichas internas.
 
 A descrição sugerida pela IA no registro também é texto do produto. Sempre que o nome, o tipo, a coleção ou outro fato do produto muda, ou que você passa pelo produto e ela contradiz o registro, reescreva-a na mesma passada pelas regras desta habilidade e mostre o texto novo. Sugestão que diz outro nome, outro tipo ou outra coleção não fica gravada.
 

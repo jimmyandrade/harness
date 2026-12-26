@@ -62,9 +62,9 @@ Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome
 
 Peça de acervo, como a que ficou com alguém da equipe, também tem preço e é publicada em todos os canais, como qualquer produto do registro.
 
-Os canais seguem esta habilidade, cada um pelo adaptador dele. A Shopify tem também `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug e a prontidão para o post.
+O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
 
-O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. O nome comercial do material, o código do artigo, a fabricante e a fornecedora ficam no registro, como `escrever-texto-de-produto` manda: antes de enviar, procure cada um no título, na descrição, nos campos de SEO, no texto alternativo e nas etiquetas, e avise o que achar. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
+O nome comercial do material, o código do artigo, a fabricante e a fornecedora seguem `escrever-texto-de-produto`: antes de enviar, procure cada um em todo texto público e avise o que achar.
 
 Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
 
@@ -149,7 +149,7 @@ O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Merca
 - Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
 - O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
-A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela.
+A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug na Shopify.
 
 ### Passo 9
 
