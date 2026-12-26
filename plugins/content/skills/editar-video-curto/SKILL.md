@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -123,7 +123,8 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
 - Trilha: o Reel pronto tem uma. Avalie uma música por parte da história, como uma cômica na cena cômica e outra no desfecho, da biblioteca livre de royalties do editor, sem cobrir as falas.
 - Encerramento: com despedida ou marca no fim, a última frase fica sozinha até a tela escurecer, como num fade de 0,8 segundo. A despedida e o isologo entram juntos, só com a tela já preta, com a música seguindo e saindo em fade.
-- Capa: proponha o quadro, como um em que a pessoa olha para a câmera, e entregue a imagem do quadro escolhido.
+- Capa: proponha um quadro do vídeo, como um em que a pessoa olha para a câmera, ou uma foto própria da mesma ocasião, e entregue a imagem escolhida, sem a legenda de fala nem a frase do meio do vídeo.
+- Formato da capa: 9:16, com o rosto, o texto e a marca dentro do 3:4 central, que é o corte da grade do perfil, e o mesmo tratamento de cor do vídeo. Confira antes o feed da marca, para o tom combinar.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
 - Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
 
@@ -180,6 +181,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 ## Pegadinhas
 
 - A despedida junto da última frase parece economizar tempo. Ela disputa a atenção com a fala, e entra só depois da tela preta.
+- No app Edits, filtro e correção de cor não se aplicam a uma foto. Converta a foto num clipe curto em 1080 × 1920 e exporte um quadro.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
