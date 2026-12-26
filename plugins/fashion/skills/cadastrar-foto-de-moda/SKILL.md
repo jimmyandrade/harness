@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.12.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -232,7 +232,7 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 
 ## Scripts disponíveis
 
-- `read_photo.py` imprime em JSON a orientação e a data EXIF, o tamanho como a pessoa vê, os rótulos do Vision, as pessoas, o texto e a área de atenção de uma foto, e grava a miniatura na orientação certa. Só roda num macOS com `swiftc`.
+- `read_photo.py` imprime em JSON a orientação e a data EXIF, o tamanho como a pessoa vê, os rótulos do Vision, as pessoas, o texto e a área de atenção de uma foto, e grava a miniatura na orientação certa. Um pedido do Vision que falha, como a leitura de texto num original grande, sai em `failed`, e o resto da leitura vale. Só roda num macOS com `swiftc`.
 - `read_photo.swift` é compilado por `read_photo.py`. Não rode este arquivo direto.
 - `notion_upload.py` envia um arquivo ao Notion e cria uma página pela linha de comando `ntn`, com a entrada fechada. Não conhece lista nem propriedade: o corpo da página vem do mapeamento do projeto.
 - `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.

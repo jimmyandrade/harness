@@ -7,7 +7,8 @@ import Vision
 // Usage: read_photo <image> [<thumbnail output> <longest side>]
 // Prints JSON with the EXIF orientation and date, the displayed size (orientation applied), the Vision
 // classification, people, text and attention area. With the optional arguments, also writes a JPEG
-// thumbnail with the orientation applied. Exits 2 for an unreadable image.
+// thumbnail with the orientation applied. A Vision request that fails is listed in "failed". Exits 2 for
+// an unreadable image.
 @main
 struct Main {
     static func main() {
@@ -31,7 +32,15 @@ struct Main {
         // The image's own orientation tag, so every result is read upright.
         let handler = VNImageRequestHandler(
             url: url, orientation: CGImagePropertyOrientation(rawValue: UInt32(orientation)) ?? .up)
-        do { try handler.perform([classify, humans, text, attention]) } catch { exit(2) }
+        // One request at a time: a request that fails or times out, as text recognition does on some
+        // full-size photos, is named in "failed" and the others still answer.
+        var failed: [String] = []
+        let requests: [(String, VNRequest)] = [
+            ("labels", classify), ("people", humans), ("text", text), ("attention", attention),
+        ]
+        for (name, request) in requests {
+            do { try handler.perform([request]) } catch { failed.append(name) }
+        }
 
         var output: [String: Any] = [
             "orientation": orientation,
@@ -42,6 +51,7 @@ struct Main {
             },
             "people": humans.results?.count ?? 0,
             "text": (text.results ?? []).compactMap { $0.topCandidates(1).first?.string },
+            "failed": failed,
         ]
         if let box = attention.results?.first?.salientObjects?.first?.boundingBox {
             output["attention"] = ["x": box.minX, "y": box.minY, "width": box.width, "height": box.height]
