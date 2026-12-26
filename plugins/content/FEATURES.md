@@ -99,7 +99,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Links exactly one author profile, the one that publishes, and records a collab in the editorial notes instead
   - Keeps one page per Reel, links the format and the author profile as relations, keeps counts and checks out of the page body, lists a value without a mapped property at the end instead of writing it in the body, and reads the page again after writing
   - Reviews an existing Reel by reading the whole page first, shows the before, the after, and the gain for each changed item, treats body text without clear authorship as human, and replaces human text only with a yes for that passage
-  - Follows the archetypes in `Banco de arquétipos` or records the persona as inferred in the editorial notes, and does not invent the profile, the speaker, the date, or the format limits
+  - Follows `Arquétipos da marca` or records the persona as inferred in the editorial notes, and does not invent the profile, the speaker, the date, or the format limits
   - Reads the whole project instructions before writing, not only the parameters, and starts from the default definitions of the business and its founder when the request does not name the author profile, the speaker, or the persona
   - Takes the default author profile from the Instagram profile linked to `Empresa do negócio` in the list of companies, or, with `Perfis por praça` set to `sim`, from the list of social profiles by the place of the Reel, and asks when either is missing
   - Defines the voice before writing or changing the script: the speaker owns the lines, the author profile owns the caption, the delivery notes name the speaker, the call to action points to the author profile, and only the profiles the person named are tagged
@@ -136,7 +136,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Puts the recording part first and short, and keeps delivery notes, scene actions, and recording direction out of the lines, the on-screen text, and the caption
   - Adapts a reference script by keeping its structure and narrative triggers and changing the literal theme, with real and verifiable people and a source link for every fact
   - Gives a workable way around each likely obstacle to recording, such as unlicensed audio or someone who does not want to appear
-  - Ends with why the script will work, and follows the archetypes in `Banco de arquétipos` or marks the persona as inferred
+  - Ends with why the script will work, and follows `Arquétipos da marca` or marks the persona as inferred
   - Reads `Referências da estratégia de conteúdo`, and any reference the person gives, before writing, so the script serves the brand's content strategy
   - Sends the wording to `Habilidade de tom de voz`, and leaves the caption and the post to the skill that called it
   - Uses a video benchmark from `Referências de roteiro de vídeo`, when there is one, as the required structure, and shows which step of it each scene repeats

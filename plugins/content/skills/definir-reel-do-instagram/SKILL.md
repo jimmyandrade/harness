@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.19.1"
   related:
     - procurar-antes-de-perguntar
     - criar-ideia-de-conteudo
@@ -24,8 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Habilidade de tom de voz` vazia quer dizer que a legenda segue só esta habilidade.
 "Habilidade de tom de voz": ""
-# `Banco de arquétipos` é `Global`: um valor só, para todas as habilidades. É a lista de arquétipos da marca, com o nome, a descrição e o peso de cada um na voz. Vazio ou não encontrado: ache o banco com `procurar-antes-de-perguntar`.
-"Banco de arquétipos": ""
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+"Arquétipos da marca": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
 # `Empresa do negócio` é o nome do registro do próprio negócio na lista de empresas. Os perfis padrão, um por canal, saem dos perfis sociais dessa empresa.
@@ -68,7 +68,7 @@ Tenha o tema, o objetivo e a data. O que não der para inferir com segurança da
 
 Antes de redigir ou alterar o roteiro, leia as instruções do projeto inteiras, não só os parâmetros. Elas trazem as orientações gerais de uso da IA e as definições padrão do negócio e da pessoa fundadora. Quando o pedido não diz o perfil autor, quem fala ou a persona, parta dessas definições e diga que partiu delas. O perfil autor padrão é o perfil do Instagram ligado à `Empresa do negócio`. Com `Perfis por praça` em `sim`, ache o perfil pela praça do Reel. Sem empresa, sem perfil do canal, sem praça no pedido ou sem a praça no mapeamento, pergunte.
 
-Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue os arquétipos da marca. Os arquétipos da marca são os de peso acima de zero no `Banco de arquétipos`. Vazio ou fora do workspace conectado, siga `procurar-antes-de-perguntar` para achar o banco. Sem arquétipo, infira do perfil autor e anote como inferida.
+Defina a voz: a persona, o perfil social autor e quem fala. Leia o perfil autor. A persona segue os arquétipos da marca. Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-antes-de-perguntar` para achar o banco. Sem arquétipo, infira do perfil autor e anote como inferida.
 
 Quando a lista de personas de público está no mapeamento, escolha a persona de público pelo tema, pelo objetivo e pelo CTA. Sem confiança na escolha, pergunte com as opções. Quando quem fala não é o dono do perfil autor e a página não diz se fala por si ou pela marca, pergunte. A voz decide:
 
