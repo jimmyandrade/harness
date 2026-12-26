@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.184.0](https://github.com/jimmyandrade/harness/compare/v1.183.0...v1.184.0) (2026-12-26)
+
+
+### Features
+
+* read the brand archetypes from the project's list ([#2232](https://github.com/jimmyandrade/harness/issues/2232)) ([b800cd4](https://github.com/jimmyandrade/harness/commit/b800cd4c1401727785c67074792049afe00a9873))
+
 ## [1.183.0](https://github.com/jimmyandrade/harness/compare/v1.182.0...v1.183.0) (2026-12-26)
 
 
