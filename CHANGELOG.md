@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.184.1](https://github.com/jimmyandrade/harness/compare/v1.184.0...v1.184.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **editar-video-curto:** keep text inside the 4:5 centre that other feeds show ([#2235](https://github.com/jimmyandrade/harness/issues/2235)) ([91d5b70](https://github.com/jimmyandrade/harness/commit/91d5b7059eaec50971a898dc817e168e62e660a9))
+
 ## [1.184.0](https://github.com/jimmyandrade/harness/compare/v1.183.0...v1.184.0) (2026-12-26)
 
 
