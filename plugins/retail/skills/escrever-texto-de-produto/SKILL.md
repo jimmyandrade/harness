@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
@@ -64,6 +64,8 @@ A descrição abre pelo produto vendido, com o nome dele. Quando o produto vem c
 A funcionalidade fica evidente: a poesia acompanha e não substitui. A ideia central, como a de chamar atenção, aparece uma vez. Repetida em outras imagens ao longo do texto, ela soa forçada.
 
 O texto não marca o gênero de quem lê, nem por adjetivo nem por objeto que só um gênero costuma usar. A descrição nunca diz os tamanhos à venda nem se um tamanho acabou.
+
+Termo de ofício que quem compra pode não conhecer, como o nome de uma parte, de um acabamento, de um tecido ou de uma técnica, fica no texto e vem explicado em palavras comuns na primeira vez, como “cós, a faixa na cintura que segura a peça, em ribana, uma malha canelada e elástica”. O termo serve a quem busca por ele, e a explicação, a quem não o conhece e à busca e à resposta de IA que usam palavras comuns. Explique só o que o termo quer dizer, sem atribuir à peça qualidade que o registro não traz.
 
 ### Passo 4
 

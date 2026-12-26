@@ -113,6 +113,8 @@ Mostre cada texto alternativo inteiro no corpo da resposta, com o link do regist
 
 Grave só o texto mostrado, depois do sim. Num lote de álbum, mostre todos na mesma resposta e peça um sim só.
 
+No texto alternativo, o termo de ofício vem explicado em palavras comuns, como “cós, a faixa da cintura”.
+
 ### Passo 8
 
 Foto original não vai para o campo da foto tratada só para preenchê-lo. Sem imagem final diferente das originais, a tratada fica vazia e o status é `Precisa gerar` ou `Precisa revisar`. Original e tratada com os mesmos arquivos é inconsistência: limpe a tratada e registre que falta a imagem final.

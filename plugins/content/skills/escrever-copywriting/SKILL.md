@@ -3,7 +3,7 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -65,6 +65,8 @@ Quando o gancho é a história de uma pessoa, como a de quem criou a marca ou a 
 Entregue 2 ou 3 ângulos diferentes, não a mesma frase com palavras trocadas. Cada ângulo traz o gancho, a fonte, o texto proposto e uma frase que diz por que atrai quem não conhece a marca. A pessoa escolhe. Num texto curto, como um comentário, cada opção é uma frase ou duas.
 
 Leia o modelo de saída `opcoes-de-copywriting` quando for gerar a saída.
+
+Termo de ofício que o público pode não conhecer vem explicado em palavras comuns na primeira vez, como “ribana, uma malha canelada e elástica”.
 
 ### Passo 4
 
