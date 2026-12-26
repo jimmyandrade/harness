@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.11.5"
   aliases:
     - definir-foto-de-moda
   related:
@@ -42,6 +42,8 @@ Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual pe�
 Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`, que procura no cadastro, confere o álbum contra as mídias brutas e pede o sim antes de baixar. O download e o cadastro de cada mídia bruta seguem esta habilidade.
 
 Esse sim autoriza o lote inteiro. Nesta mesma execução, preencha de cada mídia o tipo e o ângulo, a partir da leitura visual do arquivo, e grave os dois com o cadastro. Escreva também o texto alternativo de cada uma, com o material e a pessoa do registro, e mostre-o como o Passo 7 manda. Só o que não tem fonte, como uma peça sem registro, volta como pergunta. Sem MCP conectado nem navegador para o álbum na sessão, peça o link ou os arquivos, em vez de tentar acessar o serviço.
+
+O título da mídia bruta e o arquivo enviado levam o nome original, como veio da câmera ou do álbum. O nome amigável do Passo 7 é do registro da foto de moda. Arquivo que chega sem o nome original: leia-o na origem, como o álbum, antes de gravar.
 
 Quando a fonte de dados é o Notion, envie o arquivo e crie a página da mídia pelo envio por script, com o corpo da página montado com os nomes do mapeamento de dados do projeto. Foto bruta nunca vai para o campo da foto tratada.
 

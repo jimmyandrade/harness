@@ -16,3 +16,15 @@ Funcionalidade: Preencher a mídia bruta do álbum
     Dado que a foto mostra a peça aberta sobre uma superfície, com pés ou pernas na borda do quadro
     Quando a habilidade classifica a imagem
     Então o tipo é produto isolado, nunca pessoa usando
+
+  Exemplo: Mídia bruta com o nome original do arquivo
+    Dado que a foto do álbum tem o nome que a câmera gravou
+    Quando a habilidade cadastra a mídia bruta
+    Então o título do registro e o arquivo enviado levam esse nome original
+    Mas não recebem um nome amigável, que é do registro da foto de moda
+
+  Exemplo: Arquivo que chegou sem o nome original
+    Dado que o arquivo chegou pela conversa, sem o nome que a câmera gravou
+    E a origem dele, como o álbum, mostra esse nome
+    Quando a habilidade cadastra a mídia bruta
+    Então lê o nome original na origem antes de gravar o título
