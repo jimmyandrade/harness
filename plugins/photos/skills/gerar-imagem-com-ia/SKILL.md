@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -119,6 +119,10 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - Download validado num projeto de teste: `1K Tamanho original (1K)` salvou um PNG RGBA de 864 × 1152 (proporção 3:4), e `2K Aprimorada`, depois de um aviso "Aumentando a resolução da imagem" de cerca de 20 s, um PNG RGBA de 1728 × 2304 (o lado maior passa de 2000, a largura não). Em ambos cerca de 53% dos pixels são transparentes, então a transparência sobrevive à edição e à ampliação. O arquivo vai para a pasta de downloads do navegador como `<título>_<id>.png` e `<título>_<id>_2K.png`.
 - Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
 - O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
+- O limite de uso é por modelo e a tela não mostra quanto falta. No Nano Banana 3, a geração seguinte a uma que deu certo falhou com "Você atingiu o limite de uso" e "Não houve cobrança por esta geração", e `Tentar de novo` falhou igual minutos depois. O Nano Banana 2.1 gerou em seguida. Diga à pessoa que o modelo barrou e pergunte se ela espera ou troca de modelo, com o que muda no fundo.
+- `Reutilizar comando`, no lote que falhou, devolve o pedido e as referências à caixa: troque o modelo no chip de configurações e envie, sem redigitar.
+- `Baixar lote` salva as candidatas num `download.zip`, que escreve por cima do `download.zip` do lote anterior: extraia cada lote antes de baixar o seguinte. O nome de arquivo dentro dele pode ter um caractere que o `unzip` recusa ("Illegal byte sequence"): extraia com o `zipfile` do Python e dê um nome novo.
+- O Nano Banana 2.1 entregou JPEG de 896 × 1200, sem canal alfa.
 
 #### Não confirmado na documentação nem na tela
 
