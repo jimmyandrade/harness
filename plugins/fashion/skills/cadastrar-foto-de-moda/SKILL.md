@@ -4,11 +4,12 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.11.3"
   aliases:
     - definir-foto-de-moda
   related:
     - tratar-foto-de-moda
+    - gerar-foto-de-moda
     - procurar-fotos-do-produto
     - definir-pessoa
     - escrever-link
@@ -144,7 +145,7 @@ Valide antes de responder. Corrija e repita até passar.
 
 ### Passo 11
 
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`. O tratamento e a recriação da imagem seguem `tratar-foto-de-moda`.
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`. O tratamento da imagem segue `tratar-foto-de-moda`, e a imagem nova, `gerar-foto-de-moda`.
 
 ## Problemas comuns
 

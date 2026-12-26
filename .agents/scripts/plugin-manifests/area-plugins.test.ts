@@ -10,7 +10,7 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 const AREAS = ["finance", "retail", "travel", "content", "opportunities", "photos"]
 
 /** The fashion skills that used to live in the core. It loads only these until 2.0, by their own folder, and no other skill of fashion. */
-const FROM_FASHION = ["cadastrar-foto-de-moda", "tratar-foto-de-moda"]
+const FROM_FASHION = ["cadastrar-foto-de-moda", "tratar-foto-de-moda", "gerar-foto-de-moda"]
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
 type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }

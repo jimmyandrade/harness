@@ -4,12 +4,13 @@ description: Desenha o croqui-base, o croqui de uma peça e o editorial de um lo
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   aliases:
     - croqui
   related:
     - cadastrar-croqui
     - tratar-foto-de-moda
+    - gerar-imagem-com-ia
     - definir-molde
     - procurar-antes-de-perguntar
     - evoluir-habilidade
