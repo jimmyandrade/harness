@@ -3,9 +3,9 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
-    - cadastrar-foto-de-moda
+    - cadastrar-midia-bruta
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - escrever-link
@@ -70,7 +70,7 @@ Sem o script e sem o MCP, peça a contagem à pessoa e diga que ela pode estar i
 
 Diga à pessoa quantas fotos o álbum tem, quantas já têm equivalente nas mídias brutas e quais faltam, pelo nome do arquivo.
 
-Cadastre a que falta como mídia bruta, ligada ao produto, só depois do sim da pessoa para baixar os arquivos, que diz o nome, a origem e o tamanho de cada um. Pelo MCP `google-photos`, que não informa o tamanho do arquivo antes de baixar, diga a largura e a altura e a pasta em que ele grava. O download segue `Scripts disponíveis`, e o cadastro, `cadastrar-foto-de-moda`, que preenche tipo, ângulo e texto alternativo de cada mídia. Foto bruta nunca vai para o campo da foto tratada.
+Cadastre a que falta como mídia bruta, ligada ao produto, só depois do sim da pessoa para baixar os arquivos, que diz o nome, a origem e o tamanho de cada um. Pelo MCP `google-photos`, que não informa o tamanho do arquivo antes de baixar, diga a largura e a altura e a pasta em que ele grava. O download segue `Scripts disponíveis`, e o cadastro, `cadastrar-midia-bruta`, que grava o arquivo original e preenche tipo, ângulo e texto alternativo de cada mídia. Foto bruta nunca vai para o campo da foto tratada.
 
 ### Passo 5
 
