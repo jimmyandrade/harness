@@ -3,10 +3,11 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
+    - recortar-fundo-de-imagem
     - escolher-ferramentas-de-imagem
     - escrever-link
     - evoluir-habilidade
@@ -76,6 +77,8 @@ Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e
 Nenhum nível passa sem a revisão do Passo 9. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam à geração. Com `não`, toda foto vai à geração.
 
 Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o menos visíveis possível sem confundi-los com a transparência real da peça: a trama, os vazados e a profundidade continuam legíveis, e a área vazada não vira preto sólido.
+
+Para tirar o fundo de uma imagem pronta, siga `recortar-fundo-de-imagem`.
 
 ### Passo 5
 
@@ -202,12 +205,6 @@ Se você esconder uma falha de geração com um acabamento, um bolso ou um botã
 
 1. Trate como falha de fidelidade.
 2. Peça referência ou confirmação.
-
-### Ferramenta de estúdio de imagem e vídeo
-
-Se você supor o comportamento da ferramenta, perde créditos e arquivos.
-
-1. Siga `references/geracao-com-ferramenta-de-imagem.md`.
 
 ## Exemplos de entrada e saída
 

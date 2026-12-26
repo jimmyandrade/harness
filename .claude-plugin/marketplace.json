@@ -82,7 +82,7 @@
     {
       "name": "photos",
       "source": "./plugins/photos",
-      "description": "Skills to find and bring photos, with a Google Photos MCP server that reads only the photos the person picks. The server comes only with this plugin and needs a Google credential of your own. Until 2.0 the core also loads the skills, so with both on each skill shows twice.",
+      "description": "Skills to find, bring, and prepare photos and images, with a Google Photos MCP server that reads only the photos the person picks. The server comes only with this plugin and needs a Google credential of your own. Until 2.0 the core also loads the skills, so with both on each skill shows twice.",
       "strict": false,
       "skills": [
         "./skills/"

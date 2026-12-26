@@ -1,0 +1,97 @@
+---
+name: recortar-fundo-de-imagem
+description: Tira o fundo de uma imagem e grava um PNG transparente sem aura. Usada quando a pessoa ou outra skill precisa do fundo transparente, mesmo sem dizer recortar. NÃO serve para gerar, tratar nem cadastrar a foto.
+compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - escolher-ferramentas-de-imagem
+    - evoluir-habilidade
+---
+
+# Recortar fundo de imagem
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Veja a imagem e escolha o caminho.
+
+```mermaid
+flowchart LR
+  A{Já tem pixel transparente e a borda está limpa?} -->|sim| B[Use como está]
+  A -->|não| C{Fundo branco ou quase branco e uniforme, sem vão preso dentro do objeto?}
+  C -->|sim| D[Recorte pelo script, no computador]
+  C -->|não| E[Extraia numa ferramenta de imagem, por escolher-ferramentas-de-imagem]
+```
+
+O script não serve para foto real de fundo irregular, como sobre um lençol, um piso ou uma parede marcada, nem para peça vazada ou com um vão cercado por ela, como o de uma alça: o fundo preso dentro do contorno continua opaco. Numa foto com pessoa ou manequim, ele tira só o fundo claro.
+
+### Passo 2
+
+No script, é fundo o pixel claro, quase neutro e ligado à borda da imagem. O detalhe claro cercado pelo objeto fica. Comece pelos limites padrão, que tiram o branco e a sombra cinza clara, e grave a prévia sobre fundo escuro.
+
+Ele para quando menos de 75% da borda é fundo. Não baixe esse mínimo para forçar o recorte: leve a imagem à ferramenta.
+
+### Passo 3
+
+Veja a borda em 100% sobre fundo escuro, na prévia: a aura clara não aparece sobre branco. Compare o contorno e a fração mantida com o original, para achar pedaço que faltou. Objeto branco, cinza, bege, pastel ou prateado que encosta no fundo pode ser comido: aceite menos fundo, com o mínimo de claridade mais alto ou a diferença entre canais mais baixa, ou leve à ferramenta.
+
+Aura que sobra em objeto de cor saturada, como vermelho, laranja ou amarelo, sai com o mínimo de claridade em 88 e a diferença entre canais em 105. Nunca use esses valores em objeto claro.
+
+### Passo 4
+
+Entregue o PNG num arquivo novo, sem escrever por cima do original, e diga qual caminho usou e o que não saiu.
+
+### Passo 5
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Aura que o branco esconde
+
+Se você revisar o PNG sobre branco, a borda clara passa e aparece só na página escura.
+
+1. Abra a prévia sobre fundo escuro em 100%.
+2. Refaça o recorte antes de entregar.
+
+### Objeto claro comido
+
+Se você usar os limites de um objeto colorido num objeto claro, parte dele vira fundo.
+
+1. Volte aos limites padrão e compare com o original.
+2. Se ainda faltar pedaço, leve à ferramenta.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### tira o fundo branco dessa imagem da saia vermelha
+
+Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG num arquivo novo.
+
+## Casos-limite
+
+- Sem macOS ou sem `swiftc`: diga que o script não roda aqui e leve à ferramenta.
+- A foto é sobre um lençol: leve à ferramenta.
+
+## Pegadinhas
+
+- Um quadriculado desenhado, um fundo branco ou um `.jpg` parecem transparência. Só o canal alfa é.
+- O branco em volta parece o único fundo. O vão fechado pelo objeto não encosta na borda e continua opaco.
+
+## Scripts disponíveis
+
+- `cut_out_background.py`: grava o PNG transparente e a prévia sobre fundo escuro, e imprime `border_share` e `kept_share`. Compila `decode_image.swift`.
+
+1. `python3 -I scripts/cut_out_background.py "<imagem>" --out "<recorte.png>" --preview "<previa.png>"`.
+2. Limites, quando a revisão pedir: `--min-light`, `--max-spread`, `--shave` e `--min-border`.

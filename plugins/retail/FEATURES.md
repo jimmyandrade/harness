@@ -260,6 +260,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Reads the active campaign code from the sales channel page and turns a product of a past campaign back on with `activate`, never `create`
   - Asks for the offer price when the registry has none
   - Turns the offer off in the configured campaign only, one `deactivate` per campaign
+  - Offers recortar-fundo-de-imagem when the product has only a photo with a background
 - **Test Criteria**:
   - [x] The skill is present at that path
 

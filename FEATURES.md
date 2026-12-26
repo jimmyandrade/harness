@@ -52,7 +52,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### photos
 - **Stability**: experimental
-- **Description**: Area plugin that finds and brings photos, with a Google Photos MCP server
+- **Description**: Area plugin that finds, brings, and prepares photos and images, with a Google Photos MCP server
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/photos`, `strict: false`, skills from `./skills/`, the `google-photos` server, and the core as dependency. It has no agents
   - The server comes only with this plugin, as ADR 0037 decides. Its setup is in `plugins/photos/mcp/google-photos/README.md`

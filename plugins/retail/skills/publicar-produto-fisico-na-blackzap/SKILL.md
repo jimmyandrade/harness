@@ -4,11 +4,12 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
+    - recortar-fundo-de-imagem
     - registrar-preco-de-produto-fisico
     - procurar-antes-de-perguntar
     - evoluir-habilidade
@@ -87,7 +88,7 @@ Se você copiar o token da sessão do portal, expõe uma credencial que a pessoa
 Se você enviar a foto principal do registro, ela aparece na loja como um retângulo de fundo diferente do da página.
 
 1. Use o PNG transparente de produto isolado.
-2. Sem ele, não envie outra: diga que falta e peça o tratamento.
+2. Sem ele, não envie outra: diga que falta, siga `recortar-fundo-de-imagem` e, se o recorte não passar, peça o tratamento.
 
 ### Foto deixada para a pessoa subir
 
@@ -117,7 +118,7 @@ Li o código da campanha na página do canal e procurei o produto no portal: ele
 - A campanha ativa não está registrada no canal: pergunte uma vez e recomende o campo, sem criar a propriedade.
 - A subcategoria muda numa atualização: mostre a troca e espere o sim.
 - O produto está em várias campanhas: um `deactivate` por campanha.
-- O produto tem só foto com fundo: não envie; diga que falta o PNG transparente.
+- O produto tem só foto com fundo: não a envie; diga que falta o PNG transparente e ofereça o recorte.
 
 ## Pegadinhas
 
