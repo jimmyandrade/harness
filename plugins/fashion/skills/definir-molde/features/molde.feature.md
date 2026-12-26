@@ -108,3 +108,13 @@ O molde sai do método de modelagem do projeto, aplicado à peça que a pessoa p
 - Dado que a pessoa confirma que a mistura de famílias é intencional
 - Quando a habilidade orienta o molde
 - Então ela explica as diferenças de estrutura a resolver antes de adaptar
+
+## Regra: o registro guarda a medida exata
+
+### Exemplo: Medida com casa decimal
+
+- Dado que a medida da peça pronta é 82,5
+- E a tabela da loja mostra 82
+- Quando a habilidade registra a medida
+- Então ela grava 82,5 no banco de medidas
+- Mas não grava 82 por cima

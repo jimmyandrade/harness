@@ -5,11 +5,12 @@ allowed-tools: notion:notion-search notion:notion-fetch notion:notion-query-data
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - molde
   related:
     - definir-tecido
+    - gerar-tabela-de-medidas
     - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
@@ -93,6 +94,8 @@ Ao citar uma norma de medida ou de tamanho, leia no `Banco de normas técnicas` 
 
 Ao registrar, grave o molde e as medidas nos bancos, com o tipo de cada medida, e dê o link de cada página. Uma versão nova do molde é um registro novo, ligado ao anterior: não sobrescreva o molde que já cortou peças.
 
+Grave a medida exata, com a casa decimal. O arredondamento da tabela de medidas da loja acontece só ao gerar a tabela, como `gerar-tabela-de-medidas` manda, e nunca volta para o `Banco de medidas`. Uma propriedade com o valor da tabela é uma fórmula sobre a medida exata, criada só com o sim da pessoa.
+
 Quando a pessoa traz uma gravação ou uma aula, proponha o princípio reutilizável, com a decisão, a pergunta, o critério, a relação entre medidas e a justificativa, para a página do `Método de modelagem`, e grave só depois do sim. O método não entra nesta habilidade.
 
 ### Passo 8
@@ -144,7 +147,7 @@ Confirmei se as costas ficam abertas e o grau e a posição do decote, listei co
 ## Casos-limite
 
 - A pessoa trabalha com a peça inteira ou com metade do molde: siga a fração dela e diga isso na resposta.
-- A pessoa pede a medida da tabela de medidas da loja: diga se cada medida é do corpo ou da peça pronta, porque a tabela mistura as duas.
+- A pessoa pede a medida da tabela de medidas da loja: diga se cada medida é do corpo ou da peça pronta, porque a tabela mistura as duas, e que o valor dela pode estar arredondado.
 - A peça é ampla, sem pence: a pence fica de fora mesmo num corpo com seio.
 - O molde já cortou peças e a pessoa pede mudança: registre uma versão nova.
 

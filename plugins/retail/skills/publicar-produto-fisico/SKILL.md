@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.23.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -14,7 +14,7 @@ metadata:
     - publicar-produto-fisico-na-blackzap
     - sincronizar-estoque-dos-canais
     - auditar-publicacao-do-produto
-    - definir-molde
+    - gerar-tabela-de-medidas
     - lancar-venda
     - identificar-duplicata
     - procurar-antes-de-perguntar
@@ -39,14 +39,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
-# Sem story, pergunte; não monte à mão. Sem fundo, a cor do canal. Sem marca, a do projeto. Tabela nativa: `só a pedido` ou `não`.
-"Story da tabela de medidas": ""
-"Repositório da story da tabela de medidas": ""
-"Caminho da story da tabela de medidas": ""
-"Endereço da story da tabela de medidas": ""
-"Fundo da tabela de medidas": ""
-"Marca da tabela de medidas": ""
-"Tabela de medidas nativa do canal": "só a pedido"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -70,11 +62,7 @@ Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e 
 
 Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso e as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 
-A tabela de medidas que um canal pede é o guia de tamanhos do projeto, em imagem, feita pela story com as medidas do registro, como as do `definir-molde`, nunca de memória nem de outra peça. A imagem leva marca e fundo dos parâmetros; a legenda diz se a medida é da peça pronta ou do corpo.
-
-Entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. A tabela que o próprio canal monta a partir de campos, como a nativa do TikTok Shop, segue `Tabela de medidas nativa do canal`, porque fica genérica e sem a marca.
-
-Anote num comentário datado na página do produto as medidas usadas e o arquivo da imagem, para a próxima publicação, em qualquer canal, usar a mesma tabela.
+A tabela de medidas que um canal pede é a imagem feita por `gerar-tabela-de-medidas`, que também diz quando a tabela nativa do canal pode entrar.
 
 ### Passo 2
 
