@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.185.0](https://github.com/jimmyandrade/harness/compare/v1.184.1...v1.185.0) (2026-12-26)
+
+
+### Features
+
+* **criar-imagem-para-rede-social:** create ready-to-publish social images ([#2244](https://github.com/jimmyandrade/harness/issues/2244)) ([1260fb9](https://github.com/jimmyandrade/harness/commit/1260fb9433d603a98388b5a7e0ac82d4b16f0442))
+* **gerar-imagem-com-ia:** split fashion photo work into three image layers ([#2238](https://github.com/jimmyandrade/harness/issues/2238)) ([b30dd36](https://github.com/jimmyandrade/harness/commit/b30dd364ddbcbca256b8fd60b0bc9979793aaf27))
+* **procurar-fotos-do-produto:** find the album of an event or a collection in its record ([#2241](https://github.com/jimmyandrade/harness/issues/2241)) ([498dcd3](https://github.com/jimmyandrade/harness/commit/498dcd310fb7292e0ee35cafbc05bb1a7dd4f328))
+
+
+### Bug Fixes
+
+* **definir-tecido:** keep the template callout on every new fabric page ([#2237](https://github.com/jimmyandrade/harness/issues/2237)) ([659943d](https://github.com/jimmyandrade/harness/commit/659943d70ce5f476514ad9dd156cc1fddbec0950))
+* **escrever-texto-de-produto:** explain trade terms in plain words ([#2240](https://github.com/jimmyandrade/harness/issues/2240)) ([a06f8e5](https://github.com/jimmyandrade/harness/commit/a06f8e5bd7dee5b4b68d253427f24c426c503486))
+* **responder-a-pessoa:** give each cited version a fixed number and its link ([#2239](https://github.com/jimmyandrade/harness/issues/2239)) ([01aefbc](https://github.com/jimmyandrade/harness/commit/01aefbc8ff45a5a2f73a82bd9fe9cb720bdefd13))
+
 ## [1.184.1](https://github.com/jimmyandrade/harness/compare/v1.184.0...v1.184.1) (2026-12-26)
 
 
