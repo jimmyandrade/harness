@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.24.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -257,7 +257,7 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 - `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)`, `compareFields(registro, canal)` e `brandName(marcas)`, que recebe `{ name, house }` de cada marca, e o `productAdapters` que cada adaptador preenche.
 - `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
-- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`.
+- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`. O modelo 3D usa `stageModel`, `attachModel` e `models`.
 - `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
 - `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
 - `scripts/<canal>.test.js` e `scripts/port.test.js`: os testes de cada adaptador e os do porto.

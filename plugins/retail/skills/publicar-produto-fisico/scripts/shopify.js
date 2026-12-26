@@ -148,6 +148,55 @@
         };
       },
     },
+    stageModel: {
+      /**
+       * Like `stageUpload`, for a GLB of this machine. The store asks for the size in bytes of a 3D model.
+       * @param {string} name
+       * @param {number} fileSize
+       */
+      plan: (name, fileSize) => ({
+        query:
+          "mutation Stage($input: [StagedUploadInput!]!) { stagedUploadsCreate(input: $input) { stagedTargets { url resourceUrl parameters { name value } } userErrors { field message } } }",
+        variables: {
+          input: [{ resource: "MODEL_3D", filename: name, mimeType: "model/gltf-binary", fileSize: String(fileSize), httpMethod: "POST" }],
+        },
+      }),
+      parse: (/** @type {any} */ answer) => operations.stageUpload.parse(answer),
+    },
+    attachModel: {
+      /**
+       * Adds a 3D model to the media of the product. The store processes it afterwards: read `models`.
+       * @param {string} productId
+       * @param {string} source a public address or the `resourceUrl` of `stageModel`
+       * @param {string} alt
+       */
+      plan: (productId, source, alt) => ({
+        query:
+          "mutation AttachModel($product: ProductUpdateInput!, $media: [CreateMediaInput!]) { productUpdate(product: $product, media: $media) { product { id } userErrors { field message } } }",
+        variables: { product: { id: productId }, media: [{ originalSource: source, mediaContentType: "MODEL_3D", alt }] },
+      }),
+      parse: (/** @type {any} */ answer) => data(answer, "productUpdate").productUpdate.product,
+    },
+    models: {
+      /** @param {string} productId */
+      plan: (productId) => ({
+        query:
+          "query Models($id: ID!) { product(id: $id) { media(first: 100) { nodes { mediaContentType ... on Model3d { id alt status mediaErrors { message } } } } } }",
+        variables: { id: productId },
+      }),
+      parse: (/** @type {any} */ answer) => {
+        const product = data(answer).product;
+        if (!product) throw new Error("The product was not found");
+        return product.media.nodes
+          .filter((/** @type {any} */ item) => item.mediaContentType === "MODEL_3D")
+          .map((/** @type {any} */ item) => ({
+            id: item.id,
+            alt: item.alt ?? null,
+            status: item.status,
+            errors: (item.mediaErrors ?? []).map((/** @type {any} */ e) => e.message),
+          }));
+      },
+    },
     replacePicture: {
       /**
        * Swaps the content of a file the store already has. Its address and its place in the product stay.
@@ -183,13 +232,15 @@
        */
       plan: (productId) => ({
         query:
-          "query Pictures($id: ID!) { product(id: $id) { media(first: 100) { nodes { id status preview { image { url } } } } variants(first: 100) { nodes { id title media(first: 1) { nodes { id } } } } } }",
+          "query Pictures($id: ID!) { product(id: $id) { media(first: 100) { nodes { id mediaContentType status preview { image { url } } } } variants(first: 100) { nodes { id title media(first: 1) { nodes { id } } } } } }",
         variables: { id: productId },
       }),
       parse: (/** @type {any} */ answer) => {
         const product = data(answer).product;
         if (!product) throw new Error("The product was not found");
-        const media = product.media.nodes.map((/** @type {any} */ item) => ({ id: item.id, status: item.status, url: item.preview?.image?.url ?? null }));
+        // A 3D model or a video is not a photo, and does not count in the photo limit.
+        const photos = product.media.nodes.filter((/** @type {any} */ item) => (item.mediaContentType ?? "IMAGE") === "IMAGE");
+        const media = photos.map((/** @type {any} */ item) => ({ id: item.id, status: item.status, url: item.preview?.image?.url ?? null }));
         const variants = product.variants.nodes.map((/** @type {any} */ item) => ({ id: item.id, title: item.title, mediaId: item.media.nodes[0]?.id ?? null }));
         const missing = variants.filter((/** @type {any} */ item) => !item.mediaId).map((/** @type {any} */ item) => item.id);
         return { media, variants, missing };
@@ -372,6 +423,10 @@
     uploadPicture: (/** @type {string} */ url, /** @type {string} */ name) => run("uploadPicture", url, name),
     pictures: (/** @type {string} */ productId) => run("pictures", productId),
     stageUpload: (/** @type {string} */ name, /** @type {string} */ mimeType) => run("stageUpload", name, mimeType),
+    stageModel: (/** @type {string} */ name, /** @type {number} */ fileSize) => run("stageModel", name, fileSize),
+    attachModel: (/** @type {string} */ productId, /** @type {string} */ source, /** @type {string} */ alt) =>
+      run("attachModel", productId, source, alt),
+    models: (/** @type {string} */ productId) => run("models", productId),
     replacePicture: (/** @type {string} */ fileId, /** @type {string} */ source, /** @type {string} */ alt) =>
       run("replacePicture", fileId, source, alt),
     attachPicture: (/** @type {string} */ fileId, /** @type {string} */ productId) => run("attachPicture", fileId, productId),
