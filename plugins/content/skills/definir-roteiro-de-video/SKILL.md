@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet. A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - escrever-legenda-do-post
     - extrair-historia
@@ -141,7 +141,7 @@ As palavras das falas e do texto na tela passam pela `Habilidade de tom de voz`.
 
 O texto na tela é de dois tipos, e o roteiro e a edição marcam cada um.
 
-- A legenda de fala, o closed caption, repete o que é dito, com as palavras ditas, no `Estilo da legenda de fala`. Cada falante ganha a própria legenda, e falas ao mesmo tempo saem juntas, uma linha com travessão para cada uma.
+- A legenda de fala, o closed caption, repete o que é dito, com as palavras ditas, no `Estilo da legenda de fala`. Cada falante ganha a própria legenda, e falas ao mesmo tempo saem juntas, uma linha com travessão para cada uma. Nenhuma se repete.
 - O lettering é o texto que o vídeo acrescenta, como o gancho escrito, o nome da peça ou o comentário, no `Estilo da prévia de vídeo`.
 - Os dois nunca têm a mesma formatação, e não se sobrepõem.
 
@@ -193,9 +193,9 @@ Antes dos cortes, veja cada gravação a uns 4 quadros por segundo e marque manc
 
 A virada visual pode ser um clarão branco curto que abre num plano fechado e se afasta até a peça, feito nos arquivos antes do script.
 
-A edição final parte dos arquivos originais, para não perder resolução nem HDR: avise quando a prévia usou cópia comprimida. De um álbum, baixe os originais, porque a reprodução entrega menos, e converta o HDR em cor comum antes da prévia.
+A edição final parte dos arquivos originais, para não perder resolução nem HDR: avise quando a prévia usou cópia comprimida. De um álbum, baixe os originais, não a reprodução, e converta o HDR em cor comum antes da prévia.
 
-A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo, e não a do sistema.
+A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo.
 
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, e cada imagem com posição, altura e rotação. O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa só entra quando a pessoa a quer. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
