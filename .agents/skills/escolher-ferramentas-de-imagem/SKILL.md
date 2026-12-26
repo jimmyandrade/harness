@@ -3,11 +3,12 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - evoluir-habilidade
     - procurar-antes-de-perguntar
     - tratar-foto-de-moda
+    - gerar-imagem-com-ia
 ---
 
 # Escolher ferramentas de imagem

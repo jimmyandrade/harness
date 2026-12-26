@@ -1,0 +1,171 @@
+---
+name: gerar-imagem-com-ia
+description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - escolher-ferramentas-de-imagem
+    - recortar-fundo-de-imagem
+    - escrever-link
+    - evoluir-habilidade
+---
+
+# Gerar imagem com IA
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Ferramentas de geração de imagem` lista as ferramentas disponíveis quando o projeto não tem o banco dos modelos por stack. Com o banco, quais geram e a ordem das versões vêm de `escolher-ferramentas-de-imagem`. O valor de cada projeto fica nas instruções do projeto. Vazia, use a ferramenta de imagem que a sessão tiver e diga qual.
+"Ferramentas de geração de imagem": []
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Esta habilidade é a base de toda geração: o que a imagem precisa mostrar vem de quem a chama, como a habilidade de foto de moda, ou do pedido da pessoa. Sem saber o que mostrar, o formato ou o fundo, pergunte antes de gerar.
+
+Com mais de uma combinação de modelo e stack, siga `escolher-ferramentas-de-imagem`: ela lê o banco e diz quais geram e em que ordem. Gere em cada uma com as mesmas fotos de referência e o mesmo pedido, e peça a aprovação do custo quando elas cobrarem. Se uma falhar por limite do plano, crédito ou indisponibilidade, as outras seguem gerando.
+
+Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, gere mesmo assim e registre a foto como modo automático, sem afirmar qual variante rodou: a geração é dado histórico para comparar os modelos. Ligue-a à combinação mais próxima que o banco tiver e diga nas observações que a variante não foi confirmada.
+
+### Passo 2
+
+A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem subir arquivo à parte. Um link temporário de arquivo, como o que o Notion devolve e que vale 1 hora, serve se a geração rodar logo. Mostre à pessoa o custo em créditos de cada geração e rode só com o sim dela. Resolução e raciocínio alto podem custar mais que a estimativa inicial, e um plano gratuito pode barrar a segunda ou a terceira geração.
+
+Ferramenta de conversa no navegador, sem API, recebe a foto de referência por arquivo, nunca por um link da conta de quem pediu.
+
+Dê a cada referência o papel dela no pedido. A documentação do Flow indica, para produto ou personagem, uma referência sobre fundo liso ou segmentado, e ele aceita até 14 por pedido.
+
+Quando duas referências diferem num detalhe, o pedido diz qual foto governa esse detalhe. Escreva lado esquerdo e direito sempre com os dois pontos de vista, como “lado direito de quem veste, esquerdo da imagem”.
+
+Numa imagem de recorte, como um produto isolado, com fundo transparente, escreva no pedido que a imagem sai em PNG com fundo transparente, em qualquer ferramenta. Fundo branco no pedido e recorte depois deixam borda dura ou halo, e uma etapa que a ferramenta dispensaria.
+
+### Passo 3
+
+Entregue as versões lado a lado, com um número fixo por versão na ordem em que nasceu, o link de cada uma e o modelo que a fez. A pessoa escolhe. A geração descartada também conta.
+
+Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido equilibrando o que corrigir com o que deve ficar intacto.
+
+Pare só quando todas as ferramentas falharem, e diga o que ficou sem imagem.
+
+### Passo 4
+
+Se você supor o comportamento da ferramenta, perde créditos e arquivos. Uma delas não aceita o formato 4:5, só 3:4 e 9:16, e pergunta o formato antes de gerar. Gera duas candidatas por padrão. O download sai na resolução original, e a ampliada custa mais. A lista de imagens troca de posição ao navegar.
+
+1. Pergunte o formato, ou escolha 3:4, e conte as duas candidatas na estimativa de custo.
+2. Baixe uma imagem por vez e confira o arquivo baixado.
+3. Suba os arquivos de referência dois por vez, por causa do limite de tamanho da chamada.
+
+Baixe uma imagem por vez e confira o arquivo baixado: o maior lado e, com fundo transparente, o canal alfa. Quadriculado desenhado ou fundo branco não são transparência.
+
+Recorte o fundo no computador só numa imagem que já existia antes do pedido, ou quando a ferramenta não entregou transparência, e diga na resposta qual dos dois aconteceu.
+
+### Passo 5
+
+No Google Flow com o Nano Banana 3, siga o que vem abaixo. Fonte: Help Center do Flow ("Create & edit images in Google Flow" e "Learn about Google Flow models & supported features") e a nota do Google Labs de 08/12/2026. O Flow muda os nomes e os limites: confira na tela antes de gerar. O registro de changelog do Flow ainda não trazia uma entrada do Nano Banana 3 em 11/12/2026.
+
+#### Modelo e plano
+
+- No campo do pedido, escolha o nome do modelo, depois `Image`, e então o modelo e as preferências.
+- O Nano Banana 3 substitui o Nano Banana Pro, que é aposentado em 22/12/2026. Os limites e a cota por plano estão em `escolher-ferramentas-de-imagem`.
+- Geração nativa em 2K só nos planos pagos. Ampliação a 4K só no plano mais alto, e a 8K só no plano mais alto, partindo de uma imagem nativa em 2K.
+- Imagem enviada não se amplia, só a gerada no Flow. Uma resolução que a imagem já tem não aparece no menu.
+
+#### Fundo transparente
+
+- Peça o fundo transparente no pedido, baixe como PNG e confira com `download` e `checkAlpha`, que diz se há pixel transparente.
+- Um quadriculado desenhado, um fundo branco ou um `.jpg` não são transparência.
+- O modelo decide o resultado. Com a mesma referência, o Nano Banana 2.1 devolveu fundo branco e um quadriculado desenhado, sem pixel transparente, e o Nano Banana 3 devolveu transparência real nas duas candidatas. Para produto isolado transparente, gere no Nano Banana 3.
+- Numa foto que já existe, o editor interativo extrai o objeto como PNG transparente, sem regerar a foto.
+- Veja o PNG sobre branco e sobre escuro antes de aprovar. Numa peça vazada a área vazada transparente se confunde com o recorte, e vale o Passo 6.
+
+#### Editor interativo de imagem
+
+- Passe o mouse e o Flow destaca os objetos; selecione um por clique ou arraste uma caixa.
+- Ações: pedir a edição por texto, remover o fundo, extrair o objeto como PNG transparente, recolorir e remover.
+- Até 5 edições (o objeto e a ação de cada uma) entram num lote, aplicado por `Apply 1 change` ou `Apply N changes` numa só geração. O Flow diz que isso evita a degradação de várias rodadas e poupa a cota.
+- `Extract` e `Remove background` rodam na hora e não entram no lote.
+- Use o editor para tirar um objeto da cena, como uma alça ou uma bolsa, em vez de regenerar a foto inteira. Peça o que mudar e o que ficar intacto, e revise a foto inteira depois (Passo 9).
+- A edição não apaga a original: o histórico guarda as versões e os pedidos. Para usar uma versão antiga num pedido, salve-a no projeto antes.
+
+#### Camadas e vetor
+
+- A ferramenta de extração de camadas separa a imagem em até 6 PNGs transparentes, baixados um a um ou reorganizados na própria ferramenta.
+- A ferramenta de SVG gera arte vetorial, em arquivo vetorial ou PNG achatado. Serve a estampa e a arte, não à foto da peça.
+- As duas só existem no plano pago e têm cota diária por plano.
+- Cada camada é derivada da foto de origem: a habilidade que registra a foto diz como.
+
+#### Ampliação e download
+
+- No menu da imagem, `Download` e o tamanho. Baixe e confira o maior lado do arquivo (`minSide` no script).
+- Só amplie a foto já aprovada e só quando a pessoa pedir o tamanho, nunca na geração de teste.
+
+#### Na tela (11/12/2026, conta em português do Brasil)
+
+A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help Center.
+
+- O menu de modelos listou Nano Banana 2 Lite, 2.1 e 3, sem o Pro, e o Nano Banana 3 já era o padrão do prompt. O painel do chip de configurações tem `Imagem` e `Vídeo`, a proporção, o modelo, o `Nível de raciocínio` (`x1` a `x4`) e o custo ("A geração vai usar 0 créditos").
+- O botão de download da imagem (`Baixar mídia`) lista `1K Tamanho original (1K)`, `2K Aprimorada` e `4K Aprimorada`, esta desabilitada num plano sem 4K.
+- O editor abre pelo botão `Selecionar`, que destaca objetos pelo nome do objeto; ao selecionar um, aparecem `Editar`, `Extrair`, `Cor` e `Remover` e a caixa "Descreva as mudanças para: <objeto>". Também há `Cortar`, `Editar`, `Animar`, `Mostrar histórico` e `Concluir`.
+- Edição real num projeto de teste: com o objeto selecionado, `Remover` enfileira um chip "Remover <objeto>" e o botão `Implementar 1 mudança` aplica. O clique por script não aplicou, o clique real do mouse aplicou; a edição levou cerca de 40 s, tirou só o objeto e manteve o fundo transparente.
+- Um pedido com "transparent background PNG" gerou transparência real (pixels não opacos no arquivo de prévia).
+- Download validado num projeto de teste: `1K Tamanho original (1K)` salvou um PNG RGBA de 864 × 1152 (proporção 3:4), e `2K Aprimorada`, depois de um aviso "Aumentando a resolução da imagem" de cerca de 20 s, um PNG RGBA de 1728 × 2304 (o lado maior passa de 2000, a largura não). Em ambos cerca de 53% dos pixels são transparentes, então a transparência sobrevive à edição e à ampliação. O arquivo vai para a pasta de downloads do navegador como `<título>_<id>.png` e `<título>_<id>_2K.png`.
+- Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
+- O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
+
+#### Não confirmado na documentação nem na tela
+
+- Um botão `Remover fundo` separado e o comportamento de `Extrair`, que não rodei.
+- A escolha de 2K na geração nova: o painel do prompt não mostrou essa opção.
+- Quais são as oito ferramentas novas do Flow, além da extração de camadas e do editor de SVG.
+- Se o mesmo pedido de fundo transparente funciona nas três proporções do Flow.
+
+### Passo 6
+
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Fundo branco pedido para recortar depois
+
+Se você pedir fundo branco numa imagem que precisa de transparência, o recorte posterior cria borda dura ou halo.
+
+1. Peça o PNG com fundo transparente no próprio pedido.
+2. Confira o canal alfa do arquivo baixado.
+
+### Correção que apaga outro detalhe
+
+Se você escrever o pedido só com o erro apontado, a nova geração perde o que já estava certo.
+
+1. Liste o que corrigir e o que deve ficar intacto.
+2. Revise de novo o conjunto.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### gere o produto isolado desta bermuda com fundo transparente
+
+Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões numeradas com o link de cada uma e, depois da escolha, baixei em 2K e conferi o canal alfa.
+
+## Casos-limite
+
+- Não há ferramenta de imagem na sessão: procure antes nos MCPs conectados e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado.
+- O plano de uma ferramenta barra a geração: as outras seguem gerando.
+- A geração cobra créditos: mostre o custo e rode só com o sim.
+
+## Pegadinhas
+
+- Até 14 imagens de referência por pedido. O script `google-flow` recusa mais que isso (`checkReferences`).
+- A ordem das imagens na lista da ferramenta parece fixa. Ela muda ao navegar: confira o link de cada versão.
+- Um fundo quadriculado na tela parece transparência. Pode ter sido desenhado.
+
+## Scripts disponíveis
+
+- Em `.agents/scripts/`: `google-flow` (Google Flow), `receive-files` (receptor local) e `contact-sheet` (folha de comparação).
+
+1. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.

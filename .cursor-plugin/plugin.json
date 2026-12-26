@@ -17,6 +17,7 @@
     "./plugins/opportunities/skills/",
     "./plugins/photos/skills/",
     "./plugins/fashion/skills/cadastrar-foto-de-moda/",
-    "./plugins/fashion/skills/tratar-foto-de-moda/"
+    "./plugins/fashion/skills/tratar-foto-de-moda/",
+    "./plugins/fashion/skills/gerar-foto-de-moda/"
   ]
 }

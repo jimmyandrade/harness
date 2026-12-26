@@ -20,6 +20,17 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### gerar-imagem-com-ia
+- **Stability**: experimental
+- **Description**: Generate or edit any image with an AI model, with references, a transparent background, an approved cost, and numbered versions
+- **Properties**:
+  - Lives at `plugins/photos/skills/gerar-imagem-com-ia/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Is the base layer of image generation: the skill that calls it says what the image shows
+  - Carries how to use Google Flow and runs its scripts of the `core`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real image is generated with the skill
+
 ### recortar-fundo-de-imagem
 - **Stability**: experimental
 - **Description**: Take the background out of an image into a transparent PNG without a halo, on the computer when the background is light and uniform, and in an image tool otherwise
