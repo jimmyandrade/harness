@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -135,7 +135,7 @@ Cada migração ou alteração de dado ganha um comentário na página, com a da
 
 A capa e o ícone da página são a imagem só do tecido, sem mão, etiqueta nem fundo, feitos por `Comando da amostra do tecido` a partir de uma foto das evidências. A foto original fica. Confira o recorte numa folha de contato, inclusive no tamanho pequeno, antes de aplicar.
 
-Quando o banco tem um modelo de página padrão, ele traz um quadro com estas regras. Regra que muda aqui muda também nesse quadro.
+Quando o banco tem um modelo de página padrão, ele traz um quadro com estas regras. O quadro fica em toda página criada pelo modelo e é a única coisa no corpo: não o apague nem mande apagar, porque ele lembra quem cadastra de que o dado vai no campo. Regra que muda aqui muda também nesse quadro.
 
 O PDF vai em `Campo do arquivo da ficha`, e o arquivo local sobe como `anexar-arquivo-no-notion` manda. Sem esse campo, o PDF vai no corpo. O mesmo PDF fica num lugar só. Cada página recebe o próprio envio do arquivo.
 
