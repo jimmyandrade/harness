@@ -4,10 +4,11 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
+    - escolher-ferramentas-de-imagem
     - evoluir-habilidade
 ---
 
@@ -120,7 +121,8 @@ O texto em PNG é só da prévia. No editor, o lettering e a legenda são elemen
 A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitura. Um preset de texto pode trazer animação e mudar o tamanho: confira os dois depois de aplicá-lo.
 
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
-- Luz colorida no rosto, como a de um LED do local: corrija no vídeo e na capa, sem esperar o pedido. Tire canal a canal só o excesso da cor da luz, sem repintar a pele, e dê ao rosto um tratamento mais leve que o da roupa e do fundo. Para manchas, borre só a cor, nunca a textura. É correção de cor: nenhum traço muda.
+- Luz colorida no rosto, como a de um LED roxo ou azul do local: corrija sem esperar o pedido. Na capa e em foto, ajuste manual de cor ou máscara deixa manchas: use a edição de imagem por IA, na ferramenta que `escolher-ferramentas-de-imagem` indicar, pedindo para mudar só a cor da luz na pele e preservar o rosto e a identidade. Só em foto de adulto. A pessoa compara com a original e escolhe.
+- Luz colorida no rosto em vídeo: nenhum método foi validado. Diga isso e mostre o trecho antes de mexer.
 - Conferência do rosto: antes de mostrar, olhe de perto a testa, os olhos, os dentes, a boca, o colo e o pescoço.
 - Vinheta: no fundo, escura e bem sutil, sem borda marcada nos cantos.
 - Clarão: a virada visual pode ser um clarão branco que abre num plano fechado e se afasta até a peça. Entre cenas, ele é curto, para não lavar o rosto.
@@ -185,7 +187,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 
 - A despedida junto da última frase parece economizar tempo. Ela disputa a atenção com a fala, e entra só depois da tela preta.
 - No app Edits, filtro e correção de cor não se aplicam a uma foto. Converta a foto num clipe curto em 1080 × 1920 e exporte um quadro.
-- O ajuste global de matiz ou temperatura parece tirar a luz colorida do rosto. Ele não resolve e ainda muda a cor da roupa e do fundo.
+- O ajuste manual, por matiz, temperatura, canal ou máscara, parece tirar a luz colorida do rosto. Ele deixa manchas e dentes esverdeados, e o ajuste global ainda muda a roupa e o fundo.
 - Levar a pele a um matiz só parece limpar a luz colorida. O rosto perde a vida, e um filtro forte por cima deixa os dentes e o canto da boca esverdeados.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.

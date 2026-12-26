@@ -35,6 +35,7 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     procurar_data_significativa["procurar-data-significativa"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
@@ -71,6 +72,7 @@ flowchart LR
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
   editar_video_curto --> definir_reel_do_instagram
   editar_video_curto --> definir_roteiro_de_video
+  editar_video_curto --> escolher_ferramentas_de_imagem
   escrever_copywriting --> criar_carrossel_do_instagram
   escrever_copywriting --> criar_ideia_de_conteudo
   escrever_copywriting --> definir_reel_do_instagram
