@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
@@ -77,6 +77,8 @@ Nenhum nível passa sem a revisão do Passo 9. Borda dura, manequim e luz amador
 
 Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o menos visíveis possível sem confundi-los com a transparência real da peça: a trama, os vazados e a profundidade continuam legíveis, e a área vazada não vira preto sólido.
 
+O fundo branco de um produto isolado, como o de uma imagem gerada, sai pelo script de fundo claro, nunca em foto real de fundo irregular, como um lençol. Leia `references/recorte-de-fundo-claro.md` antes de usá-lo.
+
 ### Passo 5
 
 Remover o manequim de uma peça com gola ou decote exige uma foto do acabamento interno da gola, em flat lay ou em outro arranjo simples. Salve-a como detalhe, com a função dela nas observações, e use-a na geração e na revisão. Sem a foto, não finalize nem aprove. Dispense-a só quando o acabamento já aparece em outra referência, registrando a justificativa.
@@ -118,6 +120,7 @@ No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma
 Revise visualmente antes de salvar como aprovada, com a silhueta no tamanho de publicação e em miniatura. Fidelidade do produto e qualidade da apresentação são avaliadas à parte.
 
 - [ ] Sem resíduo de manequim, sombra interna, massa preta, halo, recorte duro, parte fantasma ou preenchimento artificial, em gola, decote, cava, manga, barra e vazados.
+- [ ] No PNG transparente, a borda foi vista em 100% sobre fundo escuro, sem aura.
 - [ ] Nenhum acabamento, bolso, botão, zíper, costura ou etiqueta inventado.
 - [ ] Zíper, puxador, botões e demais aviamentos intactos.
 - [ ] O lado da assimetria é o da referência, sem espelhar nem inverter.
@@ -203,12 +206,6 @@ Se você esconder uma falha de geração com um acabamento, um bolso ou um botã
 1. Trate como falha de fidelidade.
 2. Peça referência ou confirmação.
 
-### Ferramenta de estúdio de imagem e vídeo
-
-Se você supor o comportamento da ferramenta, perde créditos e arquivos.
-
-1. Siga `references/geracao-com-ferramenta-de-imagem.md`.
-
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -223,9 +220,7 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 - A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o padrão.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
 - Não há ferramenta de imagem na sessão: procure antes nos MCPs conectados e no navegador da pessoa, uma por vez, e só então diga o que fazer à mão, sem simular o resultado nem trocar a geração por um recorte que não passa na revisão.
-- O plano de uma ferramenta barra a geração depois de algumas peças: as outras seguem gerando, e só quando todas falharem diga quais peças ficaram sem foto, sem gerar só por texto.
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.
-- Duas ou mais combinações geram o mesmo produto: mostre as versões lado a lado, na ordem de `escolher-ferramentas-de-imagem`, com a ferramenta de cada uma, e só a escolhida avança.
 - A peça aberta e a peça no manequim diferem num detalhe: o pedido diz qual foto governa esse detalhe.
 - A pessoa não confirma o bolso: não o inclua.
 
@@ -240,7 +235,9 @@ Aceitei o manequim preto, perguntei se o fechamento é zíper ou botão, alinhei
 ## Scripts disponíveis
 
 - `crop_garment.py`: recorta a peça num JPEG novo e imprime a caixa e o método. Compila `crop_garment.swift`, num macOS.
+- `cut_out_background.py`: PNG transparente sem o fundo claro. Compila `decode_image.swift`, num macOS.
 - Em `.agents/scripts/`: `contact-sheet` (folha de comparação), `receive-files` (receptor local) e `google-flow` (Google Flow).
 
 1. `python3 -I scripts/crop_garment.py "<foto>" --part lower --out "<recorte.jpg>"`.
-2. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
+2. `python3 -I scripts/cut_out_background.py "<imagem>" --out "<recorte.png>" --preview "<previa.png>"`.
+3. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
