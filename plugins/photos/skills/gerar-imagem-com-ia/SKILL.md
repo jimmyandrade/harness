@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -63,6 +63,8 @@ Se você supor o comportamento da ferramenta, perde créditos e arquivos. Uma de
 Baixe uma imagem por vez e confira o arquivo baixado: o maior lado e, com fundo transparente, o canal alfa. Quadriculado desenhado ou fundo branco não são transparência.
 
 Recorte o fundo no computador só numa imagem que já existia antes do pedido, ou quando a ferramenta não entregou transparência, e diga na resposta qual dos dois aconteceu.
+
+Quando a ferramenta de imagem não resolve montar, ajustar, exportar ou revisar a peça, faça esse trecho com a ferramenta de computador, e só ele.
 
 ### Passo 5
 

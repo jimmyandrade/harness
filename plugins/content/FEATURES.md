@@ -17,6 +17,17 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### criar-imagem-para-rede-social
+- **Stability**: experimental
+- **Description**: Create a ready-to-publish image for the feed, Stories, or an ad, with composition, embedded text, and visual identity
+- **Properties**:
+  - Lives at `plugins/content/skills/criar-imagem-para-rede-social/SKILL.md`, and starts at version 0.1.0
+  - Fills the `pedido-de-imagem-para-rede-social` template and generates through gerar-imagem-com-ia
+  - Reviews contrast, spelling, format, and identity before delivering, and never invents a commercial condition
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real image is created with the skill
+
 ### criar-carrossel-do-instagram
 - **Stability**: experimental
 - **Description**: Create, review or register an Instagram carousel or single-image post, with its slides, caption, credits and collabs
