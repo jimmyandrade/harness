@@ -3,7 +3,7 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - publicar-produto-fisico-na-shopify
     - procurar-antes-de-perguntar
@@ -63,6 +63,12 @@ A aprovação é da pessoa, peça a peça. Peça apontada como errada volta ao P
 
 ### Passo 6
 
+No vídeo do produto, o modelo se mexe: gira, se aproxima e vira de lado no momento em que algo o toca ou encosta nele. Vídeo só de frente esconde que ele tem volume.
+
+Fonte e cores são as do design system da marca. Página ou aplicativo real que aparece no vídeo entra como captura de tela da própria página, porque a tela redesenhada parece falsa.
+
+### Passo 7
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -94,6 +100,13 @@ Se você entregar o tecido só com a cor, o relevo do fio e da trama some, e o p
 
 1. Pergunte ou veja num close que partes são mais altas.
 2. Confira o relevo com luz lateral, para ver se o alto ficou alto.
+
+### Vídeo parado ou com tela desenhada
+
+Se você mostrar o modelo sempre de frente, ou desenhar a página que o produto abre, o vídeo parece uma ilustração plana e falsa.
+
+1. Gire o modelo e vire-o de lado quando algo se aproxima dele.
+2. Capture a página real e use a fonte e as cores do design system.
 
 ### Correção que fica só na conversa
 
