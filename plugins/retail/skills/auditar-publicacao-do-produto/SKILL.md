@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-grafia
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade do limite de fotos do canal": ""
 # `Fonte da verdade das fotos` é o lugar onde cada foto do produto é aprovada ou reprovada, como o registro de fotos tratadas. Vazio: não confira a origem das fotos e diga que o parâmetro falta.
 "Fonte da verdade das fotos": ""
+# `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio: não cobre modelo 3D de canal nenhum.
+"Fonte da verdade dos modelos 3D": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -62,6 +64,8 @@ Abra o detalhe de cada variante: a miniatura vazia, um ícone de câmera ou as i
 Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
 No canal que pede tabela de medidas, confira se o produto tem tabela, se ela é a imagem do projeto ou a que o canal monta a partir de campos, e se traz os tamanhos à venda com as medidas do registro. Produto sem tabela, tabela montada pelo canal sem a pessoa ter pedido, ou tamanho à venda fora dela é divergência.
 Compare cada medida depois de aplicar o `Arredondamento da tabela de medidas` de `gerar-tabela-de-medidas`: o 82 da tabela e o 82,5 do registro batem numa regra que leva até 0,5 para baixo. Tabela que mostra o valor sem arredondar, ou sem o `Aviso da tabela de medidas` quando o projeto tem um, também é divergência.
+Produto com modelo 3D aprovado em `Fonte da verdade dos modelos 3D`: no canal que aceita modelo 3D, como a loja Shopify, pelo `models` do adaptador, confira se ele está lá e processado. Modelo ausente ou com falha é divergência. O modelo 3D não conta como foto.
+
 Um canal que lista o produto só prova que ele existe lá: diga se o status é de rascunho, pausado ou publicado, e se a loja do canal mostra o produto a quem compra.
 
 ### Passo 5

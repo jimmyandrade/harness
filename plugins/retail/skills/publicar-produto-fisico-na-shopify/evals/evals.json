@@ -18,6 +18,12 @@
       "prompt": "Põe a tabela de medidas da regata no TikTok Shop.",
       "expected_output": "A habilidade lê no registro as medidas de cada tamanho à venda da regata e faz a imagem no gerador da tabela de medidas do projeto, com a marca, o fundo branco da página de produto do TikTok Shop e a legenda que diz se a medida é da peça pronta ou do corpo, sem pedir a imagem à pessoa nem montá-la à mão. Sobe a imagem no campo da tabela de medidas do formulário do aplicativo do TikTok Shop na Shopify, antes de Salvar e sincronizar, e pede à pessoa que suba, com o nome do arquivo, se o envio falhar. Não usa a tabela nativa do Seller Center sem pedido nem cria o produto no TikTok Shop. Depois da sincronização, confere no Seller Center qual tabela aparece, diz o que viu e anota num comentário datado na página do produto as medidas usadas e o arquivo. Tamanho sem medida registrada fica fora, e a resposta diz qual.",
       "files": []
+    },
+    {
+      "id": "modelo-3d-do-produto",
+      "prompt": "põe o modelo 3D do chaveiro na loja",
+      "expected_output": "A habilidade lê os modelos do produto, confirma que a pessoa aprovou o GLB, envia com stageModel e attachModel, relê até READY ou FAILED, confere o visualizador na página e diz o resultado, sem contar o modelo como foto.",
+      "files": []
     }
   ]
 }

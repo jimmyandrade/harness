@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - gerar-imagem-com-ia
     - tratar-foto-de-moda
@@ -166,6 +166,7 @@ Usei as duas fotos como referência, disse no pedido qual governa a faixa, gerei
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
 - Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
+- O texto de uma etiqueta ou de um bordado com letras parece certo na miniatura. A geração troca letras: leia-o em tamanho real contra a foto original, e o texto trocado reprova a versão.
 
 ## Scripts disponíveis
 
