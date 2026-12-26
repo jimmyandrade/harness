@@ -6,6 +6,14 @@ Ferramenta de conversa no navegador, sem API, recebe a foto de referência por a
 
 Antes de gerar numa stack, confirme qual modelo ela vai rodar. Sem a confirmação na tela, como numa stack que escolhe o modelo pelo modo da conversa, gere mesmo assim e registre a foto como modo automático, sem afirmar qual variante rodou: a geração é dado histórico para comparar os modelos. Ligue-a à combinação mais próxima que o banco tiver e diga nas observações que a variante não foi confirmada.
 
+## Fundo transparente na geração
+
+Com o `Fundo do produto isolado` em `transparente`, escreva no pedido que a imagem sai em PNG com fundo transparente, em qualquer ferramenta. Fundo branco no pedido e recorte depois deixam borda dura ou halo, e uma etapa que a ferramenta dispensaria.
+
+Confira o canal alfa do arquivo baixado: quadriculado desenhado ou fundo branco não são transparência.
+
+Recorte o fundo no computador só numa imagem que já existia antes do pedido, ou quando a ferramenta não entregou transparência, e diga na resposta qual dos dois aconteceu.
+
 ## Ferramenta de estúdio de imagem e vídeo
 
 Se você supor o comportamento da ferramenta, perde créditos e arquivos. Uma delas não aceita o formato 4:5, só 3:4 e 9:16, e pergunta o formato antes de gerar. Gera duas candidatas por padrão. O download sai na resolução original, e a ampliada custa mais. A lista de imagens troca de posição ao navegar.

@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Trata e recria a foto de uma peça ou look a partir da foto enviada, preservando a fidelidade do produto, a identidade da pessoa modelo e a apresentação profissional. Usada ao gerar, tratar, corrigir ou revisar uma imagem de moda, mesmo sem dizer tratar. NÃO serve para registrar ou classificar a foto nem para publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   related:
     - cadastrar-foto-de-moda
     - procurar-fotos-do-produto
@@ -72,6 +72,8 @@ Com `Pessoa modelo gerada por IA` em `não`, um tipo com pessoa modelo exige a f
 
 Na imagem de produto isolado, use o `Fundo do produto isolado` e remova parede marcada, tomada, cabo, objeto, sombra dura e luz irregular. Não peça nova foto só por causa de parede ou sombra.
 
+Com fundo `transparente`, a geração nova pede PNG transparente, nunca branco para recortar.
+
 Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte resolve. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
 
 Nenhum nível passa sem a revisão do Passo 9. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam à geração. Com `não`, toda foto vai à geração.
@@ -98,7 +100,7 @@ Nunca entregue só o fundo removido sobre a mesma silhueta torta. Reconstrua a a
 
 ### Passo 6
 
-Em peça vazada ou transparente, o fundo branco ou claro é o padrão para publicação. O fundo preto ou escuro é teste ou variação editorial: gere-o como teste, avalie se ele achata a renda ou esconde os vazados, e mantenha `Precisa revisar` até a comparação humana. Não troque a versão branca pela preta sem confirmação explícita, e guarde as duas quando a pessoa pediu comparar.
+Em peça vazada ou transparente, publique o `Fundo do produto isolado`, conferido sobre claro. O fundo preto ou escuro é teste ou variação editorial: gere-o como teste, avalie se ele achata a renda ou esconde os vazados, e mantenha `Precisa revisar` até a comparação humana. Não troque a versão clara pela preta sem confirmação explícita, e guarde as duas quando a pessoa pediu comparar.
 
 Registre nas observações qual fundo foi usado e os riscos visuais abertos.
 
