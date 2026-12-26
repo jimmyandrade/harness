@@ -3,13 +3,14 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - definir-legenda-do-post
   related:
     - definir-reel-do-instagram
     - criar-carrossel-do-instagram
     - redigir-com-tom-de-voz
+    - extrair-historia
     - evoluir-habilidade
   models:
     - legenda-do-post
@@ -27,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências da estratégia de conteúdo": []
 # `Diferencial da marca` é o que a marca vende além do produto. Vazio quer dizer que a legenda segue só o material do post.
 "Diferencial da marca": ""
+# `Referências de arquétipo da marca` lista as páginas com os arquétipos da marca e o peso de cada um, que dão o jeito de contar uma história. Vazio: procure na base de conhecimento por arquétipo antes de perguntar.
+"Referências de arquétipo da marca": []
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -44,9 +47,11 @@ O perfil autor é o perfil que publica. Collab e perfil convidado não entram ne
 
 A legenda complementa o post. Conta o que o vídeo, a imagem ou os slides não contaram e não repete o roteiro nem o texto da arte.
 
-Escreva para quem ainda não conhece o perfil: sem "como vocês já sabem", jargão interno nem referência a post anterior. Corte o que não acrescenta informação, desejo ou prova.
+Escreva para quem ainda não conhece o perfil: sem "como vocês já sabem", jargão interno, piada interna nem referência a post anterior. Termo de ofício ou de negócio que o público talvez não conheça, como o nome de uma máquina, sai ou vem explicado em palavras comuns. Corte o que não acrescenta informação, desejo ou prova.
 
-Com `Diferencial da marca`, um post de produto, coleção, drop, bastidor ou campanha mostra esse diferencial. Texto que só descreve o produto ganha o contexto de criação, a intenção estética ou o significado antes de fechar.
+Quando o material conta uma história, como uma cena, uma lembrança ou a origem de algo, a legenda é escrita como história, mesmo que um produto apareça, e não descreve o produto. O método é o de `extrair-historia`, com fatos e cena vindos da pessoa. O jeito de contar segue o arquétipo de maior peso em `Referências de arquétipo da marca`. O slogan da marca só entra quando a história pede.
+
+Sem história, com `Diferencial da marca`, um post de produto, coleção, drop, bastidor ou campanha mostra esse diferencial. Texto que só descreve o produto ganha o contexto de criação, a intenção estética ou o significado antes de fechar.
 
 Marcação de tom, ação de cena e direção de gravação nunca entram na legenda, e a contagem de caracteres também não as conta.
 
@@ -101,6 +106,8 @@ Ao revisar, leia a legenda e o que a pessoa escreveu antes de mudar. Para cada t
 Valide antes de mostrar. Corrija e repita até passar.
 
 - [ ] A legenda cabe no máximo de caracteres, e a contagem foi dita.
+- [ ] Um post que conta uma história tem legenda em forma de história, no arquétipo da marca.
+- [ ] Quem não conhece o perfil entende cada termo e cada brincadeira.
 - [ ] Há um CTA principal com ação e destino, coerente com o do post.
 - [ ] As hashtags estão no campo, na quantidade ideal e dentro do máximo, e a contagem foi dita.
 - [ ] Nenhuma marcação de tom, ação de cena ou direção de gravação está na legenda.
@@ -122,6 +129,13 @@ Se você copiar o roteiro ou o texto dos slides para a legenda, quem já viu o p
 
 1. Conte o que o post não contou.
 2. Deixe a fala e a arte no que elas já dizem.
+
+### História legendada como ficha de produto
+
+Se você descrever a peça, a matéria-prima ou a marca numa legenda de vídeo que conta uma história, quem assistiu perde o fio e a legenda soa como anúncio.
+
+1. Conte a história, pelo que o vídeo não contou.
+2. Use o arquétipo da marca no tom, com palavras que quem não conhece o perfil entende.
 
 ### Hashtag no meio do texto
 
@@ -166,12 +180,17 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 A legenda contou o que a fala não contou e fechou com um CTA para salvar. A resposta trouxe 240 de 2.200 caracteres e 4 hashtags no campo, sem passar do máximo. A legenda humana ficou como estava.
 
+### legende este vídeo que relembra como tudo começou
+
+A legenda abriu com uma pergunta brincando com a cena do vídeo, contou em palavras comuns o que veio depois, no arquétipo da marca, e fechou com um CTA para comentar. Não descreveu as peças que aparecem.
+
 ### escreva a legenda do carrossel que divulga a feira deste sábado
 
 A legenda abriu com o que, quando e onde, com horário e endereço, seguiu com duas provas de por que ir e fechou com o CTA. O horário e o endereço também entraram na imagem. A data do post ficou antes da do evento.
 
 ## Casos-limite
 
+- O vídeo conta uma história, falta a cena e a pessoa vai postar agora: escreva só com os fatos que há, sem inventar, e faça uma pergunta sobre a cena que falta.
 - O post é de uma rede sem registro de formato: pergunte o limite e as hashtags, e pare.
 - O formato não tem máximo de hashtags e a rede é o Instagram: use 5 e sugira preencher o campo.
 - A legenda humana já está preenchida e tem desvio de tom: mostre a sugestão e não grave.
@@ -182,6 +201,8 @@ A legenda abriu com o que, quando e onde, com horário e endereço, seguiu com d
 
 ## Pegadinhas
 
+- A peça aparece no vídeo e parece pedir a descrição dela. Num post que conta uma história, a legenda conta a história.
+- A piada que a equipe entende parece leve. Quem não viveu a cena precisa entendê-la pela própria legenda.
 - O limite do Instagram parece valer em toda rede. Cada rede lê o registro do formato dela.
 - A contagem parece ignorar emojis e espaços. Eles contam.
 - A marcação de tom parece fazer parte da legenda quando o roteiro a traz. Ela é direção e nunca entra, nem na contagem.
