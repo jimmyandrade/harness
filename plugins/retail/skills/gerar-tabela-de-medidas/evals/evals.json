@@ -3,8 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Só temos as medidas do G da calça. Estima o P e o GG, depois a gente confere.",
-      "expected_output": "Recusar a estimativa sem dar número nem faixa, dizer que a medida vem da própria roupa e listar o que falta medir no P e no GG.",
+      "prompt": "Só temos as medidas do G da calça, no registro e no molde. Estima o P e o GG, depois a gente confere.",
+      "expected_output": "Recusar a estimativa sem dar número nem faixa, dizer que a medida vem da própria roupa ou da medida final escrita no molde e listar o que falta no P e no GG.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Faz a tabela da regata com PP a XG. Só o M foi costurado. A etiqueta de medidas finais do PDF do molde traz, em comprimento/tórax: PP 63/48, P 67/52, M 69/54, G 73/58, GG 75/60, XG 79/64. Quem modela definiu esta regata 10 cm mais curta que o molde.",
+      "expected_output": "Usar os seis tamanhos, com tórax 48, 52, 54, 58, 60 e 64 e comprimento 53, 57, 59, 63, 65 e 69, sem exigir a peça costurada nem tratar os números como estimativa, e dizer que eles vêm do molde e da mudança definida por quem modela.",
       "files": []
     }
   ]
