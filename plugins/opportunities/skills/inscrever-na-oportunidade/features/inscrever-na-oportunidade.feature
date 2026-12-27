@@ -54,3 +54,32 @@ Funcionalidade: Inscrever na oportunidade
       Quando um campo precisa de correção
       Então a habilidade edita a resposta pela aba de confirmação da pessoa ou pelo link de edição guardado
       Mas não abre o formulário de novo nem envia uma segunda inscrição
+
+  Regra: Do móvel próprio a organização só responde a autorização
+
+    Exemplo: Arara que cabe no espaço
+      Dado que o cadastro de bens tem a medida da arara e o formulário traz a medida do espaço
+      E que nem o formulário nem o regulamento dizem se a marca pode levar a arara
+      Quando a habilidade preenche a observação
+      Então ela compara as duas medidas sem perguntar a ninguém
+      E pergunta à organização se a marca tem autorização para levar a arara
+      Mas não pergunta se a arara cabe no espaço
+
+  Regra: A expografia se lê antes de toda pré-inscrição
+
+    Exemplo: Cadastro e política de expografia existem
+      Dado que a lista de bens tem os móveis em uso na expografia e a lista de políticas tem a de expografia
+      Quando a pessoa pede uma pré-inscrição
+      Então a habilidade lê as duas antes de preencher
+      E não cita um bem baixado ou marcado como fora da expografia
+
+    Exemplo: Não existe política de expografia
+      Dado que a lista de políticas não tem nenhuma de expografia
+      Quando a pessoa pede uma pré-inscrição
+      Então a habilidade cria a política só com as regras que a pessoa ou os registros já deram
+      E mostra o link
+
+    Exemplo: As fontes se contradizem
+      Dado que o cadastro tem uma arara que a política diz que a marca não usa mais
+      Quando a habilidade lê as duas fontes
+      Então ela pergunta à pessoa qual vale antes de preencher
