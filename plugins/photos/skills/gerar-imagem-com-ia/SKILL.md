@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.2.0"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -38,7 +38,11 @@ A ferramenta de imagem recebe as fotos de referência como links ou anexos, sem 
 
 Ferramenta de conversa no navegador, sem API, recebe a foto de referência por arquivo, nunca por um link da conta de quem pediu.
 
-Dê a cada referência o papel dela no pedido. A documentação do Flow indica, para produto ou personagem, uma referência sobre fundo liso ou segmentado, e ele aceita até 14 por pedido.
+Dê a cada referência o papel dela no pedido. A documentação do Flow indica, para produto ou personagem, uma referência sobre fundo liso ou segmentado, e ele aceita até 14 por pedido. Um detalhe pequeno, como a etiqueta ou a ponta de um cordão, pede uma referência só dele, recortada da foto real.
+
+O começo do pedido pesa mais: ponha ali o detalhe principal. Escreva uma ideia por frase e diga o que quer ver, em vez do que não quer. Texto dentro da imagem vai entre aspas, curto, com o tipo de letra e o lugar.
+
+A proporção da peça se perde na geração: um short mais largo que alto saiu alongado nas duas candidatas. Meça na foto real a largura e a altura e escreva a razão na primeira frase, como “a largura na barra é 1,3 vez a altura”.
 
 Quando duas referências diferem num detalhe, o pedido diz qual foto governa esse detalhe. Escreva lado esquerdo e direito sempre com os dois pontos de vista, como “lado direito de quem veste, esquerdo da imagem”.
 
@@ -69,7 +73,7 @@ Quando a ferramenta de imagem não resolve montar, ajustar, exportar ou revisar 
 
 ### Passo 5
 
-No Google Flow com o Nano Banana 3, siga o que vem abaixo. Fonte: Help Center do Flow ("Create & edit images in Google Flow" e "Learn about Google Flow models & supported features") e a nota do Google Labs de 08/12/2026. O Flow muda os nomes e os limites: confira na tela antes de gerar. O registro de changelog do Flow ainda não trazia uma entrada do Nano Banana 3 em 11/12/2026.
+No Google Flow com o Nano Banana 3, siga o que vem abaixo. Fonte: Help Center do Flow ("Create & edit images in Google Flow" e "Learn about Google Flow models & supported features"), as lições da Academia do Flow e a nota do Google Labs de 08/12/2026. O Flow muda os nomes e os limites: confira na tela antes de gerar. O registro de changelog do Flow ainda não trazia uma entrada do Nano Banana 3 em 11/12/2026.
 
 #### Modelo e plano
 
@@ -78,22 +82,31 @@ No Google Flow com o Nano Banana 3, siga o que vem abaixo. Fonte: Help Center do
 - Geração nativa em 2K só nos planos pagos. Ampliação a 4K só no plano mais alto, e a 8K só no plano mais alto, partindo de uma imagem nativa em 2K.
 - Imagem enviada não se amplia, só a gerada no Flow. Uma resolução que a imagem já tem não aparece no menu.
 
+#### Projeto e referências
+
+- Na foto de produto, crie um projeto por produto, com o nome dele. Por variante, só quando a foto dela muda, como outra cor ou estampa.
+- Dê a cada referência um nome curto, como `short_etiqueta`, no arquivo antes de subir ou por `Renomear`, no menu da imagem.
+- Cite cada referência no pedido: digite `@`, o começo do nome e Enter, e a menção vira um chip. Ao lado dela, diga o papel da imagem.
+
 #### Fundo transparente
 
 - Peça o fundo transparente no pedido, baixe como PNG e confira com `download` e `checkAlpha`, que diz se há pixel transparente.
 - Um quadriculado desenhado, um fundo branco ou um `.jpg` não são transparência.
 - O modelo decide o resultado. Com a mesma referência, o Nano Banana 2.1 devolveu fundo branco e um quadriculado desenhado, sem pixel transparente, e o Nano Banana 3 devolveu transparência real nas duas candidatas. Para produto isolado transparente, gere no Nano Banana 3.
-- Numa foto que já existe, o editor interativo extrai o objeto como PNG transparente, sem regerar a foto.
+- Numa foto que já existe, `Extrair`, no editor interativo, devolve o objeto em PNG transparente, mas redesenhado: o trecho do editor diz para que ele serve.
 - Veja o PNG sobre branco e sobre escuro antes de aprovar. Numa peça vazada a área vazada transparente se confunde com o recorte, e vale o Passo 6.
 
 #### Editor interativo de imagem
 
-- Passe o mouse e o Flow destaca os objetos; selecione um por clique ou arraste uma caixa.
+- Passe o mouse e o Flow destaca os objetos; selecione um por clique, ou arraste uma caixa quando o clique pega a peça inteira.
 - Ações: pedir a edição por texto, remover o fundo, extrair o objeto como PNG transparente, recolorir e remover.
 - Até 5 edições (o objeto e a ação de cada uma) entram num lote, aplicado por `Apply 1 change` ou `Apply N changes` numa só geração. O Flow diz que isso evita a degradação de várias rodadas e poupa a cota.
-- `Extract` e `Remove background` rodam na hora e não entram no lote.
+- Cada objeto selecionado aceita a própria descrição e uma referência com `@`. A seta da caixa põe a mudança na fila.
+- Sem seleção, `Editar` vale para a imagem inteira, como para passar o tecido a ferro. Diga o que fica igual.
+- `Extract` e `Remove background` rodam na hora e não entram no lote. A primeira extração pede uma confirmação na tela.
+- `Extract` redesenha o objeto. Numa peça no cabide, o cabide sumiu e a transparência era real, mas o texto da etiqueta saiu trocado. Use o resultado como referência limpa, e nunca como foto final sem a revisão em tamanho real.
 - Use o editor para tirar um objeto da cena, como uma alça ou uma bolsa, em vez de regenerar a foto inteira. Peça o que mudar e o que ficar intacto, e revise a foto inteira depois (Passo 9).
-- A edição não apaga a original: o histórico guarda as versões e os pedidos. Para usar uma versão antiga num pedido, salve-a no projeto antes.
+- A edição não apaga a original: o histórico guarda as versões e os pedidos. Para usar uma versão antiga num pedido, salve-a antes no projeto, pelo menu dela no histórico. A versão selecionada ao clicar em `Concluir` vira a imagem do projeto.
 
 #### Camadas e vetor
 
@@ -107,7 +120,19 @@ No Google Flow com o Nano Banana 3, siga o que vem abaixo. Fonte: Help Center do
 - No menu da imagem, `Download` e o tamanho. Baixe e confira o maior lado do arquivo (`minSide` no script).
 - Só amplie a foto já aprovada e só quando a pessoa pedir o tamanho, nunca na geração de teste.
 
-#### Na tela (11/12/2026, conta em português do Brasil)
+#### Imagem sem o download
+
+Quando a sessão não alcança a pasta de downloads, traga a imagem pela tela do editor. O quadriculado que aparece ali é o fundo da página, e não parte da imagem: com a mesma área capturada sobre branco e sobre preto, a transparência volta inteira, inclusive na borda.
+
+1. Chame `gFlow.stage` com o fundo branco e guarde o `tile` e o `crop` que ele devolve.
+2. Capture em PNG, em escala 1:1, a partir do canto superior esquerdo da janela. Troque o fundo para preto e capture a mesma área.
+3. Se a imagem não couber na janela, repita com outro `left` e `top`, com sobra entre os pedaços.
+4. Junte os pedaços pelo script de transparência, com o mesmo `crop`. O `uncovered` tem que dar 0.
+5. Chame `gFlow.restoreStage()` e veja o PNG sobre branco e sobre uma cor forte.
+
+Diga na resposta que a imagem veio por captura, com o tamanho dela, porque não é o arquivo original do Flow.
+
+#### Na tela (11 e 27/12/2026, conta em português do Brasil)
 
 A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help Center.
 
@@ -120,8 +145,8 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
 - O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
 - O limite de uso é por modelo e a tela não mostra quanto falta. No Nano Banana 3, a geração seguinte a uma que deu certo falhou com "Você atingiu o limite de uso" e "Não houve cobrança por esta geração", e `Tentar de novo` falhou igual minutos depois. O Nano Banana 2.1 gerou em seguida. Diga à pessoa que o modelo barrou e pergunte se ela espera ou troca de modelo, com o que muda no fundo.
-- `Reutilizar comando` devolve o pedido e as referências à caixa, e também o modelo daquela geração: confira o chip de configurações e troque o modelo antes de enviar.
-- Texto digitado depois de `Reutilizar comando` pode entrar no meio do pedido antigo, e o atalho de selecionar tudo pode não pegar o pedido inteiro. Para um pedido novo, apague o antigo, leia a caixa e só então envie.
+- `Reutilizar comando` devolve o pedido e as referências à caixa, com as menções, e também o modelo daquela geração: confira o chip de configurações e troque o modelo antes de enviar.
+- Texto digitado depois de `Reutilizar comando` pode entrar no meio do pedido antigo, e o atalho de selecionar tudo pode não pegar o pedido inteiro. Para acrescentar, leve o cursor ao início ou ao fim pelo teclado antes de digitar. Para um pedido novo, apague o antigo, leia a caixa e só então envie.
 - `Baixar lote` salva as candidatas num `download.zip`, que escreve por cima do `download.zip` do lote anterior: extraia cada lote antes de baixar o seguinte. O nome de arquivo dentro dele pode ter um caractere que o `unzip` recusa ("Illegal byte sequence"): extraia com o `zipfile` do Python e dê um nome novo.
 - O navegador pode abrir uma janela de salvar a cada download, que só a pessoa vê e responde. Avise na hora, com a pasta e o nome que o Flow sugere, e espere o aviso dela.
 - Antes de abrir um arquivo baixado, confira se a hora dele é posterior ao clique. Um `download.zip` de um lote anterior, ainda na pasta, tem o mesmo nome e outras imagens.
@@ -129,7 +154,7 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 
 #### Não confirmado na documentação nem na tela
 
-- Um botão `Remover fundo` separado e o comportamento de `Extrair`, que não rodei.
+- Um botão `Remover fundo` separado.
 - A escolha de 2K na geração nova: o painel do prompt não mostrou essa opção.
 - Quais são as oito ferramentas novas do Flow, além da extração de camadas e do editor de SVG.
 - Se o mesmo pedido de fundo transparente funciona nas três proporções do Flow.
@@ -172,10 +197,13 @@ Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões
 
 - Até 14 imagens de referência por pedido. O script `google-flow` recusa mais que isso (`checkReferences`).
 - A ordem das imagens na lista da ferramenta parece fixa. Ela muda ao navegar: confira o link de cada versão.
-- Um fundo quadriculado na tela parece transparência. Pode ter sido desenhado.
+- Um fundo quadriculado na tela parece transparência. Pode ter sido desenhado, ou ser da página, como no editor do Flow: troque o fundo para saber.
+- A etiqueta bordada parece certa na miniatura. As letras saem mais regulares que as do bordado: diga isso à pessoa, em vez de repetir a edição.
 
 ## Scripts disponíveis
 
+- `alpha_from_pair.py`: remonta o PNG com transparência a partir de capturas sobre branco e sobre preto, e imprime `uncovered`, `transparent` e `box`.
 - Em `.agents/scripts/`: `google-flow` (Google Flow), `receive-files` (receptor local) e `contact-sheet` (folha de comparação).
 
 1. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
+2. `python3 -I scripts/alpha_from_pair.py --out "<imagem.png>" --crop <crop> <tile> "<sobre-branco.png>" "<sobre-preto.png>"`, com um `<tile>` e duas capturas por pedaço.
