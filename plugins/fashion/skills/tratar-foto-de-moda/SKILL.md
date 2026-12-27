@@ -3,11 +3,12 @@ name: tratar-foto-de-moda
 description: Melhora uma foto de moda que já existe, com recorte, fundo, luz, alinhamento e limpeza, sem criar outra imagem. Usada ao tratar, corrigir ou revisar uma foto de peça ou look. NÃO serve para gerar imagem nova, registrar ou classificar a foto nem publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - gerar-foto-de-moda
     - gerar-imagem-com-ia
     - cadastrar-foto-de-moda
+    - cadastrar-midia-bruta
     - procurar-fotos-do-produto
     - recortar-fundo-de-imagem
     - escrever-link
@@ -36,6 +37,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de alguém usando. Sem ela, siga `procurar-fotos-do-produto` e peça os anexos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
+
+Antes de tratar ou gerar, confira que cada foto que entra no trabalho já está cadastrada como mídia bruta, ligada ao produto: a de origem e cada referência, inclusive a que vem do álbum de outro produto, como o detalhe de uma etiqueta. A que falta é cadastrada primeiro, por `cadastrar-midia-bruta`, e o tratamento só começa depois. A foto tratada aponta, na relação de origem, cada mídia bruta usada.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
 
@@ -90,6 +93,7 @@ Aceitei o manequim preto, alinhei o enquadramento e a luz sem mudar a modelagem 
 
 ## Pegadinhas
 
+- Uma referência emprestada de outro álbum, como o detalhe de uma etiqueta, parece só um apoio. Ela também é mídia bruta: sem o cadastro, a foto tratada fica sem a origem inteira.
 - A foto amadora parece motivo para pedir nova foto. Só um trecho que impede a leitura fiel pede foto complementar.
 - Uma imagem bonita parece pronta. Fidelidade e apresentação são avaliadas à parte.
 

@@ -3,11 +3,12 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - gerar-imagem-com-ia
     - tratar-foto-de-moda
     - cadastrar-foto-de-moda
+    - cadastrar-midia-bruta
     - procurar-fotos-do-produto
     - escolher-ferramentas-de-imagem
     - escrever-link
@@ -40,6 +41,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de alguém usando. Sem ela, siga `procurar-fotos-do-produto` e peça os anexos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
+
+Antes de tratar ou gerar, confira que cada foto que entra no trabalho já está cadastrada como mídia bruta, ligada ao produto: a de origem e cada referência, inclusive a que vem do álbum de outro produto, como o detalhe de uma etiqueta. A que falta é cadastrada primeiro, por `cadastrar-midia-bruta`, e o tratamento só começa depois. A foto tratada aponta, na relação de origem, cada mídia bruta usada.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
 
@@ -163,10 +166,13 @@ Usei as duas fotos como referência, disse no pedido qual governa a faixa, gerei
 
 ## Pegadinhas
 
+- Uma referência emprestada de outro álbum, como o detalhe de uma etiqueta, parece só um apoio. Ela também é mídia bruta: sem o cadastro, a foto tratada fica sem a origem inteira.
 - A falta da foto do produto sozinho parece pedir nova foto. Os recortes das fotos que já existem servem de referência.
 - Uma imagem gerada por IA não prova o produto real. Ela é referência até a validação.
 - Um resultado fiel à primeira vista parece aprovado: contar botões, bolsos e aplicações em tamanho real acha o que a miniatura esconde.
 - O texto de uma etiqueta ou de um bordado com letras parece certo na miniatura. A geração troca letras: leia-o em tamanho real contra a foto original, e o texto trocado reprova a versão.
+- Uma letra irregular na etiqueta parece erro da geração. A etiqueta real pode ser bordada à máquina, com letra torta: o que reprova é um sinal que a peça não tem, como um ponto ou uma exclamação, e a foto de detalhe da etiqueta decide.
+- Pedir o traço exato de uma etiqueta parece questão de insistir. Na foto da peça inteira ela ocupa poucas dezenas de pixels, e a geração devolve letras regulares: diga o limite à pessoa em vez de repetir a edição.
 
 ## Scripts disponíveis
 

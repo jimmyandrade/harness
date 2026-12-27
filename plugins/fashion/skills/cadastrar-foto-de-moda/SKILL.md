@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.3"
   aliases:
     - definir-foto-de-moda
   related:
@@ -39,6 +39,8 @@ A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
 
 Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual peça é ou se foi gerada por IA, leva a foto junto: envie o arquivo, ou uma folha de contato com os nomes na ordem, pela ferramenta de envio de arquivo da sessão, na mesma resposta da pergunta.
+
+A pergunta sobre uma foto só leva essa foto, sozinha e num tamanho em que dê para responder, e não só a folha de contato do lote. O parágrafo da pergunta traz o nome do arquivo com o link do registro e o link da foto na origem, como o álbum. Quando a pergunta vai num quadro que não mostra link nem imagem, o texto da resposta a repete com os dois links.
 
 Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`. A foto como foi captada entra como mídia bruta por `cadastrar-midia-bruta`, com o arquivo e o nome originais. Foto bruta nunca vai para o campo da foto tratada.
 
@@ -216,10 +218,13 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 
 ## Pegadinhas
 
+- A folha de contato enviada antes parece bastar para a pergunta. A pessoa lê a pergunta longe da folha e sem link: a foto e os links vão junto da pergunta.
 - Uma consulta à lista de fotos que devolve erro não é motivo para parar: leia a mensagem e tente a rota de fonte de dados antes de dizer que não alcançou a lista.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
+- Duas versões da mesma foto em revisão, com o mesmo título, parecem um registro só no link. Ao pedir a aprovação, diga o que distingue cada uma, e quando o link que a pessoa manda não é o da versão em pauta, pergunte antes de gravar.
+- A leitura de uma página com `ntn api` parece terminar sozinha. Sem a entrada padrão fechada, ela trava, e o comando seguinte do mesmo bloco nunca roda.
 
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 
@@ -230,7 +235,7 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 
 ## Scripts disponíveis
 
-- `read_photo.py` imprime em JSON a orientação e a data EXIF, o tamanho como a pessoa vê, os rótulos do Vision, as pessoas, o texto e a área de atenção de uma foto, e grava a miniatura na orientação certa. Só roda num macOS com `swiftc`.
+- `read_photo.py` imprime em JSON a orientação e a data EXIF, o tamanho como a pessoa vê, os rótulos do Vision, as pessoas, o texto e a área de atenção de uma foto, e grava a miniatura na orientação certa. Um pedido do Vision que falha, como a leitura de texto num original grande, sai em `failed`, e o resto da leitura vale. Só roda num macOS com `swiftc`.
 - `read_photo.swift` é compilado por `read_photo.py`. Não rode este arquivo direto.
 - `notion_upload.py` envia um arquivo ao Notion e cria uma página pela linha de comando `ntn`, com a entrada fechada. Não conhece lista nem propriedade: o corpo da página vem do mapeamento do projeto.
 - `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.

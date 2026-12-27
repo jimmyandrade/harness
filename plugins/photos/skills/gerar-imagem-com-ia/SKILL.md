@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -120,8 +120,11 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
 - O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
 - O limite de uso é por modelo e a tela não mostra quanto falta. No Nano Banana 3, a geração seguinte a uma que deu certo falhou com "Você atingiu o limite de uso" e "Não houve cobrança por esta geração", e `Tentar de novo` falhou igual minutos depois. O Nano Banana 2.1 gerou em seguida. Diga à pessoa que o modelo barrou e pergunte se ela espera ou troca de modelo, com o que muda no fundo.
-- `Reutilizar comando`, no lote que falhou, devolve o pedido e as referências à caixa: troque o modelo no chip de configurações e envie, sem redigitar.
+- `Reutilizar comando` devolve o pedido e as referências à caixa, e também o modelo daquela geração: confira o chip de configurações e troque o modelo antes de enviar.
+- Texto digitado depois de `Reutilizar comando` pode entrar no meio do pedido antigo, e o atalho de selecionar tudo pode não pegar o pedido inteiro. Para um pedido novo, apague o antigo, leia a caixa e só então envie.
 - `Baixar lote` salva as candidatas num `download.zip`, que escreve por cima do `download.zip` do lote anterior: extraia cada lote antes de baixar o seguinte. O nome de arquivo dentro dele pode ter um caractere que o `unzip` recusa ("Illegal byte sequence"): extraia com o `zipfile` do Python e dê um nome novo.
+- O navegador pode abrir uma janela de salvar a cada download, que só a pessoa vê e responde. Avise na hora, com a pasta e o nome que o Flow sugere, e espere o aviso dela.
+- Antes de abrir um arquivo baixado, confira se a hora dele é posterior ao clique. Um `download.zip` de um lote anterior, ainda na pasta, tem o mesmo nome e outras imagens.
 - O Nano Banana 2.1 entregou JPEG de 896 × 1200, sem canal alfa.
 
 #### Não confirmado na documentação nem na tela
