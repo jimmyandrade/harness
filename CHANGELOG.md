@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.189.0](https://github.com/jimmyandrade/harness/compare/v1.188.0...v1.189.0) (2026-12-27)
+
+
+### Features
+
+* **enviar-mensagem-no-slack:** keep Slack for the team when the project says so ([#2269](https://github.com/jimmyandrade/harness/issues/2269)) ([10959e8](https://github.com/jimmyandrade/harness/commit/10959e864c5acdddbf6618efd02c4c62f3b3aefc))
+
 ## [1.188.0](https://github.com/jimmyandrade/harness/compare/v1.187.0...v1.188.0) (2026-12-27)
 
 
