@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.3.3"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
@@ -52,7 +52,7 @@ Com `tecido e aplicação`, a variante não guarda cuidado: não crie nem sugira
 
 ### Passo 2
 
-Leia os cuidados de cada tecido e aplicação na página dele, com o link da fonte, que vem da ficha do fornecedor gravada por `definir-tecido`, ou o comentário de quem informou o cuidado. Não escreva cuidado de memória nem copie de outro tecido, mesmo do mesmo fornecedor. Tecido sem cuidados na ficha: cobre do fornecedor por `definir-tecido`, diga que a variante fica sem cuidados gravados e pare nela.
+Leia os cuidados de cada tecido e aplicação na página dele, com o link da fonte, que vem da ficha do fornecedor gravada por `definir-tecido`, ou o comentário de quem informou o cuidado. Não escreva cuidado de memória nem copie de outro tecido, mesmo do mesmo fornecedor. Tecido com o campo de cuidados vazio e o arquivo da ficha na página: abra o arquivo, leia todas as páginas e grave os cuidados que ele traz, por `definir-tecido`, sem perguntar à pessoa. Tecido sem cuidados na ficha: cobre do fornecedor por `definir-tecido`, diga que a variante fica sem cuidados gravados e pare nela.
 
 Com `Banco de cuidados`, ligue o cuidado da lista em vez de escrever texto solto. Cuidado que a ficha pede e a lista não tem é dito na resposta, e a pessoa decide se entra na lista.
 
@@ -138,8 +138,9 @@ Se você usar um símbolo que só existe numa edição mais nova que a citada pe
 
 Se você completar o cuidado de um tecido sem ficha pelo que parece certo para a fibra, a etiqueta promete um tratamento que ninguém testou.
 
-1. Cobre o cuidado do fornecedor por `definir-tecido`.
-2. Deixe a variante sem cuidados gravados até a ficha chegar.
+1. Abra antes o arquivo da ficha que a página do tecido guarda: o cuidado pode estar lá, sem ter sido gravado.
+2. Sem ele, cobre o cuidado do fornecedor por `definir-tecido`.
+3. Deixe a variante sem cuidados gravados até a ficha chegar.
 
 ### Padrão escolhido em silêncio
 
