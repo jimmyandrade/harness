@@ -64,3 +64,22 @@ Funcionalidade: Inscrever na oportunidade
       Então ela compara as duas medidas sem perguntar a ninguém
       E pergunta à organização se a marca tem autorização para levar a arara
       Mas não pergunta se a arara cabe no espaço
+
+  Regra: A expografia se lê antes de toda pré-inscrição
+
+    Exemplo: Cadastro e política de expografia existem
+      Dado que a lista de bens tem os móveis em uso na expografia e a lista de políticas tem a de expografia
+      Quando a pessoa pede uma pré-inscrição
+      Então a habilidade lê as duas antes de preencher
+      E não cita um bem baixado ou marcado como fora da expografia
+
+    Exemplo: Não existe política de expografia
+      Dado que a lista de políticas não tem nenhuma de expografia
+      Quando a pessoa pede uma pré-inscrição
+      Então a habilidade cria a política só com as regras que a pessoa ou os registros já deram
+      E mostra o link
+
+    Exemplo: As fontes se contradizem
+      Dado que o cadastro tem uma arara que a política diz que a marca não usa mais
+      Quando a habilidade lê as duas fontes
+      Então ela pergunta à pessoa qual vale antes de preencher
