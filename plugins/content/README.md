@@ -94,6 +94,7 @@ flowchart LR
   escrever_copywriting --> redigir_com_tom_de_voz
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
+  escrever_legenda_do_post --> editar_video_curto
   escrever_legenda_do_post --> extrair_historia
   escrever_legenda_do_post --> procurar_antes_de_perguntar
   escrever_legenda_do_post --> redigir_com_tom_de_voz

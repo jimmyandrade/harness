@@ -24,6 +24,12 @@
       "prompt": "Poste este vídeo de produto no TikTok: <arquivo do vídeo>. A base de conhecimento tem as sessões de uma consultoria sobre a rede.",
       "expected_output": "Antes de escrever, a habilidade acha na base de conhecimento todas as sessões da consultoria e lê cada uma na íntegra, sem parar na página de estratégia que as resume. A legenda segue o que elas dizem de tamanho, linguagem e CTA. A resposta traz o link de cada fonte lida e o que ela decidiu na legenda. Se duas fontes discordarem, a resposta mostra as duas e pergunta.",
       "files": []
+    },
+    {
+      "id": "local-e-capa-antes-de-publicar",
+      "prompt": "Poste este vídeo no TikTok: <vídeo gravado numa feira que acontece em mais de uma cidade>.",
+      "expected_output": "A habilidade acha no registro do evento a edição em que o vídeo foi gravado e propõe o local dela, com a fonte, sem usar a cidade da marca nem a sugestão da rede. Mostra uma capa escolhida, no modelo do design system, no mesmo pedido de sim da legenda. Sem capa aprovada, diz que ela falta e não trata o post como pronto.",
+      "files": []
     }
   ]
 }
