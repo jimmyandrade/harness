@@ -3,9 +3,10 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - gerar-imagem-com-ia
+    - definir-tecido
     - tratar-foto-de-moda
     - cadastrar-foto-de-moda
     - cadastrar-midia-bruta
@@ -48,7 +49,7 @@ Diga se a foto serve de referência e o que será corrigido. Peça uma foto comp
 
 ### Passo 2
 
-Antes de gerar, analise as imagens e leia a peça: modelagem, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. O nome e o material de cada peça vêm do registro do produto e do que a pessoa disse, nunca só da imagem, onde renda parece crochê. Sem o material no registro, pergunte antes de gerar. Não invente característica que não aparece na imagem nem foi dita.
+Antes de gerar, analise as imagens e leia a peça: modelagem, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. O nome e o material de cada peça vêm do registro do produto e do que a pessoa disse, nunca só da imagem, onde renda parece crochê. Sem o material no registro, procure o tecido da peça por `definir-tecido`, mostre o candidato e peça a confirmação antes de gerar; sem candidato, pergunte. Não invente característica que não aparece na imagem nem foi dita.
 
 Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria. O mesmo vale para etiqueta externa: confirme se a peça tem uma e onde, e o pedido só manda preservar a que foi confirmada.
 
@@ -131,7 +132,7 @@ Se você priorizar o visual de catálogo, o rosto e o cabelo mudam e a foto pare
 Se você nomear a peça pela imagem, uma renda vira crochê e a peça de outro produto da marca fica sem nome.
 
 1. Leia nome e material no registro e no que a pessoa disse, de cada peça visível.
-2. Sem o registro, pergunte antes de gerar e de gravar.
+2. Sem o registro, procure o tecido por `definir-tecido` e confirme o candidato antes de gerar e de gravar.
 
 ### Pessoa modelo sem características
 

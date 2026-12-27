@@ -1,11 +1,11 @@
 ---
 name: definir-tecido
-description: Use essa habilidade sempre que chegar um tecido ou uma amostra pesquisada, uma ficha técnica, uma etiqueta ou uma composição, para cadastrar, avaliar, corrigir ou completar o tecido, mesmo sem dizer cadastro. NÃO use para mover o estoque, lançar a compra nem acompanhar a produção do produto.
+description: Use essa habilidade sempre que chegar um tecido ou uma amostra pesquisada, uma ficha técnica, uma etiqueta ou uma composição, para cadastrar, avaliar, corrigir ou completar o tecido, mesmo sem dizer cadastro, ou para achar de que tecido uma peça pronta foi feita. NÃO use para mover o estoque, lançar a compra nem acompanhar a produção do produto.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.14.2"
+  version: "0.15.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -85,7 +85,7 @@ Foto do verso é do mesmo tecido: guarde as duas faces. Bandeira, o mostruário 
 
 Fabricante e loja onde se comprou podem ser empresas diferentes, como numa ponta de estoque. Grave cada uma no seu dado, e não troque a fabricante da etiqueta pela loja. Coleção em que a pessoa quer usar o tecido, ou quer verificar se ele se encaixa, é candidata, não decisão. Fora de linha, ou talvez esgotado, é disponibilidade, com a data e quem disse.
 
-Qual é o tecido de um produto pronto: compare na máquina a foto do produto com as fotos em `Campo das evidências visuais`, mostre os candidatos e peça a confirmação. Semelhança não é prova.
+Tecido de um produto pronto: corte os candidatos pelo que a pessoa e o registro dizem, como fornecedora, comprado, composição e cor; campo vazio não tira candidato. Abra as fotos em `Campo das evidências visuais` de cada um e compare motivo, traço, escala, cor e textura. Mostre o candidato com o link, o que bateu, o que não deu para conferir e os descartados, e peça a confirmação. Semelhança não é prova.
 
 ### Passo 3
 
@@ -250,6 +250,7 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - A pessoa descarta uma amostra: grave a situação e a razão, e mantenha a página.
 - A ficha não diz a cor: pergunte. Não crie página sem cor quando o tecido tem mais de uma.
 - O mesmo tecido em duas cores tem duas páginas, mas conta uma vez na etiqueta da variante, como `definir-composicao-textil` monta.
+- Nenhuma foto bate com a peça: diga quais abriu e quais não têm foto, e pergunte.
 - A ficha diz que o tecido é estampado e a estampa não está em `Banco de estampas`: pergunte antes de criar.
 - A ficha ou a pessoa dá duas tramas, como sarja e cetim, e `Tramas por tecido` é 1: pergunte qual fica. Não grave as duas.
 - A fibra não tem sigla em `Siglas das fibras`: pergunte a sigla antes de criar a linha.
