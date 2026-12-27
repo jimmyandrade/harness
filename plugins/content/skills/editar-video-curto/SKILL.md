@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.9.1"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -61,7 +61,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   eyesY: 650
   minFontShare: 0.67
 # `Zonas do TikTok` traz só o que muda em relação às `Zonas do Reel`. A busca no alto foi medida num post aberto no celular e vai até 219.
-# A etiqueta do produto ou do local começa em 1491, e os botões, em 900. `bottom` é mais alto que a etiqueta por seguir a medida de terceiros do modelo de anúncio do TikTok.
+# A etiqueta do produto ou do local começa em 1491, e os botões, em 900. `bottom` segue o modelo oficial de anúncio do TikTok, que reserva 660 embaixo.
+# Esse modelo também reserva 300 no lado dos botões, nos 1080 de baixo. Para um vídeo que vai virar anúncio, use `right` em 780.
 "Zonas do TikTok":
   bottom: 1260
   right: 900
