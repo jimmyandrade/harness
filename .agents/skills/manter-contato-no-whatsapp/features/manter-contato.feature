@@ -29,7 +29,7 @@ Funcionalidade: Manter o contato no WhatsApp
     Exemplo: Pessoa interessada sem cadastro na loja
       Dado que a pessoa da conversa demonstrou interesse num produto e não tem cliente na loja
       Quando a dona fecha a lista
-      Então ela procura a pessoa em cada canal de Canais com cadastro de clientes, por definir-cliente-da-loja
+      Então ela procura a pessoa em cada canal que o banco dos canais de venda diz ter cadastro de clientes, por definir-cliente-da-loja
       E cria o cadastro que falta, sem consentimento de marketing
       E diz o que já existia e o que foi criado em cada canal
 

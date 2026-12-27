@@ -69,3 +69,18 @@ Funcionalidade: Definir o cliente da loja de uma pessoa
       E que a API do meio de pagamento exige o e-mail e o formulário do painel não
       Quando a skill cadastra o cliente nesse canal
       Então ela o cadastra pelo painel, com o nome e o telefone
+
+  Regra: O banco dos canais de venda diz quais canais têm cadastro de clientes
+
+    Exemplo: Canais com e sem cadastro
+      Dado que o banco dos canais de venda marca a loja virtual e o meio de pagamento com cadastro de clientes
+      E que marca o canal de mensagens sem cadastro de clientes
+      Quando a skill cadastra a pessoa
+      Então ela procura e cria o cliente na loja virtual e no meio de pagamento
+      E não procura no canal de mensagens
+
+    Exemplo: Canal sem resposta no banco
+      Dado que a página de um canal não diz se ele tem cadastro de clientes
+      Quando a skill cadastra a pessoa
+      Então ela segue com os outros canais
+      E pergunta à pessoa por esse canal, sem presumir a resposta
