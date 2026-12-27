@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -99,7 +99,7 @@ Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de cons
 
 A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`.
 
-A descrição do item na nota também traz dado: "ARARA 1,20MT CROMADA" dá a medida e a cor, cada uma na sua propriedade.
+A descrição do item na nota também traz dado: "ARARA 1,20MT CROMADA" dá a medida e a cor, cada uma na sua propriedade. A medida sem dizer largura ou altura entra só com o número, e a resposta pergunta qual é.
 
 Característica do bem sem propriedade na lista, como a cor: grave nas observações patrimoniais, diga qual falta e proponha criá-la, com o tipo que outra lista do projeto já usa para o mesmo dado. Com o sim, ou a pedido da pessoa, crie a propriedade, preencha, tire o dado das observações e atualize o mapeamento de dados do projeto.
 
