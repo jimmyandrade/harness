@@ -3,7 +3,7 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -22,7 +22,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Repositório da story da tabela de medidas": ""
 "Caminho da story da tabela de medidas": ""
 "Endereço da story da tabela de medidas": ""
-# `Grade da tabela de medidas` são os tamanhos que toda tabela traz, na ordem e separados por vírgula, como `P, M, G`, mesmo sem estoque de algum, para quem compra comparar as medidas. Vazia: os tamanhos à venda.
+# `Grade da tabela de medidas` são os tamanhos a procurar no registro, na ordem e separados por vírgula, como `P, M, G`. Cada um com medida entra, mesmo sem estoque, para quem compra comparar. Vazia: os tamanhos à venda.
 "Grade da tabela de medidas": ""
 # Vazio: a cor da página do canal.
 "Fundo da tabela de medidas": ""
@@ -47,7 +47,7 @@ Leia as medidas do produto no registro, como as que `definir-molde` guarda, nunc
 
 Sem `Grade da tabela de medidas`, entra cada tamanho à venda, com o nome da variante. Tamanho sem medida registrada fica fora, e a resposta diz qual. Com medidas de um tamanho só e outros à venda, peça as que faltam antes de gerar.
 
-Com a grade preenchida, a tabela traz todos os tamanhos dela, na ordem, mesmo sem estoque de algum e mesmo que o produto tenha um só. O tamanho à venda fora da grade também entra. Faltando a medida de um deles, pergunte à pessoa onde ela está, antes de gerar ou publicar a imagem.
+Com a grade preenchida, procure no registro a medida de cada tamanho dela, inclusive o sem estoque, e ponha na tabela, na ordem, todos os que têm medida. O tamanho à venda fora da grade também entra quando tem medida. O tamanho sem medida registrada fica fora sem impedir a tabela, mesmo que sobre um só, e a resposta diz qual.
 
 Medida que o registro não tem não é inventada nem calculada por gradação a partir de outro tamanho.
 
@@ -101,10 +101,10 @@ Se você usar a função comum de arredondar numa regra que leva até 0,5 para b
 
 ### Tabela com um tamanho só
 
-Se você tirar o tamanho sem estoque de um projeto com `Grade da tabela de medidas`, quem compra não conhece as medidas das peças de construção parecida.
+Se você puser só o M, o que está em estoque, num registro que tem P, M e G, quem compra não conhece as medidas das peças de construção parecida. A tabela só com o M está certa quando só o M foi medido.
 
-1. Siga a grade, e não o estoque.
-2. Sem a medida de um tamanho, pergunte onde ela está. Não a calcule.
+1. Procure a medida de cada tamanho da grade, e não só dos que têm estoque.
+2. Sem a medida de um tamanho, deixe-o fora e diga qual. Não a calcule.
 
 ### Medida exata perdida
 
@@ -140,7 +140,7 @@ Recusei a estimativa, disse o motivo e listei as medidas do P e do GG que faltam
 
 ## Casos-limite
 
-- O produto tem um tamanho só e a grade tem cinco: a tabela traz os cinco, com as medidas registradas.
+- O registro tem um tamanho medido e a grade tem cinco: a tabela traz esse um, e a resposta diz os quatro sem medida.
 - O produto tem medida do corpo e da peça pronta: não misture as duas na mesma tabela sem a legenda dizer qual é cada uma.
 - A medida já é inteira: entra como está.
 - A tabela com muitos tamanhos não cabe com a letra legível: diga isso e proponha a mudança na story, sem tirar tamanho.
