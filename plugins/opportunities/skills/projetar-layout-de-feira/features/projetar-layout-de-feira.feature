@@ -51,3 +51,18 @@ Funcionalidade: Projetar o layout de uma feira
       Dado que a oportunidade informada tem 0 na quantidade de marcas expositoras
       Quando a habilidade junta os dados
       Então ela pergunta quantas baias acomodar antes de dividir a planta
+
+  Regra: o móvel padrão vem dos registros do negócio
+
+    Exemplo: a política de expografia aponta a arara padrão
+      Dado que `Arara padrão` está vazia nas instruções do projeto
+      E que a política de expografia aponta uma arara como padrão do layout
+      Quando a habilidade monta o mobiliário de cada expositora
+      Então ela usa a medida dessa arara, lida no cadastro do bem
+      Mas não pergunta qual arara usar
+
+    Exemplo: duas araras em uso e nenhuma apontada como padrão
+      Dado que a lista de ativos tem duas araras em uso e a política não aponta a padrão
+      Quando a habilidade monta o mobiliário de cada expositora
+      Então ela pergunta qual vale e grava a resposta na política
+      Mas não grava o nome da arara nas instruções do projeto

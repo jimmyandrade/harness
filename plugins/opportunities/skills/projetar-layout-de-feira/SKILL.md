@@ -3,12 +3,13 @@ name: projetar-layout-de-feira
 description: Projeta opções de layout de uma feira, com baias de mesma área e visibilidade e araras, mesas e cadeiras por expositora. Usada quando o negócio organiza ou cota uma feira e precisa da planta de baias. NÃO serve para conferir mapa pronto nem escolher baia como expositora.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   aliases:
     - layout
   related:
     - analisar-regulamento-da-oportunidade
     - definir-ativo-imobilizado
+    - definir-politica
     - escolher-ferramentas-de-imagem
     - evoluir-habilidade
     - procurar-oportunidade
@@ -24,11 +25,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Usar corredor de acesso` é `true` quando o corredor de acesso entra no layout e `false` quando fica livre.
 "Usar corredor de acesso": true
 "Araras por expositora": 1
-# `Arara padrão` é o nome do bem, na lista de ativos imobilizados, cuja medida vale como a arara média de cada expositora. Vazio: use a arara que o negócio leva aos pontos de contato; com mais de uma, pergunte.
+# `Arara padrão` é o nome do bem, na lista de ativos imobilizados, cuja medida vale como a arara média de cada expositora. Vazio, o recomendado: o Passo 3 a lê nos registros do negócio.
 "Arara padrão": ""
 # `Mesas por expositora` é `1` ou `2`. Vazio: pergunte.
 "Mesas por expositora": ""
-# `Mesa padrão` é o nome do bem, na lista de ativos imobilizados, cuja medida vale como a mesa média de cada expositora. Vazio: use a mesa que o negócio leva aos pontos de contato; com mais de uma, pergunte.
+# `Mesa padrão` é o nome do bem, na lista de ativos imobilizados, cuja medida vale como a mesa média de cada expositora. Vazio, o recomendado: o Passo 3 a lê nos registros do negócio.
 "Mesa padrão": ""
 "Cadeiras por expositora": 1
 # `Expositoras na varanda` vale só quando a planta tem varanda.
@@ -61,6 +62,12 @@ O número de baias a acomodar vem da propriedade numérica da oportunidade que d
 ### Passo 3
 
 Monte o mobiliário de cada expositora pelos parâmetros: `Araras por expositora` da `Arara padrão`, `Mesas por expositora` da `Mesa padrão` e `Cadeiras por expositora`. A medida vem do cadastro do bem, por `definir-ativo-imobilizado`. Com varanda, ponha nela `Expositoras na varanda`. Com `Usar corredor de acesso`, o corredor de acesso entra no layout.
+
+O móvel do negócio muda sem aviso, então leia-o nos registros a cada projeto. Com `Arara padrão` ou `Mesa padrão` vazia, siga esta ordem:
+
+1. O móvel que a política de expografia, na lista de políticas, aponta como padrão do layout.
+2. O bem em uso que o negócio leva aos pontos de contato, na lista de ativos imobilizados.
+3. Com mais de um e sem padrão apontado, pergunte qual vale e grave a resposta na política por `definir-politica`, nunca nas instruções do projeto.
 
 ### Passo 4
 
@@ -100,7 +107,7 @@ Se você dividir a planta só pela área, uma baia na frente da entrada ganha de
 
 Se você usar uma medida média de arara ou de mesa sem ler o cadastro, a baia não comporta o que a expositora leva.
 
-1. Leia a medida do bem em `Arara padrão` e `Mesa padrão`.
+1. Ache a arara e a mesa padrão como o Passo 3 manda e leia a medida no cadastro do bem.
 2. Sem medida no cadastro, pergunte.
 
 ## Exemplos de entrada e saída

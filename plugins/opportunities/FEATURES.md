@@ -237,7 +237,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
   - Lives at `plugins/opportunities/skills/projetar-layout-de-feira/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
   - Asks for the technical floor plans and confirms in one question what the plan does not show, such as pillars, balcony, toilets, spans, aisles, entrance, and the area variation threshold
   - Reads the fair from the contact points, then the opportunities, then the request, and the number of stalls from the opportunity, asking when it is missing or zero
-  - Takes the racks, tables, and chairs per exhibitor from the project parameters, with the measures of the fixed assets they name
+  - Takes the number of racks, tables, and chairs per exhibitor from the project parameters, and reads which rack and table are the standard from the exhibition policy and the fixed assets
   - Returns options A, B, C with strategy, stalls, balcony, aisle flow, facing, islands, feeling, visibility, and entrance reading, and offers the images
   - Checks every option with validar-layout-de-feira before delivering
 - **Test Criteria**:
