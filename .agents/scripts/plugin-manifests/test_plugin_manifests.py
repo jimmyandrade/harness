@@ -103,6 +103,17 @@ class PluginManifestsTest(unittest.TestCase):
         write(self.root, Path("node_modules") / "harness" / manifests.CLAUDE_PLUGIN, PLUGIN)
         self.assertEqual(manifests.check(self.root), [])
 
+    def test_a_plugin_manifest_in_a_claude_worktree_passes(self) -> None:
+        write(self.root, manifests.CLAUDE_PLUGIN, PLUGIN)
+        write(self.root, manifests.WORKTREES / "some-branch" / manifests.CLAUDE_PLUGIN, PLUGIN)
+        self.assertEqual(manifests.check(self.root), [])
+
+    def test_a_nested_plugin_manifest_elsewhere_in_claude_or_worktrees_fails(self) -> None:
+        for directory in (Path(".claude") / "plugins" / "example", Path("worktrees") / "example"):
+            with self.subTest(directory=directory):
+                write(self.root, directory / manifests.CLAUDE_PLUGIN, PLUGIN)
+                self.assertIn(f"{directory / manifests.CLAUDE_PLUGIN}: {manifests.NESTED_PLUGIN}", manifests.check(self.root))
+
     def test_this_repository_and_the_business_example_pass(self) -> None:
         self.assertEqual(manifests.check(CORE), [])
         self.assertEqual(manifests.check(copy_business_example(self.root)), [])
