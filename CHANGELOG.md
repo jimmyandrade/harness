@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.191.0](https://github.com/jimmyandrade/harness/compare/v1.190.0...v1.191.0) (2026-12-27)
+
+
+### Features
+
+* **anexar-arquivo-no-notion:** show the product photo as the icon and cover of its pages ([#2274](https://github.com/jimmyandrade/harness/issues/2274)) ([999546d](https://github.com/jimmyandrade/harness/commit/999546d8b96c416611a38f39e5f62b08896032dd))
+* **retail:** check the size chart before and after the TikTok Shop sync ([#2275](https://github.com/jimmyandrade/harness/issues/2275)) ([6b6fe0a](https://github.com/jimmyandrade/harness/commit/6b6fe0a3d1874dcc56f57cd7cc4fd186c3542956))
+
 ## [1.190.0](https://github.com/jimmyandrade/harness/compare/v1.189.0...v1.190.0) (2026-12-27)
 
 
