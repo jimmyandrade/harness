@@ -157,6 +157,8 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Uses the chart a channel builds from fields only as `Tabela de medidas nativa do canal` says
   - Checks each number of the image against the registry, and notes the exact and the shown measurements and the image file in a dated comment on the product page
   - Puts the product name in the title of the image and in the file name, in lowercase with hyphens, so the chart of one product is not sent to another
+  - Puts the brand in the place and with the colors that `Marca da tabela de medidas` says, and checks them in the image
+  - Keeps a preposition on the line of the word that follows it when a text of the image breaks in two
   - Does not calculate the pattern or publish the product
 - **Test Criteria**:
   - [x] The skill is present at that path

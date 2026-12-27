@@ -75,6 +75,22 @@ Funcionalidade: Montar a tabela de medidas do produto
       Então o título de cada imagem traz o nome do produto dela
       E os arquivos são `short-azul-tabela-de-medidas.png` e `short-listrado-tabela-de-medidas.png`
 
+  Regra: a preposição fica na linha da palavra seguinte
+
+    Exemplo: Nome de medida que não cabe numa linha
+      Dado que a coluna da medida "Comprimento da manga" só comporta uma palavra longa por linha
+      Quando a habilidade gera a tabela de medidas
+      Então a primeira linha é "Comprimento"
+      E a segunda linha é "da manga"
+
+  Regra: a marca segue o design system
+
+    Exemplo: Projeto que põe o isologo no topo
+      Dado que `Marca da tabela de medidas` é o isologo no topo, com o gradiente
+      Quando a habilidade gera a tabela de medidas
+      Então o isologo aparece acima da tabela, com o gradiente
+      E nenhuma marca aparece embaixo dela
+
   Regra: medida de roupa não se estima
 
     Exemplo: Pedido para estimar os tamanhos que faltam

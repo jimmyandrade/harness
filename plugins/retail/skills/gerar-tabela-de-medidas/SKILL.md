@@ -1,9 +1,9 @@
 ---
 name: gerar-tabela-de-medidas
-description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
+description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto vai a um canal, precisa do guia de tamanhos ou de refazer a tabela, mesmo sem pedi-la, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -26,7 +26,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Grade da tabela de medidas": ""
 # Vazio: a cor da página do canal.
 "Fundo da tabela de medidas": ""
-# Vazia: a marca do projeto.
+# `Marca da tabela de medidas` diz qual marca entra, em que lugar e com quais cores, como `isologo no topo, com o gradiente`. Vazia: a marca do projeto, como a story a desenha.
 "Marca da tabela de medidas": ""
 # `Arredondamento da tabela de medidas` é a regra da medida mostrada, como `até 0,5 para baixo, acima de 0,5 para cima`. Vazio: a tabela mostra o valor exato.
 "Arredondamento da tabela de medidas": ""
@@ -69,6 +69,8 @@ Com `Aviso da tabela de medidas` preenchido, o rodapé traz esse texto, palavra 
 
 O nome de medida que quem compra pode não conhecer, como “gancho” ou “cós”, vem depois das palavras comuns que dizem onde ela é tirada na peça, como “faixa da cintura (cós)”.
 
+Quando um texto da imagem quebra em duas linhas, a preposição desce com a palavra seguinte: “Comprimento” e, embaixo, “da manga”, nunca “Comprimento da” e “manga”.
+
 ### Passo 4
 
 Abra a imagem e confira antes de entregar:
@@ -76,7 +78,9 @@ Abra a imagem e confira antes de entregar:
 - [ ] O título, com o nome do produto da tabela, para quem a sobe num canal ver de quem ela é.
 - [ ] Cada número, contra a medida do registro depois do arredondamento.
 - [ ] Todos os tamanhos que o Passo 1 manda entrar, na ordem.
-- [ ] A marca, o fundo, a legenda e o aviso, sem corte nem sobreposição.
+- [ ] A marca, no lugar e com as cores que `Marca da tabela de medidas` diz.
+- [ ] O fundo, a legenda e o aviso, sem corte nem sobreposição.
+- [ ] As quebras de linha: nenhuma linha termina em preposição.
 - [ ] A leitura no tamanho em que o canal mostra a imagem no celular.
 
 ### Passo 5
