@@ -78,6 +78,7 @@ flowchart LR
   end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
+    definir_politica["definir-politica"]
   end
   subgraph travel["travel"]
     definir_viagem["definir-viagem"]
@@ -174,9 +175,11 @@ flowchart LR
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
   inscrever_na_oportunidade --> consultar_responsavel_pela_oportunidade
   inscrever_na_oportunidade --> criar_oportunidade
+  inscrever_na_oportunidade --> definir_ativo_imobilizado
   inscrever_na_oportunidade --> definir_empresa
   inscrever_na_oportunidade --> definir_inscricao
   inscrever_na_oportunidade --> definir_pessoa
+  inscrever_na_oportunidade --> definir_politica
   inscrever_na_oportunidade --> definir_reserva
   inscrever_na_oportunidade --> definir_roteiro_de_video
   inscrever_na_oportunidade --> definir_tarefa
