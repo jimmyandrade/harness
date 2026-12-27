@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.192.0](https://github.com/jimmyandrade/harness/compare/v1.191.0...v1.192.0) (2026-12-27)
+
+
+### Features
+
+* **gerar-imagem-com-ia:** use Flow references and editor, and rebuild transparency from captures ([#2277](https://github.com/jimmyandrade/harness/issues/2277)) ([e587063](https://github.com/jimmyandrade/harness/commit/e587063412ce24c800b86fc43cb34bdfae22da06))
+* **gerar-tabela-de-medidas:** keep the preposition with the next word and check the brand ([#2278](https://github.com/jimmyandrade/harness/issues/2278)) ([a172139](https://github.com/jimmyandrade/harness/commit/a17213911313c7acf5d7d9440f9d22e0dfded589))
+* **retail:** publish to app channels through the API and give every sized product its size chart ([#2279](https://github.com/jimmyandrade/harness/issues/2279)) ([53310b9](https://github.com/jimmyandrade/harness/commit/53310b9285a63528a8ebf8f8764cf894b378f910))
+
 ## [1.191.0](https://github.com/jimmyandrade/harness/compare/v1.190.0...v1.191.0) (2026-12-27)
 
 
