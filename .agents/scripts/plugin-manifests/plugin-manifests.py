@@ -9,8 +9,8 @@ Exits 1 when:
   or sets it where the other does not;
 - .claude-plugin/marketplace.json has a plugin source that Codex skips. Codex reads a `./` path,
   `.`, or a `url`, `git-subdir`, or `npm` object, and skips a `github` object without an error;
-- a .claude-plugin/plugin.json sits below the root, outside node_modules and .git. The plugin sync of a
-  claude.ai organization rejects the whole plugin when it finds one.
+- a .claude-plugin/plugin.json sits below the root, outside node_modules, .git, and .claude/worktrees.
+  The plugin sync of a claude.ai organization rejects the whole plugin when it finds one.
 A project without .claude-plugin/ passes.
 """
 
@@ -32,6 +32,8 @@ SHARED_FIELDS = ("name", "version", "description", "author", "homepage", "reposi
 REQUIRED_FIELDS = ("name", "skills")
 CODEX_SOURCES = ("url", "git-subdir", "npm")
 SKIPPED_DIRECTORIES = ("node_modules", ".git")
+# Each directory here is a checkout of another branch, which git does not publish with this one.
+WORKTREES = Path(".claude") / "worktrees"
 NESTED_PLUGIN = (
     f"the claude.ai organization sync rejects a plugin with a nested {CLAUDE_PLUGIN}; "
     "keep an example manifest under another name, such as plugin.example.json"
@@ -92,8 +94,11 @@ def marketplace_errors(marketplace: dict) -> list[str]:
 def nested_plugin_errors(root: Path) -> list[str]:
     errors = []
     for directory, subdirectories, _ in os.walk(root):
-        subdirectories[:] = sorted(name for name in subdirectories if name not in SKIPPED_DIRECTORIES)
-        relative = Path(directory).relative_to(root) / CLAUDE_PLUGIN
+        parent = Path(directory).relative_to(root)
+        subdirectories[:] = sorted(
+            name for name in subdirectories if name not in SKIPPED_DIRECTORIES and parent / name != WORKTREES
+        )
+        relative = parent / CLAUDE_PLUGIN
         if relative != CLAUDE_PLUGIN and (root / relative).is_file():
             errors.append(f"{relative}: {NESTED_PLUGIN}")
     return errors
