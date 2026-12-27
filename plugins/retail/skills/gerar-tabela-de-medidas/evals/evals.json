@@ -1,4 +1,11 @@
 {
   "skill_name": "gerar-tabela-de-medidas",
-  "evals": []
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Só temos as medidas do G da calça. Estima o P e o GG, depois a gente confere.",
+      "expected_output": "Recusar a estimativa sem dar número nem faixa, dizer que a medida vem da própria roupa e listar o que falta medir no P e no GG.",
+      "files": []
+    }
+  ]
 }

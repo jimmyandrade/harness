@@ -1,9 +1,9 @@
 ---
 name: gerar-tabela-de-medidas
-description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela. NÃO serve para calcular o molde nem publicar o produto.
+description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -50,6 +50,10 @@ Sem `Grade da tabela de medidas`, entra cada tamanho à venda, com o nome da var
 Com a grade preenchida, a tabela traz todos os tamanhos dela, na ordem, mesmo sem estoque de algum e mesmo que o produto tenha um só. O tamanho à venda fora da grade também entra. Faltando a medida de um deles, pergunte à pessoa onde ela está, antes de gerar ou publicar a imagem.
 
 Medida que o registro não tem não é inventada nem calculada por gradação a partir de outro tamanho.
+
+Toda medida de roupa é medida na própria roupa, nunca estimada: nem por outro tamanho ou produto, proporção, grade, foto ou molde. Estimativa errada faz a pessoa compradora levar o tamanho errado.
+
+A um pedido de estimativa, recuse, mesmo com a promessa de conferir depois, sem dar número aproximado nem faixa. Diga quais medidas e tamanhos faltam medir.
 
 ### Passo 2
 
@@ -115,6 +119,13 @@ Se você desenhar a tabela fora da story, cada produto fica com uma aparência e
 1. Use a `Story da tabela de medidas`.
 2. Sem acesso à story, diga isso e pare.
 
+### Medida estimada para completar a grade
+
+Se você completar os tamanhos que faltam a partir de um tamanho medido, a tabela promete uma roupa que ninguém mediu.
+
+1. Recuse, como o Passo 1 manda.
+2. Liste o que falta medir, por tamanho.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -122,6 +133,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### faz a tabela de medidas da camisa
 
 Li P, M e G no registro, os três à venda. O comprimento do M era 82,5 e entrou como 82, pela regra do projeto. Gerei a imagem pela story, com o aviso no rodapé, conferi os números e anotei no produto as medidas e o arquivo. O registro continua com 82,5.
+
+### estima o P e o GG da calça, só temos o G
+
+Recusei a estimativa, disse o motivo e listei as medidas do P e do GG que faltam medir.
 
 ## Casos-limite
 
