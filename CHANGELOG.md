@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.193.0](https://github.com/jimmyandrade/harness/compare/v1.192.0...v1.193.0) (2026-12-27)
+
+
+### Features
+
+* **inscrever-na-oportunidade:** read the exhibition assets and policy, and ask only for permission to bring furniture ([#2283](https://github.com/jimmyandrade/harness/issues/2283)) ([a34d7a7](https://github.com/jimmyandrade/harness/commit/a34d7a78fc8662ad2669a11f774a95c5b860997d))
+* **projetar-layout-de-feira:** read the standard furniture from the business records ([#2285](https://github.com/jimmyandrade/harness/issues/2285)) ([401716a](https://github.com/jimmyandrade/harness/commit/401716aa3d9264eb80d30f46f8cccfdd5da56f3e))
+* **redigir-mensagem-para-uma-pessoa:** add season's greetings and report how the tone profile was used ([#2286](https://github.com/jimmyandrade/harness/issues/2286)) ([d21ea61](https://github.com/jimmyandrade/harness/commit/d21ea6155693a829caae45070223bc45abd90c89))
+
+
+### Bug Fixes
+
+* **usar-whatsapp-web:** read the text of menus, button replies and polls ([#2282](https://github.com/jimmyandrade/harness/issues/2282)) ([408d4fe](https://github.com/jimmyandrade/harness/commit/408d4fe612cd619772cbb62952107588fb2d07e8))
+
 ## [1.192.0](https://github.com/jimmyandrade/harness/compare/v1.191.0...v1.192.0) (2026-12-27)
 
 
