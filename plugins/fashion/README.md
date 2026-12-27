@@ -95,6 +95,7 @@ flowchart LR
   definir_molde --> procurar_antes_de_perguntar
   gerar_foto_de_moda --> cadastrar_foto_de_moda
   gerar_foto_de_moda --> cadastrar_midia_bruta
+  gerar_foto_de_moda --> definir_tecido
   gerar_foto_de_moda --> escolher_ferramentas_de_imagem
   gerar_foto_de_moda --> escrever_link
   gerar_foto_de_moda --> gerar_imagem_com_ia
