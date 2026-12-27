@@ -132,6 +132,7 @@ flowchart LR
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
   escrever_texto_de_produto --> redigir_com_tom_de_voz
+  gerar_modelo_3d_de_produto --> gerar_tabela_de_medidas
   gerar_modelo_3d_de_produto --> procurar_antes_de_perguntar
   gerar_modelo_3d_de_produto --> publicar_produto_fisico_na_shopify
   gerar_tabela_de_medidas --> definir_molde
