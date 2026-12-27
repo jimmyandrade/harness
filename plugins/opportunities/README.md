@@ -174,6 +174,7 @@ flowchart LR
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
   inscrever_na_oportunidade --> consultar_responsavel_pela_oportunidade
   inscrever_na_oportunidade --> criar_oportunidade
+  inscrever_na_oportunidade --> definir_ativo_imobilizado
   inscrever_na_oportunidade --> definir_empresa
   inscrever_na_oportunidade --> definir_inscricao
   inscrever_na_oportunidade --> definir_pessoa

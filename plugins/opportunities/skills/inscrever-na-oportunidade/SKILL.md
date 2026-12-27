@@ -3,10 +3,11 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
+    - definir-ativo-imobilizado
     - definir-empresa
     - definir-reserva
     - definir-roteiro-de-video
@@ -92,6 +93,13 @@ Quando a pessoa vai de carro, o veículo vem do cadastro de veículos da viagem.
 Item que o formulário oferece para alugar, como mesa, balcão ou cadeira, e que a empresa leva por conta própria, não se aluga: a resposta é que não precisa, e o item entra nos itens do ponto, por `acompanhar-itens-do-ponto-de-contato`.
 Item pago só se escolhe com o sim da pessoa.
 
+O móvel próprio, como uma arara ou uma mesa, pede uma pergunta só à organização: se ela autoriza a marca a levá-lo.
+Pergunte no campo de observação quando o formulário não trata disso, e não pergunte se o regulamento, o formulário ou a conversa já respondeu.
+
+Se o móvel cabe no espaço, quem responde é você, antes de preencher: compare a medida do espaço com a do bem, lida por `definir-ativo-imobilizado`.
+Nunca leve essa conta à organização.
+Se não cabe, ou se falta a medida do bem, diga à pessoa.
+
 ### Passo 6
 
 Antes de enviar, mostre tudo o que está preenchido, de todas as páginas, sem repetir documento, e peça o sim. Se a inscrição pede um projeto, mostre-o também e não envie sem ele.
@@ -168,6 +176,14 @@ Se você escolher mesa, balcão ou cadeira pagos, a empresa paga por algo que el
 1. Responda que não precisa, quando a empresa leva o item.
 2. Item pago só com o sim da pessoa.
 3. Deixe o item nos itens do ponto, por `acompanhar-itens-do-ponto-de-contato`.
+
+### Medida do próprio móvel perguntada à organização
+
+Se você perguntar se a arara da marca cabe na tenda, a organização recebe uma conta que o cadastro já responde, e a autorização para levá-la fica sem pergunta.
+
+1. Compare a medida do bem com a do espaço.
+2. Pergunte só se a marca pode levar o móvel.
+3. Se a pergunta errada já saiu, edite a resposta com o sim da pessoa.
 
 ### Envio sem a inscrição registrada
 
@@ -258,11 +274,8 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 
 ## Casos-limite
 
-- O campo pede CPF ou CNPJ: digite o CNPJ da empresa. Se só aceita CPF, a pessoa digita.
 - A resposta enviada saiu errada e o link de edição se perdeu: com o sim da pessoa, envie de novo, atualize a mesma inscrição com a hora e o comprovante novos, e diga que a primeira resposta continua com a organização.
 - A conversa tem mais de uma inscrição: a resposta lista todas, com link, status e comprovante, e o que ficou de fora.
-- O formulário pede os produtos: liste as famílias, ou os produtos específicos, do catálogo. Descrição da marca não basta.
-- A resposta já foi enviada e precisa de correção: edite pelo link de edição ou pela aba da pessoa. Sem eles, peça. Não envie o formulário de novo.
 - O formulário pede pagamento: o pagamento não é desta habilidade. Pare e peça à pessoa.
 - O cadastro não tem o contato da empresa: pare e recomende o campo.
 - A inscrição é por e-mail e não por formulário: o texto da mensagem segue `redigir-com-tom-de-voz`, e o envio, a skill de e-mail.
@@ -278,14 +291,9 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 - O telefone do responsável pela marca parece ser o da pessoa. Numa inscrição, o contato é o da empresa, e o do sócio fica no cadastro dele.
 - O campo de telefone parece aceitar qualquer formato legível. O formulário pode validar só os dígitos com o DDD.
 - A aba arrastada pela pessoa parece perdida quando o grupo da sessão some do contexto. O preenchimento fica salvo como rascunho no formulário.
-- O formulário pede RG e CPF do responsável. O agente não os digita.
-- Os dados pessoais do responsável parecem coisa a perguntar. Eles estão no cadastro de pessoas, e só o que ele não tem vira pergunta.
 - O nome do bairro parece dizer se é periferia. Um bairro de classe média pode conter uma vila listada pela prefeitura, e o critério é o da organização.
 - O e-mail da conta de uma plataforma parece igual ao da empresa. Só a conta logada diz qual é, e a conferência mostra de onde veio.
-- O CNPJ parece dado sensível como o CPF. É da empresa: o agente o lê no cadastro e o digita.
-- O campo dos produtos parece aceitar a descrição da marca. Ele pede o que a marca vende, em famílias ou peças.
 - O print da confirmação parece trabalho da pessoa, porque ela vê a tela. Quem tira e anexa é você, na aba, no mesmo instante.
-- O link do formulário parece o caminho para corrigir a resposta. Depois do envio ele abre em branco. A correção é o link de edição da confirmação.
 
 ## Scripts disponíveis
 

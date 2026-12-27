@@ -54,3 +54,13 @@ Funcionalidade: Inscrever na oportunidade
       Quando um campo precisa de correção
       Então a habilidade edita a resposta pela aba de confirmação da pessoa ou pelo link de edição guardado
       Mas não abre o formulário de novo nem envia uma segunda inscrição
+
+  Regra: Do móvel próprio a organização só responde a autorização
+
+    Exemplo: Arara que cabe no espaço
+      Dado que o cadastro de bens tem a medida da arara e o formulário traz a medida do espaço
+      E que nem o formulário nem o regulamento dizem se a marca pode levar a arara
+      Quando a habilidade preenche a observação
+      Então ela compara as duas medidas sem perguntar a ninguém
+      E pergunta à organização se a marca tem autorização para levar a arara
+      Mas não pergunta se a arara cabe no espaço

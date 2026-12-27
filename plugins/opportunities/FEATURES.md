@@ -146,8 +146,9 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Fill in the registration or the form that the organization of an opportunity asks for
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/inscrever-na-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.6.0
+  - Lives at `plugins/opportunities/skills/inscrever-na-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.7.0
   - Takes the data of the business from the registry, and leaves identity data for the person to type
+  - Asks the organization only for permission to bring the brand's own furniture, and checks by itself whether it fits the space
   - Shows everything filled in and sends only after a yes
 
 ### organizar-ponto-de-contato
