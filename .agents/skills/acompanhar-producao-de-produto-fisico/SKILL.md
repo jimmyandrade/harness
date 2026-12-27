@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
   related:
+    - anexar-arquivo-no-notion
     - definir-tarefa
     - evoluir-habilidade
     - gerenciar-estoque
@@ -121,6 +122,8 @@ Pedido para conferir as unidades de um produto: liste as que têm o título fora
 
 Antes de criar linhas no `Banco de unidades`, compare a quantidade cortada e a produzida da variação com as unidades que já existem ligadas a ela. O número da unidade entra no número de série da etiqueta e do QR, então a próxima numeração só sai dessa conta. Se a quantidade da variação for maior que a de unidades cadastradas, ou menor, pare, mostre a diferença e pergunte antes de numerar. Não renumere unidade que já existe sem o sim da pessoa.
 
+Variação ou unidade criada aqui, e unidade religada a outra variante, recebe a foto aprovada do produto como ícone e capa por `anexar-arquivo-no-notion`, na mesma passada e sem esperar a pessoa pedir. Se o produto ou outra variante dele estiver sem ela, ponha lá também. Sem foto aprovada, grave o registro do mesmo jeito e diga que a foto falta.
+
 ### Passo 4
 
 Molde e molde-base são relações do produto. Relacione o registro que já existe. O molde-base é o ponto de partida. O molde é o final do produto, mesmo quando é o mesmo registro. Não crie o molde sem pedir.
@@ -200,6 +203,13 @@ Se você escrever o título com `Quem escreve o título da unidade` em `automaç
 2. `automação`: mude a variante ou o número, releia a unidade e confira se o título acompanhou.
 3. `à mão`: escreva o título no padrão do produto e releia.
 4. Unidade sem número: proponha o número e espere o sim.
+
+### Variação ou unidade sem a foto
+
+Se você criar a variação ou a unidade e deixar a página sem ícone e sem capa, a pessoa não a reconhece na lista e precisa abrir cada uma.
+
+1. Ponha a foto aprovada do produto nas duas, por `anexar-arquivo-no-notion`.
+2. Sem foto aprovada, diga que ela falta.
 
 ### Unidade sem tamanho
 

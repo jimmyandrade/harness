@@ -154,6 +154,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Properties**:
   - Lives at `plugins/fashion/skills/cadastrar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.11.1
   - Reads a photo and drafts its alternative text on the Mac with its own scripts
+  - Makes the approved main photo of a product the icon and cover of its page, its variants, and its units, through `anexar-arquivo-no-notion`
   - Does not treat, recreate, or publish the photo
 - **Test Criteria**:
   - [x] The skill is present at that path

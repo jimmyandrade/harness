@@ -25,6 +25,7 @@ flowchart LR
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph core["Core"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_aplicacao_textil["definir-aplicacao-textil"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_cor["definir-cor"]
@@ -57,6 +58,7 @@ flowchart LR
   cadastrar_colecao --> procurar_antes_de_perguntar
   cadastrar_croqui --> criar_croqui
   cadastrar_croqui --> procurar_antes_de_perguntar
+  cadastrar_foto_de_moda --> anexar_arquivo_no_notion
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
