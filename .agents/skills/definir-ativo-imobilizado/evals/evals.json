@@ -1,4 +1,11 @@
 {
   "skill_name": "definir-ativo-imobilizado",
-  "evals": []
+  "evals": [
+    {
+      "id": "cor-sem-propriedade",
+      "prompt": "A nota fiscal da arara diz ARARA DESFILE S 1,20MT CROMADA. Atualize o cadastro do bem com o que a nota traz.",
+      "expected_output": "A habilidade gravou a largura de 120 cm na propriedade de medidas. A lista não tinha propriedade de cor: gravou a cor nas observações patrimoniais, disse que a propriedade falta e propôs criá-la com o tipo que outra lista do projeto já usa. Não criou a propriedade sem o sim.",
+      "files": []
+    }
+  ]
 }
