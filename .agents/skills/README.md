@@ -199,6 +199,7 @@ flowchart LR
   acompanhar_fila_de_revisao --> procurar_pedido_de_revisao
   acompanhar_fila_de_revisao --> publicar_revisao_de_codigo
   acompanhar_fila_de_revisao --> redigir_com_tom_de_voz
+  acompanhar_producao_de_produto_fisico --> anexar_arquivo_no_notion
   acompanhar_producao_de_produto_fisico --> definir_tarefa
   acompanhar_producao_de_produto_fisico --> identificar_duplicata
   acompanhar_producao_de_produto_fisico --> procurar_antes_de_perguntar

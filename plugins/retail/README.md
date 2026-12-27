@@ -33,6 +33,7 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
@@ -162,6 +163,7 @@ flowchart LR
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> anexar_arquivo_no_notion
   publicar_produto_fisico --> auditar_publicacao_do_produto
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> gerar_tabela_de_medidas

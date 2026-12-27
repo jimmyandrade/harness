@@ -4,10 +4,11 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.3"
+  version: "0.13.0"
   aliases:
     - definir-foto-de-moda
   related:
+    - anexar-arquivo-no-notion
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - procurar-fotos-do-produto
@@ -120,6 +121,8 @@ Foto original não vai para o campo da foto tratada só para preenchê-lo. Sem i
 
 O status reflete o estágio real. `Aprovada` e `Publicada` só depois da validação visual, da comparação com as originais e da pessoa modelo vinculada, quando há pessoa. Imagem gerada por IA é referência conceitual: registre isso nas observações e não a aprove só por estar bonita. Na dúvida entre referência e foto tratada, escolha referência.
 
+A foto principal aprovada de um produto vira o ícone e a capa da página dele, das variantes e das unidades, por `anexar-arquivo-no-notion`, sem esperar o pedido.
+
 Recortar o fundo não gera a imagem: a foto só recortada continua original e segue como mídia bruta. A origem de cada imagem vem da pessoa ou do registro, nunca do aspecto: pergunte, com a foto anexada, e só então chame de gerada. A avaliação de fidelidade que a pessoa dá de uma imagem, como o tecido, a luz e a peça, vai em comentário do registro, mesmo quando a imagem foi gerada antes e ficou sem retorno.
 
 ### Passo 9
@@ -139,6 +142,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
+- [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
 - [ ] Um PNG com fundo transparente tem o fundo dito nas observações e `transparente` no nome, depois de conferido o canal alfa.
 - [ ] O produto com álbum segue `procurar-fotos-do-produto`, e a mídia bruta, `cadastrar-midia-bruta`, nunca no campo da tratada.

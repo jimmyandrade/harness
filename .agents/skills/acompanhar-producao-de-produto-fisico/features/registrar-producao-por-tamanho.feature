@@ -61,3 +61,9 @@ Funcionalidade: Produção por unidade e tamanho
     Então a unidade é religada à variante M e o título é acertado
     E um comentário datado com o antes, o depois, o motivo e quem pediu é gravado na mesma passada
     E a pessoa não precisa pedir o comentário
+
+  Exemplo: Variante e unidade novas com a foto do produto
+    Dado que o produto tem uma foto aprovada
+    Quando a skill cadastra uma variante e uma unidade dele
+    Então as duas páginas ficam com a foto aprovada como ícone e capa
+    E a pessoa não precisa pedir a foto
