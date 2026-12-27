@@ -3,7 +3,7 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto vai a um canal, precisa do guia de tamanhos ou de refazer a tabela, mesmo sem pedi-la, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -51,9 +51,19 @@ Com a grade preenchida, procure no registro a medida de cada tamanho dela, inclu
 
 Medida que o registro não tem não é inventada nem calculada por gradação a partir de outro tamanho.
 
-Toda medida de roupa é medida na própria roupa, nunca estimada: nem por outro tamanho ou produto, proporção, grade, foto ou molde. Estimativa errada faz a pessoa compradora levar o tamanho errado.
+A medida da roupa pronta vale quando quem modela a determinou, e entra por uma destas fontes:
 
-A um pedido de estimativa, recuse, mesmo com a promessa de conferir depois, sem dar número aproximado nem faixa. Diga quais medidas e tamanhos faltam medir.
+- a medida tirada na própria roupa;
+- a medida final escrita no molde, como a etiqueta do PDF, daquele tamanho;
+- a mudança que quem modela definiu sobre a medida escrita no molde, como um comprimento 10 cm menor, com o registro de quem definiu.
+
+A medida final do molde não espera a peça ser costurada nem medida. Abra o arquivo do molde e confira o número quando o registro só o cita.
+
+Você nunca inventa nem estima medida: nem por outro tamanho ou produto, proporção, grade, foto ou pelo desenho do molde. Estimativa errada faz a pessoa compradora levar o tamanho errado.
+
+Quando duas fontes dão números diferentes para o mesmo tamanho, use a do molde em uso. Sem saber qual está em uso, mostre as duas e pergunte.
+
+A um pedido de estimativa, recuse, mesmo com a promessa de conferir depois, sem dar número aproximado nem faixa. Diga quais medidas e tamanhos faltam e peça que a pessoa os meça ou mande o molde que os traz.
 
 ### Passo 2
 
@@ -128,10 +138,17 @@ Se você desenhar a tabela fora da story, cada produto fica com uma aparência e
 
 ### Medida estimada para completar a grade
 
-Se você completar os tamanhos que faltam a partir de um tamanho medido, a tabela promete uma roupa que ninguém mediu.
+Se você completar os tamanhos que faltam a partir de um tamanho medido, a tabela promete uma medida que ninguém determinou.
 
-1. Recuse, como o Passo 1 manda.
-2. Liste o que falta medir, por tamanho.
+1. Procure a medida final no arquivo do molde.
+2. Sem ela, recuse, como o Passo 1 manda, e liste o que falta, por tamanho.
+
+### Medida do molde recusada
+
+Se você tratar a medida final escrita no molde como estimativa, a tabela perde tamanhos que quem modela já determinou, e a pessoa precisa explicar de onde o número veio.
+
+1. Abra o arquivo do molde e confira o número daquele tamanho.
+2. Use-o e diga na resposta que ele vem do molde.
 
 ## Exemplos de entrada e saída
 
@@ -143,7 +160,11 @@ Li P, M e G no registro, os três à venda. O comprimento do M era 82,5 e entrou
 
 ### estima o P e o GG da calça, só temos o G
 
-Recusei a estimativa, disse o motivo e listei as medidas do P e do GG que faltam medir.
+O molde também só trazia o G. Recusei a estimativa, disse o motivo e listei as medidas do P e do GG que faltam.
+
+### os números do GG da regata são inventados?
+
+Abri o PDF do molde: a etiqueta de medidas finais traz o GG com 75 de comprimento e 60 de tórax. Quem modela definiu esta regata 10 cm mais curta, e isso está no registro. A tabela levou 65 e 60, e a resposta disse de onde cada número veio.
 
 ## Casos-limite
 
@@ -154,6 +175,7 @@ Recusei a estimativa, disse o motivo e listei as medidas do P e do GG que faltam
 
 ## Pegadinhas
 
+- A medida do molde parece estimativa porque ninguém mediu a peça costurada. Quem modela a determinou, então ela vale. Estimativa é o número que você deduz sozinho.
 - O valor de uma fórmula pode não vir na leitura do registro por API. Vazio na leitura não quer dizer que a fórmula está vazia: confira na tela ou calcule pela regra.
 - A captura de tela da story perde resolução. Use a exportação dela, quando houver.
 

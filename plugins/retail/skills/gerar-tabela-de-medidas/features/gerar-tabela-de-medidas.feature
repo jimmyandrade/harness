@@ -91,10 +91,23 @@ Funcionalidade: Montar a tabela de medidas do produto
       Então o isologo aparece acima da tabela, com o gradiente
       E nenhuma marca aparece embaixo dela
 
-  Regra: medida de roupa não se estima
+  Regra: a medida determinada por quem modela vale, e a inventada não
+
+    Exemplo: Medida final escrita no molde
+      Dado que o molde em uso traz o GG com 60 de tórax na etiqueta de medidas finais
+      E nenhuma peça GG foi costurada
+      Quando a habilidade gera a tabela de medidas
+      Então a tabela traz o GG com 60 de tórax
+      E a resposta diz que a medida vem do molde
+
+    Exemplo: Mudança definida por quem modela
+      Dado que o molde em uso traz o GG com 75 de comprimento
+      E o registro diz que quem modela definiu esta peça 10 cm mais curta
+      Quando a habilidade gera a tabela de medidas
+      Então a tabela traz o GG com 65 de comprimento
 
     Exemplo: Pedido para estimar os tamanhos que faltam
-      Dado que o registro tem medidas só do G
+      Dado que o registro e o molde têm medidas só do G
       Quando a pessoa pede para estimar o P e o GG
       Então a habilidade recusa, sem número nem faixa
-      E diz quais medidas e tamanhos faltam medir
+      E diz quais medidas e tamanhos faltam
