@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.26.0"
+  version: "0.27.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -71,7 +71,7 @@ O peso de cada canal é o da peça embalada, na `Propriedade do peso da variante
 
 Sem o peso, pergunte uma vez. Se a pessoa não puder pesar, proponha a estimativa pelo peso de uma peça parecida. Com o OK, grave-a como estimativa e publique: a pesagem não segura a publicação. O peso medido depois a substitui no registro e nos canais. Peso zero no canal é peso que falta.
 
-A tabela de medidas que um canal pede é a imagem feita por `gerar-tabela-de-medidas`, que também diz quando a tabela nativa do canal pode entrar.
+Todo produto com tamanho que vai a um canal ganha a tabela de medidas, sem esperar o pedido: é a imagem feita por `gerar-tabela-de-medidas`, que também diz quando a tabela nativa do canal pode entrar.
 
 ### Passo 2
 
@@ -145,6 +145,7 @@ O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Merca
 - O nome e a descrição de um produto criado só mudam pela tela de dados básicos da família; o `PUT` da variante não os muda.
 - Nome acima de 60 caracteres ou descrição acima de 2500: mostre o corte proposto e espere o sim.
 - `ERROR` sem detalhe na criação veio de uma letra fora do latim comum, como o ẽ: troque e diga o que trocou.
+- Na tela, o campo de preço não completa os centavos: digite `250`, e não `25000`, e releia.
 - Listas de preço, planilha e XML não foram validados: não use sem o pedido da pessoa. A categoria é criada pela pessoa no painel.
 - O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
@@ -167,12 +168,6 @@ Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a
 Se você gravar a foto só na variante que está publicando, as outras do mesmo produto ficam sem imagem no canal.
 
 1. Siga o Passo 3 em todas as variantes do produto no canal.
-
-### Limite de fotos presumido
-
-Se você enviar fotos pelo número que lembra, o canal recusa as que passam do limite ou fica com menos do que aceitava.
-
-1. Leia o limite no banco dos canais de venda antes de cada envio.
 
 ### Produto achado só pelo título
 
