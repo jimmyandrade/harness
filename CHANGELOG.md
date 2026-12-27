@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.187.0](https://github.com/jimmyandrade/harness/compare/v1.186.0...v1.187.0) (2026-12-27)
+
+
+### Features
+
+* **definir-tecido:** read the spec sheet file on the page before asking for care data ([#2265](https://github.com/jimmyandrade/harness/issues/2265)) ([1b7615d](https://github.com/jimmyandrade/harness/commit/1b7615d945f10f2c956737f7e017a38f7d39f0e5))
+* **publicar-produto-fisico:** keep the package weight in the product registry ([#2263](https://github.com/jimmyandrade/harness/issues/2263)) ([c7eb28b](https://github.com/jimmyandrade/harness/commit/c7eb28b1fb50107ffc20d3b3468c92a39bdcd37c))
+
+
+### Bug Fixes
+
+* **gerar-tabela-de-medidas:** leave out only the sizes without a measurement ([#2264](https://github.com/jimmyandrade/harness/issues/2264)) ([d1ae80d](https://github.com/jimmyandrade/harness/commit/d1ae80dcde3403fa93f63934f39f98856bf5f19e))
+
 ## [1.186.0](https://github.com/jimmyandrade/harness/compare/v1.185.0...v1.186.0) (2026-12-27)
 
 
