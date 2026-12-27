@@ -24,3 +24,10 @@ Funcionalidade: Mensagem que continua a conversa
       Então ela abre com "Beto"
       E a resposta diz que o cadastro não tem o apelido
       E propõe registrá-lo em `definir-pessoa`
+
+    Exemplo: pedido na época das festas
+      Dado que hoje é 27 de dezembro
+      E que nenhuma mensagem nossa já desejou boas festas nesta conversa
+      Quando um pedido à pessoa é rascunhado
+      Então a mensagem fecha com o voto de boas festas
+      E a resposta diz como cada traço do perfil de tom entrou ou por que ficou de fora
