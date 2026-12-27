@@ -80,7 +80,7 @@ Funcionalidade: Definir o cliente da loja de uma pessoa
       E não procura no canal de mensagens
 
     Exemplo: Canal sem resposta no banco
-      Dado que a página de um canal não diz se ele tem cadastro de clientes
+      Dado que a página de um canal está sem resposta ou a conferir sobre o cadastro de clientes
       Quando a skill cadastra a pessoa
       Então ela segue com os outros canais
-      E pergunta à pessoa por esse canal, sem presumir a resposta
+      E avisa numa linha que esse canal falta conferir, sem presumir a resposta

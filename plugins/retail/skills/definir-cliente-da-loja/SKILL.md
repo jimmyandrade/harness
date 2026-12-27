@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -40,7 +40,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Os canais com cadastro de clientes são os que o `Banco dos canais de venda` marca na `Propriedade do cadastro de clientes do canal`. Leia o banco a cada pedido: a resposta muda por canal e não fica nas instruções do projeto nem na memória.
-Canal que o banco diz não ter cadastro fica de fora. Canal sem essa resposta no banco não é presumido: siga com os outros e pergunte à pessoa por ele, pelo nome, com o link da página dele. Projeto sem banco de canais usa só a loja.
+Canal que o banco diz não ter cadastro fica de fora. Canal sem resposta, vazio ou ainda a conferir, também não recebe cadastro nem é presumido: siga com os outros e avise, numa linha da resposta, quais faltam conferir no banco. O aviso não para o cadastro nem vira uma pergunta por canal. Projeto sem banco de canais usa só a loja.
 
 Ache o cliente em cada canal com cadastro de clientes, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
 Cliente não é só quem comprou: quem passou na loja física, num ponto de contato ou no site, demonstrou interesse e pediu retorno, ou disse que volta depois, também é cliente.
@@ -164,7 +164,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 - A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - A pessoa pediu a newsletter e recusou o WhatsApp: grave só o consentimento por e-mail e registre a recusa do WhatsApp em comentário.
-- O banco não diz se um canal tem cadastro de clientes: siga com os outros canais, pergunte por ele e deixe a pessoa preencher a página do canal.
+- O banco não diz se um canal tem cadastro de clientes, ou diz que falta conferir: siga com os outros canais e avise numa linha. Quem preenche a página do canal é a pessoa.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
 - Um canal exige o e-mail, na API e no painel, e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
 - O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal com cadastro de clientes, e resolva a pendência que o dado destrava.
