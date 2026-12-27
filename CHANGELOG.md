@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.188.0](https://github.com/jimmyandrade/harness/compare/v1.187.0...v1.188.0) (2026-12-27)
+
+
+### Features
+
+* **enviar-mensagem-no-whatsapp:** check the contact registration before every draft ([#2267](https://github.com/jimmyandrade/harness/issues/2267)) ([4e88cc5](https://github.com/jimmyandrade/harness/commit/4e88cc5bbf6f5c2bf688de857a97257c77f55d8b))
+
 ## [1.187.0](https://github.com/jimmyandrade/harness/compare/v1.186.0...v1.187.0) (2026-12-27)
 
 
