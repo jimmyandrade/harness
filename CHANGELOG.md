@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.186.0](https://github.com/jimmyandrade/harness/compare/v1.185.0...v1.186.0) (2026-12-27)
+
+
+### Features
+
+* **cadastrar-midia-bruta:** register the original file as raw media ([#2256](https://github.com/jimmyandrade/harness/issues/2256)) ([f65751f](https://github.com/jimmyandrade/harness/commit/f65751f9a82c20becf499463846eb4fa4ffcda1b))
+* **fashion,photos:** require the raw media first and record the round lessons ([#2261](https://github.com/jimmyandrade/harness/issues/2261)) ([87cde77](https://github.com/jimmyandrade/harness/commit/87cde77cfaafa19d9496acd58e1f803885795211))
+* **gerar-modelo-3d-de-produto:** add skill to build product 3D models from photos ([#2252](https://github.com/jimmyandrade/harness/issues/2252)) ([effe3b2](https://github.com/jimmyandrade/harness/commit/effe3b2cfcc502e3080daefeaaf85b7ddc81c446))
+* **gerar-modelo-3d-de-produto:** keep a textual 3D project description with structured fields ([#2254](https://github.com/jimmyandrade/harness/issues/2254)) ([27fc833](https://github.com/jimmyandrade/harness/commit/27fc8336ef9b2e2c8875ecbe660840311202af40))
+* **gerar-modelo-3d-de-produto:** move the model in product videos ([#2257](https://github.com/jimmyandrade/harness/issues/2257)) ([28e333b](https://github.com/jimmyandrade/harness/commit/28e333b4c593c216a64bd1d277130586d4a4a6a8))
+* **gerar-tabela-de-medidas:** let a project show its full size grade ([#2246](https://github.com/jimmyandrade/harness/issues/2246)) ([f8fa194](https://github.com/jimmyandrade/harness/commit/f8fa194a98498041dd9e49875e74cdcac983b8b7))
+* **gerar-tabela-de-medidas:** refuse to estimate garment measurements ([#2262](https://github.com/jimmyandrade/harness/issues/2262)) ([6c63521](https://github.com/jimmyandrade/harness/commit/6c6352135780eefd6cc9d76ddce2b8a9e60c60c3))
+* publish and audit product 3D models on Shopify ([#2250](https://github.com/jimmyandrade/harness/issues/2250)) ([80fa851](https://github.com/jimmyandrade/harness/commit/80fa851157b70f547698e7af9d3fe9d9dc2d1420))
+* **recortar-fundo-de-imagem:** choose the colour behind the preview ([#2259](https://github.com/jimmyandrade/harness/issues/2259)) ([03c34a2](https://github.com/jimmyandrade/harness/commit/03c34a290dafd56f9c33dd4cd24f244010a9f627))
+* **redigir-com-tom-de-voz:** speak as a company when a conversation with an organizer starts ([#2248](https://github.com/jimmyandrade/harness/issues/2248)) ([86ff84d](https://github.com/jimmyandrade/harness/commit/86ff84dde9bb61012d909b11893b6bbeacc300c3))
+
+
+### Bug Fixes
+
+* **cadastrar-foto-de-moda:** keep the original file name on raw media ([#2251](https://github.com/jimmyandrade/harness/issues/2251)) ([5189569](https://github.com/jimmyandrade/harness/commit/5189569a4907447a0bc208f8e8f8ffc15940395c))
+* **criar-habilidade:** list a new skill in the plugin features file ([#2255](https://github.com/jimmyandrade/harness/issues/2255)) ([4087c9d](https://github.com/jimmyandrade/harness/commit/4087c9dcd1dc5e3480016cf94eeeaa4dad800217))
+* **gerar-imagem-com-ia:** attach Flow references through prepareUpload ([#2245](https://github.com/jimmyandrade/harness/issues/2245)) ([ed412d8](https://github.com/jimmyandrade/harness/commit/ed412d895a77ebba24442e283b8faa1c7996ab34))
+* **procurar-fotos-do-produto:** count a reduced copy as a missing photo ([#2253](https://github.com/jimmyandrade/harness/issues/2253)) ([74274d5](https://github.com/jimmyandrade/harness/commit/74274d54cc080e3a04e679058aff54343ea8ee00))
+* **publicar-produto-fisico-na-shopify:** treat a server error on the size chart upload ([#2260](https://github.com/jimmyandrade/harness/issues/2260)) ([b169f9c](https://github.com/jimmyandrade/harness/commit/b169f9c9e66d502ba0d4009975ae460464328130))
+* **recortar-fundo-de-imagem:** smooth the jagged outline of the cut out ([#2249](https://github.com/jimmyandrade/harness/issues/2249)) ([ba51750](https://github.com/jimmyandrade/harness/commit/ba51750974f5d8e18727cd176d51464dc8e3d7b2))
+
 ## [1.185.0](https://github.com/jimmyandrade/harness/compare/v1.184.1...v1.185.0) (2026-12-26)
 
 
