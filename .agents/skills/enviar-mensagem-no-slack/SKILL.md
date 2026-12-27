@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.15.2"
+  version: "0.16.0"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -48,6 +48,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Contexto compartilhado`: regra extra do projeto, como a lista de canais privados.
 "Contexto compartilhado": ""
 "Assuntos que não se resolvem no Slack": ""
+# `Contatos internos da equipe` diz por qual ferramenta a equipe fala entre si, como o Slack. Vazio, não impõe regra.
+"Contatos internos da equipe": ""
 # `Aviso ao canal inteiro` é `post único` ou `título curto em post novo, detalhe em respostas na thread`.
 "Aviso ao canal inteiro": "post único"
 # `Emoji do título de aviso ao time` é um shortcode, ou vazio para usar o do post.
@@ -70,6 +72,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Peça o destino e o assunto: canal, thread ou DM, para quem e o que dizer. Leia a thread inteira antes de responder nela, e as threads e os links que ela cita.
+
+Quando `Contatos internos da equipe` diz que o Slack é só da equipe, quem recebe é da equipe, conferido no cadastro de pessoas. Mensagem a cliente, fornecedora ou outra pessoa de fora não sai pelo Slack: diga isso e siga a habilidade do canal de clientes, como `enviar-mensagem-no-whatsapp`.
 
 Se o assunto é um dos `Assuntos que não se resolvem no Slack`, como uma decisão ou dúvida de código que pertence ao pull request, não redija resposta de mérito: diga a quem usa a habilidade para onde o assunto vai e, se couber, redija só uma frase de status.
 
@@ -235,6 +239,7 @@ Li a thread inteira e achei a mensagem da Ana. Resolvi a menção dela pelo ID d
 
 - A pessoa pede para agendar o envio: mostre o texto e o horário e, com o sim a esse texto e a esse horário, agende com a ferramenta de agendamento do Slack. Uma mensagem agendada não é resposta numa thread que ainda não existe.
 - A pessoa citada não aparece na busca do Slack: pergunte uma vez, ou use `definir-pessoa` se ela é nova no projeto.
+- `Contatos internos da equipe` é só Slack e o pedido é avisar uma cliente no Slack: não redija ali, e diga por qual canal a marca fala com clientes.
 - O destino é uma DM: use só as regras de DM, e não o tom ambiente de um canal.
 
 ## Pegadinhas
