@@ -181,6 +181,16 @@ describe("the install lock", { timeout: 60_000 }, () => {
     }
   })
 
+  /** The mkdir of Ubuntu 26.04 (uutils 0.8.0 and 0.10.0) can do this when two processes create the folder together. */
+  it("installs once even when mkdir answers success for a folder that is already there", async () => {
+    const { dir, start, installs } = readyToInstall(1)
+    writeFileSync(join(dir, "bin/mkdir"), '#!/bin/sh\n/bin/mkdir "$@" 2>/dev/null || [ -d "$1" ]\n')
+    chmodSync(join(dir, "bin/mkdir"), 0o755)
+    const launchers = Array.from({ length: 8 }, start)
+    assert.deepEqual(await Promise.all(launchers.map(({ closed }) => closed)), Array(8).fill(0))
+    assert.deepEqual([installs(), existsSync(join(dir, ".photos-install.lock"))], [1, false])
+  })
+
   it("says that it waits for a start that is still installing", async () => {
     const { dir, start } = readyToInstall(2)
     const first = start()
