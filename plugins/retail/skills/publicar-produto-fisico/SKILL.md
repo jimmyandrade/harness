@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.24.0"
+  version: "0.25.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -39,6 +39,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das marcas do produto": ""
 # `Propriedade da marca da casa` marca, no banco de marcas, a marca do próprio negócio. O nome dela é do negócio. Vazia: pergunte uma vez qual é a marca da casa.
 "Propriedade da marca da casa": ""
+# `Propriedade do peso da variante` guarda o peso da peça embalada, em gramas. Vazia: procure-a na variante e no produto antes de dizer que falta.
+"Propriedade do peso da variante": ""
+# `Propriedade da origem do peso` diz se ele foi medido, informado ou estimado. Vazia: a origem vai só no comentário.
+"Propriedade da origem do peso": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -60,7 +64,11 @@ O nome comercial do material, o código do artigo, a fabricante e a fornecedora 
 
 Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
 
-Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como o peso e as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
+Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
+
+O peso de cada canal é o da peça embalada, na `Propriedade do peso da variante`, porque muda com o tamanho. Peso que a pessoa informa, ou que só um canal tem, entra primeiro no registro, com a origem e um comentário datado na variante, e só depois vai aos canais.
+
+Sem o peso, pergunte uma vez. Se a pessoa não puder pesar, proponha a estimativa pelo peso de uma peça parecida. Com o OK, grave-a como estimativa e publique: a pesagem não segura a publicação. O peso medido depois a substitui no registro e nos canais. Peso zero no canal é peso que falta.
 
 A tabela de medidas que um canal pede é a imagem feita por `gerar-tabela-de-medidas`, que também diz quando a tabela nativa do canal pode entrar.
 
