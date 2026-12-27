@@ -3,7 +3,7 @@ name: criar-habilidade
 description: Cria, adiciona e escreve skills a partir de uma tarefa real. Usada quando a pessoa quer uma skill nova, mesmo sem dizer skill. NÃO serve para editar código, escrever página que não seja skill, otimizar só a descrição nem gravar a skill no Notion.
 metadata:
   author: jimmyandrade
-  version: "3.25.1"
+  version: "3.26.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -60,6 +60,8 @@ Escreva nome, descrição, metadados e corpo.
 Leia o modelo de saída `skill-md` quando for gerar a saída.
 O nome e a descrição seguem `descrever-habilidade-ou-schema`, e a versão segue `evoluir-habilidade`.
 Pastas, scripts, referências, modelos e `Scripts disponíveis` seguem `definir-arquivos-da-habilidade`.
+
+Se o repositório lista as skills num arquivo de funcionalidades, como o `FEATURES.md` de um plugin, a skill nova entra nele no mesmo commit, e o teste dos plugins roda antes do push. O CI pode pular os testes num PR que só muda texto, e a falha aparece no PR seguinte.
 O comando não entra no passo.
 O texto diz "instruções do projeto" e não cita arquivo, caminho, espaço de trabalho nem página.
 

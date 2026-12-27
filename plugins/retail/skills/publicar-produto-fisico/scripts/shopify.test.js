@@ -217,6 +217,81 @@ describe("the shopify adapter", () => {
     });
   });
 
+  describe("stageModel", () => {
+    it("asks for a 3D model target with the size of the file", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { stagedUploadsCreate: { stagedTargets: [{ url: "u", resourceUrl: "r", parameters: [] }], userErrors: [] } },
+      }));
+
+      const target = await shopify.stageModel("peca.glb", 1262600);
+
+      assert.deepEqual(plain(target), { url: "u", resourceUrl: "r", fields: [] });
+      assert.deepEqual(plain(requests[0].variables.input), [
+        { resource: "MODEL_3D", filename: "peca.glb", mimeType: "model/gltf-binary", fileSize: "1262600", httpMethod: "POST" },
+      ]);
+    });
+  });
+
+  describe("attachModel", () => {
+    it("adds the model to the media of the product", async () => {
+      const { shopify, requests } = load(() => ({
+        data: { productUpdate: { product: { id: "gid://shopify/Product/9" }, userErrors: [] } },
+      }));
+
+      await shopify.attachModel("gid://shopify/Product/9", "https://staged.example/peca.glb", "Modelo 3D");
+
+      assert.deepEqual(plain(requests[0].variables), {
+        product: { id: "gid://shopify/Product/9" },
+        media: [{ originalSource: "https://staged.example/peca.glb", mediaContentType: "MODEL_3D", alt: "Modelo 3D" }],
+      });
+    });
+  });
+
+  describe("models", () => {
+    it("lists only the 3D models of the product, with the errors of each", async () => {
+      const { shopify } = load(() => ({
+        data: {
+          product: {
+            media: {
+              nodes: [
+                { mediaContentType: "IMAGE" },
+                { mediaContentType: "MODEL_3D", id: "gid://shopify/Model3d/1", alt: "Modelo 3D", status: "FAILED", mediaErrors: [{ message: "Model failed validation" }] },
+              ],
+            },
+          },
+        },
+      }));
+
+      const models = await shopify.models("gid://shopify/Product/9");
+
+      assert.deepEqual(plain(models), [
+        { id: "gid://shopify/Model3d/1", alt: "Modelo 3D", status: "FAILED", errors: ["Model failed validation"] },
+      ]);
+    });
+  });
+
+  describe("pictures", () => {
+    it("does not count a 3D model as a photo", async () => {
+      const { shopify } = load(() => ({
+        data: {
+          product: {
+            media: {
+              nodes: [
+                { id: "gid://shopify/MediaImage/5", mediaContentType: "IMAGE", status: "READY", preview: null },
+                { id: "gid://shopify/Model3d/1", mediaContentType: "MODEL_3D", status: "READY", preview: null },
+              ],
+            },
+            variants: { nodes: [] },
+          },
+        },
+      }));
+
+      const pictures = await shopify.pictures("gid://shopify/Product/9");
+
+      assert.deepEqual(plain(pictures.media.map((/** @type {any} */ item) => item.id)), ["gid://shopify/MediaImage/5"]);
+    });
+  });
+
   describe("changeHandle", () => {
     it("asks the store to redirect the old address to the new one", async () => {
       const { shopify, requests } = load(() => ({

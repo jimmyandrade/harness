@@ -1,9 +1,9 @@
 ---
 name: publicar-produto-fisico-na-shopify
-description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, prontidão para venda e post, e a sincronização com o TikTok Shop, com a imagem da tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
+description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.1"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Canais exigidos` lista os canais de venda onde o produto precisa estar publicado para ser marcado num post. Vazio, nenhum canal é exigido.
 "Canais exigidos": []
+# `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio, vale o arquivo que a pessoa aprovar na conversa, e a resposta diz que ele não está registrado.
+"Fonte da verdade dos modelos 3D": ""
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -117,6 +119,16 @@ Ao criar, mande o `vendor`. Ao atualizar, compare com `verify` e, diferente, mos
 
 ### Passo 11
 
+O modelo 3D vai à loja em GLB, só depois de a pessoa ver o modelo e aprovar. Ele sai de `Fonte da verdade dos modelos 3D`, na escala real da peça, e acima de 15 MB a loja o otimiza sozinha.
+
+Antes de enviar, leia `models`: modelo igual já no produto não se envia de novo, e a troca de um que está lá pede o sim. O arquivo local segue `stageModel`, com o tamanho em bytes, o `curl` com cada campo em `--form-string` e o arquivo por último, e `attachModel`.
+
+Releia `models` até o estado ser `READY`, porque a loja processa o modelo depois de aceitar o envio. Em `FAILED`, diga o erro que voltou. Com `READY`, abra a página do produto e confira se o tema mostra o visualizador 3D: sem ele, diga que o tema não o exibe.
+
+O modelo 3D não conta como foto, nem no limite de fotos nem na prontidão do Passo 7. Outro canal só recebe o modelo quando o adaptador dele tiver a operação: diga que ele ficou de fora.
+
+### Passo 12
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
@@ -179,6 +191,14 @@ Se você pedir à pessoa a imagem da tabela de medidas, ou montá-la à mão, o 
 2. Nas fotos do produto na Shopify, troque a tabela pelo adaptador, sem navegador.
 3. No formulário do aplicativo, peça à pessoa só o envio do arquivo, com o nome e a pasta, sem tentar o campo de novo.
 
+### Envio da tabela recusado pelo servidor
+
+Se você refizer a imagem ou clicar em Salvar e sincronizar com a miniatura em falha e um erro de servidor na tela, como "Request failed with status code 503", o produto é recusado por falta da tabela.
+
+1. Erro de 500 a 599 é do servidor do aplicativo, não do arquivo. Confira mesmo assim o formato, a largura, a altura e o peso do arquivo, e diga os números.
+2. Peça à pessoa que remova a miniatura, espere alguns minutos e envie o mesmo arquivo.
+3. Salvar e sincronizar só com a miniatura sem falha. Depois de três tentativas espaçadas, proponha tentar mais tarde ou pelo Seller Center.
+
 ### Tabela nativa no lugar da imagem
 
 Se você montar a tabela pelos campos do Seller Center sem a pessoa pedir, ou não conferir a tabela depois da sincronização, a página do produto mostra uma imagem genérica, sem a marca.
@@ -200,6 +220,13 @@ Se você disser que criou ou alterou um produto sem mandar o link, a pessoa prec
 
 1. Mande o link do painel de cada produto.
 2. Com o produto ativo, mande também o endereço público.
+
+### Modelo 3D dado como publicado
+
+Se você disser que o modelo 3D está na loja logo depois do envio, a loja pode ter recusado o arquivo no processamento, ou o tema não o mostrar.
+
+1. Releia `models` até `READY` ou `FAILED`.
+2. Confira o visualizador na página do produto.
 
 ## Exemplos de entrada e saída
 
@@ -252,7 +279,7 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 
 ## Scripts disponíveis
 
-- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `stageUpload`, `replacePicture` e `attachPicture`, que levam um arquivo local às fotos do produto, `changeHandle`, `redirectsTo` e `repointRedirect`.
+- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `models`, `stageModel` e `attachModel`, do modelo 3D, `stageUpload`, `replacePicture` e `attachPicture`, que levam um arquivo local às fotos do produto, `changeHandle`, `redirectsTo` e `repointRedirect`.
 
 1. Rode `node shopify.js plan <operação> <argumentos>` e mande a consulta e as variáveis pelo MCP conectado da Shopify.
 2. Passe a resposta a `node shopify.js parse <operação>`, ou a `node shopify.js verify '<campos do registro>'` depois de gravar, e leia as diferenças.

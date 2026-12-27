@@ -15,6 +15,7 @@ flowchart LR
     cadastrar_croqui["cadastrar-croqui"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
     cadastrar_look["cadastrar-look"]
+    cadastrar_midia_bruta["cadastrar-midia-bruta"]
     criar_croqui["criar-croqui"]
     criar_estampa["criar-estampa"]
     definir_aviamento["definir-aviamento"]
@@ -56,6 +57,7 @@ flowchart LR
   cadastrar_colecao --> procurar_antes_de_perguntar
   cadastrar_croqui --> criar_croqui
   cadastrar_croqui --> procurar_antes_de_perguntar
+  cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
   cadastrar_foto_de_moda --> gerar_foto_de_moda
@@ -64,6 +66,10 @@ flowchart LR
   cadastrar_look --> cadastrar_foto_de_moda
   cadastrar_look --> identificar_duplicata
   cadastrar_look --> procurar_antes_de_perguntar
+  cadastrar_midia_bruta --> cadastrar_foto_de_moda
+  cadastrar_midia_bruta --> definir_pessoa
+  cadastrar_midia_bruta --> escrever_link
+  cadastrar_midia_bruta --> procurar_fotos_do_produto
   criar_croqui --> cadastrar_croqui
   criar_croqui --> definir_molde
   criar_croqui --> gerar_imagem_com_ia
