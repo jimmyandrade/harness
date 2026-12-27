@@ -3,7 +3,7 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto precisa da tabela, do guia de tamanhos ou de refazê-la, mesmo sem dizer tabela, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - definir-molde
     - procurar-antes-de-perguntar
@@ -73,12 +73,15 @@ O nome de medida que quem compra pode não conhecer, como “gancho” ou “có
 
 Abra a imagem e confira antes de entregar:
 
+- [ ] O título, com o nome do produto da tabela, para quem a sobe num canal ver de quem ela é.
 - [ ] Cada número, contra a medida do registro depois do arredondamento.
 - [ ] Todos os tamanhos que o Passo 1 manda entrar, na ordem.
 - [ ] A marca, o fundo, a legenda e o aviso, sem corte nem sobreposição.
 - [ ] A leitura no tamanho em que o canal mostra a imagem no celular.
 
 ### Passo 5
+
+O nome do arquivo é o nome do produto em minúsculas, sem acento e com hífen entre as palavras, seguido de `tabela-de-medidas`, como `short-azul-tabela-de-medidas.png`. Um nome igual para todos, como `tabela.png`, leva a tabela de um produto a outro no envio.
 
 Entregue o arquivo e anote num comentário datado na página do produto as medidas usadas, a exata e a da tabela, e o arquivo, para todo canal usar a mesma tabela.
 

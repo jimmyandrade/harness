@@ -10,20 +10,14 @@ Funcionalidade: Subir a tabela de medidas no TikTok Shop
       Dado que o registro tem as medidas de cada tamanho à venda do produto
       Quando a pessoa pede a tabela de medidas do produto no TikTok Shop
       Então a habilidade faz a imagem no gerador da tabela de medidas, com o fundo branco
-      E sobe a imagem no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar
-      Mas não pede a imagem à pessoa nem a monta à mão
+      E pede à pessoa só o envio do arquivo no formulário do aplicativo, com o nome do produto, o nome do arquivo e a pasta
+      Mas não pede a ela que faça a imagem nem a monta à mão
 
     Exemplo: Tamanho à venda sem medida registrada
       Dado que o registro tem as medidas de um tamanho só e o canal vende outros
       Quando a habilidade prepara a tabela de medidas
       Então pede as medidas que faltam
       Mas não faz a tabela da grade com um tamanho só
-
-    Exemplo: Envio de arquivo que falha no quadro do aplicativo
-      Dado que a imagem da tabela de medidas está pronta
-      E o envio de arquivo no quadro do aplicativo falha
-      Quando a habilidade tenta subir a imagem
-      Então pede à pessoa que suba a imagem, com o nome do arquivo
 
     Exemplo: Envio que o servidor do aplicativo recusa
       Dado que a pessoa enviou a imagem da tabela de medidas no quadro do aplicativo
@@ -47,10 +41,36 @@ Funcionalidade: Subir a tabela de medidas no TikTok Shop
       Então troca a tabela no Seller Center por Carregue uma imagem, com a imagem do gerador
       E o produto continua cadastrado e corrigido pela Shopify
 
+  Regra: a tabela do campo é a do produto do formulário antes de Salvar e sincronizar
+
+    Exemplo: Pessoa enviou a tabela de outro produto
+      Dado que a pessoa disse que enviou a imagem no formulário de um short
+      E a imagem aberta no campo tem no título o nome de outro short
+      Quando a habilidade confere a tabela
+      Então não clica em Salvar e sincronizar
+      E diz qual tabela está no campo e pede a troca, com o nome do arquivo certo
+
+    Exemplo: Título certo com tamanhos de outra tabela
+      Dado que a imagem aberta no campo tem o nome do produto do formulário
+      E os tamanhos dela não são os da tabela gerada para o produto
+      Quando a habilidade confere a tabela
+      Então não clica em Salvar e sincronizar
+
+    Exemplo: Título e tamanhos iguais
+      Dado que o título e os tamanhos da imagem aberta são os da tabela gerada para o produto
+      Quando a habilidade confere a tabela
+      Então clica em Salvar e sincronizar
+
   Regra: a tabela é conferida depois de cada sincronização
 
     Exemplo: Sincronização concluída
       Dado que a imagem da tabela de medidas foi subida no formulário do aplicativo
       Quando a sincronização com o TikTok Shop termina
-      Então a habilidade confere no Seller Center qual tabela aparece no produto
+      Então a habilidade abre a imagem da tabela no formulário do produto e no Seller Center
+      E compara o título e os tamanhos com os do produto
       E diz o que viu e anota no comentário do produto
+
+    Exemplo: Tabela de outro produto já no ar
+      Dado que a conferência depois da sincronização mostra a tabela de outro produto
+      Quando a habilidade trata a diferença
+      Então pede o arquivo certo, salva depois de conferir e confere de novo

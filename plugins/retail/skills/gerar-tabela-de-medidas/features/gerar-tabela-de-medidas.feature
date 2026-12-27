@@ -67,6 +67,14 @@ Funcionalidade: Montar a tabela de medidas do produto
       Quando a habilidade gera a tabela de medidas
       Então a tabela traz P, M e G
 
+  Regra: a imagem e o arquivo dizem de que produto é a tabela
+
+    Exemplo: Tabelas de dois produtos geradas no mesmo dia
+      Dado que a habilidade gera a tabela do Short Azul e a do Short Listrado
+      Quando ela entrega os arquivos
+      Então o título de cada imagem traz o nome do produto dela
+      E os arquivos são `short-azul-tabela-de-medidas.png` e `short-listrado-tabela-de-medidas.png`
+
   Regra: medida de roupa não se estima
 
     Exemplo: Pedido para estimar os tamanhos que faltam
