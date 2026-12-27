@@ -1,6 +1,6 @@
 ---
 name: anexar-arquivo-no-notion
-description: Anexa arquivo local a uma página do Notion com o `ntn`, sem apagar o anexo que já está, e põe foto como ícone e capa, como a do produto nas páginas dele. Usada quando comprovante, foto, PDF ou print vai para o Notion, ou quando uma página está sem a foto que a identifica. NÃO serve para ler a página, criar o banco nem anexar em e-mail ou mensagem.
+description: Anexa arquivo local a uma página do Notion, sem apagar o anexo que já está, e põe foto como ícone e capa, como a do produto nas páginas dele. Usada quando comprovante, foto, PDF ou print vai para o Notion, ou quando uma página está sem a foto que a identifica. NÃO serve para ler a página, criar o banco nem anexar em e-mail ou mensagem.
 compatibility: O envio de arquivo precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
