@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.17.1"
+  version: "0.18.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -93,7 +93,7 @@ Um canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikTo
 
 O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem, mais toda informação útil do registro que o aplicativo aceite, mesmo a que ele não exige.
 
-O que o registro não tem, como o peso e as medidas da embalagem que o formulário pede por produto, segue o Passo 1 de `publicar-produto-fisico`: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
+O peso segue o Passo 1 de `publicar-produto-fisico` e entra também na variante da Shopify, que calcula o frete com ele. O que o registro não tem, como as medidas da embalagem, segue o mesmo passo: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
 
 A tabela de medidas não se pergunta: é a imagem feita por `gerar-tabela-de-medidas`, com o `Fundo da tabela de medidas` dela, que vazio é o branco da página de produto do TikTok Shop. Ela entra no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar.
 
@@ -180,7 +180,7 @@ Se você escrever na descrição os tamanhos à venda, o texto fica errado na pr
 Se você pedir a sincronização sem completar a categoria, a marca e os atributos que o TikTok Shop exige, o produto não chega lá, e nada avisa na Shopify.
 
 1. Leia no aplicativo o que falta e complete o que o registro tem.
-2. Campo que o registro não tem, como peso e medidas da embalagem: pergunte e grave no registro, sem inventar.
+2. Campo que o registro não tem, como as medidas da embalagem: pergunte e grave no registro, sem inventar.
 3. Confira o estado depois da sincronização e diga o motivo da recusa.
 
 ### Tabela de medidas pedida à pessoa
@@ -255,7 +255,7 @@ Li as medidas da regata no registro: havia P, M e G, os três à venda. Fiz a im
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
-- O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa, comente os valores datados na página do produto, recomende as propriedades e peça o OK, sem criá-las.
+- O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa e siga o Passo 1 de `publicar-produto-fisico`, que diz onde gravar cada um e quando o peso estimado serve.
 - O campo de arquivo do formulário do aplicativo: peça à pessoa que suba a imagem, com o nome do arquivo e a pasta, e confira a tabela depois.
 - O produto já tem nas fotos da Shopify uma tabela de outra versão: troque o conteúdo com `replacePicture`, sem criar uma segunda foto.
 - O produto já tem no TikTok Shop a tabela nativa, que ninguém pediu: troque no Seller Center por Carregue uma imagem, com a imagem do gerador, e diga o que trocou.
