@@ -24,6 +24,20 @@ Funcionalidade: Manter o contato no WhatsApp
       Então o link da página e o da conversa vão a esses metacampos por definir-cliente-da-loja
       E a nota do cliente na loja não recebe os links
 
+  Regra: Quem demonstrou interesse num produto é cliente em cada canal
+
+    Exemplo: Pessoa interessada sem cadastro na loja
+      Dado que a pessoa da conversa demonstrou interesse num produto e não tem cliente na loja
+      Quando a dona fecha a lista
+      Então ela procura a pessoa em cada canal de Canais com cadastro de clientes, por definir-cliente-da-loja
+      E cria o cadastro que falta, sem consentimento de marketing
+      E diz o que já existia e o que foi criado em cada canal
+
+    Exemplo: Conversa sem interesse em produto
+      Dado que a conversa é com o atendimento de uma fornecedora
+      Quando a dona fecha a lista
+      Então ela não cria cliente na loja
+
   Regra: O número sem contato salvo segue o padrão do nome
 
     Exemplo: Salvar com a organização

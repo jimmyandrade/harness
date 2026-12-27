@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -53,7 +53,7 @@ Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não cri
 Sem e-mail, o pedido de newsletter não grava consentimento: peça o e-mail a quem usa a habilidade e diga na resposta que o pedido ficou pendente.
 Canal que a pessoa disse não querer, como o WhatsApp, não recebe consentimento de marketing: grave a recusa em comentário datado na página dela.
 
-O canal que exige um dado que falta, como o e-mail que a API do meio de pagamento pede, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
+O dado que a API de um canal exige pode não ser exigido no painel dele: antes de deixar o canal pendente, confira o formulário do painel, que no meio de pagamento pode pedir só o nome e o telefone. O canal que exige um dado que falta, na API e no painel, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8. Quando o WhatsApp mostra o número sem o 9, o cliente da loja leva o 9, a página da pessoa guarda o número como o WhatsApp mostra, e um comentário datado na página diz a diferença.
 
 ### Passo 4
@@ -160,7 +160,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - A pessoa pediu a newsletter e recusou o WhatsApp: grave só o consentimento por e-mail e registre a recusa do WhatsApp em comentário.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
-- Um canal exige o e-mail e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
+- Um canal exige o e-mail, na API e no painel, e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
 - O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal da lista, e resolva a pendência que o dado destrava.
 
 ## Pegadinhas

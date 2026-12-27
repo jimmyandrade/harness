@@ -61,3 +61,11 @@ Funcionalidade: Definir o cliente da loja de uma pessoa
       Quando a skill cadastra a pessoa
       Então o tipo de público é o que o parâmetro nomeia para quem demonstrou interesse
       E o WhatsApp entra nos perfis sociais por definir-perfil-social
+
+  Regra: O canal só fica pendente quando a API e o painel pedem o dado que falta
+
+    Exemplo: E-mail que só a API exige
+      Dado que a pessoa deixou só o nome e o telefone
+      E que a API do meio de pagamento exige o e-mail e o formulário do painel não
+      Quando a skill cadastra o cliente nesse canal
+      Então ela o cadastra pelo painel, com o nome e o telefone
