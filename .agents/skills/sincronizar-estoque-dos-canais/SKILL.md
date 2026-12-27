@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.3"
+  version: "0.4.4"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -87,13 +87,13 @@ Variante cujas unidades foram todas vendidas fica nos dois canais com estoque ze
 
 Na loja virtual, grave a quantidade de cada variante no `Local do estoque na loja virtual`. Com mais de um local e o parâmetro vazio, pergunte qual recebe a quantidade. A gravação de estoque exige uma chave de idempotência em cada chamada, e sem ela a chamada falha. Use o ajuste de quantidade absoluta, nunca o de soma.
 
-No catálogo do Mercado Pago, o acesso segue o Passo 2 de `publicar-produto-fisico`, de dentro do painel e sem copiar o cookie. Mude só a quantidade pelo `update` do adaptador do canal, que envia o SKU junto e relê a variante, porque o corpo lido e devolvido já apagou o SKU de uma variante.
+No catálogo do Mercado Pago, o acesso segue o Passo 2 de `publicar-produto-fisico`, de dentro do painel e sem copiar o cookie. Mude só a quantidade pelo `update` do adaptador do canal, que envia o SKU junto e relê a variante, porque o corpo lido e devolvido já apagou o SKU de uma variante. Na tela, o ajuste pede um motivo: para corrigir um saldo errado, é `Recontagem`.
 
 ### Passo 5
 
 Releia a quantidade, o SKU e o status de cada variante em cada canal depois de gravar e compare com o plano. Variante que não bateu volta à pessoa com o canal, o valor esperado e o valor lido.
 
-O catálogo do Mercado Pago pausa o anúncio sozinho quando a quantidade chega a zero. Não reative sem pedido: diga na resposta quais anúncios ficaram pausados e que, quando a variante voltar a ter unidade, o anúncio precisa ser reativado junto com a quantidade.
+O catálogo do Mercado Pago costuma pausar o anúncio sozinho quando a quantidade chega a zero, mas uma variante zerada na tela já continuou ativa: leia o status e a quantidade antes de dizer que ela está à venda. Não reative sem pedido: diga na resposta quais anúncios ficaram pausados e que, quando a variante voltar a ter unidade, o anúncio precisa ser reativado junto com a quantidade.
 
 Venda cobrada na maquininha ou pedido da loja pode não baixar a quantidade do canal: o catálogo do Mercado Pago manteve 1 numa variante vendida pelo QR Code. Nenhum canal é fonte, e só a unidade marcada como vendida corrige o banco. Unidade vendida e ainda não marcada faz a próxima sincronização devolver a quantidade ao canal: marque-a antes, seguindo `lancar-venda`.
 
@@ -194,7 +194,7 @@ Tratei o banco de unidades como a fonte e não perguntei qual canal estava certo
 - O título da unidade parece achar todas as unidades do produto. Ele varia, como 16-bit e 16bit, e a busca pelo título deixa unidade de fora.
 - A unidade em elaboração parece estoque porque integra o estoque contábil. Ela não é disponível para venda e não conta.
 - O piloto parece uma unidade de venda. Os tipos de `Tipos que não contam como estoque` ficam fora da contagem.
-- Zerar a quantidade no catálogo do Mercado Pago parece só mudar o número. O anúncio da variante também passa de ativo para pausado, e a quantidade nova depois não o reativa.
+- Zerar a quantidade no catálogo do Mercado Pago parece só mudar o número. O anúncio da variante também costuma passar de ativo para pausado, e a quantidade nova depois não o reativa.
 - A API de estoque da loja exige uma chave de idempotência em cada gravação. Sem ela, a chamada falha.
 - O catálogo do Mercado Pago não acompanha a loja virtual nem o banco. O número dele só muda quando alguém grava.
 - O `PUT` do catálogo com o corpo lido pode apagar o SKU. A quantidade vai com o SKU junto.

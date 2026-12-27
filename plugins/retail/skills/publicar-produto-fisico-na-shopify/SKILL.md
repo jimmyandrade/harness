@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -89,7 +89,7 @@ A lista vale também quando a pessoa pede para ativar ou publicar. Com item falt
 
 ### Passo 8
 
-Um canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikTok Shop, não publica por API: a chamada não acusa erro e o produto não aparece. Peça à pessoa que publique no aplicativo, no painel da loja, e avise que a sincronização leva tempo.
+Num canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikTok Shop, publique pela API e confira no aplicativo se o produto apareceu, porque a chamada não acusa erro quando ele não aparece. Só nesse caso peça à pessoa que publique no painel da loja. A sincronização leva tempo.
 
 O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem, mais toda informação útil do registro que o aplicativo aceite, mesmo a que ele não exige.
 
@@ -103,7 +103,7 @@ Quando ela disser que enviou, abra a imagem que ficou no campo, e não só a min
 
 O arquivo sai da aba de exportação da story, e não de uma captura de tela, que perde resolução. Antes de gerar a imagem, leia as fotos do produto na Shopify. A tabela que já está lá é trocada sem navegador, pelo adaptador: `stageUpload` dá o endereço de envio, o arquivo vai por `curl`, com cada campo em `--form-string` e o arquivo por último, e `replacePicture` troca o conteúdo no mesmo endereço. Releia a foto e confira a largura, a altura e a imagem. Produto sem tabela nas fotos: pergunte antes de acrescentá-la, com `uploadPicture` do `resourceUrl` e `attachPicture`.
 
-A tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, segue `Tabela de medidas nativa do canal` de `gerar-tabela-de-medidas`: com `só a pedido`, use só quando a pessoa pedir; com `não`, não use. O motivo: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
+A tabela nativa do Seller Center, a de Criar tabela de tamanhos e modelos, segue `Tabela de medidas nativa do canal` de `gerar-tabela-de-medidas`: com `só a pedido`, use só quando a pessoa pedir; com `não`, não use. O motivo: na página do produto ela vira uma imagem genérica, sem a marca. Se o produto já a tem, troque no Seller Center por Carregue uma imagem e diga o que trocou. O produto continua cadastrado e corrigido pela Shopify, nunca criado no TikTok Shop.
 
 Depois de cada sincronização, confira no aplicativo o estado do produto: sincronizado, em análise ou recusado, com o motivo. Diga o estado e, recusado, o que corrigir.
 
@@ -209,13 +209,6 @@ Se você refizer a imagem ou clicar em Salvar e sincronizar com a miniatura em f
 2. Peça à pessoa que remova a miniatura, espere alguns minutos e envie o mesmo arquivo.
 3. Salvar e sincronizar só com a miniatura sem falha. Depois de três tentativas espaçadas, proponha tentar mais tarde ou pelo Seller Center.
 
-### Tabela nativa no lugar da imagem
-
-Se você montar a tabela pelos campos do Seller Center sem a pessoa pedir, a página do produto mostra uma imagem genérica, sem a marca.
-
-1. Siga `Tabela de medidas nativa do canal`.
-2. Produto que já a tem: troque no Seller Center por Carregue uma imagem, e diga o que trocou.
-
 ### Fábrica no lugar da marca
 
 Se você puser no fornecedor da Shopify quem fabricou a peça, a peça de uma marca parceira aparece na loja com o nome da fábrica, porque é esse campo que a Shopify mostra como marca.
@@ -267,6 +260,7 @@ Abri a imagem do campo: o título era de um short, e não salvei. Com o arquivo 
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
 - A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
 - O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa e siga o Passo 1 de `publicar-produto-fisico`, que diz onde gravar cada um e quando o peso estimado serve.
+- A rede da sessão bloqueia o endereço de envio da foto: com o sim da pessoa, suba-a pelo navegador dela em Conteúdo > Arquivos, com o texto alternativo do registro, e ligue-a com `attachPicture` e `setPicture`.
 - A pessoa pede a tabela nativa do Seller Center, com `Tabela de medidas nativa do canal` em `só a pedido`: monte-a com as medidas do registro e anote o pedido no comentário do produto.
 - O TikTok Shop recusa o produto: diga o motivo que o aplicativo mostra e o que corrigir, sem pedir a sincronização de novo antes da correção.
 
@@ -275,7 +269,7 @@ Abri a imagem do campo: o título era de um short, e não salvei. Com o arquivo 
 - A loja aceita variante sem SKU e não acusa erro. O SKU é o que liga a variante ao registro.
 - A loja aceita qualquer texto como valor de tamanho. Um valor traduzido cria um tamanho que o registro não tem.
 - Um produto pode estar na loja sem estar à venda: o status não ativo o esconde, e a marcação em post exige o produto ativo e publicado no canal.
-- A publicação por API num canal de aplicativo não acusa erro, mas também não publica.
+- A publicação por API num canal de aplicativo parece feita, porque não acusa erro. Só o aplicativo mostra se o produto apareceu.
 - A busca de variantes pelo SKU também acha um SKU mais longo que começa igual. O `find` do adaptador fica só com o exato.
 - O preço volta da loja como texto, como "188.00". O adaptador o lê como número antes de comparar.
 - O campo de atributo com o mesmo nome parece valer para toda categoria. Cada categoria aceita só os seus.
