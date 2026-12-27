@@ -5,7 +5,7 @@ allowed-tools: notion:notion-search notion:notion-fetch notion:notion-query-data
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   aliases:
     - molde
   related:
@@ -66,7 +66,7 @@ Separe a referência anatômica, que o método fixa, da decisão de modelagem, c
 
 Diga quais medidas se mantêm, quais podem se deslocar, quais recebem folga e quais precisam de confirmação antes do cálculo. Medida final já calculada vem do `Banco de cálculos de medida`. Medida que falta é perguntada, ou lida da página que a pessoa indicar. Separe as inferências prováveis do que ainda não foi confirmado, e não trate uma inferência como decisão quando ela muda a estrutura, o conforto ou a sustentação.
 
-A medida de peça pronta só entra medida na própria roupa. Pedido para estimá-la é recusado, sem número aproximado, como `gerar-tabela-de-medidas` manda. O cálculo do molde a partir das medidas do corpo continua neste passo.
+A medida de peça pronta entra medida na própria roupa, lida da medida final escrita no molde ou da mudança que quem modela definiu sobre ela, com a fonte no registro. Pedido para estimá-la é recusado, sem número aproximado, como `gerar-tabela-de-medidas` manda. O cálculo do molde a partir das medidas do corpo continua neste passo.
 
 ### Passo 4
 
