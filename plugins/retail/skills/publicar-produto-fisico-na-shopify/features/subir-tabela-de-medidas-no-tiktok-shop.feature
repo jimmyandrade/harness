@@ -25,6 +25,14 @@ Funcionalidade: Subir a tabela de medidas no TikTok Shop
       Quando a habilidade tenta subir a imagem
       Então pede à pessoa que suba a imagem, com o nome do arquivo
 
+    Exemplo: Envio que o servidor do aplicativo recusa
+      Dado que a pessoa enviou a imagem da tabela de medidas no quadro do aplicativo
+      E o quadro mostra a miniatura com falha e um erro de servidor, como o 503
+      Quando a habilidade trata a falha
+      Então confere o formato, a largura, a altura e o peso do arquivo e diz os números
+      E pede à pessoa que remova a miniatura, espere e envie o mesmo arquivo de novo
+      Mas não refaz a imagem nem clica em Salvar e sincronizar com a falha na tela
+
   Regra: a tabela nativa só entra a pedido
 
     Exemplo: Seller Center oferece montar a tabela por campos
