@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -22,6 +22,7 @@ metadata:
     - enviar-comprovante-de-pagamento
     - escrever-link
     - evoluir-habilidade
+    - manter-contato-no-whatsapp
     - mencionar-pessoa
     - procurar-agenda
     - rascunhar-pedido-de-suporte
@@ -64,6 +65,8 @@ Uma empresa que a pessoa só conhece pelo site ou pela busca pode já estar salv
 
 A frase que diz onde atendemos ou entregamos vale para a cidade de quem recebe. Confira a cidade na página da pessoa, na venda ou na conversa e escreva o lugar dela, sem copiar o da cidade do negócio: para quem mora em outra cidade, "qualquer lugar de São Paulo e do Brasil", e não "qualquer lugar de Belo Horizonte". Sem a cidade, tire a frase ou pergunte, e vale também para o texto que outra sessão já aprovou.
 
+Antes de mostrar o texto, feche a lista de `manter-contato-no-whatsapp` nesta conversa: o contato salvo, a nota com o link da página, a página da pessoa com os comentários datados e, de quem comprou ou demonstrou interesse num produto, o cliente em cada canal com cadastro de clientes. A sessão que não é a dona do WhatsApp Web pede a lista à dona. O rascunho traz uma linha com o que já existia, o que foi completado e o que falta. Sem o resultado da lista nesta rodada, o rascunho não aparece e nada é enviado.
+
 Antes de mostrar o texto, confira-o contra a conversa de destino, como `conferir-mensagem-contra-a-conversa` manda.
 
 Antes de mostrar uma mensagem que propõe, aceita ou combina data, hora, lugar, retirada, coleta, entrega, encontro ou prazo, confira a agenda, seguindo `procurar-agenda`, e a viagem ativa ou a próxima, seguindo `definir-viagem`: saída, chegada, a cidade de cada dia e os compromissos que batem.
@@ -100,6 +103,7 @@ Depois de enviar, leia a conversa de novo, confira se a mensagem aparece e diga 
 
 Na mesma rodada do envio, antes de responder à pessoa, confira cada item e diga o resultado de cada um:
 - [ ] os rótulos de cada conversa em que enviou, lidos de volta na lista, como o Passo 4 manda;
+- [ ] a lista de `manter-contato-no-whatsapp`, conferida de novo depois do envio;
 - [ ] o registro da troca no assunto, como o Passo 4 manda.
 
 A primeira resposta de uma conta comercial costuma ser automática, como a saudação com link do Instagram. Ela não responde a pergunta. Depois de enviar, leia a conversa de novo, conte as mensagens que chegaram, diga à pessoa qual é automática e qual é de uma pessoa, e releia até a de uma pessoa chegar ou até o prazo de `acompanhar-resposta-no-whatsapp`. Numa pergunta com prazo curto, como o horário de fechamento de hoje, releia a cada minuto e avise a pessoa na hora em que a resposta chegar, antes de registrar e rotular.
@@ -142,6 +146,14 @@ Se você mandar "entregamos em qualquer lugar de Belo Horizonte" a quem mora nou
 Se você mandar um texto acima de `Limite de caracteres por mensagem` numa mensagem só, o fim some atrás de "Ler mais".
 
 1. Conte os caracteres e, acima do limite, divida em partes numeradas, com a contagem de cada uma.
+
+### Mensagem enviada a quem não está cadastrado
+
+Se você redigir e enviar sem a lista de `manter-contato-no-whatsapp`, a mensagem chega, mas o contato fica sem nome, a pessoa fica fora da loja, e quem usa a habilidade descobre a falta e tem de cobrar.
+
+1. Feche a lista antes de mostrar o rascunho, também quando o texto veio pronto de outra sessão.
+2. Diga o que já existia, o que completou e o que falta.
+3. Faltou um dado que só a pessoa tem: diga qual, e o rascunho pode aparecer com essa pendência à vista.
 
 ### Envio sem conferir os rótulos
 

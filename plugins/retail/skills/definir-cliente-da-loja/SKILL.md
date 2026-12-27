@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.11.1"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -29,15 +29,20 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Metacampos de link do cliente na loja": {}
 # `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
 "Banco de interesses em produtos": ""
-# `Canais com cadastro de clientes` lista os canais em que a pessoa ganha cadastro de cliente, como a loja virtual e o meio de pagamento. Vazio, só a loja do projeto.
-"Canais com cadastro de clientes": []
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+"Banco dos canais de venda": ""
+# `Propriedade do cadastro de clientes do canal` diz se o canal guarda cadastro de clientes. O nome dela é do negócio. Vazia: procure-a no banco, e só depois pergunte. Não crie a propriedade.
+"Propriedade do cadastro de clientes do canal": ""
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
 ### Passo 1
 
-Ache o cliente em cada canal de `Canais com cadastro de clientes`, ou só na loja do projeto, física ou virtual, quando a lista está vazia, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
+Os canais com cadastro de clientes são os que o `Banco dos canais de venda` marca na `Propriedade do cadastro de clientes do canal`. Leia o banco a cada pedido: a resposta muda por canal e não fica nas instruções do projeto nem na memória.
+Canal que o banco diz não ter cadastro fica de fora. Canal sem resposta, vazio ou ainda a conferir, também não recebe cadastro nem é presumido: siga com os outros e avise, numa linha da resposta, quais faltam conferir no banco. O aviso não para o cadastro nem vira uma pergunta por canal. Projeto sem banco de canais usa só a loja.
+
+Ache o cliente em cada canal com cadastro de clientes, antes de qualquer escrita, pelo telefone e pelo e-mail da pessoa. Com o link de um cliente no pedido, leia esse cliente: nome, telefone, e-mail e data de criação.
 Cliente não é só quem comprou: quem passou na loja física, num ponto de contato ou no site, demonstrou interesse e pediu retorno, ou disse que volta depois, também é cliente.
 Use os meios da loja na `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador.
 
@@ -53,7 +58,7 @@ Em cada canal, achado o cliente, atualize-o com o que a pessoa trouxe e não cri
 Sem e-mail, o pedido de newsletter não grava consentimento: peça o e-mail a quem usa a habilidade e diga na resposta que o pedido ficou pendente.
 Canal que a pessoa disse não querer, como o WhatsApp, não recebe consentimento de marketing: grave a recusa em comentário datado na página dela.
 
-O canal que exige um dado que falta, como o e-mail que a API do meio de pagamento pede, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
+O dado que a API de um canal exige pode não ser exigido no painel dele: antes de deixar o canal pendente, confira o formulário do painel, que no meio de pagamento pode pedir só o nome e o telefone. O canal que exige um dado que falta, na API e no painel, não recebe cadastro incompleto: ele vira pendência na resposta e comentário datado na página da pessoa, com o canal e o dado que falta.
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD, e a loja recusa o de 8. Quando o WhatsApp mostra o número sem o 9, o cliente da loja leva o 9, a página da pessoa guarda o número como o WhatsApp mostra, e um comentário datado na página diz a diferença.
 
 ### Passo 4
@@ -116,10 +121,10 @@ Se você criar a página só com o nome, o telefone e o link, a pessoa fica sem 
 
 ### Cliente só na loja virtual
 
-Se você cadastrar o cliente só na loja virtual, a pessoa fica fora do meio de pagamento e dos outros canais da lista, e a próxima cobrança ou cupom nesse canal não acha ninguém.
+Se você cadastrar o cliente só na loja virtual, a pessoa fica fora do meio de pagamento e dos outros canais com cadastro de clientes, e a próxima cobrança ou cupom nesse canal não acha ninguém.
 
-1. Leia `Canais com cadastro de clientes`.
-2. Procure e crie o cliente em cada canal da lista.
+1. Leia no `Banco dos canais de venda` quais canais têm cadastro de clientes.
+2. Procure e crie o cliente em cada um deles.
 3. O canal que pede um dado que falta vira pendência na resposta e comentário datado na página da pessoa.
 
 ### Newsletter pedida e não gravada
@@ -159,9 +164,10 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 - A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - A pessoa pediu a newsletter e recusou o WhatsApp: grave só o consentimento por e-mail e registre a recusa do WhatsApp em comentário.
+- O banco não diz se um canal tem cadastro de clientes, ou diz que falta conferir: siga com os outros canais e avise numa linha. Quem preenche a página do canal é a pessoa.
 - Dois clientes com o mesmo telefone: liste os dois e pergunte qual vale.
-- Um canal exige o e-mail e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
-- O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal da lista, e resolva a pendência que o dado destrava.
+- Um canal exige o e-mail, na API e no painel, e a pessoa só deixou o telefone: cadastre nos outros canais e deixe esse como pendência, na resposta e em comentário datado da pessoa.
+- O telefone ou o e-mail chega depois da venda, como pelo link da bio ou por DM: no mesmo turno em que o dado entra na página da pessoa, procure e cadastre o cliente em cada canal com cadastro de clientes, e resolva a pendência que o dado destrava.
 
 ## Pegadinhas
 

@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.1"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -57,6 +57,7 @@ A sessão que pede uma leitura ou um envio inclui no pedido o link da página da
 A nota de todo contato abre com o link da página da pessoa no data source, e a página recebe o link da conversa, `https://wa.me/<número>`. Leia o campo antes e acrescente, sem apagar.
 
 Com `Notas de comunicação no contato` em `sim`, a nota, "Adicione notas sobre seu cliente." na conta comercial, guarda também o que a conversa ensinou sobre como falar com o contato: o caminho do menu, o horário do atendimento, a janela de resposta e o e-mail de apoio, com a data. Senha, código e documento de pessoa não entram.
+Quem comprou ou demonstrou interesse num produto tem cadastro de cliente em cada canal que o banco dos canais de venda diz ter cadastro de clientes: `definir-cliente-da-loja` lê o banco, procura em todos e cria o que falta, na mesma rodada e sem perguntar. Página sem o link do cliente não prova que ele não existe, nem dispensa a busca.
 A pessoa com cliente na loja recebe o link da conversa e o da página nos metacampos de cliente de `Metacampos de link do cliente na loja`, por `definir-cliente-da-loja`, e não na nota do cliente. O parâmetro é das instruções do projeto, e esta habilidade só o lê.
 Contato sem o link o recebe assim que a dona abre a conversa, sem pedir. A pessoa ou a empresa sem página é cadastrada por `definir-pessoa` ou `definir-empresa` na mesma rodada, sem perguntar à pessoa se pode.
 Depois de enviar e depois de receber, a troca entra num comentário datado na página da pessoa e na da empresa, com o que foi dito e combinado, na mesma rodada. Nunca no corpo nem nas notas: a página forma a linha do tempo da relação só pelos comentários.
@@ -87,7 +88,7 @@ Ao abrir uma conversa, antes de redigir a primeira mensagem nossa, confira a lis
 - [ ] a página da pessoa e a da empresa no data source: procure cada uma por `identificar-duplicata`, pelo nome, pelo telefone com e sem o 9 e pelo link `wa.me`, e só crie a que faltar, por `definir-pessoa` ou `definir-empresa`;
 - [ ] as etiquetas da pessoa, lidas em `Propriedade das etiquetas do contato`: cada uma tem a lista de mesmo nome aplicada à conversa, e a lista que falta é criada, como `rotular-item` manda, sem perguntar. O WhatsApp pode sugerir o nome, como "Pago", ao criar a lista;
 - [ ] a nota gravada no contato, lida no próprio campo, com o link da página;
-- [ ] os links no cliente da loja, quando a pessoa tem um, nos metacampos de `Metacampos de link do cliente na loja`, por `definir-cliente-da-loja`;
+- [ ] o cliente em cada canal com cadastro de clientes, quando a pessoa comprou ou demonstrou interesse num produto, por `definir-cliente-da-loja`: procurado, criado se faltava, com os links em `Metacampos de link do cliente na loja`;
 - [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, abra e leia inteira a conversa da pessoa nos outros canais, como a DM do Instagram, e diga onde procurou. O que ficou sem resposta vira plano de ação. Com a conversa lida, perfile por `perfilar-tom-de-voz` antes de rascunhar. Só sem conversa, diga que falta;
 - [ ] o que a pessoa perguntou e o canal responde, como se o convite de colaboração de um post deu certo: abra o post, confira o estado e grave o link e a data em comentário da página dela. O texto afirma o que viu, nunca promete conferir;
 - [ ] o registro no data source, por `definir-negociacao`;
@@ -97,7 +98,7 @@ Cada item se confere no WhatsApp e no data source a cada conversa, e não pela m
 
 Depois de o WhatsApp perder a conexão ou a sincronia, ou de entrar de novo num aparelho, rótulos, etiquetas, notas e nomes podem ter sumido: confira os quatro em cada conversa que abrir e reponha o que a página e os comentários mostram.
 
-Diga o que mudou e o que falta.
+Diga, item por item, o que já existia, o que mudou e o que falta. `enviar-mensagem-no-whatsapp` espera esse resultado para mostrar o rascunho.
 
 ### Passo 5
 
@@ -124,6 +125,14 @@ Se você gravar a nota só com o que a conversa ensinou, ninguém acha a página
 1. Abra a nota com o link da página no data source.
 2. Grave na página o link `https://wa.me/<número>`.
 3. Sem página, cadastre-a por `definir-pessoa` ou `definir-empresa` e volte.
+
+### Pessoa interessada fora da loja
+
+Se você só ligar os links de quem já é cliente, quem demonstrou interesse numa peça fica fora da loja e do meio de pagamento, e ninguém percebe que falta.
+
+1. Leia na conversa e na página se a pessoa comprou ou demonstrou interesse num produto.
+2. Siga `definir-cliente-da-loja`, que lê no banco quais canais têm cadastro de clientes.
+3. Diga em que canal ela já estava, em qual foi criada e em qual falta um dado.
 
 ### Conversa lida e deixada sem rótulo
 

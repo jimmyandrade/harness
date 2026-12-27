@@ -607,6 +607,7 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> dividir_mensagem
   enviar_mensagem_no_whatsapp --> escrever_link
   enviar_mensagem_no_whatsapp --> ler_conversa_no_whatsapp
+  enviar_mensagem_no_whatsapp --> manter_contato_no_whatsapp
   enviar_mensagem_no_whatsapp --> mencionar_pessoa
   enviar_mensagem_no_whatsapp --> procurar_agenda
   enviar_mensagem_no_whatsapp --> rascunhar_pedido_de_suporte
