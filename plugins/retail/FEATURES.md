@@ -288,9 +288,10 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
   - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
   - Asks for the weight and package size the TikTok Shop form requires when the registry lacks them, instead of inventing them
-  - Makes the size chart image with the white background of the TikTok Shop product page and uploads it to the size chart field of the app form before saving and syncing, asking the person to upload it when the file upload fails
+  - Makes the size chart image with the white background of the TikTok Shop product page and asks the person only to upload it to the size chart field of the app form, one product at a time, with the product name, the file name, and the folder
+  - Opens the image in that field before saving and syncing, compares its title and sizes with the product of the form, and does not save when one differs
   - Uses the native Seller Center size chart only on request, replaces one nobody asked for with the uploaded image, and never creates the product in TikTok Shop
-  - Checks in Seller Center which size chart shows after every sync, says what it saw, and notes it in the product comment
+  - Repeats the comparison in the app form and in Seller Center after every sync, says what it saw, and notes it in the product comment
   - Does not register the product, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path
