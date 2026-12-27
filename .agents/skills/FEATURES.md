@@ -638,6 +638,9 @@ How these skills relate is in `README.md`, in this folder.
   - Shows what matches and what differs on a compatible asset, asks before merging, updating, linking, or creating, and does not create a duplicate from a slightly different title or description
   - Reads a receipt, invoice, item photo, product link, or context when it brings useful data, fills the matching structured property, keeps the financial receipt on the expense entry, and uses the page body for context, a decision, a pending item, or a note without a property
   - Leaves that search to identificar-duplicata and merging the same asset to mesclar-registro
+  - Reads the size and the color written in an item description and stores each one in its own property
+  - Stores a size without an axis as the number alone and asks whether it is the width or the height
+  - Keeps a trait without a property, such as the color, in the asset notes, names the missing property, and proposes it; creates it only when the person agrees or asks, then moves the value there and updates the data mapping
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses stock, recording the payment, the asset life cycle, what is on today, an existence-only check, merging the same asset, creating the company, and creating the cost category

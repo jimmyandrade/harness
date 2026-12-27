@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.15.1"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -91,15 +91,21 @@ Ao criar ou atualizar um bem comprado ou adquirido, relacione o lançamento corr
 
 O responsável é quem comprou, quando nomeada. Sem valor, data ou responsável, pare. Não invente esses três. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. O pagamento continua nela.
 
-Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento. O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria.
+Ao criar ou atualizar, dado útil do comprovante, da nota, do recibo, do link, da foto ou do contexto preenche a propriedade disponível: a categoria do investimento, o tipo, a marca, o modelo, SKU, a cor, medidas aberta e fechada, o preço pago, a quantidade, a data de compra, a empresa proprietária, o responsável, as fotos, o link do produto e os lançamentos de custo e investimento.
+
+O título é o da página. A sugestão de título, o ID interno e o grupo de categoria não se preenchem. A categoria do investimento é uma página que já existe, no máximo uma. Sem ela, pare e pergunte. Não crie a categoria.
 
 Fornecedor, fabricante, marca-empresa e proprietária, quando precisarem de consulta, cadastro ou reconciliação, seguem `definir-empresa`. A empresa proprietária é uma página que já existe. Não crie a empresa aqui. A marca é a lista fechada. Não grave a empresa nesse campo.
 
 A data de compra fica no formato da propriedade. O preço pago é o valor efetivamente pago. A quantidade é das unidades identificáveis. Saldo que se esgota fica na lista de estoque. SKU segue a chave `SKU`.
 
+A descrição do item na nota também traz dado: "ARARA 1,20MT CROMADA" dá a medida e a cor, cada uma na sua propriedade. A medida sem dizer largura ou altura entra só com o número, e a resposta pergunta qual é.
+
+Característica do bem sem propriedade na lista, como a cor: grave nas observações patrimoniais, diga qual falta e proponha criá-la, com o tipo que outra lista do projeto já usa para o mesmo dado. Com o sim, ou a pedido da pessoa, crie a propriedade, preencha, tire o dado das observações e atualize o mapeamento de dados do projeto.
+
 As observações patrimoniais recebem só o que não tem propriedade adequada e não substituem categoria, empresa nem lançamento. O corpo guarda só o que não tem propriedade. Histórico, decisão e pendência vão em comentário datado.
 
-Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+Foto do item fica nas fotos. O link do produto fica no link do produto. Sem inferência segura, não invente marca, modelo, cor, preço, medidas, quantidade nem data.
 
 ## Problemas comuns
 
@@ -111,17 +117,9 @@ Se você cadastrar tecido, aviamento, linha, botão, etiqueta, embalagem, insumo
 2. Compra por investimento não muda o destino.
 3. Não crie a página na lista de ativos imobilizados.
 
-### Híbrido decidido sozinho
-
-Se você cadastrar tesoura ou outro item que desgasta e pode ser consertado sem perguntar, o destino sai errado.
-
-1. Peça confirmação antes de criar e antes de vincular.
-2. Não crie a página.
-3. Não vincule o registro.
-
 ### Destino incerto
 
-Se você criar ou vincular quando a compra, a despesa, o investimento, o comprovante, a nota, o recibo ou o contexto não separa a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só o contexto financeiro, o registro nasce no lugar errado.
+Se você criar ou vincular item híbrido, como tesoura que desgasta e pode ser consertada, ou quando a compra, a despesa, o investimento, o comprovante, a nota, o recibo ou o contexto não separa a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só o contexto financeiro, o registro nasce no lugar errado.
 
 1. Peça confirmação antes de criar e antes de vincular.
 2. Não crie a página.
@@ -137,19 +135,11 @@ Se você criar o bem sem valor pago, data de compra ou responsável, o item fica
 
 ### Lançamento só na nota
 
-Se você escrever a compra só nas observações patrimoniais, o bem fica sem origem financeira.
+Se você escrever a compra só nas observações patrimoniais, ou gravar o bem sem lançamento confiável nem pedido dos dados mínimos, ele fica sem origem financeira.
 
 1. Ligue o lançamento que já existe nos lançamentos de custo e investimento.
 2. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. A origem não está resolvida.
-3. A nota não substitui a relação.
-
-### Origem dada por resolvida
-
-Se você criar ou atualizar o bem sem lançamento confiável e sem pedir os dados mínimos, a compra fica sem rastreio.
-
-1. Relacione nos lançamentos de custo e investimento quando a propriedade existir.
-2. Preserve o preço pago, a data de compra, fornecedor e a evidência usada.
-3. Sem lançamento confiável, acione `lancar-despesa-da-empresa` ou peça os dados mínimos. A origem não está resolvida.
+3. A nota não substitui a relação. Preserve o preço pago, a data de compra, fornecedor e a evidência usada.
 
 ### Marca no lugar da empresa
 
@@ -185,10 +175,10 @@ Se você ler a foto do comprovante, da nota, do recibo ou do item nesta habilida
 
 ### Dado estruturado na nota
 
-Se você gravar marca, modelo, preço, medidas, quantidade ou data só nas observações patrimoniais ou no corpo, a propriedade fica vazia.
+Se você gravar marca, modelo, cor, preço, medidas, quantidade ou data só nas observações patrimoniais ou no corpo, a propriedade fica vazia.
 
 1. Preencha a propriedade estruturada disponível.
-2. As observações patrimoniais recebem só o que não tem propriedade.
+2. As observações patrimoniais recebem só o que não tem propriedade, e a resposta propõe criar a que falta.
 3. Sem inferência segura, deixe vazio. Não invente.
 
 ### Comprovante no corpo
@@ -231,17 +221,13 @@ A fornecedora foi consultada, cadastrada ou reconciliada em `definir-empresa`. A
 
 A marca ficou a da lista fechada, com a grafia certa. A empresa proprietária é a que usa o bem. O lançamento que já existia entrou nos lançamentos de custo e investimento. O SKU ficou sem hífen.
 
-### essa compra de tecido vai para ativo ou estoque?
+### essa compra de tecido e linha vai para ativo ou estoque?
 
-O destino é a lista de estoque. O tecido é insumo que se esgota. O cadastro segue `gerenciar-estoque`. Não criei página na lista de ativos imobilizados.
+O destino é a lista de estoque. Tecido e linha são insumos que se esgotam, controláveis por quantidade. Compra por investimento não mudou o destino. O cadastro segue `gerenciar-estoque`. Não criei página na lista de ativos imobilizados.
 
 ### essa arara vai para ativo ou estoque?
 
 O destino é a lista de ativos imobilizados. A arara é bem durável e não esgotável. Não criei página na lista de estoque.
-
-### essa compra de linha vai para ativo ou estoque?
-
-O destino é a lista de estoque. A linha é insumo que se esgota, controlável por quantidade. Compra por investimento não mudou o destino. O cadastro segue `gerenciar-estoque`. Não criei página na lista de ativos imobilizados.
 
 ### essa tesoura vai para ativo ou estoque?
 
@@ -286,7 +272,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - "Temos algum bem hoje?": registro atual em `identificar-duplicata`. Dúvida entre dia e bem: pergunte. Não escolha. Não crie página.
 - Criar ou atualizar: busque na fonte de dados com `identificar-duplicata` antes, pelos sinais que existirem. Ativo compatível: mostre o que bate e o que diverge e complemente o que falta. Peça confirmação antes de mesclar ou de trocar o que diverge. Dois registros do mesmo bem: `mesclar-registro` só depois do sim.
 - Título ou descrição ligeiramente diferente no comprovante, na nota, no link ou na conversa: não crie outra página.
-- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O histórico e a pendência vão em comentário datado. Sem inferência segura, não invente marca, modelo, preço, medidas, quantidade nem data.
+- Comprovante, nota, recibo, foto, link ou contexto traz dado útil: leia e preencha a propriedade estruturada. Imagem: `reconhecer-imagem`. Use só o texto. Foto do item fica nas fotos. O link do produto fica no link do produto. Comprovante financeiro fica no lançamento. O histórico e a pendência vão em comentário datado. Sem inferência segura, não invente marca, modelo, cor, preço, medidas, quantidade nem data.
 - A categoria do investimento não existe: pare e pergunte. Não crie a categoria.
 - Fornecedor, fabricante, marca ou empresa proprietária precisa de consulta, cadastro ou reconciliação: `definir-empresa`. Não crie a empresa aqui. A marca fechada do ativo não é essa empresa.
 - Criar ou atualizar o bem comprado: ligue os lançamentos de custo e investimento quando a propriedade existir. Preserve o preço pago, a data de compra, fornecedor e a evidência usada.
@@ -310,7 +296,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - O grupo de categoria parece um campo para escolher. É rollup. A categoria é a relação da categoria do investimento.
 - O link do produto parece o site da fornecedora. É o link da página do item na loja onde ele foi comprado.
 - As observações patrimoniais parecem a origem resolvida. A relação é a dos lançamentos de custo e investimento. Sem lançamento confiável, a origem continua aberta.
-- As observações patrimoniais e o corpo parecem lugar de marca, modelo, preço, medidas, quantidade ou data. Isso vai na propriedade. Sem inferência segura, o campo fica vazio.
+- As observações patrimoniais e o corpo parecem lugar de marca, modelo, cor, preço, medidas, quantidade ou data. Isso vai na propriedade. Sem inferência segura, o campo fica vazio.
 - Baixa, manutenção, empréstimo e depreciação parecem este cadastro. O bem que já existe segue `registrar-ciclo-do-ativo`.
 - "Hoje" parece o compromisso do dia. Em "temos algum bem hoje?", é o registro atual do ativo. Se a frase não separa os dois, pergunte.
 - Comprovante financeiro parece corpo do ativo. Fica no lançamento na lista de despesas e investimentos.
