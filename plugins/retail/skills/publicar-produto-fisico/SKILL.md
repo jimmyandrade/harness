@@ -4,10 +4,11 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.26.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
+    - anexar-arquivo-no-notion
     - escrever-texto-de-produto
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
@@ -88,6 +89,8 @@ A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo a
 
 Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
 
+Se a foto aprovada não for o ícone e a capa do produto, das variantes e das unidades no registro, siga `anexar-arquivo-no-notion`, sem esperar o pedido.
+
 Num canal que guarda a foto por variante, ao criar ou atualizar uma, grave a foto também nas outras do produto que estão sem, inclusive a pausada e a sem estoque: `fillPictures` no Mercado Pago, `pictures` e `setPicture` na Shopify. Variantes que só diferem no tamanho usam a mesma foto; as que diferem na cor ou na estampa, a própria.
 
 Gravar a foto não religa a variante: sem o `ok`, mostre o que voltou.
@@ -158,7 +161,6 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a fonte já resolvia.
 
 1. Copie da fonte com `setPicture`.
-2. Diga quais fotos usou quando a fonte passa do limite.
 
 ### Foto só na variante nova
 
@@ -171,7 +173,6 @@ Se você gravar a foto só na variante que está publicando, as outras do mesmo 
 Se você enviar fotos pelo número que lembra, o canal recusa as que passam do limite ou fica com menos do que aceitava.
 
 1. Leia o limite no banco dos canais de venda antes de cada envio.
-2. Sem limite registrado, diga que falta e recomende o campo.
 
 ### Produto achado só pelo título
 

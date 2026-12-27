@@ -52,6 +52,7 @@ How these skills relate is in `README.md`, in this folder.
   - Confirms the size of every unit, adds only the quantity said, and asks before producing more than planned
   - Relates the existing mold and base mold, and changes the pilot and production status only when the person says so
   - Tracks labels per physical unit, in the units database: one option per label type in the printed and sewn labels, and a unit counts as labeled only when every required type is sewn
+  - Gives every new variation and unit the approved product photo as its icon and cover, through `anexar-arquivo-no-notion`
   - Does not write formula properties, create the product, or touch stock unless the project instructions link it
 - **Test Criteria**:
   - [x] The skill is present at that path

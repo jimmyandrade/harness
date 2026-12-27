@@ -4,10 +4,11 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.3"
+  version: "0.13.0"
   aliases:
     - definir-foto-de-moda
   related:
+    - anexar-arquivo-no-notion
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - procurar-fotos-do-produto
@@ -120,6 +121,8 @@ Foto original não vai para o campo da foto tratada só para preenchê-lo. Sem i
 
 O status reflete o estágio real. `Aprovada` e `Publicada` só depois da validação visual, da comparação com as originais e da pessoa modelo vinculada, quando há pessoa. Imagem gerada por IA é referência conceitual: registre isso nas observações e não a aprove só por estar bonita. Na dúvida entre referência e foto tratada, escolha referência.
 
+A foto principal aprovada de um produto vira o ícone e a capa da página dele, das variantes e das unidades, por `anexar-arquivo-no-notion`, sem esperar o pedido.
+
 Recortar o fundo não gera a imagem: a foto só recortada continua original e segue como mídia bruta. A origem de cada imagem vem da pessoa ou do registro, nunca do aspecto: pergunte, com a foto anexada, e só então chame de gerada. A avaliação de fidelidade que a pessoa dá de uma imagem, como o tecido, a luz e a peça, vai em comentário do registro, mesmo quando a imagem foi gerada antes e ficou sem retorno.
 
 ### Passo 9
@@ -139,6 +142,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
+- [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
 - [ ] Um PNG com fundo transparente tem o fundo dito nas observações e `transparente` no nome, depois de conferido o canal alfa.
 - [ ] O produto com álbum segue `procurar-fotos-do-produto`, e a mídia bruta, `cadastrar-midia-bruta`, nunca no campo da tratada.
@@ -180,7 +184,7 @@ Se você escrever a cronologia nas observações, o estado atual se perde no di�
 
 ### Rascunho local gravado sem conferir
 
-Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor ou material que a imagem não mostra.
+Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor, material ou enquadramento que a imagem não mostra.
 
 1. Abra a imagem e confira cada afirmação do rascunho.
 2. Corrija o que a imagem contradiz, troque "peça" pelo nome da peça e o material que o modelo deduziu pelo do registro.
@@ -225,11 +229,7 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
 - Duas versões da mesma foto em revisão, com o mesmo título, parecem um registro só no link. Ao pedir a aprovação, diga o que distingue cada uma, e quando o link que a pessoa manda não é o da versão em pauta, pergunte antes de gravar.
 - A leitura de uma página com `ntn api` parece terminar sozinha. Sem a entrada padrão fechada, ela trava, e o comando seguinte do mesmo bloco nunca roda.
-
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
-
-- O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
-- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - A leitura local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
 
@@ -241,7 +241,7 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 - `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.
 - `draft_alt_text.swift` é compilado por `draft_alt_text.py`. Não rode este arquivo direto.
 
-1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
+1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`.
 2. Para enviar um arquivo: `python3 -I scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: `python3 -I scripts/notion_upload.py create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
 3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
