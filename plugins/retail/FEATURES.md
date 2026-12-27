@@ -254,7 +254,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Reads every property of the product and its variants and carries every useful fact to the channel, even when the channel does not require it
   - Looks for the commercial name of the material, its article code, its manufacturer, and its supplier in the texts before sending them, and warns when it finds one
   - Asks for a field the channel needs that the registry lacks and records the answer in the registry, or in a dated comment on the product page when the registry has no property, recommending the property without creating it
-  - Leaves the size chart image a channel asks for to gerar-tabela-de-medidas
+  - Gives every product with a size that goes to a channel the size chart image of gerar-tabela-de-medidas, without waiting to be asked
   - Takes a product, a closed collection, or a partner brand off every channel with `deactivate`, which keeps the item to turn on again, and marks each publication closed in the publications database
   - Finds every product of a brand through the brands of its collection, one brand or more in a collab, to take that brand off every channel
   - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
@@ -288,6 +288,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Keeps `publicar-produto-fisico-na-loja-virtual` and `definir-produto-na-loja` in `metadata.aliases`
   - Follows publicar-produto-fisico for every rule all channels share, and reaches the store through the Shopify adapter of that skill
   - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
+  - Publishes to a channel that an app manages, such as TikTok Shop, through the API, looks for the product in the app, and asks the person to publish only when it is not there
   - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
   - Asks for the weight and package size the TikTok Shop form requires when the registry lacks them, instead of inventing them
   - Makes the size chart image with the white background of the TikTok Shop product page and asks the person only to upload it to the size chart field of the app form, one product at a time, with the product name, the file name, and the folder
