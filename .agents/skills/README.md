@@ -105,6 +105,7 @@ flowchart LR
     enviar_email["enviar-email"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escolher_canal_de_resposta["escolher-canal-de-resposta"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_codigo["escrever-codigo"]
     escrever_data["escrever-data"]
@@ -617,6 +618,9 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> rotular_item
   enviar_mensagem_no_whatsapp --> transcrever_audio_e_video
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
+  escolher_canal_de_resposta --> definir_negociacao
+  escolher_canal_de_resposta --> escrever_link
+  escolher_canal_de_resposta --> redigir_mensagem_para_uma_pessoa
   escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
   escrever_codigo --> comparar_interface_com_o_design
   escrever_codigo --> criar_commit
@@ -892,6 +896,7 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> definir_vocabulario
   redigir_mensagem_para_uma_pessoa --> dividir_mensagem
   redigir_mensagem_para_uma_pessoa --> enviar_mensagem_no_whatsapp
+  redigir_mensagem_para_uma_pessoa --> escolher_canal_de_resposta
   redigir_mensagem_para_uma_pessoa --> escrever_data
   redigir_mensagem_para_uma_pessoa --> escrever_link
   redigir_mensagem_para_uma_pessoa --> ler_conversa_no_whatsapp

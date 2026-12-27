@@ -2070,3 +2070,16 @@ Moves what a legacy skill page teaches into the harness skills.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering the term, rating it, writing it, and inventing a field
+
+### escolher-canal-de-resposta
+- **Stability**: experimental
+- **Description**: Pick the channel, the account, and how to send a product when answering or reaching a contact again
+- **Properties**:
+  - Lives at `.agents/skills/escolher-canal-de-resposta/SKILL.md`
+  - Keeps the channel of the contact's last message, and asks instead of guessing it
+  - Reaches a contact who wrote to a team member's personal profile from the company account on the same network, saying that the contact is being resumed
+  - Uses the native product share of the channel only when the account and the screen offer it, and sends the store link otherwise
+  - Delegates the choice to a subagent on `Modelo da decisão`, without contact data the choice does not use
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] Three cases validated with the person
