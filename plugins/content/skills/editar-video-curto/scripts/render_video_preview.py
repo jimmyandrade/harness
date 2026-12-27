@@ -21,11 +21,12 @@ any of them. "captionStyle" holds "font", "size", "fill", "stroke", "strokeWidth
 the translucent box behind the caption) and, optionally, "maxWidth"; it is required only when a cut
 or the cover has a "caption".
 
-"zones" holds the Reel zones, in pixels from the top and the left, all required: "top", "bottom",
+"zones" holds the zones of the network, in pixels from the top and the left, all required: "top", "bottom",
 "left" and "right" bound the area the app interface does not cover; "textCentre" is the band the
 centre of the text stays in and "textY" its default; "imageBoxes" lists the bands, from top to
 bottom, that hold images; "eyesY" is the eye line; "minFontShare" is the share of the font size
 under which a shrunk line is too small. "maxWidth" of the style defaults to right minus left.
+Text and caption are centred between "left" and "right", not on the frame.
 
 Text and images that leave the zones are listed in "warnings". --check writes one frame of
 each cut, and of the cover, with the margins shaded and the eye line and text band drawn.
@@ -330,12 +331,15 @@ def has_audio(path):
     )
 
 
-def draw_text(shot, style, frame, drawer, target, warnings, kind="text"):
+def draw_text(shot, style, frame, drawer, target, warnings, kind="text", zones=None):
+    """Centre the text between the side margins, which differ, or on the frame without zones."""
+    centre = (zones["left"] + zones["right"]) / 2 if zones else frame["width"] / 2
     box = [style["box"]] if style.get("box") else []
     done = run(
         [str(drawer), str(target), str(shot[f"{kind}Y"]), shot[kind], style["font"],
          str(style["size"]), style["fill"], style["stroke"], str(style["strokeWidth"]),
-         str(style["maxWidth"]), str(frame["width"]), str(frame["height"]), *box]
+         str(style["maxWidth"]), str(frame["width"]), str(frame["height"]),
+         str(centre), *box]
     )
     note = done.stderr.strip()
     if note and note not in warnings:
@@ -361,7 +365,7 @@ def render(shot, style, zones, frame, drawer, work, name, output, warnings, wher
         look = style if kind == "text" else style["caption"]
         layer = work / f"{name}-{kind}{index}.png"
         block = {kind: words, f"{kind}Y": y}
-        drawn = draw_text(block, look, frame, drawer, layer, warnings, kind)
+        drawn = draw_text(block, look, frame, drawer, layer, warnings, kind, zones)
         texts.append({"where": where, "kind": kind, **drawn})
         if too_small(drawn["size"], look, zones["minFontShare"]):
             warnings.append(

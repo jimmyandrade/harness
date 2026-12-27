@@ -1,9 +1,10 @@
 // Draws one block of text, outlined and centred, on a transparent PNG the size of the frame.
 // Lines break only where TEXT has a line break. The font shrinks until the widest line fits
 // MAX_WIDTH. Prints the size used and the height of the text block, as "SIZE HEIGHT".
-// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT [BOX]
+// Usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT CENTER_X [BOX]
 // BOX, when given, is the #RRGGBB of a translucent rounded box behind the text, as closed captions have.
-// CENTER_Y counts from the top. FILL and STROKE are #RRGGBB. STROKE_WIDTH is a percentage of SIZE.
+// MAX_WIDTH and the printed height count the box, not only the letters.
+// CENTER_Y counts from the top and CENTER_X from the left. FILL and STROKE are #RRGGBB. STROKE_WIDTH is a percentage of SIZE.
 // An empty FONT, or one that is not installed, uses the bold system font, which draws emoji in colour.
 import AppKit
 
@@ -13,11 +14,12 @@ func fail(_ message: String) -> Never {
 }
 
 let args = CommandLine.arguments
-guard args.count == 12 || args.count == 13, let centerY = Double(args[2]), let size = Double(args[5]),
+guard args.count == 13 || args.count == 14, let centerY = Double(args[2]), let size = Double(args[5]),
   let strokeWidth = Double(args[8]), let maxWidth = Double(args[9]),
-  let width = Int(args[10]), let height = Int(args[11])
+  let width = Int(args[10]), let height = Int(args[11]),
+  let centerX = Double(args[12])
 else {
-  fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT [BOX]")
+  fail("usage: draw_text OUT CENTER_Y TEXT FONT SIZE FILL STROKE STROKE_WIDTH MAX_WIDTH WIDTH HEIGHT CENTER_X [BOX]")
 }
 
 func color(_ hex: String) -> NSColor {
@@ -35,6 +37,9 @@ if !args[4].isEmpty && NSFont(name: args[4], size: size) == nil {
 func fontOfSize(_ points: Double) -> NSFont {
   NSFont(name: args[4], size: points) ?? NSFont.boldSystemFont(ofSize: points)
 }
+let hasBox = args.count == 14
+// Space between the letters and each side of the box.
+func padding(_ points: Double) -> Double { hasBox ? points * 0.35 : 0 }
 // The outline reaches half of its width beyond each side of a line.
 func widestLine(_ points: Double) -> Double {
   let attributes: [NSAttributedString.Key: Any] = [.font: fontOfSize(points)]
@@ -44,7 +49,7 @@ func widestLine(_ points: Double) -> Double {
   return widths.max()! + points * max(strokeWidth, 0) / 100
 }
 var used = size
-while used > 1 && widestLine(used) > maxWidth { used -= 1 }
+while used > 1 && widestLine(used) + 2 * padding(used) > maxWidth { used -= 1 }
 let font = fontOfSize(used)
 
 let rep = NSBitmapImageRep(
@@ -70,15 +75,15 @@ let textHeight = fill.boundingRect(
   with: NSSize(width: Double(width), height: Double(height)), options: .usesLineFragmentOrigin
 ).height
 let box = NSRect(
-  x: 0, y: Double(height) - centerY - textHeight / 2,
+  x: centerX - Double(width) / 2, y: Double(height) - centerY - textHeight / 2,
   width: Double(width), height: textHeight)
-if args.count == 13 {
-  let pad = used * 0.35
+if hasBox {
+  let pad = padding(used)
   let wide = widestLine(used) + 2 * pad
-  color(args[12]).withAlphaComponent(0.65).setFill()
+  color(args[13]).withAlphaComponent(0.65).setFill()
   NSBezierPath(
     roundedRect: NSRect(
-      x: (Double(width) - wide) / 2, y: Double(box.minY) - pad / 2,
+      x: centerX - wide / 2, y: Double(box.minY) - pad / 2,
       width: wide, height: Double(box.height) + pad),
     xRadius: pad / 2, yRadius: pad / 2
   ).fill()
@@ -94,4 +99,4 @@ do {
 } catch {
   fail("could not write \(args[1]): \(error)")
 }
-print("\(Int(used)) \(Int(textHeight.rounded(.up)))")
+print("\(Int(used)) \(Int((textHeight + padding(used)).rounded(.up)))")
