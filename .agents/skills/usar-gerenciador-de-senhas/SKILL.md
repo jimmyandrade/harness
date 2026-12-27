@@ -3,7 +3,7 @@ name: usar-gerenciador-de-senhas
 description: Use essa habilidade sempre que for saber se o login de um serviço já está salvo no gerenciador de senhas, como o 1Password, ou entrar num site cuja tela de login apareceu no navegador, inclusive quando o link que a pessoa mandou para ler cai nela, mesmo sem dizer cofre. NÃO use para criar ou trocar a senha, mostrar um valor guardado, nem preencher cartão ou endereço.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   aliases:
     - conferir-login-salvo
     - conferir-credencial-no-gerenciador-de-senhas
@@ -51,11 +51,15 @@ A conferência não navega até o site, não chama `autofill_credential` e não 
 
 Diga o resultado da conferência e o meio usado. Diga também o que o meio não prova: pelo Claude in Chrome, a resposta não dá a data em que o item foi salvo nem diz se é o item do cadastro mais recente. Peça à pessoa que confira a data de modificação no aplicativo quando isso importar. Pela linha de comando, a data de modificação do item entra na resposta.
 
+Quando nenhum meio responde, como a linha de comando ausente e a extensão do Chrome desconectada, o resultado é "não consegui conferir", nunca "não tem". Diga o que falhou em cada meio.
+
 Sem o meio mais barato, como a linha de comando não instalada, proponha instalá-la, uma vez por serviço, e siga pelo próximo meio.
 
 ### Passo 4
 
 Diante da tela de login que a pessoa pediu para abrir, ou que aparece ao abrir o link que ela mandou na conversa para ler, como uma conversa privada do Instagram, peça a credencial ao gerenciador e preencha com ele antes de pedir que a pessoa entre.
+
+Vale também quando a sessão do site expira no meio da tarefa, mesmo numa conta que a pessoa criou na mesma conversa digitando a senha: não peça a senha de novo antes de tentar o gerenciador.
 
 O preenchimento age na aba do Claude in Chrome. Carregue as ferramentas dele numa só chamada de busca de ferramentas, com `enter_verification_code` junto. Quando a tela de login está no navegador embutido do app, abra o mesmo endereço no Claude in Chrome e preencha por lá.
 
@@ -71,7 +75,8 @@ Pare e peça à pessoa que entre só quando nenhum gerenciador está conectado, 
 
 Diagnostique a falha antes de repetir:
 
-- `transport_error`: peça que a pessoa abra o aplicativo do gerenciador, e o atualize se já estiver aberto, e tente de novo.
+- `relayUnavailable`, ou o aviso de que o Claude in Chrome não está conectado: a falha é da extensão, e não do gerenciador. Abra uma página pelo Claude in Chrome e tente uma vez; se falhar de novo, peça que a pessoa abra o Chrome e entre na extensão com a mesma conta e organização do aplicativo do Claude, e peça a credencial de novo.
+- `transport_error` com outro motivo: peça que a pessoa abra o aplicativo do gerenciador, e o atualize se já estiver aberto, e tente de novo.
 - `decode`: espere cinco segundos e tente uma vez; se falhar de novo, peça que a pessoa atualize a extensão e entre nela.
 - `not_connected`: peça que a pessoa conecte o gerenciador e aprove no aplicativo, e tente de novo.
 - `disabled_by_policy`: não repita; diga que o administrador do gerenciador pode habilitar o preenchimento por agentes e peça que a pessoa entre.
@@ -137,7 +142,8 @@ Se você pedir à pessoa que entre antes de tentar o gerenciador, ela faz à mã
 1. Peça a credencial ao gerenciador e preencha.
 2. Peça à pessoa só nos casos do Passo 5.
 3. A tela de login no navegador embutido não encerra a tentativa: abra o mesmo endereço no Claude in Chrome.
-4. Vale também para o link que a pessoa mandou para você ler: a tela de login que ele abre não é motivo para pedir que ela cole o texto ou entre.
+4. Vale também para a sessão que expirou no meio da tarefa.
+5. Vale também para o link que a pessoa mandou para você ler: a tela de login que ele abre não é motivo para pedir que ela cole o texto ou entre.
 
 ### Código pedido na conversa
 
