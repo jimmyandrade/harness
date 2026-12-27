@@ -223,6 +223,7 @@ flowchart LR
   procurar_oportunidade --> mesclar_registro
   projetar_layout_de_feira --> analisar_regulamento_da_oportunidade
   projetar_layout_de_feira --> definir_ativo_imobilizado
+  projetar_layout_de_feira --> definir_politica
   projetar_layout_de_feira --> escolher_ferramentas_de_imagem
   projetar_layout_de_feira --> procurar_oportunidade
   projetar_layout_de_feira --> validar_layout_de_feira
