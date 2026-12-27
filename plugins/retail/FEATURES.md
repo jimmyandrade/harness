@@ -156,6 +156,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Puts the text of `Aviso da tabela de medidas` word for word in the footer of every chart, and no notice when it is empty
   - Uses the chart a channel builds from fields only as `Tabela de medidas nativa do canal` says
   - Checks each number of the image against the registry, and notes the exact and the shown measurements and the image file in a dated comment on the product page
+  - Puts the product name in the title of the image and in the file name, in lowercase with hyphens, so the chart of one product is not sent to another
   - Does not calculate the pattern or publish the product
 - **Test Criteria**:
   - [x] The skill is present at that path
