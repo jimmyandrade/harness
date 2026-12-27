@@ -178,6 +178,40 @@ describe("waData.messages", () => {
   }
 });
 
+/** One message of each type whose text is outside `body` and `caption`, with the text the reader shows. */
+const CONTENT = /** @type {[string, Record<string, any>, string][]} */ ([
+  ["list", { list: { description: "Escolha", buttonText: "Menu", sections: [{ title: "Vendas", rows: [{ title: "Preço" }, { title: "Prazo", description: "em dias" }] }] } }, "Escolha\n- Preço\n- Prazo: em dias"],
+  ["list_response", { listResponse: { title: "Preço" } }, "Preço"],
+  ["buttons_response", { selectedDisplayText: "Sim" }, "Sim"],
+  ["template_button_reply", { body: "Quero" }, "Quero"],
+  ["poll_creation", { pollName: "Que dia?", pollOptions: [{ name: "Sábado" }, { name: "Domingo" }] }, "Que dia?\n- Sábado\n- Domingo"],
+  ["event_creation", { eventName: "Feira", eventDescription: "Na praça" }, "Feira\nNa praça"],
+  ["product", { title: "Saia", description: "Preta" }, "Saia\nPreta"],
+  ["interactive", { caption: "Veja as opções" }, "Veja as opções"],
+]);
+
+describe("waData.messages text", () => {
+  for (const [type, fields, text] of CONTENT) {
+    it(`with a ${type} message, reads its content and does not mark it as system`, () => {
+      const calls = /** @type {string[]} */ ([]);
+      const chats = [chat({ name: "Robô", t: 1, msgs: [{ ...msg({ at: "2026-12-14T20:10", type }), ...fields }] }, calls)];
+
+      const [message] = load({ chats, calls }).messages("Robô").messages;
+
+      assert.deepEqual([message.text, message.system], [text, false]);
+    });
+  }
+
+  it("without a caption, does not take the body of an image as text", () => {
+    const calls = /** @type {string[]} */ ([]);
+    const chats = [chat({ name: "Ana", t: 1, msgs: [{ ...msg({ at: "2026-12-14T20:10", type: "image" }), body: "/9j/4AAQ" }] }, calls)];
+
+    const [message] = load({ chats, calls }).messages("Ana").messages;
+
+    assert.equal(message.text, "");
+  });
+});
+
 describe("waData", () => {
   it("only reads the collections, never calling another method", () => {
     const calls = /** @type {string[]} */ ([]);

@@ -102,6 +102,43 @@ const plain = (x) => JSON.parse(JSON.stringify(x));
 /** @param {string[]} saved */
 const saver = (saved) => (/** @type {string} */ name, /** @type {string} */ text) => { saved.push(name, text); };
 
+/** One message of each type whose text is outside `body` and `caption`, with the text the reader shows. */
+const CONTENT = /** @type {[string, Record<string, any>, string][]} */ ([
+  ["list", { list: { description: "Escolha", buttonText: "Menu", sections: [{ title: "Vendas", rows: [{ title: "Preço" }, { title: "Prazo", description: "em dias" }] }] } }, "Escolha\n- Preço\n- Prazo: em dias"],
+  ["list_response", { listResponse: { title: "Preço" } }, "Preço"],
+  ["buttons_response", { selectedDisplayText: "Sim" }, "Sim"],
+  ["template_button_reply", { body: "Quero" }, "Quero"],
+  ["poll_creation", { pollName: "Que dia?", pollOptions: [{ name: "Sábado" }, { name: "Domingo" }] }, "Que dia?\n- Sábado\n- Domingo"],
+  ["event_creation", { eventName: "Feira", eventDescription: "Na praça" }, "Feira\nNa praça"],
+  ["product", { title: "Saia", description: "Preta" }, "Saia\nPreta"],
+  ["interactive", { caption: "Veja as opções" }, "Veja as opções"],
+]);
+
+describe("waBackup.run text", () => {
+  for (const [type, fields, text] of CONTENT) {
+    it(`with a ${type} message, saves its content and does not mark it as system`, async () => {
+      const calls = /** @type {string[]} */ ([]);
+      const saved = /** @type {string[]} */ ([]);
+      const robot = chat({ name: "Robo", msgs: [{ ...msg({ at: "2026-12-14T20:10", type }), ...fields }], noEarlier: true }, calls);
+
+      await load({ chats: [robot], calls }).run({ save: saver(saved) });
+
+      const [message] = JSON.parse(saved[1]).messages;
+      assert.deepEqual([message.text, message.system], [text, false]);
+    });
+  }
+
+  it("without a caption, does not save the body of an image as text", async () => {
+    const calls = /** @type {string[]} */ ([]);
+    const saved = /** @type {string[]} */ ([]);
+    const ana = chat({ name: "Ana", msgs: [{ ...msg({ at: "2026-12-14T20:10", type: "image" }), body: "/9j/4AAQ" }], noEarlier: true }, calls);
+
+    await load({ chats: [ana], calls }).run({ save: saver(saved) });
+
+    assert.equal(JSON.parse(saved[1]).messages[0].text, "");
+  });
+});
+
 describe("waBackup.run", () => {
   it("loads the earlier history of each chat and saves one file per chat plus an index", async () => {
     const calls = /** @type {string[]} */ ([]);

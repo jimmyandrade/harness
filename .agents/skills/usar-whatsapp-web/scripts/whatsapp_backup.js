@@ -27,7 +27,33 @@
 (() => {
   const STEP_WAIT_MS = 250;
   const DEFAULT_ROUNDS = 200;
-  const KNOWN = ["chat", "ptt", "audio", "image", "video", "document", "sticker"];
+  // Message types a person wrote or chose. Anything else is a system message.
+  // KNOWN, stamp, media and textOf are also in whatsapp_web.js: change both, or whatsapp_shared_code.test.js fails.
+  const KNOWN = ["chat", "ptt", "audio", "image", "video", "document", "sticker", "interactive", "list", "list_response", "buttons_response", "template_button_reply", "poll_creation", "event_creation", "product"];
+
+  /**
+   * The text of a message, from the field where the page keeps it for that type. The body is read only for types
+   * where it is text: on an image or a video it can be the thumbnail in base64.
+   * @param {any} m
+   */
+  function textOf(m) {
+    /** @param {any[]} parts */
+    const join = (parts) => parts.filter(Boolean).map(String).join("\n");
+    /** @param {any} o */
+    const option = (o) => (o && (o.title || o.name) ? `- ${o.title || o.name}${o.description ? `: ${o.description}` : ""}` : "");
+    const type = String(m.type || "");
+    if (type === "chat") return String(m.body || "");
+    if (type === "list" && m.list) {
+      const rows = (m.list.sections || []).flatMap((/** @type {any} */ s) => (s && s.rows) || []);
+      return join([m.list.title, m.list.description, ...rows.map(option)]);
+    }
+    if (type === "poll_creation") return join([m.pollName, ...(m.pollOptions || []).map(option)]);
+    if (type === "event_creation") return join([m.eventName, m.eventDescription]);
+    if (type === "product") return join([m.title, m.description]);
+    if (type === "list_response") return String((m.listResponse && m.listResponse.title) || m.body || "");
+    if (type === "buttons_response" || type === "template_button_reply") return String(m.selectedDisplayText || m.body || "");
+    return String(m.caption || "");
+  }
 
   /** @param {number} ms */
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -81,7 +107,7 @@
           out,
           type: String(m.type || ""),
           system: !KNOWN.includes(String(m.type)),
-          text: String((m.type === "chat" ? m.body : m.caption) || ""),
+          text: textOf(m),
           media: media(m),
         };
       });
