@@ -189,6 +189,22 @@ test("two launchers started together install once and both start the server", as
   assert.equal(calls.length, 1, `expected one install, got ${calls.length}: ${JSON.stringify(calls)}; state after both exited: ${JSON.stringify(state)}`)
 })
 
+/**
+ * The mkdir of uutils, which Ubuntu 26.04 ships in versions 0.8.0 and 0.10.0, can answer success to two processes that create the same folder together.
+ * This stand-in always does it, so the test does not depend on the moment.
+ */
+test("launchers install once even when mkdir answers success for a folder that is already there", { timeout: 60_000 }, async () => {
+  const dir = launcherCopy("24.22.1", false)
+  slowInstall(dir, 1)
+  writeFileSync(join(dir, "bin/mkdir"), '#!/bin/sh\n/bin/mkdir "$@" 2>/dev/null || [ -d "$1" ]\n')
+  chmodSync(join(dir, "bin/mkdir"), 0o755)
+  const launchers = Array.from({ length: 8 }, () => startLauncher(dir))
+  const exits = await Promise.all(launchers.map(({ exited }) => exited))
+  assert.deepEqual(exits.map(({ code }) => code), Array(8).fill(0))
+  assert.equal(installsSince(dir).length, 1)
+  assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
+})
+
 test("a failed install says what to do, frees the lock, and leaves no marker", () => {
   const dir = launcherCopy("24.22.1", false, 1)
   const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
@@ -291,6 +307,16 @@ test("the launcher takes over a lock without an owner after a few waits", { time
   mkdirSync(join(dir, ".vocabulary-install.lock"))
   const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
   assert.equal(result.status, 0, `the launcher did not start in 12 seconds: ${result.stderr}`)
+})
+
+/** A launcher killed between its claim and its owner file leaves the claim alone in the folder. */
+test("the launcher takes over a claimed lock without an owner after a few waits", { timeout: 60_000 }, () => {
+  const dir = launcherCopy("24.22.1", false)
+  mkdirSync(join(dir, ".vocabulary-install.lock"))
+  writeFileSync(join(dir, ".vocabulary-install.lock/claim"), "")
+  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
+  assert.equal(result.status, 0, `the launcher did not start in 12 seconds: ${result.stderr}`)
+  assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
 })
 
 test("the launcher waits for a live install past 300 waits and says so on stderr", { timeout: 60_000 }, async () => {
