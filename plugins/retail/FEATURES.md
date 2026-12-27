@@ -151,6 +151,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Lives at `plugins/retail/skills/gerar-tabela-de-medidas/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
   - Makes the image with the story in `Story da tabela de medidas`, found through its repository, file, and address parameters, never by hand, with the brand and background of their parameters, by default the project brand and the channel page color, and a caption saying whether a measurement is of the finished piece or of the body
   - Puts every size on sale in the chart, and leaves out and names a size with no recorded measurement
+  - Refuses to estimate a garment measurement, from any source, and lists what is left to measure
   - Rounds each measurement by `Arredondamento da tabela de medidas` only in the chart, reads the rounded value from `Propriedade da medida arredondada` when the registry has it, and never writes the rounded value over the exact one
   - Puts the text of `Aviso da tabela de medidas` word for word in the footer of every chart, and no notice when it is empty
   - Uses the chart a channel builds from fields only as `Tabela de medidas nativa do canal` says

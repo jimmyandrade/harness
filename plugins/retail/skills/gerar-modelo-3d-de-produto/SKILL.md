@@ -3,9 +3,10 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - publicar-produto-fisico-na-shopify
+    - gerar-tabela-de-medidas
     - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
@@ -33,7 +34,7 @@ A foto de frente esconde a profundidade: um arame que abraça as duas faces pare
 
 Antes de modelar, escreva para cada peça como ela é construída: o que passa por onde, quais faces ela ocupa, a espessura, a seção, onde dobra e onde é costurada. Confira cada frase numa foto e pergunte o que nenhuma mostra.
 
-A medida sai do registro do produto. Sem ela, estime e diga que é estimada.
+A medida sai do registro do produto. Sem ela, estime só a proporção do modelo e diga que é estimada, sem informar centímetros. Medida de roupa não se estima, como `gerar-tabela-de-medidas` manda.
 
 Essas frases são a descrição do projeto 3D, que fica junto do modelo. Antes de modelar, leia a que já existe. Cada instrução e cada correção da pessoa entra nela no mesmo turno, reescrevendo a frase que mudou.
 

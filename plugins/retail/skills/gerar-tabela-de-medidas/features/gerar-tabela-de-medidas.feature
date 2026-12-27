@@ -58,3 +58,11 @@ Funcionalidade: Montar a tabela de medidas do produto
       E o registro só tem a medida do M
       Quando a habilidade gera a tabela de medidas
       Então ela pergunta onde estão as medidas de P, G, GG e XG antes de gerar a imagem
+
+  Regra: medida de roupa não se estima
+
+    Exemplo: Pedido para estimar os tamanhos que faltam
+      Dado que o registro tem medidas só do G
+      Quando a pessoa pede para estimar o P e o GG
+      Então a habilidade recusa, sem número nem faixa
+      E diz quais medidas e tamanhos faltam medir
