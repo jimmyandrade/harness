@@ -362,6 +362,7 @@
   }
 
   // Message types a person wrote or chose. Anything else is a system message.
+  // KNOWN, stamp, media and textOf are also in whatsapp_backup.js: change both, or whatsapp_shared_code.test.js fails.
   const KNOWN = ["chat", "ptt", "audio", "image", "video", "document", "sticker", "interactive", "list", "list_response", "buttons_response", "template_button_reply", "poll_creation", "event_creation", "product"];
 
   /**

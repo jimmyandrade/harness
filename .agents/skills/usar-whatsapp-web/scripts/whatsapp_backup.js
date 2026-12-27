@@ -28,6 +28,7 @@
   const STEP_WAIT_MS = 250;
   const DEFAULT_ROUNDS = 200;
   // Message types a person wrote or chose. Anything else is a system message.
+  // KNOWN, stamp, media and textOf are also in whatsapp_web.js: change both, or whatsapp_shared_code.test.js fails.
   const KNOWN = ["chat", "ptt", "audio", "image", "video", "document", "sticker", "interactive", "list", "list_response", "buttons_response", "template_button_reply", "poll_creation", "event_creation", "product"];
 
   /**
