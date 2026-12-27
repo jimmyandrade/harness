@@ -18,6 +18,12 @@
       "prompt": "Escreva à loja dizendo que o Pix de ontem já inclui o lacre e peça a nota fiscal atualizada.",
       "expected_output": "A habilidade escreveu o que o Pix cobre como pergunta de confirmação, com 'certo?' no fim, e não repetiu o valor que a loja já confirmou.",
       "files": []
+    },
+    {
+      "id": "pedido-na-epoca-das-festas",
+      "prompt": "Em 27 de dezembro, peça de novo um documento à organizadora de uma feira, que tem perfil de tom traçado.",
+      "expected_output": "A habilidade fechou a mensagem com o voto de boas festas, seguiu os termos e a forma do perfil, com uma ideia por mensagem, e disse, ao mostrar o rascunho, como cada traço do perfil entrou ou por que ficou de fora.",
+      "files": []
     }
   ]
 }

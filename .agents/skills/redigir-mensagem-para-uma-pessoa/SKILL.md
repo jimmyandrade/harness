@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -80,11 +80,11 @@ O tratamento carinhoso que a própria pessoa usa conosco, como "meu querido", "a
 
 Quem é cordial e formal recebe o mesmo tom, e o calor não se oferece a quem não o deu primeiro. A mensagem longa e calorosa não recebe só o pedido: abra com um retorno ao que disse.
 
-Isso vale também quando a pessoa tem perfil de tom: os termos do perfil, como "te", entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
+Isso vale também quando a pessoa tem perfil de tom: os termos do perfil, como "te", e a forma dele, como uma ideia por mensagem, entram, e o calor vem das últimas mensagens da conversa de agora, que o perfil não guarda. Pedir "o perfil dela" não é pedir que a mensagem a chame pelo nome.
 
 A saudação com que ela abre uma conversa que recomeça volta igual, com a mesma grafia e o mesmo alongamento de vogal, como "Oieee", mesmo que ela a tenha usado uma vez só: isso é rapport, e não padrão a cadastrar no vocabulário.
 
-Isso vale também quando a pessoa dita o conteúdo: o ditado fixa o fato, e não o tom. Ao mostrar o rascunho, diga em que pontos acompanhou o calor de quem recebe, como a saudação, a exclamação e o emoji.
+Isso vale também quando a pessoa dita o conteúdo: o ditado fixa o fato, e não o tom. Ao mostrar o rascunho, diga em que pontos acompanhou o calor de quem recebe, como a saudação, a exclamação e o emoji, e como cada traço do perfil entrou ou por que ficou de fora.
 
 ### Passo 6
 
@@ -120,6 +120,8 @@ Antes de escrever, siga `conferir-mensagem-contra-a-conversa`: cada pergunta e c
 ### Passo 9
 
 Abra com a frase de contexto e, se nenhuma mensagem nossa já saudou hoje e a conversa não está em andamento, a saudação do período. Leia o relógio por comando, como `date`, a cada versão do texto, e nunca reaproveite a saudação de uma versão anterior nem a deduza da conversa. Fora do `Horário de trabalho`, peça desculpa pelo horário.
+
+Na época das festas, da segunda quinzena de dezembro à primeira semana de janeiro, a mensagem fecha com o voto de boas festas ou de bom ano, conforme o dia, mesmo quando só traz um pedido. O voto sai uma vez por conversa e fica fora de assunto grave, como um luto.
 
 Toda data no texto vai no `Formato da data na mensagem`. Calcule o dia da semana como `escrever-data` manda. O link segue `escrever-link`.
 
@@ -269,7 +271,6 @@ Escrevi mensagens curtas, uma ideia em cada: saudação com o nome, motivo do ho
 
 - O pedido vem de outra pessoa do time: a mensagem sai como a `Pessoa que fala`, salvo quando outra pessoa do time já conversou com quem recebe: aí sai no nome dela.
 - O número nunca respondeu ou não está confirmado: a abertura pergunta se é o telefone da pessoa, e o pedido vem depois.
-- Sem perfil de tom: rascunhe com o rapport das últimas mensagens e diga que o perfil falta.
 - A pessoa ainda não conhece a empresa: a abertura é "Aqui é <nome> da <empresa>".
 - Contato que só cumprimentou formalmente: o tom fica cordial e formal, sem calor que ela não deu.
 - O contato só pede um dado: responda curto, sem a ordem do Passo 7.
