@@ -44,7 +44,7 @@ Funcionalidade: Montar a tabela de medidas do produto
       Quando a habilidade gera a tabela de medidas
       Então a tabela não leva aviso
 
-  Regra: com a grade do projeto, a tabela traz todos os tamanhos dela
+  Regra: com a grade do projeto, a tabela traz todo tamanho dela que tem medida
 
     Exemplo: Produto com um tamanho em estoque
       Dado que `Grade da tabela de medidas` é P, M, G, GG e XG
@@ -53,11 +53,19 @@ Funcionalidade: Montar a tabela de medidas do produto
       Quando a habilidade gera a tabela de medidas
       Então a tabela traz P, M, G, GG e XG
 
-    Exemplo: Tamanho da grade sem medida registrada
+    Exemplo: Só um tamanho da grade tem medida
       Dado que `Grade da tabela de medidas` é P, M, G, GG e XG
       E o registro só tem a medida do M
       Quando a habilidade gera a tabela de medidas
-      Então ela pergunta onde estão as medidas de P, G, GG e XG antes de gerar a imagem
+      Então a tabela traz só o M
+      E a resposta diz que P, G, GG e XG não têm medida registrada
+
+    Exemplo: Tamanhos medidos sem estoque
+      Dado que `Grade da tabela de medidas` é P, M, G, GG e XG
+      E o registro tem as medidas de P, M e G
+      E só o M está em estoque
+      Quando a habilidade gera a tabela de medidas
+      Então a tabela traz P, M e G
 
   Regra: medida de roupa não se estima
 
