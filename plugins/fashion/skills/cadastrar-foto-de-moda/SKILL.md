@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.12.2"
+  version: "0.12.3"
   aliases:
     - definir-foto-de-moda
   related:
@@ -39,6 +39,8 @@ A lista de fotos de moda do mapeamento de dados é a fonte da verdade das fotos 
 Salve cada foto original na hora, quando a peça ou o look puder ser identificado com segurança. Não guarde na memória da conversa se a foto era de frente, costas ou detalhe. Se a peça, o look, o ângulo ou o tipo não estiverem seguros, pergunte antes de gravar.
 
 Toda pergunta sobre o que uma foto mostra, como a origem, quem aparece, qual peça é ou se foi gerada por IA, leva a foto junto: envie o arquivo, ou uma folha de contato com os nomes na ordem, pela ferramenta de envio de arquivo da sessão, na mesma resposta da pergunta.
+
+A pergunta sobre uma foto só leva essa foto, sozinha e num tamanho em que dê para responder, e não só a folha de contato do lote. O parágrafo da pergunta traz o nome do arquivo com o link do registro e o link da foto na origem, como o álbum. Quando a pergunta vai num quadro que não mostra link nem imagem, o texto da resposta a repete com os dois links.
 
 Quando outro trabalho precisa das fotos de um produto, ou o produto tem um álbum, siga `procurar-fotos-do-produto`. A foto como foi captada entra como mídia bruta por `cadastrar-midia-bruta`, com o arquivo e o nome originais. Foto bruta nunca vai para o campo da foto tratada.
 
@@ -216,6 +218,7 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 
 ## Pegadinhas
 
+- A folha de contato enviada antes parece bastar para a pergunta. A pessoa lê a pergunta longe da folha e sem link: a foto e os links vão junto da pergunta.
 - Uma consulta à lista de fotos que devolve erro não é motivo para parar: leia a mensagem e tente a rota de fonte de dados antes de dizer que não alcançou a lista.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
