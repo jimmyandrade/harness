@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.193.1](https://github.com/jimmyandrade/harness/compare/v1.193.0...v1.193.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* stop reading Claude worktrees as nested plugins ([#2288](https://github.com/jimmyandrade/harness/issues/2288)) ([d26d5b6](https://github.com/jimmyandrade/harness/commit/d26d5b61b80f015935df42234a513f224ceaf874)), refs [#2287](https://github.com/jimmyandrade/harness/issues/2287)
+
 ## [1.193.0](https://github.com/jimmyandrade/harness/compare/v1.192.0...v1.193.0) (2026-12-27)
 
 
