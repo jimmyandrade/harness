@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.17.1"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -190,6 +190,14 @@ Se você pedir à pessoa a imagem da tabela de medidas, ou montá-la à mão, o 
 1. Faça a imagem por `gerar-tabela-de-medidas`, com o fundo branco.
 2. Nas fotos do produto na Shopify, troque a tabela pelo adaptador, sem navegador.
 3. No formulário do aplicativo, peça à pessoa só o envio do arquivo, com o nome e a pasta, sem tentar o campo de novo.
+
+### Envio da tabela recusado pelo servidor
+
+Se você refizer a imagem ou clicar em Salvar e sincronizar com a miniatura em falha e um erro de servidor na tela, como "Request failed with status code 503", o produto é recusado por falta da tabela.
+
+1. Erro de 500 a 599 é do servidor do aplicativo, não do arquivo. Confira mesmo assim o formato, a largura, a altura e o peso do arquivo, e diga os números.
+2. Peça à pessoa que remova a miniatura, espere alguns minutos e envie o mesmo arquivo.
+3. Salvar e sincronizar só com a miniatura sem falha. Depois de três tentativas espaçadas, proponha tentar mais tarde ou pelo Seller Center.
 
 ### Tabela nativa no lugar da imagem
 
