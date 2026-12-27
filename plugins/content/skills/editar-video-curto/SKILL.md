@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -60,20 +60,32 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   imageBoxes: [[285, 475], [1150, 1500]]
   eyesY: 650
   minFontShare: 0.67
-# `Zonas do TikTok` traz só o que muda em relação às `Zonas do Reel`. A busca no alto foi medida num post aberto no celular e vai até 219.
+# `Zonas do TikTok` tem as mesmas chaves das `Zonas do Reel`. A busca no alto foi medida num post aberto no celular e vai até 219.
 # A etiqueta do produto ou do local começa em 1491, e os botões, em 900. `bottom` segue o modelo oficial de anúncio do TikTok, que reserva 660 embaixo.
 # `right` também segue esse modelo, que reserva 300 no lado dos botões, mais que os 180 medidos no post.
 "Zonas do TikTok":
+  top: 285
   bottom: 1260
+  left: 160
   right: 780
+  textCentre: [1000, 1150]
+  textY: 1075
   imageBoxes: [[285, 475], [1150, 1260]]
-# `Zonas de várias redes` é o limite mais seguro de cada lado entre Reels, Stories, TikTok e Shorts, para o vídeo que sai em mais de uma. Também traz só o que muda em relação às `Zonas do Reel`.
+  eyesY: 650
+  minFontShare: 0.67
+# `Zonas de várias redes` é o limite mais seguro de cada lado entre Reels, Stories, TikTok e Shorts, para o vídeo que sai em mais de uma.
+# `top` e `left` são o maior valor entre as redes, e `bottom` e `right`, o menor. Ao mudar a zona de uma rede, refaça a conta aqui.
 # `top` vem do Shorts, em medida de terceiros. `bottom` vem da margem de anúncio do Instagram, e `right`, da do TikTok.
 "Zonas de várias redes":
   top: 288
   bottom: 1248
+  left: 160
   right: 780
+  textCentre: [1000, 1150]
+  textY: 1075
   imageBoxes: [[288, 478], [1150, 1248]]
+  eyesY: 650
+  minFontShare: 0.67
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -109,7 +121,7 @@ A legenda de fala e o lettering não se sobrepõem nem têm a mesma cara. A lege
 
 A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo.
 
-A direção de gravação, a edição e a prévia seguem as mesmas zonas. No Reel, são as `Zonas do Reel`. No TikTok, as `Zonas do TikTok` por cima delas.
+A direção de gravação, a edição e a prévia seguem as mesmas zonas. No Reel, são as `Zonas do Reel`. No TikTok, as `Zonas do TikTok`.
 
 O vídeo que sai em mais de uma rede usa as `Zonas de várias redes`. Pergunte em que redes ele sai antes de posicionar o texto.
 
