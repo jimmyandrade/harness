@@ -24,6 +24,12 @@ Funcionalidade: Preencher propriedades estruturadas
       Então a análise grava a medida na propriedade de medidas
       E grava a cor na propriedade de cor
 
+    Exemplo: Medida sem dizer largura ou altura
+      Dado que a nota traz "1,20MT" sem dizer se é largura ou altura
+      Quando a análise grava a medida
+      Então a propriedade de medidas recebe só o número com a unidade
+      E a resposta pergunta se é largura ou altura
+
   Regra: A propriedade que falta é proposta
 
     Exemplo: A lista não tem propriedade de cor
