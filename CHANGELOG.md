@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.190.0](https://github.com/jimmyandrade/harness/compare/v1.189.0...v1.190.0) (2026-12-27)
+
+
+### Features
+
+* find the fabric of a garment by its print before asking ([#2273](https://github.com/jimmyandrade/harness/issues/2273)) ([3778347](https://github.com/jimmyandrade/harness/commit/3778347e41cf18288c1142c26d32b1065cce3e63))
+* **responder-a-pessoa:** comment on every record the assistant changes ([#2271](https://github.com/jimmyandrade/harness/issues/2271)) ([38d85ee](https://github.com/jimmyandrade/harness/commit/38d85ee742adcaf3c1289e028155e217bcf26b98))
+
 ## [1.189.0](https://github.com/jimmyandrade/harness/compare/v1.188.0...v1.189.0) (2026-12-27)
 
 
