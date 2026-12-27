@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -43,6 +43,10 @@ Tenha a rede, o formato, o perfil autor, o objetivo do post e o material que a l
 O máximo de caracteres, a quantidade ideal e o máximo de hashtags saem do registro do formato na lista de formatos do projeto, pelo mapeamento de dados. Sem o registro ou sem o valor, pergunte e pare, salvo o que o Passo 7 diz do Instagram. Outra rede não herda número do Instagram.
 
 O perfil autor é o perfil que publica. Collab e perfil convidado não entram nele.
+
+Antes de escrever, abra cada item de `Referências da estratégia de conteúdo` e ache, com `procurar-antes-de-perguntar`, o que a base de conhecimento do projeto guarda sobre a rede do post, como as sessões de uma consultoria, um curso ou um guia. Leia cada fonte na íntegra. A página de estratégia que resume uma consultoria não substitui as sessões dela.
+
+Leve para a legenda o que essas fontes dizem de tamanho, linguagem, CTA e palavras de busca na rede. Quando duas fontes discordarem, mostre as duas e pergunte. A resposta traz o link de cada fonte lida e o que ela decidiu na legenda. Sem fonte sobre a rede, diga que não achou.
 
 ### Passo 2
 
@@ -92,7 +96,7 @@ Instagram:
 - No carrossel, convide a salvar de modo explícito e elegante, como "salva para consultar depois", quando o conteúdo for consultável.
 - No Reel, a legenda não repete a fala e o CTA aponta para o perfil autor, como o link da bio dele.
 
-Outras redes seguem só o registro do formato delas. Sem registro, pergunte e não aplique regra do Instagram.
+Outras redes seguem o registro do formato delas, nos limites, e as fontes da rede lidas no Passo 1, no jeito de escrever. Sem registro, pergunte e não aplique regra do Instagram.
 
 ### Passo 8
 
@@ -107,6 +111,7 @@ Ao revisar, leia a legenda e o que a pessoa escreveu antes de mudar. Para cada t
 Valide antes de mostrar. Corrija e repita até passar.
 
 - [ ] A legenda cabe no máximo de caracteres, e a contagem foi dita.
+- [ ] As fontes do projeto sobre a rede foram lidas na íntegra, a legenda segue o que elas dizem, e a resposta traz o link de cada uma.
 - [ ] Um post que conta uma história tem legenda em forma de história, no arquétipo da marca.
 - [ ] Quem não conhece o perfil entende cada termo e cada brincadeira.
 - [ ] Há um CTA principal com ação e destino, coerente com o do post.
@@ -166,6 +171,14 @@ Se você usar o limite ou a regra de hashtag do Instagram numa rede sem registro
 1. Leia o registro do formato da rede.
 2. Sem registro, pergunte e pare.
 
+### Orientação da rede lida pelo resumo
+
+Se você ler só a página de estratégia e não abrir as sessões da consultoria que ela resume, a legenda sai com cara de ficha de produto numa rede em que a orientação era conversar, e a pessoa precisa perguntar se a base foi seguida.
+
+1. Ache na base de conhecimento todas as fontes sobre a rede e leia cada uma na íntegra.
+2. Confira a legenda contra o que elas dizem de tamanho, linguagem e CTA, antes de mostrar.
+3. Diga quais fontes leu, com o link.
+
 ### Legenda humana sobrescrita
 
 Se você gravar na legenda escrita por pessoas, o que ela escreveu se perde.
@@ -204,6 +217,7 @@ A legenda abriu com o que, quando e onde, com horário e endereço, seguiu com d
 
 - A peça aparece no vídeo e parece pedir a descrição dela. Num post que conta uma história, a legenda conta a história.
 - A piada que a equipe entende parece leve. Quem não viveu a cena precisa entendê-la pela própria legenda.
+- A página de estratégia parece trazer tudo o que a consultoria disse. Ela é um resumo, e a orientação sobre legenda pode estar só na sessão.
 - O limite do Instagram parece valer em toda rede. Cada rede lê o registro do formato dela.
 - A contagem parece ignorar emojis e espaços. Eles contam.
 - A marcação de tom parece fazer parte da legenda quando o roteiro a traz. Ela é direção e nunca entra, nem na contagem.

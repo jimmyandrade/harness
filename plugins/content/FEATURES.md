@@ -190,6 +190,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/escrever-legenda-do-post/SKILL.md`
   - Does not choose the words of the brand voice, write the script, or publish the post
+  - Reads in full what the project's knowledge base says about the network before writing, and links each source
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
   - [x] The skill is present at that path
