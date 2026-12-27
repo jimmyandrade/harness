@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -67,6 +67,10 @@ Marcação de tom, ação de cena e direção de gravação nunca entram na lege
 
 A legenda cabe no máximo de caracteres do formato, contando espaços e emojis. Diga a contagem, no modelo `N de M`.
 
+A rede corta a legenda e mostra só o começo, antes do "mais". O gancho cabe nesse começo e faz sentido sozinho, sem depender da frase cortada. No TikTok, conte com cerca de 60 caracteres, medida de um post com produto marcado. Em outra rede, veja o corte na prévia dela.
+
+A resposta mostra o trecho que aparece antes do "mais".
+
 ### Passo 4
 
 A legenda fecha com um CTA principal, ligado ao objetivo do post. Ele diz a ação e onde fazer, como comentar, compartilhar, salvar, mandar uma palavra no Direct ou abrir o link da bio, e pode ser medido. "Curta e siga" não é CTA.
@@ -125,6 +129,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 
 - [ ] A legenda cabe no máximo de caracteres, e a contagem foi dita.
 - [ ] As fontes do projeto sobre a rede foram lidas na íntegra, a legenda segue o que elas dizem, e a resposta traz o link de cada uma.
+- [ ] O trecho antes do "mais" foi mostrado e faz sentido sozinho.
 - [ ] Um post que conta uma história tem legenda em forma de história, no arquétipo da marca.
 - [ ] Quem não conhece o perfil entende cada termo e cada brincadeira.
 - [ ] Há um CTA principal com ação e destino, coerente com o do post.

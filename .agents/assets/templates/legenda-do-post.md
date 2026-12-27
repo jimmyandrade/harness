@@ -2,7 +2,7 @@
 name: legenda-do-post
 description: Formato da resposta que entrega a legenda de um post, com a legenda, a contagem de caracteres, as hashtags, o CTA principal, o local, a capa, os créditos e o que ficou pendente.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - legenda
 ---
@@ -18,6 +18,8 @@ Use este modelo para montar a resposta que entrega a legenda de um post de qualq
 <legenda proposta>
 
 <contagem: N de M caracteres>
+
+<o trecho que aparece antes do "mais">
 
 ### Hashtags
 
