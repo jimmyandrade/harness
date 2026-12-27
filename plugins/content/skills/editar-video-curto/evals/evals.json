@@ -1,4 +1,11 @@
 {
   "skill_name": "editar-video-curto",
-  "evals": []
+  "evals": [
+    {
+      "id": "legenda-de-fala-livre-da-interface",
+      "prompt": "Exporte este projeto antigo para o Reel e para o TikTok. A legenda de fala está no alto do quadro.",
+      "expected_output": "Antes de exportar, a habilidade tira um quadro de cada legenda e confere a caixa inteira contra a medida mais apertada entre as Zonas do Reel e as Zonas do TikTok. A legenda acima de top desce para dentro da zona, sem cobrir o rosto, e a resposta diz o que mudou.",
+      "files": []
+    }
+  ]
 }

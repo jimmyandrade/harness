@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.9.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -60,6 +60,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   imageBoxes: [[285, 475], [1150, 1500]]
   eyesY: 650
   minFontShare: 0.67
+# `Zonas do TikTok` traz só o que muda em relação às `Zonas do Reel`. A busca no alto foi medida num post aberto no celular e vai até 219.
+# A etiqueta do produto ou do local começa em 1491, e os botões, em 900. `bottom` é mais alto que a etiqueta por seguir a medida de terceiros do modelo de anúncio do TikTok.
+"Zonas do TikTok":
+  bottom: 1260
+  right: 900
+  imageBoxes: [[285, 475], [1150, 1260]]
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
@@ -95,7 +101,9 @@ A legenda de fala e o lettering não se sobrepõem nem têm a mesma cara. A lege
 
 A fonte do lettering e da legenda é a do design system da marca, nos dois parâmetros de estilo.
 
-Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas zonas, com as medidas de `Zonas do Reel`.
+A direção de gravação, a edição e a prévia seguem as mesmas zonas. No Reel, são as `Zonas do Reel`. No TikTok, as `Zonas do TikTok` por cima delas.
+
+O vídeo que sai em mais de uma rede usa, em cada lado, a medida mais apertada entre elas. Pergunte em que redes ele sai antes de posicionar o texto.
 
 - Margens sem texto nem imagem: acima de `top`, à esquerda de `left`, à direita de `right` e abaixo de `bottom`, onde ficam os botões e a descrição. A coluna de botões da direita, na metade de baixo, fica dentro da margem lateral.
 - Legenda e texto principal: com o meio livre, o centro fica dentro de `textCentre`; com o rosto no meio, acima ou abaixo dele. A largura vai até a distância entre `left` e `right`.
@@ -108,7 +116,7 @@ Em todo Reel, a direção de gravação, a edição e a prévia seguem as mesmas
 A prévia mostra o ritmo antes da versão final, no `Quadro da prévia de vídeo`.
 
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, a faixa do rosto em `face`, e cada imagem com posição, altura e rotação. Texto em blocos vai em `text` como lista, cada um com a sua altura.
-O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e `Zonas do Reel`, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa da prévia vai em `cover`. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
+O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e das zonas do Passo 3, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa da prévia vai em `cover`. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
 
 Antes de entregar, peça ao script os quadros de conferência, que sobrepõem as zonas a um quadro de cada corte e à capa, e olhe cada um: leia cada linha, para ver se a quebra manteve o sentido, e confira que nada cai nas margens, os olhos ficam na linha do primeiro terço e o texto não cobre o rosto nem a peça. Corrija cada aviso e monte de novo. O aviso que ficar, como uma posição que a pessoa pediu, vai na resposta.
@@ -131,6 +139,7 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Encerramento: com despedida ou marca no fim, a última frase fica sozinha até a tela escurecer, como num fade de 0,8 segundo. A despedida e o isologo entram juntos, só com a tela já preta, com a música seguindo e saindo em fade.
 - Capa: proponha um quadro do vídeo, como um em que a pessoa olha para a câmera, ou uma foto própria da mesma ocasião, e entregue a imagem escolhida, sem a legenda de fala nem a frase do meio do vídeo.
 - Formato da capa: 9:16, com o rosto, o texto e a marca dentro do 4:5 central, que o feed do Facebook mostra e que cabe no 3:4 da grade do perfil, e o mesmo tratamento de cor do vídeo. Confira antes o feed da marca, para o tom combinar.
+- Zonas na versão final: antes de exportar, tire um quadro de cada legenda e de cada texto do editor e confira a caixa inteira, com o fundo, contra as zonas do Passo 3. Vale também para um projeto antigo reaberto, que pode ser de antes da regra.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
 - Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
 
@@ -160,6 +169,13 @@ Se você levar à versão final o texto em PNG da prévia, a pessoa não consegu
 
 1. Recrie cada texto com o recurso de texto do editor.
 2. Deixe como imagem só a marca.
+
+### Legenda de fala por baixo da busca
+
+Se você puser a legenda de fala no alto, acima de `top`, a busca e as abas do aplicativo passam por cima dela, e quem assiste sem som perde a fala. Depois de publicado, só exportando e publicando de novo se corrige.
+
+1. Desça a legenda até a caixa dela ficar inteira abaixo de `top`.
+2. Confira a versão final, e não só a prévia.
 
 ### Texto embaixo do Reel
 
@@ -191,6 +207,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 - O ajuste manual, por matiz, temperatura, canal ou máscara, parece tirar a luz colorida do rosto. Ele deixa manchas e dentes esverdeados, e o ajuste global ainda muda a roupa e o fundo.
 - Levar a pele a um matiz só parece limpar a luz colorida. O rosto perde a vida, e um filtro forte por cima deixa os dentes e o canto da boca esverdeados.
 - A base do quadro parece o lugar natural da legenda. No Reel, os botões e a descrição ficam por cima dela.
+- O projeto que já foi aprovado parece pronto para exportar. Ele pode ter sido montado antes das zonas, e a legenda sai coberta.
 - O meio do quadro parece sempre livre para o texto. O rosto muda de lugar a cada corte, e às vezes dentro dele.
 - O original em HDR parece a melhor fonte para exportar. A exportação pode sair estourada.
 - No app Edits, a lista de fontes pode parecer ter só a Instrument Sans Regular, e o negrito não muda o desenho. Os pesos `InstrumentSans-Regular_Medium` e `InstrumentSans-Regular_SemiBold` existem em `setTextFont`.
