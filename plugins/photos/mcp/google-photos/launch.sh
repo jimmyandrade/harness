@@ -49,16 +49,24 @@ version_at_least "${FOUND%%[-+]*}" "$REQUIRED" ||
 # a launcher stopped in the middle of an install leaves half of node_modules behind.
 MARKER="$ROOT/node_modules/.photos-installed"
 # A host can start the server twice at once, and two npm ci in the same folder break each other.
-# mkdir is atomic, so only one launcher installs; the others wait for its marker.
-# The launcher that holds the lock leaves an empty file in it, pid-<its process number>.
+# Only the launcher that creates the claim file in the lock folder installs; the others wait for its marker.
+# mkdir alone does not decide it: in uutils 0.8.0 and 0.10.0, which Ubuntu 26.04 ships, two mkdir of the same
+# folder can both answer success. The noclobber of the shell creates the file with O_EXCL, so one creation wins.
+# The launcher that holds the lock leaves another empty file in it, pid-<its process number>.
 LOCK="$ROOT/.photos-install.lock"
 held=0
 npm_pid=
 
+take_lock() {
+  mkdir "$LOCK" 2>/dev/null || return 1
+  (set -C && : >"$LOCK/claim") 2>/dev/null || return 1
+  touch "$LOCK/pid-$$" 2>/dev/null
+}
+
 free_lock() {
   [ "$held" -eq 1 ] || return 0
   held=0
-  rm -f "$LOCK/pid-$$"
+  rm -f "$LOCK/pid-$$" "$LOCK/claim"
   rmdir "$LOCK" 2>/dev/null || true
 }
 
@@ -96,19 +104,17 @@ if [ ! -f "$MARKER" ]; then
   warned=0
   ownerless=0
   while [ ! -f "$MARKER" ]; do
-    if mkdir "$LOCK" 2>/dev/null; then
-      if touch "$LOCK/pid-$$" 2>/dev/null; then
-        held=1
-        break
-      fi
-      continue
+    if take_lock; then
+      held=1
+      break
     fi
     owner="$(lock_owner)"
     if [ -z "$owner" ]; then
-      # The owner file arrives right after the folder. A lock that stays without one
+      # The owner file arrives right after the claim. A lock that stays without one
       # belongs to a launcher that died in between; rmdir only removes an empty folder.
       ownerless=$((ownerless + 1))
       if [ "$ownerless" -gt 5 ]; then
+        rm -f "$LOCK/claim"
         rmdir "$LOCK" 2>/dev/null || true
         ownerless=0
         continue
