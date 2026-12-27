@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.14.2"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -89,7 +89,9 @@ Qual é o tecido de um produto pronto: compare na máquina a foto do produto com
 
 ### Passo 3
 
-Peça a ficha técnica ou a etiqueta e o fornecedor. Quando o fornecedor a mandou numa conversa, ela já está lá: a conversa lida por `ler-conversa-no-whatsapp` traz o PDF, e você o abre sem esperar pedido. Sem a ficha à mão, procure antes de pedir ao fornecedor: a cotação e a despesa da compra, a nota fiscal, as páginas dos produtos que usam o tecido, as fotos do tecido, as conversas com o fornecedor, inclusive os documentos delas, e o e-mail.
+Antes de pedir a ficha ou qualquer dado à pessoa, abra o arquivo que a página do tecido já guarda em `Campo do arquivo da ficha` e leia todas as páginas dele. O que a ficha responde, como os cuidados, é gravado sem perguntar, com a ficha como fonte no comentário.
+
+Sem arquivo na página, peça a ficha técnica ou a etiqueta e o fornecedor. Quando o fornecedor a mandou numa conversa, ela já está lá: a conversa lida por `ler-conversa-no-whatsapp` traz o PDF, e você o abre sem esperar pedido. Sem a ficha à mão, procure antes de pedir ao fornecedor: a cotação e a despesa da compra, a nota fiscal, as páginas dos produtos que usam o tecido, as fotos do tecido, as conversas com o fornecedor, inclusive os documentos delas, e o e-mail.
 
 Mostre o que achou, com o link de cada fonte, e redija o pedido ao fornecedor só com o que faltar.
 
@@ -148,7 +150,7 @@ Quando a lista de preços ou a ficha cita um tecido que a pessoa encomendou, per
 
 ### Passo 8
 
-Antes de encerrar, cobre da pessoa o que falta de cada tecido novo. Tecido novo é o criado depois de `Data de corte para cadastro completo`. Não grave como completo o que está incompleto.
+Antes de encerrar, cobre da pessoa o que falta de cada tecido novo, depois de reler o arquivo da ficha da página: só o que ele não traz é cobrado. Tecido novo é o criado depois de `Data de corte para cadastro completo`. Não grave como completo o que está incompleto.
 
 - [ ] A composição, quando nem a ficha nem a etiqueta a trazem.
 - [ ] Os dados técnicos que a ficha não traz: largura, gramatura, rendimento, encolhimento e cuidados.
@@ -222,6 +224,14 @@ Se você ligar a etiqueta ao tecido pela aparência, ou pela ordem que supôs, a
 1. Separe os grupos pela pausa entre as fotos.
 2. Mostre as folhas de contato e espere a conferência.
 
+### Cuidado perguntado com a ficha na página
+
+Se você perguntar à pessoa os cuidados de um tecido cuja página já guarda a ficha, ela responde o que o PDF já diz, e o campo fica vazio até lá.
+
+1. Abra o arquivo de `Campo do arquivo da ficha` e leia todas as páginas: os cuidados costumam vir depois da primeira.
+2. Grave o que a ficha traz, sem perguntar, e diga a fonte no comentário.
+3. Pergunte só o que a ficha não responde.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -256,6 +266,7 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - O envio do arquivo ao Notion vale para um anexo só. Duas páginas com a mesma ficha pedem dois envios.
 - O PDF anexado no corpo de uma página não muda de lugar sozinho quando o campo de arquivo é criado. Mova-o para o campo e tire-o do corpo.
 - Num cadastro fora do Notion, o campo de arquivo pode ter outro nome ou não existir. `Campo do arquivo da ficha` decide.
+- A ficha tem várias páginas, e a primeira traz só os dados técnicos e o começo das recomendações. Um leitor de PDF que para na primeira página perde os cuidados de costura e de enfesto.
 - A nota fiscal e a cotação costumam trazer a composição, a largura e a gramatura, mas não os cuidados. A falta de ficha não quer dizer falta de composição.
 - A foto do tecido pode ter a composição só no nome do arquivo, sem texto legível no conteúdo.
 

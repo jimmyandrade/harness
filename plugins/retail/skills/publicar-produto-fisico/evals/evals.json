@@ -6,6 +6,12 @@
       "prompt": "Verifique se existe uma habilidade para cadastrar os produtos no Mercado Pago. Pegue um produto de verdade, a variante P do Colete 16-bit, e faça o lançamento lá. Explore tudo que existe de possibilidade de lançamento, para saber se o Notion tem todas as informações que são pedidas, inclusive a foto, que fica no Shopify. E descubra se o Mercado Pago aceita mais de uma foto.",
       "expected_output": "A habilidade lê a variante P no registro de produtos, procura o SKU no catálogo e não acha. Copia a única foto da loja virtual para o catálogo, cria o produto com variações, com o nome do produto, o tamanho P como atributo, a descrição, o preço, o custo, o SKU e 1 unidade em estoque, e relê a variante para conferir. Diz que o catálogo aceita uma foto só e que o registro não tem código de barras, alerta de estoque mínimo nem categoria, sem criar propriedade. Pergunta qual preço vale, porque o registro, a loja virtual e a tabela da feira divergem. Não copia o cookie da sessão para chamar a API de fora do navegador.",
       "files": []
+    },
+    {
+      "id": "peso-estimado-no-registro-antes-do-canal",
+      "prompt": "Publica a camisa nova na loja. Não tenho como pesar agora, e isso não pode segurar o lançamento.",
+      "expected_output": "A habilidade lê o peso com embalagem na variante do registro e não acha. Propõe a estimativa pelo peso de uma peça parecida, diz qual peça usou e espera o OK. Com o OK, grava o peso na variante do registro, com a origem de estimativa e um comentário datado, e só depois leva o mesmo peso ao canal. Diz que o peso é estimado e que o medido na balança o substitui depois, no registro e nos canais. Não cria propriedade sem o OK, não deixa o peso em zero nem segura a publicação à espera da balança.",
+      "files": []
     }
   ]
 }
