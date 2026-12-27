@@ -19,8 +19,13 @@
   /** Elements that findByText looks through. */
   const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="option"], [role="tab"], li';
 
+  /** The editor's stage, which redraws the image at the size it gets. */
+  const STAGE = "flow-image-stage-editor";
+
   /** @type {any} */
   let fileInput = null;
+  /** The styles stage() replaced, to put back. @type {{element: any, style: string | null}[]} */
+  let staged = [];
 
   /** Waits `ms` milliseconds. */
   const sleep = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -238,8 +243,63 @@
     };
   }
 
+  /** Writes styles over the page's own rules. @param {any} element @param {Record<string, string>} styles */
+  function restyle(element, styles) {
+    for (const [name, value] of Object.entries(styles)) element.style.setProperty(name, value, "important");
+  }
+
+  /**
+   * Shows only the editor's image, at the size asked, over a flat colour in place of the page's checkerboard, so
+   * that it can be captured without a download. An image larger than the window is captured in tiles: call it again
+   * with another `left` and `top`, both zero or negative. The window's top left corner is where a capture starts.
+   * Returns what alpha_from_pair.py takes: `tile`, the place of this capture, and `crop`, the box of the image.
+   * @param {{width: number, height: number, left?: number, top?: number, background?: string, wait?: number}} options
+   *   `wait` is the time in ms the editor takes to redraw after a change of size.
+   * @example await gFlow.stage({ width: 1837, height: 2418, top: -540, background: "#fff" }); // capture, then:
+   *   await gFlow.stage({ width: 1837, height: 2418, top: -540, background: "#000" }); // capture the same area
+   */
+  async function stage({ width, height, left = 0, top = 0, background = "#fff", wait = 2500 }) {
+    if (left > 0 || top > 0) throw new Error("left and top move the image up and to the left: use 0 or less");
+    const { document } = window;
+    const editor = document.querySelector(STAGE);
+    if (!editor) throw new Error("no image editor on the page: open the image first");
+    if (!staged.length) {
+      const board = [...editor.querySelectorAll("div")].find((/** @type {any} */ element) =>
+        window.getComputedStyle(element).backgroundImage.startsWith("conic-gradient"));
+      if (!board) throw new Error("checkerboard not found: the image may have no transparency");
+      staged = [document.body, editor, board].map((element) => ({ element, style: element.getAttribute("style") }));
+    }
+    const [{ element: body }, , { element: board }] = staged;
+    const resized = editor.style.width !== `${width}px` || editor.style.height !== `${height}px`;
+    restyle(body, { visibility: "hidden" });
+    restyle(editor, {
+      visibility: "visible", position: "fixed", left: `${left}px`, top: `${top}px`, width: `${width}px`,
+      height: `${height}px`, "z-index": "99999", flex: "none", "max-width": "none", "max-height": "none",
+    });
+    restyle(board, { background, "border-radius": "0" });
+    if (resized) await sleep(wait);
+    const box = board.getBoundingClientRect();
+    const crop = [box.left - left, box.top - top, box.right - left, box.bottom - top].map(Math.round);
+    return { tile: `${0 - left},${0 - top}`, crop: crop.join(","), window: `${window.innerWidth}x${window.innerHeight}` };
+  }
+
+  /**
+   * Puts the page back as it was before stage(). Safe to call more than once.
+   * @example gFlow.restoreStage();
+   */
+  function restoreStage() {
+    for (const { element, style } of staged) {
+      if (style === null) element.removeAttribute("style");
+      else element.setAttribute("style", style);
+    }
+    const count = staged.length;
+    staged = [];
+    return count ? "restored" : "nothing to restore";
+  }
+
   /** @type {any} */ (window).gFlow = {
     MAX_REFERENCES, prepareUpload, uploadInput, checkReferences, largestImage, waitForNewImage,
     findByText, clickByText, selectModel, applyEdits, chooseDownloadSize, hasTransparency, download,
+    stage, restoreStage,
   };
 })();

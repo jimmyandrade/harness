@@ -27,6 +27,7 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
   - Lives at `plugins/photos/skills/gerar-imagem-com-ia/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
   - Is the base layer of image generation: the skill that calls it says what the image shows
   - Carries how to use Google Flow and runs its scripts of the `core`
+  - Rebuilds a transparent image from captures over white and over black, with a script of its own, when the download is out of reach
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A real image is generated with the skill

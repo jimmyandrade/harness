@@ -228,3 +228,85 @@ test("download reports minimum side and real transparency", async () => {
   assert.deepEqual([clear.meetsMinSide, clear.transparent, clear.typeMatches], [true, true, true]);
   assert.deepEqual([opaque.meetsMinSide, opaque.transparent], [false, false]);
 });
+
+/** @param {string | null} style @param {{conic?: boolean}} [options] */
+function styled(style, { conic = false } = {}) {
+  /** @type {Record<string, string>} */
+  let rules = {};
+  /** @type {string | null} */
+  let attribute = style;
+  return {
+    conic,
+    rules: () => rules,
+    style: {
+      get width() { return rules.width ?? ""; },
+      get height() { return rules.height ?? ""; },
+      setProperty(/** @type {string} */ name, /** @type {string} */ value) { rules[name] = value; attribute = "changed"; },
+    },
+    getAttribute: () => attribute,
+    setAttribute: (/** @type {string} */ _, /** @type {string} */ value) => { attribute = value; rules = {}; },
+    removeAttribute: () => { attribute = null; rules = {}; },
+  };
+}
+
+/** An editor whose checkerboard starts 84 px from the left and 63 px from the top of the stage. */
+function editorPage({ checkerboard = true } = {}) {
+  const { flow, window } = load();
+  const page = /** @type {any} */ (window);
+  const body = styled(null);
+  const plainDiv = styled(null);
+  const board = { ...styled("border-radius: 8px", { conic: true }), getBoundingClientRect: () => {
+    const { left, top } = editor.rules();
+    const x = Number.parseInt(left) + 84.2;
+    const y = Number.parseInt(top) + 63.3;
+    return { left: x, top: y, right: x + 1669, bottom: y + 2225 };
+  } };
+  const editor = { ...styled("flex: 1"), querySelectorAll: () => (checkerboard ? [plainDiv, board] : [plainDiv]) };
+  page.document.body = body;
+  page.document.querySelector = () => editor;
+  page.getComputedStyle = (/** @type {any} */ element) => ({ backgroundImage: element.conic ? "conic-gradient(red)" : "none" });
+  page.innerWidth = 1837;
+  page.innerHeight = 900;
+  return { flow, body, editor, board };
+}
+
+test("stage shows only the image over a flat colour and says where the capture goes", async () => {
+  const { flow, body, editor, board } = editorPage();
+
+  const first = await flow.stage({ width: 1837, height: 2418, background: "#fff", wait: 0 });
+  const second = await flow.stage({ width: 1837, height: 2418, left: -900, top: -540, background: "#000", wait: 0 });
+
+  assert.deepEqual(plain(first), { tile: "0,0", crop: "84,63,1753,2288", window: "1837x900" });
+  assert.deepEqual(plain(second), { tile: "900,540", crop: "84,63,1753,2288", window: "1837x900" });
+  assert.equal(body.rules().visibility, "hidden");
+  assert.equal(editor.rules().visibility, "visible");
+  assert.deepEqual(board.rules(), { background: "#000", "border-radius": "0" });
+});
+
+test("stage waits for the redraw only when the size changes", async () => {
+  const { flow } = editorPage();
+
+  await flow.stage({ width: 100, height: 200, wait: 0 });
+  const start = Date.now();
+  await flow.stage({ width: 100, height: 200, top: -50, wait: 2000 });
+
+  assert.ok(Date.now() - start < 1000);
+});
+
+test("restoreStage puts back the styles the page had", async () => {
+  const { flow, body, editor, board } = editorPage();
+
+  await flow.stage({ width: 100, height: 200, wait: 0 });
+
+  assert.equal(flow.restoreStage(), "restored");
+  assert.deepEqual([body.getAttribute(), editor.getAttribute(), board.getAttribute()], [null, "flex: 1", "border-radius: 8px"]);
+  assert.equal(flow.restoreStage(), "nothing to restore");
+});
+
+test("stage refuses a page without the checkerboard and a move to the right or down", async () => {
+  const { flow, body } = editorPage({ checkerboard: false });
+
+  await assert.rejects(flow.stage({ width: 100, height: 200 }), /checkerboard not found/);
+  await assert.rejects(flow.stage({ width: 100, height: 200, top: 10 }), /0 or less/);
+  assert.equal(body.getAttribute(), null);
+});

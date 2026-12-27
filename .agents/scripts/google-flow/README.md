@@ -11,6 +11,7 @@ Installs `gFlow` in a Google Flow project page, so a skill that generates images
 - `selectModel(model, shownNames)`: opens the prompt box's model menu through the button that shows one of `shownNames` and clicks `model`; does nothing when the button already shows it.
 - `applyEdits()`: clicks "Apply 1 change" or "Apply N changes" in the image editor. Selecting the object (a click or a dragged box) and choosing the action ("Remove background", "Extract", "Recolor", "Remove") stay with the browser tool and `clickByText`.
 - `chooseDownloadSize(size)`: clicks the size, such as "2K", in the Download menu. A size the image already has is not listed.
+- `stage({width, height, left, top, background})` and `restoreStage()`: show only the editor's image, at the size asked, over a flat colour in place of the page's checkerboard, and put the page back. With one capture over white and one over black, `alpha_from_pair.py` of `gerar-imagem-com-ia` rebuilds the transparent PNG without a download. The answer brings the `tile` and the `crop` that script takes. An image larger than the window is captured in tiles, by changing `left` and `top`.
 
 Validated on 2026-12-11 on a Flow project page whose account language was Brazilian Portuguese, in view-only steps, then one real generation and one real edit in a new test project (nothing was downloaded):
 
@@ -23,3 +24,8 @@ Validated on 2026-12-11 on a Flow project page whose account language was Brazil
 - Download (run with the person's yes, on the test image): the menu's "1K Tamanho original (1K)" saved `<title>_<id>.png`, 864 × 1152, RGBA; "2K Aprimorada" showed the toast "Aumentando a resolução da imagem, o download vai começar automaticamente" (about 20 s) and saved `<title>_<id>_2K.png`, 1728 × 2304, RGBA. In both, about 53% of the pixels were transparent (minimum alpha 0), so the transparency survives the edit and the upscale. The saved files are PNGs even though the image on the page is a webp preview.
 - Known gap: the edit page's `<img>` elements are 384×512 previews, so `largestImage()` (images wider than 520 px) finds nothing there and `download()` cannot read the full file from the page. Use the Download menu with a real pointer click, then read the file from the downloads folder.
 - Not found: a separate "Remover fundo" button (the Help Center names it; "Extrair" was not run); the 2K choice for a new generation (the settings panel showed only the aspect ratio, the model, a reasoning level and the credit cost, plus a "See every detail in 2K" banner).
+
+On 2026-12-27, on the same kind of page:
+
+- The editor's stage (`flow-image-stage-editor`) draws the image on a canvas that is redrawn, in about 2.5 s, at the size the stage gets, and the checkerboard is the `conic-gradient` background of a `div` around it. A stage of 1837 × 2418 gave an image of 1669 × 2225. The steps ran as code written on the spot. `stage()` and `restoreStage()` are that code, tested only against a fake page so far.
+- "Extrair" ran: the transparency was real, the object was redrawn, and the first run asked for a confirmation.
