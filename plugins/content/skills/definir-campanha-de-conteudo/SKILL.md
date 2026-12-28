@@ -3,7 +3,7 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta a campanha, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - evoluir-habilidade
     - planejar-calendario-de-conteudo
@@ -66,6 +66,8 @@ O objetivo editorial parte das `Referências da estratégia de conteúdo`. A est
 
 Na campanha ancorada numa plataforma, o corpo traz também o que a plataforma exige para entrar: o prazo de inscrição, o preço-alvo, o estoque, os anúncios exigidos com o custo do anúncio automático, e as LIVEs com a missão e a duração. O aviso que trouxe a campanha segue `delegar-aviso-de-plataforma`, que abre a tarefa com responsável e prazo.
 
+Quando a campanha tem mídia paga, como verba, público, anúncio, impulsionamento ou métrica de anúncio, acione o subagente `gestao-de-trafego-pago` antes de escrever essa parte, e leve ao corpo a recomendação em linguagem simples. A verba é decisão da pessoa.
+
 ### Passo 4
 
 O status segue a janela. Sem janela, rascunho. Com a janela no futuro, planejada. Dentro da janela, em andamento. Depois do fim, encerrada. Ao revisar, mude o status que a data já mudou e diga a mudança.
@@ -81,6 +83,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] A data de referência é deste ano ou da próxima ocorrência.
 - [ ] Cada etapa tem função editorial, conteúdos sugeridos e métricas.
 - [ ] O status bate com a janela.
+- [ ] A parte de mídia paga, quando existe, passou pelo subagente `gestao-de-trafego-pago`.
 - [ ] A campanha de plataforma traz prazo de inscrição, preço-alvo, estoque, anúncios e LIVEs.
 
 Mostre o link da página, a janela no `Formato da data com dia da semana`, o status e o que ficou pendente.
@@ -141,6 +144,7 @@ A pauta virou campanha, com a origem registrada no corpo. A data do ano corrente
 - A data de referência copiada de outro ano parece valer. Ela é da próxima ocorrência.
 - Uma data significativa sem campanha parece deixar a janela livre. Ela pode ter narrativa própria.
 - O status planejada parece permanente. Ele muda quando a janela começa e quando termina.
+- Uma pergunta curta sobre verba ou impulsionamento parece não precisar de consultoria. Ela passa pelo subagente `gestao-de-trafego-pago` do mesmo jeito.
 - Entrar na campanha de uma plataforma parece grátis. Algumas exigem anúncio ativo e cobram um anúncio automático de quem não configura a tempo.
 
 ## Scripts disponíveis

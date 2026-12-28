@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.7.3"
+  version: "0.8.0"
   related:
     - definir-vocabulario
     - procurar-antes-de-perguntar
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Leia o produto inteiro no registro antes de escrever: a página, as variantes, a coleção e o conceito dela, a composição, as fotos aprovadas com as observações de fidelidade e os comentários datados. O texto só afirma o que essas fontes dizem. Detalhe que a fonte da coleção promete e a foto do produto não mostra fica de fora, e a resposta diz qual ficou e por quê. O nome do produto vem do registro, com a grafia dele.
+
+Leia também as objeções registradas para o produto na lista de feedbacks. O título de SEO, a descrição e a meta descrição respondem a cada uma com o fato confirmado, como o jeito de usar que muda o caimento, ou o que o produto não faz, sem citar a pessoa nem repetir a queixa. O nome do produto não muda.
 
 Fato que o texto precisa e o registro não tem, como a composição do tecido, segue `procurar-antes-de-perguntar` e depois é perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
 
