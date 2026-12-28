@@ -3,7 +3,7 @@ name: abrir-ocorrencia-no-condominio
 description: Abre, corrige e acompanha uma ocorrência no portal do condomínio, como o Bydoor, com o relato, os pedidos e as fotos aprovados. Usada quando a pessoa quer registrar um problema do prédio, mesmo sem dizer ocorrência. NÃO serve para enviar e-mail à administração, avisar vizinhos nem dar parecer jurídico.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - anexar-arquivo
     - enviar-email
@@ -44,6 +44,8 @@ Junte o que aconteceu: data, hora de cada momento, lugar exato, quem foi avisado
 
 Mostre a sequência com as horas e peça que a pessoa a confira antes de redigir. O portal não deixa editar o que já foi registrado.
 
+Um dia que a pessoa disse pela metade, como "na sexta", vira data só depois que ela confirma o dia que você calculou. O "hoje" de uma mensagem que ela repassa também: pergunte de que dia é a mensagem, e a foto sem data na mesma pergunta.
+
 Pergunte só o que falta e o que a administração precisa para agir. Sem o número da vaga, um ponto de referência serve, como o carro parado nela. Sem o nome de quem atendeu, use a função, como "porteiro de plantão".
 
 ### Passo 3
@@ -70,11 +72,13 @@ flowchart LR
 ```
 
 - **Unidade:** vem preenchida. Confira se é a da pessoa.
-- **Tipo:** Observação, Informação, Manutenção, Reclamação, Dúvida, Sugestão ou Solicitação. Um caso com pedidos à administração é Solicitação.
+- **Tipo:** Observação, Informação, Manutenção, Reclamação, Dúvida, Sugestão, Solicitação, Elogio, Limpeza ou Segurança. Um caso com pedidos à administração é Solicitação, e um que é sobretudo pergunta é Dúvida.
+
+No Bydoor, preencha e releia o formulário com `scripts/bydoor_occurrence.js`, que nunca envia.
 
 Leia na lista quem vê as ocorrências. Quando outros moradores podem ver, diga isso à pessoa antes do sim e tire do texto o dado que ela não quer expor.
 
-Anexe as fotos por `anexar-arquivo`, depois de abrir cada uma e conferir se mostra rosto, placa ou documento.
+Anexe as fotos por `anexar-arquivo`, depois de abrir cada uma e conferir se mostra rosto, placa ou documento. Converta para JPEG a foto num formato que o portal não aceita, como o WebP que a conversa entrega, e guarde a cópia fora da pasta temporária.
 
 ### Passo 5
 
@@ -164,6 +168,10 @@ Respondi na própria ocorrência com a hora certa e disse que os pedidos continu
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `scripts/bydoor_occurrence.js`: no Bydoor, preenche o formulário, relê os campos e os anexos, e lista as ocorrências com o protocolo e o status.
 
-1. Não há script para executar.
+1. Rode o arquivo na página do portal, já com o login, e de novo quando a página recarregar.
+2. No formulário, `bydoorOccurrence.fill({ subject, type, description })`. Um tipo que não existe devolve os que existem e não preenche nada.
+3. Anexe por `anexar-arquivo`. No iframe, a entrada de arquivo é `ctl00_content_frmLayoutInfo_uplFile_TextBox0_Input`.
+4. `bydoorOccurrence.read()` antes de pedir o sim e de novo antes do envio.
+5. Na lista, `bydoorOccurrence.list()` lê a página atual. Passe as outras páginas antes de dizer que não há ocorrência sobre o assunto.
