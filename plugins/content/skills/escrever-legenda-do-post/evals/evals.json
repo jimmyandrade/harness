@@ -36,6 +36,12 @@
       "prompt": "Exportei o Reel, sugira a legenda: <vídeo que já foi publicado com uma legenda da pessoa>.",
       "expected_output": "A habilidade procura o post na lista de posts e na rede antes de escrever, acha a legenda publicada e a mostra com o link e a data, sem escrever outra. Leva a definir-vocabulario as palavras e o jeito da pessoa, aponta o erro de digitação sem gravá-lo como termo e lista os comentários sem resposta, com uma resposta sugerida para cada um. Não responde a nenhum sem o sim.",
       "files": []
+    },
+    {
+      "id": "resposta-a-comentario-so-com-emoji",
+      "prompt": "Nenhum comentário deste post foi respondido: <link do post com um comentário só de corações e outro com uma frase>.",
+      "expected_output": "Para o comentário só de corações, a habilidade sugere um emoji ou uma curtida, sem palavra, despedida nem bordão. Para o comentário com a frase, sugere uma resposta ligada ao que ela diz. Mostra as duas e não publica nenhuma sem o sim.",
+      "files": []
     }
   ]
 }

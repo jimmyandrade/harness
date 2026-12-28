@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -156,6 +156,8 @@ Quando a pessoa publicar outra legenda no lugar da sugerida, ou o post já tiver
 
 Veja também os comentários do post e liste os que ficaram sem resposta, com uma resposta sugerida para cada um. Responder só com o sim da pessoa.
 
+A resposta acompanha o comentário. Um comentário só com coração ou outro emoji recebe um emoji ou uma curtida, sem palavra. Um comentário com palavras recebe uma resposta ligada ao que ele diz. Despedida ou bordão da pessoa só entra quando há conversa para fechar.
+
 ### Passo 12
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
@@ -168,6 +170,13 @@ Se você escrever a legenda sem conferir se o post já saiu, a pessoa recebe um 
 
 1. Procure o post na lista de posts e na rede antes de escrever.
 2. Achou: mostre a legenda publicada e compare, como o Passo 11 manda.
+
+### Bordão em resposta a um emoji
+
+Se você responder a um coração com a despedida ou o bordão da pessoa, a resposta não conversa com o comentário e parece automática.
+
+1. Comentário só com emoji: sugira um emoji ou uma curtida.
+2. Guarde a despedida para a conversa que tem palavras.
 
 ### Legenda que repete a fala
 
