@@ -70,6 +70,7 @@ flowchart LR
   criar_imagem_para_rede_social --> gerar_imagem_com_ia
   criar_imagem_para_rede_social --> procurar_antes_de_perguntar
   definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
+  definir_campanha_de_conteudo --> escrever_copywriting
   definir_campanha_de_conteudo --> planejar_calendario_de_conteudo
   definir_reel_do_instagram --> criar_ideia_de_conteudo
   definir_reel_do_instagram --> definir_roteiro_de_video
