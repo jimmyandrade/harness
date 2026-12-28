@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -67,7 +67,13 @@ Despedida ou bordão só entra quando há conversa para fechar. Releia a respost
 
 Mostre, numa tabela, quem comentou, o comentário e a resposta inteira, e peça o sim no mesmo turno. A resposta é pública: publique só com o sim, pelo perfil que publicou o post.
 
-Confira qual perfil está logado antes de publicar. Se for outro, não publique: diga qual é e peça a decisão. Depois de publicar, confira pelo mesmo meio que cada resposta apareceu embaixo do comentário certo.
+Confira qual perfil está logado antes de publicar. Se for outro, não publique: diga qual é e peça a decisão.
+
+Publique uma resposta por vez, pelo botão de responder do próprio comentário. Antes da próxima, recarregue o post e confira que a resposta ficou dentro da conversa: o comentário respondido mostra que tem resposta. O que a tela mostra logo depois de publicar não prova nada.
+
+A resposta que ficou solta, como comentário separado, vai à pessoa no mesmo turno, com o que aconteceu. Apagar e refazer pede o sim dela, porque a exclusão não tem volta e quem comentou pode ser notificado de novo. Antes de refazer, veja se alguém já respondeu ao comentário solto.
+
+Refaça uma vez só. Se ela sair solta de novo, pare: deixe o comentário, que marca a pessoa, e diga que a rede não ligou a resposta. Quem publicou pode tentar pelo aplicativo do celular.
 
 ### Passo 5
 
@@ -83,6 +89,15 @@ Se você responder só com um emoji, uma despedida ou uma piada, a pessoa não t
 
 1. Valide o que ela comentou.
 2. Faça uma pergunta curta, que ela consiga responder sem esforço.
+
+### Resposta solta fora da conversa
+
+Se você der a resposta como publicada pelo que a tela mostra logo depois do clique, ela pode ter saído como comentário separado, e quem lê não vê a que ela responde.
+
+1. Recarregue o post antes de relatar e antes da próxima resposta.
+2. Procure a resposta dentro da conversa do comentário certo.
+3. Se ela ficou solta, conte à pessoa e só apague com o sim.
+4. Refaça uma vez. Na segunda falha, pare.
 
 ### Mesma pergunta para todo mundo
 
@@ -110,6 +125,8 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 - Um coração parece pedir só outro coração. A resposta sem pergunta para a conversa ali.
 - O comentário antigo parece perdido. Ele ainda pode ser respondido, sem fingir que acabou de chegar.
+- A resposta aparece dentro da conversa logo depois de publicar. Só o post recarregado mostra onde ela foi gravada: o Instagram já gravou como comentário solto uma resposta feita pelo botão certo.
+- A marcação com @ no começo parece provar que é uma resposta. O comentário solto também a leva.
 - A rede mostra só parte dos comentários e das respostas a quem não está logado. Abra os que ficam recolhidos antes de dizer que um comentário está sem resposta.
 
 ## Scripts disponíveis
