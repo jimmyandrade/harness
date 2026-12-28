@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted.
+Accepted. ADR 0043 moves `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso` to the `production` plugin.
 
 ## Context
 

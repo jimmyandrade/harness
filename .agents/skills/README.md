@@ -12,7 +12,6 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph core["Core"]
     abordar_contato["abordar-contato"]
-    abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
     acompanhar_fila_de_revisao["acompanhar-fila-de-revisao"]
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
@@ -64,7 +63,6 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_estampa["definir-estampa"]
     definir_filtro_de_email["definir-filtro-de-email"]
-    definir_fonograma["definir-fonograma"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
     definir_historia_de_usuario["definir-historia-de-usuario"]
@@ -76,10 +74,8 @@ flowchart LR
     definir_link_rastreavel["definir-link-rastreavel"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
-    definir_lote_de_ingresso["definir-lote-de-ingresso"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
-    definir_obra_musical["definir-obra-musical"]
     definir_okr["definir-okr"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -188,7 +184,6 @@ flowchart LR
   abordar_contato --> definir_pessoa
   abordar_contato --> diagnosticar_funil
   abordar_contato --> redigir_com_tom_de_voz
-  abrir_vendas_na_tiqueteira --> definir_lote_de_ingresso
   acompanhar_fila_de_revisao --> atender_revisao_de_pull_request
   acompanhar_fila_de_revisao --> enviar_mensagem_no_slack
   acompanhar_fila_de_revisao --> levantar_contexto_do_pull_request
@@ -415,7 +410,6 @@ flowchart LR
   definir_estampa --> procurar_antes_de_perguntar
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
-  definir_fonograma --> definir_obra_musical
   definir_fonte_de_dados --> descrever_habilidade_ou_schema
   definir_fonte_de_dados --> procurar_antes_de_perguntar
   definir_grafia --> definir_perfil_social
@@ -461,8 +455,6 @@ flowchart LR
   definir_negociacao --> rotular_item
   definir_negociacao --> sincronizar_cronograma
   definir_negociacao --> usar_whatsapp_web
-  definir_obra_musical --> definir_fonograma
-  definir_obra_musical --> procurar_antes_de_perguntar
   definir_okr --> definir_medicao_de_metrica
   definir_okr --> definir_tarefa
   definir_perfil_social --> analisar_perfil_social
@@ -643,7 +635,6 @@ flowchart LR
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
   formatar_texto_no_navegador --> usar_whatsapp_web
-  garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa
   garantir_ingresso --> definir_pessoa
