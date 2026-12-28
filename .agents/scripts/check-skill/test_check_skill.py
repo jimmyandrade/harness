@@ -265,8 +265,8 @@ class PluginFolderSkillsTest(unittest.TestCase):
         self.assertIn("also at .agents/skills/abrir-pedido/SKILL.md", result.stderr)
 
 
-def write_model(root: Path, name: str) -> None:
-    folder = root / ".agents" / "assets" / "templates"
+def write_model(root: Path, name: str, templates: str = ".agents/assets/templates") -> None:
+    folder = root / templates
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{name}.md").write_text("Meses nas colunas.\n", encoding="utf-8")
 
@@ -278,6 +278,7 @@ class ModelCitationTest(unittest.TestCase):
         (self.project / ".agents").mkdir()
         (self.project / INSTRUCTIONS).write_text(PARAMETERS, encoding="utf-8")
         write_model(self.project, "resumo-de-reuniao")
+        write_model(self.project, "roteiro-de-viagem", "plugins/mobilidade/assets/templates")
         self.checker = load_checker(self.project)
         self.known = self.checker.known_model_names()
 
@@ -297,6 +298,15 @@ class ModelCitationTest(unittest.TestCase):
         self.assertIn("resumo-de-reuniao", self.known)
         self.assertIn("dre-simplificada", self.known)
 
+    def test_a_model_of_a_plugin_is_known_by_name(self) -> None:
+        self.assertEqual(self.errors(["roteiro-de-viagem"], "Leia o modelo de saída `roteiro-de-viagem` quando for gerar a saída."), [])
+
+    def test_a_path_to_a_model_of_a_plugin_fails(self) -> None:
+        self.assertEqual(
+            self.errors(["roteiro-de-viagem"], "Leia plugins/mobilidade/assets/templates/roteiro-de-viagem.md quando for gerar a saída."),
+            ["cite the model by name: Leia o modelo de saída `roteiro-de-viagem` quando for gerar a saída."],
+        )
+
     def test_a_skill_without_models_is_not_checked(self) -> None:
         self.assertEqual(self.errors(None, "Leia .agents/assets/templates/resumo-de-reuniao.md quando for gerar a saída."), [])
 
@@ -307,7 +317,7 @@ class ModelCitationTest(unittest.TestCase):
     def test_a_name_that_is_not_a_model_fails(self) -> None:
         self.assertEqual(
             self.errors(["ata"], ""),
-            ["metadata.models names ata, which is not a model here or in the core"],
+            ["metadata.models names ata, which is not a model here, in the core, or in a plugin"],
         )
 
     def test_a_cited_model_missing_from_the_list_fails(self) -> None:

@@ -1,4 +1,4 @@
-/** Model pages of the models database (ADR 0012, ADR 0015). */
+/** Model pages of the models database (ADR 0012, ADR 0015, ADR 0041). */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -16,7 +16,7 @@ import {
 } from "./notion.ts"
 import { coreNamesToPublish } from "./project.ts"
 
-/** A model in .agents/assets/templates, published like a skill (ADR 0012). */
+/** A model, published like a skill (ADR 0012). `plugin` is the plugin that holds it, or null when none is named. */
 export type TemplatePage = {
   name: string
   description: string
@@ -24,6 +24,7 @@ export type TemplatePage = {
   body: string
   aliases?: string[]
   tags?: string[]
+  plugin?: string | null
 }
 
 /** Only the name and the version are required: a property left out is not written. */
@@ -36,6 +37,7 @@ export type TemplateMapping = {
     aliases?: string
     tags?: string
     status?: string
+    plugin?: string
   }
   status_options?: Partial<StatusOptions>
 }
@@ -69,7 +71,37 @@ export const TEMPLATES_DIR = ".agents/assets/templates"
 
 export const DEFAULT_TEMPLATE_MAPPING_PATH = ".agents/mappings/template-page.notion.json"
 
-const TEMPLATE_FILE = /^\.agents\/assets\/templates\/([^/]+)\.md$/
+/** The git pathspecs of the models folders. */
+export const TEMPLATE_PATHSPECS = [TEMPLATES_DIR, ":(glob)plugins/*/assets/templates/*.md"]
+
+const TEMPLATE_FILE = /^(?:\.agents|plugins\/[^/]+)\/assets\/templates\/([^/]+)\.md$/
+
+/** The folders that hold models, relative to the root: the shared one, then the one of each plugin (ADR 0041). */
+export function templateFolders(root: string): string[] {
+  const folders = [TEMPLATES_DIR]
+  const plugins = join(root, "plugins")
+  if (existsSync(plugins)) {
+    for (const entry of readdirSync(plugins, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.isDirectory()) folders.push(`plugins/${entry.name}/assets/templates`)
+    }
+  }
+  return folders.filter((folder) => existsSync(join(root, folder)))
+}
+
+/** The folder of a model, relative to the root, or null when no folder has it. */
+function templateFolder(root: string, name: string): string | null {
+  return templateFolders(root).find((folder) => existsSync(join(root, folder, `${name}.md`))) ?? null
+}
+
+/** The plugin of a model: its folder in plugins/, or else the plugin of the root. Null when neither is named. */
+export function templatePlugin(root: string, name: string): string | null {
+  const plugin = /^plugins\/([^/]+)\//.exec(templateFolder(root, name) ?? "")?.[1]
+  if (plugin) return plugin
+  const manifest = join(root, ".claude-plugin", "plugin.json")
+  if (!existsSync(manifest)) return null
+  const fields = JSON.parse(readFileSync(manifest, "utf8")) as { name?: unknown }
+  return typeof fields.name === "string" && fields.name ? fields.name : null
+}
 
 export function templateNamesFromPaths(paths: string[]): string[] {
   const names: string[] = []
@@ -80,13 +112,19 @@ export function templateNamesFromPaths(paths: string[]): string[] {
   return names
 }
 
+/** The models are cited by name, so a name in two folders stops the sync. */
 export function allTemplateNames(root: string): string[] {
-  const dir = join(root, TEMPLATES_DIR)
-  if (!existsSync(dir)) return []
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .map((entry) => entry.name.slice(0, -3))
-    .sort()
+  const found = new Map<string, string>()
+  for (const folder of templateFolders(root)) {
+    for (const entry of readdirSync(join(root, folder), { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue
+      const name = entry.name.slice(0, -3)
+      const other = found.get(name)
+      if (other) throw new Error(`the model ${name} is in ${other} and ${folder}; keep one`)
+      found.set(name, folder)
+    }
+  }
+  return [...found.keys()].sort()
 }
 
 /**
@@ -95,7 +133,9 @@ export function allTemplateNames(root: string): string[] {
  */
 export function modelNames(root: string): string[] {
   return allTemplateNames(root).filter((name) => {
-    const parts = frontmatterParts(readFileSync(join(root, TEMPLATES_DIR, `${name}.md`), "utf8"))
+    const folder = templateFolder(root, name)
+    if (folder === null) return false
+    const parts = frontmatterParts(readFileSync(join(root, folder, `${name}.md`), "utf8"))
     return parts !== null && typeof frontmatterFields(parts.front.join("\n")).name === "string"
   })
 }
@@ -149,6 +189,9 @@ export function templateProperties(page: TemplatePage, mapping: TemplateMapping)
   if (names.status) {
     result[names.status] = { status: { name: versionStatus(page.version, statusOptions(mapping)) } }
   }
+  if (names.plugin && page.plugin !== undefined) {
+    result[names.plugin] = { select: page.plugin === null ? null : { name: page.plugin } }
+  }
   return result
 }
 
@@ -177,22 +220,17 @@ export async function publishTemplates(
 ): Promise<string[]> {
   const lines: string[] = []
   for (const name of names) {
-    let text: string
-    try {
-      text = readFileSync(join(root, TEMPLATES_DIR, `${name}.md`), "utf8")
-    } catch (error) {
-      const code = error instanceof Error && "code" in error ? error.code : undefined
-      if (code === "ENOENT") {
-        lines.push(`skip template ${name}: removed`)
-        continue
-      }
-      throw error
+    const folder = templateFolder(root, name)
+    if (folder === null) {
+      lines.push(`skip template ${name}: removed`)
+      continue
     }
-    const page = parseTemplate(text, name)
+    const page = parseTemplate(readFileSync(join(root, folder, `${name}.md`), "utf8"), name)
     if ("skip" in page) {
       lines.push(`skip template ${name}: ${page.skip}`)
       continue
     }
+    if (mapping.properties.plugin) page.plugin = templatePlugin(root, name)
     const existing = await findTemplate(notion, mapping, page)
     if (existing === null) {
       const created = await notion.createPage(page, mapping)

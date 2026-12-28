@@ -13,6 +13,7 @@ pre-commit:
         - "plugins/*/skills/**/SKILL.md"
         - "AGENTS.md"
         - ".agents/assets/templates/*.md"
+        - "plugins/*/assets/templates/*.md"
         - ".agents/scripts/**"
         - ".claude-plugin/*.json"
         - ".cursor-plugin/*.json"

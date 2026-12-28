@@ -66,7 +66,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has no agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The output model `registro-da-hospedagem` stays in `.agents/assets/templates`, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
+  - The lodging output models live in `plugins/travel/assets/templates/`, as ADR 0041 decides, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
   - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
@@ -183,9 +183,9 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - A changed skill must raise `metadata.version` above its copy at `base` when `base` and `head` are given, and above its copy at `HEAD` otherwise
   - When a skill declares `metadata.related`, each name must be a skill in the project or in the core, and every skill the body cites must be listed. A citation is a skill name between backticks in prose, or a name in a Mermaid diagram; a plain name in prose is not one
   - `Considerar grupos de oportunidades` is `sim` or `não`. When it is `sim` for `criar-oportunidade` or `definir-grupo-de-oportunidades`, and the project has the opportunity mapping `.agents/mappings/oportunidades.notion.json`, that mapping must bind the logical field `group`
-  - When a skill declares `metadata.models`, each name must be a file in `.agents/assets/templates/` of the project or of the core, every model the body cites between backticks must be listed, and the body cites no model by path, as ADR 0016 decides
+  - When a skill declares `metadata.models`, each name must be a file in `.agents/assets/templates/` or `plugins/<plugin>/assets/templates/`, of the project or of the core, every model the body cites between backticks must be listed, and the body cites no model by path, as ADR 0016 decides
   - `Banco de modelos no Notion` is the link of a Notion database or its `collection://` data source
-  - Each model in `.agents/assets/templates/`, a file whose frontmatter has `name`, needs `name` equal to the file name in ASCII kebab-case, `description`, and `metadata.version` as a double-quoted semver that rises when the file changes. `metadata.aliases` and `metadata.tags` are lists, and the body has `## Contexto`, `## Formato`, and `## Estilo`, in this order. A model name the core also uses fails. Files without frontmatter or without `name` are not models and are not checked
+  - Each model in `.agents/assets/templates/` and in `plugins/<plugin>/assets/templates/`, a file whose frontmatter has `name`, needs `name` equal to the file name in ASCII kebab-case, `description`, and `metadata.version` as a double-quoted semver that rises when the file changes. `metadata.aliases` and `metadata.tags` are lists, and the body has `## Contexto`, `## Formato`, and `## Estilo`, in this order. A model name in two folders, or one the core also uses, fails. A model that moves between folders keeps its version. Files without frontmatter or without `name` are not models and are not checked
   - Each Gherkin file in a skill's `features/` starts with `# language: <locale.gherkin>`. With `pt`, every Given starts with `Dado que`, because `Dado` is the reserved keyword and does not agree with the noun
 - **Test Criteria**:
   - [x] A project block without a limit uses the core limit, and a misspelled key or a wrong type fails
@@ -213,7 +213,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - `include-core` also publishes the skills of the core harness into the caller's Notion
   - The `sync-skills` example workflow runs it on each release, with the previous release as `base`, after `check-skill`. A Release Please workflow calls it, and a person can run it by hand with another `base`
   - Publishes every changed skill. A `notion` or `internal` field in the file does not leave it out
-  - With a model mapping, `.agents/mappings/template-page.notion.json` or `template-mapping`, publishes each changed model of `.agents/assets/templates/` as a page of the models database, with the file body as the page body. The mapping binds `name` and `version`, and the other properties only when it names them. A change to that mapping republishes every model. Without it, no model is published
+  - With a model mapping, `.agents/mappings/template-page.notion.json` or `template-mapping`, publishes each changed model of `.agents/assets/templates/` and of `plugins/<plugin>/assets/templates/` as a page of the models database, with the file body as the page body. The mapping binds `name` and `version`, and the other properties only when it names them, such as `plugin`, the plugin that holds the model. A change to that mapping republishes every model. Without it, no model is published
   - A model page is found by its name, or else by one of its `metadata.aliases`, so it replaces a page a person created with another title. A removed model keeps its page. A file without `name` in frontmatter is logged as skipped
 - **Test Criteria**:
   - [x] A mapping can rename every status option

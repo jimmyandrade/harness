@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Supersedes the part of ADR 0012 where the sync replaces the path of a model in a skill page with a mention of the model page, and the matching bullet of ADR 0015.
+Accepted. Supersedes the part of ADR 0012 where the sync replaces the path of a model in a skill page with a mention of the model page, and the matching bullet of ADR 0015. ADR 0041 adds the models folder of each plugin.
 
 ## Context
 

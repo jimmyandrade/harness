@@ -484,7 +484,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Write and update the Markdown documents of a repository, such as the architecture map, the features list, the spec of each feature, the install index, the runbooks, and the architecture decisions
 - **Properties**:
-  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides, and the output template at `.agents/assets/templates/especificacao-de-funcionalidade.md`
+  - Lives at `.agents/skills/escrever-documento-do-repositorio/SKILL.md`, with the rules that left the project instructions, as ADR 0029 decides, and the output template at `plugins/core/assets/templates/especificacao-de-funcionalidade.md`
   - Keeps each subject in one document, and keeps no list of files and folders in any document: an agent lists them from the command line for the current state
   - The skill check fails on a versioned Markdown document that keeps a file tree drawn with box-drawing branches
   - Keeps `ARCHITECTURE.md` to components, boundaries, and how they talk, with no folder structure section, updated in the same change
@@ -887,7 +887,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Write, review, or refine the user story of a demand that changes a person's experience at any touchpoint, with acceptance criteria and every interface text in the brand voice
 - **Properties**:
-  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`, with the output template at `.agents/assets/templates/historia-de-usuario.md`
+  - Lives at `.agents/skills/definir-historia-de-usuario/SKILL.md`, with the output template at `plugins/core/assets/templates/historia-de-usuario.md`
   - Writes the story, assumptions, scope as a to-do list, out of scope, acceptance criteria in "Dado que", technical notes, interface texts and non-technical notes
   - Writes every interface text through `redigir-com-tom-de-voz`, including the texts of a "coming soon" feature
   - Puts the story in the task page body, keeps `Propriedade de contexto da tarefa` for context, definition of done, impact, risk and pending items, and puts bug evidence in `Propriedades de evidência da tarefa`
@@ -900,7 +900,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Write and review a project's instructions file so that it holds only what every session needs, as ADR 0008 decides
 - **Properties**:
-  - Lives at `.agents/skills/definir-instrucoes-do-projeto/SKILL.md`, with the output model `agents-md` at `.agents/assets/templates/agents-md.md`, cited by name
+  - Lives at `.agents/skills/definir-instrucoes-do-projeto/SKILL.md`, with the output model `agents-md` at `plugins/core/assets/templates/agents-md.md`, cited by name
   - Measures the instructions with the skill checker before and after, against the skill body limits
   - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
   - Sends no list of files and folders to any document, since the command line lists them
@@ -917,7 +917,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Stability**: experimental
 - **Description**: Open, review, edit, or translate a GitHub issue for a technical demand
 - **Properties**:
-  - Lives at `.agents/skills/definir-issue-do-github/SKILL.md`, with the output template at `.agents/assets/templates/issue-do-github.md`
+  - Lives at `.agents/skills/definir-issue-do-github/SKILL.md`, with the output template at `plugins/core/assets/templates/issue-do-github.md`
   - Reads `Repositório` from the project instructions or the `origin` remote, and `Idioma da issue`, declared in `Global` and overridden per project
   - Searches open and closed issues before opening one, and stops when one already covers the demand
   - Writes a Conventional Commits title whose type comes from the effect of the delivery, with the description and the body in `Idioma da issue`

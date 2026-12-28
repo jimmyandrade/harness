@@ -27,6 +27,7 @@ import {
   parseTemplate,
   publishTemplates,
   templateNamesFromPaths,
+  templatePlugin,
   templateProperties,
   type TemplateMapping,
   type TemplatePage,
@@ -261,4 +262,62 @@ test("only models clash between the project and the core, not files without a na
   assert.deepEqual(coreTemplatesToPublish(project, core, false, false), [])
   const clash = templateRoot({ "reel-do-instagram.md": reelTemplate })
   assert.throws(() => coreTemplatesToPublish(clash, core, true, true), /reel-do-instagram exists/)
+})
+
+function pluginRoot(files: Record<string, string>): string {
+  const root = mkdtempSync(join(tmpdir(), "template-pages-"))
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, path)), { recursive: true })
+    writeFileSync(join(root, path), text)
+  }
+  return root
+}
+
+const PLUGIN_REEL = "plugins/content/assets/templates/reel-do-instagram.md"
+const SHARED_SUMMARY = ".agents/assets/templates/resumo-de-reuniao.md"
+
+test("models come from the project and from each plugin", () => {
+  assert.deepEqual(
+    templateNamesFromPaths([PLUGIN_REEL, SHARED_SUMMARY, "plugins/content/assets/templates/nested/outro.md", "plugins/content/skills/a/SKILL.md"]),
+    ["reel-do-instagram", "resumo-de-reuniao"],
+  )
+  const root = pluginRoot({ [PLUGIN_REEL]: reelTemplate, [SHARED_SUMMARY]: summaryTemplate })
+  assert.deepEqual(allTemplateNames(root), ["reel-do-instagram", "resumo-de-reuniao"])
+  assert.deepEqual(modelNames(root), ["reel-do-instagram", "resumo-de-reuniao"])
+})
+
+test("a model name in two folders of one repository stops the sync", () => {
+  const root = pluginRoot({ [PLUGIN_REEL]: reelTemplate, ".agents/assets/templates/reel-do-instagram.md": reelTemplate })
+  assert.throws(() => allTemplateNames(root), /reel-do-instagram is in .*\.agents\/assets\/templates and plugins\/content\/assets\/templates/)
+})
+
+test("a model moved into a plugin updates the page it already had", async () => {
+  const root = pluginRoot({ [PLUGIN_REEL]: reelTemplate })
+  const { notion, calls } = templateNotion({ "reel-do-instagram": "template-1" })
+  assert.deepEqual(await publishTemplates(root, ["reel-do-instagram"], notion, templateMapping), [
+    "update template reel-do-instagram: template-1",
+  ])
+  assert.deepEqual(calls.map(([name]) => name), ["update", "updateMarkdown"])
+  assert.equal("Plugin" in (calls[0]?.[1].properties ?? {}), false)
+})
+
+test("the plugin of a model is written only when the mapping binds it", async () => {
+  const withPlugin: TemplateMapping = {
+    ...templateMapping,
+    properties: { ...templateMapping.properties, plugin: "Plugin" },
+  }
+  const files = { [PLUGIN_REEL]: reelTemplate, [SHARED_SUMMARY]: summaryTemplate }
+  const named = pluginRoot({ ...files, ".claude-plugin/plugin.json": '{ "name": "core" }' })
+  assert.equal(templatePlugin(named, "reel-do-instagram"), "content")
+  assert.equal(templatePlugin(named, "resumo-de-reuniao"), "core")
+  const { notion, calls } = templateNotion({})
+  await publishTemplates(named, ["reel-do-instagram", "resumo-de-reuniao"], notion, withPlugin)
+  assert.deepEqual(calls.map(([, args]) => args.properties?.Plugin), [
+    { select: { name: "content" } },
+    { select: { name: "core" } },
+  ])
+  const unnamed = pluginRoot(files)
+  const cleared = templateNotion({})
+  await publishTemplates(unnamed, ["resumo-de-reuniao"], cleared.notion, withPlugin)
+  assert.deepEqual(cleared.calls[0]?.[1].properties?.Plugin, { select: null })
 })

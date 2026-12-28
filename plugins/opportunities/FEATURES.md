@@ -4,7 +4,7 @@ locale: en
 
 # opportunities
 
-Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. How they relate is in `README.md`, in this folder.
+Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 

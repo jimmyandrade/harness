@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Refines the publishing part of ADR 0012.
+Accepted. Refines the publishing part of ADR 0012. ADR 0041 adds the models of each plugin and the optional `plugin` property.
 
 ## Context
 

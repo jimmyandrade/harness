@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -49,9 +49,11 @@ O `README.md` da pasta de skills é o grafo Mermaid de como as skills se relacio
 ### Passo 2
 
 Modelo de entrada ou saída não entra no corpo, nem quando é curto.
-Modelo de saída fica em `.agents/assets/templates/`, fora da skill. No corpo, cite pelo nome, numa frase e nada antes dela: ``Leia o modelo de saída `<nome>` quando for gerar a saída.`` Não escreva o caminho. Liste o nome em `metadata.models`, um por linha.
+Modelo de saída fica fora da skill. O que só as skills de um plugin usam fica em `plugins/<plugin>/assets/templates/`, junto delas. O que uma skill do core usa, ou skills de mais de um plugin, fica em `plugins/core/assets/templates/`. O nome é único no repositório. A pasta antiga, `.agents/assets/templates/`, ainda vale num harness de negócio e sai na 2.0: não ponha modelo novo nela.
+No corpo, cite pelo nome, numa frase e nada antes dela: ``Leia o modelo de saída `<nome>` quando for gerar a saída.`` Não escreva o caminho. Liste o nome em `metadata.models`, um por linha.
 Modelo de entrada de uma skill fica em `assets/` dela. Modelo de entrada de várias skills fica em `.agents/assets/`. No corpo: `Leia assets/<modelo> quando for pedir a entrada.` ou `Leia .agents/assets/<modelo> quando for pedir a entrada.`
-Ao ler um modelo de saída citado pelo nome, abra o arquivo com esse nome e a extensão `.md` na pasta de modelos do projeto ou do core. No Notion, o modelo de saída é a página com o mesmo nome no `Banco de modelos no Notion`, ou, sem esse parâmetro, a página com esse título exato no espaço de trabalho, e a frase da skill fica igual. Se não achar o modelo, diga que ele falta e não invente o formato. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
+Ao ler um modelo de saída citado pelo nome, abra o arquivo com esse nome e a extensão `.md` na pasta de modelos de um plugin, no projeto ou no core, ou em `.agents/assets/templates/` do projeto que ainda a usa.
+No Notion, o modelo de saída é a página com o mesmo nome no `Banco de modelos no Notion`, ou, sem esse parâmetro, a página com esse título exato no espaço de trabalho, e a frase da skill fica igual. Se não achar o modelo, diga que ele falta e não invente o formato. O modelo de entrada da skill, anexe à página. `assets/<modelo>` viaja com a skill. Nos dois casos, o arquivo entra só quando a frase manda ler.
 
 ### Passo 3
 
@@ -81,7 +83,7 @@ Se você propuser um script para cada comando da tarefa, a skill ganha arquivos 
 
 Se você descrever o formato em texto corrido ou colar o modelo na skill, o agente deixa de casar a estrutura e o modelo entra em toda execução.
 
-1. Mova o modelo de saída para `.agents/assets/templates/`. O de entrada, para `assets/` da skill ou, se várias usam, para `.agents/assets/`.
+1. Mova o modelo de saída para a pasta de modelos do plugin que o usa ou, se o core ou vários plugins usam, para `plugins/core/assets/templates/`. O de entrada, para `assets/` da skill ou, se várias usam, para `.agents/assets/`.
 2. Deixe no corpo só a frase que manda ler o modelo: o de saída pelo nome, o de entrada pelo caminho.
 3. Não leia o modelo em nenhum outro passo.
 
@@ -122,7 +124,7 @@ O script sai de `scripts/` da primeira skill e vai para `.agents/scripts/check-s
 
 - Juntar comandos curtos num script só parece mais organizado. Ele esconde o que cada comando faz e pode faltar na página do Notion; listados, os comandos valem nos dois lugares.
 - O nome de um script proposto só parece seguir o idioma da skill. Ele segue `Idioma do nome dos scripts`, que tem inglês como padrão, mesmo numa skill em português.
-- Modelo de saída não entra no corpo. Fica em `.agents/assets/templates/`, e a frase cita o nome, não o caminho.
+- Modelo de saída não entra no corpo. Fica na pasta de modelos do plugin, e a frase cita o nome, não o caminho.
 - Uma página que se atualiza sozinha parece a forma mais simples de acompanhar um trabalho. Ela vira código de interface dentro do script. O script devolve o estado e o agente o exibe.
 - No Notion, o script pode faltar na página. A execução precisa de um caminho sem ele.
 - O detalhe de um modo de armazenamento parece material de `references/`. A skill é agnóstica ao armazenamento: ele fica no texto dela.

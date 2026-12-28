@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run the skill checker for the project in HARNESS_ROOT, or in the working directory,
 # then check that .agents/skills/README.md and each plugins/<plugin>/README.md match the skill graph, that the plugin manifests agree,
-# that every pin of the core names the same tag, that every model in .agents/assets/templates is valid,
+# that every pin of the core names the same tag, that every model in .agents/assets/templates and in each plugin is valid,
 # and that no versioned Markdown document keeps a file tree.
 # The virtual environment lives in this harness, so a project does not need its own.
 set -eu
@@ -32,7 +32,7 @@ count=$#
 for arg in "$@"; do
   case "$arg" in
     # The model check below reads every model, so a model is not passed to the skill checker.
-    .agents/assets/templates/*.md) ;;
+    .agents/assets/templates/*.md|plugins/*/assets/templates/*.md) ;;
     */SKILL.md|"$INSTRUCTIONS"|*/"$INSTRUCTIONS") set -- "$@" "$arg" ;;
     *) only_skills=0 ;;
   esac

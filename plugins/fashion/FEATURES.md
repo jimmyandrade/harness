@@ -4,7 +4,7 @@ locale: en
 
 # fashion
 
-Skills of the `fashion` plugin, for the fashion area, such as trims, care labels, and the photos of the clothes. How they relate is in `README.md`, in this folder.
+Skills of the `fashion` plugin, for the fashion area, such as trims, care labels, and the photos of the clothes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
