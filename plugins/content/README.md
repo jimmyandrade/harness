@@ -28,12 +28,14 @@ flowchart LR
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
   end
   subgraph core["Core"]
+    comparar_mensagem_enviada["comparar-mensagem-enviada"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_data_significativa["definir-data-significativa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
+    definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
@@ -93,8 +95,10 @@ flowchart LR
   escrever_copywriting --> escrever_legenda_do_post
   escrever_copywriting --> extrair_historia
   escrever_copywriting --> redigir_com_tom_de_voz
+  escrever_legenda_do_post --> comparar_mensagem_enviada
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
+  escrever_legenda_do_post --> definir_vocabulario
   escrever_legenda_do_post --> editar_video_curto
   escrever_legenda_do_post --> extrair_historia
   escrever_legenda_do_post --> procurar_antes_de_perguntar

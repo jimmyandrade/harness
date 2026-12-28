@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -12,6 +12,8 @@ metadata:
     - criar-carrossel-do-instagram
     - editar-video-curto
     - redigir-com-tom-de-voz
+    - comparar-mensagem-enviada
+    - definir-vocabulario
     - extrair-historia
     - evoluir-habilidade
   models:
@@ -42,6 +44,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Tenha a rede, o formato, o perfil autor, o objetivo do post e o material que a legenda acompanha: o roteiro, os slides, a foto ou o texto. O que não der para inferir com segurança, pergunte uma vez. Não invente perfil, data, horário, local, objetivo nem limite.
+
+Antes de escrever, confira se o post já saiu: procure o material na lista de posts do projeto, pelo tema, pela collab e pela data do arquivo, e abra o post na rede. Um pedido de legenda pode ser respondido dias depois. Se já saiu, não escreva outra legenda: mostre a publicada, com o link e a data, e siga o Passo 11.
+
+Leia também as legendas publicadas que a pessoa escreveu para o mesmo perfil. Elas mostram o jeito dela de abrir, brincar e fechar.
 
 O máximo de caracteres, a quantidade ideal e o máximo de hashtags saem do registro do formato na lista de formatos do projeto, pelo mapeamento de dados. Sem o registro ou sem o valor, pergunte e pare, salvo o que o Passo 7 diz do Instagram. Outra rede não herda número do Instagram.
 
@@ -127,6 +133,7 @@ Ao revisar, leia a legenda e o que a pessoa escreveu antes de mudar. Para cada t
 
 Valide antes de mostrar. Corrija e repita até passar.
 
+- [ ] O post ainda não saiu, conferido na lista de posts e na rede.
 - [ ] A legenda cabe no máximo de caracteres, e a contagem foi dita.
 - [ ] As fontes do projeto sobre a rede foram lidas na íntegra, a legenda segue o que elas dizem, e a resposta traz o link de cada uma.
 - [ ] O trecho antes do "mais" foi mostrado e faz sentido sozinho.
@@ -145,9 +152,22 @@ Leia o modelo de saída `legenda-do-post` quando for gerar a saída.
 
 ### Passo 11
 
+Quando a pessoa publicar outra legenda no lugar da sugerida, ou o post já tiver saído, compare as duas trecho por trecho, como `comparar-mensagem-enviada` faz, e passe a `definir-vocabulario` as palavras e o jeito que são dela. Sem sugestão anterior, use só a publicada. Erro de digitação não vira termo: aponte-o para a pessoa corrigir no post.
+
+Veja também os comentários do post e liste os que ficaram sem resposta, com uma resposta sugerida para cada um. Responder só com o sim da pessoa.
+
+### Passo 12
+
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Legenda nova para um post que já saiu
+
+Se você escrever a legenda sem conferir se o post já saiu, a pessoa recebe um texto que não vai usar, e o que ela publicou não ensina nada.
+
+1. Procure o post na lista de posts e na rede antes de escrever.
+2. Achou: mostre a legenda publicada e compare, como o Passo 11 manda.
 
 ### Legenda que repete a fala
 
