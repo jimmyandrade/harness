@@ -55,7 +55,6 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
-    registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     rotular_item["rotular-item"]
@@ -84,6 +83,9 @@ flowchart LR
   end
   subgraph photos["photos"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
+  end
+  subgraph relationship["relationship"]
+    registrar_atendimento["registrar-atendimento"]
   end
   analisar_expografia --> definir_expografia
   analisar_expografia --> registrar_funil_da_expografia

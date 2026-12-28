@@ -1,0 +1,107 @@
+---
+name: atender-cliente
+description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - definir-negociacao
+    - definir-pessoa
+    - mencionar-pessoa
+    - redigir-mensagem-para-uma-pessoa
+    - evoluir-habilidade
+  models:
+    - bilhete-de-compra
+---
+
+# Atender cliente
+
+## Parâmetros de configuração
+
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
+```yaml
+# `Horas até a conversa parada` conta a partir da última mensagem nossa sem resposta.
+"Horas até a conversa parada": 24
+# `Formas de prova e fechamento` são os caminhos que o negócio oferece, como visita ao espaço dele ou atendimento na casa da pessoa. Vazio: pergunte.
+"Formas de prova e fechamento": []
+# `Fontes de venda` são os materiais do negócio que justificam a abordagem. Vazio: siga só estas regras.
+"Fontes de venda": []
+"Modo de aprendizado": "perguntar"
+```
+
+## Instruções
+
+### Passo 1
+
+Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato, e leia as `Fontes de venda`. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
+
+### Passo 2
+
+Diga em que etapa a pessoa está: descoberta, interesse, comparação, prova, negociação, decisão, pagamento, entrega, pós-venda ou encerrada. Considere o que o cadastro diz do potencial dela: compras anteriores, urgência, data marcada e engajamento. Sem dado para dizer a etapa, pergunte o que falta antes de uma mensagem de fechamento.
+
+A conversa sem resposta há mais de `Horas até a conversa parada` está parada. Reconheça a pausa e retome conforme a etapa antes de dar a pessoa por perdida. Sem a data e a hora da nossa última mensagem, peça-as ou diga a incerteza.
+
+### Passo 3
+
+Escolha um próximo passo: pergunta, retomada, prova, reserva, pagamento, entrega, pós-venda ou encerramento cuidadoso.
+
+Vá para o fechamento quando a pessoa já sabe o que precisa para decidir, como preço, disponibilidade, fotos e prazo. Com uma lacuna, pergunte só o que falta. Não pressione quem ainda pesquisa, está em dúvida sobre o produto ou mostra pouca intenção.
+
+No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamento`, pela etapa, urgência, valor, logística e agenda da equipe. Ir até a pessoa é uma conveniência oferecida, sem insistência. Ajude a responder onde, quando e como pagar, com pergunta fechada ou semiaberta.
+
+### Passo 4
+
+Ao falar de preço, não cite ferramenta de precificação, remarcação nem o motivo interno da mudança: diga o benefício para a pessoa. A palavra para a condição vem do vocabulário.
+
+Quando a meta é reativar o interesse ou gerar o clique, não escreva o preço novo: diga que há uma condição e mande o link. Quando a meta é fechar na conversa, diga preço, disponibilidade, formas de pagamento e próximo passo. A retomada fala do interesse daquela pessoa, e não é anúncio.
+
+### Passo 5
+
+Antes de pedir um dado, como endereço, nome completo ou documento, abra com calor e diga para que ele serve. Num dado sensível ou inesperado, diga também o limite do uso, para o pedido não parecer golpe.
+
+No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem inventar intimidade, e leia os pronomes como `mencionar-pessoa` manda. Para o bilhete que acompanha o produto, leia o modelo de saída `bilhete-de-compra` quando for gerar a saída.
+
+### Passo 6
+
+Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Registre a troca por `definir-negociacao`. A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
+Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+
+## Problemas comuns
+
+### Retomada genérica para quem já pode decidir
+
+Se você mandar outra explicação a quem já sabe preço, prazo e disponibilidade, a conversa esfria sem pedir a decisão.
+
+1. Confira o que a pessoa já sabe no histórico.
+2. Proponha a ação de fechamento.
+
+### Bastidor no texto
+
+Se você contar que o preço foi remarcado por uma ferramenta, a pessoa lê liquidação e regra interna.
+
+1. Tire a ferramenta e o motivo.
+2. Diga só o que ela ganha.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### a cliente pediu o preço do casaco há dois dias e sumiu, retoma com ela
+
+Li o cadastro e o histórico: a etapa era comparação e a conversa estava parada. A retomada falou do casaco que ela olhou, fez uma pergunta sobre o uso e não repetiu o preço.
+
+## Casos-limite
+
+- A venda é para uma empresa: não rode. Siga `definir-negociacao`.
+- A pessoa recusou: encerre com cuidado e registre, sem novo convite.
+
+## Pegadinhas
+
+- O tempo sem resposta parece contar da mensagem da pessoa. Ele conta da nossa última mensagem.
+- Um preço menor parece a melhor notícia para pôr no texto. Quando a meta é o clique, ele fica no link.
+
+## Scripts disponíveis
+
+- Nenhum.
+
+1. Não há script para executar.

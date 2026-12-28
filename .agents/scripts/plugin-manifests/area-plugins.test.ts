@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const AREAS = ["finance", "retail", "travel", "content", "opportunities", "photos"]
+const AREAS = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship"]
 
 /** The fashion skills that used to live in the core. It loads only these until 2.0, by their own folder, and no other skill of fashion. */
 const FROM_FASHION = ["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"]
@@ -109,4 +109,9 @@ test("the retail plugin has the visual-merchandising agent, with the display ski
     ["definir-expografia", "registrar-funil-da-expografia", "analisar-expografia"].filter((name) => !skills.includes(name)),
     [],
   )
+})
+
+test("the relationship plugin has the community and customer experience agents", () => {
+  assert.ok(existsSync(join(ROOT, "plugins/relationship/agents/gestao-de-comunidade.md")))
+  assert.ok(agentSkills("plugins/relationship/agents/analista-de-experiencia-do-cliente.md").includes("definir-feedback-de-cliente"))
 })
