@@ -1024,6 +1024,8 @@ How these skills relate is in `README.md`, in this folder.
   - Keeps each profile on its own canonical record
   - Does not only check existence, merge a record from another list, lock a person's or company's spelling, or delete without an order
   - When a spelling screenshot shows a missing profile, creates that profile, writes the fields the screenshot shows, stores the screenshot in the screenshots property, and relates the person
+  - Records on the profile when the person stopped following it and why, in the person's words, asks for a missing reason instead of guessing it, proposes the reason property when it is missing, and keeps the old reason when the person follows the profile again
+  - Never follows or unfollows anyone on the network
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses an existence-only check, merging a record from another list, locking a person's or company's spelling, and deleting without an order
