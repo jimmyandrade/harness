@@ -23,6 +23,7 @@ flowchart LR
     editar_video_curto["editar-video-curto"]
     escrever_copywriting["escrever-copywriting"]
     escrever_legenda_do_post["escrever-legenda-do-post"]
+    escrever_press_release["escrever-press-release"]
     extrair_historia["extrair-historia"]
     medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
@@ -109,6 +110,9 @@ flowchart LR
   escrever_legenda_do_post --> procurar_antes_de_perguntar
   escrever_legenda_do_post --> redigir_com_tom_de_voz
   escrever_legenda_do_post --> responder_comentario
+  escrever_press_release --> escrever_copywriting
+  escrever_press_release --> extrair_historia
+  escrever_press_release --> redigir_com_tom_de_voz
   extrair_historia --> criar_carrossel_do_instagram
   extrair_historia --> definir_reel_do_instagram
   extrair_historia --> definir_roteiro_de_video
