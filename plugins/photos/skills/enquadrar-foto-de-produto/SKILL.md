@@ -4,7 +4,7 @@ description: Põe a foto aprovada de um produto no formato de cada canal de vend
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - publicar-produto-fisico
     - tratar-foto-de-moda
@@ -40,6 +40,10 @@ Reenquadre pelo script, com o `Formato da foto no canal` e a `Margem da foto no 
 Com `method` em `whole`, a foto tem cena atrás e vira um retângulo na miniatura: tire o fundo por `recortar-fundo-de-imagem`, enquadre o recorte e mostre o resultado antes de usar.
 
 ### Passo 2
+
+O formato da foto serve a mais de um quadro. Antes de trocar, meça a proporção do card que lista o produto na loja e veja se ele preenche o espaço cortando a foto. Se cortar, diga quais produtos perdem parte da peça e proponha o card na proporção da foto. Mudar o tema pede o sim da pessoa.
+
+O quadro cheio pela maior medida não guarda o tamanho real: um short curto fica da altura de uma bermuda. Diga isso ao mostrar peças de tamanhos diferentes lado a lado.
 
 Mostre o antes e o depois numa imagem só, com o nome de cada produto. O antes é o corte que o canal faz, e não o arquivo inteiro.
 
@@ -85,6 +89,13 @@ Se você conferir só a miniatura, a foto quadrada ainda perde o alto e o pé no
 1. Leia o tamanho da imagem que a página oferece na prévia.
 2. Aplique o Passo 4.
 
+### Card da loja cortando a foto nova
+
+Se você conferir o arquivo e não a página que lista os produtos, o card mais estreito que a foto corta as laterais das peças largas.
+
+1. Compare a largura da peça no quadro com a parte que o card mostra.
+2. Aplique o Passo 2 antes de trocar a foto.
+
 ### Link nunca compartilhado
 
 Se você ler só a primeira tela do depurador, ela diz que o endereço nunca foi compartilhado e não mostra prévia.
@@ -108,6 +119,7 @@ Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guar
 
 ## Pegadinhas
 
+- A foto inteira no arquivo parece inteira na loja. O card pode ter outra proporção e cortar as laterais.
 - A foto em retrato parece boa na página do produto. A miniatura quadrada do canal corta a gola e a barra.
 - A foto quadrada parece resolver o link. A prévia é um quadro largo e corta quase metade dela.
 - O aplicativo cortando a foto parece dizer que a troca não chegou ao canal. O painel de vendedor pode já ter a foto nova.
