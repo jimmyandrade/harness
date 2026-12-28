@@ -45,6 +45,7 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
   end
   subgraph photos["photos"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
@@ -105,6 +106,7 @@ flowchart LR
   gerar_foto_de_moda --> tratar_foto_de_moda
   tratar_foto_de_moda --> cadastrar_foto_de_moda
   tratar_foto_de_moda --> cadastrar_midia_bruta
+  tratar_foto_de_moda --> enquadrar_foto_de_produto
   tratar_foto_de_moda --> escrever_link
   tratar_foto_de_moda --> gerar_foto_de_moda
   tratar_foto_de_moda --> gerar_imagem_com_ia

@@ -5,8 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
+    - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
     - definir-grafia
     - gerar-tabela-de-medidas
@@ -36,8 +37,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fonte da verdade das fotos": ""
 # `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio: não cobre modelo 3D de canal nenhum.
 "Fonte da verdade dos modelos 3D": ""
-# `Formato da foto no canal` é a proporção, largura:altura, em que a foto de produto mostra a peça inteira nas miniaturas.
-"Formato da foto no canal": "1:1"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -64,7 +63,7 @@ Em cada canal com meio, confira se o produto existe, se está ativo e visível, 
 Confira também as fotos em todo canal com meio de leitura, sem exceção: conte as fotos do produto em cada canal e compare com o limite de fotos do canal, lido na `Propriedade do limite de fotos do canal` da página do canal em `Banco dos canais de venda`. Mais fotos que o limite é divergência: diga a contagem e o limite. Canal sem limite registrado: não presuma, diga que o limite falta e recomende o campo.
 Abra o detalhe de cada variante: a miniatura vazia, um ícone de câmera ou as iniciais do nome no lugar da imagem contam como zero fotos. A variante sem foto que tem foto aprovada na fonte é divergência: diga qual foto aprovada falta no canal.
 Cada foto do canal precisa de um par em `Fonte da verdade das fotos`, ligado ao produto, porque é lá que ela é aprovada ou reprovada. A foto do canal sem par é divergência, mesmo dentro do limite: diga o arquivo e a posição dela no canal. A foto com par reprovado ou ainda em revisão também entra na linha, com o status.
-Olhe a miniatura de cada canal e a prévia do link da loja: peça cortada, ou foto fora do `Formato da foto no canal`, é divergência. Diga o produto, o canal e o que ficou de fora, e proponha reenquadrar a foto aprovada com `.agents/scripts/frame-product-photo/frame_product_photo.py`, sem gerar outra.
+Olhe a miniatura de cada canal e a prévia do link da loja: peça cortada, ou foto fora do `Formato da foto no canal` de `enquadrar-foto-de-produto`, é divergência. Diga o produto, o canal e o que ficou de fora, e proponha o reenquadramento por `enquadrar-foto-de-produto`, sem gerar outra foto.
 
 No canal que pede tabela de medidas, confira se o produto tem tabela, se ela é a imagem do projeto ou a que o canal monta a partir de campos, e se traz os tamanhos à venda com as medidas do registro. Produto sem tabela, tabela montada pelo canal sem a pessoa ter pedido, ou tamanho à venda fora dela é divergência.
 Compare cada medida depois de aplicar o `Arredondamento da tabela de medidas` de `gerar-tabela-de-medidas`: o 82 da tabela e o 82,5 do registro batem numa regra que leva até 0,5 para baixo. Tabela que mostra o valor sem arredondar, ou sem o `Aviso da tabela de medidas` quando o projeto tem um, também é divergência.
