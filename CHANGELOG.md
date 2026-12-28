@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.195.0](https://github.com/jimmyandrade/harness/compare/v1.194.0...v1.195.0) (2026-12-28)
+
+
+### Features
+
+* check the location, the cover and the safe zones before a video post goes out ([#2293](https://github.com/jimmyandrade/harness/issues/2293)) ([bef2043](https://github.com/jimmyandrade/harness/commit/bef2043a65dcad38c2447423e97c1feab10ed0cb))
+* consult the paid traffic subagent on every paid media subject ([#2304](https://github.com/jimmyandrade/harness/issues/2304)) ([b8e4fde](https://github.com/jimmyandrade/harness/commit/b8e4fdebd650eca59a09b7d8196a97d92a2f9589))
+* **enquadrar-foto-de-produto:** put approved product photos on each channel format ([#2302](https://github.com/jimmyandrade/harness/issues/2302)) ([5044f27](https://github.com/jimmyandrade/harness/commit/5044f27e3fad558c4c0a3cb8c7161265b651b0b4))
+* **escolher-canal-de-resposta:** pick the reply channel and how to send a product ([#2299](https://github.com/jimmyandrade/harness/issues/2299)) ([9b8854b](https://github.com/jimmyandrade/harness/commit/9b8854b04a120c65efab61295ed038db2f2aff3b))
+* **escrever-codigo:** name every number that carries a meaning ([#2298](https://github.com/jimmyandrade/harness/issues/2298)) ([a44ace2](https://github.com/jimmyandrade/harness/commit/a44ace2d78353e6f14dca4ee927aacf1b99994ed))
+* **escrever-copywriting:** sell the scene the reader wants to live, not the spec sheet ([#2307](https://github.com/jimmyandrade/harness/issues/2307)) ([a23844a](https://github.com/jimmyandrade/harness/commit/a23844aaf9d96d446eff22d3183b27818d110c0b))
+* **recortar-fundo-de-imagem:** cut the subject out on the computer before using an image tool ([#2303](https://github.com/jimmyandrade/harness/issues/2303)) ([114ee26](https://github.com/jimmyandrade/harness/commit/114ee26d6f121948dceac4c18d1e41fc0ff44668))
+* reframe approved product photos by script and audit cropped thumbnails ([#2301](https://github.com/jimmyandrade/harness/issues/2301)) ([3f54df5](https://github.com/jimmyandrade/harness/commit/3f54df573a1dc016af177812c7b557ec3182df23))
+* **relationship:** move the customer and community relationship into its own plugin ([#2300](https://github.com/jimmyandrade/harness/issues/2300)) ([f994107](https://github.com/jimmyandrade/harness/commit/f994107f27ade6b39f1b3c70e7b1f1ed9d600d20))
+* **responder-a-pessoa:** spell out every name the assistant creates or proposes ([#2305](https://github.com/jimmyandrade/harness/issues/2305)) ([b4e88e8](https://github.com/jimmyandrade/harness/commit/b4e88e82cc6dc52c00d36db85affb57c36b2f8f9))
+
+
+### Bug Fixes
+
+* **definir-ativo-imobilizado:** ask which side a size measures instead of assuming the width ([#2296](https://github.com/jimmyandrade/harness/issues/2296)) ([f69403a](https://github.com/jimmyandrade/harness/commit/f69403aae1c481495d575662f5bbef2d0d9698fd))
+* **enquadrar-foto-de-produto:** check the listing card ratio before swapping a photo ([#2306](https://github.com/jimmyandrade/harness/issues/2306)) ([5b52244](https://github.com/jimmyandrade/harness/commit/5b5224412a765ed0f59befd61326fa94b450567a))
+* **gerar-tabela-de-medidas:** accept the measurements the pattern maker set ([#2295](https://github.com/jimmyandrade/harness/issues/2295)) ([963fed3](https://github.com/jimmyandrade/harness/commit/963fed3895d7d1e7f549d54eaf4a19a457223895))
+* **usar-gerenciador-de-senhas:** try the password manager when a session expires mid-task ([#2291](https://github.com/jimmyandrade/harness/issues/2291)) ([d760918](https://github.com/jimmyandrade/harness/commit/d760918da475f8a363db25e94fbc8c549d85bd8d))
+* **vocabulary:** let only one launcher take the install lock on Ubuntu 26.04 ([#2292](https://github.com/jimmyandrade/harness/issues/2292)) ([b90956c](https://github.com/jimmyandrade/harness/commit/b90956c025246ca5d3cde8c671b568d891a3c11c))
+
 ## [1.194.0](https://github.com/jimmyandrade/harness/compare/v1.193.1...v1.194.0) (2026-12-27)
 
 
