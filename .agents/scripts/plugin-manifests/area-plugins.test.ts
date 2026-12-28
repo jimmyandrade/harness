@@ -12,8 +12,12 @@ const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities
 /** Every area plugin. Each one holds skills, agents, or both. The core does not load music and production, so a project that does not enable them does not carry their catalog (#2317). */
 const AREAS = [...LOADED_BY_CORE, "music", "production"]
 
-/** The fashion skills that used to live in the core. It loads only these until 2.0, by their own folder, and no other skill of fashion. */
-const FROM_FASHION = ["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"]
+/** The skills that used to live in the core and moved to a plugin it does not load. It loads only these until 2.0, by their own folder, and no other skill of the plugin (#2323). */
+const MOVED_FROM_CORE = [
+  ...["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"].map((name) => `plugins/fashion/skills/${name}`),
+  ...["definir-fonograma", "definir-obra-musical"].map((name) => `plugins/music/skills/${name}`),
+  ...["abrir-vendas-na-tiqueteira", "definir-lote-de-ingresso"].map((name) => `plugins/production/skills/${name}`),
+]
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
 type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }
@@ -60,7 +64,7 @@ test("each agent has a name and a description, which the main agent reads to cho
 test("the core loads the skills and agents of the plugins in LOADED_BY_CORE, and of no other area plugin, so no core name breaks", () => {
   for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
     const core = json<Manifest>(manifest)
-    assert.deepEqual(list(core.skills), ["./.agents/skills/", ...LOADED_BY_CORE.map((area) => `./plugins/${area}/skills/`), ...FROM_FASHION.map((name) => `./plugins/fashion/skills/${name}/`)], manifest)
+    assert.deepEqual(list(core.skills), ["./.agents/skills/", ...LOADED_BY_CORE.map((area) => `./plugins/${area}/skills/`), ...MOVED_FROM_CORE.map((path) => `./${path}/`)], manifest)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
   const agents = ["core", ...LOADED_BY_CORE].flatMap((plugin) => agentFiles(`plugins/${plugin}/agents`).map((name) => `./plugins/${plugin}/agents/${name}`))
@@ -73,9 +77,8 @@ test("a skill name lives in one folder only", () => {
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
 })
 
-test("the fashion skills that the core still loads live in the fashion plugin", () => {
-  const skills = folders("plugins/fashion/skills")
-  assert.deepEqual(FROM_FASHION.filter((name) => !skills.includes(name)), [])
+test("the skills that moved from the core live in their plugin", () => {
+  assert.deepEqual(MOVED_FROM_CORE.filter((path) => !existsSync(join(ROOT, path, "SKILL.md"))), [])
 })
 
 test("an agent file lives in one folder only", () => {
