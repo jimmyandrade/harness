@@ -3,7 +3,7 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - comparar-interface-com-o-design
     - criar-commit
@@ -77,6 +77,13 @@ Numa mudança de tela, componente ou estilo, siga `comparar-interface-com-o-desi
 
 Organize o código para que cada mudança futura aconteça num lugar só.
 Um valor usado em mais de um arquivo, como um endereço ou um limite, vira uma constante exportada de um módulo só.
+
+Não deixe número mágico, nem num script e nem quando ele aparece uma vez só.
+Todo índice, limite, proporção, contagem ou passo com significado ganha um nome que diz o que ele é, inclusive o `0` que quer dizer "sem espaço".
+A posição de um argumento da linha de comando vem de um enum ou de um leitor de argumentos, e a contagem sai dele.
+Fica sem nome só a conta que se explica sozinha, como dividir por 2 para achar o meio.
+Uma conta dentro de uma condição ou de uma coordenada vira uma função com o nome do que ela calcula.
+
 Uma responsabilidade nova, como uma checagem que não é do módulo onde ela seria chamada, vai para um módulo próprio, que o outro importa.
 Checagens que se acumulam, como recusas de uma validação, viram uma lista de funções aplicadas por uma composição, em vez de chamadas encadeadas uma a uma.
 
@@ -118,6 +125,14 @@ Se você nomear uma constante ou um arquivo pelo que costuma usar, sem conferir 
 1. Procure a regra nas instruções do projeto, nas habilidades e nos guias do repositório antes de escolher.
 2. Sem regra escrita, copie um vizinho do mesmo tipo.
 3. Diga na resposta de onde veio a escolha.
+
+### Número mágico
+
+Se você escrever `args.count == 14` ou `size * 0.35`, quem lê não sabe o que o número quer dizer nem o que mais muda junto com ele.
+
+1. Dê nome ao valor, ou derive-o de um enum.
+2. Extraia a conta para uma função.
+3. Confira que a saída é a mesma antes e depois.
 
 ### Autoria pelo log do arquivo
 
