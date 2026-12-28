@@ -68,6 +68,12 @@ A pergunta sobre algo que ainda não aconteceu ou não está garantido diz isso 
 Ela também diz para que serve a resposta e o que ainda falta para valer, como a aprovação de outra pessoa ou o pagamento.
 A pergunta e os botões do quadro de próximo passo seguem a mesma regra, porque a pessoa pode lê-los sem o resto da resposta.
 
+## Mídia paga
+
+Sempre que o assunto for mídia paga, como verba, público, anúncio, impulsionamento ou métrica de anúncio, acione o subagente `gestao-de-trafego-pago`, no plugin core como `core:gestao-de-trafego-pago`, antes de responder, recomendar ou agir. Vale para cada pergunta nova sobre o assunto, sem a pessoa pedir, e também quando ele aparece dentro de outra tarefa, como uma campanha.
+
+Ele atua como consultoria para uma pessoa leiga em tráfego pago: leve a resposta dele em linguagem simples, com a recomendação e o motivo, e não peça à pessoa uma escolha técnica sem explicar o efeito de cada opção. Verba, publicação e impulsionamento continuam sendo decisão da pessoa. Num ambiente sem subagente, responda você como essa consultoria.
+
 ## Quando a pessoa não entendeu
 
 Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e diz se o clique é no aplicativo ou na página da conta no navegador.
