@@ -1,11 +1,11 @@
 ---
 name: definir-perfil-social
-description: Use essa habilidade sempre que for cadastrar ou consolidar um perfil social, mesmo sem dizer perfil ou handle. NÃO use para só checar se já existe, mesclar um registro de outra lista, cravar a grafia de pessoa ou empresa, nem apagar sem ordem.
+description: Use essa habilidade sempre que for cadastrar ou consolidar um perfil social, ou registrar que deixou de seguir ou voltou a seguir alguém, mesmo sem dizer perfil ou handle. NÃO use para só checar se já existe, mesclar um registro de outra lista, cravar a grafia de pessoa ou empresa, nem apagar sem ordem.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-create-comment notion:notion-create-file-upload
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - analisar-perfil-social
     - definir-empresa
@@ -29,7 +29,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Cadastrar ou consolidar um perfil na lista de perfis sociais é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de perfis sociais do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Este texto usa os conceitos: o título, que é o identificador canônico, o canal, a URL do perfil, o nome exibido, a bio, o link da bio, os seguidores, os seguindo, os posts, as capturas de tela, a pessoa, as Variações de nome, Não confundir com e o contexto da desambiguação. Se a lista não estiver no workspace conectado, pare. Saber se já existe fica com `identificar-duplicata`. Um perfil só não encerra essa checagem: a pessoa relacionada pode estar duplicada na lista de pessoas. Dois registros da mesma pessoa seguem para `mesclar-registro`. Não confundir com não separa essa duplicata. Juntar as páginas do mesmo item fica com `mesclar-registro`. Cravar a grafia de pessoa ou de empresa fica com `definir-grafia`. Esta habilidade normaliza o registro canônico.
+Cadastrar ou consolidar um perfil na lista de perfis sociais é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de perfis sociais do mapeamento de dados do projeto.
+
+O nome de cada propriedade vem desse mapeamento. Este texto usa os conceitos: o título, que é o identificador canônico, o canal, a URL do perfil, o nome exibido, a bio, o link da bio, os seguidores, os seguindo, os posts, as capturas de tela, a pessoa, a data em que passou a seguir, a data em que parou de seguir, o motivo de ter parado de seguir, as Variações de nome, Não confundir com e o contexto da desambiguação.
+
+Se a lista não estiver no workspace conectado, pare. Saber se já existe fica com `identificar-duplicata`.
+
+Um perfil só não encerra essa checagem: a pessoa relacionada pode estar duplicada na lista de pessoas. Dois registros da mesma pessoa seguem para `mesclar-registro`. Não confundir com não separa essa duplicata. Juntar as páginas do mesmo item fica com `mesclar-registro`. Cravar a grafia de pessoa ou de empresa fica com `definir-grafia`. Esta habilidade normaliza o registro canônico.
 
 ### Passo 2
 
@@ -71,6 +77,18 @@ Quem organiza a feira ou o evento também é cadastrado, sem perguntar. Procure 
 A empresa de quem organiza segue `definir-empresa`, que procura o CNPJ com `procurar-cnpj` antes de pedi-lo à pessoa.
 
 Perfil ligado a uma oportunidade, a um grupo de oportunidades, a quem organiza uma delas ou à empresa do local segue `analisar-perfil-social` na mesma resposta, sem perguntar. A análise decide se a oportunidade combina com a marca, e quem cadastra o perfil de uma feira quer essa resposta.
+
+### Passo 6
+
+Deixar de seguir é decisão da pessoa, feita por ela na rede. Esta habilidade só registra. Não deixe de seguir ninguém, não volte a seguir e não sugira uma meta de quantos perfis tirar.
+
+Quando a pessoa disser que deixou de seguir alguém, grave no perfil a data em que parou e o motivo. O motivo leva a data, a conta da qual ela parou de seguir, quando ela tem mais de uma, e o porquê nas palavras dela. Perfil ausente é cadastrado antes, como o Passo 5 manda. Se ela não disser o porquê, grave a data e pergunte o motivo numa linha. Não deduza o motivo.
+
+O motivo fica na propriedade dele, e não só num comentário nem no corpo, para a lista de quem ela deixou de seguir mostrá-lo sem abrir cada perfil. Sem a propriedade, avise e proponha a criação. Não a crie antes do sim. Enquanto ela não existe, grave o motivo num comentário datado.
+
+O motivo serve para a pessoa avaliar se segue de novo. Quando ela pedir essa avaliação, liste os perfis que têm a data em que parou, com o motivo ao lado, e diga quais estão sem motivo. Perfil marcado para não contatar não entra como candidato.
+
+Quando ela voltar a seguir, preencha a data em que passou a seguir e limpe a data em que parou. O motivo antigo continua na propriedade, e a volta entra abaixo dele, com a data e o porquê.
 
 ## Problemas comuns
 
@@ -130,6 +148,14 @@ Se você tratar o perfil parecido como o mesmo cadastro, dois perfis viram um.
 2. Grave em Variações de nome a forma que separa a busca.
 3. Cada perfil permanece o seu registro canônico. Sem a propriedade, avise e proponha a criação. Não dê por concluído.
 
+### Motivo que faltou
+
+Se você gravar só a data em que a pessoa parou de seguir, ela não tem como avaliar depois se segue de novo.
+
+1. Grave a data e pergunte o motivo numa linha.
+2. Grave o motivo nas palavras dela, com a data e a conta.
+3. Sem resposta, a propriedade fica vazia e a resposta diz que falta o motivo. Não deduza.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -146,6 +172,10 @@ A URL completa ficou na URL do perfil. O título não recebeu essa URL.
 
 Liguei os dois em Não confundir com na hora. A variação de nome recebeu a forma que separa a busca. Não juntei os registros. Cada perfil permaneceu o seu registro canônico.
 
+### Deixei de seguir @perfilexemplo, só posta sorteio.
+
+Gravei em perfilexemplo a data de hoje como a data em que você parou de seguir e, no motivo, a data, a conta e "só posta sorteio". Não mexi na rede.
+
 ## Casos-limite
 
 - A lista de perfis sociais não está no workspace conectado: pare.
@@ -159,6 +189,9 @@ Liguei os dois em Não confundir com na hora. A variação de nome recebeu a for
 - A pessoa pergunta se o perfil já está registrado e ele não tem página: cadastre sem perguntar e ligue ao que ele representa.
 - O perfil de feira cita quem organiza e a lista não tem a organizadora: cadastre a pessoa e o perfil dela na mesma resposta, sem perguntar.
 - O perfil só aparece como link no texto de uma oportunidade: está ausente. Cadastre, ligue à oportunidade e siga `analisar-perfil-social`.
+- A pessoa parou de seguir e não disse o porquê: grave a data, pergunte o motivo e não o deduza.
+- A pessoa voltou a seguir: limpe a data em que parou, mantenha o motivo antigo e acrescente a volta, com a data.
+- A pessoa pede para deixar de seguir alguém por ela: não faça na rede. Diga que a decisão e o gesto são dela e registre depois.
 
 ## Pegadinhas
 
@@ -168,6 +201,7 @@ Liguei os dois em Não confundir com na hora. A variação de nome recebeu a for
 - O print parece existir só na conversa. É um arquivo no computador, e a skill o sobe para as capturas de tela.
 - A organizadora parece assunto para perguntar depois. Quem cadastra o perfil da feira cadastra também quem organiza, e o que faltar de dado vira aviso na resposta.
 - Um perfil só parece pessoa única. A pessoa relacionada pode estar duplicada na lista de pessoas. Essa checagem fica com `identificar-duplicata`.
+- Quem parou de seguir quem parece a mesma coisa. A data em que a pessoa parou de seguir o perfil não é a data em que o perfil parou de segui-la, e o motivo é só da primeira.
 
 ## Scripts disponíveis
 
