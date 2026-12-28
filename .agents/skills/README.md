@@ -17,7 +17,6 @@ flowchart LR
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
-    analisar_atendimento["analisar-atendimento"]
     analisar_perfil_social["analisar-perfil-social"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
@@ -38,7 +37,6 @@ flowchart LR
     concluir_tarefa["concluir-tarefa"]
     conferir_mensagem_contra_a_conversa["conferir-mensagem-contra-a-conversa"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
-    configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
@@ -65,7 +63,6 @@ flowchart LR
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
     definir_estampa["definir-estampa"]
-    definir_feedback_de_cliente["definir-feedback-de-cliente"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonograma["definir-fonograma"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
@@ -162,7 +159,6 @@ flowchart LR
     reconhecer_imagem["reconhecer-imagem"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
-    registrar_atendimento["registrar-atendimento"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
@@ -222,11 +218,6 @@ flowchart LR
   acompanhar_retornos_pendentes --> organizar_emails
   acompanhar_retornos_pendentes --> rotular_item
   acompanhar_retornos_pendentes --> usar_whatsapp_web
-  analisar_atendimento --> consultar_vocabulario
-  analisar_atendimento --> priorizar_itens
-  analisar_atendimento --> procurar_antes_de_perguntar
-  analisar_atendimento --> redigir_com_tom_de_voz
-  analisar_atendimento --> registrar_atendimento
   analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
   anexar_arquivo --> anexar_arquivo_no_notion
@@ -294,12 +285,6 @@ flowchart LR
   conferir_mensagem_contra_a_conversa --> redigir_mensagem_para_uma_pessoa
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
-  configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
-  configurar_agente_de_ia_no_whatsapp --> definir_artigo_da_base_de_conhecimento
-  configurar_agente_de_ia_no_whatsapp --> formalizar_decisao
-  configurar_agente_de_ia_no_whatsapp --> ler_conversa_no_whatsapp
-  configurar_agente_de_ia_no_whatsapp --> triar_conversas
-  configurar_agente_de_ia_no_whatsapp --> usar_whatsapp_web
   configurar_harness_de_negocio --> criar_pull_request
   configurar_harness_de_negocio --> definir_issue_do_github
   configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
@@ -427,19 +412,6 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_antes_de_perguntar
-  definir_feedback_de_cliente --> definir_composicao_textil
-  definir_feedback_de_cliente --> definir_perfil_social
-  definir_feedback_de_cliente --> definir_pessoa
-  definir_feedback_de_cliente --> definir_tarefa
-  definir_feedback_de_cliente --> definir_tecido
-  definir_feedback_de_cliente --> enviar_mensagem_no_whatsapp
-  definir_feedback_de_cliente --> identificar_duplicata
-  definir_feedback_de_cliente --> ler_conversa_no_whatsapp
-  definir_feedback_de_cliente --> procurar_antes_de_perguntar
-  definir_feedback_de_cliente --> procurar_resposta_pronta
-  definir_feedback_de_cliente --> redigir_com_tom_de_voz
-  definir_feedback_de_cliente --> registrar_atendimento
-  definir_feedback_de_cliente --> rotular_item
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
   definir_fonograma --> definir_obra_musical
@@ -485,7 +457,6 @@ flowchart LR
   definir_negociacao --> procurar_antes_de_perguntar
   definir_negociacao --> procurar_email
   definir_negociacao --> redigir_com_tom_de_voz
-  definir_negociacao --> registrar_atendimento
   definir_negociacao --> rotular_item
   definir_negociacao --> sincronizar_cronograma
   definir_negociacao --> usar_whatsapp_web
@@ -899,14 +870,6 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> perfilar_tom_de_voz
   redigir_mensagem_para_uma_pessoa --> procurar_agenda
   redigir_mensagem_para_uma_pessoa --> redigir_com_tom_de_voz
-  registrar_atendimento --> anexar_arquivo_no_notion
-  registrar_atendimento --> consultar_vocabulario
-  registrar_atendimento --> definir_feedback_de_cliente
-  registrar_atendimento --> definir_negociacao
-  registrar_atendimento --> definir_pessoa
-  registrar_atendimento --> identificar_duplicata
-  registrar_atendimento --> procurar_antes_de_perguntar
-  registrar_atendimento --> transcrever_audio_e_video
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> mesclar_registro
@@ -967,7 +930,6 @@ flowchart LR
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> ler_conversa_no_whatsapp
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
-  transcrever_audio_e_video --> registrar_atendimento
   transcrever_audio_e_video --> triar_conversas
   triar_conversas --> definir_pessoa
   triar_conversas --> definir_rotina

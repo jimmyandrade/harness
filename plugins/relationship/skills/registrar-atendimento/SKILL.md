@@ -4,7 +4,7 @@ description: Registra um atendimento falado a uma pessoa cliente, com a transcri
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - anexar-arquivo-no-notion
     - consultar-vocabulario
@@ -79,6 +79,7 @@ Ele vai no corpo da linha do atendimento, abaixo da nota. O resumo automático d
 
 Grave a linha com data e hora, duração, quem atendeu, ponto de contato, produtos apresentados, perguntas e objeções e o resultado que a conversa mostra.
 Resultado que a conversa não mostra fica vazio, e a resposta diz isso.
+O que cabe numa propriedade do cadastro vai nela, e não em texto livre, que só completa com contexto, evidência ou nuance, sem repetir. Um dado recorrente ou acionável sem propriedade vai no melhor lugar que existe, e a resposta propõe a propriedade, sem criá-la.
 A pessoa cliente liga por `definir-pessoa` quando ela se identificou. A venda liga por `procurar-venda` quando o atendimento terminou em venda.
 O aviso de gravação só fica marcado quando a conversa ou a pessoa confirma que foi dado. Sem isso, deixe desmarcado e diga na resposta.
 

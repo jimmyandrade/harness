@@ -102,6 +102,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "relationship",
+      "source": "./plugins/relationship",
+      "description": "Skills and agents for the relationship with customers and community: customer conversations, service records, feedback, and fans. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

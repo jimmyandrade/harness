@@ -16,6 +16,7 @@
     "./plugins/content/skills/",
     "./plugins/opportunities/skills/",
     "./plugins/photos/skills/",
+    "./plugins/relationship/skills/",
     "./plugins/fashion/skills/cadastrar-foto-de-moda/",
     "./plugins/fashion/skills/cadastrar-midia-bruta/",
     "./plugins/fashion/skills/tratar-foto-de-moda/",
@@ -31,7 +32,9 @@
     "./plugins/content/agents/estrategista-de-redes-sociais.md",
     "./plugins/content/agents/gestao-de-redes-sociais.md",
     "./plugins/content/agents/gestao-de-trafego.md",
-    "./plugins/content/agents/roteirista.md"
+    "./plugins/content/agents/roteirista.md",
+    "./plugins/relationship/agents/analista-de-experiencia-do-cliente.md",
+    "./plugins/relationship/agents/gestao-de-comunidade.md"
   ],
   "mcpServers": {
     "vocabulary": {

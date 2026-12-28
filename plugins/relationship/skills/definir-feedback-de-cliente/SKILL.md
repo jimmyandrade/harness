@@ -1,11 +1,11 @@
 ---
 name: definir-feedback-de-cliente
-description: Use essa habilidade sempre que uma pessoa cliente ou lead comunicar algo sobre a marca, como feedback, reclamação, elogio, dúvida, DM, comentário, relato de uso ou pós-venda, ou perguntar como responder ou proceder, para registrar e orientar o fechamento do loop, mesmo sem dizer feedback. NÃO use para cadastrar a pessoa, vender, abrir tarefa nem enviar a resposta.
+description: Use essa habilidade sempre que uma pessoa cliente ou lead comunicar algo sobre a marca, como feedback, reclamação, objeção, elogio, dúvida, DM, comentário, relato de uso ou pós-venda, ou perguntar como responder ou proceder, para registrar e orientar o fechamento do loop, mesmo sem dizer feedback. NÃO use para cadastrar a pessoa, vender, abrir tarefa nem enviar a resposta.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.4.0"
   aliases:
     - feedback
   related:
@@ -17,6 +17,7 @@ metadata:
     - definir-pessoa
     - definir-tarefa
     - definir-tecido
+    - escrever-texto-de-produto
     - evoluir-habilidade
     - identificar-duplicata
     - procurar-antes-de-perguntar
@@ -77,10 +78,20 @@ O canal que a pessoa disse não querer fica registrado em comentário datado na 
 
 ### Passo 7
 
+Objeção é o que segura a pessoa de comprar ou de usar o produto, como o corte, o caimento ou o preço, mesmo dita como dúvida. Toda objeção recebe uma proposta, como outro jeito de usar, um ajuste ou outro produto, apoiada no que o cadastro, a composição ou a pessoa que opera a sessão confirmam.
+
+O registro da objeção é o item na lista de feedbacks, ligado à pessoa e ao produto, com a proposta feita: é o histórico de todas as objeções. A página da pessoa recebe o comentário datado da troca, e a do produto, um comentário com a objeção, o link do registro e o que mudou no texto.
+
+Leve a mesma nota a cada canal de venda que tenha anotação interna, como a nota ou a linha do tempo do cliente e do pedido na loja e a anotação do contato no WhatsApp Business, mesmo quando a conversa foi por outro canal e há o contato da pessoa. Nunca vai como mensagem a ela nem em texto público. Diga na resposta em que canais a nota entrou e onde não há anotação.
+
+Quando a proposta vale para qualquer pessoa, atualize o título, a descrição e os dados de SEO do produto por `escrever-texto-de-produto`, para a dúvida não se repetir. A publicação segue o sim da pessoa.
+
+### Passo 8
+
 Antes de redigir, procure a resposta pronta que atende à mensagem, por `procurar-resposta-pronta`. Sem ela, a resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e o envio no WhatsApp segue `enviar-mensagem-no-whatsapp`.
 O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempre por um canal que ela aceita: o canal que ela recusou não recebe a resposta sugerida nem a tarefa. Etiqueta de estado ou de contexto segue `rotular-item`.
 
-### Passo 8
+### Passo 9
 
 Responda o que foi registrado, com o link do registro e o da pessoa, a peça e as fibras lidas, a resposta sugerida e o que ficou pendente.
 

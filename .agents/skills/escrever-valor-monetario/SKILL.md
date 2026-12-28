@@ -3,7 +3,7 @@ name: escrever-valor-monetario
 description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.1.5"
   related:
     - definir-formato-do-preco
     - evoluir-habilidade
@@ -31,6 +31,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Escreva o valor no `Formato do valor monetário`, com o símbolo, o espaço, o separador de milhar e duas casas de centavos. Uma faixa repete o símbolo em cada ponta, como "de R$ 150,00 a R$ 300,00".
 
 O valor vem da fonte, como o comprovante, o orçamento ou o registro. Não arredonde nem tire os centavos: o preço de venda redondo é decisão de `definir-formato-do-preco`.
+
+O preço unitário escrito a uma pessoa leva "cada", sobretudo quando dois ou mais itens custam o mesmo, como "as duas peças ficam em R$ 450,00 cada": sem isso, o preço parece cobrir todos.
 
 ### Passo 2
 
