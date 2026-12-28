@@ -199,6 +199,21 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### escrever-press-release
+- **Stability**: experimental
+- **Description**: Write and review the press release of a song, an album, a show, or an artist from confirmed facts
+- **Properties**:
+  - Lives at `plugins/content/skills/escrever-press-release/SKILL.md`
+  - Asks what the sources do not answer before writing, all at once
+  - Delivers in the `press-release` model, with ten parts from the photo to the closing, and changes them for a song, a show, or an artist
+  - Turns an award, a number, a quote, or a date with no source into a question
+  - Accepts praise only inside a press quote, with who said it and where it was published
+  - Takes the story of the artist from `extrair-historia`, and sends the wording to `redigir-com-tom-de-voz`
+  - Does not write text that sells, write a biography, send the release, or publish it
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses text that sells, a biography, and sending the release
+
 ### extrair-historia
 - **Stability**: experimental
 - **Description**: Draw out the story of a person, of someone they serve, or of a news item with questions until the moment of change shows up, and deliver it structured for the format skills
