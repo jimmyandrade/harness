@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.196.0](https://github.com/jimmyandrade/harness/compare/v1.195.0...v1.196.0) (2026-12-28)
+
+
+### Features
+
+* **definir-feedback-de-cliente:** keep each feedback fact in its own property ([#2308](https://github.com/jimmyandrade/harness/issues/2308)) ([7bb78bb](https://github.com/jimmyandrade/harness/commit/7bb78bb40d85b87caefa8e9434d1718cae798b18))
+
 ## [1.195.0](https://github.com/jimmyandrade/harness/compare/v1.194.0...v1.195.0) (2026-12-28)
 
 
