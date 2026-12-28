@@ -38,6 +38,7 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
 - **Properties**:
   - Lives at `plugins/photos/skills/recortar-fundo-de-imagem/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
   - `cut_out_background.py` removes the light, near-neutral pixels connected to the border and writes a new file, never over the original. `decode_image.swift` reads the image, on macOS
+  - `cut_out_subject.swift` keeps only the subject the detector of macOS finds, for pale or translucent objects and uneven backgrounds
   - The edge is reviewed at 100% over a dark background, from the preview the script writes
 - **Test Criteria**:
   - [x] The skill is present at that path
