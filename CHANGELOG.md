@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.198.1](https://github.com/jimmyandrade/harness/compare/v1.198.0...v1.198.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @notionhq/client to v5.35.2 ([#2311](https://github.com/jimmyandrade/harness/issues/2311)) ([5e3ce9f](https://github.com/jimmyandrade/harness/commit/5e3ce9f10439b994a2b1f6737a659b4cf2fe0d8e))
+
 ## [1.198.0](https://github.com/jimmyandrade/harness/compare/v1.197.0...v1.198.0) (2026-12-28)
 
 
