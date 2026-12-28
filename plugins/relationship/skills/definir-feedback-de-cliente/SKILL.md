@@ -5,9 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - feedback
+  models:
+    - registro-de-feedback
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -68,9 +70,14 @@ Não explique quando nem por que esta habilidade dispara, a menos que a pessoa p
 
 ### Passo 6
 
-Grave o registro na lista de feedbacks antes de responder: o conteúdo bruto, a pessoa ou o perfil que interagiu, o canal, o perfil alvo quando houver, a data e a hora da mensagem, o link ou a origem da mensagem, o objetivo do fechamento do loop e a sugestão de fechamento do loop. A peça e a composição lida entram ligadas ou citadas.
+Grave o registro na lista de feedbacks antes de responder. Leia o modelo de saída `registro-de-feedback` quando for gerar a saída: ele diz o que vai em cada propriedade e o que fica no corpo.
+
+O tipo de interação, o formato de conteúdo e o perfil que interagiu nunca ficam vazios quando a conversa os mostra. O produto citado entra na relação de produto, não só no texto. O canal vem do perfil que interagiu, e onde a lista o calcula não se preenche à mão.
+
+O corpo do registro só leva o aviso de preenchimento do modelo. Crie o item pelo modelo de página da lista, quando há um, para ele já nascer com o aviso. Dado sem propriedade própria vai num comentário datado, e a resposta sugere a propriedade que falta. O registro antigo com texto no corpo passa esse texto para as propriedades antes de o corpo ficar só com o aviso, sem perder nada.
+
 Os nomes das propriedades vêm do mapeamento de dados do projeto.
-Faltou dado essencial para ligar o registro com segurança, como a pessoa, o canal ou o produto: faça a menor pergunta possível, ou grave só o que está seguro e escreva no próprio registro o que precisa de confirmação.
+Faltou dado essencial para ligar o registro com segurança, como a pessoa, o canal ou o produto: faça a menor pergunta possível, ou grave só o que está seguro e escreva num comentário do registro o que precisa de confirmação.
 Releia o registro antes de dizer que gravou. Não responda só com orientação ou resumo quando há dados para cadastrar.
 
 Quando a pessoa pessoalmente mostrou interesse, como no stand ou na loja física, ou deu telefone ou e-mail, o registro não fica só na lista de feedbacks: siga `definir-cliente-da-loja` na mesma execução, para achar ou criar o cliente na loja, ligar o interesse ao produto e ao tamanho e gravar o que ela pediu, como receber a newsletter.
@@ -89,6 +96,9 @@ Quando a proposta vale para qualquer pessoa, atualize o título, a descrição e
 ### Passo 8
 
 Antes de redigir, procure a resposta pronta que atende à mensagem, por `procurar-resposta-pronta`. Sem ela, a resposta à pessoa cliente passa por `redigir-com-tom-de-voz` antes de ser mostrada, e a sugestão do registro usa esse texto. Enviar é com o sim da pessoa para aquele texto, e o envio no WhatsApp segue `enviar-mensagem-no-whatsapp`.
+
+Depois do envio, por esta sessão ou pela pessoa, grave no fechamento do loop o texto exato que saiu, lido na conversa. A sugestão continua com o texto proposto. Sem envio, o fechamento do loop fica vazio.
+
 O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempre por um canal que ela aceita: o canal que ela recusou não recebe a resposta sugerida nem a tarefa. Etiqueta de estado ou de contexto segue `rotular-item`.
 
 ### Passo 9
@@ -105,6 +115,14 @@ Se você orientar a pessoa e não gravar o registro, o feedback some quando a co
 
 1. Grave o registro com os campos do Passo 6.
 2. Releia e responda com o link.
+
+### Registro escrito no corpo
+
+Se você escrever o produto, o canal ou a resposta enviada no corpo da página, ninguém filtra nem conta esses dados, e as propriedades ficam vazias.
+
+1. Ponha cada dado na propriedade que o modelo `registro-de-feedback` indica.
+2. Deixe no corpo só o aviso de preenchimento.
+3. Confira na conversa quem escreveu cada mensagem: a frase da pessoa vai no conteúdo bruto, e a nossa, no fechamento do loop.
 
 ### Interesse presencial só no Notion
 
@@ -173,6 +191,7 @@ Registrei como interação, ligada ao perfil que mandou, com a data e a hora, e 
 
 - Um "pedido efetuado" ou um "já estou seguindo" parece não ter feedback. É interação, e o registro serve para fechar o loop e testar as respostas.
 - O link da loja de uma variação parece identificar a peça. Com peças parecidas, ele só aponta o produto, e a variação ainda precisa ser confirmada.
+- A sugestão parece servir de registro da resposta. O texto enviado pode ter mudado: ele vai no fechamento do loop, copiado da conversa.
 - A fibra citada na conversa parece bastar. A composição cadastrada da peça é que vale.
 
 ## Scripts disponíveis
