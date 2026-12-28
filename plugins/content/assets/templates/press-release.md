@@ -2,7 +2,7 @@
 name: press-release
 description: Formato do press release, com a foto, o título, o resumo, a história, a formação opcional, as realizações, o que está sendo lançado, os objetivos, o contato e o encerramento, e com o que muda para música, show e artista.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
@@ -39,7 +39,7 @@ Abre com o mais forte destes, desde que tenha fonte:
 
 <como o projeto começou, as principais influências, os desafios superados, as inspirações e os momentos decisivos, com os detalhes aos poucos>
 
-É a narrativa da jornada, não uma biografia.
+É a narrativa da jornada, não uma biografia. Ela cria a conexão emocional com quem avalia.
 
 ### 5. Formação
 
@@ -51,9 +51,13 @@ Atividade sem relação com o setor fica de fora, salvo a voluntária.
 
 ### 6. Realizações e prova social
 
-- **Melhores momentos:** <até cinco trabalhos, parcerias, festivais ou prêmios da carreira até a data do release>
-- **Citações:** "<trecho exato>". Citado por: <nome de quem citou>, em <publicação ou matéria, com o link>
-- **Redes sociais:** <seguidores, curtidas, visualizações e alcance nas principais redes, com a data da medição, quando ajudam>
+Esta parte dá credibilidade e destaca a experiência.
+
+- **Melhores momentos:** <até cinco projetos, parcerias com outros artistas ou bandas, festivais, prêmios, inclusive de concursos nas redes sociais, ou reconhecimentos da mídia, até a data do release>
+- **Citações:** "<trecho exato>". Citado por: <nome de quem citou>, em <publicação ou matéria, com o link e uma frase sobre ela>
+- **Redes sociais:** <seguidores, curtidas, visualizações e alcance nas principais redes, com a data da medição, quando mostram uma boa gestão delas>
+
+Pode ser citado um jornal, um blog, outro artista, um profissional da indústria ou um crítico musical reconhecido.
 
 ### 7. O que está sendo lançado
 
@@ -65,7 +69,7 @@ Atividade sem relação com o setor fica de fora, salvo a voluntária.
 
 ### 8. Objetivos para o futuro
 
-<os projetos em andamento, para onde a carreira vai e como o artista a vê evoluindo>
+<os projetos em andamento, para onde a carreira vai e como o artista a vê evoluindo, com a ambição e um plano claro>
 
 ### 9. Contato e informações adicionais
 
