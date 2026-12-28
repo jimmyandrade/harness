@@ -4,7 +4,7 @@ description: Tira o fundo de uma imagem e grava um PNG transparente sem aura. Us
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - escolher-ferramentas-de-imagem
     - evoluir-habilidade
@@ -30,10 +30,13 @@ flowchart LR
   A{Já tem pixel transparente e a borda está limpa?} -->|sim| B[Use como está]
   A -->|não| C{Fundo branco ou quase branco e uniforme, sem vão preso dentro do objeto?}
   C -->|sim| D[Recorte pelo script, no computador]
-  C -->|não| E[Extraia numa ferramenta de imagem, por escolher-ferramentas-de-imagem]
+  C -->|não| F[Recorte o assunto da foto pelo script, no computador]
+  F -->|cortou errado ou não achou| E[Extraia numa ferramenta de imagem, por escolher-ferramentas-de-imagem]
 ```
 
-O script não serve para foto real de fundo irregular, como sobre um lençol, um piso ou uma parede marcada, nem para peça vazada ou com um vão cercado por ela, como o de uma alça: o fundo preso dentro do contorno continua opaco. Numa foto com pessoa ou manequim, ele tira só o fundo claro.
+O recorte pela cor não serve para foto real de fundo irregular, como sobre um lençol, um piso ou uma parede marcada, nem para peça vazada ou com um vão cercado por ela, como o de uma alça: o fundo preso dentro do contorno continua opaco. Numa foto com pessoa ou manequim, ele tira só o fundo claro.
+
+O recorte do assunto usa o detector do próprio macOS, sem IA paga. É o caminho para o objeto claro, translúcido ou prateado e para o fundo irregular. Ele separa o assunto inteiro, com a pessoa ou o manequim, e pode deixar o fundo preso num vão.
 
 ### Passo 2
 
@@ -41,11 +44,11 @@ No script, é fundo o pixel claro, quase neutro e ligado à borda da imagem. O d
 
 O script alisa o contorno antes de aparar, o que tira os dentes do serrilhado. Parte mais fina que o raio, como um fio solto ou a ponta de uma alça, pode sumir: baixe o raio, e 0 desliga.
 
-Ele para quando menos de 75% da borda é fundo. Não baixe esse mínimo para forçar o recorte: leve a imagem à ferramenta.
+O recorte pela cor para quando menos de 75% da borda é fundo. Não baixe esse mínimo para forçar o recorte: passe ao recorte do assunto.
 
 ### Passo 3
 
-Veja a borda em 100% sobre fundo escuro, na prévia: a aura clara não aparece sobre branco. Peça escura, como a preta, some no cinza escuro: grave a prévia sobre uma cor forte, com a cor da prévia. Compare o contorno e a fração mantida com o original, para achar pedaço que faltou. Objeto branco, cinza, bege, pastel ou prateado que encosta no fundo pode ser comido: aceite menos fundo, com o mínimo de claridade mais alto ou a diferença entre canais mais baixa, ou leve à ferramenta.
+Veja a borda em 100% sobre fundo escuro, na prévia: a aura clara não aparece sobre branco. Peça escura, como a preta, some no cinza escuro: grave a prévia sobre uma cor forte, com a cor da prévia. Compare o contorno e a fração mantida com o original, para achar pedaço que faltou. Objeto branco, cinza, bege, pastel ou prateado que encosta no fundo pode ser comido: passe ao recorte do assunto.
 
 Aura que sobra em objeto de cor saturada, como vermelho, laranja ou amarelo, sai com o mínimo de claridade em 88 e a diferença entre canais em 105. Nunca use esses valores em objeto claro.
 
@@ -70,7 +73,7 @@ Se você revisar o PNG sobre branco, a borda clara passa e aparece só na págin
 
 Se você usar os limites de um objeto colorido num objeto claro, parte dele vira fundo.
 
-1. Volte aos limites padrão e compare com o original.
+1. Refaça pelo recorte do assunto e compare com o original.
 2. Se ainda faltar pedaço, leve à ferramenta.
 
 ## Exemplos de entrada e saída
@@ -83,8 +86,9 @@ Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG 
 
 ## Casos-limite
 
-- Sem macOS ou sem `swiftc`: diga que o script não roda aqui e leve à ferramenta.
-- A foto é sobre um lençol: leve à ferramenta.
+- Sem macOS ou sem `swiftc`: diga que os scripts não rodam aqui e leve à ferramenta.
+- A foto é sobre um lençol: recorte o assunto pelo script.
+- O recorte do assunto precisa do macOS 14 ou mais novo.
 
 ## Pegadinhas
 
@@ -95,7 +99,9 @@ Recortei no computador, vi a borda em 100% sobre fundo escuro e entreguei o PNG 
 ## Scripts disponíveis
 
 - `cut_out_background.py`: grava o PNG transparente e a prévia sobre fundo escuro, e imprime `border_share` e `kept_share`. Compila `decode_image.swift`.
+- `cut_out_subject.swift`: grava o PNG transparente só com o assunto da foto. Sai com 3, sem gravar, quando não acha assunto.
 
 1. `python3 -I scripts/cut_out_background.py "<imagem>" --out "<recorte.png>" --preview "<previa.png>"`.
 2. Limites, quando a revisão pedir: `--min-light`, `--max-spread`, `--shave`, `--smooth` (raio de 0 a 7, padrão 5) e `--min-border`.
-3. Cor da prévia, para peça escura: `--preview-colour 255,0,255`. O padrão é o cinza escuro.
+3. Recorte do assunto: `swift scripts/cut_out_subject.swift "<imagem>" "<recorte.png>"`.
+4. Cor da prévia, para peça escura: `--preview-colour 255,0,255`. O padrão é o cinza escuro.

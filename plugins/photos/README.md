@@ -33,6 +33,7 @@ flowchart LR
   enquadrar_foto_de_produto --> anexar_arquivo
   enquadrar_foto_de_produto --> auditar_publicacao_do_produto
   enquadrar_foto_de_produto --> publicar_produto_fisico
+  enquadrar_foto_de_produto --> recortar_fundo_de_imagem
   enquadrar_foto_de_produto --> tratar_foto_de_moda
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem
   gerar_imagem_com_ia --> escrever_link

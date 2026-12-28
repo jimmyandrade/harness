@@ -4,12 +4,13 @@ description: Põe a foto aprovada de um produto no formato de cada canal de vend
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - publicar-produto-fisico
     - tratar-foto-de-moda
     - auditar-publicacao-do-produto
     - anexar-arquivo
+    - recortar-fundo-de-imagem
     - evoluir-habilidade
 ---
 
@@ -36,7 +37,7 @@ Parta da foto aprovada do produto, lida onde o canal a busca. Proporção, taman
 
 Reenquadre pelo script, com o `Formato da foto no canal` e a `Margem da foto no canal`. Ele mantém a peça inteira, não a amplia e não muda o original. A versão reenquadrada é a mesma foto aprovada: grave-a ligada a ela no registro de fotos.
 
-Com `method` em `whole`, a foto tem cena atrás: mostre o resultado antes de usar.
+Com `method` em `whole`, a foto tem cena atrás e vira um retângulo na miniatura: tire o fundo por `recortar-fundo-de-imagem`, enquadre o recorte e mostre o resultado antes de usar.
 
 ### Passo 2
 
@@ -102,7 +103,7 @@ Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guar
 ## Casos-limite
 
 - Sem macOS ou sem `swiftc`: diga que o script não roda aqui e não mande a foto a uma ferramenta de IA.
-- Foto com pessoa e cenário: ela entra inteira, com faixas em volta. Mostre antes de usar.
+- Foto com pessoa e cenário: o recorte mantém a pessoa e a peça. Mostre antes de usar.
 - A auditoria achou a foto cortada: siga do Passo 1, e a auditoria fica com `auditar-publicacao-do-produto`.
 
 ## Pegadinhas
