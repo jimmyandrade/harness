@@ -4,7 +4,7 @@ locale: en
 
 # travel
 
-Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices. How they relate is in `README.md`, in this folder.
+Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 

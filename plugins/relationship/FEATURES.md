@@ -4,7 +4,7 @@ locale: en
 
 # relationship
 
-Skills and agents of the `relationship` plugin, for the relationship with customers and community. How the skills relate is in `README.md`, in this folder.
+Skills and agents of the `relationship` plugin, for the relationship with customers and community. How the skills relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 

@@ -4,7 +4,7 @@ locale: en
 
 # retail
 
-Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. How they relate is in `README.md`, in this folder.
+Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
