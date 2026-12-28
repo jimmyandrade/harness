@@ -3,9 +3,10 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta a campanha, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - evoluir-habilidade
+    - escrever-copywriting
     - planejar-calendario-de-conteudo
     - delegar-aviso-de-plataforma
   models:
@@ -62,7 +63,7 @@ Uma pauta da lista de posts que ganhou janela própria e vários desdobramentos 
 
 Leia o modelo de saída `campanha-de-conteudo` quando for gerar a saída.
 
-O objetivo editorial parte das `Referências da estratégia de conteúdo`. A estratégia da campanha fica no corpo da página: conceito, promessa, público, objetivo editorial, etapas por semana, desdobramentos por formato e canal, CTA principal, cadência e decisão editorial. Cada etapa tem a função editorial, os conteúdos sugeridos e as métricas. A promessa e o CTA passam pela `Habilidade de tom de voz`.
+O objetivo editorial parte das `Referências da estratégia de conteúdo`. A estratégia da campanha fica no corpo da página: conceito, promessa, público, objetivo editorial, etapas por semana, desdobramentos por formato e canal, CTA principal, cadência e decisão editorial. Cada etapa tem a função editorial, os conteúdos sugeridos e as métricas. A promessa, o CTA e todo texto que o público vai ler, como legenda, texto de tela, anúncio e saudação, nascem em `escrever-copywriting` e depois passam pela `Habilidade de tom de voz`.
 
 Na campanha ancorada numa plataforma, o corpo traz também o que a plataforma exige para entrar: o prazo de inscrição, o preço-alvo, o estoque, os anúncios exigidos com o custo do anúncio automático, e as LIVEs com a missão e a duração. O aviso que trouxe a campanha segue `delegar-aviso-de-plataforma`, que abre a tarefa com responsável e prazo.
 

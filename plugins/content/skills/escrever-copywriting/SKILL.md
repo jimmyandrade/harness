@@ -3,7 +3,7 @@ name: escrever-copywriting
 description: Use essa habilidade sempre que for escrever texto que atrai, converte ou vende a partir de ganchos reais da marca, como comentário público, legenda, headline, assunto de e-mail, texto de divulgação ou abertura de apresentação, mesmo sem dizer copy, copywriting, gancho ou texto persuasivo. NÃO use para escolher as palavras no tom de voz, formatar a legenda do post, publicar nem decidir pela pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de copywriting": ""
 # `Frases da marca` lista a frase ou as frases, como o slogan, que entram em todo texto que apresenta a marca, como release, bio, e-mail de apresentação e texto para organização. Vazia, nenhuma frase é obrigatória.
 "Frases da marca": []
+# `Fontes da voz e do público` lista onde o projeto guarda o arquétipo da marca, o desejo e a dor de quem compra e o que a equipe aprendeu de copywriting e storytelling. Vazio, procure essas fontes no workspace antes de escrever e só pergunte se não achar.
+"Fontes da voz e do público": []
 ```
 
 ## Instruções
@@ -36,7 +38,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Copywriting é o texto que atrai, converte ou vende. A voz da marca fica com `redigir-com-tom-de-voz`, o formato do post com `escrever-legenda-do-post`, e esta habilidade não publica nem decide pela pessoa.
 
-Antes de escrever, responda as três perguntas da intenção:
+Texto que vende não é ficha do produto. Antes de escrever, leia as `Fontes da voz e do público` e diga o arquétipo da marca, o que quem lê deseja viver e como quer ser vista ou visto. Atributo, estoque, prazo e local de retirada dizem o que a marca tem, não o que a pessoa vai viver: eles vêm depois do desejo ou ficam para a conversa.
+
+Responda as três perguntas da intenção:
 
 - O que a pessoa que lê precisa entender para agir?
 - Como o texto se conecta com ela?
@@ -62,6 +66,8 @@ Quando o gancho é a história de uma pessoa, como a de quem criou a marca ou a 
 
 ### Passo 3
 
+Texto que convida a comprar começa por uma cena em que quem lê é protagonista: um momento e um lugar, um detalhe dos sentidos, um gesto e uma fala. A emoção aparece no que a pessoa faz, sem ser nomeada, e o produto entra como o que faz a cena acontecer. A cena é um convite a imaginar: não invente nela atributo de produto, depoimento nem cliente real. O tom é o do arquétipo, no gancho e na fala.
+
 Entregue 2 ou 3 ângulos diferentes, não a mesma frase com palavras trocadas. Cada ângulo traz o gancho, a fonte, o texto proposto e uma frase que diz por que atrai quem não conhece a marca. A pessoa escolhe. Num texto curto, como um comentário, cada opção é uma frase ou duas.
 
 Leia o modelo de saída `opcoes-de-copywriting` quando for gerar a saída.
@@ -79,6 +85,8 @@ Reprove o texto que parece copy. Valide cada opção antes de mostrar, corrija e
 - [ ] O ritmo não é o previsível de abertura com exclamação, adjetivo, convite.
 - [ ] Tem um gancho concreto que quem não conhece a marca entende sozinho.
 - [ ] Fala com uma pessoa, não tenta agradar todo mundo.
+- [ ] Quem lê é protagonista e termina sabendo o que vai viver, não só o que vai receber.
+- [ ] O arquétipo da marca se reconhece no texto sem o nome da marca.
 
 ### Passo 5
 
@@ -93,6 +101,14 @@ Com `Frases da marca` preenchida, todo texto que apresenta a marca leva a frase,
 Depois da escolha, passe o texto por `redigir-com-tom-de-voz`, que ajusta o vocabulário. Quando o texto é de um post, passe-o também por `escrever-legenda-do-post`. Publicar, comentar ou enviar só com o sim da pessoa para aquele texto.
 
 ## Problemas comuns
+
+### Anúncio de ficha técnica
+
+Se você anunciar que o produto está pronto, é único, tem prazo e tem retirada, o texto fica igual ao de qualquer marca e quem não a conhece não deseja nada.
+
+1. Releia o desejo de quem lê e o arquétipo nas `Fontes da voz e do público`.
+2. Abra com a cena em que a pessoa vive esse desejo.
+3. Leve a informação prática para o fim, em uma frase, ou para a conversa.
 
 ### Texto raso que parece copy
 
