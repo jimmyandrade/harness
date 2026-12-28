@@ -4,7 +4,7 @@ description: Põe a foto aprovada de um produto no formato de cada canal de vend
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - publicar-produto-fisico
     - tratar-foto-de-moda
@@ -60,7 +60,9 @@ Confira no ar: a miniatura de cada canal, o tamanho da foto na loja e o da image
 
 Depois de trocar a foto ou a prévia, mande a Meta ler o link de novo no Depurador de Compartilhamento, pelo script, um produto por vez, e confira na tela que a prévia mostra a peça inteira. Ele pede o login da pessoa: sem a sessão, peça que ela entre, com o endereço do depurador. O aviso de `fb:app_id` ausente não muda a prévia.
 
-Canal que copia a foto da loja pode demorar a atualizar, e a prévia de um link já enviado fica guardada em quem a recebeu.
+Num canal que copia a foto da loja, confira a cópia no painel de vendedor do canal: o aplicativo de quem compra pode mostrar a antiga depois de o painel já ter a nova. Diga qual dos dois conferiu.
+
+A prévia de um link já enviado fica guardada em quem a recebeu.
 
 ### Passo 6
 
@@ -95,7 +97,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### a miniatura da jaqueta está cortando a gola
 
-Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guardei a original e, com o sim, troquei a foto na loja. Conferi o tamanho no ar e disse que o outro canal ainda não tinha atualizado.
+Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guardei a original e, com o sim, troquei a foto na loja. Conferi o tamanho no ar e a miniatura no painel do outro canal, e disse que o aplicativo ainda podia mostrar a antiga.
 
 ## Casos-limite
 
@@ -107,7 +109,7 @@ Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guar
 
 - A foto em retrato parece boa na página do produto. A miniatura quadrada do canal corta a gola e a barra.
 - A foto quadrada parece resolver o link. A prévia é um quadro largo e corta quase metade dela.
-- O canal parece guardar a foto da loja. Ele guarda uma cópia, que só muda quando sincroniza.
+- O aplicativo cortando a foto parece dizer que a troca não chegou ao canal. O painel de vendedor pode já ter a foto nova.
 
 ## Scripts disponíveis
 
