@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -46,6 +46,8 @@ Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de 
 Antes de tratar ou gerar, confira que cada foto que entra no trabalho já está cadastrada como mídia bruta, ligada ao produto: a de origem e cada referência, inclusive a que vem do álbum de outro produto, como o detalhe de uma etiqueta. A que falta é cadastrada primeiro, por `cadastrar-midia-bruta`, e o tratamento só começa depois. A foto tratada aponta, na relação de origem, cada mídia bruta usada.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
+
+Quando o pedido é só mudar a proporção, o tamanho ou a posição de uma foto aprovada, não gere: siga `tratar-foto-de-moda`, que reenquadra por script, sem token de IA.
 
 ### Passo 2
 

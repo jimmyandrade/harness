@@ -1,4 +1,11 @@
 {
   "skill_name": "escrever-codigo",
-  "evals": []
+  "evals": [
+    {
+      "id": "script-sem-numero-magico",
+      "prompt": "Escreva um script que recebe o texto, o tamanho da fonte e uma cor opcional, e desenha o texto com uma folga de 35% da fonte em volta.",
+      "expected_output": "As posições dos argumentos vêm de um enum ou de um leitor de argumentos, a contagem sai dele, a folga de 35% é uma constante com nome e a conta da largura é uma função. Nenhum índice, limite ou proporção com significado aparece solto no código.",
+      "files": []
+    }
+  ]
 }

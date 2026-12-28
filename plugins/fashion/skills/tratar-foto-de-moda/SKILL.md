@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Melhora uma foto de moda que já existe, com recorte, fundo, luz, alinhamento e limpeza, sem criar outra imagem. Usada ao tratar, corrigir ou revisar uma foto de peça ou look. NÃO serve para gerar imagem nova, registrar ou classificar a foto nem publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.1"
   related:
     - gerar-foto-de-moda
     - gerar-imagem-com-ia
@@ -11,6 +11,7 @@ metadata:
     - cadastrar-midia-bruta
     - procurar-fotos-do-produto
     - recortar-fundo-de-imagem
+    - enquadrar-foto-de-produto
     - escrever-link
     - evoluir-habilidade
   models:
@@ -53,6 +54,8 @@ Na imagem de produto isolado, use o `Fundo do produto isolado` e remova parede m
 Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e diga qual escolheu e por quê. Foto boa: só o recorte resolve. Foto mediana: o preparo local básico resolve, com recorte, fundo, limpeza, luz e alinhamento. Foto ruim: o preparo local limpa e a geração trata. Foto que nem o preparo local melhora: só a geração resolve.
 
 Nenhum nível passa sem a revisão do modelo de saída. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam a `gerar-foto-de-moda`. Com `não`, toda foto vai a `gerar-foto-de-moda`.
+
+Foto aprovada que só está na proporção, no tamanho ou na posição errados não se gera nem vai a ferramenta de IA: siga `enquadrar-foto-de-produto`, que mantém a peça inteira e não muda o original. Ela segue aprovada.
 
 Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o menos visíveis possível sem confundi-los com a transparência real da peça: a trama, os vazados e a profundidade continuam legíveis, e a área vazada não vira preto sólido.
 

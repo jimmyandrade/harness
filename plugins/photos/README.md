@@ -11,11 +11,13 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph photos["photos"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph core["Core"]
+    anexar_arquivo["anexar-arquivo"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
   end
@@ -24,6 +26,15 @@ flowchart LR
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
+  subgraph retail["retail"]
+    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
+    publicar_produto_fisico["publicar-produto-fisico"]
+  end
+  enquadrar_foto_de_produto --> anexar_arquivo
+  enquadrar_foto_de_produto --> auditar_publicacao_do_produto
+  enquadrar_foto_de_produto --> publicar_produto_fisico
+  enquadrar_foto_de_produto --> recortar_fundo_de_imagem
+  enquadrar_foto_de_produto --> tratar_foto_de_moda
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem
   gerar_imagem_com_ia --> escrever_link
   gerar_imagem_com_ia --> recortar_fundo_de_imagem

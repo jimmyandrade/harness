@@ -4,11 +4,12 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.27.0"
+  version: "0.28.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
     - anexar-arquivo-no-notion
+    - enquadrar-foto-de-produto
     - escrever-texto-de-produto
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
@@ -94,6 +95,8 @@ Se a foto aprovada não for o ícone e a capa do produto, das variantes e das un
 Num canal que guarda a foto por variante, ao criar ou atualizar uma, grave a foto também nas outras do produto que estão sem, inclusive a pausada e a sem estoque: `fillPictures` no Mercado Pago, `pictures` e `setPicture` na Shopify. Variantes que só diferem no tamanho usam a mesma foto; as que diferem na cor ou na estampa, a própria.
 
 Gravar a foto não religa a variante: sem o `ok`, mostre o que voltou.
+
+A foto vai no formato que `enquadrar-foto-de-produto` dá.
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
 
