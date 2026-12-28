@@ -100,9 +100,9 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### music and production
 - **Stability**: experimental
-- **Description**: Area plugins that hold only agents, for music work (`music`) and for producing a show, an event, a shoot, or another cultural project (`production`) (#2317)
+- **Description**: Area plugins for music work (`music`) and for producing a show, an event, a shoot, or another cultural project (`production`) (#2317)
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/music` and `./plugins/production`, `strict: false`, no skills, and the core as dependency
+  - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/music` and `./plugins/production`, `strict: false`, and the core as dependency. They start with agents, and their skills go into `./skills/`, listed in the marketplace when the first one arrives
   - The core does not load them, so a project enables them now, next to the core, without a repeated name
   - The music agent `booker` sells shows. A stand at a fashion fair goes to `desenvolvimento-de-negocios`, in `opportunities`. The production agent `contratante-de-show` hires a show for an event
 - **Test Criteria**:

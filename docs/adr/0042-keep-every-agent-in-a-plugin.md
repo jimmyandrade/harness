@@ -17,9 +17,9 @@ Most of them serve music or the production of shows, events, and shoots, and no 
 ## Decision
 
 - Every agent lives in `plugins/<plugin>/agents/`. The root `agents/` folder is gone, and the plugin test fails if it comes back.
-- Two new area plugins hold only agents: `music` and `production`. `production` is one plugin for shows, events, film, video, and fashion shoots, because roles such as casting, set, and location serve all of them.
+- Two new area plugins, `music` and `production`, hold skills and agents like the others. They start with agents. `production` is one plugin for shows, events, film, video, and fashion shoots, because roles such as casting, set, and location serve all of them.
 - The agents that serve any project live in `plugins/core/agents/`.
-- The core lists the agents of the plugins it already loaded before this decision and of `plugins/core/`. It does not load `music` or `production`.
+- The core lists the agents of the plugins it already loaded before this decision and of `plugins/core/`. It does not load `music` or `production`. A skill that moves from the core to one of them stays listed in the core manifest by its own folder until 2.0, so its `core:<name>` keeps working.
 - Every agent has a `description`, which the main agent reads to choose it.
 
 ## Consequences
