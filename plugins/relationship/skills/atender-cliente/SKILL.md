@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Horas até a conversa parada": 24
 # `Formas de prova e fechamento` são os caminhos que o negócio oferece, como visita ao espaço dele ou atendimento na casa da pessoa. Vazio: pergunte.
 "Formas de prova e fechamento": []
-# `Fontes de venda` são os materiais do negócio que justificam a abordagem. Vazio: siga só estas regras.
+# `Fontes de venda` são os materiais do negócio sobre crescimento, vendas e funil de vendas e de marketing. Vazio: procure-os na fonte de dados do projeto; sem achar, siga só estas regras.
 "Fontes de venda": []
 "Modo de aprendizado": "perguntar"
 ```
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato, e leia as `Fontes de venda`. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
+Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato. Consulte sempre as `Fontes de venda` do negócio antes de escolher a etapa, o próximo passo e a abordagem. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
 
 ### Passo 2
 

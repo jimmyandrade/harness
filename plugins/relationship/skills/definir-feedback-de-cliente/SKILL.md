@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - feedback
   related:
@@ -81,6 +81,8 @@ O canal que a pessoa disse não querer fica registrado em comentário datado na 
 Objeção é o que segura a pessoa de comprar ou de usar o produto, como o corte, o caimento ou o preço, mesmo dita como dúvida. Toda objeção recebe uma proposta, como outro jeito de usar, um ajuste ou outro produto, apoiada no que o cadastro, a composição ou a pessoa que opera a sessão confirmam.
 
 O registro da objeção é o item na lista de feedbacks, ligado à pessoa e ao produto, com a proposta feita: é o histórico de todas as objeções. A página da pessoa recebe o comentário datado da troca, e a do produto, um comentário com a objeção, o link do registro e o que mudou no texto.
+
+Leve a mesma nota a cada canal de venda que tenha anotação interna, como a nota ou a linha do tempo do cliente e do pedido na loja e a anotação do contato no WhatsApp Business, mesmo quando a conversa foi por outro canal e há o contato da pessoa. Nunca vai como mensagem a ela nem em texto público. Diga na resposta em que canais a nota entrou e onde não há anotação.
 
 Quando a proposta vale para qualquer pessoa, atualize o título, a descrição e os dados de SEO do produto por `escrever-texto-de-produto`, para a dúvida não se repetir. A publicação segue o sim da pessoa.
 
