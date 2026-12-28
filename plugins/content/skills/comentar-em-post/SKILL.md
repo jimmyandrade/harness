@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for comentar, em nome da marca, num 
 compatibility: Precisa de internet e de um meio que abra o Instagram com o perfil da marca, como o conector do Instagram Business, uma linha de comando, a API, o navegador do app ou a extensão do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - contornar-falha-de-ferramenta
     - definir-negociacao
@@ -40,9 +40,9 @@ Redija o comentário curto, por `redigir-com-tom-de-voz`, no tom da marca e do p
 
 ### Passo 3
 
-Comentário público em nome da marca é publicação. Mostre o texto completo à pessoa no mesmo turno em que pede o sim, e só publique com o sim, pelo perfil logado. Depois de publicar, confira pelo mesmo meio que o comentário apareceu.
+Comentário público em nome da marca é publicação. Mostre o texto completo à pessoa no mesmo turno em que pede o sim, e só publique com o sim, pelo perfil logado. Depois de publicar, recarregue o post e confira pelo mesmo meio que o comentário apareceu: a tela logo depois do clique pode mostrar o que a rede não gravou.
 
-Comentário não é resposta: não responda a outras pessoas nem curta nada sem pedido. A resposta a quem comentou num post da própria marca segue `responder-comentario`.
+Comentário não é resposta: não responda a outras pessoas nem curta nada sem pedido. Com o pedido, a resposta num post de outra conta é publicada e conferida como o Passo 4 de `responder-comentario` manda. A resposta a quem comentou num post da própria marca segue `responder-comentario`.
 
 ### Passo 4
 
@@ -58,7 +58,7 @@ Se você publicar sem mostrar o texto, a marca fala em público sem aval.
 
 1. Mostre o comentário completo e peça o sim no mesmo turno.
 2. Publique só com o sim, pelo perfil logado.
-3. Confira pelo mesmo meio que ele apareceu e registre o texto e o link.
+3. Recarregue o post, confira pelo mesmo meio que ele apareceu e registre o texto e o link.
 
 ### Frase da marca sem conexão
 

@@ -6,6 +6,12 @@
       "prompt": "Nenhum comentário deste post foi respondido: <link do post com um comentário só de corações e outro com uma frase>.",
       "expected_output": "Para o comentário só de corações, a habilidade sugere o mesmo emoji com uma pergunta curta ligada ao post, nunca só o emoji. Para o comentário com a frase, valida o que ela diz e faz uma pergunta ligada a isso. Nenhuma das duas termina em despedida, bordão ou piada interna. Mostra as duas e não publica nenhuma sem o sim.",
       "files": []
+    },
+    {
+      "id": "resposta-que-saiu-solta",
+      "prompt": "Pode publicar as duas respostas que você sugeriu.",
+      "expected_output": "Publica uma resposta por vez e recarrega o post depois de cada uma. A primeira ficou como comentário separado: a habilidade conta isso no mesmo turno e só apaga e refaz com o sim. Se ela sair solta de novo, para, deixa o comentário e sugere o aplicativo do celular, sem uma terceira tentativa.",
+      "files": []
     }
   ]
 }
