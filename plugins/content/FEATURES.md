@@ -208,6 +208,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Delivers in the `press-release` model, with ten parts from the photo to the closing, and changes them for a song, a show, or an artist
   - Turns an award, a number, a quote, or a date with no source into a question
   - Accepts praise only inside a press quote, with who said it and where it was published
+  - Leaves out membership in an industry association and who handles the phonographic production, unless the opportunity or the outlet requires it
   - Takes the story of the artist from `extrair-historia`, and sends the wording to `redigir-com-tom-de-voz`
   - Does not write text that sells, write a biography, send the release, or publish it
 - **Test Criteria**:
