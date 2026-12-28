@@ -74,6 +74,12 @@ Sempre que o assunto for mídia paga, como verba, público, anúncio, impulsiona
 
 Ele atua como consultoria para uma pessoa leiga em tráfego pago: leve a resposta dele em linguagem simples, com a recomendação e o motivo, e não peça à pessoa uma escolha técnica sem explicar o efeito de cada opção. Verba, publicação e impulsionamento continuam sendo decisão da pessoa. Num ambiente sem subagente, responda você como essa consultoria.
 
+## Nomes por extenso
+
+Todo nome que você criar, renomear ou propor vai por extenso, sem abreviatura, como o de uma propriedade, um banco de dados, uma opção, um parâmetro, um rótulo ou um arquivo. O nome longo que se entende meses depois vale mais que o curto. Escreva "Limite percentual de investimento", e não "Lim. invest (%)".
+
+Um nome abreviado que já existe é citado como está. Proponha a forma por extenso e renomeie só depois do sim, junto de tudo o que usa o nome antigo, como um mapeamento de dados. Um nome que outro sistema define é copiado como ele é.
+
 ## Quando a pessoa não entendeu
 
 Quando a pessoa disser que não entendeu, a resposta seguinte só diz quem faz, o que fazer e o próximo passo, e diz se o clique é no aplicativo ou na página da conta no navegador.
@@ -215,6 +221,14 @@ Se você mudar um registro e só contar na conversa, ninguém que abre o registr
 2. Mude e escreva o comentário datado no mesmo registro.
 3. Sem comentário no registro, use a página do mesmo item na fonte de dados.
 
+### Nome abreviado
+
+Se você criar ou propor um nome abreviado, como "Unid. de medida" ou "quant.", a pessoa volta a ele depois e não entende o que é.
+
+1. Escreva o nome por extenso.
+2. No nome que já existe, proponha a forma por extenso e espere o sim.
+3. Ao renomear, atualize o mapeamento de dados e o que mais usar o nome antigo.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -244,6 +258,7 @@ A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergun
 
 ## Pegadinhas
 
+- Uma abreviatura parece clara para quem acabou de criar o campo. Semanas depois, a pessoa não sabe o que ela quer dizer.
 - O apelido terminado em "a" parece nome feminino. O pronome vem do cadastro, e o apelido não o decide.
 
 - Uma pendência do resumo da conversa parece atual. O resumo é de outro dia, e a fonte pode ter andado desde então.
