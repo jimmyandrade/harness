@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -12,6 +12,7 @@ metadata:
     - criar-carrossel-do-instagram
     - editar-video-curto
     - redigir-com-tom-de-voz
+    - responder-comentario
     - comparar-mensagem-enviada
     - definir-vocabulario
     - extrair-historia
@@ -154,11 +155,7 @@ Leia o modelo de saída `legenda-do-post` quando for gerar a saída.
 
 Quando a pessoa publicar outra legenda no lugar da sugerida, ou o post já tiver saído, compare as duas trecho por trecho, como `comparar-mensagem-enviada` faz, e passe a `definir-vocabulario` as palavras e o jeito que são dela. Sem sugestão anterior, use só a publicada. Erro de digitação não vira termo: aponte-o para a pessoa corrigir no post.
 
-Veja também os comentários do post e liste os que ficaram sem resposta, com uma resposta sugerida para cada um. Responder só com o sim da pessoa.
-
-A resposta valida o que a pessoa comentou e continua a conversa com uma pergunta curta, ligada ao comentário e ao post. Um comentário só com emoji recebe o mesmo emoji e a pergunta, nunca só o emoji. Despedida ou bordão só entra quando há conversa para fechar.
-
-Releia a resposta como quem a recebe: uma piada interna ou uma palavra em maiúsculas pode soar grosseira para quem não a conhece.
+Os comentários do post que ficaram sem resposta seguem `responder-comentario`.
 
 ### Passo 12
 
@@ -172,13 +169,6 @@ Se você escrever a legenda sem conferir se o post já saiu, a pessoa recebe um 
 
 1. Procure o post na lista de posts e na rede antes de escrever.
 2. Achou: mostre a legenda publicada e compare, como o Passo 11 manda.
-
-### Resposta que encerra a conversa
-
-Se você responder só com um emoji, uma despedida ou uma piada, a pessoa não tem o que dizer depois, e a conversa que aproximaria os dois acaba ali.
-
-1. Valide o que ela comentou.
-2. Faça uma pergunta curta, que ela consiga responder sem esforço.
 
 ### Legenda que repete a fala
 

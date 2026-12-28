@@ -193,7 +193,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Does not choose the words of the brand voice, write the script, or publish the post
   - Reads in full what the project's knowledge base says about the network before writing, and links each source
   - Fits the hook in the part the network shows before "more", and shows that part in the answer
-  - Checks whether the post is already out before writing, compares the published caption with the suggested one, and lists the comments without a reply, each with an answer that validates it and asks a short question
+  - Checks whether the post is already out before writing and compares the published caption with the suggested one
   - Takes the tagged location from the record of the recording and asks for a chosen cover before the post goes out
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
@@ -245,3 +245,14 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
+
+### responder-comentario
+- **Stability**: experimental
+- **Description**: Answer the comments without a reply on the person's or the brand's own posts, in a way that keeps the conversation going
+- **Properties**:
+  - Lives at `plugins/content/skills/responder-comentario/SKILL.md`
+  - Validates the comment and asks a short question, and never answers with only an emoji
+  - Shows every answer in full and publishes only after a yes, from the profile that published the post
+  - Does not comment on another account's post, answer direct messages, or moderate
+- **Test Criteria**:
+  - [x] The skill is present at that path

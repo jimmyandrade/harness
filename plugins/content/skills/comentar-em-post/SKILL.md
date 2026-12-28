@@ -4,13 +4,14 @@ description: Use essa habilidade sempre que for comentar, em nome da marca, num 
 compatibility: Precisa de internet e de um meio que abra o Instagram com o perfil da marca, como o conector do Instagram Business, uma linha de comando, a API, o navegador do app ou a extensão do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-negociacao
     - escrever-legenda-do-post
     - escrever-link
     - redigir-com-tom-de-voz
+    - responder-comentario
     - usar-gerenciador-de-senhas
 ---
 
@@ -41,7 +42,7 @@ Redija o comentário curto, por `redigir-com-tom-de-voz`, no tom da marca e do p
 
 Comentário público em nome da marca é publicação. Mostre o texto completo à pessoa no mesmo turno em que pede o sim, e só publique com o sim, pelo perfil logado. Depois de publicar, confira pelo mesmo meio que o comentário apareceu.
 
-Comentário não é resposta: não responda a outras pessoas nem curta nada sem pedido.
+Comentário não é resposta: não responda a outras pessoas nem curta nada sem pedido. A resposta a quem comentou num post da própria marca segue `responder-comentario`.
 
 ### Passo 4
 
