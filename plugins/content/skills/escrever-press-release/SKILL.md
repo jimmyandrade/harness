@@ -3,7 +3,7 @@ name: escrever-press-release
 description: Escreve e revisa o release de música, álbum, show ou artista a partir de fatos confirmados. Usada quando a pessoa quer divulgar um lançamento à imprensa ou a uma premiação, mesmo sem dizer press release. NÃO serve para texto que vende, biografia, nem enviar o release.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - escrever-copywriting
     - evoluir-habilidade
@@ -67,6 +67,8 @@ Comece forte: as 2 ou 3 primeiras linhas decidem se a leitura continua. Depois, 
 
 Ao falar de estilo musical e de influências, explique com palavras que o público do veículo conhece, sem perder o envolvimento.
 
+A filiação a uma entidade do setor, como uma associação de autores, e quem cuida da produção fonográfica são dados de cadastro, não motivo para divulgar. Eles só entram quando a oportunidade ou o veículo que recebe o release exige.
+
 ### Passo 5
 
 Passe o texto por `redigir-com-tom-de-voz`. O registro continua formal e acessível.
@@ -82,6 +84,7 @@ Depois, confira cada item, corrija e repita até passar:
 - [ ] Nenhum título está todo em maiúsculas.
 - [ ] Não tem erro de ortografia, gramática nem concordância.
 - [ ] Todo fato tem fonte.
+- [ ] Não tem filiação a entidade do setor nem responsável pela produção fonográfica, salvo exigência de quem recebe.
 - [ ] Está adaptado ao público e ao veículo.
 
 ### Passo 6
@@ -116,6 +119,14 @@ Se você contar a vida do artista em ordem, o lançamento aparece tarde e quem l
 1. Volte ao que está sendo lançado e ponha isso no título e no resumo.
 2. Deixe da história só o que explica este projeto.
 
+### Dado de cadastro no release
+
+Se você fechar as realizações com a associação a que o artista é filiado, ou com quem cuida da produção fonográfica dele, a frase ocupa o lugar de uma conquista e não diz nada a quem lê.
+
+1. Leia o que a oportunidade ou o veículo pede.
+2. Sem essa exigência, tire a frase, mesmo com fonte.
+3. Com a exigência, ponha só o dado pedido.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -131,6 +142,7 @@ O elogio não tinha fonte na imprensa e ficou de fora. O título ficou "A compos
 ## Casos-limite
 
 - O release é para uma indicação ou um prêmio: inclua a formação. Nos outros casos, ela fica de fora.
+- O edital exige filiação a uma entidade do setor ou o responsável pela produção fonográfica: o dado entra, na forma que o edital pede.
 - Não há prêmio, matéria nem número que ajude: a parte de realizações sai, sem aviso no texto.
 - O texto já existe e a pessoa quer a revisão: rode a conferência do Passo 5 e mostre o que mudou e por quê.
 - O mesmo release vai para veículos diferentes: os fatos ficam iguais, e o resumo e o destaque mudam para cada um.
@@ -142,6 +154,7 @@ O elogio não tinha fonte na imprensa e ficou de fora. O título ficou "A compos
 - O elogio parece dar força ao título. No release, ele só vale na boca de um veículo de imprensa.
 - A história parece pedir uma biografia. Ela conta só a jornada até este projeto.
 - A formação parece obrigatória, porque tem lugar no modelo. Ela só entra quando valida a pessoa.
+- A filiação a uma associação de autores parece dar credibilidade. É cadastro, e só entra quando quem recebe exige.
 
 ## Scripts disponíveis
 
