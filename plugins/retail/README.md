@@ -83,6 +83,7 @@ flowchart LR
     projetar_layout_de_feira["projetar-layout-de-feira"]
   end
   subgraph photos["photos"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   analisar_expografia --> definir_expografia
@@ -99,6 +100,7 @@ flowchart LR
   associar_venda_a_pessoa --> rotular_item
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
+  auditar_publicacao_do_produto --> enquadrar_foto_de_produto
   auditar_publicacao_do_produto --> gerar_tabela_de_medidas
   auditar_publicacao_do_produto --> procurar_antes_de_perguntar
   auditar_publicacao_do_produto --> publicar_produto_fisico
@@ -165,6 +167,7 @@ flowchart LR
   procurar_venda --> procurar_antes_de_perguntar
   publicar_produto_fisico --> anexar_arquivo_no_notion
   publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata

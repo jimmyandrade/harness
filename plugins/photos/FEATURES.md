@@ -55,3 +55,14 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
   - [x] The server starts from a clean copy of the plugin folder
   - [x] Each protection listed in the README of the server has a test
   - [ ] Connect, pick, download, and disconnect validated with a real Google account
+
+### enquadrar-foto-de-produto
+- **Stability**: experimental
+- **Description**: Put the approved photo of a product on the format of each sales channel, with the whole garment and no AI, and fix a cropped link preview
+- **Properties**:
+  - Lives at `plugins/photos/skills/enquadrar-foto-de-produto/SKILL.md`, in the `photos` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Runs `frame_product_photo.py` of the `core`, and asks before replacing a photo that is live or publishing a theme
+  - `meta_debugger.js` asks the Meta Sharing Debugger to read a product link again and reads the preview, without logging in
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] Five photos of a live store were reframed and replaced
