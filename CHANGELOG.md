@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.198.0](https://github.com/jimmyandrade/harness/compare/v1.197.0...v1.198.0) (2026-12-28)
+
+
+### Features
+
+* **definir-perfil-social:** record why the person stopped following a profile ([#2325](https://github.com/jimmyandrade/harness/issues/2325)) ([d861fce](https://github.com/jimmyandrade/harness/commit/d861fced5956a914064ac40f7f22aa85bc3fe232))
+* **escrever-press-release:** keep registration data out of the release unless required ([#2327](https://github.com/jimmyandrade/harness/issues/2327)) ([2a49f18](https://github.com/jimmyandrade/harness/commit/2a49f1813e99eb6012b3e0f76b145262301e4262))
+* **home:** add the home plugin with a skill to open and correct a condominium occurrence ([#2318](https://github.com/jimmyandrade/harness/issues/2318)) ([9525361](https://github.com/jimmyandrade/harness/commit/95253613e21bd659b1d050867e643deab04d2e77))
+
+
+### Bug Fixes
+
+* **responder-comentario:** check that a reply stayed inside the conversation ([#2328](https://github.com/jimmyandrade/harness/issues/2328)) ([44c09d1](https://github.com/jimmyandrade/harness/commit/44c09d10bece58b762cb2dd53705d1f2a217c5b6))
+
 ## [1.197.0](https://github.com/jimmyandrade/harness/compare/v1.196.0...v1.197.0) (2026-12-28)
 
 
