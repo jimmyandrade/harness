@@ -5,7 +5,8 @@
     "version": "Versão",
     "aliases": "Aliases",
     "tags": "Tags",
-    "status": "Status"
+    "status": "Status",
+    "plugin": "Plugin"
   },
   "status_options": {
     "draft": "Rascunho",

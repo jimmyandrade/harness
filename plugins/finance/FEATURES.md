@@ -4,7 +4,7 @@ locale: en
 
 # finance
 
-Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing. How they relate is in `README.md`, in this folder.
+Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 

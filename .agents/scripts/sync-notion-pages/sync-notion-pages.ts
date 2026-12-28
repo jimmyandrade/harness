@@ -10,9 +10,9 @@
  * A setting missing there falls back to the instructions file of this harness (ADR 0009).
  * The project instructions file is published when it changes, when the mapping or
  * this publisher changes, or when the project moves the version of this harness.
- * Models in .agents/assets/templates go to the models database that
+ * Models in .agents/assets/templates and in plugins/<plugin>/assets/templates go to the models database that
  * .agents/mappings/template-page.notion.json names, or --template-mapping
- * (template-pages.ts). Without that file, models are left out (ADR 0012, ADR 0015).
+ * (template-pages.ts). Without that file, models are left out (ADR 0012, ADR 0015, ADR 0041).
  * With --include-core, the skills and models of this harness are published too, when
  * the project changes a mapping, a workflow, or its package files. Those are the
  * places where a project moves the version of this harness it uses.
@@ -58,7 +58,7 @@ import {
   coreTemplatesToPublish,
   DEFAULT_TEMPLATE_MAPPING_PATH,
   publishTemplates,
-  TEMPLATES_DIR,
+  TEMPLATE_PATHSPECS,
   templateNamesFromPaths,
   type TemplateMapping,
 } from "./template-pages.ts"
@@ -102,7 +102,7 @@ export async function main(argv: string[]): Promise<number> {
   const templateMapping = existsSync(join(root, templateMappingPath))
     ? (JSON.parse(readFileSync(join(root, templateMappingPath), "utf8")) as TemplateMapping)
     : null
-  const changedTemplates = templateNamesFromPaths(gitNames(root, base, head, [TEMPLATES_DIR]))
+  const changedTemplates = templateNamesFromPaths(gitNames(root, base, head, TEMPLATE_PATHSPECS))
   let templateNames: string[] = []
   let coreTemplateNames: string[] = []
   if (templateMapping) {

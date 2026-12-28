@@ -52,7 +52,7 @@ Check: `test -d node_modules/harness && echo ok` prints `ok`, and `npm approve-s
 ```bash
 cp -Rn node_modules/harness/examples/business-harness/. .
 mv -n .claude-plugin/plugin.example.json .claude-plugin/plugin.json
-cp -n node_modules/harness/.agents/assets/templates/agents-md.md AGENTS.md
+cp -n node_modules/harness/plugins/core/assets/templates/agents-md.md AGENTS.md
 grep -rl 'vX\.Y\.Z' .github .claude-plugin | while read -r file; do perl -pi -e "s/vX\.Y\.Z/$TAG/g" "$file"; done
 ```
 

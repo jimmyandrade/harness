@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "template-page",
   "title": "Model page",
-  "description": "A model in .agents/assets/templates, published as one page of the models database (ADR 0012). The mapping binds name and version; the other fields are written only when it binds them.",
+  "description": "A model in .agents/assets/templates or in the assets/templates folder of a plugin, published as one page of the models database (ADR 0012, ADR 0041). The mapping binds name and version; the other fields are written only when it binds them.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "description", "version", "body"],
@@ -32,6 +32,10 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "plugin": {
+      "type": ["string", "null"],
+      "minLength": 1
     },
     "body": {
       "type": "string",

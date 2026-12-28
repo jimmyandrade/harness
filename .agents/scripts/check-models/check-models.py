@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Check the frontmatter and the sections of every model in .agents/assets/templates.
+"""Check the frontmatter and the sections of every model in .agents/assets/templates and in each plugin.
 
 The project is HARNESS_ROOT, or the working directory when it is unset.
-A model is a Markdown file there whose frontmatter has `name`, as ADR 0012 and ADR 0015 decide.
+A model lives in plugins/<plugin>/assets/templates, and .agents/assets/templates leaves in 2.0 (ADR 0041).
+A model is a Markdown file in one of these folders whose frontmatter has `name`, as ADR 0012 and ADR 0015 decide.
 A file without frontmatter, or whose frontmatter has no `name`, is an output shape not yet written
 as a model, and the sync leaves it out of Notion, so it is not checked.
 A model has `name`, equal to the file name in ASCII kebab-case, `description`, and `metadata.version`
 as a double-quoted semver that rises when the file changes. `metadata.aliases` and `metadata.tags`
 are lists. Its body has the sections Contexto, Formato, and Estilo, in this order.
+Models are cited by name, so two folders of one project cannot have the same model.
 A model name that the core also uses stops the sync, so it fails here too.
 Exits 1 on a finding, and reports each one at its line, as a GitHub annotation in GitHub Actions.
 """
@@ -25,6 +27,8 @@ from pathlib import Path
 import yaml
 
 TEMPLATES = Path(".agents") / "assets" / "templates"
+PLUGIN_TEMPLATES = "plugins/*/assets/templates"
+MODEL_PATH = re.compile(r"^(?:\.agents|plugins/[^/]+)/assets/templates/([^/]+)\.md$")
 ALLOWED_FIELDS = {"name", "description", "metadata"}
 LIST_FIELDS = ("aliases", "tags")
 SECTIONS = ("Contexto", "Formato", "Estilo")
@@ -170,15 +174,30 @@ def model_errors(relative: Path, text: str, previous: str | None = None) -> list
 
 
 def model_files(root: Path) -> list[Path]:
-    folder = root / TEMPLATES
-    if not folder.is_dir():
-        return []
-    return sorted(path for path in folder.glob("*.md") if path.is_file())
+    """The files of the shared folder, then the files of each plugin."""
+    folders = [root / TEMPLATES, *sorted(root.glob(PLUGIN_TEMPLATES))]
+    return [path for folder in folders for path in sorted(folder.glob("*.md")) if path.is_file()]
 
 
 def reference() -> str:
     base = os.environ.get("CHECK_SKILL_BASE", "")
     return base if base and not set(base) <= {"0"} else "HEAD"
+
+
+def committed_paths(root: Path) -> dict[str, Path]:
+    """The path of each model in the reference commit, by name: a model can move between folders."""
+    result = subprocess.run(
+        ["git", "ls-tree", "-r", "-z", "--name-only", reference(), "--", TEMPLATES.as_posix(), "plugins"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    if result.returncode != 0:
+        return {}
+    return {match.group(1): Path(path) for path in result.stdout.split("\0") if (match := MODEL_PATH.match(path))}
 
 
 def committed(root: Path, relative: Path) -> str | None:
@@ -201,10 +220,15 @@ def check(root: Path, core: Path) -> list[Finding]:
         if core.resolve() != root.resolve()
         else set()
     )
+    earlier = committed_paths(root)
+    seen: dict[str, Path] = {}
     for path in model_files(root):
         relative = path.relative_to(root)
         text = path.read_text(encoding="utf-8")
-        found += model_errors(relative, text, committed(root, relative))
+        found += model_errors(relative, text, committed(root, earlier.get(path.stem, relative)))
+        other = seen.setdefault(path.stem, relative)
+        if other != relative:
+            found.append(Finding(relative, 1, f"the model {path.stem} is also at {other.as_posix()}; keep one"))
         name = model_name(text)
         if name in core_names:
             found.append(Finding(relative, 2, f"the core harness also has the model {name}; rename one of them"))

@@ -15,7 +15,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
-  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/`, `plugins/content/skills/`, `plugins/opportunities/skills/`, `plugins/photos/skills/` and `plugins/relationship/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/`, `plugins/content/agents/` and `plugins/relationship/agents/`, and `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `tratar-foto-de-moda`, and `gerar-foto-de-moda` of the `fashion` plugin, each by its own folder, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
+  - Its own agents are in `plugins/core/agents/`, listed one by one in `plugin.json`, as ADR 0042 decides
+  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/`, `plugins/content/skills/`, `plugins/opportunities/skills/`, `plugins/photos/skills/` and `plugins/relationship/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/`, `plugins/travel/agents/`, `plugins/content/agents/`, `plugins/opportunities/agents/`, `plugins/photos/agents/` and `plugins/relationship/agents/`, and `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `tratar-foto-de-moda`, and `gerar-foto-de-moda` of the `fashion` plugin, each by its own folder, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
@@ -54,7 +55,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Area plugin that finds, brings, and prepares photos and images, with a Google Photos MCP server
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/photos`, `strict: false`, skills from `./skills/`, the `google-photos` server, and the core as dependency. It has no agents
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/photos`, `strict: false`, skills from `./skills/`, the `google-photos` server, and the core as dependency. It has the `assistente-de-fotografia` and `hairstylist` agents
   - The server comes only with this plugin, as ADR 0037 decides. Its setup is in `plugins/photos/mcp/google-photos/README.md`
   - Until 2.0 the core loads the same skills, so with both on each skill shows twice
 - **Test Criteria**:
@@ -64,9 +65,9 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices (#2083)
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has no agents
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has the `coordenacao-de-viagens` agent
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The output model `registro-da-hospedagem` stays in `.agents/assets/templates`, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
+  - The lodging output models live in `plugins/travel/assets/templates/`, as ADR 0041 decides, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
   - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
@@ -76,7 +77,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of opportunities: fairs, public calls, events, applications, and the physical contact points that come from them (#884)
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has no agents
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has the `desenvolvimento-de-negocios` and `producao-cultural` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The ticket skills stay in the core, and `definir-pagamento-da-inscricao` stays in `finance`
   - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
@@ -96,6 +97,17 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder and agent files
   - [x] A skill name lives in one folder only
+
+### music and production
+- **Stability**: experimental
+- **Description**: Area plugins for music work (`music`) and for producing a show, an event, a shoot, or another cultural project (`production`) (#2317)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/music` and `./plugins/production`, `strict: false`, and the core as dependency. They start with agents, and their skills go into `./skills/`, listed in the marketplace when the first one arrives
+  - The core does not load them, so a project enables them now, next to the core, without a repeated name
+  - The music agent `booker` sells shows. A stand at a fashion fair goes to `desenvolvimento-de-negocios`, in `opportunities`. The production agent `contratante-de-show` hires a show for an event
+- **Test Criteria**:
+  - [x] The marketplace lists both plugins with the core as dependency, and the core does not list their agents
+  - [x] Every agent file has a name and a description, and none is in the root `agents/` folder
 
 ### vocabulary
 - **Stability**: experimental
@@ -183,9 +195,9 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - A changed skill must raise `metadata.version` above its copy at `base` when `base` and `head` are given, and above its copy at `HEAD` otherwise
   - When a skill declares `metadata.related`, each name must be a skill in the project or in the core, and every skill the body cites must be listed. A citation is a skill name between backticks in prose, or a name in a Mermaid diagram; a plain name in prose is not one
   - `Considerar grupos de oportunidades` is `sim` or `não`. When it is `sim` for `criar-oportunidade` or `definir-grupo-de-oportunidades`, and the project has the opportunity mapping `.agents/mappings/oportunidades.notion.json`, that mapping must bind the logical field `group`
-  - When a skill declares `metadata.models`, each name must be a file in `.agents/assets/templates/` of the project or of the core, every model the body cites between backticks must be listed, and the body cites no model by path, as ADR 0016 decides
+  - When a skill declares `metadata.models`, each name must be a file in `.agents/assets/templates/` or `plugins/<plugin>/assets/templates/`, of the project or of the core, every model the body cites between backticks must be listed, and the body cites no model by path, as ADR 0016 decides
   - `Banco de modelos no Notion` is the link of a Notion database or its `collection://` data source
-  - Each model in `.agents/assets/templates/`, a file whose frontmatter has `name`, needs `name` equal to the file name in ASCII kebab-case, `description`, and `metadata.version` as a double-quoted semver that rises when the file changes. `metadata.aliases` and `metadata.tags` are lists, and the body has `## Contexto`, `## Formato`, and `## Estilo`, in this order. A model name the core also uses fails. Files without frontmatter or without `name` are not models and are not checked
+  - Each model in `.agents/assets/templates/` and in `plugins/<plugin>/assets/templates/`, a file whose frontmatter has `name`, needs `name` equal to the file name in ASCII kebab-case, `description`, and `metadata.version` as a double-quoted semver that rises when the file changes. `metadata.aliases` and `metadata.tags` are lists, and the body has `## Contexto`, `## Formato`, and `## Estilo`, in this order. A model name in two folders, or one the core also uses, fails. A model that moves between folders keeps its version. Files without frontmatter or without `name` are not models and are not checked
   - Each Gherkin file in a skill's `features/` starts with `# language: <locale.gherkin>`. With `pt`, every Given starts with `Dado que`, because `Dado` is the reserved keyword and does not agree with the noun
 - **Test Criteria**:
   - [x] A project block without a limit uses the core limit, and a misspelled key or a wrong type fails
@@ -213,7 +225,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - `include-core` also publishes the skills of the core harness into the caller's Notion
   - The `sync-skills` example workflow runs it on each release, with the previous release as `base`, after `check-skill`. A Release Please workflow calls it, and a person can run it by hand with another `base`
   - Publishes every changed skill. A `notion` or `internal` field in the file does not leave it out
-  - With a model mapping, `.agents/mappings/template-page.notion.json` or `template-mapping`, publishes each changed model of `.agents/assets/templates/` as a page of the models database, with the file body as the page body. The mapping binds `name` and `version`, and the other properties only when it names them. A change to that mapping republishes every model. Without it, no model is published
+  - With a model mapping, `.agents/mappings/template-page.notion.json` or `template-mapping`, publishes each changed model of `.agents/assets/templates/` and of `plugins/<plugin>/assets/templates/` as a page of the models database, with the file body as the page body. The mapping binds `name` and `version`, and the other properties only when it names them, such as `plugin`, the plugin that holds the model. A change to that mapping republishes every model. Without it, no model is published
   - A model page is found by its name, or else by one of its `metadata.aliases`, so it replaces a page a person created with another title. A removed model keeps its page. A file without `name` in frontmatter is logged as skipped
 - **Test Criteria**:
   - [x] A mapping can rename every status option

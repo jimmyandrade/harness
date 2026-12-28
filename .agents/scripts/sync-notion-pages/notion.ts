@@ -27,6 +27,7 @@ export type PageProperties = Record<
   | { title: RichText[] }
   | { rich_text: RichText[] }
   | { multi_select: { name: string }[] }
+  | { select: { name: string } | null }
   | { status: { name: string } }
 >
 

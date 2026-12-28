@@ -17,6 +17,7 @@ sys.modules["check_models"] = models
 spec.loader.exec_module(models)
 
 RELATIVE = Path(".agents/assets/templates/reel-do-instagram.md")
+PLUGIN_TEMPLATES = Path("plugins/content/assets/templates")
 
 MODEL = """---
 name: reel-do-instagram
@@ -112,6 +113,43 @@ class ModelTest(unittest.TestCase):
             for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "one"]):
                 subprocess.run(["git", *args], cwd=project, env=env, check=True)
             path.write_text(MODEL.replace("Para montar", "Para criar"), encoding="utf-8")
+            found = models.check(Path(project), Path(project))
+            self.assertEqual([finding.message for finding in found], ["metadata.version must increase when the model changes"])
+
+    def test_a_model_in_a_plugin_is_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as project:
+            folder = Path(project) / PLUGIN_TEMPLATES
+            folder.mkdir(parents=True)
+            (folder / "reel-do-instagram.md").write_text(MODEL.replace("## Estilo", "## Tom"), encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+            found = models.check(Path(project), Path(project))
+            self.assertEqual([finding.file for finding in found], [PLUGIN_TEMPLATES / "reel-do-instagram.md"])
+
+    def test_a_name_in_two_folders_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as project:
+            for relative in (RELATIVE.parent, PLUGIN_TEMPLATES):
+                (Path(project) / relative).mkdir(parents=True)
+                (Path(project) / relative / "reel-do-instagram.md").write_text(MODEL, encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+            found = models.check(Path(project), Path(project))
+            self.assertEqual(
+                [(finding.file, finding.message) for finding in found],
+                [(PLUGIN_TEMPLATES / "reel-do-instagram.md", "the model reel-do-instagram is also at .agents/assets/templates/reel-do-instagram.md; keep one")],
+            )
+
+    def test_a_moved_model_is_compared_with_its_earlier_path(self) -> None:
+        with tempfile.TemporaryDirectory() as project:
+            git = ["git", "-c", "user.email=t@example.com", "-c", "user.name=t"]
+            earlier = Path(project) / RELATIVE
+            earlier.parent.mkdir(parents=True)
+            earlier.write_text(MODEL, encoding="utf-8")
+            for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "one"]):
+                subprocess.run([*git, *args], cwd=project, check=True)
+            moved = Path(project) / PLUGIN_TEMPLATES / "reel-do-instagram.md"
+            moved.parent.mkdir(parents=True)
+            earlier.rename(moved)
+            self.assertEqual(models.check(Path(project), Path(project)), [])
+            moved.write_text(MODEL.replace("Para montar", "Para criar"), encoding="utf-8")
             found = models.check(Path(project), Path(project))
             self.assertEqual([finding.message for finding in found], ["metadata.version must increase when the model changes"])
 
