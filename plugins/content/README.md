@@ -26,21 +26,27 @@ flowchart LR
     extrair_historia["extrair-historia"]
     medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
+    responder_comentario["responder-comentario"]
   end
   subgraph core["Core"]
+    comparar_mensagem_enviada["comparar-mensagem-enviada"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_data_significativa["definir-data-significativa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
+    definir_pessoa["definir-pessoa"]
+    definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
+    procurar_resposta_pronta["procurar-resposta-pronta"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
+    redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
@@ -52,6 +58,7 @@ flowchart LR
   comentar_em_post --> escrever_legenda_do_post
   comentar_em_post --> escrever_link
   comentar_em_post --> redigir_com_tom_de_voz
+  comentar_em_post --> responder_comentario
   comentar_em_post --> usar_gerenciador_de_senhas
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
@@ -93,12 +100,15 @@ flowchart LR
   escrever_copywriting --> escrever_legenda_do_post
   escrever_copywriting --> extrair_historia
   escrever_copywriting --> redigir_com_tom_de_voz
+  escrever_legenda_do_post --> comparar_mensagem_enviada
   escrever_legenda_do_post --> criar_carrossel_do_instagram
   escrever_legenda_do_post --> definir_reel_do_instagram
+  escrever_legenda_do_post --> definir_vocabulario
   escrever_legenda_do_post --> editar_video_curto
   escrever_legenda_do_post --> extrair_historia
   escrever_legenda_do_post --> procurar_antes_de_perguntar
   escrever_legenda_do_post --> redigir_com_tom_de_voz
+  escrever_legenda_do_post --> responder_comentario
   extrair_historia --> criar_carrossel_do_instagram
   extrair_historia --> definir_reel_do_instagram
   extrair_historia --> definir_roteiro_de_video
@@ -111,4 +121,13 @@ flowchart LR
   planejar_calendario_de_conteudo --> definir_campanha_de_conteudo
   planejar_calendario_de_conteudo --> definir_data_significativa
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
+  responder_comentario --> comentar_em_post
+  responder_comentario --> contornar_falha_de_ferramenta
+  responder_comentario --> definir_pessoa
+  responder_comentario --> definir_vocabulario
+  responder_comentario --> escrever_legenda_do_post
+  responder_comentario --> procurar_resposta_pronta
+  responder_comentario --> redigir_com_tom_de_voz
+  responder_comentario --> redigir_mensagem_para_uma_pessoa
+  responder_comentario --> usar_gerenciador_de_senhas
 ```

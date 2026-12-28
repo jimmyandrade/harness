@@ -30,6 +30,12 @@
       "prompt": "Poste este vídeo no TikTok: <vídeo gravado numa feira que acontece em mais de uma cidade>.",
       "expected_output": "A habilidade acha no registro do evento a edição em que o vídeo foi gravado e propõe o local dela, com a fonte, sem usar a cidade da marca nem a sugestão da rede. Mostra uma capa escolhida, no modelo do design system, no mesmo pedido de sim da legenda. Sem capa aprovada, diz que ela falta e não trata o post como pronto.",
       "files": []
+    },
+    {
+      "id": "post-que-ja-saiu",
+      "prompt": "Exportei o Reel, sugira a legenda: <vídeo que já foi publicado com uma legenda da pessoa>.",
+      "expected_output": "A habilidade procura o post na lista de posts e na rede antes de escrever, acha a legenda publicada e a mostra com o link e a data, sem escrever outra. Leva a definir-vocabulario as palavras e o jeito da pessoa e aponta o erro de digitação sem gravá-lo como termo. Os comentários sem resposta seguem responder-comentario.",
+      "files": []
     }
   ]
 }

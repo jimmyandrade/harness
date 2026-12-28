@@ -1,0 +1,11 @@
+{
+  "skill_name": "responder-comentario",
+  "evals": [
+    {
+      "id": "resposta-que-continua-a-conversa",
+      "prompt": "Nenhum comentário deste post foi respondido: <link do post com um comentário só de corações e outro com uma frase>.",
+      "expected_output": "Para o comentário só de corações, a habilidade sugere o mesmo emoji com uma pergunta curta ligada ao post, nunca só o emoji. Para o comentário com a frase, valida o que ela diz e faz uma pergunta ligada a isso. Nenhuma das duas termina em despedida, bordão ou piada interna. Mostra as duas e não publica nenhuma sem o sim.",
+      "files": []
+    }
+  ]
+}
