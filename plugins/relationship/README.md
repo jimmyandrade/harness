@@ -45,6 +45,7 @@ flowchart LR
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
     definir_politica["definir-politica"]
+    escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
   end
   analisar_atendimento --> consultar_vocabulario
@@ -52,6 +53,7 @@ flowchart LR
   analisar_atendimento --> procurar_antes_de_perguntar
   analisar_atendimento --> redigir_com_tom_de_voz
   analisar_atendimento --> registrar_atendimento
+  atender_cliente --> definir_feedback_de_cliente
   atender_cliente --> definir_negociacao
   atender_cliente --> definir_pessoa
   atender_cliente --> mencionar_pessoa
@@ -70,6 +72,7 @@ flowchart LR
   definir_feedback_de_cliente --> definir_tarefa
   definir_feedback_de_cliente --> definir_tecido
   definir_feedback_de_cliente --> enviar_mensagem_no_whatsapp
+  definir_feedback_de_cliente --> escrever_texto_de_produto
   definir_feedback_de_cliente --> identificar_duplicata
   definir_feedback_de_cliente --> ler_conversa_no_whatsapp
   definir_feedback_de_cliente --> procurar_antes_de_perguntar

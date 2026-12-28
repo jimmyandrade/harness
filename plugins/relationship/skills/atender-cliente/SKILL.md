@@ -3,8 +3,9 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
+    - definir-feedback-de-cliente
     - definir-negociacao
     - definir-pessoa
     - mencionar-pessoa
@@ -48,6 +49,10 @@ Escolha um próximo passo: pergunta, retomada, prova, reserva, pagamento, entreg
 Vá para o fechamento quando a pessoa já sabe o que precisa para decidir, como preço, disponibilidade, fotos e prazo. Com uma lacuna, pergunte só o que falta. Não pressione quem ainda pesquisa, está em dúvida sobre o produto ou mostra pouca intenção.
 
 No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamento`, pela etapa, urgência, valor, logística e agenda da equipe. Ir até a pessoa é uma conveniência oferecida, sem insistência. Ajude a responder onde, quando e como pagar, com pergunta fechada ou semiaberta.
+
+Antes de oferecer um produto, leia as objeções que a pessoa já fez e as que o produto já recebeu, e ofereça já com a resposta a elas, também a quem nunca as fez.
+
+Numa objeção, responda sempre com uma proposta, como outro jeito de usar o produto, e registre-a por `definir-feedback-de-cliente`, que guarda o histórico e leva a resposta ao texto do produto.
 
 ### Passo 4
 
