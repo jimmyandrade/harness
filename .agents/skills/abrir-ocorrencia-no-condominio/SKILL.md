@@ -3,7 +3,7 @@ name: abrir-ocorrencia-no-condominio
 description: Abre, corrige e acompanha uma ocorrência no portal do condomínio, como o Bydoor, com o relato, os pedidos e as fotos aprovados. Usada quando a pessoa quer registrar um problema do prédio, mesmo sem dizer ocorrência. NÃO serve para enviar e-mail à administração, avisar vizinhos nem dar parecer jurídico.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - anexar-arquivo
     - enviar-email
@@ -98,6 +98,12 @@ O mesmo erro pode estar num e-mail ou numa mensagem sobre o caso. Corrija o que 
 
 Para saber em que pé está, leia o status e o andamento no portal, e a resposta que chegou por e-mail. Compare com cada pedido e diga qual foi atendido, qual foi recusado, com o motivo, e qual ficou sem resposta.
 
+No Bydoor, abra a ocorrência pela lista, em Ocorrências. Os detalhes trazem o protocolo, o status, quem alterou por último e as abas ANDAMENTO, IMAGENS e ARQUIVOS, com a quantidade de cada anexo.
+
+Se o andamento só tem texto da pessoa, a administração não respondeu por ali, mesmo que tenha respondido por e-mail. Diga as duas coisas, e ofereça registrar na ocorrência o que veio por e-mail, para o histórico ficar completo.
+
+Confira também se as fotos continuam anexadas. Se a pessoa perdeu as originais, ofereça baixar as do portal, e baixe só com o sim.
+
 Prazo vencido sem resposta vai à pessoa com o próximo passo possível, como cobrar por escrito ou levar o caso ao órgão público que cuida do assunto. Quem decide é ela.
 
 ### Passo 8
@@ -152,6 +158,8 @@ Respondi na própria ocorrência com a hora certa e disse que os pedidos continu
 - No Bydoor, o envio não mostra o protocolo: a página volta para a lista, e ele aparece no começo da linha da ocorrência.
 - No Bydoor, o destinatário "Administração (Público)" marca a ocorrência que outros moradores veem. O formulário de abertura não pergunta isso: confira na lista como a sua ficou.
 - A resposta nova entra acima do texto original no andamento. O erro continua visível embaixo.
+- No Bydoor, a ocorrência aberta pelo Painel, em Últimas Ocorrências, é só um resumo, sem o protocolo e sem as fotos. Os detalhes completos abrem pela lista.
+- No Bydoor, Remover fica ao lado de Download em cada foto, e REMOVER OCORRÊNCIA ao lado de RESPONDER OCORRÊNCIA. Confira o botão num print antes de clicar.
 - Uma ocorrência com o status "Em Andamento" parece atendida. Ela pode estar parada há meses: vale a data do último andamento.
 
 ## Scripts disponíveis
