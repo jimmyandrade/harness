@@ -16,7 +16,7 @@ const AREAS = [...LOADED_BY_CORE, "music", "production"]
 const MOVED_FROM_CORE = [
   ...["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"].map((name) => `plugins/fashion/skills/${name}`),
   ...["definir-fonograma", "definir-obra-musical"].map((name) => `plugins/music/skills/${name}`),
-  "plugins/production/skills/abrir-vendas-na-tiqueteira",
+  ...["abrir-vendas-na-tiqueteira", "definir-lote-de-ingresso"].map((name) => `plugins/production/skills/${name}`),
 ]
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }

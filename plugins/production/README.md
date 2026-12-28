@@ -12,9 +12,11 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph production["production"]
     abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
-  end
-  subgraph core["Core"]
     definir_lote_de_ingresso["definir-lote-de-ingresso"]
   end
+  subgraph finance["finance"]
+    definir_conta_bancaria["definir-conta-bancaria"]
+  end
   abrir_vendas_na_tiqueteira --> definir_lote_de_ingresso
+  definir_lote_de_ingresso --> definir_conta_bancaria
 ```

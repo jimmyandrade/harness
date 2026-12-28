@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Changes ADR 0039 for `abrir-vendas-na-tiqueteira`.
+Accepted. Changes ADR 0039 for `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`.
 
 ## Context
 
@@ -15,12 +15,12 @@ ADR 0042 created the `music` and `production` plugins with agents only. The skil
 ## Decision
 
 - `definir-fonograma` and `definir-obra-musical` move to `music`.
-- `abrir-vendas-na-tiqueteira` moves to `production`, since only who produces an event opens its sales.
-- `garantir-ingresso` stays in the core, since it serves who attends an event. `definir-lote-de-ingresso` stays there for now: this decision covers only the three skills above.
-- Each skill keeps its name. Until 2.0 the core lists the three by their own folders, so every `core:<name>` keeps working, and it still does not load the rest of the two plugins.
+- `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso` move to `production`, since only who produces an event sets its ticket batches and opens its sales.
+- `garantir-ingresso` stays in the core, since it serves who attends an event.
+- Each skill keeps its name. Until 2.0 the core lists the four by their own folders, so every `core:<name>` keeps working, and it still does not load the rest of the two plugins.
 
 ## Consequences
 
-- From 2.0 on, a project that uses one of the three enables its plugin.
+- From 2.0 on, a project that uses one of the four enables its plugin.
 - Until 2.0, a project with the core and one of the two plugins sees the moved skills twice.
 - A Cursor project that links only `.agents/skills` no longer sees them.

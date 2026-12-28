@@ -74,7 +74,6 @@ flowchart LR
     definir_link_rastreavel["definir-link-rastreavel"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
-    definir_lote_de_ingresso["definir-lote-de-ingresso"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
     definir_okr["definir-okr"]

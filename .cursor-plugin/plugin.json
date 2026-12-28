@@ -23,6 +23,7 @@
     "./plugins/fashion/skills/gerar-foto-de-moda/",
     "./plugins/music/skills/definir-fonograma/",
     "./plugins/music/skills/definir-obra-musical/",
-    "./plugins/production/skills/abrir-vendas-na-tiqueteira/"
+    "./plugins/production/skills/abrir-vendas-na-tiqueteira/",
+    "./plugins/production/skills/definir-lote-de-ingresso/"
   ]
 }
