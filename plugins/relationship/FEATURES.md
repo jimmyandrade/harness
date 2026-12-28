@@ -36,6 +36,8 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
 - **Description**: Record the feedback of a customer
 - **Properties**:
   - Lives at `plugins/relationship/skills/definir-feedback-de-cliente/SKILL.md`, which the `core` also loads until 2.0
+  - Follows the output model `registro-de-feedback`: every fact goes to its own property, with the product as a relation, and the page body keeps only the filling guidance
+  - Records the reply that was really sent in the loop closure, apart from the suggested one
 - **Test Criteria**:
 
 ### registrar-atendimento
