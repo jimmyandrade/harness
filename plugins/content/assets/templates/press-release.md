@@ -2,7 +2,7 @@
 name: press-release
 description: Formato do press release, com a foto, o título, o resumo, a história, a formação opcional, as realizações, o que está sendo lançado, os objetivos, o contato e o encerramento, e com o que muda para música, show e artista.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -58,6 +58,8 @@ Esta parte dá credibilidade e destaca a experiência.
 - **Redes sociais:** <seguidores, curtidas, visualizações e alcance nas principais redes, com a data da medição, quando mostram uma boa gestão delas>
 
 Pode ser citado um jornal, um blog, outro artista, um profissional da indústria ou um crítico musical reconhecido.
+
+A filiação a uma entidade do setor e quem cuida da produção fonográfica não são realização: ficam de fora, salvo quando a oportunidade ou o veículo exige.
 
 ### 7. O que está sendo lançado
 
