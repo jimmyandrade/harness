@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
@@ -54,6 +54,8 @@ Antes de oferecer um produto, leia as objeções que a pessoa já fez e as que o
 
 Numa objeção, responda sempre com uma proposta, como outro jeito de usar o produto, e registre-a por `definir-feedback-de-cliente`, que guarda o histórico e leva a resposta ao texto do produto.
 
+A proposta convida a pessoa a imaginar o uso, como "imagina com um cinto", e traz um caso real de quem usou assim, quando a pessoa que opera a sessão ou o registro o confirmam. Vale também para os produtos parecidos, e a mensagem diz isso. Ela não precisa terminar em pergunta.
+
 ### Passo 4
 
 Ao falar de preço, não cite ferramenta de precificação, remarcação nem o motivo interno da mudança: diga o benefício para a pessoa. A palavra para a condição vem do vocabulário.
@@ -68,7 +70,7 @@ No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem in
 
 ### Passo 6
 
-Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Registre a troca por `definir-negociacao`. A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
+Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a. Registre a troca por `definir-negociacao`. A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
