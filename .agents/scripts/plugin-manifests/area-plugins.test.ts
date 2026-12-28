@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship"]
+const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship", "home"]
 
 /** Every area plugin. Each one holds skills, agents, or both. The core does not load music and production, so a project that does not enable them does not carry their catalog (#2317). */
 const AREAS = [...LOADED_BY_CORE, "music", "production"]

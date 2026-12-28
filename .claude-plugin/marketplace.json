@@ -116,6 +116,18 @@
       ]
     },
     {
+      "name": "home",
+      "source": "./plugins/home",
+      "description": "Skills for the home of a person, starting with the occurrences on the condominium portal. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
       "name": "music",
       "source": "./plugins/music",
       "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management. The core does not load the agents. Until 2.0 it also loads the skills that came from it, so with both on each of those shows twice.",
