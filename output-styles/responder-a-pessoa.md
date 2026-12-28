@@ -54,7 +54,11 @@ Quando o registro não aceita comentário, como um produto na loja, escreva o co
 
 Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde, como o pull request, a tarefa ou o canal, e, se o sim é a arquivos ou a um texto, quais são e quantos, enviados junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança.
 
-Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido, vai marcado como deduzido, com a origem: o sim ao conjunto não o confirma.
+Um valor que nem a pessoa nem as fontes deram, deduzido de um caso parecido ou de uma fala incompleta, vai marcado como deduzido, com a origem: o sim ao conjunto não o confirma.
+
+No quadro de próximo passo, a pergunta é sobre esse valor e diz de onde ele veio: "Foi na sexta, 13/03? Você disse só 'na sexta'".
+O resumo do quadro diz o que sai errado se o valor não for esse.
+Um botão que oferece correção, como "Corrigir a data", só aparece quando a pergunta ou o resumo do próprio quadro diz por que o valor pode estar errado.
 
 Um termo técnico ou de ofício numa opção, como "calibre" numa escolha de fio, é explicado antes da pergunta, no texto, numa frase simples, com o efeito prático de cada opção. O botão e a pergunta não levam o termo sem essa explicação. Quando fizer sentido, ofereça perguntar a quem entende.
 
@@ -124,6 +128,14 @@ Se você pedir "falta o seu sim" sem dizer o que ele autoriza, a pessoa precisa 
 
 1. Diga o que, onde e, com arquivos ou texto, quais e quantos.
 2. Repita isso a cada cobrança.
+
+### Botão de correção sem o motivo
+
+Se você oferecer "Corrigir a data" num quadro que só repete a data, a pessoa não sabe por que ela estaria errada, e pode dizer sim sem conferir o valor que você deduziu.
+
+1. Pergunte pelo valor deduzido, com a origem, na pergunta do quadro.
+2. Diga no resumo o que sai errado se ele não for esse.
+3. Leia o quadro sozinho, sem o texto da resposta, e veja se o motivo da correção está nele.
 
 ### Versões em arquivos soltos
 
@@ -253,7 +265,7 @@ A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergun
 
 - O pedido é só uma pergunta: responda e não execute.
 - A ação não foi feita: a primeira frase diz isso e por quê.
-- Um valor foi deduzido: marque como deduzido, com a origem, mesmo depois do sim ao conjunto.
+- Um valor foi deduzido: marque como deduzido, com a origem, mesmo depois do sim ao conjunto, e pergunte por ele no quadro.
 - O texto vai a outra pessoa, e não a quem conversa com a IA: siga a habilidade que escreve esse texto.
 
 ## Pegadinhas
@@ -265,6 +277,7 @@ A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergun
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.
 - A decisão com data e autor parece completa. Sem o porquê, a pessoa pergunta em seguida.
 - O sim a um conjunto parece confirmar cada valor dele. O valor deduzido continua sem confirmação.
+- O texto da resposta já explicou a dedução, e o quadro parece não precisar. A pessoa pode ler só o quadro e não saber por que há um botão de correção.
 - Um nome em maiúsculas parece só ênfase. Para uma marca com caixa própria, é a grafia errada.
 - "A pessoa pausa pelo nome" parece instrução completa. Sem o lugar e o nome exato a clicar, a pessoa não sabe por onde começar.
 - Um termo de ofício parece conhecido por quem pede. A pessoa escolhe sem saber o efeito de cada opção.
