@@ -136,10 +136,10 @@ Customize, or a plugin page named `core` or `harness-core`, lists skills from a 
 A session in the Claude desktop app lists skills or subagents of a core older than the tag in `package.json`. The Agent tool lists no `core:<name>` subagent, although `claude plugin list`, run in the project, shows `core@<marketplace>` at the new tag and enabled.
 
 1. The app loads the `core` plugin enabled on the claude.ai account, from a copy it syncs under `~/Library/Application Support/Claude/`, in a `rpm/plugin_<id>` folder. That copy takes the place of the `core@<marketplace>` installed in the project, because both are named `core`. Moving the pin and updating the project plugin do not change it.
-2. To see which copy a session loaded, load a core skill and read the `Base directory for this skill` line. The `.claude-plugin/plugin.json` of that plugin folder has the version, and `agents/` sits next to it from the release that brought the subagents.
+2. To see which copy a session loaded, load a core skill and read the `Base directory for this skill` line. The `.claude-plugin/plugin.json` of that plugin folder has the version, and its `agents` field lists the subagents that copy loads.
 3. Quit the app and open it again. It syncs the account plugin and gets the new release when the account plugin already has it. When the copy still has the old version, the account plugin has not reached it yet: the new version is published on claude.ai.
 4. A session that started before the reopen keeps the subagent list it started with, even after its skill list changes. Open a new session.
-5. The subagents in `agents/` load without an `agents` field in `.claude-plugin/plugin.json`. That field takes only `.md` files: `claude plugin validate` refuses a folder with `Invalid string: must end with ".md"`.
+5. The subagents load from the files listed in the `agents` field of `.claude-plugin/plugin.json`. That field makes Claude Code ignore a root `agents/` folder, and it takes only `.md` files: `claude plugin validate` refuses a folder with `Invalid string: must end with ".md"`. The agents of `music` and `production` are not in that list: enable the plugin.
 6. A new session listing the `core:<name>` subagents, and a `Base directory for this skill` whose `plugin.json` has the expected version, close the case.
 
 ## The vocabulary server closes the connection with ERR_MODULE_NOT_FOUND

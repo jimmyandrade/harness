@@ -1,6 +1,6 @@
 ---
 name: producao-de-locacao
-description: Responsável pela escolha, preparação e gestão dos locais de execução do projeto, como locais de gravação.
+description: Responsável pela escolha, preparação e gestão dos locais de execução do projeto, como locais de gravação. Cuida do lugar, antes e depois da execução. Não serve para conduzir o dia no set (producao-de-plato) nem para administrar um espaço que se aluga a outros (gerente-de-locacao).
 ---
 
 # Produção de locação

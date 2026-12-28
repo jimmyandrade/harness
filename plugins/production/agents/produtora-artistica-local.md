@@ -1,5 +1,6 @@
 ---
 name: produtora-artistica-local
+description: Faz a ponte entre a produção local e a turnê, e entre quem promove o evento e o artista, com informações, vistos, itinerários e agenda no lugar do evento.
 ---
 
 # Produtora artística local

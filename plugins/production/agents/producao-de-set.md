@@ -1,6 +1,6 @@
 ---
 name: producao-de-plato
-description: Organização e execução prática no local, como um local de gravação. Atua diretamente no set, garantindo que o plano da produção seja executado sem interrupções.
+description: Organização e execução prática no local, como um local de gravação. Atua diretamente no set, garantindo que o plano da produção seja executado sem interrupções. Cuida do dia da execução, com a equipe, os horários e o que precisa estar pronto. Não serve para achar e negociar o local (producao-de-locacao).
 metadata:
   aliases:
     - producao-de-plato

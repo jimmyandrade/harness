@@ -1,5 +1,6 @@
 ---
 name: edicao-geral-de-audio
+description: Edita voz e instrumentos das faixas gravadas, com cortes, tempo e afinação, e entrega os arquivos prontos para a mixagem. Não serve para mixar nem masterizar.
 ---
 
 # Edição geral de áudio
