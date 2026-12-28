@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -22,6 +22,7 @@ metadata:
     - definir-vocabulario
     - procurar-agenda
     - perfilar-tom-de-voz
+    - escolher-canal-de-resposta
     - evoluir-habilidade
 ---
 
@@ -59,6 +60,8 @@ Antes de rascunhar para quem já conversou conosco, inclusive a conversa que alg
 Quando a conversa só tem uma mensagem nossa, sem resposta, ou o número não é confirmado como o da pessoa, a abertura confirma o número antes de qualquer pedido: diga o nome, lembre quando vocês se falaram e pergunte se esse ainda é o telefone dela, com o nome completo. O pedido vem depois, na mesma mensagem, chamando-a pelo primeiro nome. Quem receber o texto sem ser ela entende a pergunta e não vê o assunto como se fosse dele.
 
 Leia também as mensagens de hoje: a saudação do período sai uma vez por dia, quando a conversa recomeça. Com saudação nossa já enviada hoje, ou conversa em andamento, com troca de mensagens nos últimos minutos, a seguinte começa direto, sem bom dia, boa tarde nem boa noite, mesmo que a pessoa tenha saudado: responda ao que ela perguntou.
+
+O canal e o envio de produto seguem `escolher-canal-de-resposta`.
 
 ### Passo 3
 
