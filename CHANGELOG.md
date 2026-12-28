@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.197.0](https://github.com/jimmyandrade/harness/compare/v1.196.0...v1.197.0) (2026-12-28)
+
+
+### Features
+
+* **content:** check whether a post is already out and answer its comments ([#2314](https://github.com/jimmyandrade/harness/issues/2314)) ([86b7542](https://github.com/jimmyandrade/harness/commit/86b7542a85f4d9890e5aa41caf2cae3c711bb7ba))
+* **escrever-press-release:** write a press release from confirmed facts ([#2316](https://github.com/jimmyandrade/harness/issues/2316)) ([d1316dd](https://github.com/jimmyandrade/harness/commit/d1316ddf81587bf416440a548068b9d6dd7494f9))
+* move the root agents into plugins and add music and production ([#2320](https://github.com/jimmyandrade/harness/issues/2320)) ([353b9de](https://github.com/jimmyandrade/harness/commit/353b9deb39a86352da6e8bbe027486574c4c41e9))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** explain a deduced value in the next-step box ([#2322](https://github.com/jimmyandrade/harness/issues/2322)) ([ef4294a](https://github.com/jimmyandrade/harness/commit/ef4294ae7eecfa37d416fa12e525d27245f81c45))
+
 ## [1.196.0](https://github.com/jimmyandrade/harness/compare/v1.195.0...v1.196.0) (2026-12-28)
 
 
