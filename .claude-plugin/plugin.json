@@ -20,7 +20,10 @@
     "./plugins/fashion/skills/cadastrar-foto-de-moda/",
     "./plugins/fashion/skills/cadastrar-midia-bruta/",
     "./plugins/fashion/skills/tratar-foto-de-moda/",
-    "./plugins/fashion/skills/gerar-foto-de-moda/"
+    "./plugins/fashion/skills/gerar-foto-de-moda/",
+    "./plugins/music/skills/definir-fonograma/",
+    "./plugins/music/skills/definir-obra-musical/",
+    "./plugins/production/skills/abrir-vendas-na-tiqueteira/"
   ],
   "agents": [
     "./plugins/core/agents/analista-de-bi.md",

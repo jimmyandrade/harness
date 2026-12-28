@@ -27,21 +27,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses recording the exchange, writing in the brand tone, and applying
 
-### abrir-vendas-na-tiqueteira
-- **Stability**: experimental
-- **Description**: Open an event's presale on its ticketing platform, from the missing dates to the public link saved on the event
-- **Properties**:
-  - Lives at `.agents/skills/abrir-vendas-na-tiqueteira/SKILL.md`
-  - Reads the event, product, and ticketing platform data sources, their fields, the statuses, a default platform, and the sales window end from the project instructions
-  - Reads the platform from the event field, and asks the person to fill it when empty, suggesting the default without saving it
-  - Lists dates with no event on the platform, ordered by the product's campaign lead time
-  - Duplicates the latest edition of the same product and place, keeps it private, and reads the platform's step-by-step article for screen details
-  - Opens only the first sequential batch by date, rolls each next batch from the previous one, and keeps complimentary tickets out of the rollover
-  - Registers batches in the batch database through `definir-lote-de-ingresso`, and saves the link and the open-sales status after the person says yes
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses door sales, creating the event in the database, and deciding price and quantity
-
 ### acompanhar-producao-de-produto
 - **Stability**: experimental
 - **Description**: Track what a product needs to produce and what was cut or produced, by unit and size
@@ -848,20 +833,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] User-provided acceptance examples are recorded in Portuguese Gherkin
   - [ ] Validate with a real filter change in a clean session
 
-### definir-fonograma
-- **Stability**: experimental
-- **Description**: Register or review a sound recording from its ISRC, streaming links, key, tempo, or credits, linked to its musical work
-- **Properties**:
-  - Lives at `.agents/skills/definir-fonograma/SKILL.md`
-  - Finds the recordings database by the `Nome do data source de fonogramas` parameter and maps its fields through `Campos da base de fonogramas`
-  - Searches by ISRC or track name before creating, and stops on more than one match
-  - Takes the ISRC only from the distributor, keeps it when the distributor changes, and never invents it
-  - Stores streaming links without tracking parameters
-  - Links each recording to its musical work, following `definir-obra-musical` when the work is missing
-- **Test Criteria**:
-  - [ ] A new recording gets one page with a valid ISRC and clean links, linked to its work
-  - [ ] A distributor change keeps the ISRC and leaves the takedown of the old distributor as pending until the tracks are live
-
 ### definir-grafia
 - **Stability**: experimental
 - **Description**: Settle the spelling of a person, a company, or a product named by the team, and keep a newly seen wrong form
@@ -1031,20 +1002,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] The scenarios in `features/` pass in a real measurement
-
-### definir-obra-musical
-- **Stability**: experimental
-- **Description**: Register or review a musical work from its composition, lyrics, or its record at a collecting society, in the works database of the business
-- **Properties**:
-  - Lives at `.agents/skills/definir-obra-musical/SKILL.md`
-  - Finds the works database by the `Nome do data source de obras` parameter through the database lookup skill and maps its fields through `Campos da base de obras`
-  - Searches by title and first lines of the lyrics before creating, and stops on more than one match
-  - Shows a plan with the current value, the proposed value, and the source of each field, and writes only after the person confirms
-  - Keeps the full lyrics in the page body, under `# Letra`, and only the first line of the lyrics and of the chorus in properties
-  - Never invents an ISWC, a society number, a protocol, or a date, and records the authenticated and anonymous lyrics only with proof
-- **Test Criteria**:
-  - [ ] A new work gets one page with the lyrics in the body, and the missing ISWC listed as pending
-  - [ ] A work that already exists is revised, not duplicated
 
 ### definir-okr
 - **Stability**: experimental

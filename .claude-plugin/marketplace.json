@@ -118,8 +118,11 @@
     {
       "name": "music",
       "source": "./plugins/music",
-      "description": "Agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management. The core does not load them.",
+      "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management. The core does not load the agents. Until 2.0 it also loads the skills that came from it, so with both on each of those shows twice.",
       "strict": false,
+      "skills": [
+        "./skills/"
+      ],
       "dependencies": [
         "core"
       ]
@@ -127,8 +130,11 @@
     {
       "name": "production",
       "source": "./plugins/production",
-      "description": "Agents for producing a show, an event, a shoot, or another cultural project: executive, technical, location, and set production, artistic direction, casting, and ticketing. The core does not load them.",
+      "description": "Skills and agents for producing a show, an event, a shoot, or another cultural project: executive, technical, location, and set production, artistic direction, casting, and ticketing. The core does not load the agents. Until 2.0 it also loads the skills that came from it, so with both on each of those shows twice.",
       "strict": false,
+      "skills": [
+        "./skills/"
+      ],
       "dependencies": [
         "core"
       ]
