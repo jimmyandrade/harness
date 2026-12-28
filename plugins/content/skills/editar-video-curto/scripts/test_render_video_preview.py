@@ -267,6 +267,20 @@ class RenderTest(unittest.TestCase):
         self.assertLess(long["height"], short["height"])
         self.assertAlmostEqual(two["height"], 2 * short["height"], delta=4)
 
+    def test_text_and_caption_box_stay_inside_lopsided_zones(self):
+        drawer = preview.build_drawer(self.base)
+        zones = {**ZONES, "left": 80, "right": 500}
+        for kind, look in (("text", STYLE), ("caption", CaptionTest.caption)):
+            style = {**look, "maxWidth": 420}
+            shot = {kind: "a line long enough to take the whole width", f"{kind}Y": 640}
+            layer = self.base / f"{kind}.png"
+            drawn = preview.draw_text(shot, style, FRAME, drawer, layer, [], kind, zones)
+            wide, high, left, top = map(int, preview.inspect_image(layer)["crop"].split(":"))
+            self.assertGreaterEqual(left, 80 - 2, kind)
+            self.assertLessEqual(left + wide, 500 + 2, kind)
+            self.assertAlmostEqual(left + wide / 2, 290, delta=6, msg=kind)
+            self.assertGreaterEqual(drawn["height"] + 2, high, kind)
+
     def test_draws_a_caption_box_and_warns_when_it_overlaps_the_lettering(self):
         spec = {
             "source": "a.mp4",

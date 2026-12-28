@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Melhora uma foto de moda que já existe, com recorte, fundo, luz, alinhamento e limpeza, sem criar outra imagem. Usada ao tratar, corrigir ou revisar uma foto de peça ou look. NÃO serve para gerar imagem nova, registrar ou classificar a foto nem publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   related:
     - gerar-foto-de-moda
     - gerar-imagem-com-ia
@@ -54,6 +54,8 @@ Com `Preparo local da foto` em `sim`, escolha o nível do tratamento pela foto e
 
 Nenhum nível passa sem a revisão do modelo de saída. Borda dura, manequim e luz amadora à vista, ou uma apresentação que não foi reconstruída, reprovam o resultado local e o levam a `gerar-foto-de-moda`. Com `não`, toda foto vai a `gerar-foto-de-moda`.
 
+Foto aprovada que só está na proporção, no tamanho ou na posição errados não se gera nem vai a ferramenta de IA: reenquadre com `.agents/scripts/frame-product-photo/frame_product_photo.py`, que mantém a peça inteira e não muda o original. Ela segue aprovada.
+
 Aceite o manequim preto como suporte. Torne o manequim e a sombra interna o menos visíveis possível sem confundi-los com a transparência real da peça: a trama, os vazados e a profundidade continuam legíveis, e a área vazada não vira preto sólido.
 
 Para tirar o fundo de uma imagem pronta, siga `recortar-fundo-de-imagem`. Para tirar um objeto da cena sem criar outra foto, use o editor de imagem, como `gerar-imagem-com-ia` manda.
@@ -102,3 +104,4 @@ Aceitei o manequim preto, alinhei o enquadramento e a luz sem mudar a modelagem 
 - `crop_garment.py`: recorta a peça num JPEG novo e imprime a caixa e o método. Compila `crop_garment.swift`, num macOS.
 
 1. `python3 -I scripts/crop_garment.py "<foto>" --part lower --out "<recorte.jpg>"`.
+- `.agents/scripts/frame-product-photo/frame_product_photo.py`: muda a proporção de uma foto aprovada com a peça inteira. `python3 -I .agents/scripts/frame-product-photo/frame_product_photo.py "<foto>" --ratio 1:1 --out "<nova.png>"`.

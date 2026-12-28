@@ -126,6 +126,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Lives at `plugins/content/skills/editar-video-curto/SKILL.md`
   - Assembles a vertical preview with `scripts/render_video_preview.py`, with on-screen text, overlaid images and an optional cover, sized by `Quadro da prévia de vídeo` and styled by `Estilo da prévia de vídeo` and `Estilo da legenda de fala`
   - Checks where the face is in each cut and places the text above or below it, inside `Zonas do Reel`, splitting two sentences into two blocks when that leaves the face clear
+  - Uses `Zonas do TikTok` for a TikTok video and `Zonas de várias redes`, the safest margin of each side, when one video goes to more than one network, centring the text between the side margins, and checks every caption of the final version, old projects included, before exporting
   - Shrinks the font instead of wrapping a line, and draws one frame of each cut with the zones over it
   - Converts an HDR original to SDR with the Apple tone mapping before the preview, the edit and the export
   - Uses PNG text only in the preview, and the native text elements of the editor in the final version, keeping images for the brand mark
@@ -190,6 +191,9 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/escrever-legenda-do-post/SKILL.md`
   - Does not choose the words of the brand voice, write the script, or publish the post
+  - Reads in full what the project's knowledge base says about the network before writing, and links each source
+  - Fits the hook in the part the network shows before "more", and shows that part in the answer
+  - Takes the tagged location from the record of the recording and asks for a chosen cover before the post goes out
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
   - [x] The skill is present at that path
