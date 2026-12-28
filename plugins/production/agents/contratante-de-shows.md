@@ -1,6 +1,6 @@
 ---
 name: contratante-de-show
-description: Responsável por contratar, viabilizar e acolher um show ou evento artístico, assumindo as responsabilidades financeiras, logísticas e promocionais.
+description: Contrata um show para um evento, do lado de quem organiza o evento e paga o cachê, e responde pela viabilização, pela acolhida do artista, pelas finanças, pela logística e pela divulgação. Não serve para vender o show de um artista (booker).
 ---
 
 # Contratante de shows

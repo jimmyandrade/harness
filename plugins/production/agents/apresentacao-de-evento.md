@@ -1,5 +1,6 @@
 ---
 name: apresentacao-de-evento
+description: Apresenta o evento ao público, como a pessoa que conduz o palco e anuncia cada atração. Usado para preparar a condução de um show, uma premiação ou outro evento ao vivo.
 metadata:
   aliases:
     - apresentacao

@@ -9,6 +9,9 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
 const AREAS = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship"]
 
+/** The plugins that hold only agents. The core does not load them, so their agents stay out of the catalog of a project that does not enable them (#2317). */
+const AGENT_PLUGINS = ["music", "production"]
+
 /** The fashion skills that used to live in the core. It loads only these until 2.0, by their own folder, and no other skill of fashion. */
 const FROM_FASHION = ["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"]
 
@@ -21,6 +24,9 @@ const folders = (path: string): string[] =>
   readdirSync(join(ROOT, path), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, path, entry.name, "SKILL.md")))
     .map((entry) => entry.name)
+
+const agentFiles = (path: string): string[] =>
+  existsSync(join(ROOT, path)) ? readdirSync(join(ROOT, path)).filter((name) => name.endsWith(".md")).sort() : []
 
 test("the marketplace lists each area plugin with its skills, its agents, and the core as dependency", () => {
   const { plugins } = json<Marketplace>(".claude-plugin/marketplace.json")
@@ -35,15 +41,42 @@ test("the marketplace lists each area plugin with its skills, its agents, and th
   }
 })
 
+test("the marketplace lists each plugin that holds only agents, with the core as dependency, and the core does not load it", () => {
+  const { plugins } = json<Marketplace>(".claude-plugin/marketplace.json")
+  const core = json<Manifest>(".claude-plugin/plugin.json")
+  for (const name of AGENT_PLUGINS) {
+    const plugin = plugins.find((entry) => entry.name === name)
+    assert.ok(plugin, `${name} is in the marketplace`)
+    assert.equal(plugin.source, `./plugins/${name}`)
+    assert.equal(plugin.agents, undefined, "the agents/ folder of the plugin loads by default")
+    assert.deepEqual(plugin.dependencies, ["core"])
+    assert.ok(agentFiles(`plugins/${name}/agents`).length > 0, `${name} has agents`)
+    assert.deepEqual([...list(core.agents), ...list(core.skills)].filter((path) => path.startsWith(`./plugins/${name}/`)), [])
+  }
+})
+
+test("no agent sits in the root agents/ folder, which the core manifest hides (#2317)", () => {
+  assert.deepEqual(agentFiles("agents"), [])
+})
+
+test("each agent has a name and a description, which the main agent reads to choose it", () => {
+  for (const plugin of readdirSync(join(ROOT, "plugins"))) {
+    for (const file of agentFiles(`plugins/${plugin}/agents`)) {
+      const path = `plugins/${plugin}/agents/${file}`
+      const frontmatter = readFileSync(join(ROOT, path), "utf8").split(/^---$/m)[1] ?? ""
+      for (const field of ["name", "description"]) assert.match(frontmatter, new RegExp(`^${field}: *\\S`, "m"), `${path} has ${field}`)
+      assert.doesNotMatch(frontmatter, /^description: *[^"'>| ].*: /m, `${path} quotes a description with ": ", which is invalid YAML otherwise`)
+    }
+  }
+})
+
 test("the core keeps loading the skills and agents of the area plugins, so no core name breaks", () => {
   for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
     const core = json<Manifest>(manifest)
     assert.deepEqual(list(core.skills), ["./.agents/skills/", ...AREAS.map((area) => `./plugins/${area}/skills/`), ...FROM_FASHION.map((name) => `./plugins/fashion/skills/${name}/`)], manifest)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
-  const agents = AREAS.filter((area) => existsSync(join(ROOT, "plugins", area, "agents"))).flatMap((area) =>
-    readdirSync(join(ROOT, "plugins", area, "agents")).filter((name) => name.endsWith(".md")).sort().map((name) => `./plugins/${area}/agents/${name}`),
-  )
+  const agents = ["core", ...AREAS].flatMap((plugin) => agentFiles(`plugins/${plugin}/agents`).map((name) => `./plugins/${plugin}/agents/${name}`))
   assert.ok(agents.length > 0)
   assert.deepEqual(list(core.agents), agents, "Claude Code takes agent files, not folders")
 })
@@ -59,9 +92,7 @@ test("the fashion skills that the core still loads live in the fashion plugin", 
 })
 
 test("an agent file lives in one folder only", () => {
-  const names = ["agents", ...AREAS.map((area) => `plugins/${area}/agents`)].flatMap((path) =>
-    existsSync(join(ROOT, path)) ? readdirSync(join(ROOT, path)).filter((name) => name.endsWith(".md")) : [],
-  )
+  const names = ["agents", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/agents`)].flatMap(agentFiles)
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
 })
 

@@ -1,6 +1,6 @@
 ---
 name: desenvolvimento-de-negocios
-description: Faz o negócio crescer por fora: prospecta oportunidades como feiras, editais e eventos, avalia se combinam, cuida do caminho até a participação (regulamento, contato com a organização, negociação e inscrição) e mantém o registro de empresas e pessoas ligadas a cada uma. Roda por rotina ou a pedido. Não serve para vender show ou apresentação musical (booker), para a carreira de um artista (manager) nem para escrever o projeto que um edital pede (producao-cultural). Substitui o agente Carcará do Notion.
+description: 'Faz o negócio crescer por fora: prospecta oportunidades como feiras, editais e eventos, avalia se combinam, cuida do caminho até a participação (regulamento, contato com a organização, negociação e inscrição) e mantém o registro de empresas e pessoas ligadas a cada uma. Roda por rotina ou a pedido. Não serve para vender show ou apresentação musical (booker), para a carreira de um artista (manager) nem para escrever o projeto que um edital pede (producao-cultural). Substitui o agente Carcará do Notion.'
 skills:
   - prospectar-oportunidades
   - procurar-oportunidade

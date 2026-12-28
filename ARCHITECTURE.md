@@ -88,7 +88,7 @@ None. People reach the core through their agent (Claude Code, Cursor), GitHub, a
 - Name: Skills, models, configuration, mappings
 - Type: Markdown, YAML, and JSON files
 - Purpose: Git is the write source of every skill and setting
-- Key Schemas/Collections: `.agents/skills/<name>/SKILL.md` and `plugins/<plugin>/skills/<name>/SKILL.md`, `plugins/<plugin>/assets/templates/<name>.md`, `AGENTS.md` and the parameters in its frontmatter, `.agents/mappings/skill-page.notion.json`, `.agents/mappings/template-page.notion.json`
+- Key Schemas/Collections: `.agents/skills/<name>/SKILL.md` and `plugins/<plugin>/skills/<name>/SKILL.md`, `plugins/<plugin>/agents/<name>.md`, `plugins/<plugin>/assets/templates/<name>.md`, `AGENTS.md` and the parameters in its frontmatter, `.agents/mappings/skill-page.notion.json`, `.agents/mappings/template-page.notion.json`
 
 ### 4.2. Notion
 
