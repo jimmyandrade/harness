@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: "1.79.1"
+  version: "1.80.0"
   parameters:
     "Global":
       "Organização": "jimmyandrade"
@@ -26,6 +26,7 @@ metadata:
       "Idioma da mensagem de commit": "inglês"
       "Idioma do PR": "inglês"
       "PR que depende de outro": "sempre"
+      "Modo de aprendizado": "perguntar"
       "Ordem dos canais de execução":
         - "MCP conectado"
         - "MCP a conectar"
