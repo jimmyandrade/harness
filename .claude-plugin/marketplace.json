@@ -287,7 +287,7 @@
     {
       "name": "tasks",
       "source": "./plugins/tasks",
-      "description": "Skills for tasks: recording, looking up, reviewing, and completing them, routines, OKRs and their metrics, user stories, and priorities.",
+      "description": "Skills and an agent for tasks: recording, looking up, reviewing, and completing them, routines, OKRs and their metrics, user stories, and priorities.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -301,7 +301,7 @@
     {
       "name": "data",
       "source": "./plugins/data",
-      "description": "Skills for data: duplicates, merging records, facts at the source, data sources, attachments, and the text of images, audio, and video.",
+      "description": "Skills and an agent for data: duplicates, merging records, facts at the source, data sources, attachments, and the text of images, audio, and video.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -360,6 +360,20 @@
       "dependencies": [
         "core",
         "contacts"
+      ]
+    },
+    {
+      "name": "support",
+      "source": "./plugins/support",
+      "description": "Skills to solve a reported problem: the investigation, the knowledge-base article that answers the question, and the screenshot of each step.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data",
+        "tasks"
       ]
     }
   ]
