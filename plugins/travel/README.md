@@ -27,9 +27,7 @@ flowchart LR
     escrever_data["escrever-data"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
-    pesquisar_compra["pesquisar-compra"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    realizar_compra["realizar-compra"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph finance["finance"]
@@ -37,6 +35,8 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    pesquisar_compra["pesquisar-compra"]
+    realizar_compra["realizar-compra"]
   end
   subgraph messages["messages"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]

@@ -24,6 +24,7 @@ flowchart LR
     definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     definir_planejamento_financeiro["definir-planejamento-financeiro"]
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
+    definir_requisito_de_compra["definir-requisito-de-compra"]
     enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     fazer_fechamento["fazer-fechamento"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
@@ -31,7 +32,10 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
+    pesquisar_compra["pesquisar-compra"]
     projetar_caixa["projetar-caixa"]
+    realizar_compra["realizar-compra"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
@@ -45,6 +49,7 @@ flowchart LR
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
+    definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
@@ -163,6 +168,9 @@ flowchart LR
   definir_prestacao_de_contas --> procurar_email
   definir_prestacao_de_contas --> redigir_com_tom_de_voz
   definir_prestacao_de_contas --> usar_whatsapp_web
+  definir_requisito_de_compra --> gerenciar_estoque
+  definir_requisito_de_compra --> identificar_duplicata
+  definir_requisito_de_compra --> pesquisar_compra
   enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
   enviar_comprovante_de_pagamento --> enviar_email
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
@@ -212,6 +220,27 @@ flowchart LR
   ler_pagamentos_da_plataforma --> definir_viagem
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
+  pedir_cotacao_ao_fornecedor --> anexar_arquivo_no_whatsapp
+  pedir_cotacao_ao_fornecedor --> definir_empresa
+  pedir_cotacao_ao_fornecedor --> definir_negociacao
+  pedir_cotacao_ao_fornecedor --> definir_orcamento_de_fornecedor
+  pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
+  pedir_cotacao_ao_fornecedor --> definir_viagem
+  pedir_cotacao_ao_fornecedor --> gerenciar_estoque
+  pedir_cotacao_ao_fornecedor --> ler_conversa_no_whatsapp
+  pedir_cotacao_ao_fornecedor --> pesquisar_compra
+  pesquisar_compra --> cotar_hospedagem
+  pesquisar_compra --> definir_ativo_imobilizado
+  pesquisar_compra --> definir_empresa
+  pesquisar_compra --> definir_negociacao
+  pesquisar_compra --> definir_requisito_de_compra
+  pesquisar_compra --> definir_viagem
+  pesquisar_compra --> gerenciar_estoque
+  pesquisar_compra --> identificar_duplicata
+  pesquisar_compra --> lancar_despesa_da_empresa
+  pesquisar_compra --> ler_conversa_no_whatsapp
+  pesquisar_compra --> pedir_cotacao_ao_fornecedor
+  pesquisar_compra --> realizar_compra
   projetar_caixa --> criar_oportunidade
   projetar_caixa --> definir_agenda
   projetar_caixa --> definir_planejamento_financeiro
@@ -219,6 +248,17 @@ flowchart LR
   projetar_caixa --> organizar_ponto_de_contato
   projetar_caixa --> procurar_antes_de_perguntar
   projetar_caixa --> revisar_financas
+  realizar_compra --> anexar_arquivo_no_whatsapp
+  realizar_compra --> completar_despesa_de_compra
+  realizar_compra --> definir_ativo_imobilizado
+  realizar_compra --> definir_negociacao
+  realizar_compra --> definir_pagamento_da_inscricao
+  realizar_compra --> definir_rotina
+  realizar_compra --> gerenciar_estoque
+  realizar_compra --> lancar_despesa_da_empresa
+  realizar_compra --> ler_conversa_no_whatsapp
+  realizar_compra --> pesquisar_compra
+  realizar_compra --> redigir_com_tom_de_voz
   registrar_aporte_ou_retirada --> definir_ativo_imobilizado
   registrar_aporte_ou_retirada --> definir_conta_bancaria
   registrar_aporte_ou_retirada --> definir_lancamento_financeiro

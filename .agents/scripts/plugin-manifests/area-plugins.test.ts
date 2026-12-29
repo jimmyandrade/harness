@@ -218,6 +218,20 @@ test("the messages plugin has the skills of WhatsApp, email, and Slack, with the
   }
 })
 
+test("the skills of purchases sit in finance and the ones of the artist record in music, with what only they use (#884)", () => {
+  const moved: Record<string, string[]> = {
+    finance: ["definir-requisito-de-compra", "pedir-cotacao-ao-fornecedor", "pesquisar-compra", "realizar-compra"],
+    music: ["definir-artista", "procurar-artista"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = folders(`plugins/${plugin}/skills`)
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/finance/assets/templates/briefing-de-especificacao-de-compra.md")), "only the purchase skills use this model")
+  assert.equal(existsSync(join(ROOT, "plugins/core/assets/templates/briefing-de-especificacao-de-compra.md")), false)
+  assert.ok(existsSync(join(ROOT, "plugins/music/skills/procurar-artista/scripts/read-profile.py")), "the script moves with its skill")
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)

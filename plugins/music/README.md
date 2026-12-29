@@ -11,13 +11,26 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph music["music"]
+    definir_artista["definir-artista"]
     definir_fonograma["definir-fonograma"]
     definir_obra_musical["definir-obra-musical"]
+    procurar_artista["procurar-artista"]
   end
   subgraph core["Core"]
+    definir_empresa["definir-empresa"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
+    mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
+  definir_artista --> definir_empresa
+  definir_artista --> definir_perfil_social
+  definir_artista --> definir_pessoa
+  definir_artista --> procurar_antes_de_perguntar
+  definir_artista --> procurar_artista
   definir_fonograma --> definir_obra_musical
   definir_obra_musical --> definir_fonograma
   definir_obra_musical --> procurar_antes_de_perguntar
+  procurar_artista --> definir_artista
+  procurar_artista --> mesclar_registro
 ```

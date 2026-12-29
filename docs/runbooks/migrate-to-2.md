@@ -13,10 +13,10 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `content` | makes brand content: posts, copy, videos, campaigns | All of them |
 | `engineering` | writes code, or opens issues and pull requests | All of them |
 | `fashion` | makes or photographs clothes | `acompanhar-producao-de-produto-fisico`, `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `definir-aplicacao-textil`, `definir-composicao-textil`, `definir-estampa`, `definir-tecido`, `gerar-foto-de-moda`, `tratar-foto-de-moda` |
-| `finance` | records or reviews money | All of them |
+| `finance` | records or reviews money, or buys something | All of them |
 | `home` | handles the home of a person, such as the condominium | All of them |
 | `messages` | reads or sends messages by WhatsApp, email, or Slack | All of them |
-| `music` | works with recordings and songs | `definir-fonograma`, `definir-obra-musical` |
+| `music` | works with artists, recordings, and songs | `definir-artista`, `definir-fonograma`, `definir-obra-musical`, `procurar-artista` |
 | `opportunities` | looks for fairs, public calls, and applications | All of them |
 | `photos` | finds, brings, or prepares photos and images | All of them |
 | `production` | produces an event or a show | `abrir-vendas-na-tiqueteira`, `definir-lote-de-ingresso` |

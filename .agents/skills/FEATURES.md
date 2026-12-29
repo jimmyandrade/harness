@@ -329,20 +329,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses writing a skill, a playbook, a user story, and a task
 
-### definir-artista
-- **Stability**: experimental
-- **Description**: Register or review an artist or band in the artists database from loose material
-- **Properties**:
-  - Lives at `.agents/skills/definir-artista/SKILL.md`, moved from a business harness
-  - Reads the artists data source name, the field names, the entry curation status, the page and Spotify profile templates, and the sensitive and automatic fields from the project instructions
-  - Finds the artists data source by that name through the database lookup skill and asks for the link only when the lookup does not resolve it
-  - Runs procurar-artista first, and stops when it finds several pages
-  - Shows a plan with the current value, the proposed value, and the source of each field, and writes only after confirmation
-  - Keeps dated facts in chronological comments on the artist page, never in the internal notes
-  - Writes sensitive fields only with the artist's consent, and keeps member documents on each person's page
-- **Test Criteria**:
-  - [x] The skill is present at that path
-
 ### definir-convidado
 - **Stability**: experimental
 - **Description**: Check each person's participation and locality before inviting them
@@ -1004,28 +990,6 @@ Moves what a legacy skill page teaches into the harness skills.
 - Shows the tabela-de-migracao output model with the destination of each rule, and changes nothing before the choice
 - Strikes only what was migrated, records the migration status, and never deletes the page
 
-### pesquisar-compra
-- **Stability**: experimental
-- **Description**: Research what to buy, check what the business already has, and recommend options with price, source, and date, without buying
-- **Properties**:
-  - Skill at `.agents/skills/pesquisar-compra/`
-  - Reads the expense, stock, and fixed asset lists before searching the web, and shows an item or a balance that already serves instead of recommending a purchase
-  - Also reads the purchase requirement and production cost lists when the project has them, and uses today's cost to show when the purchase pays for itself
-  - Takes the seller from the payment record of a past purchase and searches the seller's own store when the marketplace blocks reading
-  - Writes the requirements first and marks each one with its source, and marks as not confirmed what nobody confirmed
-  - Prefers the maker over the shop over a buying guide, and treats a guide or an affiliate page as a hint, not as proof of compatibility
-  - Gives each price with the shop and the date of the lookup, and says when the price came only from a search result or the page is sold out
-  - Does not work around a shop that blocks automated reading: it uses what the search showed and asks for the description or a question to the seller
-  - Never buys, adds to a cart, or fills in payment details
-  - Writes nothing: after the person says they bought, it hands the record to `lancar-despesa-da-empresa`, `gerenciar-estoque`, or `definir-ativo-imobilizado`
-- **Test Criteria**:
-  - [ ] An item with a balance in stock is shown before any web search
-  - [ ] A model that only a guide recommends is marked as not confirmed, with the question for the maker or the seller
-  - [ ] A price comes with the shop and the date
-  - [ ] A blocked shop page is not retried by another route
-  - [ ] The skill ends at the links and does not place an order
-  - [ ] A supply in the expenses but missing from stock is reported with a suggestion of `gerenciar-estoque`, without writing
-
 ### procurar-agenda
 - **Stability**: experimental
 - **Description**: Say what is already on the agenda for a day or a week
@@ -1048,18 +1012,6 @@ Moves what a legacy skill page teaches into the harness skills.
   - [x] The skill is present at that path
   - [x] The description opens on a nickname of the calendar from the project, and on a question about how the day is, what the person has today, or what is already on the day or the week
   - [x] The description refuses reverse planning, auditing time use, reserving, creating or changing the agenda, registering a significant date, and managing travel
-
-### procurar-artista
-- **Stability**: experimental
-- **Description**: Find whether an artist or band is already in the artists database from loose material
-- **Properties**:
-  - Lives at `.agents/skills/procurar-artista/SKILL.md`, with `scripts/read-profile.py`, moved from a business harness
-  - Reads the artists and events data source names, the related data sources, and the field names from the project instructions
-  - Searches one identifier at a time by exact query, and treats a matching name alone as a hypothesis
-  - Reads Spotify and YouTube links through their embed and oEmbed pages, which answer without login
-  - Writes nothing and routes to definir-artista or mesclar-registro
-- **Test Criteria**:
-  - [x] The skill is present at that path
 
 ### procurar-data-significativa
 - **Stability**: experimental

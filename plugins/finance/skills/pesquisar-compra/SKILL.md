@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - ler-conversa-no-whatsapp
     - cotar-hospedagem
@@ -35,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `finance`, `messages`, `retail` ou `travel`, pule a parte deles e diga qual falta.
+Sem os plugins `messages`, `retail` ou `travel`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 

@@ -25,7 +25,7 @@
     {
       "name": "finance",
       "source": "./plugins/finance",
-      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes.",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, and purchases.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -173,7 +173,7 @@
     {
       "name": "music",
       "source": "./plugins/music",
-      "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management.",
+      "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, artist records, booking, and artist management.",
       "strict": false,
       "skills": [
         "./skills/"

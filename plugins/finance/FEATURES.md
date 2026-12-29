@@ -4,7 +4,7 @@ locale: en
 
 # finance
 
-Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, and purchases. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -196,6 +196,19 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### definir-requisito-de-compra
+- **Stability**: experimental
+- **Description**: Close and record the specification of what will be bought, by interviewing the person before any company is researched
+- **Properties**:
+  - Lives at `plugins/finance/skills/definir-requisito-de-compra/SKILL.md`
+  - Uses the `briefing-de-especificacao-de-compra` output model, which lives in this plugin
+  - Looks for an existing requirement first, and completes it instead of creating another
+  - Keeps an item and the service done on it as two requirements
+  - Leaves open what the person does not know, with the question that is missing
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A requirement that already exists is completed, not duplicated
+
 ### enviar-comprovante-de-pagamento
 - **Stability**: experimental
 - **Description**: Choose the channel for a payment receipt, find the address the organization already sent, and send the file after the person's yes
@@ -305,6 +318,40 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### pedir-cotacao-ao-fornecedor
+- **Stability**: experimental
+- **Description**: Prepare and send the first quote request to each company, and read and answer what it sends back
+- **Properties**:
+  - Lives at `plugins/finance/skills/pedir-cotacao-ao-fornecedor/SKILL.md`
+  - Takes the tax number and the email of the buyer from the page of `Empresa de quem compra`
+  - Asks each company for its minimum order, and does not use the minimum of one for another
+  - Leaves to the person the price, the payment, and any personal or tax data
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A quote request goes out with the specification and the buyer data, without asking the person for what the records have
+
+### pesquisar-compra
+- **Stability**: experimental
+- **Description**: Research what to buy, check what the business already has, and recommend options with price, source, and date, without buying
+- **Properties**:
+  - Skill at `plugins/finance/skills/pesquisar-compra/`
+  - Reads the expense, stock, and fixed asset lists before searching the web, and shows an item or a balance that already serves instead of recommending a purchase
+  - Also reads the purchase requirement and production cost lists when the project has them, and uses today's cost to show when the purchase pays for itself
+  - Takes the seller from the payment record of a past purchase and searches the seller's own store when the marketplace blocks reading
+  - Writes the requirements first and marks each one with its source, and marks as not confirmed what nobody confirmed
+  - Prefers the maker over the shop over a buying guide, and treats a guide or an affiliate page as a hint, not as proof of compatibility
+  - Gives each price with the shop and the date of the lookup, and says when the price came only from a search result or the page is sold out
+  - Does not work around a shop that blocks automated reading: it uses what the search showed and asks for the description or a question to the seller
+  - Never buys, adds to a cart, or fills in payment details
+  - Writes nothing: after the person says they bought, it hands the record to `lancar-despesa-da-empresa`, `gerenciar-estoque`, or `definir-ativo-imobilizado`
+- **Test Criteria**:
+  - [ ] An item with a balance in stock is shown before any web search
+  - [ ] A model that only a guide recommends is marked as not confirmed, with the question for the maker or the seller
+  - [ ] A price comes with the shop and the date
+  - [ ] A blocked shop page is not retried by another route
+  - [ ] The skill ends at the links and does not place an order
+  - [ ] A supply in the expenses but missing from stock is reported with a suggestion of `gerenciar-estoque`, without writing
+
 ### projetar-caixa
 - **Stability**: experimental
 - **Description**: Project the cash of the next fairs and other opportunities, from each participation's reserve to the period total compared with the recommended safe cash
@@ -323,6 +370,18 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - [x] An unknown fee is never zero and a missing floor is asked for
   - [x] The reserve is the larger of the projected safe cash and the group floor
   - [x] The response compares the period cash with the recommended safe cash
+
+### realizar-compra
+- **Stability**: experimental
+- **Description**: Take an order the person asked for to the final screen, and finish it only with a yes to the item, the total, and the payment
+- **Properties**:
+  - Lives at `plugins/finance/skills/realizar-compra/SKILL.md`
+  - Leaves insurance, warranty, address, and payment method to the person
+  - Never types a card number, a security code, or a password
+  - Records the expense through `lancar-despesa-da-empresa` once the site confirms the payment
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] No order is paid without a yes to the item, the total, and the payment method
 
 ### registrar-aporte-ou-retirada
 - **Stability**: experimental

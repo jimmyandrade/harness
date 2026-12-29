@@ -62,7 +62,6 @@ flowchart LR
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_tarefa["procurar-tarefa"]
-    realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -84,6 +83,7 @@ flowchart LR
     identificar_pagamento["identificar-pagamento"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
+    realizar_compra["realizar-compra"]
   end
   subgraph opportunities["opportunities"]
     analisar_regulamento_da_oportunidade["analisar-regulamento-da-oportunidade"]
