@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-empresa
     - definir-estampa
@@ -36,7 +36,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `fashion` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

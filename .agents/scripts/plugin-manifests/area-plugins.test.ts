@@ -148,6 +148,7 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
     "publicar-revisao-de-codigo",
     "registrar-evidencia-visual",
     "registrar-resultados-da-validacao-na-tarefa",
+    "sincronizar-status-da-tarefa",
     "testar-ponta-a-ponta",
     "validar-acessibilidade-da-interface",
   ])
@@ -216,6 +217,21 @@ test("the messages plugin has the skills of WhatsApp, email, and Slack, with the
     assert.ok(existsSync(join(ROOT, `plugins/messages/assets/templates/${model}.md`)), model)
     assert.equal(existsSync(join(ROOT, `plugins/core/assets/templates/${model}.md`)), false, model)
   }
+})
+
+test("six more skills sit in the plugin of their area (#884)", () => {
+  const moved: Record<string, string[]> = {
+    content: ["definir-link-rastreavel"],
+    fashion: ["definir-cor"],
+    photos: ["escolher-ferramentas-de-imagem"],
+    engineering: ["sincronizar-status-da-tarefa"],
+    music: ["definir-artista", "procurar-artista"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/engineering/assets/templates/relato-de-status-da-tarefa.md")), "relato-de-status-da-tarefa")
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

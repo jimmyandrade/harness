@@ -20,6 +20,7 @@ flowchart LR
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     criar_imagem_para_rede_social["criar-imagem-para-rede-social"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
+    definir_link_rastreavel["definir-link-rastreavel"]
     definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
@@ -41,7 +42,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -58,6 +58,7 @@ flowchart LR
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph photos["photos"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
   end
   subgraph retail["retail"]

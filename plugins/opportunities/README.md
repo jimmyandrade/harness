@@ -44,7 +44,6 @@ flowchart LR
     definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_data["escrever-data"]
     garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
@@ -76,6 +75,9 @@ flowchart LR
     procurar_email["procurar-email"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph photos["photos"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
   end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
