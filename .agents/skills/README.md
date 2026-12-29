@@ -21,10 +21,8 @@ flowchart LR
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     convidar_para_evento["convidar-para-evento"]
-    criar_habilidade["criar-habilidade"]
     definir_agenda["definir-agenda"]
     definir_agenda_de_popstar["definir-agenda-de-popstar"]
-    definir_arquivos_da_habilidade["definir-arquivos-da-habilidade"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
@@ -50,7 +48,6 @@ flowchart LR
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
     definir_tipo_do_evento["definir-tipo-do-evento"]
-    descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
     emitir_documento_oficial["emitir-documento-oficial"]
     escrever_data["escrever-data"]
     escrever_link["escrever-link"]
@@ -64,10 +61,8 @@ flowchart LR
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
-    medir_habilidade["medir-habilidade"]
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_registro["mesclar-registro"]
-    migrar_habilidade_legada["migrar-habilidade-legada"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -76,11 +71,9 @@ flowchart LR
     procurar_tarefa["procurar-tarefa"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
     reconhecer_imagem["reconhecer-imagem"]
-    revisar_habilidade["revisar-habilidade"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
-    testar_habilidade["testar-habilidade"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     verificar_origem_do_link["verificar-origem-do-link"]
@@ -100,10 +93,6 @@ flowchart LR
   convidar_para_evento --> definir_agenda
   convidar_para_evento --> definir_convidado
   convidar_para_evento --> definir_pessoa
-  criar_habilidade --> definir_arquivos_da_habilidade
-  criar_habilidade --> descrever_habilidade_ou_schema
-  criar_habilidade --> medir_habilidade
-  criar_habilidade --> testar_habilidade
   definir_agenda --> convidar_para_evento
   definir_agenda --> definir_agenda_de_popstar
   definir_agenda --> definir_convidado
@@ -120,9 +109,7 @@ flowchart LR
   definir_agenda_de_popstar --> definir_reserva
   definir_agenda_de_popstar --> procurar_agenda
   definir_agenda_de_popstar --> revisar_uso_do_tempo
-  definir_arquivos_da_habilidade --> criar_habilidade
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  definir_artigo_da_base_de_conhecimento --> criar_habilidade
   definir_artigo_da_base_de_conhecimento --> definir_historia_de_usuario
   definir_artigo_da_base_de_conhecimento --> definir_tarefa
   definir_artigo_da_base_de_conhecimento --> formalizar_decisao
@@ -147,7 +134,6 @@ flowchart LR
   definir_empresa --> mesclar_registro
   definir_empresa --> procurar_cnpj
   definir_empresa --> rotular_item
-  definir_fonte_de_dados --> descrever_habilidade_ou_schema
   definir_fonte_de_dados --> procurar_antes_de_perguntar
   definir_grafia --> definir_perfil_social
   definir_grafia --> definir_pessoa
@@ -155,7 +141,6 @@ flowchart LR
   definir_grafia --> mesclar_registro
   definir_historia_de_usuario --> definir_tarefa
   definir_historia_de_usuario --> procurar_tarefa
-  definir_instrucoes_do_projeto --> criar_habilidade
   definir_instrucoes_do_projeto --> escrever_link
   definir_jornada_de_producao --> definir_agenda
   definir_jornada_de_producao --> definir_agenda_de_popstar
@@ -222,8 +207,6 @@ flowchart LR
   definir_tipo_do_evento --> definir_reserva
   definir_tipo_do_evento --> definir_tarefa
   definir_tipo_do_evento --> procurar_agenda
-  descrever_habilidade_ou_schema --> revisar_habilidade
-  descrever_habilidade_ou_schema --> testar_habilidade
   extrair_tarefas_da_reuniao --> definir_registro_de_reuniao
   extrair_tarefas_da_reuniao --> definir_tarefa
   extrair_tarefas_da_reuniao --> identificar_duplicata
@@ -253,13 +236,11 @@ flowchart LR
   levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao
   levantar_gravacoes_de_reunioes --> transcrever_audio_e_video
   levantar_gravacoes_de_reunioes --> usar_gerenciador_de_senhas
-  medir_habilidade --> testar_habilidade
   mencionar_pessoa --> definir_pessoa
   mesclar_registro --> definir_empresa
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
-  migrar_habilidade_legada --> criar_habilidade
   procurar_agenda --> definir_agenda
   procurar_agenda --> definir_agenda_de_popstar
   procurar_agenda --> definir_data_significativa
@@ -277,9 +258,6 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> definir_grafia
-  revisar_habilidade --> criar_habilidade
-  revisar_habilidade --> descrever_habilidade_ou_schema
-  revisar_habilidade --> testar_habilidade
   revisar_uso_do_tempo --> definir_agenda
   revisar_uso_do_tempo --> definir_agenda_de_popstar
   revisar_uso_do_tempo --> procurar_agenda
@@ -287,9 +265,6 @@ flowchart LR
   sincronizar_cronograma --> definir_convidado
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> procurar_agenda
-  testar_habilidade --> descrever_habilidade_ou_schema
-  testar_habilidade --> medir_habilidade
-  testar_habilidade --> revisar_habilidade
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio

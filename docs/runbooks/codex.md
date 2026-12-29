@@ -42,7 +42,7 @@ Check: `codex plugin list --marketplace "$MARKETPLACE"` shows every plugin as `i
 
 Open a new Codex session in the project. Sessions opened before the install do not see the plugins.
 
-Check: `/skills` lists the project skills and the core skills, such as `criar-habilidade`. A project that writes code also lists those of `engineering`, such as `criar-commit`.
+Check: `/skills` lists the project skills and the core skills, such as `evoluir-habilidade`. A project that writes code also lists those of `engineering`, such as `criar-commit`.
 
 ## Do not
 
