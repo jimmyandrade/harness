@@ -3,7 +3,7 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.20.1"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -61,7 +61,7 @@ Escreva no `Idioma das instruções do projeto`, uma regra por linha, no imperat
 
 A regra de código, inclusive a de segurança, como comando, branch, build e segredo, vai para o guia de contribuição e nunca entra na parte do Notion. A regra que manda usar uma habilidade que fica fora do Notion também vai para o guia de contribuição, porque as instruções do projeto vão inteiras para o Notion. A parte de ferramentas de código é só a ordem de ler o guia, copiada do modelo.
 
-As instruções não têm parte de qualquer lugar: toda regra fica numa skill, como o link em `escrever-link`. A regra que vale para toda resposta à pessoa fica no output style `responder-a-pessoa` do plugin, que vale em toda resposta sem depender de disparo.
+As instruções têm uma só parte de qualquer lugar, `Antes de perguntar à pessoa`, copiada do modelo, porque o Cursor e o Codex não leem o output style. Fora dela, toda regra fica numa skill, como o link em `escrever-link`. A regra que vale para toda resposta à pessoa fica no output style `responder-a-pessoa` do plugin, que vale em toda resposta sem depender de disparo.
 
 A parte do Notion copia do modelo, palavra por palavra, a abertura, o aviso e as duas subseções. Só as regras sob a identidade do agente e a interação de chat mudam de um projeto para outro.
 

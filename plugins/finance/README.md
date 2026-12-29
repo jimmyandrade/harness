@@ -46,7 +46,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -60,6 +59,7 @@ flowchart LR
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph messages["messages"]
@@ -103,7 +103,7 @@ flowchart LR
   conciliar_recebimento --> definir_lancamento_financeiro
   conciliar_recebimento --> lancar_despesa_da_empresa
   conciliar_recebimento --> lancar_venda
-  conciliar_recebimento --> procurar_antes_de_perguntar
+  conciliar_recebimento --> procurar_fonte_de_dados
   conciliar_recebimento --> rotular_conversa
   definir_ativo_imobilizado --> definir_empresa
   definir_ativo_imobilizado --> gerenciar_estoque
@@ -228,7 +228,7 @@ flowchart LR
   projetar_caixa --> definir_planejamento_financeiro
   projetar_caixa --> lancar_despesa_da_empresa
   projetar_caixa --> organizar_ponto_de_contato
-  projetar_caixa --> procurar_antes_de_perguntar
+  projetar_caixa --> procurar_fonte_de_dados
   projetar_caixa --> revisar_financas
   registrar_aporte_ou_retirada --> definir_ativo_imobilizado
   registrar_aporte_ou_retirada --> definir_conta_bancaria

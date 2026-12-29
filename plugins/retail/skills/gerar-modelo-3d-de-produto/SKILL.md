@@ -3,11 +3,10 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - publicar-produto-fisico-na-shopify
     - gerar-tabela-de-medidas
-    - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
 
@@ -26,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Ache as fotos do produto, por `procurar-antes-de-perguntar`: o produto inteiro de frente, de verso e de lado. Cada ferragem, costura, alça, nó ou fecho pede também um close de frente e um inclinado.
+Ache as fotos no registro do produto e nas pastas de fotos do projeto, antes de pedi-las à pessoa: o produto inteiro de frente, de verso e de lado. Cada ferragem, costura, alça, nó ou fecho pede também um close de frente e um inclinado.
 
 A foto de frente esconde a profundidade: um arame que abraça as duas faces parece um risco só. Sem o close inclinado de uma peça, peça-o antes de modelá-la.
 

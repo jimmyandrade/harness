@@ -5,14 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - lancar-venda
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico
 ---
@@ -23,7 +23,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
-Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros. Banco sem valor: use `procurar-antes-de-perguntar`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
+Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros. Banco sem valor: use `procurar-fonte-de-dados`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
 ```yaml
 # `Banco de unidades` tem uma linha por unidade física, ligada à variante.
 "Banco de unidades": ""

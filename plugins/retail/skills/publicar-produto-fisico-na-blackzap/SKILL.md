@@ -4,14 +4,13 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
     - recortar-fundo-de-imagem
     - registrar-preco-de-produto-fisico
-    - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
 

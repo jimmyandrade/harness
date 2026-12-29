@@ -5,14 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   related:
     - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
     - definir-grafia
     - gerar-tabela-de-medidas
     - evoluir-habilidade
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - publicar-catalogo-nos-canais
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico
@@ -26,11 +26,11 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco de publicações de produto` guarda uma página por produto e canal, com o status e o link do produto no canal. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga produto, canal de venda e status. Os nomes das propriedades vêm do mapeamento de dados do projeto.
+# `Banco de publicações de produto` guarda uma página por produto e canal, com o status e o link do produto no canal. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco liga produto, canal de venda e status. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de publicações de produto": ""
 # `Canais de venda` lista os canais em que todo produto deve estar. Vazio, vale a lista de canais que o banco de publicações traz.
 "Canais de venda": []
-# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""

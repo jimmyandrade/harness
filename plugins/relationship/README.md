@@ -25,11 +25,11 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     mencionar_pessoa["mencionar-pessoa"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph data["data"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     identificar_duplicata["identificar-duplicata"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph fashion["fashion"]
@@ -66,7 +66,7 @@ flowchart LR
   end
   analisar_atendimento --> consultar_vocabulario
   analisar_atendimento --> priorizar_itens
-  analisar_atendimento --> procurar_antes_de_perguntar
+  analisar_atendimento --> procurar_fonte_de_dados
   analisar_atendimento --> redigir_com_tom_de_voz
   analisar_atendimento --> registrar_atendimento
   atender_cliente --> definir_feedback_de_cliente
@@ -92,7 +92,7 @@ flowchart LR
   definir_feedback_de_cliente --> escrever_texto_de_produto
   definir_feedback_de_cliente --> identificar_duplicata
   definir_feedback_de_cliente --> ler_conversa_no_whatsapp
-  definir_feedback_de_cliente --> procurar_antes_de_perguntar
+  definir_feedback_de_cliente --> procurar_fonte_de_dados
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> registrar_atendimento
@@ -110,7 +110,7 @@ flowchart LR
   registrar_atendimento --> definir_negociacao
   registrar_atendimento --> definir_pessoa
   registrar_atendimento --> identificar_duplicata
-  registrar_atendimento --> procurar_antes_de_perguntar
+  registrar_atendimento --> procurar_fonte_de_dados
   registrar_atendimento --> procurar_venda
   registrar_atendimento --> transcrever_audio_e_video
 ```

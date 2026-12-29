@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.7.2"
   related:
     - lancar-venda
     - definir-pessoa
@@ -14,7 +14,6 @@ metadata:
     - rotular-conversa
     - manter-contato-no-whatsapp
     - evoluir-habilidade
-    - procurar-antes-de-perguntar
     - definir-janela-de-contato
 ---
 

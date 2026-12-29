@@ -42,7 +42,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
@@ -57,6 +56,7 @@ flowchart LR
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph fashion["fashion"]
@@ -113,14 +113,13 @@ flowchart LR
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
   associar_venda_a_pessoa --> manter_contato_no_whatsapp
-  associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
   associar_venda_a_pessoa --> rotular_conversa
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
   auditar_publicacao_do_produto --> enquadrar_foto_de_produto
   auditar_publicacao_do_produto --> gerar_tabela_de_medidas
-  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> procurar_fonte_de_dados
   auditar_publicacao_do_produto --> publicar_catalogo_nos_canais
   auditar_publicacao_do_produto --> publicar_produto_fisico
   auditar_publicacao_do_produto --> publicar_produto_fisico_na_shopify
@@ -133,7 +132,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_pessoa
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
-  definir_cliente_da_loja --> procurar_antes_de_perguntar
+  definir_cliente_da_loja --> procurar_fonte_de_dados
   definir_cliente_da_loja --> registrar_atendimento
   definir_expografia --> acompanhar_itens_do_ponto_de_contato
   definir_expografia --> anexar_arquivo
@@ -155,15 +154,13 @@ flowchart LR
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
   escrever_texto_de_produto --> extrair_historia
-  escrever_texto_de_produto --> procurar_antes_de_perguntar
+  escrever_texto_de_produto --> procurar_fonte_de_dados
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
   escrever_texto_de_produto --> redigir_com_tom_de_voz
   gerar_modelo_3d_de_produto --> gerar_tabela_de_medidas
-  gerar_modelo_3d_de_produto --> procurar_antes_de_perguntar
   gerar_modelo_3d_de_produto --> publicar_produto_fisico_na_shopify
   gerar_tabela_de_medidas --> definir_molde
-  gerar_tabela_de_medidas --> procurar_antes_de_perguntar
   gerenciar_estoque --> definir_ativo_imobilizado
   gerenciar_estoque --> definir_lancamento_financeiro
   gerenciar_estoque --> identificar_duplicata
@@ -176,7 +173,7 @@ flowchart LR
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
   lancar_venda --> lancar_despesa_da_empresa
-  lancar_venda --> procurar_antes_de_perguntar
+  lancar_venda --> procurar_fonte_de_dados
   lancar_venda --> procurar_venda
   lancar_venda --> publicar_produto_fisico_na_shopify
   lancar_venda --> registrar_ciclo_do_ativo
@@ -188,7 +185,7 @@ flowchart LR
   procurar_venda --> definir_grafia
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
-  procurar_venda --> procurar_antes_de_perguntar
+  procurar_venda --> procurar_fonte_de_dados
   publicar_catalogo_nos_canais --> auditar_publicacao_do_produto
   publicar_catalogo_nos_canais --> contornar_falha_de_ferramenta
   publicar_catalogo_nos_canais --> publicar_produto_fisico_na_shopify
@@ -199,13 +196,12 @@ flowchart LR
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
-  publicar_produto_fisico --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> procurar_fonte_de_dados
   publicar_produto_fisico --> publicar_produto_fisico_na_blackzap
   publicar_produto_fisico --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> registrar_preco_de_produto_fisico
   publicar_produto_fisico --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_na_blackzap --> cadastrar_foto_de_moda
-  publicar_produto_fisico_na_blackzap --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_blackzap --> publicar_produto_fisico
   publicar_produto_fisico_na_blackzap --> recortar_fundo_de_imagem
   publicar_produto_fisico_na_blackzap --> registrar_preco_de_produto_fisico
@@ -214,7 +210,6 @@ flowchart LR
   publicar_produto_fisico_na_shopify --> definir_vocabulario
   publicar_produto_fisico_na_shopify --> gerar_tabela_de_medidas
   publicar_produto_fisico_na_shopify --> identificar_duplicata
-  publicar_produto_fisico_na_shopify --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_shopify --> publicar_produto_fisico
   publicar_produto_fisico_na_shopify --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_shopify --> registrar_preco_de_produto_fisico
@@ -227,14 +222,14 @@ flowchart LR
   registrar_preco_de_produto_fisico --> definir_formato_do_preco
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> gerenciar_estoque
-  registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
+  registrar_preco_de_produto_fisico --> procurar_fonte_de_dados
   registrar_preco_de_produto_fisico --> publicar_produto_fisico_na_shopify
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> gerenciar_estoque
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> lancar_venda
-  sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_estoque_dos_canais --> procurar_fonte_de_dados
   sincronizar_estoque_dos_canais --> publicar_produto_fisico
   sincronizar_estoque_dos_canais --> publicar_produto_fisico_na_shopify
 ```

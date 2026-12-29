@@ -31,11 +31,13 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `fashion`, `finance`, `meetings`, `messages`, `opportunities`, `purchases`, and `retail` also install `data`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `relationship`, `retail`, and `tasks` also install `data`.
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 
 `rotular-item` has a new name: `core:rotular-item` becomes `messages:rotular-conversa`. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. A skill that labeled a pull request with it follows `engineering:criar-pull-request`. Check: `grep -rn "rotular-item" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
+
+`procurar-antes-de-perguntar` was split. `core:procurar-antes-de-perguntar` becomes `data:procurar-fonte-de-dados`, which finds a database, a list, or a field. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. Its rules about asking the person now sit in the `core:responder-a-pessoa` output style. In a project that uses Cursor or Codex, copy the section `Antes de perguntar à pessoa` of `node_modules/harness/plugins/core/assets/templates/agents-md.md` into `AGENTS.md`. Check: `grep -rnE "procurar-(antes-de-perguntar|banco-de-dados)" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
@@ -43,7 +45,7 @@ Look for the old names in the repository, such as in its instructions, its skill
 grep -rnoE "core:[a-z][a-z-]+" . --exclude-dir=node_modules --exclude-dir=.git
 ```
 
-For each name found, look for its plugin and replace `core` with it. A name that stays in the core, such as `core:responder-a-pessoa`, does not change. Except for `rotular-item`, a name without a prefix does not change either, and neither do the parameters under the name of a skill in `AGENTS.md`.
+For each name found, look for its plugin and replace `core` with it. A name that stays in the core, such as `core:responder-a-pessoa`, does not change. Except for `rotular-item` and `procurar-antes-de-perguntar`, a name without a prefix does not change either, and neither do the parameters under the name of a skill in `AGENTS.md`.
 
 ```bash
 ls -d node_modules/harness/plugins/*/skills/<skill> node_modules/harness/plugins/*/agents/<agent>.md

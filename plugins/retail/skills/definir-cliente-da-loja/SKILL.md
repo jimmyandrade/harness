@@ -4,13 +4,13 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.13.1"
   related:
     - definir-pessoa
     - definir-perfil-social
     - identificar-duplicata
     - definir-tarefa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - registrar-atendimento
     - evoluir-habilidade
 ---
@@ -27,9 +27,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo do cliente na loja": ""
 # `Metacampos de link do cliente na loja` liga cada link da pessoa ao metacampo de cliente da loja que o guarda, como `"Página no Notion": custom.notion_page` e `WhatsApp: custom.whatsapp`. Vazio, os links ficam na nota do cliente.
 "Metacampos de link do cliente na loja": {}
-# `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
+# `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-fonte-de-dados`.
 "Banco de interesses em produtos": ""
-# `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
 # `Propriedade do cadastro de clientes do canal` diz se o canal guarda cadastro de clientes. O nome dela é do negócio. Vazia: procure-a no banco, e só depois pergunte. Não crie a propriedade.
 "Propriedade do cadastro de clientes do canal": ""

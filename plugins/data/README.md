@@ -17,6 +17,7 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
     mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
@@ -27,7 +28,6 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_perfil_social["definir-perfil-social"]
     investigar_problema["investigar-problema"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
@@ -58,9 +58,8 @@ flowchart LR
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo --> anexar_arquivo_no_whatsapp
   anexar_arquivo_no_notion --> anexar_arquivo
-  anexar_arquivo_no_notion --> procurar_antes_de_perguntar
   definir_fonte_de_dados --> descrever_habilidade_ou_schema
-  definir_fonte_de_dados --> procurar_antes_de_perguntar
+  definir_fonte_de_dados --> procurar_fonte_de_dados
   identificar_duplicata --> definir_data_significativa
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
@@ -71,6 +70,8 @@ flowchart LR
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
+  procurar_fonte_de_dados --> definir_fonte_de_dados
+  procurar_fonte_de_dados --> identificar_duplicata
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> criar_oportunidade
   reconhecer_imagem --> definir_grafia

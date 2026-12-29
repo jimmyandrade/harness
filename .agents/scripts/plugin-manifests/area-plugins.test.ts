@@ -12,15 +12,15 @@ const AREAS: Record<string, string[]> = {
   finance: ["core", "data"],
   retail: ["core", "data"],
   travel: ["core", "calendar"],
-  content: ["core", "voice"],
+  content: ["core", "voice", "data"],
   opportunities: ["core", "messages", "calendar", "tasks", "data"],
   photos: ["core"],
-  relationship: ["core", "voice", "messages"],
+  relationship: ["core", "voice", "messages", "data"],
   home: ["core"],
   voice: ["core"],
-  music: ["core"],
+  music: ["core", "data"],
   data: ["core"],
-  tasks: ["core", "calendar"],
+  tasks: ["core", "calendar", "data"],
   production: ["core"],
   engineering: ["core", "tasks"],
   messages: ["core", "calendar", "tasks", "data"],
@@ -338,6 +338,19 @@ test("the labels of a conversation sit in messages, and engineering labels its p
     const text = readFileSync(join(ROOT, `plugins/engineering/skills/${name}/SKILL.md`), "utf8")
     assert.ok(!/rotular-(item|conversa)/.test(text), `${name} cites the skill that labels conversations`)
   }
+})
+
+test("the search for a data source sits in data, and looking before asking is a rule of every answer (#884)", () => {
+  assert.ok(folders("plugins/data/skills").includes("procurar-fonte-de-dados"))
+  assert.ok(!folders(".agents/skills").includes("procurar-antes-de-perguntar"))
+  for (const path of ["output-styles/responder-a-pessoa.md", "plugins/core/assets/templates/agents-md.md"]) {
+    assert.match(readFileSync(join(ROOT, path), "utf8"), /^#{2,3} Antes de perguntar à pessoa$/m, path)
+  }
+  const texts = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+    .filter((path) => existsSync(join(ROOT, path)))
+    .flatMap((path) => folders(path).map((name) => `${path}/${name}/SKILL.md`))
+  const citing = texts.filter((path) => (readFileSync(join(ROOT, path), "utf8").split(/^---$/m).slice(2).join("---")).includes("procurar-antes-de-perguntar"))
+  assert.deepEqual(citing, [])
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

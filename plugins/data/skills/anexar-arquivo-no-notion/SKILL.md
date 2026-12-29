@@ -4,11 +4,10 @@ description: Anexa arquivo local a uma página do Notion, sem apagar o anexo que
 compatibility: O envio de arquivo precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - anexar-arquivo
     - evoluir-habilidade
-    - procurar-antes-de-perguntar
 ---
 
 # Anexar arquivo no Notion

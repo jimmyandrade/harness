@@ -4,11 +4,11 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - consultar-vocabulario
     - priorizar-itens
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
     - registrar-atendimento
     - evoluir-habilidade
@@ -23,7 +23,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-antes-de-perguntar`.
+# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-fonte-de-dados`.
 "Banco de atendimentos": ""
 # `Fontes de referência da análise` é a lista do que serve de critério, cada item com o tipo e o local da fonte. Os tipos são `práticas de venda`, `roteiro de abordagem`, `política`, `tom de voz`, `cadastro de produtos` e `recurso de aprendizado`. Vazio: a habilidade para e pede a lista.
 "Fontes de referência da análise": []

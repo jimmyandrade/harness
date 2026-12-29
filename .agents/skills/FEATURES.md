@@ -102,24 +102,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
-### procurar-antes-de-perguntar
-- **Stability**: experimental
-- **Description**: Look in the connected sources, the databases of the workspace, the trash, and the skills catalog before asking the person a fact, a confirmation, or where something is, or doing a task by hand
-- **Properties**:
-  - Lives at `.agents/skills/procurar-antes-de-perguntar/SKILL.md`, with the rules that left the project instructions and the `agents-md` model, as ADR 0029 decides
-  - Runs the allowed lookups without asking again for a confirmation already given, and asks only for what the sources lack or a human decision
-  - Answers a question with the analysis and the text, without sending it
-  - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
-  - Runs the skill that covers a task before writing by hand, and resolves the next skill in the connected catalog
-  - Finds the database, list, or field another skill needs when neither the project parameter nor the data mapping defines it, searching only databases and comparing their properties, as `procurar-banco-de-dados` did before it merged here; the old name stays as an alias
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] A filled database parameter is used without a search
-  - [x] A similar database name without the properties is discarded
-  - [x] Two candidate databases make the skill ask and not choose
-  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
-  - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
-
 ### escrever-valor-monetario
 - **Stability**: experimental
 - **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion

@@ -23,13 +23,13 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_grafia["definir-grafia"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
   end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph engineering["engineering"]
@@ -51,7 +51,6 @@ flowchart LR
   auditar_tarefas --> concluir_tarefa
   auditar_tarefas --> definir_tarefa
   concluir_tarefa --> definir_tarefa
-  concluir_tarefa --> procurar_antes_de_perguntar
   definir_historia_de_usuario --> definir_issue_do_github
   definir_historia_de_usuario --> definir_tarefa
   definir_historia_de_usuario --> escrever_documento_do_repositorio
@@ -69,7 +68,7 @@ flowchart LR
   definir_tarefa --> auditar_tarefas
   definir_tarefa --> definir_grafia
   definir_tarefa --> escrever_data
-  definir_tarefa --> procurar_antes_de_perguntar
+  definir_tarefa --> procurar_fonte_de_dados
   definir_tarefa --> procurar_tarefa
   procurar_tarefa --> procurar_inscricao
 ```

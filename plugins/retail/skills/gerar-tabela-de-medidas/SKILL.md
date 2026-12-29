@@ -3,10 +3,9 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto vai a um canal, precisa do guia de tamanhos ou de refazer a tabela, mesmo sem pedi-la, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - definir-molde
-    - procurar-antes-de-perguntar
     - evoluir-habilidade
 ---
 

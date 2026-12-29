@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.21.1"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -13,7 +13,6 @@ metadata:
     - registrar-preco-de-produto-fisico
     - sincronizar-estoque-dos-canais
     - identificar-duplicata
-    - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - consultar-vocabulario
     - definir-vocabulario

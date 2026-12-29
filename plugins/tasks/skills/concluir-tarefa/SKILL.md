@@ -3,11 +3,10 @@ name: concluir-tarefa
 description: Conclui uma tarefa depois de gravar nela a prova de cada item da definição de concluído. Usada quando a pessoa pede para concluir ou dar baixa numa tarefa, ou diz que ela já foi feita. NÃO serve para cadastrar ou revisar a tarefa, nem para varrer a lista.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-tarefa
     - evoluir-habilidade
-    - procurar-antes-de-perguntar
 ---
 
 # Concluir tarefa
@@ -29,7 +28,7 @@ Lista sem propriedade de evidências: proponha criar uma, de texto, e espere o s
 
 ### Passo 2
 
-Leia a definição de concluído, as evidências, as observações e os comentários da tarefa. Para cada item sem prova, procure nos registros relacionados e nos canais conectados, como `procurar-antes-de-perguntar` manda.
+Leia a definição de concluído, as evidências, as observações e os comentários da tarefa. Para cada item sem prova, procure nos registros relacionados e nos canais conectados, e só então pergunte o que faltar.
 
 Prova é o que mostra o item feito: o registro, o comprovante, o e-mail ou a confirmação da pessoa, com a data. A memória, o prazo vencido e um registro parecido não provam. Fontes que divergem deixam o item sem prova, e a resposta mostra as duas.
 
