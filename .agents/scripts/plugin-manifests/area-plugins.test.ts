@@ -353,6 +353,20 @@ test("the search for a data source sits in data, and looking before asking is a 
   assert.deepEqual(citing, [])
 })
 
+test("a text or a comment in Notion escapes the dollar sign and is read again after it is saved", () => {
+  const style = readFileSync(join(ROOT, "output-styles/responder-a-pessoa.md"), "utf8")
+  const rule = style.split(/^## /m).find((section) => section.startsWith("Texto e comentário no Notion\n")) ?? ""
+  const duplicates = readFileSync(join(ROOT, "plugins/data/skills/identificar-duplicata/SKILL.md"), "utf8")
+  const comments = duplicates.split("\n").find((line) => line.startsWith("Escape o cifrão")) ?? ""
+  for (const [path, text] of Object.entries({ "responder-a-pessoa": rule, "identificar-duplicata": comments })) {
+    assert.ok(text.includes("R\\$"), `${path} does not show the escaped dollar sign`)
+    for (const checked of [/[Rr]eleia/, /texto completo/, /valores/, /menções/, /[Cc]orrija/]) assert.match(text, checked, path)
+  }
+  for (const tool of ["notion-get-comments", "notion-update-comment"]) {
+    assert.match(duplicates, new RegExp(`^allowed-tools:.*notion:${tool}`, "m"))
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)

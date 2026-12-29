@@ -27,3 +27,19 @@ Dois registros que geram dúvida são comparados. Quando são distintos, cada um
 - Dado que o pedido 1001 já tem o pedido 900 em `Não confundir com`
 - Quando a habilidade o liga ao pedido 1002
 - Então a relação do pedido 1001 tem o pedido 900 e o pedido 1002
+
+## Regra: o comentário gravado é relido e conferido
+
+### Exemplo: Comentário com dois valores em reais
+
+- Dado que o comentário da diferença cita R$ 40,00 e R$ 65,00
+- Quando a habilidade grava o comentário no Notion
+- Então cada cifrão vai com barra invertida
+- E ela relê o comentário e confere o texto completo, os valores e as menções
+
+### Exemplo: Comentário que voltou truncado
+
+- Dado que a releitura devolve o comentário sem o final
+- Quando a habilidade compara o que voltou com o que escreveu
+- Então ela corrige o comentário
+- E relê de novo até o texto voltar completo

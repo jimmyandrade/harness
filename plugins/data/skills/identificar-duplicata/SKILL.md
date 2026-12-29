@@ -1,11 +1,11 @@
 ---
 name: identificar-duplicata
 description: Use essa habilidade sempre que for buscar ou cadastrar um registro e evitar uma duplicata, inclusive por nome alternativo ou grafia diferente, ou quando dois nomes ou registros parecidos não são a mesma entidade, mesmo sem dizer duplicata, dedup ou dedupe. NÃO use para consolidar nomes, apagar, criar o registro, cravar a grafia, nem escolher entre parecidos.
-allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-update-page notion:notion-update-data-source notion:notion-create-comment
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-update-page notion:notion-update-data-source notion:notion-create-comment notion:notion-get-comments notion:notion-update-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.0"
   related:
     - definir-data-significativa
     - definir-grafia
@@ -113,6 +113,8 @@ O vínculo entra nas duas páginas, sem apagar o que já existe:
 A relação que falta é criada como autorrelação, da lista para ela mesma, com o nome que o mapeamento traz ou, sem ele, `Não confundir com`. Procure antes no esquema, para não criar a segunda. Se o mapeamento não a traz, avise para incluí-la. Sem permissão ou ferramenta para mudar o esquema, diga isso e deixe o vínculo como pendência.
 
 Cada uma das duas páginas recebe dois comentários datados: um explica por que os registros são distintos, com o identificador, o valor e a data de cada um e o link do outro; o outro registra a alteração da propriedade, com o que havia, o que entrou e o motivo. Mantenha os comentários que já existem e não repita o que já diz o mesmo.
+
+Escape o cifrão no comentário do Notion, como em `R\$ 30,00`, para ele não virar fórmula. Releia cada comentário que gravou e confira o texto completo, os valores e as menções. Corrija o que voltou truncado ou mal formatado e releia de novo.
 
 Data significativa segue `definir-data-significativa`. Perfil social segue `definir-perfil-social`, inclusive o vínculo. Sem confirmação, nomeie cada um e pergunte. Não escolha. Não crie.
 
