@@ -88,7 +88,7 @@ Skills of the `tasks` plugin, for tasks: recording, looking up, reviewing, and c
 - **Stability**: experimental
 - **Description**: Create, review, and audit a scheduled or event-triggered routine so it runs only when someone uses the result
 - **Properties**:
-  - Skill at `.agents/skills/definir-rotina/`
+  - Skill at `plugins/tasks/skills/definir-rotina/`
   - Before creating, lists the existing routines and adjusts one that reads the same source instead of creating another
   - Before creating a routine, and before asking a long conversation or another bot for a result, looks for the same result already made by a routine or another person, and points to it
   - When different bots read the same source, one collector bot per source collects, organizes, and hands each item to the bot specialized in that kind of communication

@@ -36,7 +36,7 @@ Skills of the `purchases` plugin, for buying: the requirement, the search for op
 - **Stability**: experimental
 - **Description**: Research what to buy, check what the business already has, and recommend options with price, source, and date, without buying
 - **Properties**:
-  - Skill at `.agents/skills/pesquisar-compra/`
+  - Skill at `plugins/purchases/skills/pesquisar-compra/`
   - Reads the expense, stock, and fixed asset lists before searching the web, and shows an item or a balance that already serves instead of recommending a purchase
   - Also reads the purchase requirement and production cost lists when the project has them, and uses today's cost to show when the purchase pays for itself
   - Takes the seller from the payment record of a past purchase and searches the seller's own store when the marketplace blocks reading
