@@ -48,6 +48,17 @@ The agent `core:estrategista-de-dados` becomes `data:estrategista-de-dados`, in 
 
 `core:evoluir-habilidade` becomes `skill-authoring:evoluir-habilidade`. A project without that plugin no longer records what a run taught: the agent only says it.
 
+Most projects name a skill without a prefix, in the parameters of `AGENTS.md` and in their own skills. This command counts the names of each plugin that the project uses, and each plugin it prints is one to enable:
+
+```bash
+for skill in node_modules/harness/plugins/*/skills/*/; do
+  name=$(basename "$skill"); plugin=${skill#node_modules/harness/plugins/}
+  grep -rqE "[\`\"]${name}[\`\"]" AGENTS.md .agents .claude .cursor --exclude-dir=evals 2>/dev/null && echo "${plugin%%/*}"
+done | sort | uniq -c
+```
+
+A skill that the project uses without naming it does not show, so go through the table too.
+
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
 ```bash
@@ -60,7 +71,7 @@ For each name found, look for its plugin and replace `core` with it. A name that
 ls -d node_modules/harness/plugins/*/skills/<skill> node_modules/harness/plugins/*/agents/<agent>.md
 ```
 
-Check: every name that the first command prints is a skill, an agent, or an output style of the core.
+Check: every name that the `core:` command prints is an output style of the core. `core:vocabulary`, the name of the server, changes in [Move the vocabulary server](#move-the-vocabulary-server).
 
 ## Change the paths of the scripts
 
@@ -88,24 +99,26 @@ Check: the command prints nothing.
 The skills no longer say what happens after they run. The `core:responder-a-pessoa` output style says it for all of them, and `Modo de aprendizado` is a parameter of the whole project.
 
 1. In the parameters of `AGENTS.md`, delete `Modo de aprendizado` under the name of each skill. To keep a value other than `perguntar`, set it once in `Global`.
-2. In a project that uses Cursor or Codex, or that does not use the output style, copy the section `Depois de uma habilidade` of the `agents-md` model to `AGENTS.md`.
-3. In the skills of the project, delete the `Modo de aprendizado` parameter and the step that says ``Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.``, and raise the version of each skill. When no parameter is left, write `Esta habilidade não tem parâmetros.` in place of the paragraph and the block.
+2. In a project that uses Cursor or Codex, or that does not use the output style, copy the section `Depois de uma habilidade` of `node_modules/harness/plugins/skill-authoring/assets/templates/agents-md.md` to `AGENTS.md`. The checker refuses an `AGENTS.md` over 500 lines, and the two copied sections add about 15, so a file close to the limit needs a cut first.
+3. In the skills of the project, delete the `Modo de aprendizado` parameter and the step that says ``Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.``, remove `evoluir-habilidade` from `metadata.related` when nothing else in the skill cites it, and raise the version of each skill. When no parameter is left, write `Esta habilidade não tem parâmetros.` in place of the paragraph and the block.
 
 ```bash
-grep -rn "Modo de aprendizado" . --exclude-dir=node_modules --exclude-dir=.git
+grep -rn "Modo de aprendizado" . --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=evals
 ```
 
-Check: the command prints only the value in `Global` and the copied section, if the project has them.
+Check: the command prints only the value in `Global` and the copied section, if the project has them. The records of old tests, in `evals/`, stay as they are.
 
 ## Move the vocabulary server
 
-Skip this step when the project does not use the vocabulary server through the plugin. Only the `voice` plugin starts it, so its tools go from `mcp__plugin_core_vocabulary__<tool>` to `mcp__plugin_voice_vocabulary__<tool>`. Replace the old prefix in the permissions of `.claude/settings.json` and in the agents that list tools.
+Skip this step when the project does not use the vocabulary server through the plugin. Only the `voice` plugin starts it, so its tools go from `mcp__plugin_core_vocabulary__<tool>` to `mcp__plugin_voice_vocabulary__<tool>`. Replace the old prefix in the permissions of `.claude/settings.json` and in the agents that list tools, and `plugin:core:vocabulary` with `plugin:voice:vocabulary` in the documents.
 
 Check: after the plugin is enabled, `/mcp` lists `plugin:voice:vocabulary` as connected.
 
 ## List the plugins in a business marketplace
 
 Skip this step in a project that uses the marketplace of this repository, which already lists every plugin.
+
+An entry that the marketplace already had, from 1.x, needs the new `description` and `dependencies` too. Without the new dependencies, the plugin installs without the ones it needs.
 
 Add one entry per plugin of the first step to `plugins` in `.claude-plugin/marketplace.json`, with the tag that `core` uses. This is the one of `engineering`. Copy `description`, `dependencies`, and `mcpServers` of the others from `node_modules/harness/.claude-plugin/marketplace.json`: `photos` and `voice` have `mcpServers`, and a plugin that depends on `voice` needs its entry too.
 
@@ -138,10 +151,10 @@ find . -type l -not -path "./node_modules/*" -not -path "./.git/*" -exec sh -c '
 
 Remove each link it prints, such as `.cursor/skills`, with `git rm`. Then link each plugin, as [Create the links](cursor.md#create-the-links) shows. A project that linked `.agents/skills` itself moves to `.cursor/skills` too. Do not create a folder `.agents/skills` just for the links: the checker would then treat the project as a harness.
 
-A path to `node_modules/harness/.agents/skills` in a script or a workflow becomes `node_modules/harness/plugins/<plugin>/skills`.
+A path to `node_modules/harness/.agents/skills` in a script or a workflow becomes `node_modules/harness/plugins/<plugin>/skills`. In a document, the list `node_modules/harness/.agents/skills/FEATURES.md` becomes `node_modules/harness/plugins/<plugin>/FEATURES.md`.
 
 ```bash
-grep -rn "harness/\.agents/skills" . --exclude-dir=node_modules --exclude-dir=.git
+grep -rn "harness/\.agents/skills" . --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=evals
 ```
 
 Check: both commands print nothing, and `ls .cursor/skills/*/` lists the skills of each plugin.
