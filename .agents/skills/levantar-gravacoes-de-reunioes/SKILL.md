@@ -3,7 +3,7 @@ name: levantar-gravacoes-de-reunioes
 description: Acha a fonte de uma reunião, o documento de anotações, o registro da ferramenta de reunião ou a gravação local, e diz de cada gravação se tem transcrição, registro e ata publicada e se já pode ser apagada. Usada quando a reunião não tem transcrição à mão ou a pessoa pede o levantamento das gravações. NÃO serve para transcrever, registrar nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-registro-de-reuniao
     - evoluir-habilidade
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

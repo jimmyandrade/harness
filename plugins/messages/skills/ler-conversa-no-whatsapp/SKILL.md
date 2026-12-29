@@ -3,7 +3,7 @@ name: ler-conversa-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.50.0"
+  version: "0.51.0"
   aliases:
     - conversar-no-whatsapp
     - redigir-mensagem-de-whatsapp
@@ -62,7 +62,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-As habilidades do plugin `opportunities` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `calendar` e `opportunities` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

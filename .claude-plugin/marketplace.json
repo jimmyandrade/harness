@@ -55,7 +55,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "calendar"
       ]
     },
     {
@@ -81,7 +82,8 @@
       ],
       "dependencies": [
         "core",
-        "messages"
+        "messages",
+        "calendar"
       ]
     },
     {
@@ -198,6 +200,18 @@
       "name": "messages",
       "source": "./plugins/messages",
       "description": "Skills for WhatsApp, email, and Slack: reading, writing, sending, and correcting messages, sorting conversations, and following up on replies.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "calendar",
+      "source": "./plugins/calendar",
+      "description": "Skills for the calendar: events, guests, schedules, production days, significant dates, and reviewing how the time is used.",
       "strict": false,
       "skills": [
         "./skills/"

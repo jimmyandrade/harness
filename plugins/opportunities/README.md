@@ -32,8 +32,6 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    definir_agenda["definir-agenda"]
-    definir_cronograma["definir-cronograma"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_local_fisico["definir-local-fisico"]
@@ -41,7 +39,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
@@ -49,10 +46,15 @@ flowchart LR
     garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
-    procurar_agenda["procurar-agenda"]
     procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
+  end
+  subgraph calendar["calendar"]
+    definir_agenda["definir-agenda"]
+    definir_cronograma["definir-cronograma"]
+    definir_reserva["definir-reserva"]
+    procurar_agenda["procurar-agenda"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph content["content"]

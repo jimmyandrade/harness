@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.27.0"
+  version: "0.28.0"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -71,7 +71,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `finance` ou `opportunities`, pule a parte deles e diga qual falta.
+Sem os plugins `calendar`, `finance` ou `opportunities`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 

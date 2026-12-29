@@ -10,6 +10,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 
 | Plugin | Enable it when the project | Skills that lose the `core:` name |
 |---|---|---|
+| `calendar` | keeps events in a calendar, a schedule of steps, or a list of significant dates | All of them |
 | `content` | makes brand content: posts, copy, videos, campaigns | All of them |
 | `engineering` | writes code, or opens issues and pull requests | All of them |
 | `fashion` | makes or photographs clothes | `acompanhar-producao-de-produto-fisico`, `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `definir-aplicacao-textil`, `definir-composicao-textil`, `definir-estampa`, `definir-tecido`, `gerar-foto-de-moda`, `tratar-foto-de-moda` |
@@ -25,7 +26,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`, and `opportunities` and `travel` also install `calendar`.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 

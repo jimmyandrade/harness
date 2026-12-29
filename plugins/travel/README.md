@@ -20,7 +20,6 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
-    definir_agenda["definir-agenda"]
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -28,6 +27,9 @@ flowchart LR
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
+  end
+  subgraph calendar["calendar"]
+    definir_agenda["definir-agenda"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph finance["finance"]

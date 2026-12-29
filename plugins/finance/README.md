@@ -43,7 +43,6 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_agenda["definir-agenda"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
@@ -55,9 +54,12 @@ flowchart LR
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_data_significativa["procurar-data-significativa"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
+  end
+  subgraph calendar["calendar"]
+    definir_agenda["definir-agenda"]
+    procurar_data_significativa["procurar-data-significativa"]
   end
   subgraph content["content"]
     comentar_em_post["comentar-em-post"]

@@ -6,14 +6,14 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
-/** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`, and one that works through conversations depends on `messages`. */
+/** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`, one that works through conversations depends on `messages`, and one that works through dates depends on `calendar`. */
 const AREAS: Record<string, string[]> = {
   fashion: ["core"],
   finance: ["core"],
   retail: ["core"],
-  travel: ["core"],
+  travel: ["core", "calendar"],
   content: ["core", "voice"],
-  opportunities: ["core", "messages"],
+  opportunities: ["core", "messages", "calendar"],
   photos: ["core"],
   relationship: ["core", "voice", "messages"],
   home: ["core"],
@@ -22,6 +22,7 @@ const AREAS: Record<string, string[]> = {
   production: ["core"],
   engineering: ["core"],
   messages: ["core"],
+  calendar: ["core"],
 }
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
@@ -230,6 +231,25 @@ test("the skills of purchases sit in finance and the ones of the artist record i
   assert.ok(existsSync(join(ROOT, "plugins/finance/assets/templates/briefing-de-especificacao-de-compra.md")), "only the purchase skills use this model")
   assert.equal(existsSync(join(ROOT, "plugins/core/assets/templates/briefing-de-especificacao-de-compra.md")), false)
   assert.ok(existsSync(join(ROOT, "plugins/music/skills/procurar-artista/scripts/read-profile.py")), "the script moves with its skill")
+})
+
+test("the calendar plugin has the skills of events, schedules, and significant dates (#884)", () => {
+  assert.ok(existsSync(join(ROOT, "plugins/calendar/skills")), "the plugin exists")
+  assert.deepEqual(folders("plugins/calendar/skills").sort(), [
+    "convidar-para-evento",
+    "definir-agenda",
+    "definir-agenda-de-popstar",
+    "definir-convidado",
+    "definir-cronograma",
+    "definir-data-significativa",
+    "definir-jornada-de-producao",
+    "definir-reserva",
+    "definir-tipo-do-evento",
+    "procurar-agenda",
+    "procurar-data-significativa",
+    "revisar-uso-do-tempo",
+    "sincronizar-cronograma",
+  ])
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

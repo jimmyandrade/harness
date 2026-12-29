@@ -3,7 +3,7 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.0"
   related:
     - definir-agenda
     - definir-grafia
@@ -39,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `calendar`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -270,10 +272,10 @@ Escrevi no resumo que a correção sobe no dia seguinte, com o responsável como
 - O único nome no diretório parece o único da empresa. O diretório só tem quem foi cadastrado, e um nome parecido com um canal em comum não prova que a pessoa estava na reunião.
 - O título de um documento de anotações herda o nome da reunião recorrente, mesmo quando a sessão foi outra, num horário que não é o do evento. Quem estava ausente ou recusou o convite ainda pode receber o documento.
 - Texto colado de outra interface pode trazer lixo no começo, como o nome de um botão ou de um arquivo de áudio. Não é fala.
-- Slug de arquivo e título de página são coisas diferentes. Um título escrito como slug, sem acento e com hífens, fica estranho no Notion, no Confluence e no Google Drive.
+- Slug de arquivo não é título de página. Um título como slug, sem acento e com hífens, fica estranho no Notion, no Confluence e no Google Drive.
 - O reconhecimento de voz erra nome de pessoa e sigla de um jeito que parece outra palavra. O apelido de quem fala também vira outro nome quando alguém o chama.
-- O horário de criação do registro é aproximado: a reunião pode ter começado antes dele.
-- Transcrição com falas identificadas pode ter a pessoa errada atribuída a um trecho.
+- O horário de criação do registro é aproximado: a reunião pode ter começado antes.
+- Transcrição com falas identificadas pode errar quem falou.
 - Um `a confirmar` parece definitivo. Um card ou o autor do trabalho pode nomear a pessoa depois, com a fonte escrita na célula.
 
 ## Scripts disponíveis
