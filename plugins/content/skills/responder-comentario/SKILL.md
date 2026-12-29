@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -12,6 +12,7 @@ metadata:
     - definir-vocabulario
     - escrever-legenda-do-post
     - evoluir-habilidade
+    - perfilar-tom-de-voz
     - procurar-resposta-pronta
     - redigir-com-tom-de-voz
     - redigir-mensagem-para-uma-pessoa
@@ -28,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Caixa de entrada profissional": ""
 # `Agradecer por mensagem direta`: `sim` propõe a mensagem do Passo 5 a quem comentou. `não` fica só na resposta pública.
 "Agradecer por mensagem direta": "sim"
+# `Aprender o tom nas conversas`: `não`, `perguntar` ou `sim`. Ler e cadastrar cada conversa gasta tokens: `perguntar` mostra o tamanho antes.
+"Aprender o tom nas conversas": "perguntar"
 "Modo de aprendizado": "perguntar"
 ```
 
@@ -114,6 +117,12 @@ A mensagem pede um sim próprio: o sim da resposta pública não vale para ela. 
 
 ### Passo 6
 
+O estudo do tom vem depois das notas e das respostas, e nunca as atrasa. Com `Aprender o tom nas conversas` em `perguntar`, diga quantas conversas e quantas mensagens há e peça o sim. Com `sim`, siga. Com `não`, pule.
+
+Leia as conversas pelo script, junte a elas os comentários de cada pessoa e entregue essa amostra a `perfilar-tom-de-voz`. Registre na nota da pessoa a data da última mensagem lida: a próxima rodada lê só o que veio depois.
+
+### Passo 7
+
 A correção que a pessoa fizer no texto vai para `definir-vocabulario`, quando é sobre palavra, emoji ou cor.
 
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
@@ -188,10 +197,11 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
   - `posts()`: lista os posts e marca os não lidos, sem abrir nenhum.
   - `comments()`: lê os comentários do post aberto, com a idade, as respostas e se ainda aceitam mensagem direta.
   - `contact()`: lê a pessoa e as notas da conversa aberta, e diz se a nota está cortada na tela.
+  - `messages()`: lê as mensagens da conversa aberta e diz quem escreveu cada uma, sem telefone, e-mail, link nem texto do sistema.
   - `saveNote(perfil, texto)`: grava a nota interna e recusa se o perfil aberto for outro.
   - `checkMessage(perfil, texto)`: confere a janela de mensagem antes do envio.
 
 1. Mande o conteúdo de `scripts/comment_inbox.js` à aba da caixa de entrada pela ferramenta de JavaScript do navegador, uma vez por carregamento da página.
 2. Rode `posts()` e `comments()`. Para trocar de post ou de pessoa, clique com o mouse: a página ignora o clique feito por código.
-3. Rode `contact()` e `saveNote()` na conversa da pessoa, e `checkMessage()` antes de cada envio aprovado.
+3. Rode `contact()`, `messages()` e `saveNote()` na conversa da pessoa, e `checkMessage()` antes de cada envio aprovado.
 4. Para testar, rode `node --test` na pasta `scripts/`.

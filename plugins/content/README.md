@@ -43,6 +43,7 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
+    perfilar_tom_de_voz["perfilar-tom-de-voz"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
@@ -130,6 +131,7 @@ flowchart LR
   responder_comentario --> definir_pessoa
   responder_comentario --> definir_vocabulario
   responder_comentario --> escrever_legenda_do_post
+  responder_comentario --> perfilar_tom_de_voz
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz
   responder_comentario --> redigir_mensagem_para_uma_pessoa

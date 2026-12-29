@@ -273,6 +273,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Shows every answer in full and publishes only after a yes, from the profile that published the post
   - Reloads the post after each answer to check that it is inside the conversation, and redoes a detached one only once, after a yes
   - Proposes one personal thank-you direct message per person who commented, within the limit of the network, with a yes of its own
+  - Offers the tone of each conversation to perfilar-tom-de-voz after the notes, by a parameter that asks first because of the cost
   - Reads the Meta Business Suite inbox with a tested page script that never publishes or sends
   - Does not comment on another account's post, answer received direct messages, or moderate
 - **Test Criteria**:

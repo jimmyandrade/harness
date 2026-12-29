@@ -35,7 +35,7 @@ class El {
   getAttribute(name) { return this.attrs[name] ?? null; }
   /** @param {string} _ @returns {El[]} */
   querySelectorAll(_) { return this.children.flatMap((k) => [k, ...k.querySelectorAll("*")]); }
-  getBoundingClientRect() { return this.attrs.hidden ? { width: 0, height: 0 } : { width: 10, height: 10 }; }
+  getBoundingClientRect() { return this.attrs.hidden ? { width: 0, height: 0 } : { width: 10, height: 10, ...this.attrs.box }; }
   scrollIntoView() {}
   dispatchEvent() { return true; }
   click() { this.onclick?.(); }
@@ -132,7 +132,25 @@ test("checks who the message window is for before anyone types or sends", () => 
   assert.match(load(el("body", {})).checkMessage("ana.loja", "").reason, /not open/);
 });
 
+test("tells who wrote each message, and hides phone, e-mail and links", async () => {
+  const bubble = (/** @type {any[]} */ kids, /** @type {any} */ box) => el("div", { "data-message-id": "m" }, el("div", { dir: "auto", box }, el("span", {}, ...kids)));
+  const theirs = { left: 60, right: 400 };
+  const ours = { left: 700, right: 990 };
+  const inbox = load(el("body", {},
+    el("span", {}, "Perfil do Instagram"), el("div", {}, "ana.loja"),
+    el("div", { role: "region", "aria-label": "Contêiner da lista de mensagens com Ana", box: { left: 0, right: 1000, width: 1000, height: 400 } },
+      bubble(["Me chama no 31 99999-0000 ou ana@loja.com"], theirs),
+      bubble(["Que lindeza ", el("img", { alt: "😍" }), " https://loja.com/p?x=1"], ours),
+      bubble(["Mencionou você no próprio story"], theirs),
+      el("div", { "data-message-id": "photo" }, el("img", { alt: "Foto" })))));
+  assert.deepEqual(plain(await inbox.messages()), { ok: true, handle: "ana.loja", messages: [
+    { from: "them", text: "Me chama no [telefone] ou [e-mail]" },
+    { from: "us", text: "Que lindeza 😍 [link]" },
+  ] });
+  assert.equal((await load(el("body", {})).messages()).ok, false);
+});
+
 test("offers nothing that sends", () => {
   const inbox = load(el("body", {}));
-  assert.deepEqual(Object.keys(inbox).sort(), ["checkMessage", "comments", "contact", "posts", "saveNote"]);
+  assert.deepEqual(Object.keys(inbox).sort(), ["checkMessage", "comments", "contact", "messages", "posts", "saveNote"]);
 });

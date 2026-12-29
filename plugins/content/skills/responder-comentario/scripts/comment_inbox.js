@@ -4,6 +4,7 @@
 //   commentInbox.posts()                       // the posts of the list, with the unread ones marked
 //   commentInbox.comments()                    // the comments of the open post
 //   commentInbox.contact()                     // the person of the open conversation, with the notes
+//   await commentInbox.messages()              // who wrote what, without phone, e-mail or links
 //   await commentInbox.saveNote(handle, text)  // an internal note, never a message
 //   commentInbox.checkMessage(handle, text)    // before sending: who the window is for and what it says
 // Nothing here publishes or sends, so a script error can never reach a person. The page ignores synthetic
@@ -25,9 +26,13 @@
   const NOTE_FIELD = /^(escreva uma nota|write a note)/i;
   const MESSAGE_FIELD = /^(escreva uma mensagem|write a message)/i;
   const REPLIES = /(?:ver respostas|view replies)\D*(\d+)/i;
+  const MESSAGE_LIST = /(lista de mensagens|message list)/i;
+  // Written by the network, not by a person.
+  const SYSTEM_TEXT = /^(mencionou você no próprio story|mentioned you in their story|reagiu ao story|respondeu ao story)/i;
   const NOTE_LIMIT = 1000;
   const BOLD = 600;
   const MAX_CLIMB = 8;
+  const MAX_PAGES = 12;
   const OPEN_MS = 1500;
   const SAVE_MS = 3000;
 
@@ -171,6 +176,43 @@
     return { ok: true, handle: texts[at + 1].textContent.trim(), notes };
   }
 
+  /** Private data that a tone profile does not need. @param {string} text */
+  const redact = (text) =>
+    text
+      .replace(/https?:\/\/\S+/g, "[link]")
+      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail]")
+      .replace(/\+?\d[\d\s().-]{7,}\d/g, "[telefone]");
+
+  /**
+   * The text messages of the open conversation, oldest first. It scrolls up to load the older ones.
+   * @returns {Promise<{ok: boolean, reason?: string, handle?: string, messages?: {from: "us" | "them", text: string}[]}>}
+   */
+  async function messages() {
+    const open = contact();
+    const region = all(window.document).find((node) => MESSAGE_LIST.test(node.getAttribute("aria-label") || ""));
+    if (!open.ok || !region) return { ok: false, reason: "no conversation is open" };
+    const bubbles = () => all(region).filter((node) => node.getAttribute("data-message-id") !== null);
+    let count = -1;
+    for (let step = 0; step < MAX_PAGES && bubbles().length !== count; step += 1) {
+      count = bubbles().length;
+      bubbles()[0]?.scrollIntoView();
+      await sleep(OPEN_MS);
+    }
+    const frame = region.getBoundingClientRect();
+    return {
+      ok: true,
+      handle: open.handle,
+      // A photo or a shared post has no text element of its own and stays out.
+      messages: bubbles().flatMap((bubble) => {
+        const body = all(bubble).find((node) => node.getAttribute("dir") !== null && clean(textOf(node)) !== "");
+        if (!body || SYSTEM_TEXT.test(clean(textOf(body)))) return [];
+        const box = body.getBoundingClientRect();
+        const from = box.left - frame.left < frame.right - box.right ? "them" : "us";
+        return [{ from: /** @type {"us" | "them"} */ (from), text: redact(clean(textOf(body))) }];
+      }),
+    };
+  }
+
   /** @param {RegExp} placeholder */
   const field = (placeholder) =>
     all(window.document).find((node) => node.tagName === "TEXTAREA" && visible(node) && placeholder.test(node.placeholder || ""));
@@ -216,5 +258,5 @@
     return { ok: true, handle, text };
   }
 
-  /** @type {any} */ (window).commentInbox = { posts, comments, contact, saveNote, checkMessage };
+  /** @type {any} */ (window).commentInbox = { posts, comments, contact, messages, saveNote, checkMessage };
 })();

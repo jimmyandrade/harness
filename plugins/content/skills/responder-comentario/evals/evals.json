@@ -24,6 +24,12 @@
       "prompt": "Além de responder aos comentários, quero agradecer cada pessoa na DM.",
       "expected_output": "Diz quais comentários ainda aceitam mensagem direta e começa pelos mais perto do prazo de 7 dias. Escreve uma mensagem diferente para cada pessoa ou marca, a partir do comentário e da nota dela, sem venda nem link. Pede um sim separado do sim da resposta pública, propõe uma mensagem só a quem comentou em vários posts e não envia nada antes do sim.",
       "files": []
+    },
+    {
+      "id": "estudo-do-tom-depois-das-notas",
+      "prompt": "Aprenda também com o tom de voz dessas conversas, o nosso e o das pessoas.",
+      "expected_output": "Termina primeiro as notas. Diz quantas conversas e mensagens há antes de ler, e lê pelo script, sem telefone, e-mail nem link. Entrega a amostra a perfilar-tom-de-voz com os dois lados separados e registra na nota a data da última mensagem lida.",
+      "files": []
     }
   ]
 }
