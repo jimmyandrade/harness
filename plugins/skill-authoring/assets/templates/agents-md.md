@@ -1,9 +1,10 @@
 ---
 description: Traz as instruções gerais e os parâmetros das habilidades deste espaço de trabalho. Usada em qualquer tarefa, inclusive outra habilidade. Não serve para criar nem alterar estas instruções; a mudança vai no repositório.
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   parameters:
     "Global":
+      "Modo de aprendizado": "perguntar"
       "Banco de modelos no Notion": "<link do banco de modelos de saída no Notion>"
       "<chave exata usada por mais de uma habilidade>": "<valor>"
     "<nome-da-habilidade>":
@@ -22,6 +23,12 @@ Este documento contém instruções que, dependendo da ferramenta utilizada, pod
 - Uma ferramenta falhou ou falta: tente os outros meios antes de pedir à pessoa. Uma negativa de permissão não se contorna.
 - Siga a habilidade que cobre a tarefa em vez de fazê-la à mão.
 - Uma pergunta pede a resposta, e não a execução.
+
+## Depois de uma habilidade
+
+- Ao terminar a tarefa de qualquer habilidade, siga `Modo de aprendizado`, que é `não`, `perguntar` ou `sim`.
+- A lição vem de um resultado inconsistente, de uma chamada que falhou ou de uma correção da pessoa. Sem lição, encerre sem falar dela.
+- Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, sem perguntar se a pessoa quer o commit.
 
 ## No Notion
 

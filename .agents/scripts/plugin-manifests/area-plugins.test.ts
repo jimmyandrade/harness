@@ -406,6 +406,18 @@ test("the output style and the project model keep the short rule for a tool that
   }
 })
 
+test("the output style and the project model say when to learn from a run, for every skill (#887)", () => {
+  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
+    const text = readFileSync(join(ROOT, file), "utf8")
+    const section = text.split(/^## Depois de uma habilidade$/m)[1]?.split(/^## /m)[0] ?? ""
+    assert.match(section, /`Modo de aprendizado`/, file)
+    assert.match(section, /`evoluir-habilidade`/, file)
+    assert.match(text, /^\s*"Modo de aprendizado": "perguntar"$/m, file)
+  }
+  const instructions = readFileSync(join(ROOT, "AGENTS.md"), "utf8").split(/^---$/m)[1] ?? ""
+  assert.match(instructions, /^ {6}"Modo de aprendizado": "perguntar"$/m, "the core sets it once, in Global")
+})
+
 test("the contacts plugin has the skills of companies, people, and what was agreed with them (#884)", () => {
   const moved: Record<string, string[]> = {
     contacts: ["definir-empresa", "definir-negociacao", "definir-perfil-social", "definir-pessoa", "mencionar-pessoa"],
