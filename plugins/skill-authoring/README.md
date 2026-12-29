@@ -16,13 +16,11 @@ flowchart LR
     definir_arquivos_da_habilidade["definir-arquivos-da-habilidade"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
+    evoluir_habilidade["evoluir-habilidade"]
     medir_habilidade["medir-habilidade"]
     migrar_habilidade_legada["migrar-habilidade-legada"]
     revisar_habilidade["revisar-habilidade"]
     testar_habilidade["testar-habilidade"]
-  end
-  subgraph core["Core"]
-    evoluir_habilidade["evoluir-habilidade"]
   end
   subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -34,6 +32,7 @@ flowchart LR
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
   end
   subgraph voice["voice"]
+    definir_vocabulario["definir-vocabulario"]
     escrever_link["escrever-link"]
   end
   configurar_harness_de_negocio --> criar_pull_request
@@ -56,6 +55,16 @@ flowchart LR
   descrever_habilidade_ou_schema --> evoluir_habilidade
   descrever_habilidade_ou_schema --> revisar_habilidade
   descrever_habilidade_ou_schema --> testar_habilidade
+  evoluir_habilidade --> criar_commit
+  evoluir_habilidade --> criar_habilidade
+  evoluir_habilidade --> criar_pull_request
+  evoluir_habilidade --> definir_arquivos_da_habilidade
+  evoluir_habilidade --> definir_instrucoes_do_projeto
+  evoluir_habilidade --> definir_vocabulario
+  evoluir_habilidade --> descrever_habilidade_ou_schema
+  evoluir_habilidade --> medir_habilidade
+  evoluir_habilidade --> revisar_habilidade
+  evoluir_habilidade --> testar_habilidade
   medir_habilidade --> testar_habilidade
   migrar_habilidade_legada --> criar_habilidade
   migrar_habilidade_legada --> evoluir_habilidade

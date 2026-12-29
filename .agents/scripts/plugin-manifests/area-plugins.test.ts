@@ -429,6 +429,18 @@ test("no skill repeats when to learn from a run, which the output style says onc
   assert.doesNotMatch(readFileSync(model, "utf8"), /Modo de aprendizado/)
 })
 
+test("the skill-authoring plugin has the skill that changes a skill, and the core has no skill (#890)", () => {
+  assert.ok(folders("plugins/skill-authoring/skills").includes("evoluir-habilidade"))
+  assert.ok(existsSync(join(ROOT, "plugins/skill-authoring/assets/templates/skill-md.md")), "skill-md")
+  assert.equal(existsSync(join(ROOT, "plugins/core/assets/templates/skill-md.md")), false)
+  assert.deepEqual(folders(".agents/skills"), [])
+  assert.deepEqual(entries(".agents/skills/FEATURES.md"), [])
+  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
+    const section = readFileSync(join(ROOT, file), "utf8").split(/^## Depois de uma habilidade$/m)[1]?.split(/^## /m)[0] ?? ""
+    assert.match(section, /plugin `skill-authoring`/, `${file} says where the skill comes from`)
+  }
+})
+
 test("the contacts plugin has the skills of companies, people, and what was agreed with them (#884)", () => {
   const moved: Record<string, string[]> = {
     contacts: ["definir-empresa", "definir-negociacao", "definir-perfil-social", "definir-pessoa", "mencionar-pessoa"],

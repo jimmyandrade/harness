@@ -4,7 +4,7 @@ locale: en
 
 # skill-authoring
 
-Skills of the `skill-authoring` plugin, to write skills: creating, describing, reviewing, testing, measuring, and migrating them, and to start a harness: the project instructions and the setup of a business harness. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `skill-authoring` plugin, to write skills: creating, changing, describing, reviewing, testing, measuring, and migrating them, and to start a harness: the project instructions and the setup of a business harness. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -110,6 +110,29 @@ Skills of the `skill-authoring` plugin, to write skills: creating, describing, r
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the body, grading output, describing a product, and writing the skill page in Notion
+
+### evoluir-habilidade
+- **Stability**: experimental
+- **Description**: Change a skill or the project instructions on request or from a run's feedback, and open the pull request
+- **Properties**:
+  - Lives at `plugins/skill-authoring/skills/evoluir-habilidade/SKILL.md`
+  - A request to test a skill goes to testar-habilidade, which comes back here with the run's result
+  - A direct request to change a skill also uses this skill: it checks where the skill comes from, edits the source repository right away, bumps the version, and in the same turn commits and opens the pull request through criar-commit and criar-pull-request, without asking whether the person wants the lesson in a commit. `Criar pull request ao terminar` decides the opening: `rascunho` opens a draft, `sim` opens it ready, `não` does not publish and the reply names the branch. It then proposes a real case, without counting the change as validated before that run. A copy installed by dependency or plugin is not edited, because the next install erases it
+  - Treats the skill as a living document and iterates from feedback
+  - On inconsistent results, a failed call, or a correction from the person, improves the instructions and adds error handling
+  - Sends undertriggering and overtriggering to descrever-habilidade-ou-schema
+  - Edits the skill that was validated in that same conversation
+  - Does not test the skill, create the first version of a skill, only check whether the description triggers, only review without running, or write the skill page in Notion
+  - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
+  - Size and run profile follow medir-habilidade
+  - Runs after any skill, as the output style and the project instructions say, following the `Modo de aprendizado` parameter (`sim`, `não`, `perguntar`, default `perguntar`): `não` stops. `perguntar` and `sim` record each lesson as a commit on an English-named branch and follow criar-pull-request, without asking whether the person wants the commit. `Criar pull request ao terminar` decides the opening: `rascunho` opens a draft, `sim` opens it ready, `não` does not publish. The command already sets the assignee and the label. With `rascunho`, the draft is marked ready when the person ends the sequence. After the push, once, the title and the description are checked against the code that went up, even when several lessons went up together
+  - Takes the project instructions as a target too: feedback on the agent's behavior edits them in the format of `definir-instrucoes-do-projeto` and raises `metadata.version`, without evals or features of their own
+  - Raises the version by the kind of change, and treats a rename as a breaking change, with `!`, a `BREAKING CHANGE:` footer, and every previous name in metadata.aliases
+  - Reads the skill-md output model before editing a SKILL.md
+  - Proposes, to validate a change, a case taken from a request or a record of the person, never one built from a session title or other data seen in passing, and asks for one when there is none
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description says it changes a skill on request or from feedback, and refuses testing, creating the first version, only checking whether the description triggers, only reviewing, and writing the skill page in Notion
 
 ### medir-habilidade
 - **Stability**: experimental

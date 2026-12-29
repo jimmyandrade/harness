@@ -10,7 +10,4 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 
 ```mermaid
 flowchart LR
-  subgraph core["Core"]
-    evoluir_habilidade["evoluir-habilidade"]
-  end
 ```

@@ -1,7 +1,7 @@
 ---
 description: Traz as instruções gerais e os parâmetros das habilidades deste espaço de trabalho. Usada em qualquer tarefa, inclusive outra habilidade. Não serve para criar nem alterar estas instruções; a mudança vai no repositório.
 metadata:
-  version: "0.14.0"
+  version: "0.14.1"
   parameters:
     "Global":
       "Modo de aprendizado": "perguntar"
@@ -28,7 +28,7 @@ Este documento contém instruções que, dependendo da ferramenta utilizada, pod
 
 - Ao terminar a tarefa de qualquer habilidade, siga `Modo de aprendizado`, que é `não`, `perguntar` ou `sim`.
 - A lição vem de um resultado inconsistente, de uma chamada que falhou ou de uma correção da pessoa. Sem lição, encerre sem falar dela.
-- Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, sem perguntar se a pessoa quer o commit.
+- Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, do plugin `skill-authoring`, sem perguntar se a pessoa quer o commit. Sem o plugin, diga em uma frase qual foi a lição e que ele falta.
 
 ## No Notion
 

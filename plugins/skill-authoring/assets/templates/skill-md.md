@@ -2,12 +2,12 @@
 name: skill-md
 description: Formato do SKILL.md de uma habilidade, com o frontmatter, as seções na ordem, o bloco de parâmetros, os passos, os problemas comuns, os exemplos e as pegadinhas.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 ## Contexto
 
-Use este modelo para escrever, mudar ou revisar o `SKILL.md` de uma habilidade. A `criar-habilidade` lê este modelo ao escrever a primeira versão, a `evoluir-habilidade` ao mudar uma skill e a `revisar-habilidade` ao conferir a estrutura. O nome e a descrição seguem a `descrever-habilidade-ou-schema`, a versão segue a `evoluir-habilidade`, e as pastas, os scripts e `Scripts disponíveis` seguem a `definir-arquivos-da-habilidade`. Fora a `evoluir-habilidade`, elas vêm do plugin `skill-authoring`: sem ele, siga só este modelo.
+Use este modelo para escrever, mudar ou revisar o `SKILL.md` de uma habilidade. A `criar-habilidade` lê este modelo ao escrever a primeira versão, a `evoluir-habilidade` ao mudar uma skill e a `revisar-habilidade` ao conferir a estrutura. O nome e a descrição seguem a `descrever-habilidade-ou-schema`, a versão segue a `evoluir-habilidade`, e as pastas, os scripts e `Scripts disponíveis` seguem a `definir-arquivos-da-habilidade`.
 
 ## Formato
 

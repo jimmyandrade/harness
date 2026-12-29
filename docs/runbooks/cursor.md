@@ -44,7 +44,7 @@ Check: `ls .cursor/skills/ .agents/skills/` lists the skills of both layers and 
 
 Open the project in Cursor, then open Customize → Skills, or type `/` in the chat.
 
-Check: the list shows the skills of the project and the core skills, such as `evoluir-habilidade`.
+Check: the list shows the skills of the project and of each linked plugin, such as `criar-commit` of `engineering`. The core has none since 2.0.
 
 ## Optional: install the skills as Cursor plugins
 

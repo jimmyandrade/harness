@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.41.0"
+  version: "0.41.1"
   related:
     - criar-commit
     - criar-habilidade
@@ -32,9 +32,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` edita num git worktree novo a partir da `main`, nunca no clone da pessoa.
 "Cópia de trabalho": "worktree"
 ```
+
 ## Instruções
 
-Sem o plugin `skill-authoring`, pule a parte dele e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
+Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 

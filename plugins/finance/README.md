@@ -39,9 +39,6 @@ flowchart LR
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
   end
-  subgraph core["Core"]
-    evoluir_habilidade["evoluir-habilidade"]
-  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -91,6 +88,9 @@ flowchart LR
     definir_formato_do_preco["definir-formato-do-preco"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
   end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]

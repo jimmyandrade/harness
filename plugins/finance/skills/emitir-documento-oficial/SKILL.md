@@ -3,7 +3,7 @@ name: emitir-documento-oficial
 description: Emite e baixa certidões e certificados oficiais em PDF nos portais do governo, como o CCMEI, com os dados do titular vindos da fonte de verdade, e guarda cada documento com a data de emissão. Usada quando um edital, um credenciamento ou uma tarefa pede um documento oficial, mesmo sem dizer certidão. Não serve para abrir empresa, alterar cadastro nem pagar guia.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - evoluir-habilidade
 ---
@@ -27,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Liste os documentos que o pedido exige. Um edital costuma pedir vários de uma vez.
 Para cada um, ache a seção dele no Passo 4.
-Um documento sem seção não é emitido de memória: diga que falta o caminho e peça uma sessão gravada, ou o endereço do serviço, para criar a seção com `evoluir-habilidade`.
+Um documento sem seção não é emitido de memória: diga que falta o caminho e peça uma sessão gravada, ou o endereço do serviço, para criar a seção com `evoluir-habilidade`. Sem o plugin `skill-authoring`, entregue o caminho escrito à pessoa e diga que o plugin falta.
 
 ### Passo 2
 

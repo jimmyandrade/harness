@@ -69,7 +69,7 @@ Ao terminar a tarefa de uma habilidade, siga `Modo de aprendizado`. A regra vale
 
 A lição vem do que a execução mostrou: um resultado inconsistente, uma chamada que falhou ou uma correção da pessoa. Sem lição, encerre sem falar dela.
 
-Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, que grava a lição na habilidade que rodou.
+Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, do plugin `skill-authoring`, que grava a lição na habilidade que rodou. Sem o plugin, diga em uma frase qual foi a lição e que o plugin falta.
 
 ## Registro da mudança num registro
 
