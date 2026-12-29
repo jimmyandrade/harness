@@ -14,6 +14,7 @@ flowchart LR
     analisar_perfil_social["analisar-perfil-social"]
     capturar_perfil_social["capturar-perfil-social"]
     comentar_em_post["comentar-em-post"]
+    criar_anuncio_em_rede_social["criar-anuncio-em-rede-social"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_enquete["criar-enquete"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
@@ -32,23 +33,25 @@ flowchart LR
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     responder_comentario["responder-comentario"]
   end
-  subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_grafia["definir-grafia"]
-    definir_localidade_geografica["definir-localidade-geografica"]
-    definir_negociacao["definir-negociacao"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
-  end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
   end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph contacts["contacts"]
+    definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
+  end
   subgraph data["data"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
   end
   subgraph messages["messages"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
@@ -62,11 +65,22 @@ flowchart LR
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
   end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
+  end
+  subgraph retail["retail"]
+    publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph tasks["tasks"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
@@ -82,6 +96,11 @@ flowchart LR
   comentar_em_post --> redigir_com_tom_de_voz
   comentar_em_post --> responder_comentario
   comentar_em_post --> usar_gerenciador_de_senhas
+  criar_anuncio_em_rede_social --> contornar_falha_de_ferramenta
+  criar_anuncio_em_rede_social --> definir_campanha_de_conteudo
+  criar_anuncio_em_rede_social --> definir_grafia
+  criar_anuncio_em_rede_social --> formalizar_decisao
+  criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
@@ -150,6 +169,7 @@ flowchart LR
   responder_comentario --> definir_pessoa
   responder_comentario --> definir_vocabulario
   responder_comentario --> escrever_legenda_do_post
+  responder_comentario --> evoluir_habilidade
   responder_comentario --> perfilar_tom_de_voz
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz

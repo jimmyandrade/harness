@@ -18,12 +18,10 @@ flowchart LR
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
   end
-  subgraph core["Core"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph data["data"]
@@ -49,12 +47,18 @@ flowchart LR
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
+  subgraph opportunities["opportunities"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
+  end
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
   end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]

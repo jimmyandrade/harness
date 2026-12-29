@@ -52,13 +52,13 @@ Check: `test -d node_modules/harness && echo ok` prints `ok`, and `npm approve-s
 ```bash
 cp -Rn node_modules/harness/examples/business-harness/. .
 mv -n .claude-plugin/plugin.example.json .claude-plugin/plugin.json
-cp -n node_modules/harness/plugins/core/assets/templates/agents-md.md AGENTS.md
+cp -n node_modules/harness/plugins/skill-authoring/assets/templates/agents-md.md AGENTS.md
 grep -rl 'vX\.Y\.Z' .github .claude-plugin | while read -r file; do perl -pi -e "s/vX\.Y\.Z/$TAG/g" "$file"; done
 ```
 
 Replace `example` with the name of the business in `.claude-plugin/`, `.cursor-plugin/`, and `.claude/settings.json`. Keep the `name`, `description`, and `skills` of `.cursor-plugin/plugin.json` equal to those of `.claude-plugin/plugin.json`: the checker fails when they differ. A file that already existed was not copied; merge the example into it by hand, and delete `.claude-plugin/plugin.example.json` once it is merged.
 
-Fill `AGENTS.md` with the `definir-instrucoes-do-projeto` skill: replace each placeholder between `<` and `>`, keep the Notion section word for word, and replace the placeholder entries of `metadata.parameters` in the frontmatter with `"Organização"` under `Global`, set to the name of the business. Keep `metadata.version` at `"0.1.0"` for a new business.
+Fill `AGENTS.md` with the `definir-instrucoes-do-projeto` skill, of the `skill-authoring` plugin, which the example already lists and enables: replace each placeholder between `<` and `>`, keep the Notion section word for word, and replace the placeholder entries of `metadata.parameters` in the frontmatter with `"Organização"` under `Global`, set to the name of the business. Keep `metadata.version` at `"0.1.0"` for a new business.
 
 Check: `grep -rn 'vX\.Y\.Z\|example' .github .claude-plugin .cursor-plugin .claude` and `grep -n '<[^a/]' AGENTS.md` print nothing, `ls .claude-plugin` prints `marketplace.json` and `plugin.json`, and `grep -n '"Organização"' AGENTS.md` prints one line.
 

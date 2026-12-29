@@ -3,12 +3,11 @@ name: atualizar-branch-do-pull-request
 description: Use essa habilidade sempre que for enviar um commit novo a uma branch que já tem pull request, ou ela estiver atrás da base, tiver conflito ou precisar de rebase, mesmo sem dizer rebase. NÃO use para abrir o PR, fazer o primeiro push nem mesclar (use criar-pull-request).
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.0"
   related:
     - criar-pull-request
     - atender-revisao-de-pull-request
     - fechar-pull-request
-    - evoluir-habilidade
 ---
 
 # Atualizar branch do pull request
@@ -28,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `automático` resolve sozinho quando os dois lados se somam sem perda, como linhas acrescentadas dos dois lados, formatação ou import, e pergunta quando a resolução descarta linha de um dos lados ou muda comportamento, dizendo o que se perderia.
 # Sem ninguém para responder, como numa execução agendada, o conflito que `perguntar` ou `automático` mandaria perguntar não é resolvido: o rebase é abortado, a branch fica como estava e os arquivos em conflito são listados.
 "Conflito no rebase": "automático"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -67,10 +65,6 @@ Não use o nome do comando no lugar dessa explicação.
 
 Faça o push seguindo `criar-pull-request`, com o teste de acesso e a credencial dela.
 Depois do push, a conferência do título e da descrição também segue `criar-pull-request`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

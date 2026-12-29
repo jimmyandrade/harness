@@ -3,7 +3,7 @@ name: pedir-cotacao-ao-fornecedor
 description: Prepara e envia o primeiro contato de cotação a cada empresa que pode vender ou fazer o item, e lê e responde o que ela devolve. Usada quando uma pesquisa de compra chega à hora de falar com a empresa, mesmo sem dizer cotação. NÃO serve para pesquisar opções, cadastrar a empresa, registrar o orçamento recebido nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - anexar-arquivo-no-whatsapp
     - ler-conversa-no-whatsapp
@@ -12,7 +12,6 @@ metadata:
     - definir-orcamento-de-fornecedor
     - definir-requisito-de-compra
     - definir-viagem
-    - evoluir-habilidade
     - gerenciar-estoque
     - pesquisar-compra
 ---
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Empresa de quem compra` é o nome, na lista de empresas do projeto, da empresa que compra. O CNPJ e o e-mail que toda mensagem de cotação traz vêm da página dela. Vazio, é a empresa dona do projeto.
 "Empresa de quem compra": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -83,10 +81,6 @@ Antes de enviar a mesma informação a dois chats da mesma empresa, leia o que j
 Quando a empresa responde, leia a resposta e responda com os fatos que já se sabe, sem pedir à pessoa o que a conversa já tem. Delegue a leitura e a resposta à habilidade de conversa.
 Só leve à pessoa a decisão que é dela: aceitar preço ou orçamento, pagar, combinar data e hora de retirada ou entrega, e passar dado pessoal ou fiscal. Nesses casos, diga as palavras da empresa e a opção que você recomenda.
 O orçamento que chega segue `definir-orcamento-de-fornecedor`. A recusa se registra como `definir-negociacao` manda, no mesmo turno.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - definir-programacao-da-oportunidade
   related:
@@ -18,7 +18,6 @@ metadata:
     - definir-agenda
     - definir-jornada-de-producao
     - sincronizar-cronograma
-    - evoluir-habilidade
 ---
 
 # Definir cronograma
@@ -28,7 +27,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -102,10 +100,6 @@ Compare as sessões da fonte com as etapas vinculadas, seus nomes, início e fim
 Responda com as etapas criadas, atualizadas e puladas, as lacunas e o link da oportunidade. Data de etapa sai no formato da data com dia da semana, calculado com a data, o horário e o fuso do evento, antes de escrever. Sem horário ou sem fuso, e se o dia puder mudar, peça. Não invente.
 
 Se a fonte trouxer um dia da semana incompatível com a data, sinalize a divergência e não grave a etapa até a pessoa confirmar. Não inscreva, não escolha sessão e não crie evento na agenda.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

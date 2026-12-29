@@ -4,14 +4,13 @@ description: Põe a foto aprovada de um produto no formato de cada canal de vend
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - publicar-produto-fisico
     - tratar-foto-de-moda
     - auditar-publicacao-do-produto
     - anexar-arquivo
     - recortar-fundo-de-imagem
-    - evoluir-habilidade
 ---
 
 # Enquadrar foto de produto
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Margem da foto no canal": "0.05"
 # `Formato da prévia do link` é o tamanho, largura:altura em pixels, da imagem que a página do produto oferece a quem compartilha o link.
 "Formato da prévia do link": "1200:630"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -70,10 +68,6 @@ Depois de trocar a foto ou a prévia, mande a Meta ler o link de novo no Depurad
 Num canal que copia a foto da loja, confira a cópia no painel de vendedor do canal: o aplicativo de quem compra pode mostrar a antiga depois de o painel já ter a nova. Diga qual dos dois conferiu.
 
 A prévia de um link já enviado fica guardada em quem a recebeu.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

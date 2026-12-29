@@ -2,7 +2,7 @@
 name: revisao-de-foto-de-moda
 description: Conferência de fidelidade de uma foto de moda gerada ou tratada e o que registrar depois da avaliação humana.
 metadata:
-  version: "0.1.0"
+  version: "0.1.2"
 ---
 
 ## Contexto
@@ -43,8 +43,8 @@ Depois da avaliação humana, registre a avaliação como comentário datado na 
 
 A avaliação cobre cada geração, a escolhida e as outras: a ferramenta, o resumo do pedido, o feedback da pessoa e o motivo da escolha ou da recusa. Uma geração não escolhida também é uma foto da lista, com o status `Reprovada` e ligada à combinação que a gerou, e o comentário a resume. Nunca apague a linha de uma foto reprovada: ela é o denominador da taxa de aprovação, e para liberar espaço se apaga só o arquivo da imagem. As observações de fidelidade guardam só o estado atual da foto escolhida.
 
-O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que a habilidade não edita sozinha.
+O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e vale para qualquer peça segue `evoluir-habilidade`, e o que muda o padrão visual da marca é proposto à pessoa para o design system do projeto, que a habilidade não edita sozinha. Sem o plugin `skill-authoring`, diga à pessoa a falha que se repete.
 
 Fora o caso acima, nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`.
 
-Todo registro de foto que a resposta citar leva o link da página, como `escrever-link` manda.
+Todo registro de foto que a resposta citar leva o link da página, como `escrever-link`, do plugin `voice`, manda.

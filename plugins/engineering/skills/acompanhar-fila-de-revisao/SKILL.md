@@ -3,10 +3,9 @@ name: acompanhar-fila-de-revisao
 description: Roda o ciclo da fila de revisão de pull requests. Confere o horário, cuida primeiro dos seus PRs, acha os pedidos, fecha o laço dos já revisados, escolhe o próximo, revisa um por execução e prepara o aviso a quem pediu. Os avisos ficam só como rascunho, com o link. Não serve para revisar sozinha nem achar pedidos por conta própria.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
     - procurar-pedido-de-revisao
     - publicar-revisao-de-codigo
     - levantar-contexto-do-pull-request
@@ -51,7 +50,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Onde guardar o estado da fila": ""
 # `Comando para gravar o estado da fila` é o comando que grava uma execução no estado, já com a trava de arquivo. Vazio, a execução grava por conta própria.
 "Comando para gravar o estado da fila": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -134,10 +132,6 @@ Uma linha do resumo diz quais fontes foram varridas e quais não.
 Todo PR citado leva o endereço lido do campo `url` do próprio PR, nunca montado de cabeça nem com o login da pessoa como dono.
 
 Só conclua quando nenhum subagente estiver em execução.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

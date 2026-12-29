@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -14,7 +14,6 @@ metadata:
     - definir-tarefa
     - definir-estampa
     - definir-tecido
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
 ---
@@ -26,7 +25,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de parte: o projeto define. Banco vazio: use `procurar-fonte-de-dados` antes de perguntar. Parte vazia: pergunte uma vez e não escolha.
 # `Banco de materiais do produto`: uma linha por parte e material de cada produto.
 "Banco de materiais do produto": ""
@@ -86,10 +84,6 @@ Depois dos tecidos, liste as aplicações da variante que o cadastro marcou para
 Correção que a pessoa pede é gravada, não só comentada. O comentário guarda o histórico quando a pessoa pede, na página do produto, com o que mudou e por quê. Linha sem produto vinculado é apagada só com o sim da pessoa.
 
 Na resposta, dê o link de cada linha criada ou mudada e a decisão que falta.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

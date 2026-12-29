@@ -3,7 +3,7 @@ name: consultar-responsavel-pela-oportunidade
 description: Pergunta ao responsável por uma oportunidade o que o regulamento não diz e a logística exige, pelos canais dele, e grava a resposta na oportunidade, no ponto de contato e nas notas do grupo. Usada quando a análise do regulamento deixa uma lacuna, ou antes de perguntar à organização sobre espaço ou formato. NÃO serve para ler o regulamento, redigir no tom da marca nem acompanhar resposta já pedida.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - prospectar-oportunidades
     - enviar-mensagem-no-whatsapp
@@ -16,7 +16,6 @@ metadata:
     - definir-pessoa
     - definir-viagem
     - enviar-email
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - sincronizar-cronograma
 ---
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Página de apresentação da marca": ""
 # `Pergunta de segmento` é a pergunta que a marca faz a toda organização que ainda não a aceitou antes de pedir espaço ou formato, porque a organização pode encaixá-la num segmento que não é o da marca e limitar o espaço que ela contrata. Diz o segmento em que a organização costuma encaixar a marca e o espaço que a marca quer. Vazio, a mensagem não leva essa pergunta.
 "Pergunta de segmento": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -101,10 +99,6 @@ A resposta vale para esta oportunidade e diz isso, até a pessoa dizer que vale 
 
 Cada lacuna que o responsável respondeu vira uma sugestão para o próximo regulamento: o que a empresa precisou perguntar e o texto não trazia.
 Com `Sugestões ao responsável` em `sim` ou `perguntar`, depois da oportunidade, redija uma mensagem cordial com a lista, sem cobrança, e envie só com o sim da pessoa a esse texto.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

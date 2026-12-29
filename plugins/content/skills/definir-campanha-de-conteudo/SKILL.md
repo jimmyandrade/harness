@@ -3,9 +3,8 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta a campanha, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
-    - evoluir-habilidade
     - escrever-copywriting
     - planejar-calendario-de-conteudo
     - delegar-aviso-de-plataforma
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -90,10 +88,6 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] A campanha de plataforma traz prazo de inscrição, preço-alvo, estoque, anúncios e LIVEs.
 
 Mostre o link da página, a janela no `Formato da data com dia da semana`, o status e o que ficou pendente.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

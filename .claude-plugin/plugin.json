@@ -1,21 +1,11 @@
 {
   "name": "core",
-  "description": "Skills and checks shared by every project.",
+  "description": "Rules of every answer and checks shared by every project.",
   "version": "1.199.0",
   "author": {
     "name": "Jimmy Andrade",
     "url": "https://github.com/jimmyandrade"
   },
   "repository": "https://github.com/jimmyandrade/harness",
-  "license": "PolyForm-Noncommercial-1.0.0",
-  "skills": [
-    "./.agents/skills/"
-  ],
-  "agents": [
-    "./plugins/core/agents/analista-de-bi.md",
-    "./plugins/core/agents/assessoria-juridica.md",
-    "./plugins/core/agents/curadoria-de-referencias-culturais.md",
-    "./plugins/core/agents/gestao-de-projeto.md",
-    "./plugins/core/agents/propriedade-industrial.md"
-  ]
+  "license": "PolyForm-Noncommercial-1.0.0"
 }

@@ -2,12 +2,12 @@
 name: arvore-de-decisao-da-triagem
 description: Formato da árvore de decisão que a triagem das conversas segue para cada mensagem ou conversa, com as perguntas em ordem, o destino de cada resposta, a ação opcional no WhatsApp e o registro do que é ignorado.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 ## Contexto
 
-Use este modelo para escrever a árvore de decisão da triagem de um negócio e para a `triar-conversas` seguir cada mensagem ou conversa. O negócio guarda a árvore num arquivo, que o parâmetro `Arquivo da árvore de decisão` da `triar-conversas` nomeia, ou numa página da fonte de dados, que o parâmetro `Página da árvore de decisão` nomeia. O arquivo ou a página é a árvore em uso e este modelo é a forma e o ponto de partida. Uma decisão nova da pessoa muda o arquivo ou a página. Uma mudança de forma volta a este modelo pela `evoluir-habilidade`.
+Use este modelo para escrever a árvore de decisão da triagem de um negócio e para a `triar-conversas` seguir cada mensagem ou conversa. O negócio guarda a árvore num arquivo, que o parâmetro `Arquivo da árvore de decisão` da `triar-conversas` nomeia, ou numa página da fonte de dados, que o parâmetro `Página da árvore de decisão` nomeia. O arquivo ou a página é a árvore em uso e este modelo é a forma e o ponto de partida. Uma decisão nova da pessoa muda o arquivo ou a página. Uma mudança de forma volta a este modelo pela `evoluir-habilidade`. Sem o plugin `skill-authoring`, diga à pessoa qual é a mudança.
 
 ## Formato
 

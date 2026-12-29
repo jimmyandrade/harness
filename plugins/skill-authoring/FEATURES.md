@@ -4,9 +4,28 @@ locale: en
 
 # skill-authoring
 
-Skills of the `skill-authoring` plugin, to write skills: creating, describing, reviewing, testing, measuring, and migrating them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `skill-authoring` plugin, to write skills: creating, changing, describing, reviewing, testing, measuring, and migrating them, and to start a harness: the project instructions and the setup of a business harness. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
+
+### configurar-harness-de-negocio
+- **Stability**: experimental
+- **Description**: Set up a new business harness by following the core runbooks in order, including the sync of the skills with Notion, and check each screen from the person's screenshot. The core is already set up and is not a target
+- **Properties**:
+  - Lives at `plugins/skill-authoring/skills/configurar-harness-de-negocio/SKILL.md`
+  - Stops in the core repository and changes nothing there
+  - Checks the prerequisites first: `main` as the default branch, the core pin at the current release, and the Renovate app installed
+  - Follows the runbook of each tool in the `Ferramentas a configurar` parameter and copies none of its steps into the reply
+  - Lets the agent operate each screen when it controls the browser, as Claude and other agents can, and falls back to the person's screenshots only without one
+  - Leaves to the person the login, the yes before installing an app or granting access, and the token value, which the agent may copy with the button but never shows or reads
+  - For Notion, asks to turn off user information, which Notion selects with email addresses by default, keeps content access to the skills database only, and tests the token from the clipboard before storing it, without ever seeing it
+  - Gives the UTC time of the stored secret in the person's time zone
+  - Opens an issue and a pull request on the runbook when a screen differs, with screenshots cropped of personal, business, workspace, teamspace and connection names
+- **Test Criteria**:
+  - [ ] In the core repository, the skill says it is already set up and changes nothing
+  - [ ] An agent with browser control clicks and checks each screen without asking for a screenshot, and stops at a login or before a grant
+  - [ ] A work branch as the default, an old core pin, or a missing Renovate app is handled before any tool runbook
+  - [ ] A token test that answers `401` asks to copy again without generating a new token, and one that answers `200` stores the secret from the clipboard and clears it
 
 ### criar-habilidade
 - **Stability**: production
@@ -30,7 +49,7 @@ Skills of the `skill-authoring` plugin, to write skills: creating, describing, r
   - Does not edit code, write a non-skill page, only tune a description, or write the skill page in Notion
   - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
   - Cites another skill by its name between backticks, or in a Mermaid diagram node, so the checker and the skill graph recognize the citation
-  - Gives every new skill the `Modo de aprendizado` parameter and a last step that hands over to evoluir-habilidade
+  - Gives a new skill no parameter and no step about learning from a run, which the project instructions say once for every skill; the checker rejects both
   - Groups the sentences of one theme on a line and separates themes with a blank line, so the text reads easily and a change shows in the diff, and keeps a command out of the step
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -54,6 +73,23 @@ Skills of the `skill-authoring` plugin, to write skills: creating, describing, r
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### definir-instrucoes-do-projeto
+- **Stability**: experimental
+- **Description**: Write and review a project's instructions file so that it holds only what every session needs, as ADR 0008 decides
+- **Properties**:
+  - Lives at `plugins/skill-authoring/skills/definir-instrucoes-do-projeto/SKILL.md`, with the output model `agents-md` at `plugins/skill-authoring/assets/templates/agents-md.md`, cited by name
+  - Measures the instructions with the skill checker before and after, against the skill body limits
+  - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
+  - Sends no list of files and folders to any document, since the command line lists them
+  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for Notion only and coding tools only, and no part for anywhere: every rule lives in a skill
+  - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
+  - Creates each destination before removing the passage, then updates the references to the old location
+  - Keeps every YAML a skill or a project writes valid, with short one-line parameters, and reads it with a parser before saying it is done
+  - Keeps the defaults in the core frontmatter and only the changed values in a business harness, and lets a project that runs only in a coding tool keep a skill's parameters in a `config.yaml` instead, never both, as ADR 0020 decides
+- **Test Criteria**:
+  - [ ] Instructions over the body token limit end under it, with every moved passage reachable from its destination
+  - [ ] A parameter added for two skills lands in `Global` under the exact key the skills read
+
 ### descrever-habilidade-ou-schema
 - **Stability**: experimental
 - **Description**: Write or correct a skill or schema description, and test whether a skill description triggers, even when the person does not say description
@@ -74,6 +110,29 @@ Skills of the `skill-authoring` plugin, to write skills: creating, describing, r
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the body, grading output, describing a product, and writing the skill page in Notion
+
+### evoluir-habilidade
+- **Stability**: experimental
+- **Description**: Change a skill or the project instructions on request or from a run's feedback, and open the pull request
+- **Properties**:
+  - Lives at `plugins/skill-authoring/skills/evoluir-habilidade/SKILL.md`
+  - A request to test a skill goes to testar-habilidade, which comes back here with the run's result
+  - A direct request to change a skill also uses this skill: it checks where the skill comes from, edits the source repository right away, bumps the version, and in the same turn commits and opens the pull request through criar-commit and criar-pull-request, without asking whether the person wants the lesson in a commit. `Criar pull request ao terminar` decides the opening: `rascunho` opens a draft, `sim` opens it ready, `não` does not publish and the reply names the branch. It then proposes a real case, without counting the change as validated before that run. A copy installed by dependency or plugin is not edited, because the next install erases it
+  - Treats the skill as a living document and iterates from feedback
+  - On inconsistent results, a failed call, or a correction from the person, improves the instructions and adds error handling
+  - Sends undertriggering and overtriggering to descrever-habilidade-ou-schema
+  - Edits the skill that was validated in that same conversation
+  - Does not test the skill, create the first version of a skill, only check whether the description triggers, only review without running, or write the skill page in Notion
+  - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
+  - Size and run profile follow medir-habilidade
+  - Runs after any skill, as the output style and the project instructions say, following the `Modo de aprendizado` parameter (`sim`, `não`, `perguntar`, default `perguntar`): `não` stops. `perguntar` and `sim` record each lesson as a commit on an English-named branch and follow criar-pull-request, without asking whether the person wants the commit. `Criar pull request ao terminar` decides the opening: `rascunho` opens a draft, `sim` opens it ready, `não` does not publish. The command already sets the assignee and the label. With `rascunho`, the draft is marked ready when the person ends the sequence. After the push, once, the title and the description are checked against the code that went up, even when several lessons went up together
+  - Takes the project instructions as a target too: feedback on the agent's behavior edits them in the format of `definir-instrucoes-do-projeto` and raises `metadata.version`, without evals or features of their own
+  - Raises the version by the kind of change, and treats a rename as a breaking change, with `!`, a `BREAKING CHANGE:` footer, and every previous name in metadata.aliases
+  - Reads the skill-md output model before editing a SKILL.md
+  - Proposes, to validate a change, a case taken from a request or a record of the person, never one built from a session title or other data seen in passing, and asks for one when there is none
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description says it changes a skill on request or from feedback, and refuses testing, creating the first version, only checking whether the description triggers, only reviewing, and writing the skill page in Notion
 
 ### medir-habilidade
 - **Stability**: experimental

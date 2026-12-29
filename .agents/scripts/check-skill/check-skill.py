@@ -885,6 +885,24 @@ def instruction_errors(body: list[tuple[int, str]], name: str) -> list[Finding]:
     return errors
 
 
+LEARNING_PARAMETER = "Modo de aprendizado"
+LEARNING_OWNER = "evoluir-habilidade"
+NO_PARAMETERS = "Esta habilidade não tem parâmetros."
+
+
+def learning_errors(body: list[tuple[int, str]], name: str) -> list[Finding]:
+    """The output style says once when to learn from a run, so a skill that repeats it goes stale (ADR 0068)."""
+    if name == LEARNING_OWNER:
+        return []
+    errors: list[Finding] = []
+    for lineno, raw in body:
+        if raw.startswith(f'"{LEARNING_PARAMETER}"'):
+            errors.append(Finding(f'"{LEARNING_PARAMETER}" goes in Global of the project instructions, not in a skill', lineno))
+        elif f"`{LEARNING_OWNER}` conforme `{LEARNING_PARAMETER}`" in raw:
+            errors.append(Finding(f"remove the step that follows {LEARNING_OWNER}; the output style says it for every skill", lineno))
+    return errors
+
+
 def parameter_errors(body: list[tuple[int, str]]) -> list[Finding]:
     start = next(
         (
@@ -926,6 +944,8 @@ def parameter_errors(body: list[tuple[int, str]]) -> list[Finding]:
     line = section[0][0] if section else body[start][0]
     if in_fence:
         return [Finding("Parâmetros de configuração yaml block is unclosed", fence_line)]
+    if not fences and "\n".join(raw for _, raw in section).strip() == NO_PARAMETERS:
+        return []
     if len(fences) != 1:
         return [Finding("Parâmetros de configuração must contain one yaml block", line)]
     fence_line, text = fences[0]
@@ -1501,6 +1521,8 @@ def main() -> int:
                     add(finding)
                 for finding in flowchart_errors(body, direction):
                     add(finding)
+            for finding in learning_errors(body, name):
+                add(finding)
             for finding in metadata_list_errors(block):
                 add(finding)
             for finding in related_errors(block, body_text, name, known):

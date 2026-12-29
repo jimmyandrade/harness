@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - conciliar-pedido-da-loja
   models:
@@ -14,7 +14,6 @@ metadata:
     - lancar-venda
     - procurar-venda
     - conciliar-recebimento
-    - evoluir-habilidade
 ---
 
 # Conciliar venda
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Banco de vendas` é o mesmo de `lancar-venda`: sem valor aqui nem na `Global`, vale o da entrada dela. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -68,8 +66,6 @@ Propriedade que não existe: sugira e espere o sim. Não crie.
 ### Passo 5
 
 Leia o modelo de saída `venda-lancada` quando for gerar a saída.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

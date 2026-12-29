@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -123,19 +124,12 @@ class SkillGraphTest(unittest.TestCase):
         write_skill(self.project, "fechar-pedido")
         self.assertIn("abrir_pedido -.-> fechar_pedido", graph.build(self.project, self.core))
 
-    def test_evoluir_habilidade_has_no_node_and_no_arrows(self) -> None:
+    def test_evoluir_habilidade_is_drawn_like_any_other_skill(self) -> None:
         write_skill(self.core, "evoluir-habilidade", ["criar-pull-request"])
         write_skill(self.core, "criar-commit", ["criar-pull-request", "evoluir-habilidade"])
         text = graph.build(self.core, self.core)
-        self.assertNotIn("evoluir_habilidade", text)
-        self.assertIn("criar_commit --> criar_pull_request", text)
-
-    def test_a_project_graph_does_not_show_evoluir_habilidade_either(self) -> None:
-        write_skill(self.core, "evoluir-habilidade")
-        write_skill(self.project, "abrir-pedido", ["evoluir-habilidade", "criar-commit"])
-        text = graph.build(self.project, self.core)
-        self.assertNotIn("evoluir_habilidade", text)
-        self.assertIn("abrir_pedido --> criar_commit", text)
+        self.assertIn("evoluir_habilidade --> criar_pull_request", text)
+        self.assertIn("criar_commit --> evoluir_habilidade", text)
 
     def test_the_core_readme_shows_only_the_skills_of_agents_skills(self) -> None:
         write_skill(self.core, "conciliar-recebimento", ["criar-commit"], plugin="finance")
@@ -168,15 +162,22 @@ class SkillGraphTest(unittest.TestCase):
         self.assertNotIn("criar_pull_request", text)
         self.assertNotIn("definir_produto", text)
 
-    def test_a_plugin_readme_hides_evoluir_habilidade(self) -> None:
+    def test_a_plugin_readme_shows_evoluir_habilidade_when_a_skill_lists_it(self) -> None:
         write_skill(self.core, "evoluir-habilidade")
         write_skill(self.core, "conciliar-recebimento", ["evoluir-habilidade"], plugin="finance")
-        self.assertNotIn("evoluir_habilidade", graph.build_plugin(self.core, "finance", self.core))
+        self.assertIn("conciliar_recebimento --> evoluir_habilidade", graph.build_plugin(self.core, "finance", self.core))
 
     def test_every_plugin_with_skills_gets_its_readme(self) -> None:
+        shutil.rmtree(self.core / ".agents" / "skills")
         write_skill(self.core, "conciliar-recebimento", plugin="finance")
         (self.core / "plugins" / "empty" / "skills").mkdir(parents=True)
         paths = [path.as_posix() for path, _ in graph.build_all(self.core, self.core)]
+        self.assertEqual(paths, ["plugins/finance/README.md"])
+
+    def test_a_project_with_its_own_skills_folder_also_gets_its_readme(self) -> None:
+        write_skill(self.project, "abrir-pedido")
+        write_skill(self.project, "conciliar-recebimento", plugin="finance")
+        paths = [path.as_posix() for path, _ in graph.build_all(self.project, self.core)]
         self.assertEqual(paths, [".agents/skills/README.md", "plugins/finance/README.md"])
 
     def test_a_project_plugin_gets_its_readme_and_stays_out_of_the_project_readme(self) -> None:
@@ -206,7 +207,7 @@ class CoreOnlyProjectTest(unittest.TestCase):
             project = Path(tmp)
             (project / ".git").mkdir()
             (project / ".agents").mkdir()
-            (project / ".agents" / "skills").symlink_to(HERE.parents[1] / "skills")
+            (project / ".agents" / "skills").symlink_to(HERE.parents[2] / "plugins" / "engineering" / "skills")
             result = subprocess.run(
                 [sys.executable, str(HERE / "skill-graph.py"), "--check"],
                 env={**os.environ, "HARNESS_ROOT": str(project)},

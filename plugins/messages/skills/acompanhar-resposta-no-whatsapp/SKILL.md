@@ -3,7 +3,7 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.12.0"
   related:
     - enviar-mensagem-no-whatsapp
     - acompanhar-retornos-pendentes
@@ -12,7 +12,6 @@ metadata:
     - definir-pessoa
     - identificar-duplicata
     - definir-rotina
-    - evoluir-habilidade
     - rotular-conversa
     - usar-whatsapp-web
     - escrever-data
@@ -24,7 +23,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. As etiquetas vêm de `Etiquetas de status`, nas instruções do projeto: `Ação esperada` marca a conversa que espera resposta e `Respondida` marca a que já recebeu.
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Canal da rotina de resposta` é onde a rotina lê as conversas: `navegador`, um cliente aberto no computador da pessoa, como o WhatsApp Web, ou `API`, que roda na nuvem. Um cliente não oficial pode bloquear o número e só entra a pedido da pessoa.
 "Canal da rotina de resposta": "navegador"
 # `Ao conferir a resposta` é `ler a lista`, que lê a prévia e o contador sem marcar como lida, ou `abrir a conversa`, que abre e marca como lida.
@@ -90,10 +88,6 @@ Abrir só marca a conversa como lida, e a resposta diz isso. Na mesma resposta e
 O mesmo vale para qualquer conversa ou grupo da conta que mostre mensagem não lida ou prévia nova e tenha relação com um assunto aberto da pessoa, mesmo que não seja resposta a uma mensagem nossa: a sessão abre e lê sozinha, sem perguntar "quer que eu abra?". Ela cruza o que leu com as outras fontes do assunto, como o e-mail, a agenda e o cadastro, e traz o que precisa ser feito, com o próximo passo pronto. Pedido ou prazo que ainda não consta nos registros é registrado na hora, como `ler-conversa-no-whatsapp` manda.
 
 Quando o prazo da mensagem vence hoje, a conferência não espera a resposta aparecer na lista. Ela confere a conversa no mesmo turno, pela dona, a cada espera que dobra a partir de `Primeira espera com prazo no dia`, e diz cada mudança, como uma resposta que chegou ou uma pergunta que ficou sem resposta. A conferência segue `Ao conferir a resposta`. Passado o prazo, ou o tempo que o sim disse, confira a lista de conversas por outro caminho antes de encerrar o turno, e diga o estado da conversa e o que a pessoa decide a seguir.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

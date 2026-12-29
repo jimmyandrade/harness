@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.20.1"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-Sem o plugin `messages`, pule a parte dele e diga qual falta.
+Sem o plugin `messages`, pule a parte dele e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -192,10 +192,10 @@ Desconto por antecipação, juros e multa mudam o valor pago, não o original: g
 Anexe os originais na propriedade mapeada de comprovantes na mesma execução do lançamento, sem novo reconhecimento e sem pedir confirmação adicional. O arquivo local sobe como `anexar-arquivo-no-notion` manda. Recupere os anexos já enviados do histórico antes de declarar que estão inacessíveis. Use a referência de arquivo aceita pela ferramenta: um ID de anexo da conversa não é um ID de arquivo da fonte de dados.
 Erro de arquivo não encontrado exige conferir a referência original e usar o formato suportado, sem pedir novo envio nem tratar a falha como falta do comprovante. Se a ferramenta recusar o arquivo enviado ao criar a página, crie a página sem o anexo, com a conciliação em `A conciliar`, anexe o arquivo ao lançamento já criado e confira o anexo na página salva antes de marcar como comprovado.
 
-Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`: diga o motivo e o que a pessoa precisa liberar, e a despesa não segue como comprovada.
-Ao complementar, mantenha as evidências e os dados confirmados já gravados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
+Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`, do plugin `connections`: diga o motivo e o que liberar, e a despesa não segue como comprovada.
+Ao complementar, mantenha as evidências e os dados confirmados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
 
-Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: primeiro grave, depois envie, e o anexo sai do arquivo da despesa.
+Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: grave, depois envie, e o anexo sai do arquivo da despesa.
 
 Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeira, o câmbio, a data e a fonte do câmbio, e o valor convertido na `Moeda`. Sem o câmbio na evidência, pergunte. Não invente o câmbio. A moeda de um valor lido com cifrão e sem sigla vem da ordem de `escrever-valor-monetario`.
 
@@ -280,7 +280,7 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 ## Pegadinhas
 
-- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
+- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`.
 - Venda recebida na hora não é gasto.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - O print de um Pix não pede logo a pergunta sobre o produto. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.

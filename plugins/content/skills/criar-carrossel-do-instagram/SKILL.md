@@ -3,12 +3,11 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.7.0"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
-    - evoluir-habilidade
     - planejar-calendario-de-conteudo
 ---
 
@@ -50,7 +49,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "videomaker"
   - "agência"
   - "coletivo"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -175,10 +173,6 @@ O corpo da página guarda só texto: o roteiro, o texto e a orientação visual 
 As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo.
 Mídia que já está no corpo vai para essa propriedade e sai do corpo depois de conferida lá.
 Se a lista não tem a propriedade de mídias, não grave as mídias: diga que ela falta e espere a pessoa.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

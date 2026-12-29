@@ -5,11 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
@@ -21,10 +20,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 ## Instruções
 
 As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
@@ -68,8 +64,6 @@ A correção de uma resposta pronta, pedida pela pessoa ou vinda de uma revisão
 Depois, procure o mesmo texto em cada lugar: a resposta salva de cada canal no banco, a lista de respostas rápidas de cada canal, como o WhatsApp Business e a caixa de entrada da Página, e o rascunho ou o envio agendado que ainda leva o texto antigo. Leia cada lista como `revisar-respostas-salvas` manda, na ordem do menor custo.
 O pedido de correção é o sim para trocar o texto nas listas dos canais, e só nelas: não cria resposta nova num canal que não a tinha e não envia nada. O WhatsApp Web passa pela sessão dona, como `usar-whatsapp-web` manda.
 A resposta lista cada lugar com o estado: corrigido, já certo, sem essa resposta ou não conferido, com o motivo e o link ou o atalho.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

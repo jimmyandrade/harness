@@ -3,12 +3,11 @@ name: escolher-canal-de-resposta
 description: Escolhe o canal, a conta e a forma de mandar um produto na resposta a um contato. Usada quando não está claro por onde responder ou retomar uma conversa. NÃO serve para escrever, enviar nem registrar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-negociacao
     - redigir-mensagem-para-uma-pessoa
     - escrever-link
-    - evoluir-habilidade
 ---
 
 # Escolher canal de resposta
@@ -19,10 +18,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Modelo da decisão` é o modelo, mais barato que o da sessão, do subagente que escolhe o canal. Vazio, a própria sessão escolhe.
 "Modelo da decisão": "haiku"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -44,10 +44,6 @@ Com `Modelo da decisão` preenchido e ferramenta de subagente com escolha de mod
 ### Passo 4
 
 Confira a escolha contra os fatos e responda com o canal, a conta, a forma do produto e o motivo em uma frase. O texto segue `redigir-mensagem-para-uma-pessoa`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

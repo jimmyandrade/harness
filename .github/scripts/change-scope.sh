@@ -2,9 +2,8 @@
 # Print the scope of a change between two commits, as GitHub Actions outputs.
 # code=false when every changed file is documentation, which needs no check at all.
 # node=false when every changed file is documentation or the text of a skill
-# (SKILL.md, evals/, features/, under .agents/skills/ or plugins/<plugin>/skills/, and the
-# generated skill graphs, .agents/skills/README.md and plugins/<plugin>/README.md, and
-# .agents/skills/FEATURES.md and plugins/<plugin>/FEATURES.md), which the Node.js tests and
+# (SKILL.md, evals/, features/, under plugins/<plugin>/skills/, and the generated skill
+# graph, plugins/<plugin>/README.md, and plugins/<plugin>/FEATURES.md), which the Node.js tests and
 # the typecheck never read.
 # Documentation is docs/ and Markdown at the root, except AGENTS.md and CLAUDE.md,
 # which the skill check reads. Usage: change-scope.sh <base> <head>
@@ -26,8 +25,7 @@ while IFS= read -r path; do
   case "$path" in
     AGENTS.md | CLAUDE.md) code=true node=true ;;
     docs/*) ;;
-    .agents/skills/README.md | .agents/skills/FEATURES.md | plugins/*/README.md | plugins/*/FEATURES.md) code=true ;;
-    .agents/skills/*/SKILL.md | .agents/skills/*/evals/* | .agents/skills/*/features/*) code=true ;;
+    plugins/*/README.md | plugins/*/FEATURES.md) code=true ;;
     plugins/*/skills/*/SKILL.md | plugins/*/skills/*/evals/* | plugins/*/skills/*/features/*) code=true ;;
     */*) code=true node=true ;;
     *.md) ;;

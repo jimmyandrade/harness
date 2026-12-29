@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - anexar-arquivo-no-notion
     - definir-grafia
     - definir-obrigacao-financeira
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
     - escrever-valor-monetario
@@ -24,10 +23,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Moeda": "BRL"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -96,7 +96,7 @@ Ao citar uma fatura vencida ou a vencer, diga o vencimento e o valor. Sem o valo
 
 ### Passo 5
 
-Confira a página salva e o anexo lido de volta. Ligue a despesa à obrigação, nos dois lados, somando à lista de despesas dela sem apagar as que já estão, e atualize a próxima ação da obrigação com o que mudou. Entregue a despesa, a obrigação ligada e as pendências. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Confira a página salva e o anexo lido de volta. Ligue a despesa à obrigação, nos dois lados, somando à lista de despesas dela sem apagar as que já estão, e atualize a próxima ação da obrigação com o que mudou. Entregue a despesa, a obrigação ligada e as pendências.
 
 ## Problemas comuns
 

@@ -3,7 +3,7 @@ name: analisar-regulamento-da-oportunidade
 description: Lê o manual, o regulamento, o edital e o contrato de uma oportunidade e separa o que a empresa deve fazer, com prazo, o que o texto não diz e o que as fontes contradizem. Usada quando chega o manual da oportunidade aprovada. NÃO serve para perguntar ao responsável, redigir a tarefa, organizar a viagem nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - acompanhar-edital
     - acompanhar-itens-do-ponto-de-contato
@@ -12,7 +12,6 @@ metadata:
     - definir-grupo-de-oportunidades
     - definir-tarefa
     - definir-viagem
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - organizar-ponto-de-contato
     - procurar-tarefa
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Cláusulas do contrato": []
 # `Material para validar com o responsável` lista o que a empresa manda a ele para validar, como o PDF da expografia.
 "Material para validar com o responsável": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -106,10 +104,6 @@ O conteúdo do manual fica no corpo da página da oportunidade, abaixo do callou
 
 Leia as lições nas notas do grupo de oportunidades e liste as que valem para esta participação.
 O que o texto não trazia e a análise ensinou vira lição nas notas do grupo, por `definir-grupo-de-oportunidades`.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

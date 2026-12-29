@@ -3,10 +3,9 @@ name: registrar-funil-da-expografia
 description: Registra, durante um ponto de contato físico, o caminho de cada pessoa diante das peças, de passar a comprar ou sair, por unidade e na expografia vigente, com o tempo no estande e a apresentação do produto. Usada quando a pessoa conta o que o público faz no estande, mesmo sem dizer funil. NÃO serve para cadastrar a expografia, comparar expografias nem lançar a venda.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-expografia
-    - evoluir-habilidade
     - lancar-venda
     - ler-visita-em-video
     - procurar-venda
@@ -16,10 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -69,10 +65,6 @@ Ao fechar a janela da expografia, procure as vendas da janela com `procurar-vend
 ### Passo 5
 
 Grave a visita, os eventos na ordem e as ligações com a expografia, as unidades e a venda. Mostre o link de cada visita gravada e as que ficaram abertas.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

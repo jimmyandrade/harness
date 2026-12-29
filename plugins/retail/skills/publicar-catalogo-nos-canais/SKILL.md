@@ -4,11 +4,10 @@ description: Publica em lote, nos canais de venda da loja, os produtos ativos qu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - auditar-publicacao-do-produto
     - contornar-falha-de-ferramenta
-    - evoluir-habilidade
     - publicar-produto-fisico-na-shopify
 ---
 
@@ -22,7 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Canais de venda": []
 # `Etiqueta da auditoria` é o começo da etiqueta comum a todo produto corrigido. A data da execução, no formato AAAA-MM-DD, vem depois dela.
 "Etiqueta da auditoria": "auditoria-canais"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -78,10 +76,6 @@ Depois, filtre a loja por cada etiqueta, compare a quantidade com a do lote e ab
 ### Passo 6
 
 Responda com a quantidade de cada lote, os produtos por tipo de falta, o link do filtro da etiqueta comum, os produtos que ficaram de fora e cada canal que não entrega.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

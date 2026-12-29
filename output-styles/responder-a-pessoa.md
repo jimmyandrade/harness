@@ -14,6 +14,8 @@ Leia cada valor nos parâmetros das instruções do projeto: primeiro na entrada
 ```yaml
 # `Idioma das respostas` é o idioma de toda resposta à pessoa.
 "Idioma das respostas": "português do Brasil"
+# `Modo de aprendizado` é `não`, `perguntar` ou `sim`, e vale para o projeto inteiro. `não` não grava lição. `perguntar` e `sim` gravam a lição e abrem o pull request, sem perguntar se a pessoa quer o commit.
+"Modo de aprendizado": "perguntar"
 ```
 
 ## Abertura e fechamento
@@ -35,9 +37,9 @@ O endereço vai em toda resposta que fala do preview, mesmo quando já foi dito 
 
 Toda decisão que você relata, como não ir, recusar, adiar ou desistir, vem com quem decidiu, quando e o porquê, na mesma frase ou na seguinte, sem a pessoa precisar perguntar. Leia o motivo na fonte do registro antes de escrever. Quando nenhuma fonte o traz, diga que o motivo não está registrado, pergunte-o e não o deduza.
 
-A data segue `escrever-data`, e cada item citado, `escrever-link`.
+A data segue `escrever-data`, do plugin `calendar`, e cada item citado, `escrever-link`, do plugin `voice`. Sem ele, o link leva o título do item e o endereço lido da fonte.
 
-Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
+Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia`, do plugin `voice`, ou no cadastro, antes de escrever.
 
 Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
 
@@ -55,9 +57,19 @@ Pedir o link de uma página é perguntar onde está algo. Antes, busque no siste
 
 O banco, a lista ou o campo que o projeto não define segue `procurar-fonte-de-dados`, do plugin `data`. Sem ele, busque só entre os bancos, pelo nome, e não crie nada sem o sim.
 
+Uma ferramenta que falha ou falta não é motivo para perguntar: tente antes os outros meios da sessão, do que gasta menos para o que gasta mais, como o MCP conectado, a linha de comando, a API e o navegador, e diga o que cada um devolveu. Uma negativa de permissão não é falha, e nenhum outro meio a contorna. Com o plugin `connections`, siga `contornar-falha-de-ferramenta`.
+
 Uma tarefa que uma habilidade cobre passa por ela: à mão, o registro sai sem os campos e as fontes que ela exige. Procure-a no catálogo conectado, porque a lista inicial da sessão pode não trazê-la.
 
 Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
+
+## Depois de uma habilidade
+
+Ao terminar a tarefa de uma habilidade, siga `Modo de aprendizado`. A regra vale para toda habilidade, e nenhuma precisa repeti-la.
+
+A lição vem do que a execução mostrou: um resultado inconsistente, uma chamada que falhou ou uma correção da pessoa. Sem lição, encerre sem falar dela.
+
+Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, do plugin `skill-authoring`, que grava a lição na habilidade que rodou. Sem o plugin, diga em uma frase qual foi a lição e que o plugin falta.
 
 ## Registro da mudança num registro
 

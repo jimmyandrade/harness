@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.31.0"
+  version: "0.32.0"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -13,7 +13,6 @@ metadata:
     - criar-pull-request
     - escrever-link
     - escrever-teste
-    - evoluir-habilidade
     - fatiar-pull-request
     - fechar-pull-request
     - levantar-ambiente-do-repositorio
@@ -54,9 +53,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Rótulo de PR a rever": "question"
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` trabalha num git worktree novo da `main`, nunca no clone da pessoa. Vazio trabalha onde a pessoa já está.
 "Cópia de trabalho": "worktree"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -115,7 +115,7 @@ A resposta segue `publicar-resposta-de-revisao`. Não reescreva aqui o texto, a 
 ### Passo 7
 
 Com `Pedir nova revisão ao final` em `sim`, peça nova revisão a quem solicitou mudanças, só depois de tudo aplicado ou respondido.
-Se sobrou um item dela esperando decisão, não peça ainda e diga isso.
+Se sobrou item dela esperando decisão, não peça e diga isso.
 No self review, a pessoa é a mesma: não peça revisão de novo.
 Nunca peça a um bot.
 
@@ -123,13 +123,9 @@ Nunca peça a um bot.
 
 Antes de entregar, leia de novo as threads do PR. Cada ponto tratado tem a sua resposta publicada, e a thread está resolvida quando `publicar-resposta-de-revisao` manda resolver. Falta alguma: volte ao Passo 6 agora, em vez de relatar a falta como pendência. Só fica aberta a thread que espera decisão da pessoa ou uma resposta que ela ainda vai ler, com o motivo no placar. Em modo agendado, a falta vai no resumo.
 
-Cite quem revisou como manda `mencionar-pessoa`.
+Cite quem revisou em `@login`, como `mencionar-pessoa`, de `contacts`.
 
 Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por autor, e o que ficou esperando decisão. O relatório sai no `Idioma do relatório`, com cada PR como link, como manda `escrever-link`, e com `Agrupar o relatório por prioridade` em `sim` agrupa por Deve ter, Deveria ter, Poderia ter e Não terá agora. Diga se ainda há thread aberta, se pediu nova revisão e o que a validação não conseguiu. Devolva para quem chamou, com o endereço do PR. O merge segue `criar-pull-request`, que decide também pelos checks.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -275,7 +271,6 @@ Achei cinco comentários abertos. Dois eram estruturais, um nome e um texto, e a
 - Uma sugestão de bot e uma de pessoa se classificam pela mesma régua.
 - Aprovar o PR de outra pessoa não é papel desta habilidade.
 - Contar à pessoa na conversa o que mudou parece responder o comentário. A thread continua sem resposta.
-- Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
 
 ## Scripts disponíveis
 

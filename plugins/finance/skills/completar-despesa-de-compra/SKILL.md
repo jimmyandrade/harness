@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
     - definir-empresa
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
 ---
@@ -19,10 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 ## Instruções
 
 ### Passo 1
@@ -71,8 +67,6 @@ Grave o final do cartão e as parcelas nas observações da despesa quando a lis
 Responda com o link da despesa e diga, para cada ponto, o que foi completado e o que ficou pendente: recebedora, comprovante, cartão, conta e pagador.
 
 O histórico da conferência, a decisão da pessoa e cada pendência entram como comentário datado na página da despesa, um por conferência, nunca como texto que substitui a observação anterior. Uma pendência resolvida na observação ganha a data e o desfecho, e a conversa fica no comentário.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

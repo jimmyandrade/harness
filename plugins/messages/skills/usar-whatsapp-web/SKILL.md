@@ -3,7 +3,7 @@ name: usar-whatsapp-web
 description: Abre, mantém e reaproveita a única aba do WhatsApp Web no Chrome da pessoa, pela extensão Claude in Chrome, e faz a sessão dona atender as leituras e os envios das outras sessões. Usada sempre que a sessão abre, lê, envia ou anexa no WhatsApp Web, com ou sem outra habilidade, mesmo sem dizer aba. Não serve para achar a conversa, redigir a mensagem, rotular nem decidir o que enviar.
 metadata:
   author: jimmyandrade
-  version: "0.21.4"
+  version: "0.22.0"
   related:
     - rotular-conversa
     - transcrever-audio-e-video
@@ -13,7 +13,6 @@ metadata:
     - definir-rotina
     - anexar-arquivo-no-whatsapp
     - dividir-mensagem
-    - evoluir-habilidade
     - manter-contato-no-whatsapp
     - triar-conversas
     - escrever-data
@@ -27,7 +26,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Sessão dona do WhatsApp Web`: `sim` deixa só uma sessão, a dona, abrir e usar a aba, e as outras pedem a ela por mensagem entre sessões. `não` dá uma aba a cada sessão.
 "Sessão dona do WhatsApp Web": "sim"
 # `Título da sessão dona do WhatsApp Web` é o título que a lista de sessões mostra para a dona. A sessão que a pessoa já nomeou de outro jeito, como "Sessão centralizada para WhatsApp Web", entra aqui.
@@ -110,10 +108,6 @@ Ao terminar, deixe a aba aberta, mesmo quando as outras abas da tarefa forem fec
 Para anexar uma imagem ou um documento, siga `anexar-arquivo-no-whatsapp`: o destino, o arquivo e o sim da pessoa já vêm de quem chama, e o anexo, com o script de anexo, é dela.
 
 Leia-a antes do menu Anexar. O `file_upload` na única entrada da página envia figurinha. Sem legenda na pré-visualização, não envie.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

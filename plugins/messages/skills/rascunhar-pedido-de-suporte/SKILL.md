@@ -3,10 +3,9 @@ name: rascunhar-pedido-de-suporte
 description: Escreve o pedido a atendimento ou suporte sobre algo que se vê numa tela, com o print e o problema contado em palavras comuns. Usada quando uma tela, como um formulário, não tem a opção que a pessoa precisa. NÃO serve para escrever a mensagem em geral, enviar nem ler a conversa.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - anexar-arquivo-no-whatsapp
-    - evoluir-habilidade
     - enviar-mensagem-no-whatsapp
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
@@ -16,10 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -48,10 +44,6 @@ Cite o caminho do print junto do texto e peça o sim aos dois. O envio é da ses
 A ordem de envio é a primeira parte do texto, o print como Foto e o resto do texto, para o print chegar logo depois de ser citado.
 
 Quando o site de outra empresa falha e a pessoa precisa do suporte dele, acione na mesma rodada todos os canais que o site oferece, como e-mail, chat e WhatsApp. O pedido da pessoa para acionar o suporte autoriza enviar a mesma mensagem em cada canal. Diga o que cada canal respondeu, inclusive o horário de atendimento, e registre na tarefa.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

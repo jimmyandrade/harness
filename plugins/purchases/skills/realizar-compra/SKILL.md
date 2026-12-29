@@ -4,7 +4,7 @@ description: Leva até a tela final o pedido de compra que a pessoa mandou fazer
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - ler-conversa-no-whatsapp
     - definir-ativo-imobilizado
@@ -13,7 +13,6 @@ metadata:
     - anexar-arquivo-no-whatsapp
     - definir-pagamento-da-inscricao
     - definir-rotina
-    - evoluir-habilidade
     - gerenciar-estoque
     - lancar-despesa-da-empresa
     - pesquisar-compra
@@ -24,10 +23,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -86,10 +82,6 @@ O meio de pagamento da despesa segue `completar-despesa-de-compra`: compra paga 
 Quando nem a plataforma nem o print do pagamento mostram o número do cartão, o meio é o cartão de crédito e a conta que pagou fica vazia até a pessoa dizer qual cartão foi. A soma dos itens pela lista de preços pode não fechar com o total pago: grave a diferença nas observações, sem inventar a causa, como frete ou imposto.
 
 Quando a fornecedora avisa que vai mandar um tecido ou item sem custo para teste, esse item não entra no valor da despesa. A mensagem a ela diz o que o vocabulário do projeto manda dizer, e a conversa só o cita para quem a pessoa disse que pode saber.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

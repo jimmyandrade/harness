@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for ler texto de imagem, ou receber 
 compatibility: Precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.2"
   related:
     - contornar-falha-de-ferramenta
     - criar-oportunidade
@@ -28,7 +28,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `finance` e `opportunities` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `finance` e `opportunities` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -38,7 +38,7 @@ O comando escrito ou ditado que acompanha a imagem não é a transcrição dela.
 ### Passo 2
 
 Escolha o leitor no primeiro passo. Não procure o script no disco. Ele só está com o repositório. Se estiver, rode só ele. Não leia o arquivo. A primeira vez prepara o leitor. As seguintes reaproveitam o que já foi preparado. Não usa a rede.
-Se o script não estiver, ou se falhar, leia a imagem. Não rode de novo. Imagem que não abre, como o anexo de uma página cujo link expirou ou foi recusado, segue `contornar-falha-de-ferramenta`: a resposta diz o motivo e não afirma que a leitura foi conferida. Não rode o leitor do sistema para conferir. Numa sessão sem terminal ele não está. Não instale. Não peça para a pessoa digitar o cartaz.
+Se o script não estiver, ou se falhar, leia a imagem. Não rode de novo. Imagem que não abre, como o anexo de uma página cujo link expirou ou foi recusado, segue `contornar-falha-de-ferramenta`, do plugin `connections`: a resposta diz o motivo e não afirma que a leitura foi conferida. Não rode o leitor do sistema para conferir. Numa sessão sem terminal ele não está. Não instale. Não peça para a pessoa digitar o cartaz.
 Use só o que a leitura trouxe. Encaminhe o texto para a próxima habilidade, sem novo reconhecimento. Preserve o original como evidência para anexar ao lançamento financeiro ou à edição da oportunidade; não o envie para outra leitura.
 
 ### Passo 3

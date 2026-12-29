@@ -19,6 +19,7 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     garantir_ingresso["garantir-ingresso"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
@@ -31,15 +32,6 @@ flowchart LR
     revisar_oportunidade["revisar-oportunidade"]
     validar_layout_de_feira["validar-layout-de-feira"]
   end
-  subgraph core["Core"]
-    definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
-    definir_local_fisico["definir-local-fisico"]
-    definir_localidade_geografica["definir-localidade-geografica"]
-    definir_negociacao["definir-negociacao"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     definir_cronograma["definir-cronograma"]
@@ -47,6 +39,12 @@ flowchart LR
     escrever_data["escrever-data"]
     procurar_agenda["procurar-agenda"]
     sincronizar_cronograma["sincronizar-cronograma"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph content["content"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
@@ -80,6 +78,10 @@ flowchart LR
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
   end
+  subgraph places["places"]
+    definir_local_fisico["definir-local-fisico"]
+    definir_localidade_geografica["definir-localidade-geografica"]
+  end
   subgraph production["production"]
     abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
   end
@@ -96,6 +98,7 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_edital --> criar_oportunidade
@@ -185,6 +188,9 @@ flowchart LR
   definir_inscricao --> procurar_inscricao
   definir_inscricao --> procurar_oportunidade
   definir_inscricao --> rotular_conversa
+  definir_recurso_de_aprendizado --> definir_agenda
+  definir_recurso_de_aprendizado --> escrever_data
+  definir_recurso_de_aprendizado --> procurar_agenda
   garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa

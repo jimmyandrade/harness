@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.30.0"
+  version: "0.31.0"
   aliases:
     - post-code-review
   related:
@@ -11,7 +11,6 @@ metadata:
     - enviar-mensagem-no-slack
     - escrever-link
     - escrever-texto-da-revisao
-    - evoluir-habilidade
     - levantar-contexto-do-pull-request
     - priorizar-itens
     - usar-gerenciador-de-senhas
@@ -60,11 +59,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Comentário de início da revisão` e `Etiqueta de revisão em andamento` avisam quem acompanha o PR de que a revisão começou: vazios, a habilidade não posta nem etiqueta nada.
 "Comentário de início da revisão": ""
 "Etiqueta de revisão em andamento": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
-As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+Sem o plugin `messages`, pule a parte dele e diga que ele falta. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -110,7 +108,7 @@ Chame `priorizar-itens` com os achados e junte o resultado com a ficha:
 - Antes de perguntar ao autor, verifique sozinho o que der: o comportamento no ambiente do PR, o que a dependência ou outro serviço devolve, o dado de um monitor. O comentário traz o que foi rodado e o que apareceu, e pergunta só o que está fora do alcance ou é decisão do autor.
 - Um achado sobre um caminho de falha, de nova tentativa ou de borda só se publica depois de rodá-lo na cópia, com um teste que você não commita. Sem rodar, ele é pergunta.
 - Não escreva que não conseguiu verificar antes de tentar o caminho alternativo, como conferir a VPN num timeout do ambiente do PR, testar o framework dentro dele ou confirmar no código e na telemetria o que um serviço repassa.
-- Uma fonte da revisão que pede login, como o design, o card, a conversa do pedido ou o ambiente do PR, interrompe a revisão. Abra todas no começo e entre como `usar-gerenciador-de-senhas` manda. Não ofereça publicar sem essa fonte, porque a análise sai incompleta.
+- Uma fonte da revisão que pede login, como o design, o card, a conversa do pedido ou o ambiente do PR, interrompe a revisão. Abra todas no começo e entre como `usar-gerenciador-de-senhas`, do plugin `connections`, manda, ou peça o login. Não ofereça publicar sem essa fonte, porque a análise sai incompleta.
 - Uma pergunta ao autor sobre se existe uma tarefa, uma issue ou um PR de outra equipe, como o follow-up que ele deixou na descrição, se responde procurando antes, no rastreador de tarefas do projeto e nos repositórios do outro time.
 Com o item achado, o comentário o cita com o link e diz o que ele cobre e o que não cobre, conferido pelo escopo e pelos arquivos dele.
 Sem achar, o comentário diz onde procurou e pergunta se vale abrir uma tarefa.
@@ -161,10 +159,6 @@ Limpe sempre, mesmo se algo falhou antes. Apague o comentário de início e reti
 Devolva a quem chamou o link da review e de cada comentário publicado, como manda `escrever-link`, e um resumo dos achados por prioridade, sem repetir o inline, com o nível de detalhe usado, quantos Poderia ter ficaram de fora, o que foi rodado, e o idioma escolhido com a base dele.
 
 Depois de publicar, use a thread do pedido que o Passo 2 achou e prepare o aviso de status nela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem a thread, diga onde procurou.
-
-### Passo 13
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

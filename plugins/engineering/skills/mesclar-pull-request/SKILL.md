@@ -3,7 +3,7 @@ name: mesclar-pull-request
 description: Mescla um pull request aberto na branch base e faz o que vem depois do merge, inclusive quando a pessoa avisa que mesclou. Usada quando a pessoa pede para mesclar, colocar na main ou diz que um PR foi mesclado, mesmo sem dizer merge. Não serve para fechar sem merge, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
@@ -11,7 +11,6 @@ metadata:
     - criar-pull-request
     - definir-issue-do-github
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
     - fatiar-pull-request
     - fechar-pull-request
     - limpar-copias-de-trabalho
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Exigir aprovação de outra pessoa`: `nunca`, `só sem terminal` ou `sempre`.
 "Exigir aprovação de outra pessoa": "só sem terminal"
 "Comunicar novidade após o merge": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -116,10 +114,6 @@ Se perguntarem "já mesclou?" ou o que vai acontecer com o PR, como "vai corrigi
 Abra a resposta com uma frase que traz o link do PR, `[#123](url)`, e diz o estado dele (aberto, em rascunho, fechado ou mesclado), o que já foi feito nele, o que falta e quem faz o próximo passo. Outro PR ou outro assunto não entra nessa resposta: vai em outra mensagem.
 Depois da frase, diga o hash, o estado de cada item do Passo 3 e, se houver, quem precisa aprovar ou mesclar.
 Cada PR, issue e commit citado vai como link clicável em markdown.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

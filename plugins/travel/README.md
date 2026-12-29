@@ -18,16 +18,15 @@ flowchart LR
     prever_tempo_de_viagem["prever-tempo-de-viagem"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
   end
-  subgraph core["Core"]
-    definir_empresa["definir-empresa"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-    escrever_valor_monetario["escrever-valor-monetario"]
-  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     escrever_data["escrever-data"]
     sincronizar_cronograma["sincronizar-cronograma"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph data["data"]
     anexar_arquivo["anexar-arquivo"]
@@ -36,6 +35,7 @@ flowchart LR
   end
   subgraph finance["finance"]
     definir_obrigacao_financeira["definir-obrigacao-financeira"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]

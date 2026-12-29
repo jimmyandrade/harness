@@ -20,20 +20,22 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
       "name": "finance",
       "source": "./plugins/finance",
-      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes.",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, and official certificates.",
       "strict": false,
       "skills": [
         "./skills/"
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -46,7 +48,9 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "connections",
+        "contacts"
       ]
     },
     {
@@ -73,7 +77,9 @@
       "dependencies": [
         "core",
         "voice",
-        "data"
+        "data",
+        "connections",
+        "contacts"
       ]
     },
     {
@@ -89,7 +95,9 @@
         "messages",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "places",
+        "contacts"
       ]
     },
     {
@@ -128,7 +136,8 @@
         "core",
         "voice",
         "messages",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -146,7 +155,7 @@
     {
       "name": "voice",
       "source": "./plugins/voice",
-      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone. It has the vocabulary MCP server.",
+      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone, the spelling of names, links, and cultural references. It has the vocabulary MCP server.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -217,7 +226,8 @@
         "core",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -230,13 +240,14 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
       "name": "skill-authoring",
       "source": "./plugins/skill-authoring",
-      "description": "Skills to write skills: creating, describing, reviewing, testing, measuring, and migrating them.",
+      "description": "Skills to write skills: creating, changing, describing, reviewing, testing, measuring, and migrating them.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -257,7 +268,8 @@
         "core",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -275,7 +287,7 @@
     {
       "name": "tasks",
       "source": "./plugins/tasks",
-      "description": "Skills for tasks: recording, looking up, reviewing, and completing them, routines, OKRs and their metrics, user stories, and priorities.",
+      "description": "Skills and an agent for tasks: recording, looking up, reviewing, and completing them, routines, OKRs and their metrics, user stories, and priorities.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -289,13 +301,79 @@
     {
       "name": "data",
       "source": "./plugins/data",
-      "description": "Skills for data: duplicates, merging records, facts at the source, data sources, attachments, and the text of images, audio, and video.",
+      "description": "Skills and an agent for data: duplicates, merging records, facts at the source, data sources, attachments, and the text of images, audio, and video.",
       "strict": false,
       "skills": [
         "./skills/"
       ],
       "dependencies": [
         "core"
+      ]
+    },
+    {
+      "name": "places",
+      "source": "./plugins/places",
+      "description": "Skills for places: countries, states, and cities, and the venue where something happens, with its address and its spaces.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data"
+      ]
+    },
+    {
+      "name": "connections",
+      "source": "./plugins/connections",
+      "description": "Skills to reach a service and sign in to it: the MCP server, the command line, the API, or the browser when a tool fails, and the password manager.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "contacts",
+      "source": "./plugins/contacts",
+      "description": "Skills for contacts: companies, people, their social profiles, the history of what was talked and agreed with them, and how to mention a person.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data",
+        "places"
+      ]
+    },
+    {
+      "name": "legal",
+      "source": "./plugins/legal",
+      "description": "Skills and agents for legal work: contracts and terms, legal opinions with the text of the law, and the registration and defense of a trademark.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "contacts"
+      ]
+    },
+    {
+      "name": "support",
+      "source": "./plugins/support",
+      "description": "Skills to solve a reported problem: the investigation, the knowledge-base article that answers the question, and the screenshot of each step.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data",
+        "tasks"
       ]
     }
   ]

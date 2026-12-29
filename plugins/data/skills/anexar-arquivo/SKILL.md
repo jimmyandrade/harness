@@ -3,21 +3,17 @@ name: anexar-arquivo
 description: Anexa um arquivo local a um destino, como uma página web, um formulário, um portal, uma mensagem ou o Notion, depois de conferir o que o arquivo mostra, e confere que o anexo entrou. Usada quando outra habilidade ou a pessoa precisa subir foto, PDF, comprovante ou print do computador. NÃO serve para escolher o destino, redigir o texto nem enviar o formulário sem o sim.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - anexar-arquivo-no-notion
     - anexar-arquivo-no-whatsapp
-    - evoluir-habilidade
 ---
 
 # Anexar arquivo
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -65,7 +61,7 @@ Depois de anexar, confira na página que cada arquivo aparece, pelo nome ou pela
 
 Se o destino recusar o arquivo, diga o erro exato e investigue a causa, como o tamanho, o tipo ou o jeito de anexar, antes de dizer que não consegue. O anexo só fica pendente depois de tentar cada caminho do Passo 3.
 
-Diga à pessoa o que ficou anexado e onde, com o link quando houver. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Diga à pessoa o que ficou anexado e onde, com o link quando houver.
 
 ## Problemas comuns
 

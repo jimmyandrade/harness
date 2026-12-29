@@ -3,12 +3,11 @@ name: fechar-pull-request
 description: Fecha um pull request sem merge com o motivo e os links que o comprovam, e faz o que vem depois do fechamento. Usada quando a pessoa pede para fechar um PR, ou quando outra habilidade fecha um PR que foi substituído, mesmo sem dizer fechar. Não serve para mesclar, abrir ou atualizar o PR nem para responder a revisão.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   related:
     - atender-revisao-de-pull-request
     - atualizar-branch-do-pull-request
     - criar-pull-request
-    - evoluir-habilidade
     - fatiar-pull-request
     - limpar-copias-de-trabalho
     - mesclar-pull-request
@@ -27,7 +26,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Idioma do comentário de fechamento": "o idioma do PR"
 # `Apagar a branch ao fechar`: `sim` apaga a branch remota junto com o fechamento.
 "Apagar a branch ao fechar": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -64,10 +62,6 @@ Depois do fechamento, feito aqui ou avisado pela pessoa, faça tudo isto na mesm
 - [ ] Siga `limpar-copias-de-trabalho` para a cópia de trabalho e a branch local do PR, com a conferência de cada espaço de trabalho, inclusive a branch remota, na mesma resposta.
 
 Abra a resposta com o link do PR, `[#123](url)`, e o link do comentário. Cada PR, issue e commit citado vai como link clicável em markdown.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

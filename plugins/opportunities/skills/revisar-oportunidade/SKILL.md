@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - criar-oportunidade
     - procurar-oportunidade
@@ -15,7 +15,6 @@ metadata:
     - definir-inscricao
     - criar-ideia-de-conteudo
     - definir-tarefa
-    - evoluir-habilidade
 ---
 
 # Revisar oportunidade
@@ -25,7 +24,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -99,10 +97,6 @@ Quando a pessoa pergunta se há oportunidade de um tipo, num lugar e numa data, 
 Mostre a edição, o que passou do bloco para cada propriedade, o que ficou pendente nas notas de curadoria e o link. Data de evento, compromisso ou prazo sai no formato da data com dia da semana, calculado com a data, o horário e o fuso do evento. Sem horário ou sem fuso, e se o dia puder mudar, peça. Não invente.
 
 Se a fonte trouxer um dia da semana incompatível com a data, sinalize e não grave. A decisão humana fica com a pessoa e não vira pergunta nem pendência na resposta.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

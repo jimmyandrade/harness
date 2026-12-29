@@ -3,13 +3,12 @@ name: levantar-ambiente-do-repositorio
 description: Levanta o ambiente de trabalho de um repositório antes de escrever código, testes, commit ou pull request. Acha o runtime e como ativá-lo, os comandos de instalar, lint, tipos, testes e build, as habilidades do repositório que se aplicam e as pegadinhas que ele documenta. Não serve para rodar os comandos, instalar dependências nem decidir a convenção de código.
 metadata:
   author: jimmyandrade
-  version: "0.14.5"
+  version: "0.15.0"
   related:
     - criar-commit
     - criar-pull-request
     - escrever-codigo
     - escrever-teste
-    - evoluir-habilidade
     - levantar-contexto-do-pull-request
 ---
 
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Arquivos de instruções": "AGENTS.md, CLAUDE.md, CONTRIBUTING.md"
 "Pastas de habilidades do repositório": ".claude/skills, .agents/skills, .cursor, .github"
 "Manifestos de comandos": "package.json, Makefile, pyproject.toml, justfile"
-"Modo de aprendizado": "perguntar"
 # `Harness no repositório atual` é `sim` ou `não`. O repositório atual é o que está aberto nesta sessão. Cada projeto define o próprio valor. Vazio pergunta uma vez e não acrescenta a instalação. Com `não`, não acrescente nele a instalação do harness. Isso não escolhe a instalação global, nem a pasta do glossário, nem a pasta de skills.
 "Harness no repositório atual": ""
 # `Instalação do harness` é `repositório` ou `global`. Vazio pergunta uma vez e não escolhe. `repositório` permite a instalação no repositório atual. `global` usa a instalação única da ferramenta e o repositório atual não recebe dependência, link de skills, plugin nem servidor. Não decide a pasta do glossário nem a pasta de skills.
@@ -104,10 +102,6 @@ Com `repositório existente`, a instalação fica neste repositório e não há 
 
 Liste à parte as skills do repositório atual e as que chegam pela instalação. A pasta do glossário não faz parte dessa instalação.
 Entregue a ficha, com uma seção por passo: instruções e habilidades do repositório, runtime, como ativar e se a versão exigida está instalada, ferramentas desatualizadas, dependências instaladas diferentes do lock, comandos com a origem de cada um, habilidades do repositório que se aplicam a cada tarefa e pegadinhas. Em cada seção que não achou nada, escreva "Não achei". Não rode nenhum comando além de ler arquivos e as versões e listas do Passo 3, e não instale nada.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

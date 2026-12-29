@@ -4,14 +4,13 @@ description: Use essa habilidade sempre que for sugerir o que postar, planejar u
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
     - definir-data-significativa
     - definir-campanha-de-conteudo
     - definir-reel-do-instagram
-    - evoluir-habilidade
 ---
 
 # Planejar calendário de conteúdo
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Posts por semana no Instagram": 3
 # `Stories por sequência` é a quantidade fixa de uma sequência de stories.
 "Stories por sequência": 4
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -128,10 +126,6 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] Os fatos do evento vieram da página do evento.
 - [ ] O agendado da data foi conferido antes de qualquer pauta nova.
 - [ ] Cada linha tem formato e canal.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

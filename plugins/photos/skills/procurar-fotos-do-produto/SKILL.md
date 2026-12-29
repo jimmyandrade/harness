@@ -3,27 +3,23 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - cadastrar-midia-bruta
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - escrever-link
-    - evoluir-habilidade
 ---
 
 # Procurar fotos do produto
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -84,10 +80,6 @@ Valide antes de responder.
 - [ ] Com álbum de produto, a resposta diz quantas fotos ele tem, quantas têm equivalente e quais faltam, pelo nome do arquivo.
 - [ ] Nada foi baixado nem cadastrado sem o sim da pessoa.
 - [ ] Cada registro citado leva o link da página, como `escrever-link` manda.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

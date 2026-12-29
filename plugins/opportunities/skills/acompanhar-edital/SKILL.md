@@ -4,7 +4,7 @@ description: Procura na web o resultado do edital em que houve inscrição e a a
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   related:
     - procurar-inscricao
     - procurar-oportunidade
@@ -14,7 +14,6 @@ metadata:
     - procurar-email
     - definir-grafia
     - definir-rotina
-    - evoluir-habilidade
 ---
 
 # Acompanhar edital
@@ -46,10 +45,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Frequência da busca do resultado": "semanal"
 # `Frequência da busca do próximo edital` vale depois do resultado, até o próximo edital abrir.
 "Frequência da busca do próximo edital": "mensal"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -181,10 +181,6 @@ Quando o diff de uma página chega como entrada, leia só o trecho que mudou.
 Sem monitor, a busca periódica segue a janela.
 Depois do resultado achado, use `Frequência da busca do próximo edital`.
 A rotina pausa quando a próxima inscrição abre e a pessoa já sabe dela.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

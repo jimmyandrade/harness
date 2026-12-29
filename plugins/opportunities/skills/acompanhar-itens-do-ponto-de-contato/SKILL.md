@@ -3,7 +3,7 @@ name: acompanhar-itens-do-ponto-de-contato
 description: Acompanha o que a empresa leva a um ponto de contato, do preparo à volta. Cria as linhas de itens, confere na ida, na montagem, na desmontagem e na volta, e acusa o que ficou para trás. Usada ao organizar um ponto físico ou ao conferir os bens antes, durante e depois dele. NÃO serve para cadastrar o bem, registrar o estado dele nem organizar a viagem.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - preparar-itens-do-ponto-de-contato
   related:
@@ -12,7 +12,6 @@ metadata:
     - definir-expografia
     - definir-tarefa
     - definir-viagem
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - organizar-ponto-de-contato
     - procurar-tarefa
@@ -23,10 +22,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -76,10 +72,6 @@ Item esquecido na ida e comprado ou alugado no local vira outra linha, com a ori
 Ao fim, liste na hora cada linha esquecida, deixada para trás ou não devolvida.
 Bem perdido, danificado ou emprestado segue `registrar-ciclo-do-ativo`.
 O item que faltou vira lição nas notas do grupo de oportunidades, e as linhas do próximo ponto o levam.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

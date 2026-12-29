@@ -35,16 +35,15 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
-  subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_grafia["definir-grafia"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-    escrever_valor_monetario["escrever-valor-monetario"]
-  end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
@@ -71,6 +70,7 @@ flowchart LR
     conciliar_recebimento["conciliar-recebimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
   end
@@ -96,11 +96,18 @@ flowchart LR
   subgraph relationship["relationship"]
     registrar_atendimento["registrar-atendimento"]
   end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]
   end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
@@ -153,6 +160,7 @@ flowchart LR
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> evoluir_habilidade
   escrever_texto_de_produto --> extrair_historia
   escrever_texto_de_produto --> procurar_fonte_de_dados
   escrever_texto_de_produto --> publicar_produto_fisico
@@ -193,6 +201,7 @@ flowchart LR
   publicar_produto_fisico --> auditar_publicacao_do_produto
   publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
+  publicar_produto_fisico --> evoluir_habilidade
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda

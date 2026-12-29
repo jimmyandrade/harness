@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.40.0"
+  version: "0.42.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -15,7 +15,6 @@ metadata:
     - definir-politica
     - acompanhar-retornos-pendentes
     - definir-viagem
-    - evoluir-habilidade
     - procurar-email
     - realizar-compra
     - redigir-com-tom-de-voz
@@ -29,12 +28,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Nome civil na resposta` é `não`, que manda só o nome completo do cadastro, ou `sim`, que acrescenta o nome civil de registro entre parênteses.
 "Nome civil na resposta": "não"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
-As habilidades dos plugins `messages`, `purchases`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `messages`, `purchases` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+As habilidades dos plugins `contacts`, `messages`, `purchases`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `contacts`, `messages`, `purchases` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 
@@ -176,10 +174,6 @@ O texto público que cita outra hospedagem diz "outra acomodação do Airbnb", n
 A avaliação publicada não pode ser editada no Airbnb: confira o texto e mostre o rascunho à pessoa antes de publicar.
 
 Depois que a pessoa pagar, confira a conversa com o anfitrião no intervalo que ela disser e registre o que ele responder sobre as pendências, até aceitar ou recusar.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

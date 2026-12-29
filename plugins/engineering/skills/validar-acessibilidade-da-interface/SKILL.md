@@ -3,9 +3,8 @@ name: validar-acessibilidade-da-interface
 description: Valida rodando a acessibilidade de uma mudança de interface, com o alto contraste (forced-colors), a árvore de acessibilidade e o leitor de tela falado, e diz o que foi e o que não foi conferido. Usada quando um PR muda tela, componente ou estilo, ao abrir ou ao revisar, mesmo sem dizer acessibilidade. NÃO serve para escrever o código, escolher cores nem registrar a evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
-    - evoluir-habilidade
     - levantar-ambiente-do-repositorio
     - registrar-resultados-da-validacao-na-tarefa
 ---
@@ -20,7 +19,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "forced-colors": "sim"
 # `Leitor de tela falado` é `perguntar`, `sim` ou `não`. Com `perguntar`, a pessoa autoriza antes de o leitor falar em voz alta e assumir o teclado.
 "Leitor de tela falado": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -63,10 +61,6 @@ O leitor de tela do Windows (NVDA, JAWS) e os temas de contraste do Windows só 
 Registre o resultado no PR e na tarefa, como `registrar-resultados-da-validacao-na-tarefa` manda: o que foi conferido em cada eixo, com a evidência (capturas, frases faladas), e o que não foi.
 O item de acessibilidade do PR só se marca pela parte que rodou, e o que falta fica escrito ao lado. Nunca escreva "validado com leitor de tela" sem a frase falada ou o relato da pessoa.
 Na revisão do PR de outra pessoa, o que você rodou entra no texto da review, com o que ficou sem conferir.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

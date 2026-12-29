@@ -3,7 +3,7 @@ name: anexar-arquivo-no-whatsapp
 description: Anexa e envia o arquivo original já aprovado pelo WhatsApp Web, nunca um print, imagem como foto e não figurinha, ou documento, numa conversa, grupo ou canal, e confere o envio. Usada quando a pessoa aprova mandar um comprovante, convite com imagem, postagem ou documento, e depois de um pagamento que ela mandou fazer. Não serve para redigir o texto, escolher o destino nem enviar só texto.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - enviar-imagem-no-whatsapp
   related:
@@ -11,7 +11,6 @@ metadata:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
     - realizar-compra
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
 ---
@@ -20,10 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -74,10 +70,6 @@ Em grupo e em canal o caminho é o mesmo, com o destino aberto.
 ### Passo 4
 
 Se a lista disser "Figurinha", diga isso à pessoa, proponha apagar para todos e reenviar como foto, e só apague com o sim dela. Apagar para todos deixa "Mensagem apagada" na conversa.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

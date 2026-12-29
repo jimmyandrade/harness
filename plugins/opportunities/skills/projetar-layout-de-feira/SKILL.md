@@ -3,7 +3,7 @@ name: projetar-layout-de-feira
 description: Projeta opções de layout de uma feira, com baias de mesma área e visibilidade e araras, mesas e cadeiras por expositora. Usada quando o negócio organiza ou cota uma feira e precisa da planta de baias. NÃO serve para conferir mapa pronto nem escolher baia como expositora.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   aliases:
     - layout
   related:
@@ -11,7 +11,6 @@ metadata:
     - definir-ativo-imobilizado
     - definir-politica
     - escolher-ferramentas-de-imagem
-    - evoluir-habilidade
     - procurar-oportunidade
     - validar-layout-de-feira
 ---
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Cadeiras por expositora": 1
 # `Expositoras na varanda` vale só quando a planta tem varanda.
 "Expositoras na varanda": 3
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -91,10 +89,6 @@ Ofereça as imagens que a pessoa pode pedir: planta humanizada colorida, projeç
 Antes de entregar, confira cada opção com `validar-layout-de-feira`: mesma visibilidade a partir do corredor de acesso, ninguém atrás de pilastra, mesma área em m² por baia, varanda alinhada ao parapeito com a mesma arara, e o checklist de apresentação. Corrija e confira de novo até passar.
 
 O layout final escolhido traz, no mínimo: expositoras numeradas (Expositora 1, 2, 3…), largura × profundidade de cada baia e os vãos relevantes, área útil de cada baia em m², corredores cotados com a faixa de largura, araras, mesas e cadeiras por baia com quantidade e medida, acesso aos banheiros com a rota de circulação, se houver, e uma planta consolidada sem lacuna essencial.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

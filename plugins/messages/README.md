@@ -28,6 +28,7 @@ flowchart LR
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_canal_de_resposta["escolher-canal-de-resposta"]
+    formatar_texto_no_navegador["formatar-texto-no-navegador"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
@@ -41,17 +42,7 @@ flowchart LR
     rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
-  end
-  subgraph core["Core"]
-    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
-    definir_negociacao["definir-negociacao"]
-    definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
-    formatar_texto_no_navegador["formatar-texto-no-navegador"]
-    mencionar_pessoa["mencionar-pessoa"]
+    verificar_origem_do_link["verificar-origem-do-link"]
   end
   subgraph calendar["calendar"]
     convidar_para_evento["convidar-para-evento"]
@@ -59,6 +50,15 @@ flowchart LR
     definir_cronograma["definir-cronograma"]
     escrever_data["escrever-data"]
     procurar_agenda["procurar-agenda"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_pessoa["definir-pessoa"]
+    mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph content["content"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
@@ -71,6 +71,7 @@ flowchart LR
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph engineering["engineering"]
+    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
   end
@@ -118,7 +119,9 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
@@ -229,6 +232,10 @@ flowchart LR
   escolher_canal_de_resposta --> definir_negociacao
   escolher_canal_de_resposta --> escrever_link
   escolher_canal_de_resposta --> redigir_mensagem_para_uma_pessoa
+  formatar_texto_no_navegador --> enviar_mensagem_no_slack
+  formatar_texto_no_navegador --> escrever_link
+  formatar_texto_no_navegador --> mencionar_pessoa
+  formatar_texto_no_navegador --> usar_whatsapp_web
   ler_anexo_da_conversa --> definir_tecido
   ler_anexo_da_conversa --> identificar_pagamento
   ler_anexo_da_conversa --> lancar_despesa_da_empresa
@@ -372,4 +379,7 @@ flowchart LR
   usar_whatsapp_web --> rotular_conversa
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
+  verificar_origem_do_link --> acompanhar_veiculo
+  verificar_origem_do_link --> organizar_emails
+  verificar_origem_do_link --> procurar_email
 ```

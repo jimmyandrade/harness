@@ -3,10 +3,9 @@ name: definir-janela-de-contato
 description: Use essa habilidade sempre que for gravar a janela de contato de uma pessoa, os dias de descanso e os horários sem contato, ou conferi-la antes de enviar uma mensagem, um e-mail ou um convite, mesmo sem dizer janela. NÃO use para cadastrar a pessoa, redigir a mensagem nem escolher o canal.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - definir-pessoa
-    - evoluir-habilidade
     - escrever-data
 ---
 
@@ -17,7 +16,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Globais: os nomes das propriedades da lista de pessoas que guardam a janela de contato. Vazio não impõe regra.
 "Dias sem contato": ""
 "Sem contato a partir de": ""
@@ -37,10 +35,6 @@ Quem contata a pessoa confere a janela antes de enviar e de novo na hora do envi
 Está bloqueado o dia sem contato, a hora igual ou depois de `Sem contato a partir de` e a hora antes de `Sem contato até`, que já é permitida. Fora da janela nada sai: diga o motivo e o próximo horário permitido, com o dia da semana, nos dois fusos, e ofereça deixar o rascunho ou agendar o envio para esse horário.
 Quem pede para programar recebe a mesma opção, ao lado de enviar agora. Agendar vale com o sim ao texto, ao destino e ao horário, por tarefa agendada quando o canal não agenda, com a ferramenta de envio liberada antes: peça a liberação logo, com o nome. A tarefa reconfere a janela ao enviar e, se mudou, não envia e avisa.
 A janela só muda no registro.
-
-### Passo 3
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,9 +3,8 @@ name: escolher-ferramentas-de-imagem
 description: Use essa habilidade sempre que for gerar uma imagem com mais de uma combinação de modelo e stack, para decidir quais geram, em que ordem as versões aparecem e quanto custam, lendo o desempenho de cada uma no banco, mesmo sem dizer ranking. NÃO use para gerar, tratar ou aprovar a imagem, nem para registrar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
-    - evoluir-habilidade
     - procurar-fonte-de-dados
     - tratar-foto-de-moda
     - gerar-imagem-com-ia
@@ -25,7 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Mínimo de fotos avaliadas": "5"
 # `Taxa mínima de aprovação` é o percentual, de 0 a 100, abaixo do qual uma combinação com o mínimo de fotos avaliadas sai da geração normal e só volta a pedido da pessoa.
 "Taxa mínima de aprovação": "20"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -63,10 +61,6 @@ Devolva a lista das combinações que vão gerar, da melhor posição para a pio
 ### Passo 5
 
 Depois da resposta da pessoa, a habilidade da tarefa marca a foto escolhida como aprovada e cada versão não escolhida como reprovada, com o motivo no registro da foto. Se a pessoa recusa todas, todas ficam reprovadas. Uma versão aprovada com ajuste conta como aprovada, e o ajuste vai no registro da foto. Esta habilidade não grava peso, nota nem taxa: o banco recalcula quando o status muda. Releia a linha da combinação escolhida e diga a posição nova.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

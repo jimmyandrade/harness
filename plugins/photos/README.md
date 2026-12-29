@@ -16,9 +16,6 @@ flowchart LR
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
-  subgraph core["Core"]
-    escrever_link["escrever-link"]
-  end
   subgraph data["data"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
@@ -26,6 +23,9 @@ flowchart LR
     cadastrar_midia_bruta["cadastrar-midia-bruta"]
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
+  end
+  subgraph voice["voice"]
+    escrever_link["escrever-link"]
   end
   escolher_ferramentas_de_imagem --> gerar_imagem_com_ia
   escolher_ferramentas_de_imagem --> procurar_fonte_de_dados

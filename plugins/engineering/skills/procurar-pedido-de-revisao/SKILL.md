@@ -3,12 +3,11 @@ name: procurar-pedido-de-revisao
 description: Acha os pull requests que alguém pediu para a pessoa revisar, na conversa do time e no GitHub, sem repetir um já visto. Marca os que não estão prontos, abre nova rodada num PR já revisado e propõe a pergunta de acompanhamento de um PR em andamento. Não serve para revisar nem para enviar mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.9.0"
   related:
     - acompanhar-fila-de-revisao
     - definir-pessoa
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
 ---
 
 # Procurar pedido de revisão
@@ -44,11 +43,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Intervalos de pergunta sobre PR em andamento": "1, 1, 2, 3, 5, 8, 13"
 # `Registro de PRs conhecidos` diz onde guardar o que já foi visto, com a data da última varredura de cada fonte. Sem registro, a habilidade só enxerga esta execução e não reconhece um PR já visto.
 "Registro de PRs conhecidos": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
-As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `contacts` e `messages` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -113,10 +111,6 @@ Proponha a pergunta com `enviar-mensagem-no-slack`, e não a envie. Ela é curta
 ### Passo 8
 
 Atualize o registro e entregue a lista a quem chamou: cada candidato com o endereço, o autor, a fonte, o nível, se é nova rodada, se está pronto, e as perguntas propostas. Quem chamou decide a ordem da fila, o que revisar e o que enviar. Diga quais fontes não abriram e o que não foi lido. A lista é para quem chamou: ela não vai inteira para a pessoa, que recebe só o que `acompanhar-fila-de-revisao` abre no resumo.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

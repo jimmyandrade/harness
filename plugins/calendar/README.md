@@ -26,10 +26,8 @@ flowchart LR
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
-  subgraph core["Core"]
-    definir_grafia["definir-grafia"]
+  subgraph contacts["contacts"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
   end
   subgraph finance["finance"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
@@ -48,6 +46,7 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_oportunidade["procurar-oportunidade"]
     revisar_oportunidade["revisar-oportunidade"]
@@ -59,6 +58,7 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   convidar_para_evento --> acompanhar_resposta_no_whatsapp

@@ -3,11 +3,10 @@ name: definir-expografia
 description: Cadastra, troca e replica a expografia de um ponto de contato físico como uma versão com janela de data e hora, hipótese e o motivo de cada peça no suporte. Usada quando a montagem do estande muda, como peças, araras ou manequim, mesmo sem dizer expografia. NÃO serve para listar os bens levados, projetar a planta da feira nem registrar o funil.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - acompanhar-itens-do-ponto-de-contato
     - anexar-arquivo
-    - evoluir-habilidade
     - organizar-ponto-de-contato
     - projetar-layout-de-feira
 ---
@@ -16,10 +15,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -68,10 +64,6 @@ Grave na ordem: o fim da expografia anterior, devolvido em `close`; a expografia
 ### Passo 6
 
 Quando a pessoa avisar que a montagem saiu, ou o ponto acabou, grave o fim da expografia vigente e pergunte o resultado que ela viu, em palavras dela.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

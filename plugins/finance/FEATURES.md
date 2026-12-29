@@ -4,7 +4,7 @@ locale: en
 
 # finance
 
-Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, official certificates, and how an amount is written. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -197,12 +197,42 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### emitir-documento-oficial
+- **Stability**: experimental
+- **Description**: Issue official certificates and clearances as PDFs from government portals, starting with the CCMEI
+- **Properties**:
+  - Lives at `plugins/finance/skills/emitir-documento-oficial/SKILL.md`
+  - Lists the documents the request needs and follows only a click path already recorded for that document
+  - Reads the holder's CNPJ, CPF, and name from `Fonte dos dados do titular`, never from memory, and asks the person to type the number when the tool cannot
+  - Stops at the gov.br login and asks before authorizing data sharing or accepting a term
+  - Holds one section per known document, with a Mermaid click path and its traps; the CCMEI is the first
+  - Does not issue a document that has no section: it asks for a recorded session or the service address and adds the section through evoluir-habilidade
+  - Stores each PDF in `Onde guardar os documentos` with the issue date
+  - Does not open a company, change a registration, or pay a tax slip
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A CCMEI request reads the holder from `Fonte dos dados do titular`, stops at login, asks before authorizing, and stores the PDF with the issue date
+  - [ ] A request for a document without a section does not invent a click path
+  - [ ] Three cases validated with the person
+
 ### enviar-comprovante-de-pagamento
 - **Stability**: experimental
 - **Description**: Choose the channel for a payment receipt, find the address the organization already sent, and send the file after the person's yes
 - **Properties**:
   - Lives at `plugins/finance/skills/enviar-comprovante-de-pagamento/SKILL.md`, at version 0.1.1
   - Does not record the payment, enter the expense, or write the rest of the message
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### escrever-valor-monetario
+- **Stability**: experimental
+- **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion
+- **Properties**:
+  - Lives at `plugins/finance/skills/escrever-valor-monetario/SKILL.md`, with the Notion rule that left the project instructions, as ADR 0029 decides
+  - Writes the value in `Formato do valor monetário` of the `Moeda`, with the cents of the source, never rounded; a sale price follows definir-formato-do-preco
+  - Writes only the number in a numeric property
+  - Escapes the dollar sign of a value in a Notion text, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field
+  - Writes another currency with its code and converts it only with a dated source
 - **Test Criteria**:
   - [x] The skill is present at that path
 

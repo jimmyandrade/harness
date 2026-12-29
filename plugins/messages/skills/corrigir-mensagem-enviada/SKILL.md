@@ -3,21 +3,17 @@ name: corrigir-mensagem-enviada
 description: Corrige uma mensagem de WhatsApp que já foi enviada, editando-a dentro do prazo de 15 minutos e marcando a palavra corrigida, ou oferecendo manter a mensagem ou mandar outra quando o prazo passou. Usada quando a pessoa pede para corrigir, editar ou consertar uma mensagem já enviada. NÃO serve para escrever a mensagem, enviar uma nova nem apagar mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - enviar-mensagem-no-whatsapp
     - usar-whatsapp-web
-    - evoluir-habilidade
 ---
 
 # Corrigir mensagem enviada
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -34,10 +30,6 @@ Sem o item Editar, ou passado esse prazo, diga que a edição não é mais poss�
 ### Passo 3
 
 Mostre o texto da correção como `enviar-mensagem-no-whatsapp` manda e, depois de editar, leia a conversa de novo e confirme que a mensagem aparece corrigida. A sessão que só rascunha entrega o texto, e a dona do WhatsApp Web edita, como `usar-whatsapp-web` manda.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

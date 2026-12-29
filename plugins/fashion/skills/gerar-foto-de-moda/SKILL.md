@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -13,7 +13,6 @@ metadata:
     - procurar-fotos-do-produto
     - escolher-ferramentas-de-imagem
     - escrever-link
-    - evoluir-habilidade
   models:
     - revisao-de-foto-de-moda
 ---
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fundo do produto isolado": "transparente"
 # `Pessoa modelo gerada por IA`: `não` só usa rosto e corpo reais; `sim` os cria e o registra.
 "Pessoa modelo gerada por IA": "não"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -112,8 +110,6 @@ No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma
 ### Passo 8
 
 Leia o modelo de saída `revisao-de-foto-de-moda` quando for gerar a saída. Revise por ele antes de salvar como aprovada e registre por ele, com o sim da pessoa ao que ele pede.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

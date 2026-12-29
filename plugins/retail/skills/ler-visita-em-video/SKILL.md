@@ -3,9 +3,8 @@ name: ler-visita-em-video
 description: Lê no Mac, com o Vision da Apple, o vídeo de uma pessoa diante do estande, separa as fases da visita, como pegar peça e ir ao espelho, e as converte nos eventos do funil com poucos tokens. Usada quando a pessoa manda um vídeo do estande, real ou simulado, mesmo sem dizer funil. NÃO serve para transcrever a fala, ler gravação de tela nem gravar a visita.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
-    - evoluir-habilidade
     - registrar-funil-da-expografia
     - transcrever-audio-e-video
 ---
@@ -20,7 +19,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pasta de saída": ""
 # `Pasta das zonas` guarda um arquivo de zonas por expografia e câmera, como `<expografia>-camera-1.json`. Vazio, as zonas ficam na `Pasta de saída` e se perdem com ela.
 "Pasta das zonas": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -69,10 +67,6 @@ Marque como inferido o evento que a imagem não mostra, como a devolução feita
 ### Passo 5
 
 Entregue a visita a `registrar-funil-da-expografia`, que valida e grava. Responda com a tabela de tempo, estado e o que a pessoa fez, o desfecho, o tempo no estande, o que foi inferido e as peças que faltam identificar.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

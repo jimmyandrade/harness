@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
     - definir-tecido
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
 ---
@@ -22,7 +21,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de estampas`: uma página por estampa, ligada ao tecido.
 "Banco de estampas": ""
@@ -81,8 +79,6 @@ Sem a foto, a estampa fica pendente: diga o que falta. A estampa criada antes da
 ### Passo 7
 
 Na resposta, dê o link de cada estampa criada ou mudada e do tecido ligado, e diga o que ficou pendente.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

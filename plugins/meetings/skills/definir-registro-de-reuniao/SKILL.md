@@ -3,12 +3,11 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.18.1"
+  version: "0.19.0"
   related:
     - definir-agenda
     - definir-grafia
     - definir-pessoa
-    - evoluir-habilidade
     - identificar-duplicata
     - levantar-gravacoes-de-reunioes
     - mesclar-registro
@@ -35,10 +34,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Assuntos fora do resumo": ""
 "Confirmar antes de escrever na descrição": "sim"
 "Título da seção de resumo": "Resumo da reunião"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -165,10 +165,6 @@ Se a pessoa quer o resumo na descrição do evento da agenda, use o evento que o
 
 Anexe o texto ao que já existe, numa seção separada com o `Título da seção de resumo`, com `definir-agenda`, e releia o evento para conferir que o texto antigo continua lá. Não sobrescreva, não resuma e não apague o que estava escrito. Use só o necessário para identificar o evento e não busque nem exponha outro dado dos participantes.
 
-### Passo 11
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
-
 ## Problemas comuns
 
 ### Título genérico
@@ -262,8 +258,8 @@ Escrevi no resumo que a correção sobe no dia seguinte, com o responsável como
 
 ## Casos-limite
 
-- Há dois eventos plausíveis no horário: liste e pergunte. Não escolha.
-- A fala cita só um número, como `586`: busque no projeto do time. Com mais de um card no resultado, liste e pergunte, sem escolher.
+- Há dois eventos plausíveis no horário: liste e pergunte.
+- A fala cita só um número, como `586`: busque no projeto do time. Com mais de um card no resultado, liste e pergunte.
 - O responsável vem do card, mas a reunião não o nomeou: preencha com a fonte indicada e não diga que foi combinado na reunião.
 - A transcrição começa no meio da reunião: registre assim no bloco do cabeçalho e não preencha o que não veio.
 - O texto traz o resumo gerado pela ferramenta de reunião junto da transcrição: guarde os dois, e trate o resumo gerado como não literal.

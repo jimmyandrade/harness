@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.0"
   related:
     - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
     - definir-grafia
     - gerar-tabela-de-medidas
-    - evoluir-habilidade
     - procurar-fonte-de-dados
     - publicar-catalogo-nos-canais
     - publicar-produto-fisico-na-shopify
@@ -38,10 +37,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fonte da verdade das fotos": ""
 # `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio: não cobre modelo 3D de canal nenhum.
 "Fonte da verdade dos modelos 3D": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -81,10 +81,6 @@ Responda com uma tabela, uma linha por canal: o status e o link do registro, o q
 Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, a de vários produtos segue `publicar-catalogo-nos-canais`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 A foto sem par entra como proposta de trazê-la à fonte, ligada ao produto e à espera de revisão, sem aprovar por ela.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

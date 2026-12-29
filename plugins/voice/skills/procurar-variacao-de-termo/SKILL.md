@@ -3,20 +3,16 @@ name: procurar-variacao-de-termo
 description: Use essa habilidade sempre que alguém perguntar se um termo do vocabulário do tom de voz faltou, ou quais variações de gênero, número ou grafia de um termo foram cadastradas, mesmo sem dizer variação, plural ou feminino. NÃO use para cadastrar ou atualizar o termo, escrever o texto da marca, nem inventar uma forma que a pessoa não pediu.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.6.0"
   related:
     - definir-vocabulario
-    - evoluir-habilidade
 ---
 
 # Procurar variação de termo
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -51,10 +47,6 @@ Sugira o cadastro das ausentes e pergunte se a gente usa, evita ou não usa cada
 Não grave nessa resposta.
 Não copie o estado do termo vizinho.
 Quando a pessoa escolher, o cadastro e o `related` entre as linhas seguem `definir-vocabulario`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

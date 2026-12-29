@@ -79,12 +79,10 @@ def main() -> int:
     parameters = load_parameters()
     root = parameters.project_root(Path(os.environ.get("HARNESS_ROOT") or Path.cwd()).resolve())
     payload = symbol_payload(str(parameters.setting([root, CORE], "Símbolo da pasta no macOS")))
-    skills = root / ".agents" / "skills"
-    if not skills.is_dir():
-        return 0
-    for skill in sorted(skills.iterdir()):
-        if skill.is_dir() and (skill / "SKILL.md").is_file():
-            write_icon(skill, payload)
+    for skills in parameters.skill_folders(root):
+        for skill in sorted(skills.iterdir()):
+            if skill.is_dir() and (skill / "SKILL.md").is_file():
+                write_icon(skill, payload)
     return 0
 
 

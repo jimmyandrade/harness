@@ -4,10 +4,9 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-estampa
-    - evoluir-habilidade
 ---
 
 # Criar estampa
@@ -19,7 +18,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Entrega com IA` é `motivo distribuído` ou `raporte`. É onde a criação para quando quem a executa é a IA.
 "Entrega com IA": "motivo distribuído"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -64,8 +62,6 @@ Guarde uma base limpa do motivo distribuído e outra do raporte. Blocos e varia�
 ### Passo 6
 
 Na resposta, entregue os arquivos, a decisão de fundo, onde entrou cada filtro e o que ainda está em tratamento. Para cadastrar, siga `definir-estampa`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

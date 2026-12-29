@@ -92,9 +92,11 @@ def skill_folders(root: Path) -> list[Path]:
 
 
 def is_harness(root: Path) -> bool:
-    """A harness has its own skills folder. A project that links it only uses the core skills."""
+    """A harness has skills of its own, in its skills folder or in its plugins. A project that links them only uses the core skills."""
     skills = root / ".agents" / "skills"
-    return skills.is_dir() and not skills.is_symlink()
+    if skills.is_dir() and not skills.is_symlink():
+        return True
+    return any(root.glob("plugins/*/skills/*/SKILL.md"))
 
 
 def yaml_block(text: str, heading: str) -> tuple[object, int | None, str | None]:

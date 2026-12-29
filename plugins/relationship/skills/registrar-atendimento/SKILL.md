@@ -4,7 +4,7 @@ description: Registra um atendimento falado a uma pessoa cliente, com a transcri
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - anexar-arquivo-no-notion
     - consultar-vocabulario
@@ -16,7 +16,6 @@ metadata:
     - procurar-fonte-de-dados
     - procurar-venda
     - transcrever-audio-e-video
-    - evoluir-habilidade
   models:
     - briefing-de-atendimento
 ---
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Origem da transcrição": "perguntar"
 # `Aviso de gravação` é a frase que quem atende diz à pessoa cliente antes de gravar. Vazio: a skill não escreve a frase e pede a do projeto.
 "Aviso de gravação": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -93,7 +91,6 @@ Sem interesse na conversa, não crie nenhum e diga isso. Um interesse que já ex
 ### Passo 7
 
 Responda com o link da linha, o que ficou vazio, se o áudio e o aviso foram confirmados e os interesses ligados.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

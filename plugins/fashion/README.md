@@ -30,11 +30,9 @@ flowchart LR
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
   end
   subgraph data["data"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
@@ -63,6 +61,8 @@ flowchart LR
     definir_tarefa["definir-tarefa"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
+    escrever_link["escrever-link"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_producao_de_produto_fisico --> anexar_arquivo_no_notion

@@ -10,7 +10,7 @@ This repository is the core layer. A business keeps its own harness repository w
 
 A skill starts in a business harness. It moves here once it carries no company name, no business rule, and no workspace or database name.
 
-The map of components and boundaries is `ARCHITECTURE.md`, and the list of files comes from the command line. Setup is in `INSTALL.md`. Tools are in `FEATURES.md`. Skills are in `.agents/skills/FEATURES.md`.
+The map of components and boundaries is `ARCHITECTURE.md`, and the list of files comes from the command line. Setup is in `INSTALL.md`. Tools are in `FEATURES.md`. Skills are in the `FEATURES.md` of each plugin, in `plugins/<plugin>/`.
 
 ## Vocabulary
 
@@ -18,7 +18,7 @@ The vocabulary reads and writes the brand glossary of the project that is open, 
 
 ### Install
 
-The skills ship in the `core` plugin, which a business harness lists in its own marketplace at a release tag. Each area, such as `finance`, `voice`, or `engineering`, is a plugin of its own that a project enables when it uses it, as `docs/adr/0046-stop-loading-the-area-plugins-from-the-core.md` decides. In Claude Code the `voice` plugin starts the vocabulary server. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
+The `core` plugin has the rules of every answer and the checks, and a business harness lists it in its own marketplace at a release tag. The skills ship in one plugin per area, such as `finance`, `voice`, or `engineering`, which a project enables when it uses it, as `docs/adr/0046-stop-loading-the-area-plugins-from-the-core.md` decides. In Claude Code the `voice` plugin starts the vocabulary server. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
 
 Every other host installs the package in the project that holds the glossary:
 

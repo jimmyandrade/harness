@@ -5,6 +5,7 @@
     }
   },
   "enabledPlugins": {
-    "core@example": true
+    "core@example": true,
+    "skill-authoring@example": true
   }
 }

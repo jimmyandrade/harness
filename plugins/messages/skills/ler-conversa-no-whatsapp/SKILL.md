@@ -3,7 +3,7 @@ name: ler-conversa-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.50.1"
+  version: "0.51.0"
   aliases:
     - conversar-no-whatsapp
     - redigir-mensagem-de-whatsapp
@@ -26,7 +26,6 @@ metadata:
     - dividir-mensagem
     - enviar-email
     - escrever-link
-    - evoluir-habilidade
     - manter-contato-no-whatsapp
     - lancar-despesa-da-empresa
     - ler-anexo-da-conversa
@@ -51,7 +50,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Formato da data com dia da semana` vale para resumo e registro, como tarefa e planilha.
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 "Etiqueta das conversas": ""
 # `Canais em ordem de preferência` lista por onde ler e enviar, do preferido ao último recurso. `MCP conectado` é o servidor MCP do WhatsApp que já responde na sessão. Um `MCP a conectar`, o servidor MCP oficial do serviço que ainda não está conectado, só entra depois que a pessoa o ligar. `WhatsApp Web` é a aba no Chrome da pessoa, pela extensão Claude in Chrome.
 "Canais em ordem de preferência": ["MCP conectado", "WhatsApp Web"]
@@ -148,10 +146,6 @@ Para responder ou enviar, siga `enviar-mensagem-no-whatsapp` com a conversa de d
 Para convidar alguém para uma call ou um evento, siga `convidar-para-evento`. Ele lê o evento da agenda e manda o convite, e cada mensagem segue o sim de `enviar-mensagem-no-whatsapp`.
 
 Cada leitura de conversa com mensagem nova também vira comentário datado na página do assunto, por `definir-negociacao`, na mesma rodada. Uma conversa que ficou sem registro, ou que está registrada no corpo da página, é registrada em comentário agora. Nunca no corpo.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
