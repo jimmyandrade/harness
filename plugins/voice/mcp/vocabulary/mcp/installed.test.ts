@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import test, { describe, it } from "node:test"
 
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm"
-const ROOT = fileURLToPath(new URL("../..", import.meta.url))
+const ROOT = fileURLToPath(new URL("../../../../..", import.meta.url))
 
 type Frame = { id?: unknown; result?: { tools?: { name: string }[] } }
 
