@@ -3,10 +3,9 @@ name: escrever-valor-monetario
 description: Escreve um valor em dinheiro no formato da moeda do projeto, com o número cru na propriedade numérica e o cifrão escapado no Notion, e decide a moeda de um cifrão sem sigla lido. Usada sempre que um registro traz um valor em reais ou outra moeda, como "$100,00", mesmo sem dizer formato. NÃO serve para decidir o preço, calcular o valor nem converter a moeda sem fonte.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-formato-do-preco
-    - evoluir-habilidade
 ---
 
 # Escrever valor monetário
@@ -21,7 +20,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Formato do valor monetário": "R$ 1.234,56"
 # `Moeda do cifrão sem sigla` é o código ISO da moeda que um cifrão sem sigla, lido de um texto, quer dizer, quando nenhuma fonte do projeto traz a moeda.
 "Moeda do cifrão sem sigla": "BRL"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -65,10 +63,6 @@ Um valor lido de um texto, com cifrão e sem sigla, como "$100,00", tem a moeda 
 Nunca pergunte a moeda a quem mandou o valor. Escreva o valor com a moeda resolvida e diga qual foi a fonte dela.
 
 Um valor em outra moeda, já confirmada, leva o código ou o símbolo dela e não é convertido sem uma fonte da cotação, com a data. A conversão diz a cotação usada.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

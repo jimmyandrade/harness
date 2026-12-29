@@ -4,10 +4,9 @@ description: Procura se um artista ou banda já está na base de artistas a part
 compatibility: Precisa de internet. O caminho local precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.6.0"
   related:
     - definir-artista
-    - evoluir-habilidade
     - mesclar-registro
 ---
 
@@ -30,7 +29,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "YouTube": ""
   "Instagram": ""
   "line-ups": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -78,10 +76,6 @@ flowchart LR
 ### Passo 6
 
 Entregue sem escrever nada na fonte de dados: a tabela de cada data source buscado, com o identificador e o resultado; os fatos confirmados, com a origem; as contradições; as hipóteses, marcadas como hipótese; e os identificadores prontos para `definir-artista`.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

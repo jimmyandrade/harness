@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - acompanhar-veiculo
     - definir-agenda
     - definir-inscricao
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-oportunidade
@@ -22,11 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -205,10 +200,6 @@ flowchart LR
   D -->|embarque ou outro marco| N[Não use no lugar da decolagem]
   D -->|transporte indefinido| I[Não escolha]
 ```
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

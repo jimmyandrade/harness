@@ -5,10 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.2.0"
   related:
     - definir-grafia
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - conciliar-venda
     - lancar-venda
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Banco de vendas` é o mesmo de `lancar-venda`: sem valor aqui nem na `Global`, vale o da entrada dela. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -88,10 +86,6 @@ Várias: mostre todas e diga o que distingue cada uma, como a hora, o valor ou a
 Nenhuma: diga cada critério usado, com o valor buscado, e que não achou nesse banco, com o link dele. Mostre as que batem em parte, se houver. Não crie a venda. Se a pessoa quer lançá-la, o pedido segue `lancar-venda`.
 
 Quando outra habilidade chamou, devolva a ela as vendas achadas ou a falta delas. Atualizar, confirmar ou criar é decisão dela.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

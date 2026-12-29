@@ -3,10 +3,9 @@ name: analisar-expografia
 description: Compara as expografias de um ponto de contato físico pela taxa de cada etapa do funil do estande e pelo tempo da visita, com e sem apresentação do produto, e sugere a próxima expografia a testar. Usada quando a pessoa quer saber qual montagem vendeu mais ou o que mudar no estande, mesmo sem dizer funil. NÃO serve para cadastrar a expografia, registrar as visitas nem lançar a venda.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-expografia
-    - evoluir-habilidade
     - registrar-funil-da-expografia
 ---
 
@@ -18,7 +17,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Mínimo de visitas por expografia` é o número de visitas abaixo do qual a expografia sai marcada como amostra insuficiente.
 "Mínimo de visitas por expografia": 30
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -48,10 +46,6 @@ Para cada expografia, mostre:
 Só com `best`, sugira a próxima expografia a testar. Ela parte da expografia que converteu mais e muda uma coisa só, mirando a etapa em que essa expografia perde mais gente. Escreva a hipótese e o motivo, citando a expografia de origem. Uma mudança por teste: com duas, não dá para saber qual delas mexeu na conversão.
 
 Sem `best`, diga que a amostra não basta para concluir e quantas visitas faltam para o mínimo. Não sugira mudança com base nela.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

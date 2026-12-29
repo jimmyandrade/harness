@@ -3,12 +3,11 @@ name: publicar-ata-de-reuniao
 description: Publica a ata de um registro de reunião no destino compartilhado, depois de uma triagem que separa o que é privado, como um one-on-one ou um assunto sensível, e do sim da pessoa. Usada quando o registro está pronto e a ata vai para a página do time. NÃO serve para registrar a reunião, escrever o resumo nem publicar a transcrição.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - definir-agenda
     - definir-pessoa
     - definir-registro-de-reuniao
-    - evoluir-habilidade
 ---
 
 # Publicar ata de reunião
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Confirmar a triagem antes de publicar": "sim"
 # `Linkar a ata no evento da agenda` em `sim` leva o link da ata publicada à descrição do evento da reunião, depois do sim da pessoa. Com `não`, a habilidade não mexe na agenda.
 "Linkar a ata no evento da agenda": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -83,10 +81,6 @@ Com `Linkar a ata no evento da agenda` em `sim`, leve o link da ata ao evento da
 Ache o evento como `definir-registro-de-reuniao` manda, e use só ele.
 Anexe o link com o título da página numa seção separada da descrição, com `definir-agenda`, sem sobrescrever o que já está escrito, e releia o evento. Um evento com convidados é visível a outras pessoas, então mostre o texto e o evento e espere o sim da pessoa, como no Passo 3.
 O título do evento segue o vocabulário: consulte o termo antes de propor um título novo, e proponha a correção quando o título usa uma grafia que o vocabulário não aceita. Só a pessoa organizadora muda o título. Quando a pessoa não é a organizadora, entregue o texto pronto e quem organiza o evento, e não tente gravar.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

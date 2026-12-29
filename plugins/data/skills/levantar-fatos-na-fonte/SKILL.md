@@ -3,10 +3,9 @@ name: levantar-fatos-na-fonte
 description: Levanta na fonte os fatos de um caso ou de um processo antes de afirmá-los, abrindo a ferramenta, o código e a conversa do time, e separa o confirmado do que depende de uma pessoa. Usada por quem investiga ou escreve sobre um fluxo e precisa de um fato que as ferramentas conferem, mesmo sem dizer fonte. NÃO serve para escrever o artigo, achar a causa de um problema nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-artigo-da-base-de-conhecimento
-    - evoluir-habilidade
     - investigar-problema
 ---
 
@@ -14,10 +13,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -48,10 +44,6 @@ Só fica como "não verificado" o que depende de um acesso que nenhum caminho ao
 Um teste ou uma consulta ao seu alcance roda no mesmo turno, em vez de virar proposta.
 Antes de pedir a quem relatou um dado do caso, procure-o: no que a ferramenta de monitoramento registrou no horário do relato, no MCP conectado da fonte e no navegador.
 Antes de responder, releia o que ficou sem conferir: o que uma consulta ao seu alcance resolve volta para o levantamento.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -418,6 +418,17 @@ test("the output style and the project model say when to learn from a run, for e
   assert.match(instructions, /^ {6}"Modo de aprendizado": "perguntar"$/m, "the core sets it once, in Global")
 })
 
+test("no skill repeats when to learn from a run, which the output style says once (#888)", () => {
+  const texts = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+    .filter((path) => existsSync(join(ROOT, path)))
+    .flatMap((path) => folders(path).map((name) => `${path}/${name}/SKILL.md`))
+    .filter((path) => !path.includes("/evoluir-habilidade/"))
+  assert.deepEqual(texts.filter((path) => readFileSync(join(ROOT, path), "utf8").includes("Modo de aprendizado")), [])
+  const model = readdirSync(join(ROOT, "plugins")).map((plugin) => join(ROOT, `plugins/${plugin}/assets/templates/skill-md.md`)).find(existsSync)
+  assert.ok(model)
+  assert.doesNotMatch(readFileSync(model, "utf8"), /Modo de aprendizado/)
+})
+
 test("the contacts plugin has the skills of companies, people, and what was agreed with them (#884)", () => {
   const moved: Record<string, string[]> = {
     contacts: ["definir-empresa", "definir-negociacao", "definir-perfil-social", "definir-pessoa", "mencionar-pessoa"],

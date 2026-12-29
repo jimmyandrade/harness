@@ -3,7 +3,7 @@ name: conferir-mensagem-contra-a-conversa
 description: Confere cada pergunta e cada afirmação de uma mensagem contra a conversa de destino e as fontes antes de mostrá-la, tirando o que já foi dito e separando pedidos e ofertas. Usada por quem escreve ou envia uma mensagem a uma pessoa ou organização. NÃO serve para escrever o tom, ler a conversa nem enviar.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
     - acompanhar-veiculo
     - consultar-responsavel-pela-oportunidade
@@ -11,7 +11,6 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - ler-conversa-no-whatsapp
     - redigir-mensagem-para-uma-pessoa
-    - evoluir-habilidade
 ---
 
 # Conferir mensagem contra a conversa
@@ -22,7 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Empresa de quem compra` é o nome, na lista de empresas do projeto, da empresa que compra. O CNPJ e a razão social do pedido de nota fiscal vêm da página dela. Vazio, é a empresa dona do projeto.
 "Empresa de quem compra": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -75,10 +73,6 @@ O que a pessoa ditou duas vezes sai uma vez, e mensagem que ela não escreveu n�
 Quando o contato fez um pedido, no grupo, por e-mail ou por mensagem, liste o que ele pediu, item por item, antes de redigir: assunto, nome da marca no corpo, número e tipo de anexos, texto curto de apresentação, prazo e canal. Confira o rascunho contra a lista antes de pedir o sim e diga à pessoa o item que falta, em vez de mandar sem ele.
 
 Quando outra sessão ou ferramenta devolve reescrito um texto que a pessoa já aprovou, compare-o com o aprovado palavra por palavra e mostre a diferença à pessoa antes de enviar.
-
-### Passo 3
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

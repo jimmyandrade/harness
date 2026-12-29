@@ -3,11 +3,10 @@ name: testar-ponta-a-ponta
 description: Cuida do teste ponta a ponta, o E2E. Planeja o teste novo, roda para provar uma mudança e acha a causa de um vermelho, sem digitar credencial nem criar dado real. Usada quando o pedido envolve um E2E, mesmo sem dizer ponta a ponta. Não serve para teste de unidade ou de integração nem para corrigir bug do produto.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - definir-issue-do-github
     - escrever-teste
-    - evoluir-habilidade
     - preparar-tarefa-do-pull-request
     - registrar-resultados-da-validacao-na-tarefa
 ---
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pasta dos workflows": ".github/workflows"
 # `Variáveis de credencial` lista os nomes das variáveis de ambiente que o teste lê para fazer login. Vazio, o teste não precisa de login.
 "Variáveis de credencial": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -110,10 +108,6 @@ Um teste que falhou por outro motivo, fora do que a tarefa pede, entra como "nã
 Registre o resultado na tarefa com `registrar-resultados-da-validacao-na-tarefa`, num comentário só, que você edita a cada resultado novo.
 O comentário diz o ambiente, o que passou e falhou e o que não foi conferido. Para um teste vermelho, diz também a causa, a correção e o resultado antes e depois.
 Enquanto o E2E não ficar verde onde ele roda de fato, a tarefa e a issue do teste não fecham.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,12 +3,11 @@ name: definir-rotina
 description: Cria, revisa e audita rotinas agendadas ou por evento, para rodarem só quando o resultado tem uso. Usada ao pedir, mudar ou auditar uma rotina, ou antes de pedir de novo um resultado que uma rotina já gerou, mesmo sem dizer rotina. Não serve para executar o trabalho da rotina, criar evento na agenda nem medir uma skill.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - acompanhar-fila-de-revisao
     - acompanhar-resposta-no-whatsapp
     - ler-conversa-no-whatsapp
-    - evoluir-habilidade
     - usar-whatsapp-web
 ---
 
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Ao fim do período": "pausar"
 # `Pausar a própria rotina` é `tentar e perguntar`, em que a execução agendada tenta pausar a si mesma e, se a ferramenta recusar, avisa a pessoa, ou `perguntar`, em que ela só avisa.
 "Pausar a própria rotina": "tentar e perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -98,10 +96,6 @@ Proponha juntar numa rotina só as que leem a mesma fonte, com um bot coletor qu
 Proponha pausar a que ninguém usa mais, que falha sempre ou cujo período acabou, conferido na fonte, com o motivo na descrição dela.
 Cada proposta diz quanto economiza, como o número de execuções a menos por semana.
 Mostre as propostas e só aplique com a confirmação da pessoa.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

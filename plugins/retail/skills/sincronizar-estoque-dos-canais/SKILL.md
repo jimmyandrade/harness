@@ -5,10 +5,9 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
     - acompanhar-producao-de-produto-fisico
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - lancar-venda
@@ -40,7 +39,6 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 "Propriedade da sugestão do SKU": ""
 # `Local do estoque na loja virtual` é o local da loja que recebe a quantidade. Vazio, pergunte uma vez.
 "Local do estoque na loja virtual": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -102,10 +100,6 @@ Venda cobrada na maquininha ou pedido da loja pode não baixar a quantidade do c
 ### Passo 6
 
 Na resposta, mostre a tabela do Passo 2 com o antes e o depois de cada canal e o link de cada variante no banco, na loja e na lista de produtos do painel do Mercado Pago. Diga o que ficou de fora e por quê: unidade sem variante, variante sem SKU, variante com SKU inválido ou divergente, variante que não está no canal e variante prevista. Mostre à parte cada divergência de tamanho entre o registro e o canal.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

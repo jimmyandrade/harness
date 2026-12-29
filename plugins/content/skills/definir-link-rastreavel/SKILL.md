@@ -3,14 +3,12 @@ name: definir-link-rastreavel
 description: Monta, revisa ou corrige os parâmetros UTM de um link, do jeito que o padrão define, sem dado interno nem pessoal. Usada quando alguém vai divulgar um link e quer medir de onde vêm os acessos, ou quando um link, um gerador ou um código monta UTM fora do padrão. Não serve para encurtar o link, criar o post nem ler o relatório do Analytics.
 metadata:
   author: jimmyandrade
-  version: "0.10.3"
+  version: "0.11.0"
   aliases:
     - definir-link-utm
     - definir-parametros-utm
     - definir-rastreio-de-link
     - gerar-link-com-parametros-utm
-  related:
-    - evoluir-habilidade
 ---
 
 # Definir link rastreável
@@ -35,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Parâmetro do ID da campanha da plataforma": ""
 "Modelo do nome da campanha": ""
 "Táticas": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -79,10 +76,6 @@ Confira o link antes de entregar:
 - [ ] Os parâmetros que o destino já tinha ficaram no link.
 
 Falhou um item: corrija e confira de novo. Ao revisar um link, um gerador ou um código, diga cada item que falhou, onde está e o valor certo.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

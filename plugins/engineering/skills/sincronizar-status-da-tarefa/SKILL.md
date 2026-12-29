@@ -4,14 +4,13 @@ description: Sincroniza o status de tarefas, cards ou issues com o estado do pul
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.15.0"
   models:
     - relato-de-status-da-tarefa
   related:
     - concluir-tarefa
     - criar-commit
     - criar-pull-request
-    - evoluir-habilidade
     - levantar-contexto-do-pull-request
     - mesclar-pull-request
 ---
@@ -43,7 +42,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Registro da ligação` diz como gravar a ligação entre a tarefa e o pull request, no pull request ainda aberto e no pull request já mesclado. `Registro da ligação` vazio pergunta uma vez e para, sem gravar.
 "Registro da ligação": ""
 "Pedir confirmação do plano": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -151,10 +149,6 @@ O status que não bate vira correção sugerida, com o status lido, o status que
 Tarefa em revisão com o PR em rascunho ou com alteração pedida não é divergência.
 Nenhuma correção se aplica sem a confirmação da pessoa. Com o sim, siga os Passos 3 e 4.
 O relato dos dois panoramas segue o modelo de saída `relato-de-status-da-tarefa`.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

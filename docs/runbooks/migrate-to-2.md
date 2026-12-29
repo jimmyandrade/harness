@@ -81,6 +81,20 @@ grep -rnE "agents/scripts/(cnpj-search|contact-sheet|frame-product-photo|google-
 
 Check: the command prints nothing.
 
+## Say once when to learn from a run
+
+The skills no longer say what happens after they run. The `core:responder-a-pessoa` output style says it for all of them, and `Modo de aprendizado` is a parameter of the whole project.
+
+1. In the parameters of `AGENTS.md`, delete `Modo de aprendizado` under the name of each skill. To keep a value other than `perguntar`, set it once in `Global`.
+2. In a project that uses Cursor or Codex, or that does not use the output style, copy the section `Depois de uma habilidade` of the `agents-md` model to `AGENTS.md`.
+3. In the skills of the project, delete the `Modo de aprendizado` parameter and the step that says ``Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.``, and raise the version of each skill. When no parameter is left, write `Esta habilidade não tem parâmetros.` in place of the paragraph and the block.
+
+```bash
+grep -rn "Modo de aprendizado" . --exclude-dir=node_modules --exclude-dir=.git
+```
+
+Check: the command prints only the value in `Global` and the copied section, if the project has them.
+
 ## Move the vocabulary server
 
 Skip this step when the project does not use the vocabulary server through the plugin. Only the `voice` plugin starts it, so its tools go from `mcp__plugin_core_vocabulary__<tool>` to `mcp__plugin_voice_vocabulary__<tool>`. Replace the old prefix in the permissions of `.claude/settings.json` and in the agents that list tools.

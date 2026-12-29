@@ -3,11 +3,10 @@ name: levantar-contexto-do-pull-request
 description: Levanta o contexto de um pull request antes de revisar, responder ou ajustar. Cobre o estado, as convenções do repositório, os comentários já feitos, o card e as conversas ligados, o propósito e o trabalho parecido. Usada em PR de outra pessoa e no seu. Não serve para revisar o diff nem publicar texto.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - criar-pull-request
     - definir-registro-de-reuniao
-    - evoluir-habilidade
     - levantar-ambiente-do-repositorio
     - mesclar-pull-request
 ---
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Criar o registro de refinamento que falta": "não"
 # `Rótulo do PR sem rótulo` é `aplicar` ou `sugerir`: com `aplicar`, o Passo 1 põe no PR o rótulo que serve quando você pode escrever no repositório. Com `sugerir`, só sugere.
 "Rótulo do PR sem rótulo": "aplicar"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -134,10 +132,6 @@ Cite cada achado pelo endereço do PR ou do arquivo. Quando dois PRs criam o mes
 Entregue a ficha, com uma seção por passo: estado, checks e a descrição lida, convenções, comentários existentes, card e conversas com a visibilidade de cada fonte, a frase de propósito com as três perguntas, o refinamento técnico quando a busca está ligada, e o que existe além do diff. Em cada seção que não achou nada, escreva "Não achei".
 
 Comece pelo que muda o que quem chamou vai fazer. O rótulo aplicado ou sugerido no Passo 1 vem antes de qualquer proposta de merge. A ficha não opina sobre o diff nem escreve texto para publicar.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

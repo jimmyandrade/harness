@@ -5,9 +5,8 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
     - procurar-resposta-pronta
@@ -19,10 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 ## Instruções
 
 As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
@@ -62,8 +58,6 @@ A lista do canal pode ser compartilhada por mais de um canal do banco, como Inst
 Devolva o relatório agrupado por tipo de achado, com o link de cada item do banco, o nome e o gatilho de cada resposta do canal, o que ficou sem conferir e a versão do servidor de vocabulário usada. Termine com o próximo passo sugerido.
 Não edite, não apague, não junte nem grave no canal. Ofereça cada ajuste e espere a pessoa pedir.
 Uma tarefa que vai cadastrar cópia ou resposta salva nova lê antes a lista do canal, e não só o banco: o propósito pode já existir lá, como manda `procurar-resposta-pronta`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

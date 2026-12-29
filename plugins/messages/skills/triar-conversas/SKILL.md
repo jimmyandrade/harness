@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.1"
+  version: "0.17.0"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -17,7 +17,6 @@ metadata:
     - definir-rotina
     - definir-tarefa
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
     - identificar-duplicata
     - ler-anexo-da-conversa
     - manter-contato-no-whatsapp
@@ -40,7 +39,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 # `Fontes` lista os canais em ordem de leitura. `WhatsApp` lê pelo canal de `ler-conversa-no-whatsapp`. `Slack` lê pelo MCP conectado do Slack da sessão. Canal fora da lista não é lido nem citado no relatório.
 "Fontes":
   - "WhatsApp"
@@ -148,10 +146,6 @@ O arquivo do relatório fica em `Pasta do relatório`, dentro das pastas da sess
 O pedido de relatório recorrente segue `definir-rotina`, que roda esta habilidade na `Cadência do relatório`. Com `pela atividade`, conte os dias com mensagem nova na última semana de cada conversa e diga a cadência de cada uma antes de criar a rotina.
 
 Ao terminar, deixe a aba do WhatsApp Web aberta, como `usar-whatsapp-web` manda.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

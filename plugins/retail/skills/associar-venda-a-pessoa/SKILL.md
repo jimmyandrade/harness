@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   related:
     - lancar-venda
     - definir-pessoa
@@ -13,7 +13,6 @@ metadata:
     - identificar-duplicata
     - rotular-conversa
     - manter-contato-no-whatsapp
-    - evoluir-habilidade
     - definir-janela-de-contato
 ---
 
@@ -36,7 +35,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Horário de contato sem janela cadastrada": ""
 # `Perfis para cruzar com a venda` lista os perfis sociais do negócio, como o do Instagram, cujos seguidores novos se cruzam com o pagador de uma venda. Vazio, a venda não cruza seguidores.
 "Perfis para cruzar com a venda": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -105,8 +103,6 @@ A régua do `Playbook da régua de pós-compra` manda um contato depois da compr
 ### Passo 6
 
 Antes de encerrar, releia a página da pessoa e diga o resultado de cada item: a etiqueta do Passo 4, a localidade, o tipo de público, o cliente na loja com o link, o telefone, e o contato no WhatsApp salvo, rotulado e com a nota que abre com o link da página, por `manter-contato-no-whatsapp`. O contato é da sessão dona do WhatsApp Web: peça-o a ela no mesmo pedido da leitura ou do envio, com o link da página, o nome no padrão e os rótulos. Item sem resultado é feito agora ou dito como pendente, nunca omitido.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

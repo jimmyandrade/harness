@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.4"
+  version: "0.4.0"
   aliases:
     - definir-aplicacao
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
     - definir-estampa
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
 ---
@@ -24,7 +23,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de aplicações`: uma página por aplicação, ligada às variantes que a têm.
 "Banco de aplicações": ""
@@ -71,8 +69,6 @@ Sem a foto, a aplicação fica pendente: diga o que falta. A aplicação criada 
 ### Passo 5
 
 Na resposta, dê o link de cada aplicação criada ou mudada e de cada variante ligada, e diga o que ficou pendente.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

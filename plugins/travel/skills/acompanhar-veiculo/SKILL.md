@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.12.0"
   related:
     - acompanhar-retornos-pendentes
     - definir-obrigacao-financeira
@@ -14,7 +14,6 @@ metadata:
     - organizar-emails
     - definir-viagem
     - sincronizar-cronograma
-    - evoluir-habilidade
     - escrever-valor-monetario
 ---
 
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Critério da extensão da proteção": "raio"
 "Unidade de distância": "km"
 "Área coberta sem extensão": "país"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -106,7 +104,7 @@ Grave no veículo as regras que a empresa informou, o limite de cobertura que el
 
 ### Passo 7
 
-Toda fatura ou parcela citada traz o vencimento e o valor. Entregue as pendências do veículo em ordem de vencimento, com o total do mês, e diga o que ainda falta conferir. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Toda fatura ou parcela citada traz o vencimento e o valor. Entregue as pendências do veículo em ordem de vencimento, com o total do mês, e diga o que ainda falta conferir.
 
 ## Problemas comuns
 

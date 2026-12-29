@@ -4,10 +4,9 @@ description: Use essa habilidade sempre que for citar uma pessoa ou falar dela, 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - definir-pessoa
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
 ---
 
@@ -15,12 +14,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-
-```yaml
-# `Modo de aprendizado` diz se a habilidade pergunta antes de evoluir ou evolui sozinha.
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -60,10 +54,6 @@ Em qualquer texto sobre uma pessoa, na resposta, no comentário, no rascunho, na
 Confira o artigo cada vez que o nome aparece, e não o repita de uma frase ou de uma mensagem anterior sem conferir.
 
 Sem pronome registrado, escreva sem artigo nem adjetivo de gênero marcado, com o nome, o login ou uma frase neutra, como "na revisão". Nunca deduza o pronome do nome, do apelido, do login nem da foto.
-
-### Passo 3
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

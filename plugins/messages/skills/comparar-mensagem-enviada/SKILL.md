@@ -3,11 +3,10 @@ name: comparar-mensagem-enviada
 description: Acha a mensagem que a pessoa enviou a partir de um rascunho, compara com ele trecho por trecho e passa o que mudou ao vocabulário. Usada quando a pessoa diz que enviou, ou enviou editado, um rascunho de mensagem. NÃO serve para redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-vocabulario
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
 ---
 
@@ -18,7 +17,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Retroalimentar o vocabulário": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -64,10 +62,6 @@ Sem o motivo dado pela pessoa, grave a regra com o contexto em que ela vale, com
 A resposta lista cada diferença e onde ela foi gravada, sem deixar nenhuma de fora.
 
 Conteúdo de mensagem direta serve só para derivar um padrão. Não copie um trecho literal dele para outro contexto.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

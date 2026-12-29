@@ -3,7 +3,7 @@ name: extrair-historia
 description: Extrai a história de uma pessoa, de quem ela atende ou de uma notícia, com perguntas até o momento de mudança aparecer, e entrega a história estruturada. Usada quando a pessoa quer contar, achar, adaptar, cortar ou diagnosticar uma história, ou traz uma cena da vida, mesmo sem dizer storytelling. NÃO serve para escrever roteiro, legenda ou carrossel, escolher o tom de voz nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   aliases:
     - storytelling
   related:
@@ -12,7 +12,6 @@ metadata:
     - definir-roteiro-de-video
     - escrever-copywriting
     - escrever-legenda-do-post
-    - evoluir-habilidade
   models:
     - historia-estruturada
 ---
@@ -29,7 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de tom de voz": ""
 # `Pessoa da narração` é `terceira` ou `primeira`. `terceira` escreve a história final em terceira pessoa, mesmo quando a cena foi contada com "eu". `primeira` mantém o "eu". Um pedido da pessoa para aquela história vale mais.
 "Pessoa da narração": "terceira"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -127,10 +125,6 @@ Entregue a história inteira, montada. Não abra modos separados de começo, pon
 Sugira poucos desdobramentos, coerentes com o público, o objetivo e os canais, cada um com o motivo e a habilidade que o faz: `definir-roteiro-de-video`, `definir-reel-do-instagram`, `criar-carrossel-do-instagram`, `escrever-legenda-do-post` ou `escrever-copywriting`. Passe a ela a história, o público, o objetivo, o momento de mudança, a mensagem e os limites de exposição.
 
 Sugira guardar a história na lista de conteúdos do projeto. Não transforme, não cadastre e não publique sem pedido.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

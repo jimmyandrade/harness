@@ -3,9 +3,8 @@ name: definir-requisito-de-compra
 description: Fecha e grava a especificação do que vai ser comprado, entrevistando a pessoa com o briefing de especificação, antes de pesquisar empresas e de pedir orçamento. Usada quando a compra de um item ou serviço ainda não tem requisito cadastrado, ou quando a empresa pede dados que a pessoa ainda não definiu. NÃO serve para pesquisar empresas, pedir orçamento nem registrar a compra.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - pesquisar-compra
@@ -19,7 +18,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nome da propriedade da lista de requisitos de compra que liga um requisito a outro que não é o mesmo item. Sem valor, leia o nome no mapeamento de dados do projeto; sem ele, grave só o aviso no topo da página e diga que a propriedade falta.
 "Propriedade de itens a não confundir": ""
 ```
@@ -66,10 +64,6 @@ Uma página criada com o tipo de compra errado se corrige no mesmo requisito. Se
 ### Passo 4
 
 Com a especificação fechada, devolva a tarefa a `pesquisar-compra`: a mensagem às empresas traz a especificação, e a dúvida que uma empresa levantar e a especificação não cobrir volta aqui, com a pergunta à pessoa.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

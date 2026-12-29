@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.18.1"
+  version: "0.19.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -14,7 +14,6 @@ metadata:
     - definir-empresa
     - definir-estampa
     - definir-tarefa
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - procurar-fonte-de-dados
@@ -27,7 +26,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de tecidos`: uma página por tecido e cor, ligada à empresa e à composição.
 "Banco de tecidos": ""
@@ -161,10 +159,6 @@ Antes de encerrar, cobre da pessoa o que falta de cada tecido novo, depois de re
 Antes de orçamento, compra ou produção, liste o que falta de composição, largura, metragem, preço, unidade de venda, fornecedora e disponibilidade. Quando a falta compromete custo, rendimento, conforto ou prazo, diga isso e não dê o orçamento nem a recomendação como fechados.
 
 Com a foto de um tecido estampado, cadastre a estampa por `definir-estampa`, ligada ao tecido. Sem a foto, o tecido fica pendente: diga o que falta e não invente. O tecido criado antes da data de corte não é cobrado e o que falta nele não vira pendência, porque a foto e a ficha de muitos tecidos antigos não existem.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

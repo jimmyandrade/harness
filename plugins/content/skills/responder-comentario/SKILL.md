@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -31,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Agradecer por mensagem direta": "sim"
 # `Aprender o tom nas conversas`: `não`, `perguntar` ou `sim`. Ler e cadastrar cada conversa gasta tokens: `perguntar` mostra o tamanho antes.
 "Aprender o tom nas conversas": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -126,8 +125,6 @@ Leia as conversas pelo script, junte a elas os comentários de cada pessoa e ent
 ### Passo 7
 
 A correção que a pessoa fizer no texto vai para `definir-vocabulario`, quando é sobre palavra, emoji ou cor.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

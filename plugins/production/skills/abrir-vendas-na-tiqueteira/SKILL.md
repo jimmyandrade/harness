@@ -4,10 +4,9 @@ description: Abre a venda antecipada de um evento na tiqueteira dele. Acha as da
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-lote-de-ingresso
-    - evoluir-habilidade
 ---
 
 # Abrir vendas na tiqueteira
@@ -43,7 +42,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Status do evento com vendas abertas": ""
 # `Término da janela de venda` é quando cada lote para de vender, como `dia do evento, às 23:59`.
 "Término da janela de venda": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -95,10 +93,6 @@ Depois de publicar, abra o link público e confira a data e os lotes.
 Grave no evento o `link de ingressos` e mude o `status` para `Status do evento com vendas abertas`.
 Devolva uma linha por evento: data, produto, local, tiqueteira, link e ID na tiqueteira.
 Se a atração já recebeu o material com outro link, avise que o link mudou.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

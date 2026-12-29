@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.14.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -16,7 +16,6 @@ metadata:
     - comparar-mensagem-enviada
     - definir-vocabulario
     - extrair-historia
-    - evoluir-habilidade
   models:
     - legenda-do-post
 ---
@@ -37,7 +36,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Arquétipos da marca": ""
 # `Modelo de capa` é o componente ou o quadro do design system da marca para a capa do post, por rede. Vazio quer dizer que a capa sai sem modelo, e a resposta diz isso.
 "Modelo de capa": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -158,10 +156,6 @@ Leia o modelo de saída `legenda-do-post` quando for gerar a saída.
 Quando a pessoa publicar outra legenda no lugar da sugerida, ou o post já tiver saído, compare as duas trecho por trecho, como `comparar-mensagem-enviada` faz, e passe a `definir-vocabulario` as palavras e o jeito que são dela. Sem sugestão anterior, use só a publicada. Erro de digitação não vira termo: aponte-o para a pessoa corrigir no post.
 
 Os comentários do post que ficaram sem resposta seguem `responder-comentario`.
-
-### Passo 12
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

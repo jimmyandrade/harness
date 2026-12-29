@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - completar-despesa-de-compra
     - definir-conta-bancaria
     - definir-empresa
     - definir-pessoa
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
 ---
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Padrão do nome do cartão` é o molde do título da página do cartão. Os campos entre `<>` vêm do cadastro.
 "Padrão do nome do cartão": "Crédito <banco> — <titular> — <bandeira> final <final>"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -67,8 +65,6 @@ Se a lista não tem propriedade para marcar pessoa física ou jurídica, avise, 
 ### Passo 5
 
 Ao ligar um gasto ao cartão, use a relação mapeada e confira o vínculo salvo nos dois lados. O cartão não muda de quem é o gasto: uma despesa da empresa paga no cartão de pessoa física segue da empresa, com a pessoa titular como quem pagou, como `lancar-despesa-da-empresa` manda. As parcelas ficam nas observações do gasto quando a lista de despesas não tem campo para elas.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

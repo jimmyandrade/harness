@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.10.0"
   related:
     - definir-vocabulario
     - procurar-fonte-de-dados
@@ -34,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Nome comercial do material no texto público": "não"
 "Limite do título de SEO": 60
 "Limite da meta descrição": 160
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -88,10 +87,6 @@ Quando o projeto tem o agente `copywriter`, a escrita dos Passos 1 a 5 vai para 
 ### Passo 6
 
 Com o sim, grave o texto no produto, no registro. Cada canal recebe a descrição adaptada na publicação: leia a `Propriedade da formatação da descrição` na página do canal. Com texto rico, o nome de cada produto e de cada coleção vai em negrito e a palavra estrangeira em itálico. Com texto simples, a descrição vai sem marcação, e a lista vai com hífens. Num canal com limite menor, mostre o corte antes de gravar. A publicação segue a habilidade do canal.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

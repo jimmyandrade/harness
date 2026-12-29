@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for elaborar, cadastrar, revisar ou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - contratos
   related:
@@ -15,7 +15,6 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - procurar-oportunidade
     - cadastrar-foto-de-moda
-    - evoluir-habilidade
 ---
 
 # Definir contrato
@@ -41,7 +40,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Agente de revisão jurídica": "assessoria-juridica"
 # `Categoria de custo da inscrição` é a categoria dos pagamentos de taxa de inscrição em feira, usada como evidência de quem contrata.
 "Categoria de custo da inscrição": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -101,10 +99,6 @@ Num contrato já guardado com o vínculo explícito, atualize a propriedade e ti
 Minuta que ninguém revisou segue para o `Agente de revisão jurídica`, que devolve o parecer, e ela não sai para assinatura sem essa revisão ou a de uma pessoa advogada. Só o sim da pessoa move a situação para o envio.
 
 O parecer traz a redação proposta de cada cláusula. Depois que a pessoa decide, aplique na minuta a redação proposta, deixe como `[a decidir]` só o campo que é decisão dela, com a recomendação ao lado, e releia o corpo inteiro. A pessoa pode pedir uma redação genérica no lugar de um nome de ferramenta ou de empresa: o jurídico escreve o texto de modo que valha para qualquer uma, sem afirmar o que não se prova.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

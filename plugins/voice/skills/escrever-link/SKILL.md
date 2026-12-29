@@ -3,12 +3,11 @@ name: escrever-link
 description: Escreve o link de um texto lido numa plataforma, como Jira, Confluence, Notion, GitHub, Slack, WhatsApp ou a conversa com a IA, com o endereço lido da fonte, o texto certo e a sintaxe que funciona nela. Usada sempre que um texto vai citar PR, issue, commit, card, página ou arquivo. Não serve para decidir o que o texto diz nem para enviá-lo.
 metadata:
   author: jimmyandrade
-  version: "0.5.6"
+  version: "0.6.0"
   related:
     - ler-conversa-no-whatsapp
     - criar-pull-request
     - enviar-mensagem-no-slack
-    - evoluir-habilidade
     - publicar-resposta-de-revisao
     - publicar-revisao-de-codigo
 ---
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Texto do link de card": "chave"
 # `Texto do link de página` é `título` para o título da página e `nome` para o nome do arquivo.
 "Texto do link de página": "título"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -87,10 +85,6 @@ Compare cada endereço do texto com o do retorno da ferramenta, caractere por ca
 Na conversa com a pessoa, tudo o que o turno publicou ou abriu volta com o link direto do item, não o da página-mãe.
 Uma review volta com o `html_url` dela. Um comentário volta com o do comentário, `#issuecomment-<id>` ou `#discussion_r<id>`. Um card, uma página e uma thread voltam com o próprio endereço.
 Antes de publicar, ainda não há link, e a resposta diz isso.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

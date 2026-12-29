@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -20,7 +20,6 @@ metadata:
     - definir-rotina
     - definir-tarefa
     - definir-viagem
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - procurar-oportunidade
     - rotular-conversa
@@ -51,7 +50,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Máximo de candidatos por execução": 5
 "Máximo de buscas na web por execução": 10
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -146,10 +144,6 @@ Quando a organização já tem formulário de inscrição ou de curadoria, a ins
 A apresentação da marca na primeira mensagem é uma frase só, com o que ela é e de onde vem, como "marca autoral de moda de Belo Horizonte". A frase da marca, como o slogan, não entra: o momento com a organização é o de se apresentar e perguntar, não o de comunicar a marca.
 
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

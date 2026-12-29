@@ -3,7 +3,7 @@ name: emitir-documento-oficial
 description: Emite e baixa certidões e certificados oficiais em PDF nos portais do governo, como o CCMEI, com os dados do titular vindos da fonte de verdade, e guarda cada documento com a data de emissão. Usada quando um edital, um credenciamento ou uma tarefa pede um documento oficial, mesmo sem dizer certidão. Não serve para abrir empresa, alterar cadastro nem pagar guia.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
 ---
@@ -19,7 +19,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fonte dos dados do titular": ""
 # `Onde guardar os documentos` é a pasta ou o banco onde cada documento emitido fica, com a data de emissão. Vazio, pergunte.
 "Onde guardar os documentos": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -73,10 +72,6 @@ flowchart LR
 Guarde cada PDF em `Onde guardar os documentos`, com a data de emissão no nome ou no campo de data.
 Um documento reflete a situação do dia em que foi emitido. Para um edital, emita uma versão nova.
 Responda com o documento, a data, a situação que ele mostra e onde ficou guardado.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

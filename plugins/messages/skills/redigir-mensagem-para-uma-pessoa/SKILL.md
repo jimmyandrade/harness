@@ -3,7 +3,7 @@ name: redigir-mensagem-para-uma-pessoa
 description: Escreve a mensagem que sai de uma pessoa, a `Pessoa que fala`, e continua a conversa que já houve, com a conversa lida, o perfil de tom de quem recebe, o tratamento, o nome e a saudação conferidos. Usada quando o texto vai para uma pessoa, mesmo sem dizer rapport. NÃO serve para texto da marca para o público, enviar a mensagem, ler a conversa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   aliases:
     - escrever-mensagem-de-conversa
   related:
@@ -23,7 +23,6 @@ metadata:
     - procurar-agenda
     - perfilar-tom-de-voz
     - escolher-canal-de-resposta
-    - evoluir-habilidade
 ---
 
 # Redigir mensagem para uma pessoa
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Pessoa que fala`: quem assina a mensagem para uma pessoa, com a empresa. Vazio, leia a identidade nas instruções do projeto; sem nome nelas, pergunte quem fala.
 "Pessoa que fala": ""
-"Modo de aprendizado": "perguntar"
 # `Formato da data na mensagem` vale para o texto que vai a uma pessoa: por extenso, sem zero no dia, não deixa dúvida entre dia e mês.
 "Formato da data na mensagem": "terça-feira, 1 de setembro de 2026"
 # `Horário de trabalho`: o da entrada `Global`. Fora dele, a mensagem traz o motivo do horário e pede desculpa. Vazio, não traz.
@@ -141,10 +139,6 @@ A saudação e o texto se dirigem só a quem está na conversa aberta: quem ela 
 Antes de mostrar o texto, valide-o inteiro contra o vocabulário, seguindo `redigir-com-tom-de-voz`: rode a classificação do texto com as tags de quem escreve e do canal, e leia `words` e `expressions`, porque uma expressão de mais de uma palavra vem em `expressions`. Palavra proibida ou muito desaconselhada, como a que marca gênero ou o plural de tratamento, sai do texto e entra a alternativa do vocabulário. Cada correção de um texto já mostrado passa pela mesma validação antes de voltar à pessoa.
 
 O texto validado segue `enviar-mensagem-no-whatsapp` para ser mostrado e enviado. Quem assina pode mandar a própria versão no lugar do texto: compare as duas por `comparar-mensagem-enviada` e grave cada diferença.
-
-### Passo 11
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.2"
+  version: "0.14.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
   related:
     - cadastrar-look
     - definir-formato-do-preco
-    - evoluir-habilidade
     - gerenciar-estoque
     - sincronizar-estoque-dos-canais
     - procurar-fonte-de-dados
@@ -27,7 +26,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Opções: `banco do Notion`, `Shopify` e `banco do Notion e Shopify`.
 "Fonte do histórico de preços": "banco do Notion"
 # Opções: `sempre`, `nunca`, `perguntar` e `automático`. `automático` lê as versões só quando a fonte do histórico não responde. O Notion não garante guardar as versões, então diga até onde chegam.
@@ -169,10 +167,6 @@ Envie a foto pela ferramenta de envio de arquivo do navegador, com o caminho do 
 Depois de salvar, releia o nome no canal: ele pode trocar maiúsculas e recusar o nome que só difere nelas. Tente a correção uma vez, no produto que agrupa as variações, e releia depois de recarregar. Se o canal voltar a trocar, deixe o nome dele e diga isso na resposta, sem nome provisório.
 
 A resposta diz, por canal, o preço antes e depois, ou que o produto foi cadastrado.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

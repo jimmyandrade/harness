@@ -3,10 +3,9 @@ name: definir-medicao-de-metrica
 description: Registra os valores de uma métrica no histórico de medições, um por período, e revisa ou cria a métrica sem duplicar o conceito. Usada quando alguém traz um número para guardar ou atualizar, mesmo sem dizer métrica. Não serve para definir o key result nem gravar o número na página da entidade medida.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-okr
-    - evoluir-habilidade
     - identificar-duplicata
     - reconhecer-imagem
 ---
@@ -25,7 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "unidade"
   - "período"
   - "granularidade"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -93,10 +91,6 @@ O alcance de um perfil com nome de cidade inclui pessoas de qualquer lugar.
 
 Com mais de um registro, mostre o plano antes de gravar: a métrica, a entidade, o recorte, o período e a quantidade de cada um.
 Depois de gravar, mostre o link de cada registro criado ou atualizado.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

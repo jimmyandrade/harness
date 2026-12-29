@@ -3,14 +3,13 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.17.1"
+  version: "0.18.0"
   related:
     - comparar-interface-com-o-design
     - criar-commit
     - criar-pull-request
     - definir-issue-do-github
     - escrever-teste
-    - evoluir-habilidade
     - levantar-ambiente-do-repositorio
     - preparar-tarefa-do-pull-request
     - procurar-tarefa
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Antes de criar um componente": ""
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` é o ideal: um git worktree novo da `main`. `workspace` é a exceção, uma cópia independente quando o `worktree` falha e usar o clone não é seguro. Vazio trabalha onde a pessoa já está.
 "Cópia de trabalho": "worktree"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -108,10 +106,6 @@ Execute até o fim cada habilidade dessa sequência, de `procurar-tarefa` a `cri
 Toda issue sai por `definir-issue-do-github` e todo pull request por `criar-pull-request`, também os que outra habilidade manda abrir. Nunca abra pelo comando direto: ele repete a issue e deixa o pull request sem rótulo, sem rascunho e sem pessoa atribuída.
 
 Um comando em segundo plano, como uma instalação, os testes ou o build, não encerra o turno quando o próximo passo depende dele. Leia o estado uma vez antes de esperar: o resultado pode já ter saído, ou o gatilho pode nem ter disparado. Espere em segundo plano, com intervalos que dobram a partir de 10 segundos, e dê o status à pessoa a cada mudança. Passado o tempo esperado, confira por outro caminho ou pergunte se terminou, e siga com o resultado no mesmo turno.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

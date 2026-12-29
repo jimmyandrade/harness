@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.0"
   related:
     - conciliar-venda
     - lancar-venda
@@ -13,7 +13,6 @@ metadata:
     - lancar-despesa-da-empresa
     - procurar-fonte-de-dados
     - rotular-conversa
-    - evoluir-habilidade
 ---
 
 # Conciliar recebimento
@@ -23,7 +22,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-fonte-de-dados`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco: o projeto define. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
 "Banco de contas bancárias": ""
@@ -78,10 +76,6 @@ Quando for saque, consulte em `Banco de contas bancárias` quem era titular da c
 - Conta da empresa: avise que o saque infla o faturamento e que a máquina não aceita cobrança sem venda, e recomende não repetir. Registre a entrada e a devolução como um par, em `definir-lancamento-financeiro`, com os comprovantes. Confirme o tratamento contábil com quem cuida da contabilidade.
 
 Se parte desse dinheiro pagou um débito da empresa, quem pagou segue `lancar-despesa-da-empresa`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

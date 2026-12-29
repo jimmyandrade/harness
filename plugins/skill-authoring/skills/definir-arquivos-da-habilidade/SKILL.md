@@ -3,10 +3,9 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - criar-habilidade
-    - evoluir-habilidade
 ---
 
 # Definir arquivos da habilidade
@@ -19,7 +18,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Idioma do nome dos scripts": "inglês"
 # `Banco de modelos no Notion` é o link do banco de modelos de saída no Notion. Vazio, procure a página pelo título no espaço de trabalho.
 "Banco de modelos no Notion": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -65,10 +63,6 @@ Comando curto fica nessa seção, com versão fixa quando o ecossistema permite.
 Comando longo vira script testado em `scripts/`.
 Se um pacote já resolve, cite o comando nessa seção e não crie `scripts/`. O pré-requisito também vai em `compatibility`.
 No Notion o script pode faltar. A lista ordenada separa os dois caminhos. O passo escolhe no início, sem repetir o comando.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

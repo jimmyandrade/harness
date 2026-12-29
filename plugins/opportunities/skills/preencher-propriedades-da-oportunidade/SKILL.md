@@ -5,7 +5,7 @@ allowed-tools: notion:notion-fetch notion:notion-update-page notion:notion-creat
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - criar-oportunidade
     - revisar-oportunidade
@@ -15,17 +15,13 @@ metadata:
     - definir-empresa
     - organizar-emails
     - escrever-data
-    - evoluir-habilidade
 ---
 
 # Preencher propriedades da oportunidade
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 ## Instruções
 
 ### Passo 1
@@ -65,10 +61,6 @@ O trecho e a página, ou quem disse, vão num comentário da edição, com a dat
 ### Passo 7
 
 Diga na resposta os valores gravados e, para a regra de participação por dia, a fonte. Liste os valores que ficaram sem propriedade.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,7 +3,7 @@ name: testar-habilidade
 description: Testa uma skill com a tarefa, as entradas e as saídas de uma execução real, grava os casos e o Gherkin e compara a versão atual, a anterior e a execução sem skill. Usada quando a pessoa pede para testar uma skill ou conferir a saída dela, mesmo sem dizer teste. Não serve para mudar uma regra, só ver se a descrição dispara, só revisar sem executar nem medir o tamanho.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - descrever-habilidade-ou-schema
     - evoluir-habilidade
@@ -20,7 +20,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Executar testes` é `sob pedido` ou `sempre`.
 "Executar testes": "sob pedido"
 "Pasta das habilidades": ".agents/skills"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -65,10 +64,6 @@ Dentro de cada uma: `outputs/`, `timing.json` e `grading.json`. O `benchmark.jso
 ### Passo 5
 
 O teste edita a skill validada no repositório de origem, nesta mesma conversa, seguindo `evoluir-habilidade`. Sem essa edição, o teste não vale. Incorpore todos os resultados, não só as falhas. Leia o registro da execução, não só o resultado final.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

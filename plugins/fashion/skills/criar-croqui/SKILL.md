@@ -4,7 +4,7 @@ description: Desenha o croqui-base, o croqui de uma peça e o editorial de um lo
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   aliases:
     - croqui
   related:
@@ -13,7 +13,6 @@ metadata:
     - gerar-imagem-com-ia
     - definir-molde
     - procurar-fonte-de-dados
-    - evoluir-habilidade
   models:
     - croqui-base
 ---
@@ -41,7 +40,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "agachada de lado"
 # `Imagem de persona gerada por IA` é `sim` ou `não`. `sim` permite gerar a imagem foto realista de uma persona, só para uso interno.
 "Imagem de persona gerada por IA": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -84,8 +82,6 @@ A imagem de uma persona a partir de um croqui é foto realista, não ilustraçã
 ### Passo 5
 
 Entregue os arquivos, a persona usada e o que foi deduzido. Para registrar, siga `cadastrar-croqui`. O traçado de molde segue `definir-molde`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

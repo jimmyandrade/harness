@@ -3,9 +3,8 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   related:
-    - evoluir-habilidade
     - usar-gerenciador-de-senhas
 ---
 
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "API"
   - "navegador do app"
   - "extensão do navegador"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -74,10 +72,6 @@ Um serviço sem meio na sessão não adia a resposta dos outros: entregue o que 
 Quando o objeto não apareceu, liste os espaços que a conta conectada enxerga e pergunte em qual espaço ele está e se esse espaço está compartilhado com a conta conectada. Não peça mudança de permissões sem verificar o alcance do bloqueio.
 
 Quando a tarefa dependeu do navegador porque faltam MCP conectado, MCP a conectar, linha de comando e API, proponha criar a abstração que falta: um servidor MCP, uma linha de comando, uma API ou uma habilidade. Diga o que ela troca e quanto de token poupa, uma vez por serviço.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

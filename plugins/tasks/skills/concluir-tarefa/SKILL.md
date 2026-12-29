@@ -3,20 +3,16 @@ name: concluir-tarefa
 description: Conclui uma tarefa depois de gravar nela a prova de cada item da definição de concluído. Usada quando a pessoa pede para concluir ou dar baixa numa tarefa, ou diz que ela já foi feita. NÃO serve para cadastrar ou revisar a tarefa, nem para varrer a lista.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-tarefa
-    - evoluir-habilidade
 ---
 
 # Concluir tarefa
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -49,10 +45,6 @@ Quando outra pessoa aprova a tarefa e não há aprovação registrada, o pedido 
 ### Passo 5
 
 Responda com as concluídas e as que ficaram abertas, cada uma com o link, a origem da prova e o que falta. Prova diferente da fonte que o item pede, como um e-mail no lugar do contrato, é dita.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

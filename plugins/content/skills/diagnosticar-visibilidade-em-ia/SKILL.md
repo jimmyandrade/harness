@@ -3,12 +3,11 @@ name: diagnosticar-visibilidade-em-ia
 description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
     - redigir-com-tom-de-voz
-    - evoluir-habilidade
 ---
 
 # Diagnosticar visibilidade em IA
@@ -30,7 +29,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "sem marca"
   - "sazonalidade"
   - "presença física"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -91,8 +89,6 @@ Texto vai a `redigir-com-tom-de-voz` e arte a quem a faz. Política, artigo da b
 ### Passo 7
 
 Responda com o plano, o estado de cada superfície e o que não foi lido nem medido.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
