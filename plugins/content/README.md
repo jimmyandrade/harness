@@ -11,6 +11,8 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph content["content"]
+    analisar_perfil_social["analisar-perfil-social"]
+    capturar_perfil_social["capturar-perfil-social"]
     comentar_em_post["comentar-em-post"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_enquete["criar-enquete"]
@@ -37,6 +39,7 @@ flowchart LR
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
@@ -45,6 +48,7 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
+    reconhecer_imagem["reconhecer-imagem"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
@@ -57,6 +61,11 @@ flowchart LR
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
+  analisar_perfil_social --> capturar_perfil_social
+  analisar_perfil_social --> definir_perfil_social
+  capturar_perfil_social --> analisar_perfil_social
+  capturar_perfil_social --> definir_perfil_social
+  capturar_perfil_social --> reconhecer_imagem
   comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post

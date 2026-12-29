@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -52,7 +52,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `fashion` ou `retail`, pule a parte deles e diga qual falta.
+Sem o plugin `fashion`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 

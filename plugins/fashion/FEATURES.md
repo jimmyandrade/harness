@@ -4,7 +4,7 @@ locale: en
 
 # fashion
 
-Skills of the `fashion` plugin, for the fashion area, such as trims, care labels, and the photos of the clothes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, trims, care labels, patterns, the production of each unit, and the photos of the clothes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -191,3 +191,101 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
   - Sends a photo that does not exist yet to gerar-foto-de-moda
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### definir-tecido
+- **Stability**: experimental
+- **Description**: Register, correct, and complete a fabric from the supplier technical sheet or label, with one page per color, the composition in percentages, and the sheet attached
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-tecido/SKILL.md`
+  - Looks for the sheet in the quote, the invoice, the product pages, the fabric photos, the conversations, and the email before asking the supplier, and asks only for what is missing
+  - Treats each color of a fabric on the sheet as a page: one page per color, asking the color the sheet does not give
+  - Writes the composition as one row per fiber, named with the percentage and the fiber abbreviation, and reuses a row that exists
+  - Fills an empty composition, leaves an equal one, corrects a different one when the fabric is the sheet article, and keeps one from another purchase with a comment and a task
+  - Links the print to the fabric page, asks which print when the sheet does not say, and never writes the print on the product or the variant
+  - Charges the person for what a new fabric lacks: the composition, the technical data the sheet does not give, and a photo, from which it registers the print of a printed fabric; a fabric created before the project cutoff date is not charged
+  - Updates the sheet section of a page instead of adding another, and puts the PDF in the sheet file field when the project defines it
+  - Calls the database lookup skill when the fabric database, the composition database, the print database, or the photo field is empty in the project instructions, and asks the abbreviation of a missing fiber
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The sheet sources are searched before the supplier is asked
+  - [x] An empty database parameter makes the skill ask and not choose
+  - [x] A composition from another purchase is kept, commented, and tracked by a task
+  - [x] The sheet section is updated and never duplicated
+  - [x] A new fabric without sheet or photo is charged and left pending, and one before the cutoff date is not
+
+### definir-estampa
+- **Stability**: experimental
+- **Description**: Register, correct, and link a print to the fabric that has it, with its photo
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-estampa/SKILL.md`
+  - Links the print to the fabric, never to the product or the variant, and registers a missing fabric with the fabric skill first
+  - Reads the print database again and looks for a duplicate by name and motif before creating, and reuses a print that exists
+  - Keeps the motif as a field of the print, with no relation to an appliqué of the same motif
+  - Charges the person for the photo and the information of a new print, leaves it pending without the photo, and does not charge a print created before the project cutoff date
+  - Warns that correcting a print linked to more than one fabric changes all of them
+  - Calls the database lookup skill when the print database or the photo field is empty in the project instructions, and never asks for the name first
+  - Checks whether a motif is the print of a fabric or an appliqué of a variant, since an appliqué of one variant can look like the print of another fabric
+  - Also compares the image, the file, and the variations when looking for a duplicate, and names a nameless print with a provisional name
+  - Records the brand line, the doubt with its reason, the block for a line, the finish, and whether the print is ready for simulation
+  - Creates a new version record for a change that alters the look a lot, and keeps the previous one
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The print is linked to the fabric and not to the product or the variant
+  - [x] A duplicate is searched before creating
+  - [x] A new print without a photo is charged and left pending, and one before the cutoff date is not
+  - [x] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
+
+### definir-aplicacao-textil
+- **Stability**: experimental
+- **Description**: Register, correct, and link an appliqué, such as an embroidery or a patch, to the variant that has it, with its photo
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-aplicacao-textil/SKILL.md`
+  - Links the appliqué to the variant, never to the product or the fabric, and accepts from 0 to N appliqués per variant, so a variant without one is valid
+  - Reads the appliqué database again and looks for a duplicate by name and motif before creating, and reuses an appliqué that exists, including in more than one variant
+  - Keeps the motif as a field of the appliqué, with no relation to a print of the same motif
+  - Does not treat the appliqué as a fabric or as a fabric composition row, and asks the person at registration whether it goes on the label, recording the answer in its record, suggesting a field to create when the database has none
+  - Leaves the label text to the project default, which it never writes, and accepts an optional short override in a field of the record, only when the person asks for a specific text, refusing one above the character limit parameter, which is empty by default and asked once
+  - Charges the person for everything about a new appliqué and its photo, leaves it pending without the photo, and does not charge an appliqué created before the project cutoff date
+  - Warns that correcting an appliqué linked to more than one variant changes all of them
+  - Calls the database lookup skill when the appliqué database or the photo field is empty in the project instructions, and never asks for the name first
+  - Checks whether a motif is the print of a fabric or an appliqué of a variant, since an appliqué of one variant can look like the print of another fabric
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The appliqué is linked to the variant and not to the product or the fabric
+  - [x] A variant without an appliqué is valid
+  - [x] A new appliqué without a photo is charged and left pending, and one before the cutoff date is not
+  - [x] An empty database parameter makes the skill call the database lookup skill and not ask for the name first
+
+### definir-composicao-textil
+- **Stability**: experimental
+- **Description**: Record, correct, and review the textile composition of a product variant, one row per part and fabric, and build the label composition without repeating a fabric
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-composicao-textil/SKILL.md`
+  - Finds the product and variant by name and name variations and reads all the variant composition rows before changing any
+  - Links each part of the variant to a fabric (front one fabric, lining another) and copies neither the composition nor the print of the fabric
+  - Picks the closest option of the part field, says which one it used, and asks for approval before creating an option
+  - Keeps one row in the canonical part per variant, asks which face of a double-sided product is the canonical one, and warns that the SKU prefix may change
+  - Points each row to the real fabric registered by the fabric skill, and uses a generic fabric only when the person does not know it
+  - Builds the label with one item per distinct fabric, counts the same article in different colors once, and leaves out finishing parts whose fabric is already in the front or the back
+  - Lists after the fabrics the appliqués of the variant that the record marked for the label, showing the override text when the record has one and saying the project default applies when it does not, without writing any text; unmarked ones stay out
+  - Treats a print as part of the fabric, never of the composition or the product: another print is another fabric; an appliqué belongs to the variant, optional and from 0 to N, and is not a fabric composition row
+  - Calls the database lookup skill when the composition database is empty in the project instructions, and asks the person for the canonical part and the finishing parts when those are empty
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] An empty database or canonical part parameter makes the skill ask and not choose
+  - [x] A double-sided product has one canonical row and the other face in the back option
+  - [x] The label counts a fabric once and leaves out repeated finishing parts
+  - [x] A requested correction is written and an unlinked row is deleted only with approval
+
+### acompanhar-producao-de-produto-fisico
+- **Stability**: experimental
+- **Description**: Follow the production of a physical product per unit and size, from the pattern to the sewn label
+- **Properties**:
+  - Lives at `plugins/fashion/skills/acompanhar-producao-de-produto-fisico/SKILL.md`
+  - Keeps production in the product records, not in tasks
+  - Keeps the planned, cut, and produced quantities per variant and one row per physical unit
+  - Fixes a unit recorded in the wrong variant by linking it again, with a dated comment of the before and after
+  - Never makes up a size or a unit number
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real unit is recorded with its size and label

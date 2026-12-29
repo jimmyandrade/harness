@@ -12,17 +12,13 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph core["Core"]
     abordar_contato["abordar-contato"]
-    acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
-    analisar_perfil_social["analisar-perfil-social"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
-    atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
     auditar_tarefas["auditar-tarefas"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
-    capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
@@ -36,21 +32,15 @@ flowchart LR
     criar_habilidade["criar-habilidade"]
     definir_agenda["definir-agenda"]
     definir_agenda_de_popstar["definir-agenda-de-popstar"]
-    definir_aplicacao_textil["definir-aplicacao-textil"]
     definir_arquivos_da_habilidade["definir-arquivos-da-habilidade"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_artista["definir-artista"]
-    definir_ativo_imobilizado["definir-ativo-imobilizado"]
-    definir_cartao["definir-cartao"]
-    definir_codigo_fiscal["definir-codigo-fiscal"]
-    definir_composicao_textil["definir-composicao-textil"]
     definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
     definir_cor["definir-cor"]
     definir_cronograma["definir-cronograma"]
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
-    definir_estampa["definir-estampa"]
     definir_filtro_de_email["definir-filtro-de-email"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
@@ -74,7 +64,6 @@ flowchart LR
     definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
-    definir_tecido["definir-tecido"]
     definir_tipo_do_evento["definir-tipo-do-evento"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
@@ -93,7 +82,6 @@ flowchart LR
     formalizar_decisao["formalizar-decisao"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     garantir_ingresso["garantir-ingresso"]
-    gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     identificar_duplicata["identificar-duplicata"]
     investigar_problema["investigar-problema"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
@@ -123,15 +111,12 @@ flowchart LR
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
-    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
-    registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
     revisar_habilidade["revisar-habilidade"]
     revisar_respostas_salvas["revisar-respostas-salvas"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
-    sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
     sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     testar_habilidade["testar-habilidade"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -145,10 +130,6 @@ flowchart LR
   abordar_contato --> definir_negociacao
   abordar_contato --> definir_pessoa
   abordar_contato --> diagnosticar_funil
-  acompanhar_producao_de_produto_fisico --> anexar_arquivo_no_notion
-  acompanhar_producao_de_produto_fisico --> definir_tarefa
-  acompanhar_producao_de_produto_fisico --> identificar_duplicata
-  acompanhar_producao_de_produto_fisico --> procurar_antes_de_perguntar
   acompanhar_resposta_no_whatsapp --> acompanhar_retornos_pendentes
   acompanhar_resposta_no_whatsapp --> definir_negociacao
   acompanhar_resposta_no_whatsapp --> definir_pessoa
@@ -168,8 +149,6 @@ flowchart LR
   acompanhar_retornos_pendentes --> organizar_emails
   acompanhar_retornos_pendentes --> rotular_item
   acompanhar_retornos_pendentes --> usar_whatsapp_web
-  analisar_perfil_social --> capturar_perfil_social
-  analisar_perfil_social --> definir_perfil_social
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo --> anexar_arquivo_no_whatsapp
   anexar_arquivo_no_notion --> anexar_arquivo
@@ -184,9 +163,6 @@ flowchart LR
   bloquear_remetente_de_spam --> definir_filtro_de_email
   bloquear_remetente_de_spam --> organizar_emails
   bloquear_remetente_de_spam --> procurar_email
-  capturar_perfil_social --> analisar_perfil_social
-  capturar_perfil_social --> definir_perfil_social
-  capturar_perfil_social --> reconhecer_imagem
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   comparar_mensagem_enviada --> enviar_mensagem_no_slack
   comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
@@ -231,11 +207,6 @@ flowchart LR
   definir_agenda_de_popstar --> definir_reserva
   definir_agenda_de_popstar --> procurar_agenda
   definir_agenda_de_popstar --> revisar_uso_do_tempo
-  definir_aplicacao_textil --> anexar_arquivo_no_notion
-  definir_aplicacao_textil --> definir_composicao_textil
-  definir_aplicacao_textil --> definir_estampa
-  definir_aplicacao_textil --> identificar_duplicata
-  definir_aplicacao_textil --> procurar_antes_de_perguntar
   definir_arquivos_da_habilidade --> criar_habilidade
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
   definir_artigo_da_base_de_conhecimento --> criar_habilidade
@@ -248,22 +219,6 @@ flowchart LR
   definir_artista --> definir_pessoa
   definir_artista --> procurar_antes_de_perguntar
   definir_artista --> procurar_artista
-  definir_ativo_imobilizado --> definir_empresa
-  definir_ativo_imobilizado --> identificar_duplicata
-  definir_ativo_imobilizado --> mesclar_registro
-  definir_ativo_imobilizado --> reconhecer_imagem
-  definir_ativo_imobilizado --> registrar_ciclo_do_ativo
-  definir_cartao --> definir_empresa
-  definir_cartao --> definir_pessoa
-  definir_cartao --> identificar_duplicata
-  definir_codigo_fiscal --> identificar_duplicata
-  definir_composicao_textil --> acompanhar_producao_de_produto_fisico
-  definir_composicao_textil --> definir_aplicacao_textil
-  definir_composicao_textil --> definir_estampa
-  definir_composicao_textil --> definir_tarefa
-  definir_composicao_textil --> definir_tecido
-  definir_composicao_textil --> identificar_duplicata
-  definir_composicao_textil --> procurar_antes_de_perguntar
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
   definir_contrato --> enviar_mensagem_no_whatsapp
@@ -273,9 +228,7 @@ flowchart LR
   definir_convidado --> revisar_uso_do_tempo
   definir_convidado --> sincronizar_cronograma
   definir_cor --> definir_empresa
-  definir_cor --> definir_estampa
   definir_cor --> definir_grafia
-  definir_cor --> definir_tecido
   definir_cor --> identificar_duplicata
   definir_cor --> procurar_antes_de_perguntar
   definir_cronograma --> definir_agenda
@@ -292,11 +245,6 @@ flowchart LR
   definir_empresa --> mesclar_registro
   definir_empresa --> procurar_cnpj
   definir_empresa --> rotular_item
-  definir_estampa --> anexar_arquivo_no_notion
-  definir_estampa --> definir_composicao_textil
-  definir_estampa --> definir_tecido
-  definir_estampa --> identificar_duplicata
-  definir_estampa --> procurar_antes_de_perguntar
   definir_filtro_de_email --> organizar_emails
   definir_filtro_de_email --> rotular_item
   definir_fonte_de_dados --> descrever_habilidade_ou_schema
@@ -339,7 +287,6 @@ flowchart LR
   definir_negociacao --> usar_whatsapp_web
   definir_okr --> definir_medicao_de_metrica
   definir_okr --> definir_tarefa
-  definir_perfil_social --> analisar_perfil_social
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
@@ -386,15 +333,6 @@ flowchart LR
   definir_tarefa --> escrever_data
   definir_tarefa --> procurar_antes_de_perguntar
   definir_tarefa --> procurar_tarefa
-  definir_tecido --> acompanhar_producao_de_produto_fisico
-  definir_tecido --> anexar_arquivo_no_notion
-  definir_tecido --> definir_composicao_textil
-  definir_tecido --> definir_empresa
-  definir_tecido --> definir_estampa
-  definir_tecido --> definir_tarefa
-  definir_tecido --> identificar_duplicata
-  definir_tecido --> ler_conversa_no_whatsapp
-  definir_tecido --> procurar_antes_de_perguntar
   definir_tipo_do_evento --> definir_agenda
   definir_tipo_do_evento --> definir_agenda_de_popstar
   definir_tipo_do_evento --> definir_recurso_de_aprendizado
@@ -468,8 +406,6 @@ flowchart LR
   garantir_ingresso --> definir_empresa
   garantir_ingresso --> definir_pessoa
   garantir_ingresso --> procurar_agenda
-  gerenciar_pedidos_de_delivery --> identificar_duplicata
-  gerenciar_pedidos_de_delivery --> reconhecer_imagem
   identificar_duplicata --> definir_data_significativa
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
@@ -484,7 +420,6 @@ flowchart LR
   investigar_problema --> levantar_fatos_na_fonte
   investigar_problema --> procurar_tarefa
   investigar_problema --> usar_whatsapp_web
-  ler_anexo_da_conversa --> definir_tecido
   ler_anexo_da_conversa --> ler_conversa_no_whatsapp
   ler_anexo_da_conversa --> reconhecer_imagem
   ler_anexo_da_conversa --> transcrever_audio_e_video
@@ -500,7 +435,6 @@ flowchart LR
   ler_conversa_no_whatsapp --> definir_pessoa
   ler_conversa_no_whatsapp --> definir_rotina
   ler_conversa_no_whatsapp --> definir_tarefa
-  ler_conversa_no_whatsapp --> definir_tecido
   ler_conversa_no_whatsapp --> diagnosticar_funil
   ler_conversa_no_whatsapp --> dividir_mensagem
   ler_conversa_no_whatsapp --> enviar_email
@@ -552,7 +486,6 @@ flowchart LR
   pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
   pedir_cotacao_ao_fornecedor --> ler_conversa_no_whatsapp
   pedir_cotacao_ao_fornecedor --> pesquisar_compra
-  pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
   pesquisar_compra --> definir_negociacao
   pesquisar_compra --> definir_requisito_de_compra
@@ -589,7 +522,6 @@ flowchart LR
   rascunhar_pedido_de_suporte --> enviar_mensagem_no_whatsapp
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
   realizar_compra --> anexar_arquivo_no_whatsapp
-  realizar_compra --> definir_ativo_imobilizado
   realizar_compra --> definir_negociacao
   realizar_compra --> definir_rotina
   realizar_compra --> ler_conversa_no_whatsapp
@@ -609,12 +541,6 @@ flowchart LR
   redigir_mensagem_para_uma_pessoa --> ler_conversa_no_whatsapp
   redigir_mensagem_para_uma_pessoa --> mencionar_pessoa
   redigir_mensagem_para_uma_pessoa --> procurar_agenda
-  registrar_ciclo_do_ativo --> definir_ativo_imobilizado
-  registrar_ciclo_do_ativo --> identificar_duplicata
-  registrar_ciclo_do_ativo --> mesclar_registro
-  registrar_preco_de_produto_fisico --> escrever_valor_monetario
-  registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
-  registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
   retomar_rascunho_pendente --> enviar_mensagem_no_whatsapp
   retomar_rascunho_pendente --> ler_conversa_no_whatsapp
   revisar_habilidade --> criar_habilidade
@@ -639,9 +565,6 @@ flowchart LR
   sincronizar_cronograma --> procurar_agenda
   sincronizar_cronograma --> triar_conversas
   sincronizar_cronograma --> usar_whatsapp_web
-  sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
-  sincronizar_estoque_dos_canais --> identificar_duplicata
-  sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
   sincronizar_status_da_tarefa --> concluir_tarefa
   testar_habilidade --> descrever_habilidade_ou_schema
   testar_habilidade --> medir_habilidade

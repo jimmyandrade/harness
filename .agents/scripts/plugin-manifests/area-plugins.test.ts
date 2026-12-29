@@ -153,6 +153,20 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
   assert.deepEqual(folders(".agents/skills").filter((name) => skills.includes(name)), [])
 })
 
+test("the skills of clothes, money, selling, and social profiles sit in the plugin of their area (#884)", () => {
+  const moved: Record<string, string[]> = {
+    fashion: ["acompanhar-producao-de-produto-fisico", "definir-aplicacao-textil", "definir-composicao-textil", "definir-estampa", "definir-tecido"],
+    finance: ["atualizar-cadastro-fiscal", "definir-ativo-imobilizado", "definir-cartao", "definir-codigo-fiscal", "gerenciar-pedidos-de-delivery", "registrar-ciclo-do-ativo"],
+    retail: ["registrar-preco-de-produto-fisico", "sincronizar-estoque-dos-canais"],
+    content: ["analisar-perfil-social", "capturar-perfil-social"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = folders(`plugins/${plugin}/skills`)
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/content/assets/templates/perfil-social.md")), "only analisar-perfil-social uses this model")
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
