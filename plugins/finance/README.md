@@ -53,7 +53,6 @@ flowchart LR
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
     reconhecer_imagem["reconhecer-imagem"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     rotular_item["rotular-item"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
@@ -77,6 +76,9 @@ flowchart LR
     cotar_hospedagem["cotar-hospedagem"]
     definir_hospedagem["definir-hospedagem"]
     definir_viagem["definir-viagem"]
+  end
+  subgraph voice["voice"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao

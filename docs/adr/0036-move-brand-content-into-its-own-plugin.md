@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted.
+Accepted. ADR 0044 moves the vocabulary and the tone of voice to the `voice` plugin.
 
 ## Context
 

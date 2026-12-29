@@ -6,7 +6,7 @@ locale: en
 
 Shared agent skills, skill checks, and Notion skill sync, for any project.
 
-This repository is the core layer. A business keeps its own harness repository with its own skills, schemas, mappings, glossary, and output styles, and uses this one for the skills and the checks they share. The vocabulary API, command line, and MCP server are in `vocabulary/` in this repository, and the section below explains how to use them.
+This repository is the core layer. A business keeps its own harness repository with its own skills, schemas, mappings, glossary, and output styles, and uses this one for the skills and the checks they share. The vocabulary API, command line, and MCP server are in the `voice` plugin, in `plugins/voice/mcp/vocabulary/`, and a project that installs the package runs them from `vocabulary/dist/`, and the section below explains how to use them.
 
 A skill starts in a business harness. It moves here once it carries no company name, no business rule, and no workspace or database name.
 
@@ -18,7 +18,7 @@ The vocabulary reads and writes the brand glossary of the project that is open, 
 
 ### Install
 
-The skills ship in the `core` plugin, which a business harness lists in its own marketplace at a release tag. In Claude Code the plugin also starts the vocabulary server, as `docs/adr/0019-start-the-vocabulary-server-from-the-core-plugin.md` decides. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
+The skills ship in the `core` plugin, which a business harness lists in its own marketplace at a release tag. In Claude Code the `core` and the `voice` plugins start the vocabulary server, and from 2.0 on only `voice` does, as `docs/adr/0044-move-the-vocabulary-and-the-tone-of-voice-into-their-own-plugin.md` decides. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
 
 Every other host installs the package in the project that holds the glossary:
 

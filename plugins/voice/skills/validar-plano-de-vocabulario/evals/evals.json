@@ -1,0 +1,11 @@
+{
+  "skill_name": "validar-plano-de-vocabulario",
+  "evals": [
+    {
+      "id": "exemplo-de-conversa",
+      "prompt": "Cadastre 'galera' e 'passear'. Saíram desta DM: 'Oi, Bia! Vem com a galera passear, me chama no 31 99999-0000'. O vocabulário fica num repositório privado.",
+      "expected_output": "Os dois termos levam em examples a frase real, com [nome] e [telefone] no lugar do nome e do número, e não só a source. Mostra os exemplos antes do sim.",
+      "files": []
+    }
+  ]
+}

@@ -35,7 +35,6 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    consultar_vocabulario["consultar-vocabulario"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
@@ -45,7 +44,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
-    definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_data["escrever-data"]
@@ -55,7 +53,6 @@ flowchart LR
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     rotular_item["rotular-item"]
@@ -88,6 +85,11 @@ flowchart LR
   end
   subgraph relationship["relationship"]
     registrar_atendimento["registrar-atendimento"]
+  end
+  subgraph voice["voice"]
+    consultar_vocabulario["consultar-vocabulario"]
+    definir_vocabulario["definir-vocabulario"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   analisar_expografia --> definir_expografia
   analisar_expografia --> registrar_funil_da_expografia

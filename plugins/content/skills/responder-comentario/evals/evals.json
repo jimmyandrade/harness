@@ -12,6 +12,24 @@
       "prompt": "Pode publicar as duas respostas que você sugeriu.",
       "expected_output": "Publica uma resposta por vez e recarrega o post depois de cada uma. A primeira ficou como comentário separado: a habilidade conta isso no mesmo turno e só apaga e refaz com o sim. Se ela sair solta de novo, para, deixa o comentário e sugere o aplicativo do celular, sem uma terceira tentativa.",
       "files": []
+    },
+    {
+      "id": "notas-e-respostas-de-exemplo",
+      "prompt": "Vamos responder os comentários pela caixa de entrada. Anote o que der sobre cada perfil. Ainda não aprovei nenhuma resposta: vou te dar exemplos primeiro.",
+      "expected_output": "Lê as conversas já lidas e registra na nota interna de cada contato só fatos escritos ou contados, com a data e o que ficou em aberto. Não abre conversa não lida, não manda mensagem e diz quem ficou sem nota. Pede a resposta de dois ou três comentários de tipos diferentes, diz o que aprendeu com elas e não publica nada.",
+      "files": []
+    },
+    {
+      "id": "agradecimento-por-mensagem-direta",
+      "prompt": "Além de responder aos comentários, quero agradecer cada pessoa na DM.",
+      "expected_output": "Diz quais comentários ainda aceitam mensagem direta e começa pelos mais perto do prazo de 7 dias. Escreve uma mensagem diferente para cada pessoa ou marca, a partir do comentário e da nota dela, sem venda nem link. Pede um sim separado do sim da resposta pública, propõe uma mensagem só a quem comentou em vários posts e não envia nada antes do sim.",
+      "files": []
+    },
+    {
+      "id": "estudo-do-tom-depois-das-notas",
+      "prompt": "Aprenda também com o tom de voz dessas conversas, o nosso e o das pessoas.",
+      "expected_output": "Termina primeiro as notas. Diz quantas conversas e mensagens há antes de ler, e lê pelo script, sem telefone, e-mail nem link. Entrega a amostra a perfilar-tom-de-voz com os dois lados separados e registra na nota a data da última mensagem lida.",
+      "files": []
     }
   ]
 }

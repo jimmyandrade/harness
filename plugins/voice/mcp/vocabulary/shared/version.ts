@@ -5,7 +5,8 @@
 
 import { readFileSync } from "node:fs"
 
-// Release Please bumps the package.json of the repository root. api/ and dist/ both sit three levels below it.
+// Three levels up is the package.json of the voice plugin from here, and the one of the repository root from vocabulary/dist/.
+// Release Please bumps both, and a test compares them.
 const VERSION = (JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }).version
 
 export type VersionInfo = { name: "vocabulary"; version: string }

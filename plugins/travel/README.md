@@ -34,7 +34,6 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_email["procurar-email"]
     realizar_compra["realizar-compra"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph finance["finance"]
@@ -50,6 +49,9 @@ flowchart LR
   end
   subgraph retail["retail"]
     definir_politica["definir-politica"]
+  end
+  subgraph voice["voice"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_veiculo --> acompanhar_retornos_pendentes
   acompanhar_veiculo --> definir_obrigacao_financeira

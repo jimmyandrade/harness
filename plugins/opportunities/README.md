@@ -60,7 +60,6 @@ flowchart LR
     procurar_email["procurar-email"]
     procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
@@ -82,6 +81,9 @@ flowchart LR
   end
   subgraph travel["travel"]
     definir_viagem["definir-viagem"]
+  end
+  subgraph voice["voice"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_edital --> criar_oportunidade
   acompanhar_edital --> definir_grafia

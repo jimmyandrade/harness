@@ -38,7 +38,6 @@ flowchart LR
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
@@ -53,6 +52,9 @@ flowchart LR
   subgraph retail["retail"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
+  end
+  subgraph voice["voice"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   cadastrar_colecao --> cadastrar_look
   cadastrar_colecao --> identificar_duplicata

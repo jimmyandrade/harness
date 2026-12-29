@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.35.0"
+  version: "0.35.1"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -34,7 +34,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Criar, redigir, editar, revisar ou responder palavra, termo, expressão, frase e texto longo no tom de voz do projeto é esta habilidade. Entra slogan, headline, legenda, descrição de produto, bio, assunto e prévia de e-mail, WhatsApp, resposta a cliente, campanha, apresentação, inscrição, abordagem comercial, CTA, nome, microcopy e comunicação institucional. A copy segue a linguagem de marca, a identidade verbal, a intenção criativa e a consistência que as instruções do projeto e o vocabulário registram. O título de evento externo entra quando a pessoa pede o tom de voz para esse título. Esta habilidade não grava o evento, não cria a página e não crava a grafia. A grafia que a pessoa ou as instruções do projeto já fecharam entra pronta. O formato de conteúdo que a pessoa apontou permanece. O cadastro de um termo segue `definir-vocabulario`.
+Criar, redigir, editar, revisar ou responder palavra, termo, expressão, frase e texto longo no tom de voz do projeto é esta habilidade. Entra slogan, headline, legenda, descrição de produto, bio, assunto e prévia de e-mail, WhatsApp, resposta a cliente, campanha, apresentação, inscrição, abordagem comercial, CTA, nome, microcopy e comunicação institucional. A copy segue a linguagem de marca, a identidade verbal, a intenção criativa e a consistência que as instruções do projeto e o vocabulário registram.
+
+O título de evento externo entra quando a pessoa pede o tom de voz para esse título. Esta habilidade não grava o evento, não cria a página e não crava a grafia. A grafia que a pessoa ou as instruções do projeto já fecharam entra pronta. O formato de conteúdo que a pessoa apontou permanece. O cadastro de um termo segue `definir-vocabulario`.
 
 ```mermaid
 flowchart LR

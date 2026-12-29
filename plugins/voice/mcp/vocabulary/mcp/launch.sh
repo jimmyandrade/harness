@@ -1,6 +1,6 @@
 #!/bin/sh
-# Start the vocabulary MCP server from an installed `core` plugin.
-# The plugin ships api/ as TypeScript and has no node_modules, so this script
+# Start the vocabulary MCP server from an installed `voice` plugin, or from the `core`, which has this folder too.
+# The plugin ships the server as TypeScript and has no node_modules, so this script
 # installs the runtime dependencies once per plugin version, inside that version,
 # and runs the server with the type stripping of Node.js.
 # It writes only to stderr: stdout belongs to the MCP protocol.
@@ -11,7 +11,7 @@ ROOT="$(CDPATH= cd -- "$(dirname "$0")/../../.." && pwd -P)"
 
 # Every failure says what happened and what to do next, for the person and for the agent that reads stderr.
 fail() {
-  echo "vocabulary: $1 What to do: $2 The core plugin skills still work without this server; vocabulary/docs/runbooks/mcp-hosts.md explains the fallback." >&2
+  echo "vocabulary: $1 What to do: $2 The skills still work without this server; https://github.com/jimmyandrade/harness/blob/main/vocabulary/docs/runbooks/mcp-hosts.md explains the fallback." >&2
   exit 1
 }
 
@@ -148,7 +148,7 @@ if [ ! -f "$MARKER" ]; then
     (cd "$ROOT" && exec npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error) >&2 &
     npm_pid=$!
     wait "$npm_pid" ||
-      fail "npm ci failed in $ROOT; the npm error is above." "Check the network and the npm registry, remove $ROOT/node_modules, and start the server again, such as by reconnecting plugin:core:vocabulary in /mcp. TROUBLESHOOTING.md, in the case of the vocabulary server and ERR_MODULE_NOT_FOUND, has the steps."
+      fail "npm ci failed in $ROOT; the npm error is above." "Check the network and the npm registry, remove $ROOT/node_modules, and start the server again, such as by reconnecting the vocabulary server in /mcp. TROUBLESHOOTING.md, in the case of the vocabulary server and ERR_MODULE_NOT_FOUND, has the steps."
     npm_pid=
     : >"$MARKER"
   fi
@@ -156,4 +156,4 @@ if [ ! -f "$MARKER" ]; then
   trap - EXIT INT TERM
 fi
 
-exec node "$ROOT/vocabulary/api/mcp/index.ts" "$@"
+exec node "$ROOT/mcp/vocabulary/mcp/index.ts" "$@"

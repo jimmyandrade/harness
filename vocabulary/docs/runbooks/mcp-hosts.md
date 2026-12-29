@@ -17,11 +17,13 @@ Cursor reads `.cursor/mcp.json`. Claude Code reads `.mcp.json` at the project ro
 
 ## Start the server from the `core` plugin
 
-The plugin declares a server named `vocabulary`. Claude Code shows it as `plugin:core:vocabulary` and starts it when the plugin is enabled, in every project. It runs `vocabulary/api/mcp/launch.sh`, which:
+The plugin declares a server named `vocabulary`. Claude Code shows it as `plugin:core:vocabulary` and starts it when the plugin is enabled, in every project. It runs `plugins/voice/mcp/vocabulary/mcp/launch.sh`, which:
 
-1. Stops with a message on stderr when `node` is missing, when its version is older than 24.22.1, or when it does not strip TypeScript types by default. The message names the version found and the version required, and every message of the launcher ends with what to do, after `What to do:`. The plugin ships `api/` as TypeScript, with no `dist/`, and Node.js strips types outside `node_modules`, where the plugin does not live. The launcher cannot choose a Node.js: it runs the first `node` on the `PATH` of the app that started it, as `docs/adr/0020-require-node-24-22-1-for-the-vocabulary-server.md` decides.
-2. Runs `npm ci --omit=dev --ignore-scripts` inside the plugin folder when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it and say so on stderr. The launcher that creates the file `claim` in the lock folder is the one that installs, because the `mkdir` of Ubuntu 26.04 can answer success to two launchers at once. The lock also holds the process number of its launcher: a lock whose launcher died is taken over at once, and one whose launcher is alive is respected for as long as the install takes. A launcher that gets INT or TERM during the install stops npm, frees the lock, and exits without starting the server. `prepare` is skipped because it compiles with the development dependencies.
-3. Runs `node vocabulary/api/mcp/index.ts`.
+1. Stops with a message on stderr when `node` is missing, when its version is older than 24.22.1, or when it does not strip TypeScript types by default. The message names the version found and the version required, and every message of the launcher ends with what to do, after `What to do:`. The plugin ships the server as TypeScript, with no `dist/`, and Node.js strips types outside `node_modules`, where the plugin does not live. The launcher cannot choose a Node.js: it runs the first `node` on the `PATH` of the app that started it, as `docs/adr/0020-require-node-24-22-1-for-the-vocabulary-server.md` decides.
+2. Runs `npm ci --omit=dev --ignore-scripts` inside the folder of the `voice` plugin, which in the `core` is `plugins/voice/`, when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it and say so on stderr. The launcher that creates the file `claim` in the lock folder is the one that installs, because the `mkdir` of Ubuntu 26.04 can answer success to two launchers at once. The lock also holds the process number of its launcher: a lock whose launcher died is taken over at once, and one whose launcher is alive is respected for as long as the install takes. A launcher that gets INT or TERM during the install stops npm, frees the lock, and exits without starting the server. `prepare` is skipped because it compiles with the development dependencies.
+3. Runs `mcp/vocabulary/mcp/index.ts` of that folder.
+
+The `voice` plugin declares the same server, which Claude Code shows as `plugin:voice:vocabulary`. Until 2.0 the `core` declares it too, so a project with both enabled has it twice: disable one of them in `/mcp`. From 2.0 on, only `voice` starts it.
 
 The glossary is `.agents/glossary/` of the project that is open: the plugin passes `HARNESS_ROOT=${CLAUDE_PROJECT_DIR}`. To read another directory, such as a glossary you keep for every project, set `HARNESS_GLOSSARY_DIR` in the environment Claude Code starts with, for example in the `env` of `~/.claude/settings.json`. The plugin reads it with an empty default, so it needs no edit.
 
@@ -49,7 +51,7 @@ Do not run two servers named `vocabulary`. A server you configured by hand, in `
 - Keep the plugin: remove the server you configured, with `claude mcp remove vocabulary --scope user`, `--scope project`, or `--scope local`, whichever `claude mcp list` shows.
 - Keep your server, for example one from a clone or from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on: disable `plugin:core:vocabulary` in `/mcp`.
 
-Check: `/mcp` in Claude Code lists `plugin:core:vocabulary` as connected and no other `vocabulary` server. To test the launcher without a host, run `sh vocabulary/api/mcp/launch.sh < /dev/null && echo ok` from the plugin folder: it prints `ok`.
+Check: `/mcp` in Claude Code lists `plugin:core:vocabulary` as connected and no other `vocabulary` server. To test the launcher without a host, run `sh plugins/voice/mcp/vocabulary/mcp/launch.sh < /dev/null && echo ok` from the plugin folder: it prints `ok`.
 
 ## Install the package and write the project list
 
@@ -62,7 +64,7 @@ cp -n node_modules/harness/vocabulary/examples/mcp.json .agents/mcp.json
 ln -sfn .agents/mcp.json .mcp.json
 ```
 
-The list starts `node node_modules/harness/vocabulary/dist/mcp/index.js`. Node.js does not strip TypeScript types under `node_modules`, so a list that starts `node_modules/harness/vocabulary/api/mcp/index.ts` fails with `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`. Change that path to `node_modules/harness/vocabulary/dist/mcp/index.js`. The `prepare` script of the package writes `dist/` during the install, so do not install with `--ignore-scripts`. npm may list that script as not covered by `allowScripts`. It still runs.
+The list starts `node node_modules/harness/vocabulary/dist/mcp/index.js`. Node.js does not strip TypeScript types under `node_modules`, so a list that starts a `.ts` file of the package fails with `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`. Change that path to `node_modules/harness/vocabulary/dist/mcp/index.js`. The `prepare` script of the package writes `dist/` during the install, so do not install with `--ignore-scripts`. npm may list that script as not covered by `allowScripts`. It still runs.
 
 Check: `jq -r '.mcpServers | keys[]' .agents/mcp.json` prints `vocabulary`, `readlink .mcp.json` prints `.agents/mcp.json`, and `node node_modules/harness/vocabulary/dist/mcp/index.js < /dev/null && echo ok` prints `ok`.
 
