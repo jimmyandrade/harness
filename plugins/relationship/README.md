@@ -19,7 +19,6 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    consultar_vocabulario["consultar-vocabulario"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_negociacao["definir-negociacao"]
@@ -35,7 +34,6 @@ flowchart LR
     priorizar_itens["priorizar-itens"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -47,6 +45,10 @@ flowchart LR
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
+  end
+  subgraph voice["voice"]
+    consultar_vocabulario["consultar-vocabulario"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   analisar_atendimento --> consultar_vocabulario
   analisar_atendimento --> priorizar_itens

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship", "home"]
+const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship", "home", "voice"]
 
 /** Every area plugin. Each one holds skills, agents, or both. The core does not load music and production, so a project that does not enable them does not carry their catalog (#2317). */
 const AREAS = [...LOADED_BY_CORE, "music", "production"]
@@ -79,6 +79,19 @@ test("a skill name lives in one folder only", () => {
 
 test("the skills that moved from the core live in their plugin", () => {
   assert.deepEqual(MOVED_FROM_CORE.filter((path) => !existsSync(join(ROOT, path, "SKILL.md"))), [])
+})
+
+test("the voice plugin has the skills of the vocabulary and the tone of voice, and the core folder has none of them", () => {
+  assert.deepEqual(folders("plugins/voice/skills").sort(), [
+    "classificar-estado-do-termo",
+    "consultar-vocabulario",
+    "definir-vocabulario",
+    "gravar-termos-no-vocabulario",
+    "perfilar-tom-de-voz",
+    "procurar-variacao-de-termo",
+    "redigir-com-tom-de-voz",
+    "validar-plano-de-vocabulario",
+  ])
 })
 
 test("an agent file lives in one folder only", () => {

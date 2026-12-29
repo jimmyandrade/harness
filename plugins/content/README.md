@@ -38,22 +38,24 @@ flowchart LR
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
-    definir_vocabulario["definir-vocabulario"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
-    perfilar_tom_de_voz["perfilar-tom-de-voz"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph photos["photos"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
+  end
+  subgraph voice["voice"]
+    definir_vocabulario["definir-vocabulario"]
+    perfilar_tom_de_voz["perfilar-tom-de-voz"]
+    redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
