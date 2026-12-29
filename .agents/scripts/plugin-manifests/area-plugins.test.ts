@@ -11,9 +11,9 @@ const AREAS: Record<string, string[]> = {
   fashion: ["core"],
   finance: ["core"],
   retail: ["core"],
-  travel: ["core"],
+  travel: ["core", "calendar"],
   content: ["core", "voice"],
-  opportunities: ["core", "messages"],
+  opportunities: ["core", "messages", "calendar"],
   photos: ["core"],
   relationship: ["core", "voice", "messages"],
   home: ["core"],
@@ -21,8 +21,9 @@ const AREAS: Record<string, string[]> = {
   music: ["core"],
   production: ["core"],
   engineering: ["core"],
-  messages: ["core"],
-  meetings: ["core"],
+  messages: ["core", "calendar"],
+  calendar: ["core"],
+  meetings: ["core", "calendar"],
   "skill-authoring": ["core"],
   purchases: ["core"],
 }
@@ -280,6 +281,16 @@ test("the reframing of product photos sits in retail and the search for a compan
   }
 })
 
+test("the calendar plugin has the skills of the calendar, the events, and the dates (#884)", () => {
+  const moved: Record<string, string[]> = {
+    calendar: ["convidar-para-evento", "definir-agenda", "definir-agenda-de-popstar", "definir-convidado", "definir-cronograma", "definir-data-significativa", "definir-jornada-de-producao", "definir-reserva", "definir-tipo-do-evento", "escrever-data", "procurar-agenda", "procurar-data-significativa", "revisar-uso-do-tempo", "sincronizar-cronograma"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
@@ -351,6 +362,7 @@ test("a script that only area skills use sits in its plugin, and the test comman
     "nfe-summary": "plugins/finance/skills/completar-despesa-de-compra/scripts/test_nfe_summary.py",
     "google-flow": "plugins/photos/skills/gerar-imagem-com-ia/scripts/google_flow.test.js",
     "contact-sheet": "plugins/photos/scripts/contact-sheet/test_contact_sheet.py",
+    weekday: "plugins/calendar/skills/escrever-data/scripts/test_weekday.py",
     "receive-files": "plugins/photos/scripts/receive-files/test_receive_files.py",
   }
   for (const [name, path] of Object.entries(scripts)) {

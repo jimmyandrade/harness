@@ -18,7 +18,7 @@ Skills cite each other across plugins. When this was decided, 107 of them, in th
 
 - The core manifest lists `.agents/skills/` and the agents of `plugins/core/agents/`, and nothing else. `core:<name>` becomes `<plugin>:<name>`, which is a breaking change.
 - Only the `voice` plugin starts the vocabulary server.
-- `content` and `relationship` depend on `voice`, because most of their skills write in the tone of the brand. Every plugin depends on the core, and there is no other dependency. ADR 0048 adds the ones on `messages`.
+- `content` and `relationship` depend on `voice`, because most of their skills write in the tone of the brand. Every plugin depends on the core, and there is no other dependency. ADR 0048 adds the ones on `messages`, and ADR 0054 the ones on `calendar`.
 - Any other skill, agent, or model that cites a skill of another plugin names that plugin. A skill also says what to do without it: skip that part and say which plugin is missing, or, without `voice`, write in the tone of the project instructions and say that the vocabulary was not checked. A test fails when the name is missing.
 
 ## Consequences
