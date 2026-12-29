@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - ler-conversa-no-whatsapp
     - cotar-hospedagem
@@ -35,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `finance`, `retail` ou `travel`, pule a parte deles e diga qual falta.
+Sem os plugins `finance`, `messages`, `retail` ou `travel`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -259,7 +259,7 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 - O item já existe no estoque ou nos ativos: mostre-o primeiro e pergunte se ainda quer comprar.
 - A pessoa não diz o uso: pergunte uma vez e leve as primeiras opções junto.
 - Lista de dados fora do workspace conectado: diga qual e siga com as outras.
-- Só existe uma opção que atende: diga isso, sem completar a lista com opção que não atende.
+- Só uma opção atende: diga isso, sem completar a lista com opção que não atende.
 - A pessoa diz que comprou, ou o checkout confirma: encaminhe pelo Passo 7.
 - Achar onde ficar numa viagem segue `cotar-hospedagem`.
 - A empresa já está na lista: reaproveite a página e complete só o que faltava. Não crie outra.
@@ -272,7 +272,7 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 ## Pegadinhas
 
 - A busca na web só abre página que apareceu num resultado. Um link colado ou de um registro nosso pode falhar até lá.
-- O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme os dois antes de recomendar.
+- O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme antes de recomendar.
 - O vendedor do insumo diz a tecnologia, como "só laser", e raramente o modelo do equipamento. A compatibilidade vem da ficha do fabricante, não das despesas.
 - A ficha de outro vendedor do mesmo insumo, como a gramatura, não vale para o insumo comprado. Marque como não confirmado.
 - A cidade vizinha parece parte da cidade. Contagem não é Belo Horizonte: a região metropolitana só entra se a cidade não deu resultado.

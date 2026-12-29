@@ -8,25 +8,6 @@ How these skills relate is in `README.md`, in this folder.
 
 ## Features
 
-### abordar-contato
-- **Stability**: experimental
-- **Description**: Find whether we already talked to a company, organization or person and, with no record, propose and send the first message
-- **Properties**:
-  - Lives at `.agents/skills/abordar-contato/SKILL.md`
-  - Starts from the sources that definir-negociacao checks, and never ends with "no record found"
-  - Searches the site, social profile, public contact, next edition and application form, and says what it found with the links
-  - Tries the application when the form is open, and proposes a direct contact on the channel where the organization answers
-  - Writes the first message in first person by whoever signs, with name and role, and quotes who referred the brand only when the person said so, without their name or kinship
-  - Introduces the company to an organization with why it got interested, the city where it produces, the slogan introduced by a sentence, a subject that starts with the brand and names the organization, and a warm closing, asking only for a reply
-  - Proposes one message for the organization profile, in the plural, and another for the profile of whoever runs it, with that person's name
-  - Sends the approved text itself through the channels in the configured order, and hands the ready text over only when none sends
-  - Proposes a short message to the group when the organization answers in one, and records every exchange through definir-negociacao
-  - Answers a cold contact in two stages: only the question of who is writing, signed by whoever speaks for the brand, then the explanation after the reply, with the brand's position on the service offered
-  - Leaves the record of the exchange to definir-negociacao, the tone to redigir-com-tom-de-voz, and the application to inscrever-na-oportunidade
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses recording the exchange, writing in the brand tone, and applying
-
 ### acompanhar-producao-de-produto
 - **Stability**: experimental
 - **Description**: Track what a product needs to produce and what was cut or produced, by unit and size
@@ -58,22 +39,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [ ] A schedule trigger signals a deadline in a title without writing
   - [ ] A property-updated trigger fixes that page only
-
-### bloquear-remetente-de-spam
-- **Stability**: experimental
-- **Description**: Classify spam senders with a decision tree, record each decision in the business's own database, and hand over the lists to paste into the sender block and the browser URL block of the Google admin console
-- **Properties**:
-  - Lives at `.agents/skills/bloquear-remetente-de-spam/SKILL.md`
-  - Reads the database of blocked senders, the free providers, the shared platforms, the official brands, and the mode of each node from the project instructions
-  - Cleans the pasted list, drops senders that already have a decision, and never blocks the domain of a free provider or a shared platform
-  - Blocks the address and the domain of a brand imitation without asking, and asks about each dedicated domain after looking for evidence in the mailbox and on the company site
-  - Mirrors every domain of the browser URL block into the sender block, without scheme or path, when the project asks for it
-  - Builds every list with a tested script, sorted alphabetically, without repeats and without what the admin screen already has
-  - Keeps a cancelled subscription in the same database under its own node, never in a block list, and asks before blocking a sender that is only there
-  - Asks who decided and never assumes it, stores the value so no tool turns it into a link, keeps the browser URL block as yes, no or maybe, and records each decision with the node, the reason, and when, and hands over one list per admin screen, with the link of each screen read from the project instructions, without changing the admin console
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses mailbox filters, marking a message as spam, and saving the setting in the admin console
 
 ### capturar-tela-de-passo-a-passo
 - **Stability**: experimental
@@ -435,33 +400,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses looking up when the date falls, the day or week lookup, creating or changing the calendar event, reverse planning, managing travel, registering the opportunity, organizing the contact point, and creating the task
 
-### definir-idioma-da-conversa
-- **Stability**: experimental
-- **Description**: Define the language of a text written to a person
-- **Properties**:
-  - Lives at `.agents/skills/definir-idioma-da-conversa/SKILL.md`
-  - Reads the language preference from the person's record with definir-pessoa, and never overrides a preference the person stated
-  - Without a preference, reads what the person wrote in conversations of the same kind, ignoring code, backticks, and links, and decides by the project's rule
-  - Offers the collapsible translation only when the person stated it, never from the history
-  - Returns the main language, the collapsible translation, and whether the text carries the sentence about the language
-  - Does not decide the language of a pull request, a commit, or a project document, and does not translate
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses the language of a pull request, a commit, or a project document, and translating
-
-### definir-janela-de-contato
-- **Stability**: experimental
-- **Description**: Record the contact window of a person and check it before a message, an email, or an invite is sent
-- **Properties**:
-  - Lives at `.agents/skills/definir-janela-de-contato/SKILL.md`
-  - Saves the rest days and the times without contact in the properties the parameters name, never in the notes, with each time as `HH:MM` text of 24 hours
-  - Asks before creating a missing property and says the window in the reply when the parameter is empty
-  - Checks the window before sending and again at the time of sending, for each person named in a group, and sends nothing outside it, by any channel
-  - Does not send when the window is filled and the person has no time zone, and asks once
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The window goes in the property and never in the notes
-
 ### definir-local-fisico
 - **Stability**: experimental
 - **Description**: Confirm the physical place of an event or contact point: space name, full address, venue company, and locality
@@ -497,25 +435,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The description refuses an existence-only check, spelling, social-profile normalization, merging the same item, and deleting without an order
   - [ ] A payment recipient identified by name and company identifier is registered without inventing a responsible contact and returned for linking to the payment
   - [ ] A company the skill writes gets the run date and `definir-empresa` with its version in the AI review properties, and a run over pending companies filters by the empty review date
-
-### definir-filtro-de-email
-- **Stability**: experimental
-- **Description**: Create, edit, and check email filters without hiding mail the person wants to see
-- **Properties**:
-  - Lives at `.agents/skills/definir-filtro-de-email/SKILL.md`
-  - Reads the account's existing filters first and edits a filter for the same sender instead of duplicating it
-  - Tests the criterion in the exact account and reads the subjects it matches before saving
-  - Adds a new sender address with `OR` and keeps the old one, so the filter keeps covering the history
-  - Keeps a filter that matches few or no conversations, because the sender's volume can grow, checks that its address is right, and deletes a filter only when the person asks
-  - Skips the inbox only for senders that never bring something the person may want to follow or answer; a sender that announces events, workshops, courses, or opportunities, or a thank-you note after an event, stays in the inbox
-  - Adds never mark as important to any filter that skips the inbox, because an inbox can let important mail override filters
-  - Tries the connector, then the browser in the mailbox account, then returns the ready query, and asks the person to sign in instead of signing in for them
-  - Follows `rotular-item` to reuse or create the filter's label before saving, keeps a tool label out of a filter, and lets the filter apply the label to the conversations
-  - Reads the saved filter back and checks label, inbox, importance, and read state on the conversations it reached
-- **Test Criteria**:
-  - [x] The filter rules and parameters moved from `organizar-emails` without loss
-  - [x] User-provided acceptance examples are recorded in Portuguese Gherkin
-  - [ ] Validate with a real filter change in a clean session
 
 ### definir-grafia
 - **Stability**: experimental
@@ -1001,21 +920,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses writing the article, the post-mortem, and fixing code
 
-### ler-anexo-da-conversa
-- **Stability**: experimental
-- **Description**: Open each attachment of a conversation, such as audio, video with speech, PDF, and photo, and hand it to the skill that can read it, recording the result in the conversation record and in the subject's registry
-- **Properties**:
-  - Lives at `.agents/skills/ler-anexo-da-conversa/SKILL.md`
-  - Opens every attachment in the same reading, in any task and without waiting for a request, instead of listing only its name and size
-  - Sends audio and speech video to transcrever-audio-e-video and images to reconhecer-imagem, and reads the text of a document and the images inside it
-  - Shows the whole transcription with the doubtful word marked as uncertain, and records it as the dated comment of the conversation
-  - Reacts to a transcribed audio only when the reaction parameter is filled
-  - Saves the document's data in the registry the subject's skill names, with the file in its file field, and says what changed and what does not match
-  - Asks for the order status when a price list cites an item the person ordered
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [ ] Three cases validated with the person
-
 ### liberar-espaco-em-disco
 - **Stability**: experimental
 - **Description**: Free disk space on a Mac without losing a file, only from caches that rebuild themselves
@@ -1100,32 +1004,6 @@ Moves what a legacy skill page teaches into the harness skills.
 - Shows the tabela-de-migracao output model with the destination of each rule, and changes nothing before the choice
 - Strikes only what was migrated, records the migration status, and never deletes the page
 
-### organizar-emails
-- **Stability**: experimental
-- **Description**: Triage email with BASB/PARA and learn personal, work, or mixed context from reviewed messages
-- **Properties**:
-  - Lives at `.agents/skills/organizar-emails/SKILL.md`  - Learns each decision and its reason from real messages instead of classifying an entire sender or mailbox from one example
-  - Separates the purpose of a historical obligation from a later intention to separate personal and business finances
-  - Reads the protected account in recovery copies, and keeps the security filter thematic rather than automatically personal
-  - Preserves inbox and read state on security alerts, verifies applied labels and filters, and does not promise automatic archiving after human reading
-  - Keeps account intent in project parameters and reads unwanted newsletter preferences from a list or a database the project names, without copying email bodies or financial identifiers into the skill
-  - Reads the contexts and the context of each organization from project parameters, so a past or paused professional activity is not classified as current work
-  - Files automatic confirmations with no pending action, such as unsubscribes, under an archive subfolder by type without asking whether to keep them
-  - Finds the obligation of a billing message by sender, keeps open bills visible with their due date and amount, moves negotiation offers of a postponed debt out of the inbox, and never hides a formal notice or a debt still to verify
-  - Swaps the bills-to-pay label for the paid-bills label once the payment is recorded with a receipt, including a second slip reissued for the same installment, and says which one was paid
-  - Gives a collection agency its own label and adds the creditor's label only when the body names it; an alarming subject is not a formal notice unless the body describes the measure taken
-  - Compares batch changes with the plan, redoes only what a partial failure left, and reports every failed call
-  - Leaves creating, editing, and checking filters to `definir-filtro-de-email`
-  - Reads `Etiquetas de ferramenta`, a map from each tool or integration to the label it applies on its own, keeps those labels outside the BASB roots, and hands them to `rotular-item` as tool labels, so they are never applied, removed, or renamed
-  - Chooses each label and hands the application, swap, or removal to `rotular-item`, with the BASB roots and `Etiquetas fora da estrutura` as the list, and `Etiquetas de status` and the bills-to-pay and paid-bills labels as state labels; a new label of the validated plan goes with `Criar rótulo que falta` set to `sim`
-  - Reads `Etiquetas de status`, from the `Global` entry, for the pending, expected, replied, and done labels of an action, applies them during triage, and keeps them outside the BASB roots; a conversation the person answered gets the replied label, and also the expected one when the answer asks for a reply
-  - Asks before restoring a conversation that left the inbox during a change, because the person may have archived it
-- **Test Criteria**:
-  - [x] The skill is present and one user-requested read-only exploratory case is recorded
-  - [x] User-provided acceptance examples are recorded in Portuguese Gherkin
-  - [x] A clean-session read-only exploratory run was completed and its findings refined the skill
-  - [ ] Revalidate the refined version and pass the official skill checker before enabling the skill
-
 ### pesquisar-compra
 - **Stability**: experimental
 - **Description**: Research what to buy, check what the business already has, and recommend options with price, source, and date, without buying
@@ -1201,27 +1079,6 @@ Moves what a legacy skill page teaches into the harness skills.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses registering, reviewing, or altering the record, the day or week lookup, creating or changing the calendar event, and managing travel
-
-### procurar-email
-- **Stability**: experimental
-- **Description**: Find one or more emails about a subject and say what each message says
-- **Properties**:
-  - Lives at `.agents/skills/procurar-email/SKILL.md`
-  - Searches the mailbox connected to the workspace, not a list in the data source
-  - Lists each matching message with subject, sender, and date
-  - Does not treat a ticket-available message as approval of another registration
-  - Does not reply, forward, or delete the message, and does not decide a registration or a task
-  - Spells names through definir-grafia and searches the correct first name plus the surname as plain text, even when the email property is empty, without the from: operator
-  - Treats a nickname and the correct first name of one record as the same person, and does not report a first-name search as a miss for the nickname
-  - When the person has already said the email exists, uses that account, including an event email that does not ask to register or withdraw a ticket again
-  - When the person opens a mailbox link the connected search missed, reports that message, and does not say she sent nothing
-  - Does not ask the person to name the skill
-  - After the name search, lists subject messages that are not from her, and does not say the mailbox is empty when the connected search returns no email from her
-  - Does not treat another person who shares the first name as her
-  - Labels every email conversation it read through `rotular-item`, with who acts now and the context, and says which stayed unlabeled when no tool in the session labels email
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses replying, forwarding, or deleting, and deciding a registration or a task
 
 ### procurar-tarefa
 - **Stability**: experimental
@@ -1393,19 +1250,6 @@ Moves what a legacy skill page teaches into the harness skills.
   - Extracts the audio to 16 kHz mono wav in the output folder without touching the original, and runs whisper-cli with `-ml 0`, the language, the prompt terms, and txt and srt outputs
   - Reads the text before reporting, says that it does not identify who speaks and that proper names may be wrong, and keeps unclear passages out of a meeting record until the person listens
   - Hands the text to definir-registro-de-reuniao when it becomes a meeting record
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [ ] Three cases validated with the person
-
-### escolher-canal-de-resposta
-- **Stability**: experimental
-- **Description**: Pick the channel, the account, and how to send a product when answering or reaching a contact again
-- **Properties**:
-  - Lives at `.agents/skills/escolher-canal-de-resposta/SKILL.md`
-  - Keeps the channel of the contact's last message, and asks instead of guessing it
-  - Reaches a contact who wrote to a team member's personal profile from the company account on the same network, saying that the contact is being resumed
-  - Uses the native product share of the channel only when the account and the screen offer it, and sends the store link otherwise
-  - Delegates the choice to a subagent on `Modelo da decisão`, without contact data the choice does not use
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] Three cases validated with the person

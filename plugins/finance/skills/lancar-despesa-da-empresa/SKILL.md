@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.0"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Moedas estrangeiras": []
 ```
 ## Instruções
+
+Sem o plugin `messages`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -277,16 +279,16 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 ## Pegadinhas
 
-- Rastrear o lançamento parece criar o ativo. O lançamento fica aqui. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
-- Venda recebida na hora parece este gasto. A frase mista começa em `definir-lancamento-financeiro`.
+- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
+- Venda recebida na hora não é gasto. A frase mista começa em `definir-lancamento-financeiro`.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
-- Perguntar o produto parece o próximo passo depois do print de um Pix. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
+- O print de um Pix não pede logo a pergunta sobre o produto. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
 - Nota fiscal e print de cartão podem ser o mesmo gasto. Dois arquivos não são duas despesas.
 - Uma tela pode dizer "Crédito" como modalidade do cartão, não como entrada de receita.
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
-- Uma chave Pix parecida com a do cadastro parece a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
-- O recibo parece dizer quem pagou. Ele traz o viajante e o final do cartão, não o titular.
-- A pessoa pagadora parece independente da conta que pagou. Sem sinal de que outra pessoa arcou, ela é a titular da conta.
+- Uma chave Pix parecida não é a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
+- O recibo não diz quem pagou. Ele traz o viajante e o final do cartão.
+- A pessoa pagadora parece independente da conta que pagou. Sem sinal de outra pessoa, ela é a titular da conta.
 - A conta da despesa anterior da mesma recebedora parece a conta desta. Leia a origem do comprovante: CPF é conta pessoal, CNPJ no nome é conta da empresa.
 - O mapeamento pode estar atrás da base. Um nome de propriedade que o esquema não mostra é divergência do mapeamento, não falta de acesso nem campo vazio.
 
