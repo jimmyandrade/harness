@@ -65,6 +65,7 @@ How these skills relate is in `README.md`, in this folder.
 - **Properties**:
   - Lives at `.agents/skills/bloquear-remetente-de-spam/SKILL.md`
   - Reads the database of blocked senders, the free providers, the shared platforms, the official brands, and the mode of each node from the project instructions
+  - Sends a company the person may have an account with to `definir-filtro-de-email`, without asking for the database
   - Cleans the pasted list, drops senders that already have a decision, and never blocks the domain of a free provider or a shared platform
   - Blocks the address and the domain of a brand imitation without asking, and asks about each dedicated domain after looking for evidence in the mailbox and on the company site
   - Mirrors every domain of the browser URL block into the sender block, without scheme or path, when the project asks for it
@@ -512,9 +513,14 @@ How these skills relate is in `README.md`, in this folder.
   - Tries the connector, then the browser in the mailbox account, then returns the ready query, and asks the person to sign in instead of signing in for them
   - Follows `rotular-item` to reuse or create the filter's label before saving, keeps a tool label out of a filter, and lets the filter apply the label to the conversations
   - Reads the saved filter back and checks label, inbox, importance, and read state on the conversations it reached
+  - Blocks part of a sender by leaving the address of the registration notices out and keeping their subjects out of the criterion of the mixed address
+  - Deletes old conversations only after the person agrees, with the exact count instead of the search estimate, in one bulk action
+  - Confirms the dialog that a deleting and labeling filter opens before leaving the page
+  - Reads filters and search rows with a tested read-only page script, and summarizes saved searches with a tested script, to spend fewer tokens
 - **Test Criteria**:
   - [x] The filter rules and parameters moved from `organizar-emails` without loss
   - [x] User-provided acceptance examples are recorded in Portuguese Gherkin
+  - [x] A real filter that deletes marketing and keeps registration notices was saved, read back, and applied to the history after approval
   - [ ] Validate with a real filter change in a clean session
 
 ### definir-grafia

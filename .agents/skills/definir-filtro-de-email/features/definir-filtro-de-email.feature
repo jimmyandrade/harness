@@ -50,3 +50,27 @@ Funcionalidade: Definir filtros de e-mail sem esconder o que a pessoa quer ver
       Então as conversas antigas recebem a etiqueta
       E a categoria Principal é aplicada a cada conversa antiga à parte
       E a leitura de volta confere a categoria pelos rótulos da conversa
+
+  Regra: Bloquear parte de um remetente preserva os avisos do cadastro
+    Exemplo: Corretora que manda cadastro e propaganda de endereços diferentes
+      Dado que os avisos de cadastro chegam de um endereço próprio
+      E que outro endereço manda propaganda e também avisos de token e contrato
+      Quando a pessoa pede para bloquear a corretora exceto o que é do cadastro
+      Então o endereço do cadastro fica fora do filtro
+      E o filtro exclui o outro endereço, com os assuntos de token e contrato em "Não tem"
+      E a resposta diz que um aviso com assunto fora da lista vai para a Lixeira
+
+  Regra: Filtro que exclui só alcança o histórico com o sim da pessoa
+    Exemplo: Filtro de exclusão com "Aplicar filtro ao histórico" em sim
+      Dado que o filtro exclui as mensagens de um remetente
+      E que "Aplicar filtro ao histórico" está em "sim"
+      Quando o filtro é salvo
+      Então a opção de aplicar às conversas correspondentes fica desmarcada
+      E a pergunta sobre as antigas traz a contagem exata, e não a estimativa da busca
+
+  Regra: O filtro só está salvo depois da confirmação
+    Exemplo: Filtro que exclui e etiqueta
+      Dado que o Gmail abre a janela "Confirmar a criação do filtro?"
+      Quando o filtro é atualizado
+      Então a janela é confirmada antes de sair da página
+      E o filtro é lido de volta na lista
