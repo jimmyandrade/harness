@@ -13,8 +13,6 @@ flowchart LR
   subgraph core["Core"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_contrato["definir-contrato"]
-    emitir_documento_oficial["emitir-documento-oficial"]
     investigar_problema["investigar-problema"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento

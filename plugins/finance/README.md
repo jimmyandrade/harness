@@ -24,6 +24,7 @@ flowchart LR
     definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     definir_planejamento_financeiro["definir-planejamento-financeiro"]
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
+    emitir_documento_oficial["emitir-documento-oficial"]
     enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     escrever_valor_monetario["escrever-valor-monetario"]
     fazer_fechamento["fazer-fechamento"]
