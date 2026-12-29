@@ -3,7 +3,7 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, como a cidade, o repertório ou o interesse em participar, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia ou o post, nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.3.5"
+  version: "0.4.0"
   aliases:
     - sugerir-enquete-de-publico
   related:
@@ -40,6 +40,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

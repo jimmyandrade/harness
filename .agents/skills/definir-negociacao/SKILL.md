@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem o plugin `relationship`, pule a parte dele e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
+Sem os plugins `messages` ou `relationship`, pule a parte deles e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 
@@ -271,7 +271,7 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 - Várias mensagens no mesmo dia e assunto: um comentário só, com os horários.
 - Quem recebeu a mensagem não tem página na lista de pessoas, nem a organização que ela representa na lista de empresas: cadastre as duas na mesma rodada do envio, sem perguntar, e deixe pendente o dado que nenhuma fonte responde.
 - A pessoa corrige um fato já gravado: novo comentário datado com a correção. Não apague o anterior.
-- A mensagem anterior chega colada, sem data nem canal: pergunte os dois antes de escrever a retomada. Não presuma que o canal é o mesmo do atual.
+- A mensagem anterior chega colada, sem data nem canal: pergunte os dois antes de escrever a retomada. Não presuma que o canal é o atual.
 - O canal do contato mudou, como do Instagram para o WhatsApp: o texto diz o canal do contato anterior e a origem do novo, como a pessoa contou.
 - A lista não está no workspace conectado, ou o nome dela não está no mapeamento: pare e peça.
 
@@ -280,8 +280,8 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 - A página da negociação pode ter um callout com a regra. O corpo não é linha do tempo.
 - A linha do tempo do cliente numa loja parece o lugar da conversa, mas a API da loja pode não gravar comentário nela. A conversa fica na discussão da página da pessoa.
 - Nem toda conversa pede uma negociação. Sem cotação, proposta, parceria ou venda, não há negócio: a linha do tempo é a discussão da página da pessoa.
-- Um comentário de propriedade fica escondido. Só a discussão da página aparece no topo.
-- O mesmo fato pode estar no WhatsApp, no e-mail e no manual com horários diferentes. A mais recente nem sempre é a certa.
+- Um comentário de propriedade fica escondido. Só o da página aparece no topo.
+- O mesmo fato pode ter horários diferentes no WhatsApp, no e-mail e no manual. O mais recente nem sempre é o certo.
 - A mensagem anterior parece valer como está hoje. O "hoje" dela era o do envio, e o canal pode não ser o de agora.
 - Sem MCP conectado do canal, parece que só a pessoa tem a mensagem. A conta dela está logada nos navegadores, e a leitura é sua.
 - A especificação dita na conversa parece já guardada porque o assistente a repete. Só o registro na negociação a guarda.

@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted.
+Accepted. ADR 0048 moves the skills that write and send messages to the `messages` plugin.
 
 ## Context
 

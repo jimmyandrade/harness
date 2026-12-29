@@ -39,12 +39,14 @@ flowchart LR
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+  end
+  subgraph messages["messages"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
   end
   subgraph photos["photos"]
     enquadrar_foto_de_produto["enquadrar-foto-de-produto"]

@@ -15,9 +15,11 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph messages["messages"]
     enviar_email["enviar-email"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   abrir_ocorrencia_no_condominio --> anexar_arquivo
   abrir_ocorrencia_no_condominio --> enviar_email
