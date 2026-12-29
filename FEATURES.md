@@ -35,7 +35,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
 - **Test Criteria**:
-  - [x] The marketplace lists both plugins with the core as dependency, and the core lists their skill folders and agent files
+  - [x] The marketplace lists both plugins with the core as dependency
   - [x] A skill name and an agent file live in one folder only
 
 ### content
@@ -55,7 +55,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Description**: Area plugin with the skills of the tone of voice of a brand or a person: the vocabulary, the tone profile, and the text written in that tone
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/voice`, `strict: false`, skills from `./skills/`, and the core as dependency
-  - The vocabulary engine and its server stay in the core, as ADR 0044 decides
+  - Holds the vocabulary server, as ADR 0044 decides, and is the only plugin that starts it, as ADR 0046 decides
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
