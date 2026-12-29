@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - definir-empresa
     - definir-estampa
     - definir-grafia
     - definir-tecido
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - procurar-fonte-de-dados
@@ -24,7 +23,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de cores`: uma página por código de cor de uma empresa, com número, nome, família, sistema, hex, empresa e variações de nome.
 "Banco de cores": ""
@@ -88,7 +86,7 @@ Quando outra skill, como `definir-tecido`, `definir-estampa` ou `gerenciar-estoq
 
 ### Passo 9
 
-Na resposta, dê o link de cada página criada ou mudada, o que ficou sem nome, sem hex ou sem família e as famílias que divergem da página da cor. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Na resposta, dê o link de cada página criada ou mudada, o que ficou sem nome, sem hex ou sem família e as famílias que divergem da página da cor.
 
 ## Problemas comuns
 

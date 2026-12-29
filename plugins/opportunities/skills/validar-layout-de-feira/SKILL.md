@@ -3,13 +3,12 @@ name: validar-layout-de-feira
 description: Confere um layout ou mapa de feira contra a planta, as regras da organização e as baias já usadas. Usada ao revisar um layout projetado, receber o mapa ou escolher e trocar de baia. NÃO serve para projetar o layout, reservar a baia nem registrar a negociação.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - anexar-arquivo-no-notion
     - ler-conversa-no-whatsapp
     - definir-ativo-imobilizado
     - definir-negociacao
-    - evoluir-habilidade
     - ler-anexo-da-conversa
     - organizar-ponto-de-contato
     - procurar-oportunidade
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Limiar de variação de área` é a diferença máxima de área útil entre baias, em porcentagem. `0` exige a mesma área. Vazio: use o que a pessoa disse na planta, ou pergunte.
 "Limiar de variação de área": 0
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -72,10 +70,6 @@ Como expositora, ache a feira e o ponto de contato com `procurar-oportunidade`. 
 
 Para cada baia candidata, diga numa tabela: medida e área, se o mobiliário cabe com a frente livre para o corredor, se há pilastra ou sombra visual, a regra da organização que vale para ela, a ocupação anterior e o veredito. Baia que a organização proíbe para arara e o negócio leva arara é veto, não preferência.
 Uma regra que a organização ainda vai confirmar entra como pendente, com quem deve responder. Não a dê como liberada.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

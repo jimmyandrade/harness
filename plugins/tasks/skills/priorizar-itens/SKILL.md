@@ -3,9 +3,7 @@ name: priorizar-itens
 description: Classifica itens em Deve ter, Deveria ter, Poderia ter e Não terá agora (MoSCoW) e os ordena, pelo impacto. Usada para priorizar achados, ajustes recebidos, escopo de um card ou trabalho que não cabe todo. Não serve para decidir a ação final nem para escrever o texto que vai ao público.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
-  related:
-    - evoluir-habilidade
+  version: "0.2.0"
 ---
 
 # Priorizar itens
@@ -23,7 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Critério de Deveria ter": ""
 "Critério de Poderia ter": ""
 "Critério de Não terá agora": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -60,10 +57,6 @@ Entregue a lista agrupada por categoria, cada item com a frase do Passo 3 e a a�
 Se os itens estão numa base de dados e as instruções do projeto ligam o conceito de prioridade a uma propriedade, grave a categoria nela. Sem essa propriedade, entregue a lista e sugira no fim criar a propriedade. Nunca crie esquema nem escreva a categoria no corpo da página.
 
 Quando houver mais itens do que dá para fazer, proponha a classificação e deixe a pessoa ajustar antes de seguir.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.2.0"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-planejamento-financeiro
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
     - procurar-fonte-de-dados
@@ -24,7 +23,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 "Formato do período de referência": "DD/MM/AAAA a DD/MM/AAAA"
 "Método de custo de participação": "taxa de inscrição + custo operacional complementar médio + contingência"
 # Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
@@ -137,10 +135,6 @@ Todo número vem da fonte ou dos parâmetros. Não fixe outro número no lugar d
 Quando a projeção usa dado histórico para taxa, custo complementar, piso ou premissa, liste cada referência: oportunidade, ponto de contato, grupo, localidade, período ou registro.
 
 Separe referência histórica, período de referência projetado e parâmetro atual. Premissa que veio só dos parâmetros não ganha histórico. Não invente referência. A tabela da resposta omite as `Colunas omitidas na tabela da projeção`.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

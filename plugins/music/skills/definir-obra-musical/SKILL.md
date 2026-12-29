@@ -4,10 +4,9 @@ description: Cadastra ou revisa obra musical a partir de composição, letra, ca
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.2.0"
   related:
     - definir-fonograma
-    - evoluir-habilidade
     - procurar-fonte-de-dados
 ---
 
@@ -35,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "1.ª linha do refrão": ""
   "Letra autenticada": ""
   "Letra sem autoria": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -94,10 +92,6 @@ Mostre o plano e as pendências, e espere a confirmação. Depois crie a página
 ### Passo 5
 
 Releia a página gravada e confira cada campo contra o plano. Corrija o que divergir. Entregue o link da página, o que foi gravado e as pendências, cada uma com quem a resolve.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

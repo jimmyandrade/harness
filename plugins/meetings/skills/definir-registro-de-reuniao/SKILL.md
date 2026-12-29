@@ -3,12 +3,11 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.18.2"
+  version: "0.19.0"
   related:
     - definir-agenda
     - definir-grafia
     - definir-pessoa
-    - evoluir-habilidade
     - identificar-duplicata
     - levantar-gravacoes-de-reunioes
     - mesclar-registro
@@ -35,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Assuntos fora do resumo": ""
 "Confirmar antes de escrever na descrição": "sim"
 "Título da seção de resumo": "Resumo da reunião"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -166,10 +164,6 @@ Registro sem título em heading de nível 1, sem a extensão certa ou com nome o
 Se a pessoa quer o resumo na descrição do evento da agenda, use o evento que o Passo 3 achou, e só ele. A descrição de um evento com convidados fica visível a outras pessoas. Com `Confirmar antes de escrever na descrição` em `sim`, mostre o texto exato e o evento de destino, e só grave depois que a pessoa confirmar aquela atualização, para aquele evento.
 
 Anexe o texto ao que já existe, numa seção separada com o `Título da seção de resumo`, com `definir-agenda`, e releia o evento para conferir que o texto antigo continua lá. Não sobrescreva, não resuma e não apague o que estava escrito. Use só o necessário para identificar o evento e não busque nem exponha outro dado dos participantes.
-
-### Passo 11
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

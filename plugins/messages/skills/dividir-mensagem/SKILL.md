@@ -3,11 +3,10 @@ name: dividir-mensagem
 description: Decide como o rascunho de uma mensagem sai, em mensagens curtas por ideia, numa só ou em partes numeradas pelo limite de caracteres, e devolve as mensagens na ordem do envio com a contagem de cada uma. Usada quando um texto de WhatsApp vai ser mostrado ou enviado, ou quando passa do limite. Não serve para escrever o texto, enviar a mensagem nem decidir o tom.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
     - enviar-mensagem-no-whatsapp
     - comunicar-novidade-do-produto
-    - evoluir-habilidade
 ---
 
 # Dividir mensagem
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Limite de caracteres da última mensagem": 60
 # `Limite de caracteres por mensagem` é o tamanho acima do qual o canal corta a mensagem com "Ler mais" e quem lê perde o fim. Cada mensagem enviada cabe nele, e o padrão vale quando o projeto não muda o número. O limite vale para todo tipo de rascunho.
 "Limite de caracteres por mensagem": 600
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -74,10 +72,6 @@ O limite vale para todo rascunho, inclusive os de `Mensagem única para`, o comu
 Devolva as mensagens na ordem do envio, numeradas (Mensagem 1, Mensagem 2), com a contagem de caracteres de cada uma, para o sim da pessoa valer para elas. Cada parte sai inteira, depois da anterior, uma de cada vez.
 
 Mostre cada mensagem num bloco de código próprio, na ordem do envio, para o texto inteiro ficar à vista e a formatação do canal sobreviver à cópia. Uma mensagem por assunto quando o texto vai dividido. Um texto em partes leva "Mensagem N de M" e a contagem de caracteres de cada bloco.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

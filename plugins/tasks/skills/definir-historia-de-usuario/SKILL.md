@@ -3,14 +3,13 @@ name: definir-historia-de-usuario
 description: Escreve, revisa e refina a história de usuário de uma demanda que muda a experiência de uma pessoa em qualquer ponto de contato do negócio, não só no site, com os critérios de aceitação e todos os textos da interface no tom de voz. Usada quando a demanda afeta um cliente, um público ou um parceiro, mesmo sem dizer história. NÃO serve para cadastrar a tarefa, abrir a issue nem triar a demanda.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-issue-do-github
     - definir-tarefa
     - procurar-tarefa
     - redigir-com-tom-de-voz
     - escrever-documento-do-repositorio
-    - evoluir-habilidade
   models:
     - historia-de-usuario
     - especificacao-de-funcionalidade
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade de contexto da tarefa": ""
 # `Propriedades de evidência da tarefa` são as propriedades da tarefa que guardam a evidência de um bug, como o print, os links e o arquivo. Vazio: a skill pergunta os nomes antes de gravar.
 "Propriedades de evidência da tarefa": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -66,10 +64,6 @@ Quando a história nasce de um bug, como um erro, um print, um vídeo, um regist
 ### Passo 6
 
 Quando a entrega sai, cada critério de aceitação vira um requisito numerado no `spec.md` da funcionalidade, no modelo de saída `especificacao-de-funcionalidade`. Com o plugin `engineering`, siga `escrever-documento-do-repositorio`. A história continua na tarefa como registro da demanda.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

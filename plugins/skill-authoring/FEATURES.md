@@ -49,7 +49,7 @@ Skills of the `skill-authoring` plugin, to write skills: creating, describing, r
   - Does not edit code, write a non-skill page, only tune a description, or write the skill page in Notion
   - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
   - Cites another skill by its name between backticks, or in a Mermaid diagram node, so the checker and the skill graph recognize the citation
-  - Gives every new skill the `Modo de aprendizado` parameter and a last step that hands over to evoluir-habilidade
+  - Gives a new skill no parameter and no step about learning from a run, which the project instructions say once for every skill; the checker rejects both
   - Groups the sentences of one theme on a line and separates themes with a blank line, so the text reads easily and a change shows in the diff, and keeps a command out of the step
 - **Test Criteria**:
   - [x] The skill is present at that path

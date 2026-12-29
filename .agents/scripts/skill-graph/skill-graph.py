@@ -12,7 +12,6 @@ Each plugin with skills, in plugins/<plugin>/skills, gets plugins/<plugin>/READM
 a group named after the plugin with its skills and their arrows, and, for each
 source outside it (the core or the project, then each other plugin), a group with
 only the skills its skills point to. In a project, the core skills form one group.
-The skills in HIDDEN get no node and no arrows.
 A skill that lists metadata.related draws solid arrows to those skills. A skill
 without that list draws dotted arrows to the skills its body cites: names between
 backticks in prose, or names in a Mermaid diagram.
@@ -31,10 +30,6 @@ from pathlib import Path
 import yaml
 
 README = Path(".agents") / "skills" / "README.md"
-
-# Skills every skill may call at the end. Drawn, they would add an arrow from almost every
-# node and push the graph over Mermaid's edge limit, so they get no node and no arrows.
-HIDDEN = {"evoluir-habilidade"}
 
 
 def load_parameters():
@@ -93,8 +88,6 @@ def read_folder(folder: Path, layer: str, group: str) -> list[Skill]:
         metadata = front.get("metadata") or {}
         related = metadata.get("related")
         name = str(front.get("name") or path.parent.name)
-        if name in HIDDEN:
-            continue
         skills.append(
             Skill(
                 name=name,

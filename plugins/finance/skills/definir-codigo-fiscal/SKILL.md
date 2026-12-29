@@ -5,9 +5,8 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   related:
-    - evoluir-habilidade
     - identificar-duplicata
 ---
 
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Status validado por pessoa": "Validado"
 # `Critério de desempate`: como escolher entre duas posições que cabem. Vazio, a pessoa escolhe. `menor tributação` prefere a posição com a menor carga dos tributos que o regime da empresa paga. `menos orientado a gênero` prefere a posição que não divide por uso masculino ou feminino. Vários critérios, separados por vírgula, valem na ordem.
 "Critério de desempate": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -102,10 +100,6 @@ Se a variação ainda não tiver o campo, ligue ao produto, diga que a ligação
 Não crie a propriedade.
 Na loja online, o código vai no campo de código harmonizado do país da variante, com os oito dígitos do NCM. O campo geral guarda só o código internacional, de seis dígitos.
 A lista de códigos é a fonte: a loja recebe o código na publicação, e você não o edita direto na loja.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -4,12 +4,11 @@ description: Classifica remetentes de spam por uma árvore de decisão, grava a 
 compatibility: Requer Python 3 para montar as listas.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - definir-filtro-de-email
     - organizar-emails
     - procurar-email
-    - evoluir-habilidade
 ---
 
 # Bloquear remetente de spam
@@ -51,7 +50,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Espelhar a URL do Chrome nos remetentes` é `sim` ou `não`. `sim` põe todo domínio da lista de URL do Chrome também na lista de remetentes, sem esquema nem caminho.
 "Espelhar a URL do Chrome nos remetentes": "sim"
 "Perguntas por lote": 4
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -123,10 +121,6 @@ Ponha ao lado de cada lista o link da tela dela, lido de `Tela de remetentes blo
 Nunca entre na tela do Admin para alterá-la: é configuração de segurança da organização, e quem cola e salva é a pessoa. Diga quantas entradas há em cada lista e o que ficou sem decisão.
 
 Quando a pessoa disser que colou e salvou, e a tela estiver aberta no navegador na conta certa, confira só lendo: com a caixa de edição fechada, recarregue a página e compare a contagem com a esperada. Sem a tela, não afirme que o bloqueio vale: você não leu. Uma contagem igual não prova o conteúdo, e a conferência do conteúdo é a da caixa de edição, antes de salvar.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

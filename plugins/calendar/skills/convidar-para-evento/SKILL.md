@@ -3,7 +3,7 @@ name: convidar-para-evento
 description: Convida uma pessoa ou um grupo para uma reunião, um show, uma feira ou um lançamento, lendo o evento da agenda e mandando o convite pelos canais que alcançam a pessoa, só com o sim da pessoa. Usada quando alguém deve ser convidado ou confirmou uma call. Não serve para criar o evento, cadastrar o convidado nem ler a conversa.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - enviar-mensagem-no-whatsapp
     - acompanhar-resposta-no-whatsapp
@@ -12,7 +12,6 @@ metadata:
     - definir-convidado
     - definir-pessoa
     - anexar-arquivo-no-whatsapp
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - definir-janela-de-contato
 ---
@@ -27,7 +26,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Convite multicanal": "sim"
 # `Canais do convite em ordem de preferência` lista os canais do convite: `WhatsApp` e `Google Agenda`. Com `Convite multicanal` em `não`, a conversa em que o compromisso foi combinado manda mais que esta lista, e sem conversa de origem vale o primeiro canal dela.
 "Canais do convite em ordem de preferência": ["WhatsApp", "Google Agenda"]
-"Modo de aprendizado": "perguntar"
 # Globais: os nomes das propriedades da lista de pessoas que guardam a janela de contato. Vazio não impõe regra.
 "Dias sem contato": ""
 "Sem contato a partir de": ""
@@ -86,7 +84,7 @@ Convite pelo Google Agenda: a pessoa entra como convidada do evento por `definir
 
 ### Passo 5
 
-Quando o convite espera resposta, siga `acompanhar-resposta-no-whatsapp` para o WhatsApp. Para o Google Agenda, a resposta aparece na participação do convidado, e `definir-convidado` a registra. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Quando o convite espera resposta, siga `acompanhar-resposta-no-whatsapp` para o WhatsApp. Para o Google Agenda, a resposta aparece na participação do convidado, e `definir-convidado` a registra.
 
 ## Problemas comuns
 

@@ -3,9 +3,8 @@ name: liberar-espaco-em-disco
 description: Use essa habilidade sempre que o disco do computador estiver cheio, um comando falhar por falta de espaço, ou for liberar espaço sem perder arquivo, mesmo sem dizer disco. NÃO use para apagar arquivo da pessoa, limpar worktree antigo de sessão, nem organizar pastas.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
-    - evoluir-habilidade
     - limpar-copias-de-trabalho
 ---
 
@@ -13,10 +12,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -53,10 +49,6 @@ flowchart LR
   C -->|sim| D[Diga que o swap ocupou o espaço]
   C -->|não| E[Peça o Monitor de Atividade, aba Disco, por bytes gravados por segundo]
 ```
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

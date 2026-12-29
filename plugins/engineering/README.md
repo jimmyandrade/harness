@@ -45,6 +45,9 @@ flowchart LR
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
+  subgraph core["Core"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -121,6 +124,7 @@ flowchart LR
   criar_copia_de_trabalho --> criar_commit
   criar_copia_de_trabalho --> criar_habilidade
   criar_copia_de_trabalho --> criar_pull_request
+  criar_copia_de_trabalho --> evoluir_habilidade
   criar_copia_de_trabalho --> levantar_ambiente_do_repositorio
   criar_copia_de_trabalho --> limpar_copias_de_trabalho
   criar_pull_request --> atualizar_branch_do_pull_request

@@ -3,7 +3,7 @@ name: migrar-habilidade-legada
 description: Leva para as habilidades do harness o que uma página de habilidade legada ensina, qualquer que seja a estrutura dela, sem perder regra, e risca na página o que foi migrado. Usada quando a pessoa quer migrar uma habilidade antiga ou saber o que falta dela, mesmo sem dizer migração. NÃO serve para criar uma habilidade do zero nem para migrar dados ou código.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -25,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Status a migrar": "A migrar"
 "Status em migração": "Em migração"
 "Status migrado": "Migrado"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -74,10 +73,6 @@ Com o pull request aberto, risque na página só os trechos que ele ou a fonte d
 Grave `Status migrado` só com o pull request mesclado e todo trecho migrado riscado. A página em que nada precisou mudar também recebe `Status migrado`, com o que a cobre dito na resposta.
 
 Não apague a página: quem apaga é a pessoa. Diga o que ficou sem risco e por quê, e se ela já pode ser apagada.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

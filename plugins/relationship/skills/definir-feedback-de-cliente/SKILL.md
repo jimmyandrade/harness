@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   aliases:
     - feedback
   models:
@@ -20,7 +20,6 @@ metadata:
     - definir-tarefa
     - definir-tecido
     - escrever-texto-de-produto
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-fonte-de-dados
     - procurar-resposta-pronta
@@ -37,7 +36,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Playbooks de reclamação` lista os links dos playbooks que dizem como proceder diante de reclamação e de feedback. Aceita vários. Vazio, a habilidade orienta pelo registro e pelas listas e diz que nenhum playbook foi indicado.
 "Playbooks de reclamação": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -106,8 +104,6 @@ O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempr
 ### Passo 9
 
 Responda o que foi registrado, com o link do registro e o da pessoa, a peça e as fibras lidas, a resposta sugerida e o que ficou pendente.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

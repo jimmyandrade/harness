@@ -4,14 +4,13 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - ler-perfil-social
   related:
     - analisar-perfil-social
     - definir-perfil-social
     - reconhecer-imagem
-    - evoluir-habilidade
 ---
 
 # Capturar perfil social
@@ -38,7 +37,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Amostra de destaques": 3
 # `Destaques com a conta logada` é `perguntar`, `sempre`, `automático` ou `nunca`. Abrir um destaque com a conta logada pode mostrar essa conta como quem viu, para a pessoa dona do perfil. `perguntar` diz isso uma vez por leitura, com o nome da conta e o número de destaques, e espera o sim. Com o sim, segue como `automático`. `sempre` abre todos sem perguntar. `automático` abre sem perguntar a amostra e decide pelos demais. `nunca` não abre.
 "Destaques com a conta logada": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -92,10 +90,6 @@ Em cada post, leia o rótulo da plataforma, como "Conteúdo de IA", e os contado
 Devolva a evidência, com o post ou o destaque e a data de cada item, e os limites da leitura. Os limites dizem quantos destaques o perfil tem, quantos abriu, quantos quadros leu de cada um e quais abriram pretos. Dizem o que cada parâmetro fez e, no modo automático, o que decidiu e por quê. Contam os posts abertos, os que só viu na miniatura e o total do perfil, dizem quando foi o `Teto de posts por leitura` que parou a leitura, dizem se leu os reposts e quanto varreu do total quando o limite parou a leitura. Dizem também com qual conta leu e o que ficou de fora sem o login.
 
 Não escreva que um tema não aparece no perfil quando o alcance foi `nunca`, `nenhum` ou uma amostra pequena do total, nem que leu um post que só viu na grade.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

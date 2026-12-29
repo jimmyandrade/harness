@@ -4,13 +4,12 @@ description: Configura um harness de negócio novo seguindo os runbooks do core,
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
     - levantar-ambiente-do-repositorio
     - definir-issue-do-github
     - criar-pull-request
     - usar-gerenciador-de-senhas
-    - evoluir-habilidade
 ---
 
 # Configurar harness de negócio
@@ -27,7 +26,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Claude Code"
   - "Cursor"
   - "Codex"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -101,10 +99,6 @@ No GitHub App da release, confira além do runbook:
 Quando uma tela difere do runbook, guarde os prints, os do próprio agente quando ele opera o navegador, e, ao terminar, abra a issue por `definir-issue-do-github` e o pull request por `criar-pull-request` no core. As duas vêm do plugin `engineering`: sem ele, entregue o texto pronto da issue à pessoa.
 Recorte cada print na área que importa e tire nome de pessoa, de negócio, de espaço de trabalho, de espaço de equipe e de conexão.
 Um print com segredo visível não entra: peça outro.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

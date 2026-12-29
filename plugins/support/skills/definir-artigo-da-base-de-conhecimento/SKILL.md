@@ -4,14 +4,13 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
     - definir-historia-de-usuario
     - definir-tarefa
     - definir-politica
-    - evoluir-habilidade
     - formalizar-decisao
     - levantar-fatos-na-fonte
 ---
@@ -47,7 +46,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Fonte interna"
 # `Fonte de estratégia e cultura` é o nome ou o endereço da página com a estratégia, a tática e a cultura do negócio. Vazio não consulta nada.
 "Fonte de estratégia e cultura": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -184,10 +182,6 @@ A mensagem final da resposta traz o link de cada artigo criado ou alterado, em m
 Logo depois, a mesma mensagem lista os artigos que a base já tem, cada um com o título como link, e marca os do turno como criado ou atualizado. A pessoa vê o conjunto sem precisar pedir.
 O link escrito antes de um quadro de encerramento, como o de `wrap_up`, ou "o link está acima" não conta, porque a pessoa pode não ver esse trecho.
 Uma página publicada sem link na mensagem final deixa o turno aberto.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

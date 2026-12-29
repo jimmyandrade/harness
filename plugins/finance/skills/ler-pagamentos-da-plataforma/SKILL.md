@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
@@ -21,10 +21,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -92,10 +89,6 @@ Diga em qual conta e em qual plataforma a leitura foi feita.
 A hospedagem e a despesa são gravadas por quem chamou esta habilidade, como `cotar-hospedagem`, `definir-hospedagem` e `lancar-despesa-da-empresa` mandam.
 
 Plataforma que ainda não tem caminho aqui: leia pela mesma sequência, a partir da lista de pagamentos da conta, e proponha acrescentar o caminho dela por `evoluir-habilidade`.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

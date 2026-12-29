@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -16,7 +16,6 @@ metadata:
     - definir-pessoa
     - definir-tarefa
     - criar-oportunidade
-    - evoluir-habilidade
     - acompanhar-itens-do-ponto-de-contato
     - procurar-inscricao
     - procurar-oportunidade
@@ -30,7 +29,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Estrutura de exposição a perguntar` diz o que perguntar à organização sobre o que a marca pode levar, quando o convite não traz. Vazio, não pergunta.
 "Estrutura de exposição a perguntar": ""
 # `Pessoa que responde pela empresa` é o nome da pessoa dona que responde pela marca nas inscrições. Vazio, e com mais de uma dona, pergunta.
@@ -124,10 +122,6 @@ A aba de confirmação do formulário guarda o link para editar a resposta. Não
 Quando o convite ou o pedido de inscrição chegou por e-mail da organização, responda esse e-mail logo depois do envio, confirmando a inscrição, com o print da tela de confirmação colado no corpo da mensagem e não só anexo, sem pedir o sim. O texto segue `redigir-com-tom-de-voz`, e a conversa recebe o rótulo de quem espera o retorno.
 O MCP conectado de e-mail pede a imagem em base64: recorte o print só na confirmação e reduza as cores antes de enviar, e leia a mensagem enviada para conferir que o anexo ficou com o tamanho do arquivo.
 Depois, marque a tarefa da exigência como feita com o aval da pessoa e, se a organização deve responder, siga `acompanhar-retornos-pendentes`.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

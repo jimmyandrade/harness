@@ -3,11 +3,10 @@ name: retomar-rascunho-pendente
 description: Guarda e retoma o rascunho de mensagem não enviado, mostrado inteiro sempre que é citado, em resposta ou em registro, e conferido na conversa antes de ser oferecido de novo. Usada quando um rascunho fica para outro turno ou a pessoa pergunta por um texto que ficou para trás. Não serve para escrever, dividir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - enviar-mensagem-no-whatsapp
     - ler-conversa-no-whatsapp
-    - evoluir-habilidade
 ---
 
 # Retomar rascunho pendente
@@ -18,7 +17,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Entrega dos rascunhos` é `chat` ou `artefato`. Com `artefato`, os rascunhos pendentes ficam numa página única, aberta no painel da sessão, com uma caixa de marcar o que já foi enviado.
 "Entrega dos rascunhos": "chat"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -50,10 +48,6 @@ Com `Entrega dos rascunhos` em `artefato`, o rascunho nunca fica só no chat: um
 O rascunho novo entra no fim e o enviado desce para `Já enviados`. Atualize a mesma página, leia a marca de cada registro antes de mudar a lista e nunca desmarque o que a pessoa marcou. A resposta cita a página.
 
 Sem a ferramenta de página, entregue no chat e diga isso.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

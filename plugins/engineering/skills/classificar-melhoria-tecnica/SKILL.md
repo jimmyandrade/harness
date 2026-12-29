@@ -3,9 +3,8 @@ name: classificar-melhoria-tecnica
 description: Decide se um item (card, PR, issue ou ideia) entra no documento de melhorias técnicas do time e em qual seção, com o motivo. Usada quando alguém pergunta se algo conta como melhoria técnica ou precisa registrar um item no documento. Não serve para priorizar itens nem para publicar a página.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
-    - evoluir-habilidade
     - priorizar-itens
 ---
 
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
     nome: "Governança"
     regra: "política, convenção e documentação de processo que não são melhoria técnica"
 "Detalhamento": "o documento não detalha: o detalhe fica numa issue ou num card, e o documento leva título curto, uma frase e o link"
-"Modo de aprendizado": "perguntar"
 ```
 
 Um projeto pode renomear, tirar ou acrescentar seções. Cada seção tem uma chave, e os destinos da árvore do projeto citam a chave. Uma seção do projeto também pode ter `repositório`, `destaque`, `status` e `regra`.
@@ -76,10 +74,6 @@ Decidido que entra, escolha a seção pela chave citada no destino da árvore. A
 Entregue, para cada item: `entra` ou `não entra`, a chave e o nome da seção, o status e o motivo em uma frase. O motivo cita a pergunta da árvore que decidiu. Diga quando a decisão é suspeita ou pede confirmação.
 
 Se o item não tem card nem issue, siga `Detalhamento`: o documento aponta para um card ou uma issue, e quem criar o registro é a pessoa. Não edite o documento: esta habilidade classifica e entrega a decisão.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

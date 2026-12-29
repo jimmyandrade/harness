@@ -32,6 +32,9 @@ flowchart LR
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     responder_comentario["responder-comentario"]
   end
+  subgraph core["Core"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -154,6 +157,7 @@ flowchart LR
   responder_comentario --> definir_pessoa
   responder_comentario --> definir_vocabulario
   responder_comentario --> escrever_legenda_do_post
+  responder_comentario --> evoluir_habilidade
   responder_comentario --> perfilar_tom_de_voz
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz

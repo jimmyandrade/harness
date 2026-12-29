@@ -3,10 +3,9 @@ name: preparar-tarefa-do-pull-request
 description: Garante a tarefa da demanda antes do pull request e confere se a descrição de qualquer card segue o modelo do tipo. Usada quando falta a tarefa, quando o PR já existe sem ela, ao implementar uma issue e ao escrever ou editar um card, mesmo subtarefa. Não cria sozinha nem escolhe o projeto por um card parecido. Não serve para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - definir-tarefa
-    - evoluir-habilidade
     - formalizar-decisao
     - levantar-contexto-do-pull-request
     - priorizar-itens
@@ -53,7 +52,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Registro dos vínculos": ""
 # `Lentes de revisão` lista critérios que você aplica ao redigir, sem citá-los no texto.
 "Lentes de revisão": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -130,10 +128,6 @@ Ligue a tarefa ao PR. Entregue a chave nova para o nome da branch e para o títu
 Quando a tarefa é bloqueada por outra, registre o bloqueio pelas `Regras de bloqueio`. Ao desbloquear, desfaça o que for marca e mantenha o vínculo como histórico.
 
 Devolva a chave e o endereço da tarefa a quem chamou.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

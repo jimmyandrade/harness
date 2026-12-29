@@ -4,12 +4,11 @@ description: Cadastra, atualiza, revisa e consulta um look e as peças que o com
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - cadastrar-foto-de-moda
     - identificar-duplicata
     - procurar-fonte-de-dados
-    - evoluir-habilidade
 ---
 
 # Cadastrar look
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de produtos": ""
 # `Mínimo de peças no look` é quantas peças confirmadas o cadastro exige para ser concluído.
 "Mínimo de peças no look": 2
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -60,8 +58,6 @@ Numa consulta, responda as peças confirmadas e as fotos do look, e diga o que a
 ### Passo 5
 
 Entregue o link do registro e o que ficou sem preencher ou confirmar.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

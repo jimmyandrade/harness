@@ -4,12 +4,11 @@ description: Cadastra, atualiza e revisa uma coleção ou um drop, com conceito,
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - cadastrar-look
     - identificar-duplicata
     - procurar-fonte-de-dados
-    - evoluir-habilidade
 ---
 
 # Cadastrar coleção
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes de referência de coleção": []
 # `Propriedade dos arquivos da coleção` é onde ficam mídias e documentos gerais da coleção.
 "Propriedade dos arquivos da coleção": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -78,8 +76,6 @@ Antes de dizer que terminou, confira as propriedades e os comentários em todas 
 ### Passo 6
 
 Entregue o link de cada registro, o que ficou sem preencher e os arquivos que faltam. Os looks da coleção seguem `cadastrar-look`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

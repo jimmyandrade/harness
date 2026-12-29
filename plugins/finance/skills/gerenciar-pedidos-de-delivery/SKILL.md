@@ -3,12 +3,11 @@ name: gerenciar-pedidos-de-delivery
 description: Gerencia os pedidos de comida feitos num aplicativo de entrega, numa viagem ou em qualquer período. Lê o histórico, decide de quem é cada pedido pelo endereço, confere contra as despesas lançadas e aponta o que falta cadastrar. Usada quando a pessoa pergunta se os pedidos estão lançados, ou ao fechar a prestação de contas. NÃO serve para lançar a despesa nem cadastrar a viagem.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - conferir-pedidos-da-viagem
   related:
     - definir-viagem
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
     - lancar-despesa-pessoal
@@ -19,10 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -64,10 +60,6 @@ Entregue a lista dos pedidos do recorte com estabelecimento, data, valor pago e 
 Para cada pedido não lançado, siga `lancar-despesa-da-empresa`, com a viagem quando houver, usando o comprovante que a pessoa já trouxe. O print do detalhe do pedido é o comprovante: anexe-o à despesa, sem deixá-lo como pendência. O que faltar de evidência fica como pendência dita na resposta. Sem o total pago, não grave: o pedido fica na lista com o que falta pedir. Para o lançamento fora do recorte, complemente o vínculo na mesma despesa, sem criar outra. Se a pessoa disser que um pedido era pessoal, siga `lancar-despesa-pessoal`.
 
 Antes de gravar cada pedido, busque a despesa pelo número do pedido, pelo valor e pela data em todas as despesas, não só nas da viagem. Escolha a viagem cujo período contém a data de criação do pedido: duas viagens ao mesmo destino, em meses diferentes, não se misturam. Sem o endereço no detalhe, a pessoa confirma que o pedido é da viagem, e o endereço fica dito como pendência na despesa.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,7 +3,7 @@ name: criar-commit
 description: Use essa habilidade sempre que terminar um trabalho que mudou o repositório ou for commitar, separar commits ou escrever a mensagem, mesmo sem dizer commit. NÃO use para push, abrir PR, rebase nem merge (use criar-pull-request).
 metadata:
   author: jimmyandrade
-  version: "0.24.1"
+  version: "0.25.0"
 ---
 
 # Criar commit
@@ -24,7 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Comando de lint dos arquivos tocados": ""
 # `Criar pull request ao terminar`: `rascunho` abre em rascunho e não pede revisão. `sim` abre pronto. `não` espera pedido. O merge não entra aqui.
 "Criar pull request ao terminar": "rascunho"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -114,7 +113,6 @@ Não escreva que a habilidade ficou para este pedido, nem para depois.
 ### Passo 8
 
 Se o fluxo parou sem seguir `criar-pull-request`, siga `sincronizar-status-da-tarefa`.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

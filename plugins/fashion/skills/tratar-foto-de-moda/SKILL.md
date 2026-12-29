@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Melhora uma foto de moda que já existe, com recorte, fundo, luz, alinhamento e limpeza, sem criar outra imagem. Usada ao tratar, corrigir ou revisar uma foto de peça ou look. NÃO serve para gerar imagem nova, registrar ou classificar a foto nem publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.21.0"
   related:
     - gerar-foto-de-moda
     - gerar-imagem-com-ia
@@ -13,7 +13,6 @@ metadata:
     - recortar-fundo-de-imagem
     - enquadrar-foto-de-produto
     - escrever-link
-    - evoluir-habilidade
   models:
     - revisao-de-foto-de-moda
 ---
@@ -30,7 +29,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Feedbacks até a aprovação": ""
 # `Fundo do produto isolado`: `transparente` (PNG com alfa; branco só em canal sem alfa) ou `branco`.
 "Fundo do produto isolado": "transparente"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -70,8 +68,6 @@ Com pessoa modelo, a identidade é a restrição primária: não mude rosto, cab
 ### Passo 4
 
 Leia o modelo de saída `revisao-de-foto-de-moda` quando for gerar a saída. Revise por ele antes de salvar como aprovada e registre por ele. Uma imagem que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -2,7 +2,7 @@
 name: skill-md
 description: Formato do SKILL.md de uma habilidade, com o frontmatter, as seções na ordem, o bloco de parâmetros, os passos, os problemas comuns, os exemplos e as pegadinhas.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -35,7 +35,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `<Parâmetro>` é `<valor>` ou `<outro valor>`. <O que cada valor faz.>
 "<Parâmetro>": "<padrão>"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -46,7 +45,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo <N>
 
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+<O que o agente entrega à pessoa.>
 
 ## Problemas comuns
 
@@ -88,9 +87,9 @@ O frontmatter tem `name`, `description` e `metadata`. `metadata.author` é a org
 
 As seções vêm nesta ordem: `Parâmetros de configuração`, `Instruções`, `Problemas comuns`, `Exemplos de entrada e saída`, `Casos-limite`, `Pegadinhas` e `Scripts disponíveis`. Não há prefácio que repita a descrição.
 
-O bloco `yaml` de parâmetros inclui `"Modo de aprendizado": "perguntar"`. A explicação de um parâmetro fica no comentário YAML na linha de cima da chave, nunca no texto do passo nem num parágrafo depois do bloco. No comentário, o nome do parâmetro e cada valor possível ficam entre crases. O passo cita a chave. Valor que muda de um projeto para outro, como pasta, caminho ou nome de banco, vira parâmetro.
+Uma skill sem parâmetro troca o parágrafo e o bloco `yaml` pela frase `Esta habilidade não tem parâmetros.`. A explicação de um parâmetro fica no comentário YAML na linha de cima da chave, nunca no texto do passo nem num parágrafo depois do bloco. No comentário, o nome do parâmetro e cada valor possível ficam entre crases. O passo cita a chave. Valor que muda de um projeto para outro, como pasta, caminho ou nome de banco, vira parâmetro.
 
-Cada heading de nível 3 em `Instruções` é `Passo 1`, `Passo 2`, na ordem e sem sufixo de letra. O último passo manda seguir `evoluir-habilidade` conforme `Modo de aprendizado`. Roteamento para outra habilidade, ou mais de um desfecho, fica num flowchart Mermaid no sentido configurado. Um caminho de cliques numa tela também: um nó por tela, campo ou botão, com o nome que aparece na tela, e as armadilhas numa lista curta depois.
+Cada heading de nível 3 em `Instruções` é `Passo 1`, `Passo 2`, na ordem e sem sufixo de letra. A skill não tem passo nem parâmetro sobre aprender com a execução: as instruções do projeto dizem isso uma vez, para todas. Roteamento para outra habilidade, ou mais de um desfecho, fica num flowchart Mermaid no sentido configurado. Um caminho de cliques numa tela também: um nó por tela, campo ou botão, com o nome que aparece na tela, e as armadilhas numa lista curta depois.
 
 Cite outra habilidade pelo nome entre crases, ou no nó de um flowchart, e liste-a em `metadata.related`. Cite um modelo de saída numa frase, ``Leia o modelo de saída `<nome>` quando for gerar a saída.``, e liste-o em `metadata.models`. O texto não cita arquivo nem caminho, a não ser ao apontar um modelo de entrada, ao propor `references/` quando a skill passaria do limite, e em `Scripts disponíveis`. O texto diz "instruções do projeto", sem citar arquivo, espaço de trabalho nem página.
 

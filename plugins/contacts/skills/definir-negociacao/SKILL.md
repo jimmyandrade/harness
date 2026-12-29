@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.1"
+  version: "0.19.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -14,7 +14,6 @@ metadata:
     - definir-empresa
     - definir-pessoa
     - diagnosticar-funil
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - registrar-atendimento
     - organizar-ponto-de-contato
@@ -35,8 +34,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-# `Modo de aprendizado` diz se a habilidade pergunta antes de evoluir ou evolui sozinha.
-"Modo de aprendizado": "perguntar"
 # `Ordem dos canais de execução` é a ordem em que a habilidade tenta ler ou enviar uma mensagem ou fazer uma inscrição. `MCP conectado` já responde na sessão; `MCP a conectar` é o servidor MCP oficial do serviço, ainda não ligado.
 "Ordem dos canais de execução": ["MCP conectado", "MCP a conectar", "linha de comando", "API", "navegador do app", "extensão do navegador"]
 ```
@@ -122,10 +119,6 @@ Antes de redigir ou enviar a retomada de um contato, leia nos comentários a dat
 Não presuma que o contato anterior foi no mesmo canal do atual: confirme o canal antes de escrever. O texto diz o canal certo, como "pelo Instagram", e não "por aqui" quando o canal mudou. Diga como o contato foi achado quando a pessoa contar, sem inventar a origem.
 
 Quando nenhuma fonte tem registro de contato, ou quando a pessoa pede para abordar uma empresa, organização ou pessoa, siga `abordar-contato`. O registro da troca, depois do envio, segue o Passo 3.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

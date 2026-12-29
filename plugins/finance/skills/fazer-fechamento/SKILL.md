@@ -4,13 +4,12 @@ description: Faz o fechamento financeiro de um ponto de contato, como evento, sh
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
     - criar-ponto-de-contato
     - definir-obrigacao-financeira
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - lancar-venda
     - organizar-ponto-de-contato
@@ -39,7 +38,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes": []
 # `Moeda` é a moeda das tabelas.
 "Moeda": "BRL"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -131,10 +129,6 @@ No intervalo, some o que ficou para pagar e para cobrar de todos os pontos.
 O gasto do intervalo sem ponto de contato aparece à parte. Ele não entra em nenhum ponto.
 O acerto com o parceiro que passa do prazo segue `definir-obrigacao-financeira`.
 O lucro, a DRE e o fluxo de caixa do intervalo seguem `revisar-financas`.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

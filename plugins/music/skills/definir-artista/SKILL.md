@@ -4,12 +4,11 @@ description: Cadastra ou revisa um artista ou banda na base de artistas a partir
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - definir-empresa
     - definir-perfil-social
     - definir-pessoa
-    - evoluir-habilidade
     - procurar-artista
     - procurar-fonte-de-dados
 ---
@@ -50,7 +49,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "consentimento": ""
 "Campos sensíveis": []
 "Campos automáticos": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -127,10 +125,6 @@ flowchart LR
 ### Passo 6
 
 Releia a página gravada e confira cada campo contra o plano. Corrija o que divergir. Grave num comentário datado o que mudou na conversa com o artista, como a resposta enviada. Entregue o link da página, o que foi gravado e as pendências, cada uma com quem a resolve.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

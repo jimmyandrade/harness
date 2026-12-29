@@ -4,12 +4,11 @@ description: Abre, revisa, edita e traduz issues do GitHub pelo modelo e no idio
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.5"
+  version: "0.12.0"
   aliases:
     - definir-issue
   related:
     - criar-pull-request
-    - evoluir-habilidade
     - levantar-ambiente-do-repositorio
   models:
     - issue-do-github
@@ -28,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Material sem artifact": "perguntar"
 # `Agente de norma ou lei` é o agente que confirma uma regra de norma, lei ou regulamento, com o item e a fonte. Vazio, ou sem o plugin dele instalado, a regra entra na issue como ponto em aberto.
 "Agente de norma ou lei": "legal:assessoria-juridica"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -93,10 +91,6 @@ O artifact segue o `Idioma da issue` e, em repositório público, a mesma regra 
 O nome do artifact, depois do `#`, só aceita letras, números, espaços, pontos, hífens e sublinhados, e começa e termina em letra ou número. Qualquer outro sinal, como parênteses, faz o `gh` recusar esse anexo.
 Para mudar um artifact, edite o mesmo, que guarda a versão. Não apague para criar outro: a exclusão leva o histórico.
 Se a linha de comando do GitHub, o `gh`, estiver abaixo da 2.103 ou não estiver disponível, e não houver outra conexão que crie artifact, avise a pessoa e siga `Material sem artifact`. Com `perguntar`, proponha pôr o material na descrição, num comentário ou nos dois, e espere a escolha. Com `descrição` ou `comentário`, ponha o material lá.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

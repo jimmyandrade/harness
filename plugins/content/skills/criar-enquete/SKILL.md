@@ -3,7 +3,7 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, como a cidade, o repertório ou o interesse em participar, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia ou o post, nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   aliases:
     - sugerir-enquete-de-publico
   related:
@@ -12,7 +12,6 @@ metadata:
     - definir-campanha-de-conteudo
     - definir-grafia
     - definir-localidade-geografica
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - usar-whatsapp-web
 ---
@@ -36,7 +35,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Localidade-alvo": "todas"
 # `Intervalo para repetir pergunta` é o tempo mínimo, em dias, antes de repetir uma pergunta já feita.
 "Intervalo para repetir pergunta": 30
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -90,10 +88,6 @@ flowchart LR
   C -->|sim| D[Grave o texto publicado como saiu]
   C -->|não| E[Grave a versão aprovada]
 ```
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

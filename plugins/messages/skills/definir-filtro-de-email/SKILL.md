@@ -3,10 +3,9 @@ name: definir-filtro-de-email
 description: Cria, edita e confere filtros de e-mail. Testa o critério na conta, escolhe as ações sem esconder o que a pessoa quer ver e lê o filtro salvo de volta. Usada quando a triagem pede um filtro ou a pessoa quer mudar um. Não serve para classificar mensagens nem cancelar assinatura.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.14.0"
   related:
     - organizar-emails
-    - evoluir-habilidade
     - rotular-conversa
 ---
 
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "devolver a consulta"
 "Navegador para criar filtro": "navegador conectado, na conta da caixa"
 "Navegador do aplicativo para criar filtro": "só se a pessoa pedir"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -112,10 +110,6 @@ Não deduza o nome de uma etiqueta a partir de identificadores diferentes. Sem c
 Relate o caminho que criou o filtro, ou que nenhum criou, o filtro armazenado, as conversas conferidas e a aplicação automática futura.
 
 Relate também cada filtro excluído ou substituído, um por linha: o critério e as ações de antes, o filtro que ficou no lugar e o motivo. Diga o que se perdeu na troca, como uma ação que a importação recusou, e o tempo em que o critério ficou sem filtro.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

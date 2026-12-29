@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
@@ -11,7 +11,6 @@ metadata:
     - diagnosticar-funil
     - mencionar-pessoa
     - redigir-mensagem-para-uma-pessoa
-    - evoluir-habilidade
   models:
     - bilhete-de-compra
 ---
@@ -28,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Formas de prova e fechamento": []
 # `Fontes de venda` são os materiais do negócio sobre crescimento, vendas e funil de vendas e de marketing. Vazio: procure-os na fonte de dados do projeto; sem achar, siga só estas regras.
 "Fontes de venda": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -76,7 +74,6 @@ No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem in
 ### Passo 6
 
 Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a. Registre a troca por `definir-negociacao`. A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

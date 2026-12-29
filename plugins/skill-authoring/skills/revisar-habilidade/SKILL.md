@@ -3,7 +3,7 @@ name: revisar-habilidade
 description: Revisa uma skill já escrita e sinaliza descrição vaga, gatilho faltando ou problema de estrutura. Usada quando a pessoa quer ver o risco de disparar demais ou de menos, ou sugerir casos a partir do propósito, mesmo sem dizer revisar. NÃO serve para criar a primeira versão, executar o teste e editar a skill, só medir tamanho, nem gravar a página no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -19,10 +19,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -55,10 +52,6 @@ Não deve disparar: um tópico sem relação e um quase-acerto que o propósito 
 Funcional: cada critério de aceite já escrito, como `Exemplo` Gherkin em português. Cubra saída válida, chamada que sucede, erro tratado e limite, quando o propósito falar disso. Quem grava o arquivo é `evoluir-habilidade`.
 Comparação: o mesmo caso sem skill e com skill. Sem skill, idas e vindas, chamadas que falharam e tokens. Com skill, as perguntas que ainda faltaram.
 Quem grava e roda o disparo é `descrever-habilidade-ou-schema`. Quem grava o funcional e compara é `testar-habilidade`, e quem edita a skill é `evoluir-habilidade`. Quem cria a primeira versão é `criar-habilidade`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

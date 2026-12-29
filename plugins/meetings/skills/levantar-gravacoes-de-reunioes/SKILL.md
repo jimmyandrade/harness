@@ -3,10 +3,9 @@ name: levantar-gravacoes-de-reunioes
 description: Acha a fonte de uma reunião, o documento de anotações, o registro da ferramenta de reunião ou a gravação local, e diz de cada gravação se tem transcrição, registro e ata publicada e se já pode ser apagada. Usada quando a reunião não tem transcrição à mão ou a pessoa pede o levantamento das gravações. NÃO serve para transcrever, registrar nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - definir-registro-de-reuniao
-    - evoluir-habilidade
     - procurar-agenda
     - publicar-ata-de-reuniao
     - transcrever-audio-e-video
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pastas das gravações das reuniões": []
 # `Extensões das gravações` lista as extensões que contam como gravação.
 "Extensões das gravações": ["mov", "mp4", "m4a", "mp3", "wav"]
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -92,10 +90,6 @@ O arquivo da gravação nunca sobe para serviço externo, repositório nem pági
 
 Diga onde procurou: o documento de anotações, a ferramenta de reunião, cada pasta e a data que usou.
 Quando nada foi achado, diga isso e o que falta, como a pasta não configurada, e só então pergunte.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

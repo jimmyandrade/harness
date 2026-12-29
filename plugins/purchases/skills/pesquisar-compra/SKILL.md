@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - ler-conversa-no-whatsapp
     - cotar-hospedagem
@@ -13,7 +13,6 @@ metadata:
     - definir-empresa
     - definir-requisito-de-compra
     - definir-viagem
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - lancar-despesa-da-empresa
@@ -30,7 +29,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Quantidade de opções` é quantas opções a resposta recomenda. Menos de duas não dá o que comparar.
 "Quantidade de opções": 3
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -142,10 +140,6 @@ flowchart LR
 ```
 
 Ela não registra a compra, só encaminha. O que ela grava é o rastro da pesquisa: requisito, histórico e empresas.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

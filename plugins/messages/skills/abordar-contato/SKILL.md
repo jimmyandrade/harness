@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - definir-empresa
     - definir-negociacao
     - definir-pessoa
     - diagnosticar-funil
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - procurar-oportunidade
     - redigir-com-tom-de-voz
@@ -25,8 +24,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-# `Modo de aprendizado` diz se a habilidade pergunta antes de evoluir ou evolui sozinha.
-"Modo de aprendizado": "perguntar"
 # `Ordem dos canais de execução` é a ordem em que a habilidade tenta enviar uma mensagem ou fazer uma inscrição. Passa ao canal seguinte só quando o anterior não existe ou falha. `MCP conectado` é o servidor MCP que já responde na sessão; `MCP a conectar`, o servidor MCP oficial do serviço ainda não conectado.
 "Ordem dos canais de execução": ["MCP conectado", "MCP a conectar", "linha de comando", "API", "navegador do app", "extensão do navegador"]
 # `Posição sobre o serviço oferecido` é o que a marca afirma, na segunda etapa da resposta ao contato frio, sobre o serviço que o contato oferece, como não trabalhar com esse tipo de empresa. Vazio, a segunda etapa não toma posição.
@@ -93,10 +90,6 @@ Na etapa 1, escreva um parágrafo só, por quem fala pela marca, com nome e pape
 A etapa 2 só vem depois da resposta. Ela explica que quem quer conquistar cliente começa uma conversa e entende quem está do outro lado, e que conteúdo sem texto passa a impressão de spam em vez de abordagem de vendas. Diga também a posição da marca em `Posição sobre o serviço oferecido`.
 
 Os dois textos saem por `redigir-com-tom-de-voz` e só com o sim da pessoa. A conversa é registrada como `definir-negociacao` manda.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

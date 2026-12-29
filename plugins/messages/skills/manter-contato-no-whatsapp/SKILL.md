@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -11,7 +11,6 @@ metadata:
     - definir-empresa
     - definir-negociacao
     - definir-pessoa
-    - evoluir-habilidade
     - identificar-duplicata
     - perfilar-tom-de-voz
     - rotular-conversa
@@ -25,7 +24,6 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Salvar contato sem número salvo`: `sim` salva, na conta comercial, o número de uma conversa que ainda não está nos contatos. `não` deixa como está.
 "Salvar contato sem número salvo": "sim"
 # `Padrão do nome do contato` é o formato do nome salvo. O nome é o nome completo, com sobrenome, como a pessoa o passou ou como está na página dela. A organização é a empresa, o evento ou o lugar que liga a pessoa ao negócio.
@@ -113,10 +111,6 @@ A nota abre com o link da página da empresa no data source, também quando o as
 A empresa com mais de uma conversa, como um número de venda e outro de cobrança, recebe os rótulos e a nota com o link em cada uma, e a resposta lista cada conversa com o que ficou.
 
 O grupo em que a organização de uma participação nos coloca recebe a etiqueta dos grupos em triagem de `triar-conversas` e os rótulos de contexto, por `rotular-conversa`, assim que a pessoa avisa ou a lista o mostra, mesmo sem tarefa sobre ele. Sem essa etiqueta, a triagem não lê o grupo.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

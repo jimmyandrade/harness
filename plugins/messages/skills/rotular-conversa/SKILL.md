@@ -3,12 +3,11 @@ name: rotular-conversa
 description: Aplica, troca e tira rótulos e etiquetas de uma conversa de e-mail ou de WhatsApp, pela escolha da habilidade de origem, sem duplicar rótulo nem mexer no de uma ferramenta. Usada quando outra habilidade lê ou responde uma conversa, ou o estado dela muda, mesmo sem dizer rótulo. Não serve para rotular pull request ou issue, decidir o assunto da conversa, hashtags nem categorias de conteúdo.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   aliases:
     - rotular-item
   related:
     - definir-filtro-de-email
-    - evoluir-habilidade
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
     - organizar-emails
@@ -35,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "Sem fit": ""
 # `Etiquetas de contexto` lista os assuntos pelo caminho do e-mail, como `Áreas/Feiras`. Guarda só categorias, nunca um fato: o rótulo de uma oportunidade, de uma edição, de uma empresa ou de uma pessoa específica se cria e se aplica no sistema, mas não se guarda aqui.
 "Etiquetas de contexto": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -114,10 +112,6 @@ O rótulo de estado acompanha o estado. Quando o estado muda, como uma conta que
 
 Leia a conversa de volta e confira os rótulos salvos.
 Na resposta, diga os rótulos aplicados, os tirados e os que faltaram.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

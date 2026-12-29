@@ -3,23 +3,19 @@ name: formatar-texto-no-navegador
 description: Formata o texto que vai a um aplicativo web pelo navegador, só depois de esgotar os outros canais de execução, pelos comandos do editor da página, confere o HTML antes e depois de enviar e corrige pela edição o formato que não pegou. Usada por qualquer habilidade que envia, comenta ou edita texto pelo navegador. NÃO serve para redigir o texto, decidir se envia nem outras tarefas do navegador.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - enviar-mensagem-no-slack
     - escrever-link
     - mencionar-pessoa
     - usar-whatsapp-web
-    - evoluir-habilidade
 ---
 
 # Formatar texto no navegador
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -64,7 +60,6 @@ Diga à pessoa o que corrigiu, com o link da mensagem. Quando o destino está si
 ### Passo 5
 
 Uma armadilha nova de um aplicativo, como um atalho que não funciona, entra em `Pegadinhas` com o nome do aplicativo no começo. O que vale para qualquer editor vai nos passos.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

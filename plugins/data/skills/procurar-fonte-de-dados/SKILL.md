@@ -4,13 +4,12 @@ description: Acha o banco, a lista ou o campo que o projeto não define, e procu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - procurar-antes-de-perguntar
     - procurar-banco-de-dados
   related:
     - definir-fonte-de-dados
-    - evoluir-habilidade
     - identificar-duplicata
 ---
 
@@ -18,10 +17,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -49,10 +45,6 @@ Um campo dentro do banco segue o mesmo caminho: um só do tipo esperado, devolva
 ### Passo 3
 
 A primeira busca de um objeto, como uma página ou um registro, deixa de fora a lixeira e os itens arquivados. Sem resultado, proponha à pessoa uma segunda busca na lixeira e nos arquivados antes de dizer que o objeto não existe: alguém pode tê-lo apagado ou arquivado sem avisar. Mostre o objeto achado ali, com o link e onde está, e não o restaure nem o use sem o pedido da pessoa.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

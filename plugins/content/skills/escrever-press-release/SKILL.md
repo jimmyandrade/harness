@@ -3,10 +3,9 @@ name: escrever-press-release
 description: Escreve e revisa o release de música, álbum, show ou artista a partir de fatos confirmados. Usada quando a pessoa quer divulgar um lançamento à imprensa ou a uma premiação, mesmo sem dizer press release. NÃO serve para texto que vende, biografia, nem enviar o release.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - escrever-copywriting
-    - evoluir-habilidade
     - extrair-historia
     - redigir-com-tom-de-voz
   models:
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes do release": []
 # `Contato para a imprensa` é o nome, o e-mail e o telefone que entram no release.
 "Contato para a imprensa": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -90,10 +88,6 @@ Depois, confira cada item, corrija e repita até passar:
 ### Passo 6
 
 Entregue o release e, à parte, a lista `Sem conferir`, com as perguntas que faltam. O envio à imprensa só acontece com o sim da pessoa, para aquele texto e aquele destino.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

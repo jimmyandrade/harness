@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.3.0"
   related:
     - definir-cor
     - definir-empresa
     - definir-grafia
     - definir-lancamento-financeiro
     - definir-pessoa
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - lancar-despesa-da-empresa
@@ -26,7 +25,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de aviamentos`: uma página por aviamento, com nome, descrição curta, medidas em milímetros, relação de uso, responsável, empresas e variações de nome.
 "Banco de aviamentos": "Aviamentos"
@@ -117,7 +115,7 @@ Quando o aviamento pesa no custo do produto, garanta o registro em `Banco de cus
 
 ### Passo 11
 
-Na resposta, dê o link de cada página criada ou mudada, o que ficou pendente (empresa, responsável ou medida), os registros que pediram confirmação e a despesa consultada ou proposta. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Na resposta, dê o link de cada página criada ou mudada, o que ficou pendente (empresa, responsável ou medida), os registros que pediram confirmação e a despesa consultada ou proposta.
 
 ## Problemas comuns
 
