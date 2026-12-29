@@ -1,10 +1,10 @@
 ---
 name: bloquear-remetente-de-spam
-description: Classifica remetentes de spam por uma árvore de decisão, grava a decisão no banco do negócio e entrega as listas para colar no bloqueio de remetentes do Gmail e de URL do Chrome do Admin do Google. Usada quando a pessoa cola ou cita remetentes para bloquear. NÃO serve para filtro de caixa, marcar mensagem como spam nem salvar no Admin.
+description: Classifica remetentes de spam por uma árvore de decisão, grava a decisão no banco do negócio e entrega as listas para colar no bloqueio de remetentes do Gmail e de URL do Chrome do Admin do Google. Usada quando a pessoa cola ou cita remetentes para bloquear. NÃO serve para bloquear só parte dos e-mails de uma empresa, filtro de caixa, marcar mensagem como spam nem salvar no Admin.
 compatibility: Requer Python 3 para montar as listas.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - definir-filtro-de-email
     - organizar-emails
@@ -57,6 +57,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ## Instruções
 
 ### Passo 1
+
+Quando a pessoa quer parar de receber e-mails de uma empresa de verdade, em que ela pode ter cadastro, como banco, corretora ou loja, ou quer manter parte deles, isso não é spam: siga `definir-filtro-de-email` e pare aqui, sem pedir o banco. Na dúvida, busque o remetente na caixa: mensagem que chama a pessoa pelo nome ou fala da conta dela indica cadastro.
 
 Receba os remetentes. Sem `Banco de remetentes bloqueados`, peça o banco e pare. Se ele não estiver no workspace conectado, pare: não use o banco de outro workspace.
 
@@ -181,6 +183,14 @@ Se você entrar no Admin do Google para colar e salvar as listas, você altera u
 1. Entregue as duas listas prontas.
 2. Dê o link de cada tela e deixe quem cola e salva ser a pessoa.
 3. Se o navegador cair na tela de login, não entre na conta: diga que não leu a tela.
+
+### Empresa com cadastro tratada como spam
+
+Se você levar uma empresa em que a pessoa tem conta para o bloqueio de domínio, ela deixa de receber o aviso de cadastro vencido, o token e o contrato.
+
+1. Busque o remetente na caixa e veja se há aviso de conta.
+2. Com aviso de conta, siga `definir-filtro-de-email`.
+3. Não peça o banco de remetentes para isso.
 
 ## Exemplos de entrada e saída
 
