@@ -4,7 +4,7 @@ locale: en
 
 # finance
 
-Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, and how an amount is written. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -202,6 +202,18 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Properties**:
   - Lives at `plugins/finance/skills/enviar-comprovante-de-pagamento/SKILL.md`, at version 0.1.1
   - Does not record the payment, enter the expense, or write the rest of the message
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### escrever-valor-monetario
+- **Stability**: experimental
+- **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion
+- **Properties**:
+  - Lives at `plugins/finance/skills/escrever-valor-monetario/SKILL.md`, with the Notion rule that left the project instructions, as ADR 0029 decides
+  - Writes the value in `Formato do valor monetário` of the `Moeda`, with the cents of the source, never rounded; a sale price follows definir-formato-do-preco
+  - Writes only the number in a numeric property
+  - Escapes the dollar sign of a value in a Notion text, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field
+  - Writes another currency with its code and converts it only with a dated source
 - **Test Criteria**:
   - [x] The skill is present at that path
 

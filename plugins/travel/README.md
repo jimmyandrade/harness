@@ -22,7 +22,6 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escrever_valor_monetario["escrever-valor-monetario"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -36,6 +35,7 @@ flowchart LR
   end
   subgraph finance["finance"]
     definir_obrigacao_financeira["definir-obrigacao-financeira"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]

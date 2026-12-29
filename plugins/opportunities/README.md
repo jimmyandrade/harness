@@ -19,6 +19,7 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     garantir_ingresso["garantir-ingresso"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
@@ -185,6 +186,9 @@ flowchart LR
   definir_inscricao --> procurar_inscricao
   definir_inscricao --> procurar_oportunidade
   definir_inscricao --> rotular_conversa
+  definir_recurso_de_aprendizado --> definir_agenda
+  definir_recurso_de_aprendizado --> escrever_data
+  definir_recurso_de_aprendizado --> procurar_agenda
   garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa

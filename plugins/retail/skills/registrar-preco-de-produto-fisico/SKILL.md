@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.13.2"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -297,11 +297,11 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - Um produto que a busca não acha parece um produto que não existe. O conjunto não é produto, é look: procure-o em `Banco de looks`. Num canal, o nome pode ser o antigo: procure também por ele e pelo SKU, e só então diga que a busca não achou.
 - O nome do produto parece o grupo inteiro. O estoque do local define o grupo.
 - O preço dito no local parece valer para todo o tipo. Vale só para os que tinham estoque lá.
-- A sugestão de preço por IA da loja parece não deixar rastro. O histórico de publicações do app o guarda, e só se vê no painel.
+- A sugestão de preço por IA da loja parece não deixar rastro. O histórico de publicações do app o guarda, só no painel.
 - O histórico de versões da página não guarda tudo. O plano do Notion limita o prazo, e o preço antigo pode ficar fora.
 - A página do produto não tem só o preço de hoje. As versões do produto e da variação guardam preços antigos que o banco do histórico ainda não tem.
 - O produto com uma variação só parece pedir o cadastro de produto único. O cadastro é sempre com variações, para a nova entrar no mesmo produto.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: num texto, escreva `R\$ 62,87`, como manda `escrever-valor-monetario`, do plugin `finance`.
 
 ## Scripts disponíveis
 

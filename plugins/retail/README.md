@@ -40,7 +40,6 @@ flowchart LR
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escrever_valor_monetario["escrever-valor-monetario"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
@@ -70,6 +69,7 @@ flowchart LR
     conciliar_recebimento["conciliar-recebimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
   end

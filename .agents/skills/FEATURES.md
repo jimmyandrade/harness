@@ -85,18 +85,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
 
-### escrever-valor-monetario
-- **Stability**: experimental
-- **Description**: Write an amount of money in any text, answer, table, or property, in the project's currency format, as a raw number in a numeric property, and with the dollar sign escaped in Notion
-- **Properties**:
-  - Lives at `.agents/skills/escrever-valor-monetario/SKILL.md`, with the Notion rule that left the project instructions, as ADR 0029 decides
-  - Writes the value in `Formato do valor monetário` of the `Moeda`, with the cents of the source, never rounded; a sale price follows definir-formato-do-preco
-  - Writes only the number in a numeric property
-  - Escapes the dollar sign of a value in a Notion text, as in `R\$ 62,87`, because Notion reads the text between two plain dollar signs as a formula, and rereads the field
-  - Writes another currency with its code and converts it only with a dated source
-- **Test Criteria**:
-  - [x] The skill is present at that path
-
 ### definir-artigo-da-base-de-conhecimento
 - **Stability**: experimental
 - **Description**: Create, review, and update the knowledge-base article that answers a practical usage question
@@ -261,23 +249,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] A price change adds a row and an old row is never edited
   - [x] A group price lists the stock of the place and waits for confirmation
   - [x] An empty destination parameter makes the skill ask and not choose
-
-### definir-recurso-de-aprendizado
-- **Stability**: experimental
-- **Description**: Keep a class in the list of learning resources and on Google Calendar, linked to the opportunity
-- **Properties**:
-  - Lives at `.agents/skills/definir-recurso-de-aprendizado/SKILL.md`
-  - Stores the class as a page in the list of learning resources, linked to the opportunity, for the transcription and the notes
-  - Keeps that page in sync with the event on Google Calendar
-  - Searches the calendar by title variations before saying the resource is not registered
-  - Creates or updates the page from the event's date, times, title, location, meeting link, and description
-  - Links the page to the canonical opportunity or group when the relation is clear
-  - A class may be online or in person, and the difference waits for what the person teaches
-  - Leaves the day or week lookup to procurar-agenda, and the calendar event to definir-agenda
-  - Writes the weekday beside each class date in replies and descriptions, after checking it against the event date, time, and time zone, and keeps Data e hora as a valid start and end
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses the day or week lookup, creating or changing the Google Calendar event, registering the opportunity, organizing the contact point, and creating the task
 
 ### emitir-documento-oficial
 - **Stability**: experimental
