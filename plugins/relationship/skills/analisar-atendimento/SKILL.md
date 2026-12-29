@@ -4,7 +4,7 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.7"
+  version: "0.2.0"
   related:
     - consultar-vocabulario
     - priorizar-itens
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `tasks` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

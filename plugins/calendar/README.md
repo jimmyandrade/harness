@@ -30,7 +30,6 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    definir_tarefa["definir-tarefa"]
   end
   subgraph finance["finance"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
@@ -52,6 +51,9 @@ flowchart LR
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_oportunidade["procurar-oportunidade"]
     revisar_oportunidade["revisar-oportunidade"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
   end
   subgraph travel["travel"]
     definir_viagem["definir-viagem"]

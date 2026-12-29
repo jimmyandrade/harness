@@ -35,7 +35,6 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -57,6 +56,9 @@ flowchart LR
     enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
   end
   subgraph voice["voice"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]

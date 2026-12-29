@@ -46,7 +46,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
@@ -82,6 +81,9 @@ flowchart LR
     conciliar_venda["conciliar-venda"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
   end
   subgraph travel["travel"]
     cotar_hospedagem["cotar-hospedagem"]

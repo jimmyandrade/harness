@@ -39,12 +39,9 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_rotina["definir-rotina"]
-    definir_tarefa["definir-tarefa"]
     garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
-    procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
   end
@@ -84,6 +81,11 @@ flowchart LR
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
     definir_politica["definir-politica"]
+  end
+  subgraph tasks["tasks"]
+    definir_rotina["definir-rotina"]
+    definir_tarefa["definir-tarefa"]
+    procurar_tarefa["procurar-tarefa"]
   end
   subgraph travel["travel"]
     definir_viagem["definir-viagem"]

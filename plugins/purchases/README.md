@@ -19,7 +19,6 @@ flowchart LR
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
-    definir_rotina["definir-rotina"]
     identificar_duplicata["identificar-duplicata"]
   end
   subgraph finance["finance"]
@@ -35,6 +34,9 @@ flowchart LR
   end
   subgraph retail["retail"]
     gerenciar_estoque["gerenciar-estoque"]
+  end
+  subgraph tasks["tasks"]
+    definir_rotina["definir-rotina"]
   end
   subgraph travel["travel"]
     cotar_hospedagem["cotar-hospedagem"]
