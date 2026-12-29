@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.27.0"
+  version: "0.27.1"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -19,14 +19,14 @@ metadata:
     - definir-inscricao
     - definir-pessoa
     - procurar-inscricao
-    - rotular-item
+    - rotular-conversa
 ---
 
 # Organizar e-mails
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. `Etiquetas de status` é de `rotular-item` e fica na entrada `Global`.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. `Etiquetas de status` é de `rotular-conversa` e fica na entrada `Global`.
 
 ```yaml
 "Contas": []
@@ -132,7 +132,7 @@ Mantenha contexto e destino PARA como eixos independentes de BASB.
 
 A etiqueta de destino fica sob as `Raízes da estrutura BASB`, salvo as `Etiquetas de status`, as `Etiquetas de ferramenta` e as `Etiquetas fora da estrutura`. Etiqueta existente fora delas, como `Fornecedor`, não se reutiliza como está: proponha `Recursos/Fornecedor` e renomeie com o sim da pessoa, o que leva as conversas junto.
 
-A escolha da etiqueta é desta habilidade. Para aplicar, trocar ou tirar uma etiqueta, siga `rotular-item` com a conversa, a conta, a etiqueta escolhida e o motivo. Passe as etiquetas sob as `Raízes da estrutura BASB` e as `Etiquetas fora da estrutura` como a lista, as `Etiquetas de status`, a `Etiqueta de contas a pagar` e a `Etiqueta de contas pagas` como etiquetas de estado, e as `Etiquetas de ferramenta` como etiquetas de ferramenta. A etiqueta nova do plano validado no Passo 7 vai com `Criar rótulo que falta` em `sim`.
+A escolha da etiqueta é desta habilidade. Para aplicar, trocar ou tirar uma etiqueta, siga `rotular-conversa` com a conversa, a conta, a etiqueta escolhida e o motivo. Passe as etiquetas sob as `Raízes da estrutura BASB` e as `Etiquetas fora da estrutura` como a lista, as `Etiquetas de status`, a `Etiqueta de contas a pagar` e a `Etiqueta de contas pagas` como etiquetas de estado, e as `Etiquetas de ferramenta` como etiquetas de ferramenta. A etiqueta nova do plano validado no Passo 7 vai com `Criar rótulo que falta` em `sim`.
 
 Preserve as etiquetas válidas; não transforme toda newsletter em referência.
 
@@ -225,13 +225,13 @@ Execute apenas ações autorizadas; mantenha os casos não resolvidos fora do lo
 
 Toda conversa sem etiqueta passa pela triagem e recebe etiqueta de usuário, mesmo a arquivada. Todo remetente ganha filtro, mesmo o avulso.
 
-Aplique as etiquetas do plano por `rotular-item`, conforme o Passo 4, passando cada etiqueta pelo nome e pelo identificador que a conta retornou. Use os identificadores opacos completos das conversas na conta correspondente.
+Aplique as etiquetas do plano por `rotular-conversa`, conforme o Passo 4, passando cada etiqueta pelo nome e pelo identificador que a conta retornou. Use os identificadores opacos completos das conversas na conta correspondente.
 
 Antes de arquivar ou marcar como lido um lote, leia o assunto de todas as conversas atingidas quando `Ler o assunto de todas as conversas antes de arquivar um lote` for `sim`: remetente igual não prova assunto igual, e o que não for do tipo confirmado fica fora do lote. Um piloto em uma conversa não autoriza outras da mesma instituição.
 
 ### Passo 8
 
-A leitura de volta das etiquetas segue `rotular-item`. Na mesma leitura, confira a conta e a permanência na entrada, e preserve o estado de leitura anterior. Não deduza o nome de uma etiqueta a partir de identificadores diferentes.
+A leitura de volta das etiquetas segue `rotular-conversa`. Na mesma leitura, confira a conta e a permanência na entrada, e preserve o estado de leitura anterior. Não deduza o nome de uma etiqueta a partir de identificadores diferentes.
 
 Uma ação em lote pode ser aplicada só em parte: compare a leitura de volta com o plano, refaça apenas o que faltou e leia de novo. Conversa que saiu da entrada entre a alteração e a leitura de volta pode ter sido arquivada pela pessoa, que usa a caixa ao mesmo tempo: pergunte antes de devolvê-la.
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -23,7 +23,7 @@ metadata:
     - evoluir-habilidade
     - inscrever-na-oportunidade
     - procurar-oportunidade
-    - rotular-item
+    - rotular-conversa
 ---
 
 # Prospectar oportunidades
@@ -262,7 +262,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - O candidato trazido não tem data ou ano em fonte confiável: pergunte antes de avaliar.
 
 - A localidade-alvo é vetada: não procure, diga o motivo e pare.
-- A oportunidade é vetada por falta de fit: as conversas dela, com a organização e com o grupo, ganham o estado `Sem fit`, por `rotular-item`.
+- A oportunidade é vetada por falta de fit: as conversas dela, com a organização e com o grupo, ganham o estado `Sem fit`, por `rotular-conversa`.
 - Sem viagem e sem localidade prioritária: use a `Localidade-sede`.
 - O canvas ou o playbook não está nas instruções do projeto: procure no workspace e sugira o que achou. Sem nada, proponha criar a página e entreviste a pessoa.
 - Rotina sem canvas ou sem playbook: não prospecte e deixe a falta no resumo.

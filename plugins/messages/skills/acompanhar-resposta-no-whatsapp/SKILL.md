@@ -3,7 +3,7 @@ name: acompanhar-resposta-no-whatsapp
 description: Acompanha, por uma rotina que lê as conversas com a etiqueta de ação esperada, se o contato respondeu a uma mensagem enviada no WhatsApp, avisa quando a resposta chega e troca a etiqueta. Usada quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, ou quando a pessoa pergunta se alguém já respondeu. Não serve para ler, redigir nem enviar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.11.3"
+  version: "0.11.4"
   related:
     - enviar-mensagem-no-whatsapp
     - acompanhar-retornos-pendentes
@@ -13,7 +13,7 @@ metadata:
     - identificar-duplicata
     - definir-rotina
     - evoluir-habilidade
-    - rotular-item
+    - rotular-conversa
     - usar-whatsapp-web
     - escrever-data
 ---
@@ -38,7 +38,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, a conversa leva a etiqueta `Ação esperada`, por `rotular-item`. `enviar-mensagem-no-whatsapp` já a aplica ao enviar.
+Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, a conversa leva a etiqueta `Ação esperada`, por `rotular-conversa`. `enviar-mensagem-no-whatsapp` já a aplica ao enviar.
 Mensagem que não espera nada, como um agradecimento ou um aviso, não leva a etiqueta.
 Uma rotina, que segue `definir-rotina`, lê todas as conversas com essa etiqueta. Acompanhar ou deixar de acompanhar um contato muda a etiqueta, nunca a rotina.
 Há uma rotina só por canal: antes de criar, liste as rotinas e, se uma já lê o WhatsApp Web, use essa.
@@ -67,7 +67,7 @@ Ache a conversa e siga `usar-whatsapp-web` para o resto: o botão do aviso e o Q
 
 ### Passo 3
 
-Quando a resposta chega, a rotina avisa a pessoa, com a data inteira e o dia da semana calculado como `escrever-data` manda, e troca `Ação esperada` por `Respondida`, por `rotular-item`. A conversa sai do filtro, e a rotina segue como está.
+Quando a resposta chega, a rotina avisa a pessoa, com a data inteira e o dia da semana calculado como `escrever-data` manda, e troca `Ação esperada` por `Respondida`, por `rotular-conversa`. A conversa sai do filtro, e a rotina segue como está.
 A conversa que passa de `Dias sem resposta para avisar` sem resposta ganha um aviso, uma vez, e mantém a etiqueta.
 Sem nenhuma conversa na etiqueta, a rotina diz isso em uma linha.
 Conversa cuja última mensagem é nossa e é só uma abertura, como "Oi", mandada sem passar pelo Claude e sem linha no registro, deixa o assunto sem seguimento. A rotina avisa a pessoa, lê o cadastro e o histórico da pessoa ou da empresa, e propõe a mensagem de conteúdo, como `enviar-mensagem-no-whatsapp` manda, para a pessoa dar o sim. Ela não envia sozinha.
@@ -109,7 +109,7 @@ Se você criar uma rotina de resposta ao lado de outra que já lê o WhatsApp We
 
 Se você trocar o contato ou o prazo no texto da rotina a cada mensagem, cada troca é uma edição que pode pedir aprovação, e o contato anterior fica sem acompanhamento sem ninguém avisar.
 
-1. Aplique `Ação esperada` na conversa, por `rotular-item`.
+1. Aplique `Ação esperada` na conversa, por `rotular-conversa`.
 2. Não edite a rotina.
 3. Quando o contato responder, a rotina troca a etiqueta por `Respondida`.
 
@@ -203,7 +203,7 @@ A prévia da linha repetia o nosso texto sobre a montagem. Pedi à dona que abri
 - A lista mostra o horário só nas mensagens de hoje. De ontem em diante, mostra "Ontem", o dia da semana ou a data, sem a hora.
 - Se a pessoa já abriu a conversa, em qualquer janela, o contador de não lidas some e a rotina não reconhece a resposta por ele: compare o horário da última mensagem do contato com o da sua.
 - A prévia mostra só a última mensagem. Com mais de uma não lida, o contador diz quantas são, e o conteúdo das outras só aparece com a conversa aberta.
-- O WhatsApp Business limita o número de listas. A lista nova só entra se couber, como `rotular-item` manda.
+- O WhatsApp Business limita o número de listas. A lista nova só entra se couber, como `rotular-conversa` manda.
 
 ## Scripts disponíveis
 

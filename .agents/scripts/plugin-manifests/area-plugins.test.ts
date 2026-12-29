@@ -216,6 +216,7 @@ test("the messages plugin has the skills of WhatsApp, email, and Slack, with the
     "redigir-mensagem-para-uma-pessoa",
     "retomar-rascunho-pendente",
     "revisar-respostas-salvas",
+    "rotular-conversa",
     "triar-conversas",
     "usar-whatsapp-web",
   ])
@@ -322,6 +323,20 @@ test("the data plugin has the skills of records, files, and facts (#884)", () =>
   for (const [plugin, names] of Object.entries(moved)) {
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
+test("the labels of a conversation sit in messages, and engineering labels its pull requests on its own (#884)", () => {
+  const moved: Record<string, string[]> = {
+    messages: ["rotular-conversa"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  for (const name of folders("plugins/engineering/skills")) {
+    const text = readFileSync(join(ROOT, `plugins/engineering/skills/${name}/SKILL.md`), "utf8")
+    assert.ok(!/rotular-(item|conversa)/.test(text), `${name} cites the skill that labels conversations`)
   }
 })
 

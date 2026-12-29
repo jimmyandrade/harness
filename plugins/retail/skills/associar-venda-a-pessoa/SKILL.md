@@ -3,7 +3,7 @@ name: associar-venda-a-pessoa
 description: Decide quem é a pessoa de uma venda, confere o nome, o pagador e o homônimo antes de vincular, etiqueta o contato que pagou e decide quando a venda presencial a consumidor final pessoa física pode ficar sem pessoa identificada. Usada quando uma venda precisa de cliente, mesmo sem dizer cliente. NÃO serve para lançar a venda, cadastrar a pessoa nem emitir nota.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.7.1"
   related:
     - lancar-venda
     - definir-pessoa
@@ -11,7 +11,7 @@ metadata:
     - procurar-resposta-pronta
     - enviar-mensagem-no-whatsapp
     - identificar-duplicata
-    - rotular-item
+    - rotular-conversa
     - manter-contato-no-whatsapp
     - evoluir-habilidade
     - procurar-antes-de-perguntar
@@ -89,7 +89,7 @@ Grave num comentário datado da venda que ela é anônima, onde o nome foi procu
 
 ### Passo 4
 
-Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa cliente, por `rotular-item`. A `Etiqueta do contato com envio` entra só quando a venda tem envio: retirada no local não leva. A venda sem pessoa não leva etiqueta.
+Com o pagamento pago, aplique a `Etiqueta do contato que pagou` à pessoa cliente: na conversa dela, por `rotular-conversa`, ou, sem conversa, no contato, pela ferramenta que o guarda. A `Etiqueta do contato com envio` entra só quando a venda tem envio: retirada no local não leva. A venda sem pessoa não leva etiqueta.
 
 ### Passo 5
 

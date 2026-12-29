@@ -19,7 +19,7 @@ Nine core skills say what to do, in which order, and how far it is. A project th
 - `tasks` depends on `calendar`, because `definir-tarefa` writes each deadline with `escrever-data`.
 - `engineering`, `meetings`, `messages`, and `opportunities` depend on `tasks`, because they create, look up, or order tasks in many of their skills. The other plugins and the core name it and say what to do without it.
 - `sincronizar-status-da-tarefa` stays in `engineering`: it follows the state of a pull request, and only skills of `engineering` cite it.
-- `rotular-item` stays in the core, because skills of seven plugins cite it.
+- `rotular-item` stays in the core, because skills of seven plugins cite it. ADR 0058 moves it to `messages`, as `rotular-conversa`.
 
 ## Consequences
 

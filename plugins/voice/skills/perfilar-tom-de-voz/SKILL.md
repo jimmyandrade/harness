@@ -3,14 +3,14 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - definir-negociacao
     - definir-vocabulario
     - enviar-mensagem-no-whatsapp
     - evoluir-habilidade
     - redigir-com-tom-de-voz
-    - rotular-item
+    - rotular-conversa
     - validar-plano-de-vocabulario
 ---
 
@@ -51,7 +51,7 @@ Quem faz algo por nós, como uma colaboração, um post, uma compra ou um elogio
 
 Quando ela já tem perfil, usar o perfil dela é aplicar os termos que ele registra, como "te", e também o calor das últimas mensagens da conversa de agora, que o perfil não guarda. Os termos do perfil sozinhos não bastam, e citar o perfil no pedido não é chamar a pessoa pelo nome. Sem perfil e sem histórico entregue, diga que ele falta e proponha perfilar. O registro nasce a pedido ou com a entrega do histórico.
 
-Quando a pessoa pede para ir aprendendo com cada mensagem da conversa, o perfil fica em andamento. Com `Rótulo de perfilamento em andamento` preenchido, aplique-o à conversa por `rotular-item` ao começar.
+Quando a pessoa pede para ir aprendendo com cada mensagem da conversa, o perfil fica em andamento. Com `Rótulo de perfilamento em andamento` preenchido, aplique-o à conversa por `rotular-conversa` ao começar.
 
 ### Passo 2
 
@@ -78,7 +78,7 @@ O resumo fica onde `Onde guardar o resumo do tom` manda, como as notas do contat
 
 ### Passo 5
 
-Perfil em andamento: leia cada mensagem nova da pessoa na conversa e acrescente só o padrão novo e recorrente ao termo e ao resumo. O perfil só é final quando a pessoa disser que finalizou: nesse momento, tire o rótulo por `rotular-item` e diga que o resumo é o definitivo.
+Perfil em andamento: leia cada mensagem nova da pessoa na conversa e acrescente só o padrão novo e recorrente ao termo e ao resumo. O perfil só é final quando a pessoa disser que finalizou: nesse momento, tire o rótulo por `rotular-conversa` e diga que o resumo é o definitivo.
 
 Anote a origem do perfil: quantas mensagens, de que período, que as de quem pediu foram excluídas e o que ficou de fora, como um áudio não transcrito. Mostre à pessoa o que foi derivado, para ela corrigir se não bateu.
 
@@ -134,7 +134,7 @@ Se você ler o histórico que a pessoa entregou só para ajustar o rascunho, o t
 
 Se você deixar o rótulo ligado depois de a pessoa finalizar, a conversa parece ainda em perfilamento e o agente segue acrescentando padrão a um perfil fechado.
 
-1. Ao finalizar, tire o rótulo por `rotular-item`.
+1. Ao finalizar, tire o rótulo por `rotular-conversa`.
 2. Diga que o resumo é o definitivo.
 3. Sem `Rótulo de perfilamento em andamento`, não rotule.
 

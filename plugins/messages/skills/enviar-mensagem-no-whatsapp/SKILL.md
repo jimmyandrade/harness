@@ -3,7 +3,7 @@ name: enviar-mensagem-no-whatsapp
 description: Confere o destino, mostra o texto para a aprovação da pessoa, divide, envia e acompanha a mensagem de WhatsApp, depois de a conversa ser lida e o texto ser escrito. Usada quando a pessoa quer responder, mandar ou corrigir uma mensagem. NÃO serve para ler a conversa, escrever o texto (use redigir-mensagem-para-uma-pessoa), criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   aliases:
     - entregar-rascunho-de-mensagem
     - rascunhar-mensagem-no-whatsapp
@@ -28,7 +28,7 @@ metadata:
     - rascunhar-pedido-de-suporte
     - retomar-rascunho-pendente
     - redigir-mensagem-para-uma-pessoa
-    - rotular-item
+    - rotular-conversa
     - transcrever-audio-e-video
     - usar-whatsapp-web
 ---
@@ -117,7 +117,7 @@ Para corrigir uma mensagem já enviada, siga `corrigir-mensagem-enviada`.
 
 Quando a mensagem espera resposta, como uma pergunta, um pedido ou um prazo, siga `acompanhar-resposta-no-whatsapp`. A pergunta que pede o sim do Passo 3 já diz que a resposta vai ser acompanhada, com a frequência e até quando.
 
-Depois do envio, atualize os rótulos de cada conversa em que enviou, inclusive o grupo, por `rotular-item`. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram, mesmo quando a conversa já tinha os certos.
+Depois do envio, atualize os rótulos de cada conversa em que enviou, inclusive o grupo, por `rotular-conversa`. Passe quem age agora e o contexto entre `Etiquetas de contexto`. Diga na resposta os rótulos que ficaram, mesmo quando a conversa já tinha os certos.
 
 Depois de cada envio, e depois de cada resposta lida, registre a troca em comentário datado na discussão da página do assunto, seguindo `definir-negociacao`, na mesma rodada, sem perguntar se a pessoa quer o registro. Diga na resposta o que registrou, com o link da página, e o que não registrou e por quê. Nunca grave a conversa no corpo da página nem nas notas.
 
@@ -161,7 +161,7 @@ Se você redigir e enviar sem a lista de `manter-contato-no-whatsapp`, a mensage
 
 Se você enviar a mensagem aprovada e passar direto ao registro ou à resposta, a conversa fica sem o rótulo de estado ou de contexto, ou a pessoa não sabe quais ficaram, mesmo quando já estavam certos.
 
-1. Logo depois do envio, rotule cada conversa em que enviou, o grupo também, por `rotular-item`.
+1. Logo depois do envio, rotule cada conversa em que enviou, o grupo também, por `rotular-conversa`.
 2. Leia os rótulos de volta na lista e diga os que ficaram por conversa.
 3. O envio a um grupo sem retorno esperado leva só o de contexto e a etiqueta de triagem, e a resposta diz isso.
 

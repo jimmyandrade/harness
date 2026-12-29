@@ -3,7 +3,7 @@ name: enviar-email
 description: Monta e envia um e-mail em nome de uma pessoa, com a assinatura certa, o destinatário principal e as cópias, o anexo vindo da fonte de dados e o envio só com o sim. Usada quando uma pessoa contata uma organização por e-mail, inclusive com comprovante. Não serve para escrever no tom da marca, achar um e-mail nem triar a caixa.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.9.1"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -16,7 +16,7 @@ metadata:
     - organizar-emails
     - procurar-email
     - redigir-com-tom-de-voz
-    - rotular-item
+    - rotular-conversa
     - definir-janela-de-contato
 ---
 
@@ -123,7 +123,7 @@ O sim vale para esse texto e esses destinatários.
 Toda vez que perguntar se pode enviar, repita o link do rascunho no texto da resposta, antes da pergunta.
 O link da primeira vez sobe na conversa e a pessoa não o acha na hora de dar o sim.
 
-Rotule a conversa assim que criar o rascunho, por `rotular-item`, com o estado de ação esperada e o contexto: o rótulo da conversa vale para a mensagem que a pessoa enviar depois, mesmo pelo Gmail, quando você não está presente. Depois do envio, leia a conversa para confirmar que saiu e confira os rótulos, como `organizar-emails` manda.
+Rotule a conversa assim que criar o rascunho, por `rotular-conversa`, com o estado de ação esperada e o contexto: o rótulo da conversa vale para a mensagem que a pessoa enviar depois, mesmo pelo Gmail, quando você não está presente. Depois do envio, leia a conversa para confirmar que saiu e confira os rótulos, como `organizar-emails` manda.
 
 O envio direto, sem rascunho, não dispensa o rótulo: a conversa do e-mail novo nasce no envio, então rotule-a no mesmo turno, logo depois de ler que saiu, antes de registrar a troca em qualquer outro lugar.
 
@@ -171,7 +171,7 @@ Se você anexar um comprovante que só está no chat, a despesa fica sem prova e
 
 Se você rotular só depois do envio e a pessoa enviar o rascunho pelo Gmail, a conversa fica sem estado e sem contexto, e ninguém vê que a organização tem a vez de responder.
 
-1. Rotule a conversa do rascunho na hora em que criá-lo, por `rotular-item`.
+1. Rotule a conversa do rascunho na hora em que criá-lo, por `rotular-conversa`.
 2. Aplique o estado de ação esperada e o contexto, e crie o rótulo que faltar.
 3. Depois do envio, leia a conversa e confira os rótulos.
 4. Sem rascunho, porque o envio foi direto, rotule a conversa nova logo depois do envio, no mesmo turno.

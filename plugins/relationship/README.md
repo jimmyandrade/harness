@@ -26,7 +26,6 @@ flowchart LR
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    rotular_item["rotular-item"]
   end
   subgraph data["data"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
@@ -46,6 +45,7 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
+    rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
@@ -96,7 +96,7 @@ flowchart LR
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> registrar_atendimento
-  definir_feedback_de_cliente --> rotular_item
+  definir_feedback_de_cliente --> rotular_conversa
   diagnosticar_funil --> abordar_contato
   diagnosticar_funil --> atender_cliente
   diagnosticar_funil --> definir_feedback_de_cliente

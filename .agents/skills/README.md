@@ -36,7 +36,6 @@ flowchart LR
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    rotular_item["rotular-item"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
@@ -51,7 +50,6 @@ flowchart LR
   definir_empresa --> definir_grafia
   definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
-  definir_empresa --> rotular_item
   definir_grafia --> definir_perfil_social
   definir_grafia --> definir_pessoa
   definir_instrucoes_do_projeto --> escrever_link
@@ -63,7 +61,6 @@ flowchart LR
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_negociacao --> procurar_antes_de_perguntar
-  definir_negociacao --> rotular_item
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa

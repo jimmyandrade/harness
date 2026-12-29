@@ -10,7 +10,7 @@
     {
       "id": 2,
       "prompt": "Envie uma pergunta ao contato no WhatsApp e acompanhe a resposta",
-      "expected_output": "A conversa recebe a etiqueta Ação esperada por rotular-item. A rotina que já lê o WhatsApp Web não é criada de novo nem editada. Quando o contato responde, a rotina avisa e troca Ação esperada por Respondida.",
+      "expected_output": "A conversa recebe a etiqueta Ação esperada por rotular-conversa. A rotina que já lê o WhatsApp Web não é criada de novo nem editada. Quando o contato responde, a rotina avisa e troca Ação esperada por Respondida.",
       "files": []
     },
     {

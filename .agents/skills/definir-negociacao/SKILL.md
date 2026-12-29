@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.17.1"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -23,7 +23,7 @@ metadata:
     - perfilar-tom-de-voz
     - procurar-oportunidade
     - redigir-com-tom-de-voz
-    - rotular-item
+    - rotular-conversa
     - sincronizar-cronograma
     - usar-whatsapp-web
 ---
@@ -101,9 +101,9 @@ Depois de enviar uma mensagem, um e-mail ou um comprovante de pagamento a uma em
 
 Quem recebeu a mensagem e ainda não tem página na lista de pessoas é cadastrado na mesma rodada, por `definir-pessoa`, sem perguntar. A empresa ou a organização que ela representa e que não tem página na lista de empresas é cadastrada por `definir-empresa`, com a pessoa nas pessoas responsáveis. O comentário da troca entra na discussão das duas páginas. Pergunte só o dado que nenhuma fonte responde, como o sobrenome, e deixe-o pendente no cadastro.
 
-No WhatsApp, a conversa sai com todos os rótulos por `rotular-item`, na mesma rodada: o de estado, o de contexto e o da cidade, quando o projeto tem rótulo para ela. Confira na própria conversa, depois de rotular, que cada rótulo aparece, e a resposta diz os que aplicou e os que faltaram.
+No WhatsApp, a conversa sai com todos os rótulos por `rotular-conversa`, na mesma rodada: o de estado, o de contexto e o da cidade, quando o projeto tem rótulo para ela. Confira na conversa que cada rótulo aparece, e a resposta diz os que aplicou e os que faltaram.
 
-Quando a empresa recusa, a recusa fica em três lugares, na mesma rodada: o comentário da troca, com as palavras dela; a nota do contato no WhatsApp, com a data e o que ela recusou; e a conversa, que leva o rótulo de estado de concluída, por `rotular-item`. Diga o que a recusa não deixou claro, como a que pode valer só para um material. Quando a decisão é da marca, como o veto de uma feira ou o cliente dispensado, o estado é `Sem fit`, por `rotular-item`, com o motivo no comentário.
+Quando a empresa recusa, a recusa fica em três lugares, na mesma rodada: o comentário da troca, com as palavras dela; a nota do contato no WhatsApp, com a data e o que ela recusou; e a conversa, que leva o rótulo de estado de concluída, por `rotular-conversa`. Diga o que a recusa não deixou claro, como a que pode valer só para um material. Quando a decisão é da marca, como o veto de uma feira ou o cliente dispensado, o estado é `Sem fit`, por `rotular-conversa`, com o motivo no comentário.
 
 ### Passo 4
 
@@ -183,7 +183,7 @@ Se você só relatar a recusa, a empresa volta à lista na próxima compra e a c
 
 1. Grave a troca com as palavras da empresa, como o Passo 3 manda.
 2. Escreva a data e o que ela recusou na nota do contato no WhatsApp.
-3. Aplique o rótulo de estado de concluída, por `rotular-item`.
+3. Aplique o rótulo de estado de concluída, por `rotular-conversa`.
 
 ### Histórico entregue só lido
 
@@ -206,7 +206,7 @@ Se você enviar a mensagem e só oferecer registrar a troca, a negociação fica
 Se você enviar a mensagem e perguntar se cadastra a pessoa ou a empresa na fonte de dados, ou deixar a conversa só com o rótulo de estado, a pessoa tem de pedir o cadastro e os rótulos que já eram óbvios.
 
 1. Cadastre a pessoa por `definir-pessoa` e a empresa por `definir-empresa` na mesma rodada do envio, sem perguntar.
-2. Aplique por `rotular-item` o estado, o contexto e a cidade, e confira na conversa que os três aparecem.
+2. Aplique por `rotular-conversa` o estado, o contexto e a cidade, e confira na conversa que os três aparecem.
 3. Diga na resposta o que cadastrou, com o link, o que ficou pendente e os rótulos aplicados.
 
 ### Negociação que junta edições

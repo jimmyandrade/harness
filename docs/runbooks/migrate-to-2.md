@@ -35,13 +35,15 @@ In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becom
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 
+`rotular-item` has a new name: `core:rotular-item` becomes `messages:rotular-conversa`. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. A skill that labeled a pull request with it follows `engineering:criar-pull-request`. Check: `grep -rn "rotular-item" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
+
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
 ```bash
 grep -rnoE "core:[a-z][a-z-]+" . --exclude-dir=node_modules --exclude-dir=.git
 ```
 
-For each name found, look for its plugin and replace `core` with it. A name that stays in the core, such as `core:responder-a-pessoa`, does not change. A name without a prefix does not change either, and neither do the parameters under the name of a skill in `AGENTS.md`.
+For each name found, look for its plugin and replace `core` with it. A name that stays in the core, such as `core:responder-a-pessoa`, does not change. Except for `rotular-item`, a name without a prefix does not change either, and neither do the parameters under the name of a skill in `AGENTS.md`.
 
 ```bash
 ls -d node_modules/harness/plugins/*/skills/<skill> node_modules/harness/plugins/*/agents/<agent>.md

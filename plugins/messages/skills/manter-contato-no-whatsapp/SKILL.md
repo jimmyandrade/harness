@@ -3,7 +3,7 @@ name: manter-contato-no-whatsapp
 description: Mantém o contato de uma conversa do WhatsApp Web em dia depois de ler ou enviar, com o link da página da pessoa na nota, o número salvo no padrão de nome e a lista de conferência da conversa. Usada pela sessão dona do WhatsApp Web depois de cada leitura ou envio, mesmo sem dizer contato. Não serve para abrir a aba, achar a conversa, redigir a mensagem nem rotular sozinha.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
@@ -14,7 +14,7 @@ metadata:
     - evoluir-habilidade
     - identificar-duplicata
     - perfilar-tom-de-voz
-    - rotular-item
+    - rotular-conversa
     - triar-conversas
     - usar-whatsapp-web
 ---
@@ -85,10 +85,10 @@ Celular do Brasil costuma levar o 9 depois do DDD, mas o WhatsApp pode mostrar o
 ### Passo 4
 
 Ao abrir uma conversa, antes de redigir a primeira mensagem nossa, confira a lista e faça o que falta: o contato salvo, a página da pessoa e a da empresa, a nota e os rótulos. Nada disso pede pergunta nem espera o "sim" do rascunho, porque só o envio a terceiros espera. Depois de ler ou enviar, inclusive num envio que outra sessão pediu, confira de novo antes de responder a quem pediu, uma vez:
-- [ ] o rótulo de estado e o de contexto aplicados na conversa, por `rotular-item`;
+- [ ] o rótulo de estado e o de contexto aplicados na conversa, por `rotular-conversa`;
 - [ ] o contato salvo, no `Padrão do nome do contato`: nos dados do contato, o botão Adicionar já não aparece;
 - [ ] a página da pessoa e a da empresa no data source: procure cada uma por `identificar-duplicata`, pelo nome, pelo telefone com e sem o 9 e pelo link `wa.me`, e só crie a que faltar, por `definir-pessoa` ou `definir-empresa`;
-- [ ] as etiquetas da pessoa, lidas em `Propriedade das etiquetas do contato`: cada uma tem a lista de mesmo nome aplicada à conversa, e a lista que falta é criada, como `rotular-item` manda, sem perguntar. O WhatsApp pode sugerir o nome, como "Pago", ao criar a lista;
+- [ ] as etiquetas da pessoa, lidas em `Propriedade das etiquetas do contato`: cada uma tem a lista de mesmo nome aplicada à conversa, e a lista que falta é criada, como `rotular-conversa` manda, sem perguntar. O WhatsApp pode sugerir o nome, como "Pago", ao criar a lista;
 - [ ] a nota gravada no contato, lida no próprio campo, com o link da página;
 - [ ] o cliente em cada canal com cadastro de clientes, quando a pessoa comprou ou demonstrou interesse num produto, por `definir-cliente-da-loja`: procurado, criado se faltava, com os links em `Metacampos de link do cliente na loja`;
 - [ ] o perfil de tom, por `perfilar-tom-de-voz`: leia-o nas notas do contato e na página da pessoa antes de redigir ou de mostrar um texto, inclusive o que outra sessão trouxe pronto, e compare o texto com ele. Sem perfil, abra e leia inteira a conversa da pessoa nos outros canais, como a DM do Instagram, e diga onde procurou. O que ficou sem resposta vira plano de ação. Com a conversa lida, perfile por `perfilar-tom-de-voz` antes de rascunhar. Só sem conversa, diga que falta;
@@ -112,7 +112,7 @@ A nota abre com o link da página da empresa no data source, também quando o as
 
 A empresa com mais de uma conversa, como um número de venda e outro de cobrança, recebe os rótulos e a nota com o link em cada uma, e a resposta lista cada conversa com o que ficou.
 
-O grupo em que a organização de uma participação nos coloca recebe a etiqueta dos grupos em triagem de `triar-conversas` e os rótulos de contexto, por `rotular-item`, assim que a pessoa avisa ou a lista o mostra, mesmo sem tarefa sobre ele. Sem essa etiqueta, a triagem não lê o grupo.
+O grupo em que a organização de uma participação nos coloca recebe a etiqueta dos grupos em triagem de `triar-conversas` e os rótulos de contexto, por `rotular-conversa`, assim que a pessoa avisa ou a lista o mostra, mesmo sem tarefa sobre ele. Sem essa etiqueta, a triagem não lê o grupo.
 
 ### Passo 6
 
@@ -250,7 +250,7 @@ Com `Salvar contato sem número salvo` em `sim`, salvei como "Caio Duarte (Casa 
 - A nota de uma página que diz que o contato foi salvo parece prova. O botão Adicionar nos dados do contato é a prova.
 - Senha, código e documento de pessoa nunca entram na nota.
 - Uma conversa que já teve etiqueta parece continuar etiquetada. Depois de perder a sincronia, confira na própria conversa.
-- A lista de estado e a etiqueta da pessoa parecem a mesma coisa. Estado diz quem age agora e vem de `rotular-item`; a etiqueta da pessoa, como quem pagou, fica na página dela e continua depois que o estado muda.
+- A lista de estado e a etiqueta da pessoa parecem a mesma coisa. Estado diz quem age agora e vem de `rotular-conversa`; a etiqueta da pessoa, como quem pagou, fica na página dela e continua depois que o estado muda.
 - A nota tem um só campo: leia antes e acrescente, nunca substitua.
 - A nota do contato e a nota do cliente da loja parecem o mesmo lugar do link. A do contato abre com o link da página; no cliente da loja, os links vão aos metacampos do parâmetro.
 - O grupo que a organização criou parece de leitura opcional. Sem a etiqueta de triagem ele fica fora da triagem, e a pessoa só o vê quando cobra.

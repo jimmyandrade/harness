@@ -49,7 +49,6 @@ flowchart LR
     escrever_link["escrever-link"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
-    rotular_item["rotular-item"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph data["data"]
@@ -98,7 +97,6 @@ flowchart LR
   atender_revisao_de_pull_request --> publicar_resposta_de_revisao
   atender_revisao_de_pull_request --> publicar_revisao_de_codigo
   atender_revisao_de_pull_request --> registrar_evidencia_visual
-  atender_revisao_de_pull_request --> rotular_item
   atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
   atualizar_branch_do_pull_request --> criar_pull_request
   atualizar_branch_do_pull_request --> fechar_pull_request
@@ -127,7 +125,6 @@ flowchart LR
   criar_pull_request --> mesclar_pull_request
   criar_pull_request --> registrar_evidencia_visual
   criar_pull_request --> registrar_resultados_da_validacao_na_tarefa
-  criar_pull_request --> rotular_item
   criar_pull_request --> sincronizar_status_da_tarefa
   criar_pull_request --> validar_acessibilidade_da_interface
   definir_issue_do_github --> criar_pull_request
@@ -171,7 +168,6 @@ flowchart LR
   levantar_contexto_do_pull_request --> definir_registro_de_reuniao
   levantar_contexto_do_pull_request --> levantar_ambiente_do_repositorio
   levantar_contexto_do_pull_request --> mesclar_pull_request
-  levantar_contexto_do_pull_request --> rotular_item
   limpar_copias_de_trabalho --> criar_copia_de_trabalho
   limpar_copias_de_trabalho --> criar_pull_request
   limpar_copias_de_trabalho --> liberar_espaco_em_disco

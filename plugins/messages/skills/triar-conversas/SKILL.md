@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.1"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -27,7 +27,7 @@ metadata:
     - procurar-pedido-de-revisao
     - procurar-tarefa
     - reconhecer-imagem
-    - rotular-item
+    - rotular-conversa
     - transcrever-audio-e-video
     - usar-whatsapp-web
     - escrever-data
@@ -127,7 +127,7 @@ Quando a intercorrência ensina algo para as próximas edições, como confirmar
 
 ### Passo 6
 
-Aplique rótulos em cada conversa varrida usando a habilidade `rotular-item`, com quem age agora e o contexto entre `Etiquetas de contexto`, como o das feiras nos grupos de feira. Os nomes e o estado de cada caso ficam lá. Rotule só depois de gravar a tarefa ou o comentário, ou de pôr a proposta no relatório. No WhatsApp Web, a sessão dona aplica a lista, por `usar-whatsapp-web`: peça a ela, por conversa, a de estado a tirar e as de contexto a pôr, só entre as que a conta já tem.
+Rotule cada conversa varrida por `rotular-conversa`, com quem age agora e o contexto entre `Etiquetas de contexto`, como o das feiras nos grupos de feira. Os nomes e o estado de cada caso ficam lá. Rotule só depois de gravar a tarefa ou o comentário, ou de pôr a proposta no relatório. No WhatsApp Web, a sessão dona aplica a lista, por `usar-whatsapp-web`: peça a ela, por conversa, a de estado a tirar e as de contexto a pôr, só entre as que a conta já tem.
 
 ### Passo 7
 
@@ -160,7 +160,7 @@ Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 Se você criar um rótulo que não está em `Etiquetas de status` nem em `Etiquetas de contexto`, cada canal ganha uma organização diferente e a busca por estado falha.
 
 1. Escolha só entre os rótulos dos dois parâmetros.
-2. Passe a escolha para `rotular-item`.
+2. Passe a escolha para `rotular-conversa`.
 3. Assunto sem rótulo vai no relatório, como proposta para o parâmetro.
 
 ### Rótulo antes do registro
@@ -248,7 +248,7 @@ No WhatsApp, o grupo da Feira Exemplo teve um áudio de uma expositora às 09h08
 
 ### o áudio era a expositora reclamando que puseram a barraca dela fora do setor de joias
 
-Gravei um comentário na edição da Feira Exemplo, começando por sábado, 07/11/2026, 09h08, com quem relatou e o que aconteceu. Depois, `rotular-item` pôs a lista de contexto das feiras no grupo. No relatório, propus a lição de confirmar o mapa dos estandes antes da próxima edição.
+Gravei um comentário na edição da Feira Exemplo, começando por sábado, 07/11/2026, 09h08, com quem relatou e o que aconteceu. Depois, `rotular-conversa` pôs a lista de contexto das feiras no grupo. No relatório, propus a lição de confirmar o mapa dos estandes antes da próxima edição.
 
 ### pode apagar as mensagens sem relevância do grupo da Feira Exemplo
 

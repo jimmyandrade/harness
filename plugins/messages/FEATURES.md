@@ -125,7 +125,7 @@ Skills of the `messages` plugin, for WhatsApp, email, and Slack: reading, writin
   - Skips the inbox only for senders that never bring something the person may want to follow or answer; a sender that announces events, workshops, courses, or opportunities, or a thank-you note after an event, stays in the inbox
   - Adds never mark as important to any filter that skips the inbox, because an inbox can let important mail override filters
   - Tries the connector, then the browser in the mailbox account, then returns the ready query, and asks the person to sign in instead of signing in for them
-  - Follows `rotular-item` to reuse or create the filter's label before saving, keeps a tool label out of a filter, and lets the filter apply the label to the conversations
+  - Follows `rotular-conversa` to reuse or create the filter's label before saving, keeps a tool label out of a filter, and lets the filter apply the label to the conversations
   - Reads the saved filter back and checks label, inbox, importance, and read state on the conversations it reached
 - **Test Criteria**:
   - [x] The filter rules and parameters moved from `organizar-emails` without loss
@@ -287,8 +287,8 @@ Skills of the `messages` plugin, for WhatsApp, email, and Slack: reading, writin
   - Gives a collection agency its own label and adds the creditor's label only when the body names it; an alarming subject is not a formal notice unless the body describes the measure taken
   - Compares batch changes with the plan, redoes only what a partial failure left, and reports every failed call
   - Leaves creating, editing, and checking filters to `definir-filtro-de-email`
-  - Reads `Etiquetas de ferramenta`, a map from each tool or integration to the label it applies on its own, keeps those labels outside the BASB roots, and hands them to `rotular-item` as tool labels, so they are never applied, removed, or renamed
-  - Chooses each label and hands the application, swap, or removal to `rotular-item`, with the BASB roots and `Etiquetas fora da estrutura` as the list, and `Etiquetas de status` and the bills-to-pay and paid-bills labels as state labels; a new label of the validated plan goes with `Criar rótulo que falta` set to `sim`
+  - Reads `Etiquetas de ferramenta`, a map from each tool or integration to the label it applies on its own, keeps those labels outside the BASB roots, and hands them to `rotular-conversa` as tool labels, so they are never applied, removed, or renamed
+  - Chooses each label and hands the application, swap, or removal to `rotular-conversa`, with the BASB roots and `Etiquetas fora da estrutura` as the list, and `Etiquetas de status` and the bills-to-pay and paid-bills labels as state labels; a new label of the validated plan goes with `Criar rótulo que falta` set to `sim`
   - Reads `Etiquetas de status`, from the `Global` entry, for the pending, expected, replied, and done labels of an action, applies them during triage, and keeps them outside the BASB roots; a conversation the person answered gets the replied label, and also the expected one when the answer asks for a reply
   - Asks before restoring a conversation that left the inbox during a change, because the person may have archived it
 - **Test Criteria**:
@@ -313,7 +313,7 @@ Skills of the `messages` plugin, for WhatsApp, email, and Slack: reading, writin
   - Does not ask the person to name the skill
   - After the name search, lists subject messages that are not from her, and does not say the mailbox is empty when the connected search returns no email from her
   - Does not treat another person who shares the first name as her
-  - Labels every email conversation it read through `rotular-item`, with who acts now and the context, and says which stayed unlabeled when no tool in the session labels email
+  - Labels every email conversation it read through `rotular-conversa`, with who acts now and the context, and says which stayed unlabeled when no tool in the session labels email
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses replying, forwarding, or deleting, and deciding a registration or a task
@@ -373,6 +373,30 @@ Skills of the `messages` plugin, for WhatsApp, email, and Slack: reading, writin
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] The saved replies of a real channel are reviewed
+
+### rotular-conversa
+- **Stability**: experimental
+- **Description**: Apply, swap, and remove the labels of an email or WhatsApp conversation, from the list and the choice of the calling skill
+- **Properties**:
+  - Skill at `plugins/messages/skills/rotular-conversa/`
+  - The calling skill chooses the label and says why; this skill does not decide what the conversation is about
+  - Reads the labels the system already has and reuses one with the same meaning instead of creating a look-alike
+  - Never applies, removes, or renames a label that belongs to a tool
+  - Creates a state label the calling skill requires when it is missing; another missing label is created only with `Criar rótulo que falta` set to `sim`
+  - Named `rotular-item` before 2.0, and keeps that name as an alias
+  - Swaps a state label in the same round when the state changes, and reads the conversation back
+  - Leaves hashtags and content categories to the content skills and the voice
+  - Leaves the labels of a pull request to `criar-pull-request`, of `engineering`
+  - Called by `organizar-emails` and `definir-filtro-de-email`, which keep their own choice and parameters
+  - Owns `Etiquetas de status` and `Etiquetas de contexto`, which a project sets once in the `Global` entry for every skill that labels a conversation
+  - Labels every email or WhatsApp conversation another skill read or replied to: the state label from who acts now, and the context the calling skill chose; a conversation with the right labels stays as it is
+  - Says which conversations stayed unlabeled when the status labels or a labeling tool are missing
+  - Swapping the state removes only the previous state label; context labels and labels of another structure, such as the email BASB tree, stay
+- **Test Criteria**:
+  - [ ] A missing `blocked` state label is created and applied
+  - [ ] An item whose block cleared loses the `blocked` label
+  - [ ] An existing label with another spelling and the same meaning is reused
+  - [ ] A WhatsApp conversation where a message was sent ends with the expected-action list and the context list
 
 ### triar-conversas
 - **Stability**: experimental

@@ -24,7 +24,6 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
-    rotular_item["rotular-item"]
   end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
@@ -37,6 +36,7 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
+    rotular_conversa["rotular-conversa"]
   end
   subgraph retail["retail"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
@@ -64,7 +64,7 @@ flowchart LR
   perfilar_tom_de_voz --> definir_vocabulario
   perfilar_tom_de_voz --> enviar_mensagem_no_whatsapp
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
-  perfilar_tom_de_voz --> rotular_item
+  perfilar_tom_de_voz --> rotular_conversa
   perfilar_tom_de_voz --> validar_plano_de_vocabulario
   procurar_variacao_de_termo --> definir_vocabulario
   redigir_com_tom_de_voz --> consultar_vocabulario

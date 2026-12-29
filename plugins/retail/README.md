@@ -43,7 +43,6 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
@@ -84,6 +83,7 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
+    rotular_conversa["rotular-conversa"]
   end
   subgraph opportunities["opportunities"]
     acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
@@ -115,7 +115,7 @@ flowchart LR
   associar_venda_a_pessoa --> manter_contato_no_whatsapp
   associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
-  associar_venda_a_pessoa --> rotular_item
+  associar_venda_a_pessoa --> rotular_conversa
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
   auditar_publicacao_do_produto --> enquadrar_foto_de_produto
