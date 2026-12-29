@@ -1,4 +1,11 @@
 {
   "skill_name": "perfilar-tom-de-voz",
-  "evals": []
+  "evals": [
+    {
+      "id": "registrar-todos-os-termos",
+      "prompt": "Cadastre praticamente tudo o que nós e as pessoas usamos nestas conversas, até as stop words.",
+      "expected_output": "Separa os dois lados. Tira nomes e dados pessoais, lê de uma vez o que já existe e não muda nenhum termo existente, nem quando a nossa mensagem usou um proibido, que vira achado. Mostra os grupos com a quantidade e o nível proposto e pede um sim por grupo. O resumo de tom traz só o que se repete.",
+      "files": []
+    }
+  ]
 }

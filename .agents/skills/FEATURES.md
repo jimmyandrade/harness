@@ -1654,9 +1654,11 @@ Moves what a legacy skill page teaches into the harness skills.
 - **Description**: Profile how a person or a channel writes from a real sample and register the patterns in the glossary
 - **Properties**:
   - Lives at `.agents/skills/perfilar-tom-de-voz/SKILL.md`
-  - Profiles only on an explicit request, for the person or channel the requester names
+  - Profiles only on an explicit request, or when another skill has the tone study turned on in its parameters
   - Reads the sample from the source named in the project instructions and leaves out the messages of the requester and of bots
   - Extracts only patterns that repeat, and writes a short summary of the tone where the project instructions say
+  - Can also read our side of the conversation, kept apart, and register every word of the sample instead of only the recurring ones, by two parameters that are off by default because of the cost
+  - Never changes a term that is already registered because an old message used it
   - Registers the concrete patterns with `definir-vocabulario` under the tag of the person or channel, preferring small reusable terms to whole phrases
   - Records where the sample came from, and shows the requester what it derived
   - Never quotes a message from a private conversation in another context

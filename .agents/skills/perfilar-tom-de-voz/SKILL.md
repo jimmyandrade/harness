@@ -3,7 +3,7 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.5.5"
+  version: "0.6.0"
   related:
     - definir-negociacao
     - definir-vocabulario
@@ -24,6 +24,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Mensagens excluídas": "as de quem pede o perfil e as de bot"
 # `Tamanho da amostra` diz quantas mensagens ou que período ler.
 "Tamanho da amostra": ""
+# `Lados da conversa`: `a outra pessoa` lê só quem fala conosco. `os dois` lê também as nossas mensagens, em separado.
+"Lados da conversa": "a outra pessoa"
+# `Termos a registrar`: `recorrentes` registra só o que se repete. `todos` registra cada palavra da amostra, também as stop words, e gasta mais.
+"Termos a registrar": "recorrentes"
 # `Onde guardar o resumo do tom` diz onde fica o resumo curto de cada pessoa ou canal.
 "Onde guardar o resumo do tom": ""
 # `Rótulo de perfilamento em andamento` marca a conversa enquanto o perfil ainda aprende com cada mensagem nova. Liga ao começar e desliga ao finalizar. Vazio, não rotula.
@@ -36,6 +40,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Perfile a pedido explícito da pessoa, para uma pessoa ou um canal que ela nomear, ou quando ela entrega o histórico de uma conversa, como uma exportação, um zip, um print ou um texto colado. A entrega é um pedido implícito de duas coisas na mesma rodada, sem perguntar: o perfil do tom de quem fala com a pessoa e o registro do histórico, que segue `definir-negociacao`. Entregar só para ajustar um rascunho não tira nenhuma das duas. Nunca perfile por conta própria sem pedido nem entrega. Se a pessoa pediu o perfil de si mesma, trate como cadastro de termo com `definir-vocabulario`.
 
+Outra habilidade com o estudo do tom ligado nos parâmetros dela também vale como pedido.
+
 Rascunhar uma mensagem para quem já escreveu na conversa não é perfilar, tenha ela perfil ou não. Leia as últimas mensagens dela e acompanhe a saudação, o calor e o emoji, devolvendo o mesmo tratamento carinhoso que ela usa conosco, como "queridos" ou um apelido afetuoso, sem perguntar à pessoa se pode. Um texto seco para quem escreve com carinho soa distante.
 
 Quem faz algo por nós, como uma colaboração, um post, uma compra ou um elogio, é cliente e recebe o agradecimento por esse ato logo na abertura, citando-o. O fim também acompanha o calor: feche com outro agradecimento carinhoso, e não com o próximo passo ou a disponibilidade. Responda primeiro ao que a pessoa viveu e disse, e só depois à logística, como atraso ou proposta de encontro.
@@ -46,7 +52,9 @@ Quando a pessoa pede para ir aprendendo com cada mensagem da conversa, o perfil 
 
 ### Passo 2
 
-Leia a amostra na `Fonte da amostra`, no `Tamanho da amostra`. Com histórico entregue, a amostra é todo o histórico. Exclua as `Mensagens excluídas`, que num histórico entregue incluem as mensagens nossas. Num canal, as mensagens de quem pede enviesam a leitura, porque o que se quer é o tom dos outros. As de bot não representam o tom humano do canal. Numa conversa privada entre as duas pessoas, a amostra é essa conversa.
+Leia a amostra na `Fonte da amostra`, no `Tamanho da amostra`. Com histórico entregue, a amostra é todo o histórico. Exclua as `Mensagens excluídas`, que num histórico entregue incluem as mensagens nossas quando `Lados da conversa` é `a outra pessoa`. Num canal, as mensagens de quem pede enviesam a leitura, porque o que se quer é o tom dos outros. As de bot não representam o tom humano do canal. Numa conversa privada entre as duas pessoas, a amostra é essa conversa.
+
+Com `os dois`, separe a amostra por quem escreveu e nunca misture os lados: o que é nosso leva a etiqueta de quem assinou, e o que é da pessoa leva a dela. A nossa mensagem mostra o que usamos, e não o que o vocabulário aprova.
 
 ### Passo 3
 
@@ -55,6 +63,13 @@ Extraia os padrões observáveis, só os que se repetem. De uma pessoa: saudaç�
 ### Passo 4
 
 Escreva um resumo curto do tom em `Onde guardar o resumo do tom`. Registre com `definir-vocabulario` só os padrões concretos e recorrentes, com a etiqueta da pessoa ou do canal, e prefira termos pequenos e reutilizáveis a frases inteiras: se uma frase decompõe em fragmentos, cada fragmento vira o próprio termo. Mantenha a frase inteira só quando ela é uma expressão fixa que perde o sentido se partida.
+
+Com `Termos a registrar` em `todos`, cada palavra, emoji e stop word da amostra vira candidato, mesmo que apareça uma vez. Isso muda o cadastro, e não o resumo, que continua só com o que se repete.
+
+1. Leia de uma vez quais já existem no vocabulário. Termo que já existe não se muda: a nossa mensagem que usa um termo proibido é um achado para a pessoa, e não uma permissão.
+2. Tire nome de pessoa e de empresa, dado pessoal e erro de digitação.
+3. Separe o que sobrou em stop words, palavras comuns e marcas de estilo, como o alongamento e a abreviação.
+4. Mostre a quantidade de cada grupo e o nível proposto, e peça um sim por grupo, não por palavra.
 
 O resumo fica onde `Onde guardar o resumo do tom` manda, como as notas do contato no WhatsApp e o cadastro da pessoa. Com histórico entregue, grave o resumo nas notas do contato e na página da pessoa, e use-o nos próximos rascunhos. Quem for escrever para ela consulta esse resumo, por `redigir-com-tom-de-voz`.
 
@@ -148,7 +163,7 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 - A pessoa não pediu o perfil nem entregou um histórico: não perfile. Entregou um histórico: perfile e registre na mesma rodada, sem perguntar. Ao rascunhar para quem já escreveu na conversa, acompanhe o calor das mensagens dela, com ou sem perfil. Sem perfil, proponha perfilar.
 - A amostra tem poucas mensagens: diga isso e registre só o que se repete.
 - O canal só tem mensagens de bot: diga isso e pare.
-- Um padrão apareceu uma vez só: não registre.
+- Um padrão apareceu uma vez só: não o ponha no resumo. Com `Termos a registrar` em `recorrentes`, também não o registre.
 - O histórico traz áudio, imagem ou trecho que não dá para ler: perfile o que se lê e diga o que ficou de fora.
 - `Rótulo de perfilamento em andamento` vazio: perfile e acompanhe sem rotular.
 
@@ -158,7 +173,8 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 - Um texto correto e sem erro parece pronto. Para quem escreve com carinho, ele soa seco: compare o tom do rascunho com o das mensagens dela.
 - Usar o perfil de uma pessoa parece ser só aplicar os termos dele. O perfil não guarda o calor de agora: leia as últimas mensagens dela, e o perfil nunca vira o nome com que a chamamos.
 - O perfil de uma pessoa não vale para outra, nem o de um canal para uma pessoa.
-- Uma frase que a pessoa disse uma vez parece um padrão. Só vira termo o que se repete.
+- Uma palavra que usamos numa mensagem antiga parece aprovada. Ela pode ser proibida hoje: o vocabulário decide, e não a conversa.
+- Uma frase que a pessoa disse uma vez parece um padrão. Só entra no resumo o que se repete.
 - A conversa privada serve para derivar o padrão, nunca para ser citada.
 - O histórico entregue parece só contexto para o rascunho. Ele pede o perfil e o registro na fonte de dados na mesma rodada.
 - Uma conversa com o rótulo ligado parece perfil pronto. Ela ainda aprende: só a pessoa a finaliza.
