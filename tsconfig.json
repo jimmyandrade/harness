@@ -16,6 +16,6 @@
     ".agents/scripts/sync-notion-pages/**/*.ts",
     ".agents/scripts/mercado-pago-balance/**/*.ts",
     "plugins/*/mcp/**/*.ts",
-    "vocabulary/api/**/*.ts"
+    "vocabulary/tests/**/*.ts"
   ]
 }

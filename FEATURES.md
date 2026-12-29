@@ -139,7 +139,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Engine that reads and writes the glossary of a project, with a command line and an MCP server
 - **Properties**:
-  - Code in `vocabulary/api/`, built by `npm run build` into `vocabulary/dist/`, which the `prepare` script runs on install
+  - Code in `plugins/voice/mcp/vocabulary/`, in the `voice` plugin, which also starts the server. Until 2.0 the core starts it too. The code is built by `npm run build` into `vocabulary/dist/`, which the `prepare` script runs on install
   - A project installs the core with `npm install --save-dev github:jimmyandrade/harness` and runs `node node_modules/harness/vocabulary/dist/cli.js` and `node node_modules/harness/vocabulary/dist/mcp/index.js`
   - Reads and writes one UTF-8 JSON file per language in the project. This repository ships no glossary and no brand name
   - The skills `definir-vocabulario`, `classificar-estado-do-termo`, `validar-plano-de-vocabulario`, `gravar-termos-no-vocabulario`, `procurar-variacao-de-termo`, `redigir-com-tom-de-voz` and `perfilar-tom-de-voz` use it. Their entries are in `plugins/voice/FEATURES.md`

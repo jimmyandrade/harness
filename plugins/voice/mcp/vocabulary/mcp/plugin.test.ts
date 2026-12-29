@@ -7,7 +7,7 @@ import { join } from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
 
-const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
+const ROOT = fileURLToPath(new URL("../../../../../", import.meta.url))
 
 type Server = { command: string; args: string[]; env?: Record<string, string> }
 
@@ -21,9 +21,9 @@ function vocabularyServer(): Server {
 test("the core plugin declares the vocabulary server and the launcher it runs", () => {
   const server = vocabularyServer()
   assert.equal(server.command, "sh")
-  assert.deepEqual(server.args, ["${CLAUDE_PLUGIN_ROOT}/vocabulary/api/mcp/launch.sh"])
+  assert.deepEqual(server.args, ["${CLAUDE_PLUGIN_ROOT}/plugins/voice/mcp/vocabulary/mcp/launch.sh"])
   assert.equal(existsSync(join(ROOT, ".mcp.json")), false, "the server is declared once, in plugin.json")
-  assert.ok(statSync(join(ROOT, "vocabulary/api/mcp/launch.sh")).isFile())
+  assert.ok(statSync(join(ROOT, "plugins/voice/mcp/vocabulary/mcp/launch.sh")).isFile())
 })
 
 test("the plugin lets the project and the user pick the glossary", () => {
@@ -36,11 +36,11 @@ test("the plugin lets the project and the user pick the glossary", () => {
  * Copies the tracked files, as a plugin install does, so there is no node_modules and no dist/.
  * The launcher installs the runtime dependencies on its first run, so this needs npm and the registry.
  */
-test("the launcher starts the server from a clean copy of the plugin", { timeout: 300_000 }, async () => {
+test("the launcher starts the server from a clean copy of the core plugin", { timeout: 300_000 }, async () => {
   const copy = mkdtempSync(join(tmpdir(), "harness-plugin-"))
   const files = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean)
   for (const file of files) if (existsSync(join(ROOT, file))) cpSync(join(ROOT, file), join(copy, file), { recursive: true })
-  const child = spawn("sh", [join(copy, "vocabulary/api/mcp/launch.sh")], { cwd: tmpdir(), stdio: ["pipe", "pipe", "pipe"] })
+  const child = spawn("sh", [join(copy, "plugins/voice/mcp/vocabulary/mcp/launch.sh")], { cwd: tmpdir(), stdio: ["pipe", "pipe", "pipe"] })
   let stderr = ""
   child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString("utf8")))
   const listed = new Promise<string[]>((resolve, reject) => {
@@ -76,11 +76,11 @@ test("the launcher starts the server from a clean copy of the plugin", { timeout
  */
 function launcherCopy(version: string, installed: boolean, npmExit = 0) {
   const dir = mkdtempSync(join(tmpdir(), "harness-launcher-"))
-  mkdirSync(join(dir, "vocabulary/api/mcp"), { recursive: true })
+  mkdirSync(join(dir, "mcp/vocabulary/mcp"), { recursive: true })
   mkdirSync(join(dir, "node_modules/zod"), { recursive: true })
   writeFileSync(join(dir, "node_modules/zod/package.json"), "{}\n")
   if (installed) writeFileSync(join(dir, "node_modules/.vocabulary-installed"), "")
-  cpSync(join(ROOT, "vocabulary/api/mcp/launch.sh"), join(dir, "vocabulary/api/mcp/launch.sh"))
+  cpSync(join(ROOT, "plugins/voice/mcp/vocabulary/mcp/launch.sh"), join(dir, "mcp/vocabulary/mcp/launch.sh"))
   mkdirSync(join(dir, "bin"))
   const node = [
     "#!/bin/sh",
@@ -121,7 +121,7 @@ function npmCalls(dir: string) {
 
 function launchWithNodeVersion(version: string) {
   const dir = launcherCopy(version, true)
-  return spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
+  return spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
 }
 
 for (const version of ["24.22.0", "24.9.9", "23.0.0", "22.18.0"]) {
@@ -146,7 +146,7 @@ for (const version of ["24.22.1", "24.22.2", "24.23.0", "25.0.0", "100.0.0"]) {
 
 test("the launcher skips the install when a finished install left its marker", () => {
   const dir = launcherCopy("24.22.1", true)
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
   assert.equal(result.status, 0, result.stderr)
   assert.deepEqual(npmCalls(dir), [])
 })
@@ -154,7 +154,7 @@ test("the launcher skips the install when a finished install left its marker", (
 /** A launcher stopped in the middle of an install leaves node_modules/zod/package.json without the rest of the package. */
 test("the launcher installs again over a half-installed node_modules", () => {
   const dir = launcherCopy("24.22.1", false)
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.trim(), "started")
   assert.equal(npmCalls(dir).length, 1)
@@ -168,7 +168,7 @@ test("two launchers started together install once and both start the server", as
   const run = () =>
     new Promise<{ code: number | null; stdout: string; stderr: string; startedAt: number; exitedAt: number }>((resolve) => {
       const startedAt = Date.now() - origin
-      const child = spawn("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { env: launcherEnv(dir) })
+      const child = spawn("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { env: launcherEnv(dir) })
       let stdout = ""
       let stderr = ""
       child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString("utf8")))
@@ -207,7 +207,7 @@ test("launchers install once even when mkdir answers success for a folder that i
 
 test("a failed install says what to do, frees the lock, and leaves no marker", () => {
   const dir = launcherCopy("24.22.1", false, 1)
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir) })
   assert.notEqual(result.status, 0)
   assert.equal(result.stdout, "", "stdout belongs to the MCP protocol")
   assert.match(result.stderr, /npm ci failed/)
@@ -230,7 +230,7 @@ function slowInstall(dir: string, seconds: number, fastWait = false) {
 }
 
 function startLauncher(dir: string) {
-  const child = spawn("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { env: launcherEnv(dir) })
+  const child = spawn("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { env: launcherEnv(dir) })
   const output = { stdout: "", stderr: "" }
   child.stdout.on("data", (chunk: Buffer) => (output.stdout += chunk.toString("utf8")))
   child.stderr.on("data", (chunk: Buffer) => (output.stderr += chunk.toString("utf8")))
@@ -265,7 +265,7 @@ function installsSince(dir: string) {
 test("the launcher takes over at once the lock of a launcher that died", { timeout: 60_000 }, async () => {
   const dir = launcherCopy("24.22.1", false)
   await abandonInstall(dir)
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
   assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
   assert.equal(result.stdout.trim(), "started")
   assert.equal(installsSince(dir).length, 1)
@@ -288,7 +288,7 @@ test("the launcher takes over a lock whose process number now belongs to another
   const dir = launcherCopy("24.22.1", false)
   mkdirSync(join(dir, ".vocabulary-install.lock"))
   writeFileSync(join(dir, `.vocabulary-install.lock/pid-${process.pid}`), "")
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
   assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
 })
 
@@ -297,7 +297,7 @@ test("the launcher takes over a lock whose process number is now its own", { tim
   const dir = launcherCopy("24.22.1", false)
   const lock = join(dir, ".vocabulary-install.lock")
   const script = 'mkdir "$1"; : > "$1/pid-$$"; exec sh "$2"'
-  const result = spawnSync("sh", ["-c", script, "sh", lock, join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
+  const result = spawnSync("sh", ["-c", script, "sh", lock, join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 4_000 })
   assert.equal(result.status, 0, `the launcher did not start in 4 seconds: ${result.stderr}`)
 })
 
@@ -305,7 +305,7 @@ test("the launcher takes over a lock whose process number is now its own", { tim
 test("the launcher takes over a lock without an owner after a few waits", { timeout: 60_000 }, () => {
   const dir = launcherCopy("24.22.1", false)
   mkdirSync(join(dir, ".vocabulary-install.lock"))
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
   assert.equal(result.status, 0, `the launcher did not start in 12 seconds: ${result.stderr}`)
 })
 
@@ -314,7 +314,7 @@ test("the launcher takes over a claimed lock without an owner after a few waits"
   const dir = launcherCopy("24.22.1", false)
   mkdirSync(join(dir, ".vocabulary-install.lock"))
   writeFileSync(join(dir, ".vocabulary-install.lock/claim"), "")
-  const result = spawnSync("sh", [join(dir, "vocabulary/api/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
+  const result = spawnSync("sh", [join(dir, "mcp/vocabulary/mcp/launch.sh")], { encoding: "utf8", env: launcherEnv(dir), timeout: 12_000 })
   assert.equal(result.status, 0, `the launcher did not start in 12 seconds: ${result.stderr}`)
   assert.equal(existsSync(join(dir, ".vocabulary-install.lock")), false)
 })

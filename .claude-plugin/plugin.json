@@ -64,7 +64,7 @@
     "vocabulary": {
       "command": "sh",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/vocabulary/api/mcp/launch.sh"
+        "${CLAUDE_PLUGIN_ROOT}/plugins/voice/mcp/vocabulary/mcp/launch.sh"
       ],
       "env": {
         "HARNESS_ROOT": "${CLAUDE_PROJECT_DIR}",

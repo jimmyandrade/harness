@@ -737,7 +737,7 @@ test("version prints the version when the path to the CLI goes through a symboli
   const { version } = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as { version: string }
   const link = join(mkdtempSync(join(tmpdir(), "link-")), "harness")
   symlinkSync(fileURLToPath(new URL("../..", import.meta.url)), link)
-  const { status, stdout } = spawnSync(process.execPath, [join(link, "vocabulary", "api", "cli.ts"), "version"], { encoding: "utf8" })
+  const { status, stdout } = spawnSync(process.execPath, [join(link, "mcp", "vocabulary", "cli.ts"), "version"], { encoding: "utf8" })
   assert.deepEqual({ status, body: stdout.trim() }, { status: 0, body: JSON.stringify({ name: "vocabulary", version }) })
 })
 

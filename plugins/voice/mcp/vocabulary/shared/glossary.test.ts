@@ -161,7 +161,7 @@ test("a write keeps the $schema of the file as its first key", () => {
 })
 
 test("the schema of format 1 names the row fields the engine reads", () => {
-  const schema = JSON.parse(readFileSync(new URL("../../schemas/glossary-v1.schema.json", import.meta.url), "utf8")) as {
+  const schema = JSON.parse(readFileSync(new URL("../../../../../vocabulary/schemas/glossary-v1.schema.json", import.meta.url), "utf8")) as {
     $id: string
     $defs: { row: { properties: Record<string, unknown> } }
   }

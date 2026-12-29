@@ -4,14 +4,14 @@
     "noEmit": false,
     "declaration": true,
     "rewriteRelativeImportExtensions": true,
-    "rootDir": "api",
+    "rootDir": "../plugins/voice/mcp/vocabulary",
     "outDir": "dist"
   },
   "include": [
-    "api/**/*.ts"
+    "../plugins/voice/mcp/vocabulary/**/*.ts"
   ],
   "exclude": [
-    "api/**/*.test.ts",
-    "api/shared/testing.ts"
+    "../plugins/voice/mcp/vocabulary/**/*.test.ts",
+    "../plugins/voice/mcp/vocabulary/shared/testing.ts"
   ]
 }

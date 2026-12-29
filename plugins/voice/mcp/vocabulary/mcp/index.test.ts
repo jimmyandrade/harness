@@ -519,7 +519,7 @@ test("get_version asks for the version comparison only in a project that pins on
 test("the server answers initialize when the path to it goes through a symbolic link", async () => {
   const link = join(mkdtempSync(join(tmpdir(), "link-")), "harness")
   symlinkSync(fileURLToPath(new URL("../../..", import.meta.url)), link)
-  const child = spawn(process.execPath, [join(link, "vocabulary", "api", "mcp", "index.ts"), "--glossary", tmpdir()], {
+  const child = spawn(process.execPath, [join(link, "mcp", "vocabulary", "mcp", "index.ts"), "--glossary", tmpdir()], {
     stdio: ["pipe", "pipe", "pipe"],
   })
   const answer = new Promise<string>((resolve, reject) => {

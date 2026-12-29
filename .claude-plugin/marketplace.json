@@ -130,11 +130,23 @@
     {
       "name": "voice",
       "source": "./plugins/voice",
-      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone. The vocabulary server stays in the core. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone. It has the vocabulary MCP server. Until 2.0 the core also loads the skills and starts the server: enable this plugin instead of the core only from 2.0 on.",
       "strict": false,
       "skills": [
         "./skills/"
       ],
+      "mcpServers": {
+        "vocabulary": {
+          "command": "sh",
+          "args": [
+            "${CLAUDE_PLUGIN_ROOT}/mcp/vocabulary/mcp/launch.sh"
+          ],
+          "env": {
+            "HARNESS_ROOT": "${CLAUDE_PROJECT_DIR}",
+            "HARNESS_GLOSSARY_DIR": "${HARNESS_GLOSSARY_DIR:-}"
+          }
+        }
+      },
       "dependencies": [
         "core"
       ]
