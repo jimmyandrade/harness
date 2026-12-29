@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.199.0](https://github.com/jimmyandrade/harness/compare/v1.198.1...v1.199.0) (2026-12-29)
+
+
+### Features
+
+* answer comments from the inbox and give the tone of voice its own plugin ([#2331](https://github.com/jimmyandrade/harness/issues/2331)) ([592175d](https://github.com/jimmyandrade/harness/commit/592175d7e064489e1254076550daacddc7456a8b))
+* **publicar-catalogo-nos-canais:** publish every active product to the channels it misses ([#2330](https://github.com/jimmyandrade/harness/issues/2330)) ([e9bf22f](https://github.com/jimmyandrade/harness/commit/e9bf22f9c98debcb053228f4b9b6147e47e344e1))
+
 ## [1.198.1](https://github.com/jimmyandrade/harness/compare/v1.198.0...v1.198.1) (2026-12-28)
 
 
