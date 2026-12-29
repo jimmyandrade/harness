@@ -17,8 +17,9 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `data` | keeps records in a database, or reads images, audio, and files | All of them |
 | `engineering` | writes code, or opens issues and pull requests | All of them |
 | `fashion` | makes or photographs clothes | `acompanhar-producao-de-produto-fisico`, `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `definir-aplicacao-textil`, `definir-composicao-textil`, `definir-cor`, `definir-estampa`, `definir-tecido`, `gerar-foto-de-moda`, `tratar-foto-de-moda` |
-| `finance` | records, reviews, or writes amounts of money | All of them |
+| `finance` | records, reviews, or writes amounts of money, or issues official certificates | All of them |
 | `home` | handles the home of a person, such as the condominium | All of them |
+| `legal` | drafts or reviews contracts, asks about a law, or registers a trademark | `definir-contrato` |
 | `meetings` | records meetings or decisions, or publishes minutes | All of them |
 | `messages` | reads or sends messages by WhatsApp, email, or Slack, or checks who owns a link | All of them |
 | `music` | works with artists, recordings, and songs | `definir-artista`, `definir-fonograma`, `definir-obra-musical`, `procurar-artista` |
@@ -34,7 +35,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, checks the spelling of names, writes links, researches cultural references, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`. `content`, `fashion`, `finance`, `meetings`, `messages`, `opportunities`, `purchases`, `relationship`, and `retail` also install `contacts`, which installs `places`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`. `content`, `fashion`, `finance`, `legal`, `meetings`, `messages`, `opportunities`, `purchases`, `relationship`, and `retail` also install `contacts`, which installs `places`.
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 

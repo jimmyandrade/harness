@@ -13,8 +13,6 @@
   ],
   "agents": [
     "./plugins/core/agents/analista-de-bi.md",
-    "./plugins/core/agents/assessoria-juridica.md",
-    "./plugins/core/agents/gestao-de-projeto.md",
-    "./plugins/core/agents/propriedade-industrial.md"
+    "./plugins/core/agents/gestao-de-projeto.md"
   ]
 }

@@ -27,7 +27,7 @@
     {
       "name": "finance",
       "source": "./plugins/finance",
-      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes.",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, tax codes, and official certificates.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -347,6 +347,19 @@
         "core",
         "data",
         "places"
+      ]
+    },
+    {
+      "name": "legal",
+      "source": "./plugins/legal",
+      "description": "Skills and agents for legal work: contracts and terms, legal opinions with the text of the law, and the registration and defense of a trademark.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "contacts"
       ]
     }
   ]
