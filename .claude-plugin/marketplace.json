@@ -229,6 +229,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "meetings",
+      "source": "./plugins/meetings",
+      "description": "Skills for meetings: finding the recording, keeping the record, taking the tasks out, and publishing the minutes.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

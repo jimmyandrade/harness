@@ -93,6 +93,17 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
+### meetings
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of the record, the tasks, and the minutes of a meeting (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/meetings`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - The event of the meeting stays with `definir-agenda`, and the transcription with `transcrever-audio-e-video`, both in the core
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
 ### skill-authoring
 - **Stability**: experimental
 - **Description**: Plugin with the skills that create, describe, review, test, measure, and migrate skills (#884)

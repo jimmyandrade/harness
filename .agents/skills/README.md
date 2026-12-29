@@ -43,7 +43,6 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_referencia_cultural["definir-referencia-cultural"]
-    definir_registro_de_reuniao["definir-registro-de-reuniao"]
     definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
@@ -52,14 +51,12 @@ flowchart LR
     escrever_data["escrever-data"]
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    extrair_tarefas_da_reuniao["extrair-tarefas-da-reuniao"]
     formalizar_decisao["formalizar-decisao"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
     investigar_problema["investigar-problema"]
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
-    levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_registro["mesclar-registro"]
@@ -69,7 +66,6 @@ flowchart LR
     procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_tarefa["procurar-tarefa"]
-    publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
     reconhecer_imagem["reconhecer-imagem"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
@@ -184,14 +180,6 @@ flowchart LR
   definir_referencia_cultural --> escrever_link
   definir_referencia_cultural --> identificar_duplicata
   definir_referencia_cultural --> procurar_antes_de_perguntar
-  definir_registro_de_reuniao --> definir_agenda
-  definir_registro_de_reuniao --> definir_grafia
-  definir_registro_de_reuniao --> definir_pessoa
-  definir_registro_de_reuniao --> identificar_duplicata
-  definir_registro_de_reuniao --> levantar_gravacoes_de_reunioes
-  definir_registro_de_reuniao --> mesclar_registro
-  definir_registro_de_reuniao --> procurar_agenda
-  definir_registro_de_reuniao --> publicar_ata_de_reuniao
   definir_reserva --> definir_agenda
   definir_reserva --> definir_agenda_de_popstar
   definir_reserva --> revisar_uso_do_tempo
@@ -207,11 +195,6 @@ flowchart LR
   definir_tipo_do_evento --> definir_reserva
   definir_tipo_do_evento --> definir_tarefa
   definir_tipo_do_evento --> procurar_agenda
-  extrair_tarefas_da_reuniao --> definir_registro_de_reuniao
-  extrair_tarefas_da_reuniao --> definir_tarefa
-  extrair_tarefas_da_reuniao --> identificar_duplicata
-  extrair_tarefas_da_reuniao --> procurar_tarefa
-  formalizar_decisao --> definir_registro_de_reuniao
   formalizar_decisao --> definir_tarefa
   formalizar_decisao --> escrever_link
   formatar_texto_no_navegador --> escrever_link
@@ -231,11 +214,6 @@ flowchart LR
   investigar_problema --> procurar_tarefa
   levantar_fatos_na_fonte --> definir_artigo_da_base_de_conhecimento
   levantar_fatos_na_fonte --> investigar_problema
-  levantar_gravacoes_de_reunioes --> definir_registro_de_reuniao
-  levantar_gravacoes_de_reunioes --> procurar_agenda
-  levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao
-  levantar_gravacoes_de_reunioes --> transcrever_audio_e_video
-  levantar_gravacoes_de_reunioes --> usar_gerenciador_de_senhas
   mencionar_pessoa --> definir_pessoa
   mesclar_registro --> definir_empresa
   mesclar_registro --> definir_grafia
@@ -253,9 +231,6 @@ flowchart LR
   procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
   procurar_data_significativa --> escrever_data
-  publicar_ata_de_reuniao --> definir_agenda
-  publicar_ata_de_reuniao --> definir_pessoa
-  publicar_ata_de_reuniao --> definir_registro_de_reuniao
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> definir_grafia
   revisar_uso_do_tempo --> definir_agenda
@@ -265,7 +240,5 @@ flowchart LR
   sincronizar_cronograma --> definir_convidado
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> procurar_agenda
-  transcrever_audio_e_video --> definir_registro_de_reuniao
-  transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio
 ```
