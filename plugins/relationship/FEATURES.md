@@ -20,6 +20,7 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
 - **Description**: Lead a direct sale conversation from the funnel stage to closing and after sale, and choose the next step
 - **Properties**:
   - Lives at `plugins/relationship/skills/atender-cliente/SKILL.md`, at version 0.1.0
+  - Takes the stage from `diagnosticar-funil` when the project has the resources of that funnel
   - Treats a conversation as stalled 24 hours after our last message, by default
   - Writes through `redigir-mensagem-para-uma-pessoa` and records through `definir-negociacao`
 - **Test Criteria**:
@@ -39,6 +40,22 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Follows the output model `registro-de-feedback`: every fact goes to its own property, with the product as a relation, and the page body keeps only the filling guidance
   - Records the reply that was really sent in the loop closure, apart from the suggested one
 - **Test Criteria**:
+
+### diagnosticar-funil
+- **Stability**: experimental
+- **Description**: Say in which stage of a funnel a case is, and why, for a sale to a company, a sale to a person, and the experience of a customer
+- **Properties**:
+  - Lives at `plugins/relationship/skills/diagnosticar-funil/SKILL.md`
+  - Chooses the funnel first, and treats a social network as a channel, not as a funnel
+  - Reads the stages only from the learning resources that the project names for that funnel, and stops and asks when there are none
+  - Chooses the stage from what already happened in the case, and justifies it with the evidence
+  - Says the stage is uncertain, what is missing and the next question or action when the evidence does not support one
+  - Puts the funnel, the stage and the evidence in the final answer every time, even when the delivery is only a ready message
+  - Leaves the count of visits in a stand to `registrar-funil-da-expografia`
+- **Test Criteria**:
+  - [x] The skill is present at that path, with one eval per funnel
+  - [x] The description refuses registering the opportunity, writing the message, and creating the task
+  - [ ] A real case of each funnel is diagnosed
 
 ### registrar-atendimento
 - **Stability**: experimental

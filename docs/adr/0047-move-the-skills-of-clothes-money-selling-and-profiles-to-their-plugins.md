@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Third step of version 2.0 (#884), after ADR 0046.
+Accepted. Third and fourth steps of version 2.0 (#884), after ADR 0046.
 
 ## Context
 
@@ -21,10 +21,10 @@ The name of a skill is not enough to choose its area. `gerenciar-pedidos-de-deli
 - `retail` gets `registrar-preco-de-produto-fisico` and `sincronizar-estoque-dos-canais`.
 - `content` gets `analisar-perfil-social` and `capturar-perfil-social`, with the output model `perfil-social`, which only the first one uses.
 - `definir-perfil-social` stays in the core, next to `definir-pessoa` and `definir-empresa`. Seven core skills and five plugins cite it, so moving it would leave all of them with a missing part.
-- `diagnosticar-funil` stays in the core for now. Only core skills cite it, and its funnel is not only of social media: it is also of sales and of customer experience. A later step decides its plugin.
+- `diagnosticar-funil` does not go to `content`, because a social network is a channel and not a funnel. The next step of the stack moves it to `relationship`, and extends it from the sale to a company to the sale to a person and the experience of a customer. `retail` was the other option, but it serves only who sells products.
 
 ## Consequences
 
-- `core:<name>` becomes `<plugin>:<name>` for 15 skills, which is a breaking change. `docs/runbooks/migrate-to-2.md` has the names.
-- The core keeps 114 skills.
+- `core:<name>` becomes `<plugin>:<name>` for 16 skills, which is a breaking change. `docs/runbooks/migrate-to-2.md` has the names.
+- The core keeps 113 skills.
 - A skill that cites one of the moved skills names its plugin, as ADR 0046 decides.

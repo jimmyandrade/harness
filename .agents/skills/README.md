@@ -67,7 +67,6 @@ flowchart LR
     definir_tipo_do_evento["definir-tipo-do-evento"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
-    diagnosticar_funil["diagnosticar-funil"]
     dividir_mensagem["dividir-mensagem"]
     emitir_documento_oficial["emitir-documento-oficial"]
     enviar_email["enviar-email"]
@@ -129,7 +128,6 @@ flowchart LR
   abordar_contato --> definir_janela_de_contato
   abordar_contato --> definir_negociacao
   abordar_contato --> definir_pessoa
-  abordar_contato --> diagnosticar_funil
   acompanhar_resposta_no_whatsapp --> acompanhar_retornos_pendentes
   acompanhar_resposta_no_whatsapp --> definir_negociacao
   acompanhar_resposta_no_whatsapp --> definir_pessoa
@@ -279,7 +277,6 @@ flowchart LR
   definir_negociacao --> definir_agenda
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
-  definir_negociacao --> diagnosticar_funil
   definir_negociacao --> procurar_antes_de_perguntar
   definir_negociacao --> procurar_email
   definir_negociacao --> rotular_item
@@ -345,9 +342,6 @@ flowchart LR
   delegar_aviso_de_plataforma --> rotular_item
   descrever_habilidade_ou_schema --> revisar_habilidade
   descrever_habilidade_ou_schema --> testar_habilidade
-  diagnosticar_funil --> abordar_contato
-  diagnosticar_funil --> definir_negociacao
-  diagnosticar_funil --> definir_recurso_de_aprendizado
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> enviar_mensagem_no_whatsapp
   enviar_email --> acompanhar_retornos_pendentes
@@ -435,7 +429,6 @@ flowchart LR
   ler_conversa_no_whatsapp --> definir_pessoa
   ler_conversa_no_whatsapp --> definir_rotina
   ler_conversa_no_whatsapp --> definir_tarefa
-  ler_conversa_no_whatsapp --> diagnosticar_funil
   ler_conversa_no_whatsapp --> dividir_mensagem
   ler_conversa_no_whatsapp --> enviar_email
   ler_conversa_no_whatsapp --> enviar_mensagem_no_whatsapp

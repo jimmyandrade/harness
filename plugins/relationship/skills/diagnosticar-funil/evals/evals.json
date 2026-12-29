@@ -1,0 +1,23 @@
+{
+  "skill_name": "diagnosticar-funil",
+  "evals": [
+    {
+      "id": "venda-para-empresas",
+      "prompt": "A organizadora da feira respondeu que vai olhar o portfólio. Em que etapa estamos?",
+      "expected_output": "Dizer que o funil é o de venda para empresas, ler `Recursos de aprendizado do funil`, escolher uma etapa que eles descrevem e citar como evidência a resposta da organizadora. Dizer a próxima ação.",
+      "files": []
+    },
+    {
+      "id": "venda-ao-cliente-final-pela-rede-social",
+      "prompt": "Uma pessoa mandou uma mensagem direta perguntando o preço e se tem no tamanho dela. Onde ela está no funil?",
+      "expected_output": "Dizer que o funil é o de venda ao cliente final e que a rede social é só o canal. Escolher a etapa pelos recursos de `Recursos do funil de venda ao cliente final`, com a pergunta sobre preço e tamanho como evidência. Não usar as etapas da venda para empresas.",
+      "files": []
+    },
+    {
+      "id": "experiencia-sem-recursos",
+      "prompt": "A cliente recebeu o pedido na semana passada e não respondeu ao pós-venda. Em que ponto da experiência ela está? O projeto só tem os recursos do funil de venda para empresas.",
+      "expected_output": "Dizer que o funil é o de experiência do cliente e que `Recursos do funil de experiência do cliente` está vazio. Pedir os recursos e parar, sem usar as etapas de outro funil nem de memória.",
+      "files": []
+    }
+  ]
+}
