@@ -54,6 +54,19 @@ class PluginManifestsTest(unittest.TestCase):
         write(self.root, manifests.CURSOR_PLUGIN, {**PLUGIN, "displayName": "Example"})
         self.assertEqual(manifests.check(self.root), [])
 
+    def test_a_plugin_without_a_skills_folder_needs_no_skills_field(self) -> None:
+        plugin = {key: value for key, value in PLUGIN.items() if key != "skills"}
+        write(self.root, manifests.CLAUDE_PLUGIN, plugin)
+        write(self.root, manifests.CURSOR_PLUGIN, plugin)
+        self.assertEqual(manifests.check(self.root), [])
+
+    def test_a_skills_folder_that_the_manifest_leaves_out_fails(self) -> None:
+        plugin = {key: value for key, value in PLUGIN.items() if key != "skills"}
+        (self.root / ".agents" / "skills").mkdir(parents=True)
+        write(self.root, manifests.CLAUDE_PLUGIN, plugin)
+        write(self.root, manifests.CURSOR_PLUGIN, plugin)
+        self.assertEqual(manifests.check(self.root), [f"{manifests.CLAUDE_PLUGIN}: `skills` is required"])
+
     def test_a_different_shared_field_fails(self) -> None:
         write(self.root, manifests.CLAUDE_PLUGIN, PLUGIN)
         write(self.root, manifests.CURSOR_PLUGIN, {**PLUGIN, "skills": "./skills/"})

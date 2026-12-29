@@ -124,6 +124,24 @@ Check: `jq -r '.plugins[].name' .claude-plugin/marketplace.json` lists every plu
 
 ## Enable the plugins
 
-Add `"<plugin>@<marketplace>": true` to `enabledPlugins` in `.claude/settings.json`, for each plugin, and install it on each machine as [Install the plugin for the project](claude-code.md#install-the-plugin-for-the-project) shows. For Codex, follow [Install the plugins](codex.md#install-the-plugins). For Cursor, link `node_modules/harness/plugins/<plugin>/skills` as [Load the skills in Cursor](cursor.md) shows for the core.
+Add `"<plugin>@<marketplace>": true` to `enabledPlugins` in `.claude/settings.json`, for each plugin, and install it on each machine as [Install the plugin for the project](claude-code.md#install-the-plugin-for-the-project) shows. For Codex, follow [Install the plugins](codex.md#install-the-plugins). For Cursor, follow [Change the links of Cursor](#change-the-links-of-cursor).
 
 Check: in a new session, typing `/<plugin>:` lists the skills of each plugin.
+
+## Change the links of Cursor
+
+Skip this step when the project has no link to `node_modules/harness/.agents/skills`. That folder is gone, so the link points at nothing after the pin moves, with no error.
+
+```bash
+find . -type l -not -path "./node_modules/*" -not -path "./.git/*" -exec sh -c 'readlink "$1" | grep -q "harness/\.agents/skills" && echo "$1"' _ {} \;
+```
+
+Remove each link it prints, such as `.cursor/skills`, with `git rm`. Then link each plugin, as [Create the links](cursor.md#create-the-links) shows. A project that linked `.agents/skills` itself moves to `.cursor/skills` too. Do not create a folder `.agents/skills` just for the links: the checker would then treat the project as a harness.
+
+A path to `node_modules/harness/.agents/skills` in a script or a workflow becomes `node_modules/harness/plugins/<plugin>/skills`.
+
+```bash
+grep -rn "harness/\.agents/skills" . --exclude-dir=node_modules --exclude-dir=.git
+```
+
+Check: both commands print nothing, and `ls .cursor/skills/*/` lists the skills of each plugin.

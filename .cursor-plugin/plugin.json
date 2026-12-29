@@ -7,8 +7,5 @@
     "url": "https://github.com/jimmyandrade"
   },
   "repository": "https://github.com/jimmyandrade/harness",
-  "license": "PolyForm-Noncommercial-1.0.0",
-  "skills": [
-    "./.agents/skills/"
-  ]
+  "license": "PolyForm-Noncommercial-1.0.0"
 }

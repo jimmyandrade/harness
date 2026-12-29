@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the skill graphs: Mermaid graphs of how skills relate.
 
-.agents/skills/README.md shows the skills of .agents/skills. The project is
+.agents/skills/README.md shows the skills of .agents/skills, when the project has that folder. The project is
 HARNESS_ROOT, or the working directory when it is unset. When the project is not
 this harness, the core group shows a fixed node for the core plugin and only the
 core skills, of the core or of its plugins, that project skills declare in
@@ -219,7 +219,7 @@ def build_plugin(root: Path, plugin: str, core: Path) -> str:
 
 def build_all(project: Path, core: Path) -> list[tuple[Path, str]]:
     """Every README this script writes, by path from the project root, with its text."""
-    graphs = [(README, build(project, core))]
+    graphs = [(README, build(project, core))] if (project / README.parent).is_dir() else []
     for plugin in plugin_names(project):
         graphs.append((Path("plugins") / plugin / "README.md", build_plugin(project, plugin, core)))
     return graphs

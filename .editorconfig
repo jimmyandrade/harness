@@ -9,5 +9,5 @@ trim_trailing_whitespace = true
 [*.md]
 max_line_length = 65
 
-[.agents/skills/**.md]
+[plugins/**.md]
 max_line_length = off

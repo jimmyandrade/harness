@@ -182,6 +182,32 @@ class SettingTest(unittest.TestCase):
             self.assertFalse(parameters.is_harness(root))
 
 
+class IsHarnessTest(unittest.TestCase):
+    """Without its own skills, only the instructions of a project are checked, so a harness that keeps them all in plugins must count."""
+
+    def test_a_repository_with_skills_only_in_plugins_is_a_harness(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "plugins" / "retail" / "skills" / "abrir-pedido"
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text("---\nname: abrir-pedido\n---\n", encoding="utf-8")
+            self.assertTrue(parameters.is_harness(Path(tmp)))
+
+    def test_a_plugins_folder_without_skills_is_not_a_harness(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "plugins" / "example" / "src").mkdir(parents=True)
+            self.assertFalse(parameters.is_harness(Path(tmp)))
+
+    def test_a_project_that_links_the_skills_of_plugins_for_cursor_is_not_a_harness(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            links = Path(tmp) / ".cursor" / "skills"
+            links.mkdir(parents=True)
+            (links / "retail").symlink_to("../../node_modules/harness/plugins/retail/skills")
+            self.assertFalse(parameters.is_harness(Path(tmp)))
+
+    def test_this_repository_is_a_harness(self) -> None:
+        self.assertTrue(parameters.is_harness(parameters.core_root()))
+
+
 class SkillFoldersTest(unittest.TestCase):
     def test_should_list_the_agents_folder_first_then_each_plugin_folder_with_skills(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
