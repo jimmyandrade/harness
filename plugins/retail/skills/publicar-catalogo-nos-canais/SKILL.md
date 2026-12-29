@@ -4,7 +4,7 @@ description: Publica em lote, nos canais de venda da loja, os produtos ativos qu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - auditar-publicacao-do-produto
     - contornar-falha-de-ferramenta
@@ -129,7 +129,7 @@ Cada produto recebeu a etiqueta da auditoria com a data e a do que faltava até 
 - O produto ativo e à venda na loja virtual parece disponível para marcar num post. A marcação lê o catálogo da rede social, que só recebe o que está ligado naquele canal.
 - A lista mostra quantos canais o produto tem, e não quais. Os nomes ficam na janela de publicação de cada produto.
 - A contagem da lista continua antiga logo depois da publicação em massa. Recarregue antes de concluir que falhou.
-- O filtro da lista ainda mostra o produto por uma etiqueta que acabou de sair dele. A página do produto já está certa: confira nela.
+- O filtro da lista parece casar a etiqueta inteira. Ele casa também o começo dela: `faltava-tiktok` traz o produto que só tem `faltava-tiktok-ate-2026-12-28`. Para saber se uma etiqueta saiu, leia a página do produto.
 
 ## Scripts disponíveis
 
