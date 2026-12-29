@@ -22,6 +22,7 @@ const AREAS: Record<string, string[]> = {
   production: ["core"],
   engineering: ["core"],
   messages: ["core"],
+  purchases: ["core"],
 }
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
@@ -232,6 +233,17 @@ test("six more skills sit in the plugin of their area (#884)", () => {
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
   }
   assert.ok(existsSync(join(ROOT, "plugins/engineering/assets/templates/relato-de-status-da-tarefa.md")), "relato-de-status-da-tarefa")
+})
+
+test("the purchases plugin has the skills from the requirement to the order (#884)", () => {
+  const moved: Record<string, string[]> = {
+    purchases: ["definir-requisito-de-compra", "pedir-cotacao-ao-fornecedor", "pesquisar-compra", "realizar-compra"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/purchases/assets/templates/briefing-de-especificacao-de-compra.md")), "briefing-de-especificacao-de-compra")
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

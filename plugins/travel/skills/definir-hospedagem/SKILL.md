@@ -3,7 +3,7 @@ name: definir-hospedagem
 description: Define a hospedagem de uma viagem depois da escolha, com o estado dela e o que ela pede depois da reserva, como documento, veículo e chegada, e responde a quem hospeda, com o sim se leva dado pessoal. Usada quando o anfitrião ou o hotel escreve, ou a pessoa pede para agradecer ou avisar. Não serve para cotar candidatas, ler a reserva nem redigir no tom da marca.
 metadata:
   author: jimmyandrade
-  version: "0.39.0"
+  version: "0.40.0"
   aliases:
     - responder-pedido-da-hospedagem
   related:
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `messages`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `messages` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+As habilidades dos plugins `messages`, `purchases`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `messages`, `purchases` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 

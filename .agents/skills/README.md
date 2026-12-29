@@ -46,7 +46,6 @@ flowchart LR
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_referencia_cultural["definir-referencia-cultural"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
-    definir_requisito_de_compra["definir-requisito-de-compra"]
     definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
@@ -69,8 +68,6 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_registro["mesclar-registro"]
     migrar_habilidade_legada["migrar-habilidade-legada"]
-    pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
-    pesquisar_compra["pesquisar-compra"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -78,7 +75,6 @@ flowchart LR
     procurar_data_significativa["procurar-data-significativa"]
     procurar_tarefa["procurar-tarefa"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
-    realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     revisar_habilidade["revisar-habilidade"]
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
@@ -211,8 +207,6 @@ flowchart LR
   definir_registro_de_reuniao --> mesclar_registro
   definir_registro_de_reuniao --> procurar_agenda
   definir_registro_de_reuniao --> publicar_ata_de_reuniao
-  definir_requisito_de_compra --> identificar_duplicata
-  definir_requisito_de_compra --> pesquisar_compra
   definir_reserva --> definir_agenda
   definir_reserva --> definir_agenda_de_popstar
   definir_reserva --> revisar_uso_do_tempo
@@ -266,16 +260,6 @@ flowchart LR
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
   migrar_habilidade_legada --> criar_habilidade
-  pedir_cotacao_ao_fornecedor --> definir_empresa
-  pedir_cotacao_ao_fornecedor --> definir_negociacao
-  pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
-  pedir_cotacao_ao_fornecedor --> pesquisar_compra
-  pesquisar_compra --> definir_empresa
-  pesquisar_compra --> definir_negociacao
-  pesquisar_compra --> definir_requisito_de_compra
-  pesquisar_compra --> identificar_duplicata
-  pesquisar_compra --> pedir_cotacao_ao_fornecedor
-  pesquisar_compra --> realizar_compra
   procurar_agenda --> definir_agenda
   procurar_agenda --> definir_agenda_de_popstar
   procurar_agenda --> definir_data_significativa
@@ -291,9 +275,6 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
-  realizar_compra --> definir_negociacao
-  realizar_compra --> definir_rotina
-  realizar_compra --> pesquisar_compra
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> definir_grafia
   revisar_habilidade --> criar_habilidade

@@ -26,5 +26,5 @@ skills:
 
 ## Limites
 
-- Decide o que comprar, com quem, por quanto e quando pagar, e acompanha o caixa e o plano. A compra segue `pesquisar-compra` e `realizar-compra`, e a pessoa decide o que muda o dinheiro dela, como seguro e meio de pagamento;
+- Decide o que comprar, com quem, por quanto e quando pagar, e acompanha o caixa e o plano. A compra segue `pesquisar-compra` e `realizar-compra`, do plugin `purchases`; sem ele, diga que o plugin falta. A pessoa decide o que muda o dinheiro dela, como seguro e meio de pagamento;
 - Registrar a despesa paga, o ativo e o estoque é da `contabilidade`, que recebe daqui a compra já paga, com os comprovantes.

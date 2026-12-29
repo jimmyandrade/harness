@@ -20,6 +20,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `opportunities` | looks for fairs, public calls, and applications | All of them |
 | `photos` | finds, brings, or prepares photos and images | All of them |
 | `production` | produces an event or a show | `abrir-vendas-na-tiqueteira`, `definir-lote-de-ingresso` |
+| `purchases` | looks for, quotes, or buys products and services | All of them |
 | `relationship` | serves customers or a community, or follows sales by the stage of the funnel | All of them |
 | `retail` | sells products | All of them |
 | `travel` | plans trips | All of them |

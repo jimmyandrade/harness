@@ -27,9 +27,7 @@ flowchart LR
     escrever_data["escrever-data"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
-    pesquisar_compra["pesquisar-compra"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    realizar_compra["realizar-compra"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph finance["finance"]
@@ -48,6 +46,10 @@ flowchart LR
     definir_inscricao["definir-inscricao"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_oportunidade["procurar-oportunidade"]
+  end
+  subgraph purchases["purchases"]
+    pesquisar_compra["pesquisar-compra"]
+    realizar_compra["realizar-compra"]
   end
   subgraph retail["retail"]
     definir_politica["definir-politica"]
