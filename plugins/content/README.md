@@ -14,6 +14,7 @@ flowchart LR
     analisar_perfil_social["analisar-perfil-social"]
     capturar_perfil_social["capturar-perfil-social"]
     comentar_em_post["comentar-em-post"]
+    criar_anuncio_em_rede_social["criar-anuncio-em-rede-social"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_enquete["criar-enquete"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
@@ -42,6 +43,7 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
+    formalizar_decisao["formalizar-decisao"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
     reconhecer_imagem["reconhecer-imagem"]
@@ -58,6 +60,9 @@ flowchart LR
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
+  end
+  subgraph retail["retail"]
+    publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
   end
   subgraph voice["voice"]
     definir_vocabulario["definir-vocabulario"]
@@ -76,6 +81,12 @@ flowchart LR
   comentar_em_post --> redigir_com_tom_de_voz
   comentar_em_post --> responder_comentario
   comentar_em_post --> usar_gerenciador_de_senhas
+  criar_anuncio_em_rede_social --> contornar_falha_de_ferramenta
+  criar_anuncio_em_rede_social --> definir_campanha_de_conteudo
+  criar_anuncio_em_rede_social --> definir_grafia
+  criar_anuncio_em_rede_social --> formalizar_decisao
+  criar_anuncio_em_rede_social --> procurar_antes_de_perguntar
+  criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
