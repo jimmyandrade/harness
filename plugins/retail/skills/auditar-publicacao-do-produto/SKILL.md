@@ -1,11 +1,11 @@
 ---
 name: auditar-publicacao-do-produto
-description: Audita em quais canais de venda um produto físico está publicado, comparando o registro de publicações do projeto com o que cada canal mostra, e propõe o que registrar. Usada quando a pessoa pergunta se um produto está num canal ou em quais canais está, mesmo sem dizer publicado. NÃO serve para publicar, corrigir, registrar preço nem sincronizar estoque.
+description: Audita em quais canais de venda um produto físico, ou o catálogo inteiro, está publicado, comparando o registro de publicações do projeto com o que cada canal mostra, e propõe o que registrar. Usada quando a pessoa pergunta se um produto está num canal ou em quais canais está, mesmo sem dizer publicado. NÃO serve para publicar, corrigir, registrar preço nem sincronizar estoque.
 allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.1"
+  version: "0.8.0"
   related:
     - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
@@ -13,6 +13,7 @@ metadata:
     - gerar-tabela-de-medidas
     - evoluir-habilidade
     - procurar-antes-de-perguntar
+    - publicar-catalogo-nos-canais
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico
     - registrar-preco-de-produto-fisico
@@ -44,6 +45,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
+Quando o pedido é o catálogo inteiro, ou um produto não aparece num canal e a causa pode valer para outros, comece pela loja que alimenta os canais. Leia todas as páginas da lista de produtos e anote o status, o estoque e a quantidade de canais de cada um. Abra só os produtos abaixo do total de canais e anote quais faltam. Leia também o aviso de configuração de cada canal.
+Entregue os produtos por tipo de falta, os ativos com estoque antes, e os rascunhos à parte. A publicação segue `publicar-catalogo-nos-canais`. Os passos seguintes valem para cada produto que a pessoa pedir em detalhe.
+
 Ache a página do produto no registro de produtos. Use o nome que a pessoa deu, as variações de nome e o nome antigo, porque um canal pode mostrar um nome que o registro já trocou. Siga `definir-grafia` na dúvida de escrita.
 Na busca de cada canal, use o nome simples, sem curinga nem filtro de campo: uma busca com curinga pode não achar o produto que existe.
 Sem identificação segura, pergunte qual produto é antes de conferir qualquer canal.
@@ -74,7 +78,7 @@ Um canal que lista o produto só prova que ele existe lá: diga se o status é d
 ### Passo 5
 
 Responda com uma tabela, uma linha por canal: o status e o link do registro, o que o canal mostrou e a situação, que é conferido, registrado sem conferir ou sem registro. Diferença de nome, preço, tamanho ou quantidade de fotos acima do limite entra na linha, com o valor de cada lado. A tabela de medidas entra na linha do canal que a pede: qual tabela o canal mostra, os tamanhos dela e a divergência.
-Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, e o preço segue `registrar-preco-de-produto-fisico`.
+Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, a de vários produtos segue `publicar-catalogo-nos-canais`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 A foto sem par entra como proposta de trazê-la à fonte, ligada ao produto e à espera de revisão, sem aprovar por ela.
 
@@ -165,6 +169,7 @@ Achei o produto e as três publicações no banco. Conferi a loja virtual, que m
 
 ## Pegadinhas
 
+- O canal ligado no produto parece entregar o produto. Se o aplicativo do canal não está configurado, a loja aceita a publicação e nada chega lá.
 - O nome do canal na plataforma parece ser o canal de vendas do serviço de mesmo nome. Um canal chamado só pelo nome da rede social não prova que o produto está na loja dela.
 - Estar numa lista de produtos do canal parece estar à venda. O produto pode estar em rascunho ou fora da vitrine.
 - O status de publicado no registro exige o link do produto no canal, mesmo quando o dado diverge.

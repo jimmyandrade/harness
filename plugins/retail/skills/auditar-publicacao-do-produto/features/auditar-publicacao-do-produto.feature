@@ -57,3 +57,13 @@ Funcionalidade: Auditar publicação do produto
       Então ela aponta a foto, com o arquivo e a posição no canal, mesmo dentro do limite
       E propõe trazê-la à fonte, à espera de revisão
       Mas não a dá por aprovada
+
+  Regra: a falta de um produto é procurada no catálogo
+
+    Exemplo: Vários produtos fora de um canal
+      Dado que um produto ativo não aparece num canal
+      E que outros produtos ativos estão fora do mesmo canal
+      Quando a habilidade audita o catálogo
+      Então ela lista os produtos por tipo de falta, os com estoque antes
+      E mostra os rascunhos à parte
+      Mas não publica nenhum

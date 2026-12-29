@@ -35,7 +35,8 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Audit on which sales channels a physical product is published, comparing the project's publication record with what each channel shows, and propose what to record
 - **Properties**:
-  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.5.0
+  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Audits one product, or the whole catalog when several may share the same gap, grouping the products by the channels they miss, and hands the bulk fix to publicar-catalogo-nos-canais
   - Does not publish or fix the product
   - Reads `Fonte da verdade das fotos` and reports each channel photo with no counterpart there, or with one not yet approved
   - In a channel that asks for a size chart, checks that the product has one, whether it is the project's image or the one the channel builds, and that it has every size on sale with the measurements of the registry, and reports a missing chart, a channel-built chart nobody asked for, or a size on sale left out of it
@@ -235,6 +236,21 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - [ ] A sale is found by each criterion alone
   - [ ] Several similar sales are all shown and none is chosen
   - [ ] No result names the criteria used and creates nothing
+
+### publicar-catalogo-nos-canais
+- **Stability**: experimental
+- **Description**: Publish in bulk the active products missing from the sales channels of the store, the ones in stock first, and tag what was fixed
+- **Properties**:
+  - Lives at `plugins/retail/skills/publicar-catalogo-nos-canais/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Starts from the catalog audit of auditar-publicacao-do-produto and notes which channels each product misses before publishing
+  - Publishes the active products in stock first, then the ones out of stock, and leaves drafts and archived products out, by name
+  - Adds to each fixed product a dated audit tag and a tag with what was missing until the date of the fix, without removing any tag
+  - Reads the configuration warning of each channel, because a channel that is not set up accepts the product and delivers nothing
+  - Reads the Shopify admin list and builds the bulk addresses with `scripts/catalog_channels.js`, which writes nothing
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] `node --test` covers reading the rows, the lots, unread rows, and the bulk addresses
+  - [ ] Three cases validated with the person
 
 ### publicar-produto-fisico
 - **Stability**: experimental
