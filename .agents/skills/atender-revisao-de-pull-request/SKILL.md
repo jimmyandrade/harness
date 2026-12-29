@@ -1,9 +1,9 @@
 ---
 name: atender-revisao-de-pull-request
-description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
+description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.29.3"
+  version: "0.30.0"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -49,7 +49,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pedir nova revisão ao final": "sim"
 # `Idioma do relatório` e `Agrupar o relatório por prioridade` mandam no relatório final.
 "Idioma do relatório": "o idioma da conversa"
-# `Idioma do relatório` e `Agrupar o relatório por prioridade` mandam no relatório final.
 "Agrupar o relatório por prioridade": "não"
 "Recriar PR aberto por agente de código": "não"
 # `Rótulo de PR a rever` marca o PR que fica aberto enquanto a pessoa decide se a mudança deve existir. O padrão é um rótulo que o GitHub já cria em todo repositório. Vazio, o PR fica sem rótulo.
@@ -64,7 +63,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Rode na conversa, não num subagente: os Passos 3 e 6 esperam o sim da pessoa, e o subagente começa sem o que a conversa já leu e não fala com ela.
 
-Peça o número ou o link do pull request. Sem PR informado, liste os PRs abertos da pessoa que têm mudanças pedidas, comentários abertos ou checks falhando, e peça qual tratar. Em modo agendado, trate um por vez, na ordem.
+A mensagem que traz só o link de uma revisão ou de um comentário, como `#pullrequestreview-<id>` ou `#discussion_r<id>`, já é o pedido de atendimento completo: aplicar, responder e resolver. Vale também no meio de outra tarefa e no self review. Atenda todas as threads abertas do PR.
+
+Sem o link, peça o número ou o endereço do pull request. Sem PR informado, liste os PRs abertos da pessoa que têm mudanças pedidas, comentários abertos ou checks falhando, e peça qual tratar. Em modo agendado, trate um por vez, na ordem.
 
 Confira que o PR está aberto e é da pessoa. Não faça push no PR de outra pessoa, nem no de um fork, sem pedido explícito dela, naquele PR. Com `Recriar PR aberto por agente de código` em `sim`, um PR aberto por um agente de código a pedido da pessoa é recriado com ela como autora, com link para o antigo, e o antigo é fechado por `fechar-pull-request`, com o link do novo como prova. As threads abertas do PR antigo entram na lista, são aplicadas no PR novo, e a resposta de cada uma é publicada no antigo, apontando o commit do novo. Peça a confirmação antes.
 
@@ -117,6 +118,8 @@ Nunca peça a um bot.
 
 ### Passo 8
 
+Antes de entregar, leia de novo as threads do PR. Cada ponto tratado tem a sua resposta publicada, e a thread está resolvida quando `publicar-resposta-de-revisao` manda resolver. Falta alguma: volte ao Passo 6 agora, em vez de relatar a falta como pendência. Só fica aberta a thread que espera decisão da pessoa ou uma resposta que ela ainda vai ler, com o motivo no placar. Em modo agendado, a falta vai no resumo.
+
 Cite quem revisou como manda `mencionar-pessoa`.
 
 Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por autor, e o que ficou esperando decisão. O relatório sai no `Idioma do relatório`, com cada PR como link, como manda `escrever-link`, e com `Agrupar o relatório por prioridade` em `sim` agrupa por Deve ter, Deveria ter, Poderia ter e Não terá agora. Diga se ainda há thread aberta, se pediu nova revisão e o que a validação não conseguiu. Devolva para quem chamou, com o endereço do PR. O merge segue `criar-pull-request`, que decide também pelos checks.
@@ -126,6 +129,14 @@ Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por auto
 Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
+
+### Correção enviada e thread sem resposta
+
+Se você corrigir o código e só contar na conversa, as threads ficam abertas e a branch base que exige conversas resolvidas recusa o merge.
+
+1. Depois do push, responda cada thread e resolva as atendidas, no mesmo turno.
+2. No self review, não peça licença: a resposta sai na hora.
+3. Leia as threads de novo antes de dizer que terminou.
 
 ### Promessa do autor sem entrega
 
@@ -237,9 +248,9 @@ A pessoa comentou no próprio pull request, em português, e o projeto pede a re
 
 A base avançou e o arquivo de documentação conflita. Atualizei com rebase na cópia separada, resolvi o conflito e substituí a branch publicada, sem perguntar. A sugestão que mudava o resultado da validação continuou esperando aprovação. No relatório, a atualização da branch não entra como decisão pendente.
 
-### A branch de baixo está atrás da base e há rascunhos empilhados em cima
+### A mensagem é só o link da revisão que a pessoa fez no próprio PR
 
-A base avançou. Atualizei a branch de baixo e as de cima, na cópia separada, para cada diff continuar só com os arquivos daquela pergunta. A pasta da pessoa ficou no commit antigo, e o relatório disse isso. A sugestão que mudava o resultado continuou esperando aprovação.
+A revisão tinha uma pergunta: um servidor não poderia ficar dentro do plugin? Podia. Movi o código, validei e enviei a branch. No mesmo turno, respondi a thread com o commit e as linhas mudadas e resolvi.
 
 ### Aplique a revisão do meu PR
 
@@ -250,23 +261,17 @@ Achei cinco comentários abertos. Dois eram estruturais, um nome e um texto, e a
 - Uma pessoa pergunta algo que só ela pode decidir: pergunte e não resolva.
 - Quem revisa questiona se o PR deve existir: o PR fica aberto, em rascunho e com o `Rótulo de PR a rever` até a pessoa decidir. Com o parâmetro vazio, fica sem rótulo, e a resposta diz isso.
 - Dois bots apontam o mesmo problema: uma correção, uma resposta em cada thread.
-- A resposta, a marcação e a resolução seguem `publicar-resposta-de-revisao`.
 - Um push novo faz o bot revisar de novo: leia as threads novas antes do merge.
 - Um bot comenta por causa de um check que falhou: trate como os outros. A decisão de mesclar com check falhando fica com `mesclar-pull-request`.
 - Sem PR informado e sem nenhum PR da pessoa precisando de ação: diga isso e pare.
 - Execução agendada: siga `Aplicar em execução agendada` e deixe o resto no resumo, sem responder.
-- A branch está atrás da base, com ou sem conflito: atualize com rebase, resolva o conflito e substitua a branch publicada, como `atualizar-branch-do-pull-request` manda, sem avisar e sem pedir. Se há pull requests empilhados em cima, atualize essas branches na mesma cópia, na ordem, para cada diff continuar só com os arquivos daquela pergunta. A branch aberta no clone da pessoa não é reescrita lá.
-- A correção mudou o que a branch faz: depois do push, o título e a descrição passam uma vez pela conferência de `criar-pull-request`.
 
 ## Pegadinhas
 
 - A consulta de threads traz uma página. Se `pageInfo.hasNextPage` for verdadeiro, peça a próxima com `after`, antes de dizer que não há mais thread.
 - Uma sugestão de bot e uma de pessoa se classificam pela mesma régua.
 - Aprovar o PR de outra pessoa não é papel desta habilidade.
-- A resposta parece caber neste texto. Ela segue `publicar-resposta-de-revisao`.
-- A branch atrás da base parece pedir autorização antes do rebase. O atendimento já autoriza atualizar e substituir a branch publicada. A aprovação que ainda se pede é a de mudança de comportamento.
-- Atualizar só a branch de baixo parece suficiente. As de cima andam junto, senão o diff delas mistura os arquivos de baixo.
-- Conferir a cada commit parece necessário. A conferência é uma vez, depois do push.
+- Contar à pessoa na conversa o que mudou parece responder o comentário. A thread continua sem resposta.
 - Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
 
 ## Scripts disponíveis
@@ -277,4 +282,4 @@ Achei cinco comentários abertos. Dois eram estruturais, um nome e um texto, e a
 1. Leia as revisões, a conversa e as threads.
 2. Se a branch estiver atrás da base, atualize com rebase e substitua a branch publicada, sem pedir. Se há pull requests empilhados em cima, atualize essas branches na mesma cópia. Corrija e commite, inclusive a lição nas instruções do projeto, se for o caso, e envie a branch. Depois do push, confira o título e a descrição uma vez.
 3. Para cada thread, a resposta segue `publicar-resposta-de-revisao`.
-4. Entregue o placar do Passo 7.
+4. Leia as threads de novo. Com todas respondidas e resolvidas, ou abertas com motivo, entregue o placar do Passo 8.
