@@ -244,7 +244,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - Lives at `plugins/retail/skills/publicar-catalogo-nos-canais/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
   - Starts from the catalog audit of auditar-publicacao-do-produto and notes which channels each product misses before publishing
   - Publishes the active products in stock first, then the ones out of stock, and leaves drafts and archived products out, by name
-  - Adds to each fixed product a dated audit tag and a tag with what was missing, without removing any tag
+  - Adds to each fixed product a dated audit tag and a tag with what was missing until the date of the fix, without removing any tag
   - Reads the configuration warning of each channel, because a channel that is not set up accepts the product and delivers nothing
   - Reads the Shopify admin list and builds the bulk addresses with `scripts/catalog_channels.js`, which writes nothing
 - **Test Criteria**:

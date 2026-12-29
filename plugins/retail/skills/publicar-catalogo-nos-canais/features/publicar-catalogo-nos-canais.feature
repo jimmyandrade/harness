@@ -25,7 +25,8 @@ Funcionalidade: Publicar o catálogo nos canais
     Exemplo: Produto corrigido
       Dado que os canais que faltavam foram anotados antes da publicação
       Quando a habilidade termina a publicação
-      Então o produto recebe a etiqueta da auditoria com a data e a do que faltava
+      Então o produto recebe a etiqueta da auditoria com a data
+      E recebe a do que faltava até a data da correção
       Mas o produto que já estava completo não recebe etiqueta
 
   Regra: canal ligado não prova a entrega

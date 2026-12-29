@@ -4,7 +4,7 @@ description: Publica em lote, nos canais de venda da loja, os produtos ativos qu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - auditar-publicacao-do-produto
     - contornar-falha-de-ferramenta
@@ -69,7 +69,7 @@ O aplicativo de celular pode demorar a mostrar o produto que o catálogo já tem
 Ponha em cada produto corrigido, inclusive o que foi corrigido antes na mesma conversa, duas etiquetas da loja, em ASCII e kebab-case:
 
 1. A `Etiqueta da auditoria` com a data, igual em todos, para achar o conjunto por um filtro.
-2. A do que faltava, como `faltava-<canais>`, igual nos produtos com a mesma falta.
+2. A do que faltava até a data da correção, como `faltava-<canais>-ate-<AAAA-MM-DD>`, igual nos produtos com a mesma falta. Sem a data, quem lê depois entende que ainda falta.
 
 Antes, veja as etiquetas que a loja já usa e siga a convenção delas. A etiqueta é acrescentada, e nenhuma existente sai. Produto que já estava completo não recebe etiqueta.
 
@@ -114,7 +114,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 De 101 produtos, 22 ativos estavam fora de algum dos 7 canais. Anotei o que faltava em cada um, publiquei 20 com estoque e depois 2 sem, e reli a contagem. O catálogo da rede social passou a ter os 22.
 
-Cada produto recebeu a etiqueta da auditoria com a data e a do que faltava. Quatro rascunhos ficaram de fora, com o nome na resposta. Um canal mostrava que o aplicativo não estava configurado, e avisei que nada chega a ele até a configuração.
+Cada produto recebeu a etiqueta da auditoria com a data e a do que faltava até aquele dia, como `faltava-tiktok-ate-2026-12-28`. Quatro rascunhos ficaram de fora, com o nome na resposta. Um canal mostrava que o aplicativo não estava configurado, e avisei que nada chega a ele até a configuração.
 
 ## Casos-limite
 
@@ -129,6 +129,7 @@ Cada produto recebeu a etiqueta da auditoria com a data e a do que faltava. Quat
 - O produto ativo e à venda na loja virtual parece disponível para marcar num post. A marcação lê o catálogo da rede social, que só recebe o que está ligado naquele canal.
 - A lista mostra quantos canais o produto tem, e não quais. Os nomes ficam na janela de publicação de cada produto.
 - A contagem da lista continua antiga logo depois da publicação em massa. Recarregue antes de concluir que falhou.
+- O filtro da lista ainda mostra o produto por uma etiqueta que acabou de sair dele. A página do produto já está certa: confira nela.
 
 ## Scripts disponíveis
 
