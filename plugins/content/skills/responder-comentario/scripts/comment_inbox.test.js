@@ -150,7 +150,72 @@ test("tells who wrote each message, and hides phone, e-mail and links", async ()
   assert.equal((await load(el("body", {})).messages()).ok, false);
 });
 
-test("offers nothing that sends", () => {
+/** Wraps a node, since the page puts many boxes between a field and its window. @param {El} node @param {number} times @returns {El} */
+const wrap = (node, times) => (times === 0 ? node : wrap(el("div", {}, node), times - 1));
+
+/**
+ * A post with two comments, the reply box and the message window, as the page draws them.
+ * @param {{prefill?: string, stuck?: boolean, owner?: string}} [options]
+ */
+function answerPage({ prefill = "@ana.loja ", stuck = false, owner = "ana.loja" } = {}) {
+  /** @type {string[]} */
+  const log = [];
+  const box = el("textarea", { placeholder: "Adicione um comentário..." });
+  const area = el("textarea", { placeholder: "Escreva uma mensagem..." });
+  const press = (/** @type {string} */ kind, /** @type {El} */ from) => () => { log.push(`${kind}: ${from.value}`); if (!stuck) from.value = ""; };
+  const page = el("body", {},
+    el("div", {}, ...comment({ handle: "ana.loja", text: "Lindo", age: "1h", open: true }), ...comment({ handle: "caio", text: "Massa", age: "20 sem", open: false })),
+    el("div", {}, el("div", {}, box), el("div", { role: "button", "aria-label": "Inserir resposta salva" }), el("div", { role: "button", onclick: press("reply", box) })));
+  const nodes = page.querySelectorAll("*");
+  const by = (/** @type {string} */ text) => /** @type {El} */ (nodes.find((node) => node.children.length === 0 && node.textContent === text));
+  by("Responder").onclick = () => { box.value = prefill; };
+  by("Enviar mensagem").onclick = () => page.add(el("div", {}, el("div", { role: "heading" }, owner), el("div", { role: "button" }, "Fechar"),
+    wrap(area, 9), el("div", { role: "button", "aria-label": "Envie uma curtida", onclick: press("like", area) }), el("div", { role: "button", "aria-label": "Enviar", onclick: press("message", area) }, "Enviar")));
+  return { page, log, box };
+}
+
+test("publishes the approved reply under the right comment, once", async () => {
+  const { page, log } = answerPage();
+  const inbox = load(page);
+  assert.deepEqual(plain(await inbox.publishReply("ana.loja", "Lindo", "Adorei, Ana!")), { ok: true, handle: "ana.loja", text: "@ana.loja Adorei, Ana!", confirm: "reload the post and check that the reply is inside the conversation" });
+  assert.deepEqual(log, ["reply: @ana.loja Adorei, Ana!"]);
+  assert.match((await inbox.publishReply("ana.loja", "Lindo", "Adorei, Ana!")).reason, /already/);
+  assert.equal(log.length, 1);
+});
+
+test("does not publish when the comment, the box or the text is not the expected one", async () => {
+  const first = answerPage();
+  assert.match((await load(first.page).publishReply("ana.loja", "Outro", "Oi")).reason, /not found/);
+  assert.match((await load(first.page).publishReply("ana.loja", "Lindo", " ")).reason, /empty/);
+  first.box.value = "rascunho de alguém";
+  assert.match((await load(first.page).publishReply("ana.loja", "Lindo", "Oi")).reason, /draft/);
+  const other = answerPage({ prefill: "@caio " });
+  assert.match((await load(other.page).publishReply("ana.loja", "Lindo", "Oi")).reason, /not a reply to ana\.loja/);
+  assert.deepEqual([...first.log, ...other.log], []);
+});
+
+test("sends one direct message to who commented, never the like", async () => {
+  const { page, log } = answerPage();
+  const inbox = load(page);
+  assert.deepEqual(plain(await inbox.sendMessage("ana.loja", "Lindo", "Oi, Ana!")), { ok: true, handle: "ana.loja", text: "Oi, Ana!", confirm: "open the conversation and check that the message is there" });
+  assert.deepEqual(log, ["message: Oi, Ana!"]);
+  assert.match((await inbox.sendMessage("ana.loja", "Lindo", "Oi de novo!")).reason, /already/);
+  assert.match((await inbox.sendMessage("caio", "Massa", "Oi, Caio!")).reason, /too old/);
+  assert.equal(log.length, 1);
+});
+
+test("does not send to another person, and says when the result is uncertain", async () => {
+  const wrong = answerPage({ owner: "bia" });
+  assert.match((await load(wrong.page).sendMessage("ana.loja", "Lindo", "Oi, Ana!")).reason, /for bia/);
+  assert.deepEqual(wrong.log, []);
+  const stuck = answerPage({ stuck: true });
+  const inbox = load(stuck.page);
+  assert.match((await inbox.sendMessage("ana.loja", "Lindo", "Oi, Ana!")).reason, /may have been sent/);
+  assert.match((await inbox.sendMessage("ana.loja", "Lindo", "Oi, Ana!")).reason, /already/);
+  assert.equal(stuck.log.length, 1);
+});
+
+test("only the two functions named for it reach a person", () => {
   const inbox = load(el("body", {}));
-  assert.deepEqual(Object.keys(inbox).sort(), ["checkMessage", "comments", "contact", "messages", "posts", "saveNote"]);
+  assert.deepEqual(Object.keys(inbox).sort(), ["checkMessage", "comments", "contact", "messages", "posts", "publishReply", "saveNote", "sendMessage"]);
 });

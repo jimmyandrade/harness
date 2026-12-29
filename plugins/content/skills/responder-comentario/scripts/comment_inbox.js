@@ -7,8 +7,10 @@
 //   await commentInbox.messages()              // who wrote what, without phone, e-mail or links
 //   await commentInbox.saveNote(handle, text)  // an internal note, never a message
 //   commentInbox.checkMessage(handle, text)    // before sending: who the window is for and what it says
-// Nothing here publishes or sends, so a script error can never reach a person. The page ignores synthetic
-// clicks when choosing a person or a post, so those clicks stay with the mouse.
+//   await commentInbox.publishReply(handle, comment, text)  // PUBLISHES under that comment, after the yes
+//   await commentInbox.sendMessage(handle, comment, text)   // SENDS the direct message of that comment, after its own yes
+// Only the last two reach a person. Each takes one person and the approved text, and stops on any doubt. The page
+// ignores synthetic clicks when choosing a person or a post, so those clicks stay with the mouse.
 
 (() => {
   // Old and new labels live side by side: when the site renames an item, add the new one here.
@@ -19,11 +21,13 @@
     profile: ["Perfil do Instagram", "Instagram profile"],
     addNote: ["Adicionar nota", "Add note"],
     save: ["Salvar", "Save"],
+    send: ["Enviar", "Send"],
     remove: ["Excluir", "Delete"],
     expand: ["Mais", "More"],
     noteTools: ["Mais", "More", "Menos", "Less"],
   };
   const NOTE_FIELD = /^(escreva uma nota|write a note)/i;
+  const REPLY_FIELD = /^(adicione um comentário|add a comment)/i;
   const MESSAGE_FIELD = /^(escreva uma mensagem|write a message)/i;
   const REPLIES = /(?:ver respostas|view replies)\D*(\d+)/i;
   const MESSAGE_LIST = /(lista de mensagens|message list)/i;
@@ -32,6 +36,8 @@
   const NOTE_LIMIT = 1000;
   const BOLD = 600;
   const MAX_CLIMB = 8;
+  // The message window has its name nine boxes above the field.
+  const WINDOW_CLIMB = 14;
   const MAX_PAGES = 12;
   const OPEN_MS = 1500;
   const SAVE_MS = 3000;
@@ -69,10 +75,10 @@
   /** @param {any} root @param {string[]} labels */
   const leaf = (root, labels) => leaves(root).find((node) => visible(node) && says(node, labels));
 
-  /** The closest ancestor that passes. @param {any} node @param {(node: any) => boolean} passes */
-  function climb(node, passes) {
+  /** The closest ancestor that passes. @param {any} node @param {(node: any) => boolean} passes @param {number} [limit] */
+  function climb(node, passes, limit = MAX_CLIMB) {
     let current = node.parentElement;
-    for (let step = 0; current && step < MAX_CLIMB; step += 1) {
+    for (let step = 0; current && step < limit; step += 1) {
       if (passes(current)) return current;
       current = current.parentElement;
     }
@@ -133,9 +139,10 @@
     return 0;
   }
 
-  function comments() {
+  /** The comments on the screen, with the nodes that act on each one. */
+  function readComments() {
     const links = leaves(window.document).filter((node) => visible(node) && says(node, LABELS.reply));
-    const found = links.flatMap((link) => {
+    return links.flatMap((link) => {
       const block = climb(link, (node) => author(node) !== undefined);
       if (!block) return [];
       const handle = textOf(author(block)).trim();
@@ -150,9 +157,15 @@
           replies: repliesOf(link),
           // When the comment is too old for a direct message, the page draws the button as plain text.
           canMessage: message !== undefined && isAction(message),
+          link,
+          message,
         },
       ];
     });
+  }
+
+  function comments() {
+    const found = readComments().map(({ link, message, ...comment }) => comment);
     if (found.length === 0) return { ok: false, reason: "no comment on the screen: open a post first" };
     return { ok: true, comments: found };
   }
@@ -217,6 +230,14 @@
   const field = (placeholder) =>
     all(window.document).find((node) => node.tagName === "TEXTAREA" && visible(node) && placeholder.test(node.placeholder || ""));
 
+  /** The page only notices a value set through the native setter. @param {any} area @param {string} text */
+  function fill(area, text) {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set;
+    if (setter) setter.call(area, text);
+    else area.value = text;
+    area.dispatchEvent(new window.Event("input", /** @type {any} */ ({ bubbles: true })));
+  }
+
   /** @param {string} handle @param {string} text */
   async function saveNote(handle, text) {
     const open = contact();
@@ -232,10 +253,7 @@
     await sleep(OPEN_MS);
     const area = field(NOTE_FIELD);
     if (!area) return { ok: false, reason: "the note field did not open" };
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set;
-    if (setter) setter.call(area, text);
-    else area.value = text;
-    area.dispatchEvent(new window.Event("input", /** @type {any} */ ({ bubbles: true })));
+    fill(area, text);
     await sleep(OPEN_MS);
     // The save button is searched near the field: other windows of the page have one too.
     const box = climb(area, (node) => leaf(node, LABELS.save) !== undefined);
@@ -251,12 +269,90 @@
   function checkMessage(handle, text) {
     const area = field(MESSAGE_FIELD);
     if (!area) return { ok: false, reason: "the message window is not open" };
-    const box = climb(area, (node) => heading(node) !== undefined);
+    const box = climb(area, (node) => heading(node) !== undefined, WINDOW_CLIMB);
     const owner = box ? textOf(heading(box)).trim() : "";
     if (owner !== handle) return { ok: false, reason: `the message window is for ${owner || "an unknown person"}, not ${handle}` };
     if (area.value !== text) return { ok: false, reason: "the text in the window is not the approved one" };
     return { ok: true, handle, text };
   }
 
-  /** @type {any} */ (window).commentInbox = { posts, comments, contact, messages, saveNote, checkMessage };
+  /** What already left since the page loaded, so a repeated call never reaches the person twice. @type {Set<string>} */
+  const done = new Set();
+
+  /** @param {string} handle @param {string} comment @param {string} text */
+  function target(handle, comment, text) {
+    if (text.trim() === "") return { ok: false, reason: "the approved text is empty" };
+    const found = readComments().filter((item) => item.handle === handle && item.text === comment);
+    if (found.length !== 1) return { ok: false, reason: found.length === 0 ? "the comment was not found on the screen" : "more than one comment is the same: choose it by hand" };
+    return { ok: true, item: found[0] };
+  }
+
+  /** @param {any} root */
+  const buttons = (root) => all(root).filter((node) => visible(node) && node.getAttribute("role") === "button");
+
+  /** @param {any} node */
+  const label = (node) => clean(node.getAttribute("aria-label") || node.textContent);
+
+  /** @param {string} handle @param {string} comment the comment being answered @param {string} text the approved reply */
+  async function publishReply(handle, comment, text) {
+    const key = `reply|${handle}|${comment}`;
+    if (done.has(key)) return { ok: false, reason: "this comment was already answered in this page: reload it and check" };
+    const { item, ...problem } = target(handle, comment, text);
+    if (!item) return problem;
+    const before = field(REPLY_FIELD);
+    if (before && before.value.trim() !== "") return { ok: false, reason: "the reply box has a draft: finish or clear it first" };
+    item.link.click();
+    await sleep(OPEN_MS);
+    const area = field(REPLY_FIELD);
+    const mention = `@${handle}`;
+    // Without the mention the text would be a loose comment on the post.
+    if (!area || area.value.trim() !== mention) return { ok: false, reason: `the box is not a reply to ${handle}` };
+    const reply = text.startsWith(mention) ? text : `${mention} ${text}`;
+    fill(area, reply);
+    await sleep(OPEN_MS);
+    if (area.value !== reply) return { ok: false, reason: "the text in the box is not the approved one" };
+    // The button that publishes has no name. The other one near the field, for saved replies, has.
+    const unnamed = (/** @type {any} */ root) => buttons(root).filter((node) => label(node) === "" && isAction(node));
+    const near = climb(area, (node) => buttons(node).length > 0);
+    const publish = near ? unnamed(near) : [];
+    if (publish.length !== 1) return { ok: false, reason: "the button that publishes was not found: the text is still in the box" };
+    done.add(key);
+    publish[0].click();
+    await sleep(SAVE_MS);
+    if (field(REPLY_FIELD)?.value.includes(text)) return { ok: false, reason: "the text is still in the box: it may have been published, so reload before trying again" };
+    return { ok: true, handle, text: reply, confirm: "reload the post and check that the reply is inside the conversation" };
+  }
+
+  /** @param {string} handle @param {string} comment the comment that allows the message @param {string} text the approved message */
+  async function sendMessage(handle, comment, text) {
+    const key = `message|${handle}`;
+    if (done.has(key)) return { ok: false, reason: `a message already left for ${handle} in this page` };
+    const { item, ...problem } = target(handle, comment, text);
+    if (!item) return problem;
+    if (!item.canMessage) return { ok: false, reason: "the comment is too old for a direct message" };
+    if (field(MESSAGE_FIELD)) return { ok: false, reason: "a message window is already open: close it first" };
+    item.message.click();
+    await sleep(SAVE_MS);
+    const area = field(MESSAGE_FIELD);
+    if (!area) return { ok: false, reason: "the message window did not open" };
+    // Checked before typing too, so the text never sits in the window of another person.
+    const owner = checkMessage(handle, area.value);
+    if (!owner.ok) return owner;
+    if (area.value !== "") return { ok: false, reason: "the message window has a draft: finish or clear it first" };
+    fill(area, text);
+    await sleep(OPEN_MS);
+    const ready = checkMessage(handle, text);
+    if (!ready.ok) return ready;
+    // By the exact name: the button beside an empty field sends a like at once.
+    const box = climb(area, (node) => heading(node) !== undefined, WINDOW_CLIMB);
+    const send = buttons(box).filter((node) => LABELS.send.includes(label(node)) && isAction(node));
+    if (send.length !== 1) return { ok: false, reason: "the button that sends was not found: the text is still in the window" };
+    done.add(key);
+    send[0].click();
+    await sleep(SAVE_MS);
+    if (field(MESSAGE_FIELD)?.value === text) return { ok: false, reason: "the text is still in the window: it may have been sent, so open the conversation before trying again" };
+    return { ok: true, handle, text, confirm: "open the conversation and check that the message is there" };
+  }
+
+  /** @type {any} */ (window).commentInbox = { posts, comments, contact, messages, saveNote, checkMessage, publishReply, sendMessage };
 })();

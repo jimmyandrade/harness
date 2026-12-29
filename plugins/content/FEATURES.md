@@ -274,7 +274,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reloads the post after each answer to check that it is inside the conversation, and redoes a detached one only once, after a yes
   - Proposes one personal thank-you direct message per person who commented, within the limit of the network, with a yes of its own
   - Offers the tone of each conversation to perfilar-tom-de-voz after the notes, by a parameter that asks first because of the cost
-  - Reads the Meta Business Suite inbox with a tested page script that never publishes or sends
+  - Records what it learns in the knowledge base of the business when it is connected, also for who only commented, and in the inbox note otherwise
+  - Reads the Meta Business Suite inbox with a tested page script. Two of its functions publish a reply and send a direct message, each for one person, after the yes, and they stop on another person, a draft, or a repeated call
   - Does not comment on another account's post, answer received direct messages, or moderate
 - **Test Criteria**:
   - [x] The skill is present at that path

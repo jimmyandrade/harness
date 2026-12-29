@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -60,7 +60,7 @@ Descubra o primeiro nome de quem comentou, no cadastro de `definir-pessoa` ou no
 
 O nome não diz o pronome: sem pronome cadastrado, a resposta não marca gênero.
 
-Leia a conversa e as notas que já existem sobre a pessoa. Depois registre no cadastro de `definir-pessoa` ou, sem acesso a ele, na nota interna do contato na caixa de entrada:
+Leia a conversa e as notas que já existem sobre a pessoa. Com a base de conhecimento do negócio conectada, como o Notion, atualize nela o cadastro da pessoa, por `definir-pessoa`. Isso vale também para quem só comentou e não tem conversa. Sem acesso à base, use a nota interna do contato na caixa de entrada. Registre:
 
 - [ ] Só o que a pessoa escreveu ou o que quem publica contou, com a data.
 - [ ] O que ficou em aberto, como uma pergunta sem resposta ou uma promessa.
@@ -90,7 +90,7 @@ Mostre, numa tabela, quem comentou, o comentário e a resposta inteira, e peça 
 
 Confira qual perfil está logado antes de publicar. Se for outro, não publique: diga qual é e peça a decisão.
 
-Publique uma resposta por vez, pelo botão de responder do próprio comentário. Antes da próxima, recarregue o post e confira que a resposta ficou dentro da conversa: o comentário respondido mostra que tem resposta. O que a tela mostra logo depois de publicar não prova nada.
+Publique uma resposta por vez, com `publishReply` do script ou pelo botão de responder do próprio comentário. Antes da próxima, recarregue o post e confira que a resposta ficou dentro da conversa: o comentário respondido mostra que tem resposta. O que a tela mostra logo depois de publicar não prova nada.
 
 A resposta que ficou solta, como comentário separado, vai à pessoa no mesmo turno, com o que aconteceu. Apagar e refazer pede o sim dela, porque a exclusão não tem volta e quem comentou pode ser notificado de novo. Antes de refazer, veja se alguém já respondeu ao comentário solto.
 
@@ -113,7 +113,7 @@ No perfil de uma marca, fale com a marca e cite o que ela faz. Só chame pelo no
 
 Não proponha a mensagem a quem já está em conversa aberta, em que o agradecimento entra na própria conversa, nem a quem não respondeu à última mensagem nossa. Quem comentou em vários posts recebe uma só.
 
-A mensagem pede um sim próprio: o sim da resposta pública não vale para ela. Antes de enviar, confira pelo script para quem é a janela e se o texto é o aprovado. Envie uma por vez, confira que ela aparece na conversa e registre na nota da pessoa a data e o que foi dito.
+A mensagem pede um sim próprio: o sim da resposta pública não vale para ela. Envie uma por vez, com `sendMessage` do script, que confere para quem é a janela e se o texto é o aprovado. Depois, confira que ela aparece na conversa e registre na nota da pessoa a data e o que foi dito.
 
 ### Passo 6
 
@@ -183,7 +183,7 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 ## Pegadinhas
 
-- Quem só comentou pode não ter onde receber nota: em algumas caixas de entrada, a nota existe só para quem já trocou mensagem direta. Diga quem ficou sem registro. A mensagem do Passo 5, quando aprovada, abre a conversa, mas não a mande só para poder anotar.
+- Quem só comentou pode não ter onde receber nota: em algumas caixas de entrada, a nota existe só para quem já trocou mensagem direta. Registre-a na base de conhecimento do negócio. Só sem acesso a ela diga quem ficou sem registro. A mensagem do Passo 5, quando aprovada, abre a conversa, mas não a mande só para poder anotar.
 - O botão de mensagem direta aparece em todo comentário e parece funcionar. No comentário antigo, ele é só um texto apagado.
 - Um coração parece pedir só outro coração. A resposta sem pergunta para a conversa ali.
 - O comentário antigo parece perdido. Ele ainda pode ser respondido, sem fingir que acabou de chegar.
@@ -193,15 +193,18 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 ## Scripts disponíveis
 
-- `scripts/comment_inbox.js`: roda na caixa de entrada do Meta Business Suite e instala `commentInbox`. Nenhuma função publica nem envia. O teste é `scripts/comment_inbox.test.js`, em Node.
+- `scripts/comment_inbox.js`: roda na caixa de entrada do Meta Business Suite e instala `commentInbox`. Só `publishReply` e `sendMessage` chegam a uma pessoa. O teste é `scripts/comment_inbox.test.js`, em Node.
   - `posts()`: lista os posts e marca os não lidos, sem abrir nenhum.
   - `comments()`: lê os comentários do post aberto, com a idade, as respostas e se ainda aceitam mensagem direta.
   - `contact()`: lê a pessoa e as notas da conversa aberta, e diz se a nota está cortada na tela.
   - `messages()`: lê as mensagens da conversa aberta e diz quem escreveu cada uma, sem telefone, e-mail, link nem texto do sistema.
   - `saveNote(perfil, texto)`: grava a nota interna e recusa se o perfil aberto for outro.
-  - `checkMessage(perfil, texto)`: confere a janela de mensagem antes do envio.
+  - `checkMessage(perfil, texto)`: confere a janela de mensagem, sem enviar.
+  - `publishReply(perfil, comentário, texto)`: publica a resposta aprovada naquele comentário. Recusa outro comentário, uma caixa com rascunho e a repetição.
+  - `sendMessage(perfil, comentário, texto)`: envia a mensagem direta aprovada a quem fez aquele comentário. Recusa o comentário fora do prazo, a janela de outra pessoa e a repetição.
 
 1. Mande o conteúdo de `scripts/comment_inbox.js` à aba da caixa de entrada pela ferramenta de JavaScript do navegador, uma vez por carregamento da página.
 2. Rode `posts()` e `comments()`. Para trocar de post ou de pessoa, clique com o mouse: a página ignora o clique feito por código.
-3. Rode `contact()`, `messages()` e `saveNote()` na conversa da pessoa, e `checkMessage()` antes de cada envio aprovado.
-4. Para testar, rode `node --test` na pasta `scripts/`.
+3. Rode `contact()`, `messages()` e `saveNote()` na conversa da pessoa.
+4. Rode `publishReply()` ou `sendMessage()` só depois do sim daquele texto, uma chamada por pessoa e nunca numa lista. Faça o que `confirm` pede antes da próxima. Com `ok: false`, leia o `reason` e olhe a página antes de tentar de novo: o texto pode já ter saído.
+5. Para testar, rode `node --test` na pasta `scripts/`.
