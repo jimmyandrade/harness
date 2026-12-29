@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.54.0"
+  version: "0.54.1"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -51,7 +51,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-Sem o plugin `opportunities`, pule a parte dele e diga qual falta.
+Sem o plugin `opportunities`, pule a parte dele e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -299,12 +299,12 @@ Conferi a grafia. O título usou o nome canônico e o papel do encontro. A descr
 
 ## Casos-limite
 
-- O evento provável já na agenda: atualize e complete o que falta. Não duplique.
+- O evento provável já na agenda: atualize e complete o que falta.
 - A resposta não traz resumo, estado do evento ou fuso: escreva os três.
 
 ## Pegadinhas
 
-- O evento de ligação parece completo com o título e o horário. Sem o telefone do outro lado, ninguém remarca: o número fica só no celular de quem atendeu.
+- O evento de ligação parece completo. Sem o telefone do outro lado, ninguém remarca: o número fica só no celular de quem atendeu.
 
 - O número no meio do passo parece o lugar da edição. O valor mora no bloco `yaml` de `Parâmetros de configuração`.
 - O ponto de contato parece caber na agenda removida. O destino é a agenda editável de `organizar-ponto-de-contato`.

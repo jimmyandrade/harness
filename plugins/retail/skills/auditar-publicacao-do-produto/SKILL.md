@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.10.2"
   related:
     - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

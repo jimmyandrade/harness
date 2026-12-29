@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   aliases:
     - definir-foto-de-moda
   related:
@@ -33,7 +33,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 

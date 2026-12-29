@@ -53,9 +53,10 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### voice
 - **Stability**: experimental
-- **Description**: Area plugin with the skills of the tone of voice of a brand or a person: the vocabulary, the tone profile, and the text written in that tone
+- **Description**: Area plugin with the skills of how a brand or a person writes: the vocabulary, the tone profile, the text written in that tone, the spelling of names, links, and cultural references
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/voice`, `strict: false`, skills from `./skills/`, and its dependencies
+  - Has the `curadoria-de-referencias-culturais` agent, as ADR 0060 decides
   - Holds the vocabulary server, as ADR 0044 decides, and is the only plugin that starts it, as ADR 0046 decides
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:

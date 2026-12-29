@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search
 compatibility: Precisa de internet. A busca semântica na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.13.4"
+  version: "0.13.5"
   aliases:
     - responder-inscricao
   related:
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

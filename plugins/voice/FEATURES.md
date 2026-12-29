@@ -4,7 +4,7 @@ locale: en
 
 # voice
 
-Skills of the `voice` plugin, for the tone of voice of a brand or a person: the vocabulary, the tone profile, and the text written in that tone. How they relate is in `README.md`, in this folder.
+Skills of the `voice` plugin, for how a brand or a person writes: the vocabulary, the tone profile, the text written in that tone, the spelling of names, links, and cultural references. How they relate is in `README.md`, in this folder.
 
 ## Features
 
@@ -23,6 +23,23 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
   - [x] The skill is present at that path
   - [x] The description refuses registering the term, checking the fields, writing brand text, and rating a term without the brand sources
 
+### conferir-termo-de-outro-idioma
+- **Stability**: experimental
+- **Description**: Check the meaning of a word from another language, such as an indigenous language, Japanese or Yoruba, by language, variety and spelling, with the source of each claim and what stayed unchecked
+- **Properties**:
+  - Lives at `plugins/voice/skills/conferir-termo-de-outro-idioma/SKILL.md`
+  - Asks the language and variety once when no source gives them, and never completes them by guess
+  - Looks in the reference base before the web and uses a registered check with its date
+  - Searches by confidence, and keeps an AI summary, a collaborative list, and an unsigned portal as a lead only
+  - Does not treat an article that uses the word as proof of its meaning
+  - Checks the exact spelling, with the tones, accents or original characters, and marks as unchecked a meaning that depends on a sign the request did not bring
+  - Answers in three blocks: checked, lead, and unchecked, each claim with language, variety, source, and link
+  - Says that the community must be consulted before commercial use when a symbol seems sacred or restricted, and does not decide for it
+  - Sends each source to definir-referencia-cultural to be recorded
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses choosing the name, translating a text, recording the source, and deciding what is sacred
+
 ### consultar-vocabulario
 - **Stability**: experimental
 - **Description**: Read the voice vocabulary by word and by whole expression, before writing or checking a text of the brand
@@ -32,6 +49,42 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
   - Does not register or correct a term, write the text, or decide the level of a term
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### definir-grafia
+- **Stability**: experimental
+- **Description**: Settle the spelling of a person, a company, or a product named by the team, and keep a newly seen wrong form
+- **Properties**:
+  - Lives at `plugins/voice/skills/definir-grafia/SKILL.md`
+  - Says which name goes in each use: the civil name for a form that asks for the official document, the social name for a registration that accepts it and for every message, and stops to ask when the civil name is empty
+  - Reads the list of people and the company list, with their property names, from the data mapping of the project, in the connected workspace
+  - Writes the full name or the company name in the reply, and searches with every variation plus the correct first name and surname as plain text, without the from: operator
+  - Treats a nickname and the correct first name of one record as the same person, and does not report a first-name search as a miss for the nickname
+  - Appends a previous or wrong form in the same bullet style, without replacing the record name or the existing items, and leaves a rename or a canonical-name consolidation to mesclar-registro
+  - Does not write when more than one record matches, and does not create the company
+  - When a screenshot shows a missing person or profile, follows definir-pessoa and definir-perfil-social for what is missing, and uses the record that already exists
+  - Resolves names in dictated commands accompanying images, including expense requests, before the caller writes them
+  - Returns the canonical name, record link, and search variants to the caller without altering the original evidence or executing the operation
+  - Treats phonetic similarity as a candidate, not identity confirmation; an explicit correction pointing at a record confirms the match
+  - Resolves a product name from a team phrase, searching the product pages, the variants, and the stock units, before a text to a third party, shows the names found and asks which is canonical instead of trusting the registry title, writes the canonical name after the yes, and proposes moving the old title to the name variations without writing until the person agrees
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses creating the company, renaming the record, and executing the destination operation
+  - [ ] The dictated-command correction returns the confirmed record and preserves existing variants
+
+### definir-referencia-cultural
+- **Stability**: experimental
+- **Description**: Search for and record a source about a cultural reference in the project's reference base, with source level, credit, and open, restricted, or sacred use
+- **Properties**:
+  - Lives at `plugins/voice/skills/definir-referencia-cultural/SKILL.md`
+  - Looks in the reference base before searching the web and reuses a source that already exists, even under another title or spelling
+  - Records every source found, including the discarded ones, with the reason, the consult date, what the source says, and what it does not bring
+  - Ranks each source by level, and keeps an AI summary and an unsigned list of names as a lead only
+  - Marks the use of a symbol or name as open, restricted, sacred, or unchecked, and says the community must be consulted before commercial use when it is not open
+  - Never creates schema and never writes a value without a property into the page body: it lists the missing property at the end and suggests creating it
+  - Leaves the check of a word's meaning to conferir-termo-de-outro-idioma
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses checking the meaning, choosing the name, creating the art, and registering the collection
 
 ### definir-vocabulario
 - **Stability**: experimental
@@ -49,6 +102,20 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing or approving brand text, classifying a phrase, and inventing a term
+
+### escrever-link
+- **Stability**: experimental
+- **Description**: Write the link of a pull request, an issue, a card, a page, or a file with the address read from the source, the right text, and the syntax that the platform shows as a link
+- **Properties**:
+  - Lives at `plugins/voice/skills/escrever-link/SKILL.md`
+  - Copies the address from the field that the tool returned, and never builds one from memory
+  - Takes the text of the link from `Texto do link de PR`, `Texto do link de issue`, `Texto do link de card`, and `Texto do link de página`
+  - Uses Markdown in the conversation, GitHub, Slack, and Notion, a smart link for an Atlassian link that stands alone, and the plain address on its own line in WhatsApp
+  - Links each item every time it is cited, with one link per line for a group
+  - Does not decide what the text says and does not send it
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real text with links is read on each platform
 
 ### gravar-termos-no-vocabulario
 - **Stability**: experimental

@@ -34,12 +34,10 @@ flowchart LR
   end
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
@@ -66,7 +64,9 @@ flowchart LR
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end

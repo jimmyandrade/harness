@@ -46,7 +46,6 @@ flowchart LR
   subgraph core["Core"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -72,6 +71,7 @@ flowchart LR
     procurar_tarefa["procurar-tarefa"]
   end
   subgraph voice["voice"]
+    escrever_link["escrever-link"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_fila_de_revisao --> atender_revisao_de_pull_request

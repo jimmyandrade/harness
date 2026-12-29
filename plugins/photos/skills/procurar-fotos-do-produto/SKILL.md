@@ -3,7 +3,7 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - cadastrar-midia-bruta
     - tratar-foto-de-moda
@@ -23,7 +23,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 

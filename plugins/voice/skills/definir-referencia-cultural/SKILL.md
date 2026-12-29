@@ -4,7 +4,7 @@ description: Registra, no banco de referências do projeto, uma fonte sobre uma 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.2.2"
   related:
     - procurar-fonte-de-dados
     - identificar-duplicata

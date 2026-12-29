@@ -3,7 +3,7 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.22.2"
+  version: "0.22.3"
   aliases:
     - criar-tarefa
     - revisar-tarefa
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Considerar pessoas informadas": "não"
 ```
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

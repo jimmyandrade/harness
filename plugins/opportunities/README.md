@@ -33,7 +33,6 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
@@ -96,6 +95,7 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_edital --> criar_oportunidade

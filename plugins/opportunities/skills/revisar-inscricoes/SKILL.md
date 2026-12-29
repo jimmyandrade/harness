@@ -3,7 +3,7 @@ name: revisar-inscricoes
 description: Varre a lista de inscrições em oportunidades, avança cada uma no Kanban quando há prova e sinaliza o que falta, como data e hora do envio, quem fez, comprovante e oportunidade. Usada na rotina de revisão ou quando a pessoa pede para conferir as inscrições, mesmo sem dizer revisar. NÃO serve para inscrever, cadastrar uma inscrição nova nem responder quem se inscreveu.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.2.4"
   related:
     - ler-conversa-no-whatsapp
     - criar-oportunidade
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

@@ -35,9 +35,9 @@ O endereço vai em toda resposta que fala do preview, mesmo quando já foi dito 
 
 Toda decisão que você relata, como não ir, recusar, adiar ou desistir, vem com quem decidiu, quando e o porquê, na mesma frase ou na seguinte, sem a pessoa precisar perguntar. Leia o motivo na fonte do registro antes de escrever. Quando nenhuma fonte o traz, diga que o motivo não está registrado, pergunte-o e não o deduza.
 
-A data segue `escrever-data`, e cada item citado, `escrever-link`.
+A data segue `escrever-data`, do plugin `calendar`, e cada item citado, `escrever-link`, do plugin `voice`. Sem ele, o link leva o título do item e o endereço lido da fonte.
 
-Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia` antes de escrever.
+Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a pessoa ou o cadastro do projeto usam, inclusive a caixa das letras. Não passe um nome para maiúsculas por estilo nem escreva a forma que o cadastro marca como incorreta. Na dúvida sobre a grafia, confira com `definir-grafia`, do plugin `voice`, ou no cadastro, antes de escrever.
 
 Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
 

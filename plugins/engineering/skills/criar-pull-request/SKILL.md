@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.48.0"
+  version: "0.48.1"
   models:
     - descricao-do-pr
   related:
@@ -166,7 +166,7 @@ Com pedido de merge, siga `mesclar-pull-request` para o PR aberto. Sem pedido, e
 ### Passo 9
 
 Na resposta final, abra com o link do PR, `[#123](url)`, e depois informe o nome da branch, se ela está no GitHub e o hash de cada commit, e diga o estado de cada etapa: commit, push, PR, quem foi atribuído, o rótulo e o resultado do CI.
-Cada PR citado, inclusive na pergunta sobre quem mescla, vai como link, como manda `escrever-link`.
+Cada PR citado, inclusive na pergunta sobre quem mescla, vai como link, como manda `escrever-link`, do plugin `voice`.
 Diga se o PR está em rascunho ou pronto. Com `não` e sem pedido de publicação, diga que ele não está aberto.
 Diga se esta habilidade foi chamada.
 
@@ -221,7 +221,7 @@ Se você rodar o push em primeiro plano com o tempo padrão, o hook de pre-push 
 
 1. Rode o push com `Timeout do push (ms)` ou em segundo plano.
 2. Avise a pessoa quanto tempo vai levar.
-3. Espere a notificação. Não fique consultando em loop.
+3. Espere a notificação.
 
 ### Pessoa sem notícia
 

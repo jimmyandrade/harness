@@ -54,23 +54,6 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] A period with a visible change yields an announcement without technical terms
   - [ ] Without a publisher or a channel in the project instructions, the question suggests no channel and puts not announcing last
 
-### conferir-termo-de-outro-idioma
-- **Stability**: experimental
-- **Description**: Check the meaning of a word from another language, such as an indigenous language, Japanese or Yoruba, by language, variety and spelling, with the source of each claim and what stayed unchecked
-- **Properties**:
-  - Lives at `.agents/skills/conferir-termo-de-outro-idioma/SKILL.md`
-  - Asks the language and variety once when no source gives them, and never completes them by guess
-  - Looks in the reference base before the web and uses a registered check with its date
-  - Searches by confidence, and keeps an AI summary, a collaborative list, and an unsigned portal as a lead only
-  - Does not treat an article that uses the word as proof of its meaning
-  - Checks the exact spelling, with the tones, accents or original characters, and marks as unchecked a meaning that depends on a sign the request did not bring
-  - Answers in three blocks: checked, lead, and unchecked, each claim with language, variety, source, and link
-  - Says that the community must be consulted before commercial use when a symbol seems sacred or restricted, and does not decide for it
-  - Sends each source to definir-referencia-cultural to be recorded
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses choosing the name, translating a text, recording the source, and deciding what is sacred
-
 ### configurar-harness-de-negocio
 - **Stability**: experimental
 - **Description**: Set up a new business harness by following the core runbooks in order, including the sync of the skills with Notion, and check each screen from the person's screenshot. The core is already set up and is not a target
@@ -166,27 +149,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The description refuses an existence-only check, spelling, social-profile normalization, merging the same item, and deleting without an order
   - [ ] A payment recipient identified by name and company identifier is registered without inventing a responsible contact and returned for linking to the payment
   - [ ] A company the skill writes gets the run date and `definir-empresa` with its version in the AI review properties, and a run over pending companies filters by the empty review date
-
-### definir-grafia
-- **Stability**: experimental
-- **Description**: Settle the spelling of a person, a company, or a product named by the team, and keep a newly seen wrong form
-- **Properties**:
-  - Lives at `.agents/skills/definir-grafia/SKILL.md`
-  - Says which name goes in each use: the civil name for a form that asks for the official document, the social name for a registration that accepts it and for every message, and stops to ask when the civil name is empty
-  - Reads the list of people and the company list, with their property names, from the data mapping of the project, in the connected workspace
-  - Writes the full name or the company name in the reply, and searches with every variation plus the correct first name and surname as plain text, without the from: operator
-  - Treats a nickname and the correct first name of one record as the same person, and does not report a first-name search as a miss for the nickname
-  - Appends a previous or wrong form in the same bullet style, without replacing the record name or the existing items, and leaves a rename or a canonical-name consolidation to mesclar-registro
-  - Does not write when more than one record matches, and does not create the company
-  - When a screenshot shows a missing person or profile, follows definir-pessoa and definir-perfil-social for what is missing, and uses the record that already exists
-  - Resolves names in dictated commands accompanying images, including expense requests, before the caller writes them
-  - Returns the canonical name, record link, and search variants to the caller without altering the original evidence or executing the operation
-  - Treats phonetic similarity as a candidate, not identity confirmation; an explicit correction pointing at a record confirms the match
-  - Resolves a product name from a team phrase, searching the product pages, the variants, and the stock units, before a text to a third party, shows the names found and asks which is canonical instead of trusting the registry title, writes the canonical name after the yes, and proposes moving the old title to the name variations without writing until the person agrees
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses creating the company, renaming the record, and executing the destination operation
-  - [ ] The dictated-command correction returns the confirmed record and preserves existing variants
 
 ### definir-instrucoes-do-projeto
 - **Stability**: experimental
@@ -299,21 +261,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] A price change adds a row and an old row is never edited
   - [x] A group price lists the stock of the place and waits for confirmation
   - [x] An empty destination parameter makes the skill ask and not choose
-
-### definir-referencia-cultural
-- **Stability**: experimental
-- **Description**: Search for and record a source about a cultural reference in the project's reference base, with source level, credit, and open, restricted, or sacred use
-- **Properties**:
-  - Lives at `.agents/skills/definir-referencia-cultural/SKILL.md`
-  - Looks in the reference base before searching the web and reuses a source that already exists, even under another title or spelling
-  - Records every source found, including the discarded ones, with the reason, the consult date, what the source says, and what it does not bring
-  - Ranks each source by level, and keeps an AI summary and an unsigned list of names as a lead only
-  - Marks the use of a symbol or name as open, restricted, sacred, or unchecked, and says the community must be consulted before commercial use when it is not open
-  - Never creates schema and never writes a value without a property into the page body: it lists the missing property at the end and suggests creating it
-  - Leaves the check of a word's meaning to conferir-termo-de-outro-idioma
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses checking the meaning, choosing the name, creating the art, and registering the collection
 
 ### definir-recurso-de-aprendizado
 - **Stability**: experimental

@@ -46,10 +46,8 @@ flowchart LR
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     mencionar_pessoa["mencionar-pessoa"]
   end
@@ -118,7 +116,9 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.19.1"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-Sem o plugin `messages`, pule a parte dele e diga qual falta.
+Sem o plugin `messages`, pule a parte dele e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -274,12 +274,12 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`, na mesma execução.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
 - Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
-- Venda ou frase mista: `definir-lancamento-financeiro`. Não grave a venda aqui.
+- Venda ou frase mista: `definir-lancamento-financeiro`.
 - A pessoa informa um valor diferente do que a evidência mostra: grave o da evidência e aponte a diferença. Não troque pelo valor informado.
 
 ## Pegadinhas
 
-- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
+- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`.
 - Venda recebida na hora não é gasto. A frase mista começa em `definir-lancamento-financeiro`.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - O print de um Pix não pede logo a pergunta sobre o produto. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
