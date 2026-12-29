@@ -10,15 +10,16 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 const AREAS: Record<string, string[]> = {
   fashion: ["core", "data"],
   finance: ["core", "data"],
-  retail: ["core", "data"],
+  retail: ["core", "data", "connections"],
   travel: ["core", "calendar"],
-  content: ["core", "voice", "data"],
+  content: ["core", "voice", "data", "connections"],
   opportunities: ["core", "messages", "calendar", "tasks", "data", "places"],
   photos: ["core"],
   relationship: ["core", "voice", "messages", "data"],
   home: ["core"],
   voice: ["core"],
   music: ["core", "data"],
+  connections: ["core"],
   places: ["core", "data"],
   data: ["core"],
   tasks: ["core", "calendar", "data"],
@@ -382,6 +383,24 @@ test("the places plugin has the skills of cities and venues, and engineering the
   for (const [plugin, names] of Object.entries(moved)) {
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
+test("the connections plugin has the skills of reaching a service and signing in to it (#884)", () => {
+  const moved: Record<string, string[]> = {
+    connections: ["contornar-falha-de-ferramenta", "usar-gerenciador-de-senhas"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
+test("the output style and the project model keep the short rule for a tool that fails, without the connections plugin (#884)", () => {
+  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/core/assets/templates/agents-md.md"]) {
+    const text = readFileSync(join(ROOT, file), "utf8")
+    assert.match(text, /Uma ferramenta (que falha ou falta|falhou ou falta)/, file)
+    assert.match(text, /negativa de permissão/, file)
   }
 })
 

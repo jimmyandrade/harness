@@ -45,7 +45,6 @@ flowchart LR
     verificar_origem_do_link["verificar-origem-do-link"]
   end
   subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
@@ -57,6 +56,9 @@ flowchart LR
     definir_cronograma["definir-cronograma"]
     escrever_data["escrever-data"]
     procurar_agenda["procurar-agenda"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
   end
   subgraph content["content"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]

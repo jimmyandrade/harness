@@ -55,6 +55,8 @@ Pedir o link de uma página é perguntar onde está algo. Antes, busque no siste
 
 O banco, a lista ou o campo que o projeto não define segue `procurar-fonte-de-dados`, do plugin `data`. Sem ele, busque só entre os bancos, pelo nome, e não crie nada sem o sim.
 
+Uma ferramenta que falha ou falta não é motivo para perguntar: tente antes os outros meios da sessão, do que gasta menos para o que gasta mais, como o MCP conectado, a linha de comando, a API e o navegador, e diga o que cada um devolveu. Uma negativa de permissão não é falha, e nenhum outro meio a contorna. Com o plugin `connections`, siga `contornar-falha-de-ferramenta`.
+
 Uma tarefa que uma habilidade cobre passa por ela: à mão, o registro sai sem os campos e as fontes que ela exige. Procure-a no catálogo conectado, porque a lista inicial da sessão pode não trazê-la.
 
 Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
