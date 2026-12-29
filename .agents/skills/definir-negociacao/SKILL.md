@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `relationship`, pule a parte dele e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 
@@ -277,14 +279,14 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 
 - A página da negociação pode ter um callout com a regra. O corpo não é linha do tempo.
 - A linha do tempo do cliente numa loja parece o lugar da conversa, mas a API da loja pode não gravar comentário nela. A conversa fica na discussão da página da pessoa.
-- Toda conversa parece pedir uma negociação. Sem cotação, proposta, parceria ou venda, não há negócio: a linha do tempo é a discussão da página da pessoa.
-- Um comentário de propriedade fica escondido no campo. Só a discussão da página aparece no topo.
-- O mesmo fato pode estar no WhatsApp, no e-mail e no manual com horários diferentes. A data mais recente não é automaticamente a certa.
-- A mensagem anterior parece valer como está hoje. O "hoje" e o "estamos" dela eram do dia em que foi enviada, e o canal dela pode não ser o de agora.
-- Sem MCP conectado do canal, parece que só a pessoa tem a mensagem. A conta dela está logada no navegador do app e na extensão do navegador, e a leitura é sua.
-- A especificação dita na conversa parece já guardada porque o assistente a repete. Só o registro na negociação a guarda para as outras sessões.
-- O histórico entregue parece contexto do rascunho. Ele pede o registro de tudo o que faz sentido e o perfil do tom, e só a troca mais recente na página não basta.
-- Perguntar "cadastro a pessoa?" depois do envio parece cuidado. O cadastro e os rótulos da conversa são parte do envio, e a pessoa só decide o que nenhuma fonte responde.
+- Nem toda conversa pede uma negociação. Sem cotação, proposta, parceria ou venda, não há negócio: a linha do tempo é a discussão da página da pessoa.
+- Um comentário de propriedade fica escondido. Só a discussão da página aparece no topo.
+- O mesmo fato pode estar no WhatsApp, no e-mail e no manual com horários diferentes. A mais recente nem sempre é a certa.
+- A mensagem anterior parece valer como está hoje. O "hoje" dela era o do envio, e o canal pode não ser o de agora.
+- Sem MCP conectado do canal, parece que só a pessoa tem a mensagem. A conta dela está logada nos navegadores, e a leitura é sua.
+- A especificação dita na conversa parece já guardada porque o assistente a repete. Só o registro na negociação a guarda.
+- O histórico entregue parece contexto do rascunho. Ele pede o registro de tudo o que faz sentido e o perfil do tom, não só a última troca.
+- Perguntar "cadastro a pessoa?" depois do envio parece cuidado. O cadastro e os rótulos são parte do envio. A pessoa decide só o que nenhuma fonte diz.
 - A empresa abordada e a pessoa abordada são relações. Telefone e grafias vêm por rollup e não se gravam aqui.
 
 ## Scripts disponíveis

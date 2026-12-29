@@ -3,7 +3,7 @@ name: definir-expografia
 description: Cadastra, troca e replica a expografia de um ponto de contato físico como uma versão com janela de data e hora, hipótese e o motivo de cada peça no suporte. Usada quando a montagem do estande muda, como peças, araras ou manequim, mesmo sem dizer expografia. NÃO serve para listar os bens levados, projetar a planta da feira nem registrar o funil.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - acompanhar-itens-do-ponto-de-contato
     - anexar-arquivo
@@ -22,6 +22,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `opportunities` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

@@ -2,12 +2,12 @@
 name: especificacao-de-funcionalidade
 description: Formato do spec.md de uma funcionalidade, no desenvolvimento guiado por especificação, com o objetivo, os requisitos numerados e testáveis, os cenários de aceitação e os links para a arquitetura e as decisões.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
 
-Use este modelo para escrever ou mudar a especificação de uma funcionalidade. A habilidade `escrever-documento-do-repositorio` lê este modelo quando o comportamento de uma funcionalidade muda. Cada funcionalidade tem um arquivo `spec.md` na própria pasta, dentro de `Pasta das especificações`, e o `FEATURES.md` aponta para ele.
+Use este modelo para escrever ou mudar a especificação de uma funcionalidade. A habilidade `escrever-documento-do-repositorio`, do plugin `engineering`, lê este modelo quando o comportamento de uma funcionalidade muda. Cada funcionalidade tem um arquivo `spec.md` na própria pasta, dentro de `Pasta das especificações`, e o `FEATURES.md` aponta para ele.
 
 ## Formato
 

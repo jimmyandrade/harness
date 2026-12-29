@@ -17,7 +17,7 @@ metadata:
 - Confere cada afirmação na fonte e transforma o que não está confirmado em pergunta;
 - Põe as palavras comuns antes do termo de ofício que o público pode não conhecer, na primeira vez e sem tirar o termo, como “a faixa da cintura (cós)”;
 - Passa o texto escolhido por `redigir-com-tom-de-voz` e, quando é de um post, por `escrever-legenda-do-post`;
-- Escreve o título, a descrição, o título de SEO e a meta descrição de um produto por `escrever-texto-de-produto`, com o mix de arquétipos da marca, e pede ao `especialista-de-seo-geo` a revisão do SEO antes de mostrar o texto.
+- Escreve o título, a descrição, o título de SEO e a meta descrição de um produto por `escrever-texto-de-produto`, do plugin `retail`, com o mix de arquétipos da marca, e pede ao `especialista-de-seo-geo` a revisão do SEO antes de mostrar o texto.
 
 ## O que não faz
 

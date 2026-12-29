@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - criar-oportunidade
     - procurar-oportunidade
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `content` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

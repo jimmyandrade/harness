@@ -3,7 +3,7 @@ name: conferir-mensagem-contra-a-conversa
 description: Confere cada pergunta e cada afirmação de uma mensagem contra a conversa de destino e as fontes antes de mostrá-la, tirando o que já foi dito e separando pedidos e ofertas. Usada por quem escreve ou envia uma mensagem a uma pessoa ou organização. NÃO serve para escrever o tom, ler a conversa nem enviar.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - acompanhar-veiculo
     - consultar-responsavel-pela-oportunidade
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `opportunities` e `travel` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

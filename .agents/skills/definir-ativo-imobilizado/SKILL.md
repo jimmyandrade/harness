@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.16.0"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `finance` ou `retail`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -283,8 +285,8 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 ## Pegadinhas
 
 - Parecido parece autorização para criar outra página. Ativo compatível mostra o que bate e o que diverge. O pedido de cadastro autoriza criar e complementar.
-- Atualizar parece dispensar a busca. A busca na fonte de dados, com `identificar-duplicata`, acontece antes de criar e antes de atualizar.
-- Título ligeiramente diferente no comprovante parece outro bem. Não é. Não crie a duplicata.
+- Atualizar parece dispensar a busca. A busca, com `identificar-duplicata`, vem antes de criar e de atualizar.
+- Título ligeiramente diferente no comprovante parece outro bem. Não crie a duplicata.
 - A foto do comprovante parece leitura desta habilidade. Imagem fica com `reconhecer-imagem`.
 - O responsável parece a empresa que recebeu o pagamento. O responsável é a pessoa que comprou o bem, quando ela está nomeada.
 - A marca parece a fornecedora. A marca é a lista fechada do ativo. Fornecedor, fabricante, marca-empresa e proprietária ficam em `definir-empresa`, e a página entra na recebedora do lançamento.
@@ -292,7 +294,7 @@ A foto foi para as fotos. A nota financeira ficou no lançamento na lista de des
 - Linha, botão, etiqueta, embalagem e material administrativo parecem bem durável. Vão para a lista de estoque, em `gerenciar-estoque`. Compra por investimento não muda o destino.
 - Tesoura que desgasta e pode ser consertada parece decisão pronta. Peça confirmação.
 - Manequim, expositor, computador e estrutura parecem peça ou produção. Sem dúvida, ficam na lista de ativos imobilizados. Com dúvida, peça confirmação antes de criar ou vincular.
-- Só o contexto financeiro parece cadastro do bem. Sem o destino claro, peça confirmação. Não crie. Não vincule.
+- Só o contexto financeiro parece cadastro do bem. Sem o destino claro, peça confirmação antes de criar ou vincular.
 - O grupo de categoria parece um campo para escolher. É rollup. A categoria é a relação da categoria do investimento.
 - O link do produto parece o site da fornecedora. É o link da página do item na loja onde ele foi comprado.
 - As observações patrimoniais parecem a origem resolvida. A relação é a dos lançamentos de custo e investimento. Sem lançamento confiável, a origem continua aberta.

@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -38,6 +38,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `content`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `content` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 
@@ -298,9 +300,9 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 
 ## Pegadinhas
 
-- O campo de telefone parece aceitar qualquer formato legível. O formulário pode validar só os dígitos com o DDD.
-- A aba arrastada pela pessoa parece perdida quando o grupo da sessão some do contexto. O preenchimento fica salvo como rascunho no formulário.
-- O nome do bairro parece dizer se é periferia. Um bairro de classe média pode conter uma vila listada pela prefeitura, e o critério é o da organização.
+- O campo de telefone pode validar só os dígitos com o DDD.
+- A aba arrastada parece perdida quando o grupo da sessão some. O preenchimento fica como rascunho.
+- O bairro parece dizer se é periferia. Ele pode conter uma vila listada pela prefeitura, e o critério é o da organização.
 
 ## Scripts disponíveis
 

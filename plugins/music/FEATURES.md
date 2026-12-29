@@ -12,7 +12,7 @@ Skills of the `music` plugin, for music work: sound recordings, musical works, c
 - **Stability**: experimental
 - **Description**: Register or review a sound recording from its ISRC, streaming links, key, tempo, or credits, linked to its musical work
 - **Properties**:
-  - Lives at `plugins/music/skills/definir-fonograma/SKILL.md`, in the `music` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/music/skills/definir-fonograma/SKILL.md`
   - Finds the recordings database by the `Nome do data source de fonogramas` parameter and maps its fields through `Campos da base de fonogramas`
   - Searches by ISRC or track name before creating, and stops on more than one match
   - Takes the ISRC only from the distributor, keeps it when the distributor changes, and never invents it
@@ -26,7 +26,7 @@ Skills of the `music` plugin, for music work: sound recordings, musical works, c
 - **Stability**: experimental
 - **Description**: Register or review a musical work from its composition, lyrics, or its record at a collecting society, in the works database of the business
 - **Properties**:
-  - Lives at `plugins/music/skills/definir-obra-musical/SKILL.md`, in the `music` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/music/skills/definir-obra-musical/SKILL.md`
   - Finds the works database by the `Nome do data source de obras` parameter through the database lookup skill and maps its fields through `Campos da base de obras`
   - Searches by title and first lines of the lyrics before creating, and stops on more than one match
   - Shows a plan with the current value, the proposed value, and the source of each field, and writes only after the person confirms

@@ -12,17 +12,17 @@ const ROOT = fileURLToPath(new URL("../../../../../", import.meta.url))
 type Server = { command: string; args: string[]; env?: Record<string, string> }
 
 function vocabularyServer(): Server {
-  const plugin = JSON.parse(readFileSync(join(ROOT, ".claude-plugin/plugin.json"), "utf8")) as { mcpServers?: Record<string, Server> }
-  const server = plugin.mcpServers?.vocabulary
-  assert.ok(server, ".claude-plugin/plugin.json declares the vocabulary server")
+  const { plugins } = JSON.parse(readFileSync(join(ROOT, ".claude-plugin/marketplace.json"), "utf8")) as { plugins: { name: string; mcpServers?: Record<string, Server> }[] }
+  const server = plugins.find(({ name }) => name === "voice")?.mcpServers?.vocabulary
+  assert.ok(server, "the voice entry of the marketplace declares the vocabulary server")
   return server
 }
 
-test("the core plugin declares the vocabulary server and the launcher it runs", () => {
+test("the voice plugin declares the vocabulary server and the launcher it runs", () => {
   const server = vocabularyServer()
   assert.equal(server.command, "sh")
-  assert.deepEqual(server.args, ["${CLAUDE_PLUGIN_ROOT}/plugins/voice/mcp/vocabulary/mcp/launch.sh"])
-  assert.equal(existsSync(join(ROOT, ".mcp.json")), false, "the server is declared once, in plugin.json")
+  assert.deepEqual(server.args, ["${CLAUDE_PLUGIN_ROOT}/mcp/vocabulary/mcp/launch.sh"])
+  assert.equal(existsSync(join(ROOT, ".mcp.json")), false, "the server is declared once, in the marketplace")
   assert.ok(statSync(join(ROOT, "plugins/voice/mcp/vocabulary/mcp/launch.sh")).isFile())
 })
 
@@ -36,7 +36,7 @@ test("the plugin lets the project and the user pick the glossary", () => {
  * Copies the tracked files, as a plugin install does, so there is no node_modules and no dist/.
  * The launcher installs the runtime dependencies on its first run, so this needs npm and the registry.
  */
-test("the launcher starts the server from a clean copy of the core plugin", { timeout: 300_000 }, async () => {
+test("the launcher starts the server from a clean copy of the repository", { timeout: 300_000 }, async () => {
   const copy = mkdtempSync(join(tmpdir(), "harness-plugin-"))
   const files = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean)
   for (const file of files) if (existsSync(join(ROOT, file))) cpSync(join(ROOT, file), join(copy, file), { recursive: true })

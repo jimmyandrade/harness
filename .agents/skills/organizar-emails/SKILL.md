@@ -3,7 +3,7 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.26.0"
+  version: "0.27.0"
   related:
     - procurar-email
     - evoluir-habilidade
@@ -70,6 +70,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `finance` ou `opportunities`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -322,10 +324,10 @@ As ofertas recebem a etiqueta do credor e saem da entrada por filtro dos remeten
 
 - A caixa pessoal pode ser recuperação de conta de trabalho; um alerta recebido nela pode proteger outra identidade.
 - A data do comprovante pode ser posterior à viagem, inclusive em outro ano.
-- Empresa de cobrança escreve em nome do credor com assunto alarmante, como "seu CPF foi notificado", e o corpo traz só uma proposta de acordo.
+- Empresa de cobrança escreve em nome do credor com assunto alarmante, e o corpo traz só uma proposta de acordo.
 - Uma fatura de cartão no rotativo pode ter pagamento mínimo igual ao total.
-- A ação em lote pode falhar só em parte e devolver sucesso no conjunto. A leitura de volta mostra o que faltou.
-- A `Consulta de e-mails sem etiqueta` pode voltar vazia no MCP conectado do Gmail e mostrar conversas no navegador. Zero no MCP conectado não prova que não há conversa sem etiqueta. Repita com `THREAD_VIEW_IDS_ONLY`, que traz os identificadores mesmo com e-mails omitidos, e etiquete por eles. Vazia, repita no navegador, na conta de `Contas`.
+- A ação em lote pode falhar em parte e devolver sucesso. A leitura de volta mostra o que faltou.
+- A `Consulta de e-mails sem etiqueta` pode voltar vazia no MCP conectado do Gmail e mostrar conversas no navegador. Repita com `THREAD_VIEW_IDS_ONLY`, que traz os identificadores mesmo com e-mails omitidos, e etiquete por eles. Vazia, repita no navegador, na conta de `Contas`.
 - A contagem do navegador pode ser de mensagens e não de conversas, e o contador da barra lateral pode não ser esse número. Conte as linhas listadas.
 
 ## Scripts disponíveis

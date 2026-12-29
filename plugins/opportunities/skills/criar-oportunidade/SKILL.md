@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.30.1"
+  version: "0.31.0"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -40,6 +40,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Data mínima da edição": ""
 ```
 ## Instruções
+
+As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 

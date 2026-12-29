@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for ler texto de imagem, ou receber 
 compatibility: Precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.16.0"
   related:
     - contornar-falha-de-ferramenta
     - criar-oportunidade
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `finance` e `opportunities` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

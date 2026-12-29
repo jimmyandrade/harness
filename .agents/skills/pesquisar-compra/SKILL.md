@@ -4,7 +4,7 @@ description: Pesquisa o que comprar, cruza com despesas, estoque e bens que já 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.8"
+  version: "0.10.0"
   related:
     - ler-conversa-no-whatsapp
     - cotar-hospedagem
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `finance`, `retail` ou `travel`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -269,11 +271,11 @@ Recomendei um tapete de pelúcia preto. A pessoa disse que pelúcia estraga em t
 
 ## Pegadinhas
 
-- A busca na web só abre página que apareceu num resultado. Um link que a pessoa colou ou que vem de um registro nosso pode falhar até ser achado numa busca.
-- O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme o código completo e a voltagem antes de recomendar.
+- A busca na web só abre página que apareceu num resultado. Um link colado ou de um registro nosso pode falhar até lá.
+- O mesmo modelo existe em voltagens e códigos diferentes, e o preço muda entre eles. Confirme os dois antes de recomendar.
 - O vendedor do insumo diz a tecnologia, como "só laser", e raramente o modelo do equipamento. A compatibilidade vem da ficha do fabricante, não das despesas.
 - A ficha de outro vendedor do mesmo insumo, como a gramatura, não vale para o insumo comprado. Marque como não confirmado.
-- A cidade vizinha parece parte da cidade. Guarulhos não é São Paulo, nem Contagem é Belo Horizonte: a região metropolitana só entra se a cidade não deu resultado.
+- A cidade vizinha parece parte da cidade. Contagem não é Belo Horizonte: a região metropolitana só entra se a cidade não deu resultado.
 
 ## Scripts disponíveis
 

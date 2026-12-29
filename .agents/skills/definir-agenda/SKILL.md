@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.53.6"
+  version: "0.54.0"
   related:
     - convidar-para-evento
     - definir-agenda-de-popstar
@@ -50,6 +50,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pauta obrigatória em evento com convidados": "não"
 ```
 ## Instruções
+
+Sem o plugin `opportunities`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -302,18 +304,18 @@ Conferi a grafia. O título usou o nome canônico e o papel do encontro. A descr
 
 ## Pegadinhas
 
-- O evento de ligação parece completo com o título e o horário. Sem o telefone de quem está do outro lado, ninguém consegue remarcar: o número fica só no celular de quem atendeu.
+- O evento de ligação parece completo com o título e o horário. Sem o telefone do outro lado, ninguém remarca: o número fica só no celular de quem atendeu.
 
 - O número no meio do passo parece o lugar da edição. O valor mora no bloco `yaml` de `Parâmetros de configuração`.
 - O ponto de contato parece caber na agenda removida. O destino é a agenda editável de `organizar-ponto-de-contato`.
-- O título que cita o nome de uma agenda aposentada parece essa agenda. O aviso usa o calendário.
-- Título diferente parece evento novo. A busca usa variação de nome, não só o título exato. Na dúvida, mostre e confirme.
+- O título que cita uma agenda aposentada parece essa agenda. O aviso usa o calendário.
+- Título diferente parece evento novo. A busca usa variação de nome. Na dúvida, confirme.
 - O link da chamada numa mensagem parece marcar a reunião na conversa do WhatsApp. O convite sai por `convidar-para-evento`, com o evento nativo e a mensagem com o link.
 - «Feira» ou «Reunião» sozinhos parecem título. A busca precisa do nome canônico. O evento externo segue o Passo 5.
 - Não pedir o Meet parece garantir um evento sem chamada. Com convidado, o Google Agenda pode anexá-lo sozinho.
 - Um evento criado parece completo sem a pergunta dos convidados. A pessoa que usa a agenda pode precisar do convite por e-mail, e a organização do ponto, do convite do evento do ponto, não do da montagem.
 - O horário de montagem parece decisão de quem expõe. É da organização, e a fonte dele vai na descrição do evento, com o link quando houver.
-- A busca vazia parece prova de que o compromisso não existe. Dado como marcado e nada achado em nenhuma agenda: crie.
+- A busca vazia parece prova de que o compromisso não existe. Dado como marcado e não achado: crie.
 
 ## Scripts disponíveis
 

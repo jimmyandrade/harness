@@ -3,7 +3,7 @@ name: acompanhar-itens-do-ponto-de-contato
 description: Acompanha o que a empresa leva a um ponto de contato, do preparo à volta. Cria as linhas de itens, confere na ida, na montagem, na desmontagem e na volta, e acusa o que ficou para trás. Usada ao organizar um ponto físico ou ao conferir os bens antes, durante e depois dele. NÃO serve para cadastrar o bem, registrar o estado dele nem organizar a viagem.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - preparar-itens-do-ponto-de-contato
   related:
@@ -29,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `retail` e `travel` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

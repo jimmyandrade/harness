@@ -12,7 +12,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Track open calls on the web: the selection result of an open call the person applied to, and the next open call of the same opportunity
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/acompanhar-edital/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/acompanhar-edital/SKILL.md`
   - Is called by the person or by another skill, such as procurar-inscricao, and searches the web for the applicant's name in quotes, in each variation from definir-grafia
   - Finds the opportunity, attachment, and stage data sources in any connected data source by parameters or by searching, proposes or records a found name, and asks once whether to point to, create, or skip a missing data source or property, never creating one itself
   - Reuses what the conversation already read, including through procurar-oportunidade, and maps again only after a data source or property changed with the person's confirmation
@@ -34,7 +34,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Follow what the business takes to a contact point, from preparation to return
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/acompanhar-itens-do-ponto-de-contato/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Lives at `plugins/opportunities/skills/acompanhar-itens-do-ponto-de-contato/SKILL.md`, at version 0.2.0
   - Creates one line per unit and checks it on the way out, at setup, at teardown, and on return
   - Reports right away each item forgotten, left behind, or not returned
 
@@ -42,7 +42,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Read the manual, rules, public call, and contract of an opportunity
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/analisar-regulamento-da-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.6.0
+  - Lives at `plugins/opportunities/skills/analisar-regulamento-da-oportunidade/SKILL.md`, at version 0.6.0
   - Delivers three lists, in order: what the business must do, what the text does not say, and what the sources contradict
   - Warns about the setup window as soon as it reads it
 
@@ -50,7 +50,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Ask who is in charge of an opportunity what the rules do not say and the logistics need
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/consultar-responsavel-pela-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.5.0
+  - Lives at `plugins/opportunities/skills/consultar-responsavel-pela-oportunidade/SKILL.md`, at version 0.5.0
   - Asks only what the records of the organization do not answer yet
   - Records the answer in the opportunity, the contact point, and the notes of the group
 
@@ -58,7 +58,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Register an opportunity that does not exist yet
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/criar-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/criar-oportunidade/SKILL.md`
   - Stops when procurar-oportunidade finds the same edition
   - Reads the opportunity list and its property names from the data mapping of the project, stops before creating when the title, the date, or the required group is missing from it, and lists at the end each value that has no property, with a suggestion to add it
   - Writes the title as edition name, date with the weekday, city, then group, and writes the interval on the edition date
@@ -80,7 +80,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Create the page of a physical contact point from an existing opportunity, and fix the number, cycle, visual order, status, start, or occupied space of a point that already exists
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/criar-ponto-de-contato/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/criar-ponto-de-contato/SKILL.md`
   - Searches both lists for the name, uses an existing point instead of creating a second one, asks when several match, and sends a missing opportunity to criar-oportunidade
   - Links one opportunity and the relations the data mapping requires, and leaves a missing group to definir-grupo-de-oportunidades
   - Numbers the title by the highest number found in the point names plus one, not by the visual order alone, and writes the same number in the visual order
@@ -102,7 +102,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Create, review, or correct the canonical group of an opportunity
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/definir-grupo-de-oportunidades/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/definir-grupo-de-oportunidades/SKILL.md`
   - Reads `Considerar grupos de oportunidades` from the project instructions, and with `não` says the business does not use groups and stops
   - Reads the group list, the opportunity list, and their property names from the data mapping of the project, and stops before creating when the group title or the edition group is missing from it
   - Keeps the group title free of year, edition number, and date
@@ -121,7 +121,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Define a registration, including one that is not in the list yet
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/definir-inscricao/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/definir-inscricao/SKILL.md`
   - Reads the registration list, its property names, and its status options from the data mapping of the project, stops before creating when the edition, the status, who made it, or the person or company is missing from it, and lists at the end each value that has no property
   - Updates one registration, and creates the row when the person sends a registration that is not there and the message or photo already names who made it and for which person or company
   - When a message or a completed-order photo confirms that participation, or the person states that the registration was made or confirmed, sets the status to the confirmed option
@@ -146,7 +146,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Fill in the registration or the form that the organization of an opportunity asks for
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/inscrever-na-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0, at version 0.8.0
+  - Lives at `plugins/opportunities/skills/inscrever-na-oportunidade/SKILL.md`, at version 0.8.0
   - Takes the data of the business from the registry, and leaves identity data for the person to type
   - Before every sign-up, reads the assets in use in the brand's exhibition setup and the exhibition policy, and creates the policy when there is none
   - Asks the organization only for permission to bring the brand's own furniture, and checks by itself whether it fits the space
@@ -156,7 +156,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Plan and organize a physical contact point of the business, including a pop-up store
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/organizar-ponto-de-contato/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/organizar-ponto-de-contato/SKILL.md`
   - Reads `Agendas` from the project instructions: each calendar by name and optional ID, with its use (`padrão`, `em uso`, `só leitura`, `aposentada`, or `ignorada`) and an optional purpose. Without a `padrão` calendar, the default is the account's main calendar
   - Previous name: organizar-feira
   - Treats a fair as a physical contact point when it is the business's real participation
@@ -184,7 +184,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Fill the properties of an opportunity edition from what the source says
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/preencher-propriedades-da-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/preencher-propriedades-da-oportunidade/SKILL.md`
   - Reads the property names from the data mapping of the project, and writes in the same save as the edition when criar-oportunidade calls it
   - Does not treat free entry for a restricted audience as the visitor ticket or the exhibitor fee
   - Fills both numeric fee fields when the fee varies by 1 or 2 days, uses the text field only for variable or conditional fees, and never writes the fee in the body
@@ -201,7 +201,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Answer who registered, whether the registration is confirmed, or whether a ticket was withdrawn
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/procurar-inscricao/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/procurar-inscricao/SKILL.md`
   - Reads the registration list, its property names, and its status options from the data mapping of the project, and searches it in the title and in the notes
   - Names each person in the note and does not answer yes for the whole event
   - When several registrations match one event, says the answer depends on which withdrawal is meant, with status, date, and page link for each
@@ -219,7 +219,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Check whether an opportunity already exists before another skill creates it
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/procurar-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/procurar-oportunidade/SKILL.md`
   - Reads the opportunity list and its property names from the data mapping of the project
   - Searches a fragment of the edition name in the title and in the name variations, with a direct query and a semantic search
   - Treats the same name on another date as another edition
@@ -234,7 +234,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Design numbered layout options for a fair the business organizes or quotes, dividing the floor plan into stalls of equal area and visibility
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/projetar-layout-de-feira/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/projetar-layout-de-feira/SKILL.md`
   - Asks for the technical floor plans and confirms in one question what the plan does not show, such as pillars, balcony, toilets, spans, aisles, entrance, and the area variation threshold
   - Reads the fair from the contact points, then the opportunities, then the request, and the number of stalls from the opportunity, asking when it is missing or zero
   - Takes the number of racks, tables, and chairs per exhibitor from the project parameters, and reads which rack and table are the standard from the exhibition policy and the fixed assets
@@ -248,7 +248,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Prospect new opportunities, such as fairs, open calls, and events, in the right place: the active trip's destination, the highest-priority location, or the headquarters
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/prospectar-oportunidades/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/prospectar-oportunidades/SKILL.md`
   - Is called by the person or by a routine from definir-rotina, and reads the business model canvas and the playbook of fitting opportunities from the project instructions
   - When the canvas or the playbook is missing from the parameters, searches the connected workspace and suggests what it found; with nothing found, proposes creating the page through an interview and saves it only on the person's yes; a routine run without both pages does not prospect
   - Picks the target location from a trip inside the active-trip window, then the highest-priority location, then the headquarters, and does not search a vetoed location
@@ -266,7 +266,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Review the registrations in opportunities, move each one forward on the Kanban when there is proof, and flag what is missing
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/revisar-inscricoes/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/revisar-inscricoes/SKILL.md`
   - Reads the registration list, its property names, and the status options from the data mapping of the project, and stops when the list is not in the connected workspace
   - Scans the list from the most behind status to the most advanced one, or reviews only the registration the person points to
   - Checks the related edition, who registered, the participants, the send date and time, the receipts, and the confirmation date that each status requires, and whether the row follows the registration model
@@ -283,7 +283,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Review the content, body, and notes of an edition that already exists, keeping the notes block and the callout and moving each fact to the right property
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/revisar-oportunidade/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/revisar-oportunidade/SKILL.md`
   - Requires the edition to exist, through procurar-oportunidade or criar-oportunidade
   - Keeps an existing notes block, meeting, transcript, or summary on the edition intact, and may copy a supported fact into a property
   - Leaves a property empty and records the pending item in the curation notes when the block does not support the value
@@ -300,7 +300,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Stability**: experimental
 - **Description**: Check a fair layout, designed by the business or received as the organizer's map, against the floor plan, the organizer's rules, and the stalls already used
 - **Properties**:
-  - Lives at `plugins/opportunities/skills/validar-layout-de-feira/SKILL.md`, in the `opportunities` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/opportunities/skills/validar-layout-de-feira/SKILL.md`
   - Checks an organizer layout against five criteria: equal visibility, nobody behind a pillar, equal area within the threshold, balcony in line with the parapet, and a presentation-ready answer
   - As an exhibitor, gathers the stalls of past editions of the same opportunity group, the organizer's rules from the negotiation, and the measures of what the business takes
   - Returns a table per stall with measure, fit, pillar, rule, past use, and verdict, treats a forbidden rack as a veto, and keeps a rule still to be confirmed as pending

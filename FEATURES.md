@@ -16,8 +16,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
   - Its own agents are in `plugins/core/agents/`, listed one by one in `plugin.json`, as ADR 0042 decides
-  - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/`, `plugins/content/skills/`, `plugins/opportunities/skills/`, `plugins/photos/skills/`, `plugins/relationship/skills/`, `plugins/home/skills/` and `plugins/voice/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/`, `plugins/travel/agents/`, `plugins/content/agents/`, `plugins/opportunities/agents/`, `plugins/photos/agents/` and `plugins/relationship/agents/`, and `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `tratar-foto-de-moda`, and `gerar-foto-de-moda` of the `fashion` plugin, `definir-fonograma` and `definir-obra-musical` of `music`, and `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso` of `production`, each by its own folder, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
-  - It does not load the skills of `plugins/engineering/skills/`, as ADR 0045 decides. `docs/runbooks/migrate-to-2.md` has the new names
+  - Loads only its own skills and agents, and starts no server, as ADR 0046 decides. A project enables each area plugin it uses, and `docs/runbooks/migrate-to-2.md` has the new names
+  - A skill, an agent, or a model that cites a skill of a plugin it does not depend on names that plugin and says what to do without it. A test checks the name
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
@@ -33,7 +33,6 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Agents load from the default `agents/` folder of each plugin
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
-  - Until 2.0 the core loads the same skills and agents. Enabling an area plugin next to the core shows each of its skills twice, so a project enables them only from 2.0 on
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
 - **Test Criteria**:
   - [x] The marketplace lists both plugins with the core as dependency, and the core lists their skill folders and agent files
@@ -47,9 +46,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Holds the agents `copywriter`, `roteirista`, `especialista-de-seo-geo`, `estrategista-de-redes-sociais`, `gestao-de-redes-sociais` and `gestao-de-trafego`
   - The vocabulary and the tone of voice are in the `voice` plugin, as ADR 0044 decides, and the message skills stay in the core
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - Until 2.0 the core loads the same skills and agents, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder and agent files
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name and an agent file live in one folder only
 
 ### voice
@@ -59,9 +57,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/voice`, `strict: false`, skills from `./skills/`, and the core as dependency
   - The vocabulary engine and its server stay in the core, as ADR 0044 decides
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
 ### photos
@@ -70,9 +67,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/photos`, `strict: false`, skills from `./skills/`, the `google-photos` server, and the core as dependency. It has the `assistente-de-fotografia` and `hairstylist` agents
   - The server comes only with this plugin, as ADR 0037 decides. Its setup is in `plugins/photos/mcp/google-photos/README.md`
-  - Until 2.0 the core loads the same skills, so with both on each skill shows twice
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with its server and the core as dependency, and the core lists its skill folder but not its server
+  - [x] The marketplace lists the plugin with its server and the core as dependency but not its server
 
 ### travel
 - **Stability**: experimental
@@ -81,9 +77,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has the `coordenacao-de-viagens` agent
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The lodging output models live in `plugins/travel/assets/templates/`, as ADR 0041 decides, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
-  - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
 ### opportunities
@@ -93,9 +88,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has the `desenvolvimento-de-negocios` and `producao-cultural` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The ticket skills stay in the core, and `definir-pagamento-da-inscricao` stays in `finance`
-  - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
 ### relationship
@@ -106,9 +100,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Has the `gestao-de-comunidade` and `analista-de-experiencia-do-cliente` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The skills that write and send messages stay in the core, as ADR 0040 says
-  - Until 2.0 the core loads the same skills and agents, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder and agent files
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
 ### home
@@ -118,9 +111,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/home`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has no agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The bills of a home, such as rent and internet, stay in `finance`, with `definir-obrigacao-financeira` and `lancar-despesa-pessoal`, and the lodging of a trip stays in `travel`
-  - Until 2.0 the core loads the same skills, so a project enables it only from 2.0 on
 - **Test Criteria**:
-  - [x] The marketplace lists the plugin with the core as dependency, and the core lists its skill folder
+  - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
 ### music and production
@@ -130,10 +122,9 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/music` and `./plugins/production`, `strict: false`, skills from `./skills/`, and the core as dependency
   - `music` has `definir-fonograma` and `definir-obra-musical`, and `production` has `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`. `garantir-ingresso` stays in the core, as ADR 0043 says
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The core does not load their agents. Until 2.0 it loads those four skills, so with both on each of them shows twice
   - The music agent `booker` sells shows. A stand at a fashion fair goes to `desenvolvimento-de-negocios`, in `opportunities`. The production agent `contratante-de-show` hires a show for an event
 - **Test Criteria**:
-  - [x] The marketplace lists both plugins with the core as dependency, and the core lists only the four skills that came from it
+  - [x] The marketplace lists both plugins with the core as dependency
   - [x] Every agent file has a name and a description, and none is in the root `agents/` folder
 
 ### engineering
@@ -141,7 +132,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Description**: Area plugin with the 30 skills to write software in a repository: commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, and post-mortems (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/engineering`, `strict: false`, skills from `./skills/`, and the core as dependency. It has no agents
-  - The core does not load it, so `core:criar-commit` is now `engineering:criar-commit`, and a project that writes code enables the plugin. ADR 0045 says why, and `docs/runbooks/migrate-to-2.md` how
+  - `core:criar-commit` is now `engineering:criar-commit`, and a project that writes code enables the plugin. ADR 0045 says why, and `docs/runbooks/migrate-to-2.md` how
   - Keeps its skill entries in the `FEATURES.md` at its root, the graph of its skills in the `README.md` there, and the output models that only its skills use in `assets/templates/`
   - The skills about tasks, decisions, meetings, and writing skills stay in the core. Where one cites a skill of this plugin, it also says what to do without it
 - **Test Criteria**:
@@ -153,7 +144,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Engine that reads and writes the glossary of a project, with a command line and an MCP server
 - **Properties**:
-  - Code in `plugins/voice/mcp/vocabulary/`, in the `voice` plugin, which also starts the server. Until 2.0 the core starts it too. The code is built by `npm run build` into `vocabulary/dist/`, which the `prepare` script runs on install
+  - Code in `plugins/voice/mcp/vocabulary/`, in the `voice` plugin, the only one that starts the server. The code is built by `npm run build` into `vocabulary/dist/`, which the `prepare` script runs on install
   - A project installs the core with `npm install --save-dev github:jimmyandrade/harness` and runs `node node_modules/harness/vocabulary/dist/cli.js` and `node node_modules/harness/vocabulary/dist/mcp/index.js`
   - Reads and writes one UTF-8 JSON file per language in the project. This repository ships no glossary and no brand name
   - The skills `definir-vocabulario`, `classificar-estado-do-termo`, `validar-plano-de-vocabulario`, `gravar-termos-no-vocabulario`, `procurar-variacao-de-termo`, `redigir-com-tom-de-voz` and `perfilar-tom-de-voz` use it. Their entries are in `plugins/voice/FEATURES.md`

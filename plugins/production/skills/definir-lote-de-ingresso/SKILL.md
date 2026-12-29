@@ -3,7 +3,7 @@ name: definir-lote-de-ingresso
 description: Confere, cadastra ou corrige o lote de ingresso de um evento no banco de lotes, com o valor, a taxa, a quantidade, a janela de venda e a conta recebedora. Usada quando alguém pergunta se os lotes foram lançados ou pede para criar ou corrigir um lote. Não serve para abrir vendas na tiqueteira, definir preço e quantidade nem conferir uma página de venda.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - definir-conta-bancaria
     - evoluir-habilidade
@@ -55,6 +55,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `finance` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

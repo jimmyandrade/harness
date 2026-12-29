@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Changes ADR 0036, which kept these skills in the core, and ADR 0019, which starts the vocabulary server from the core.
+Accepted. Changes ADR 0036, which kept these skills in the core, and ADR 0019, which starts the vocabulary server from the core. ADR 0046 ends the transition it describes.
 
 ## Context
 

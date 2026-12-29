@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.4"
+  version: "0.5.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - evoluir-habilidade
@@ -44,6 +44,8 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 ```
 
 ## Instruções
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.21.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 
@@ -269,10 +271,10 @@ Abri a imagem do campo: o título era de um short, e não salvei. Com o arquivo 
 - A loja aceita variante sem SKU e não acusa erro. O SKU é o que liga a variante ao registro.
 - A loja aceita qualquer texto como valor de tamanho. Um valor traduzido cria um tamanho que o registro não tem.
 - Um produto pode estar na loja sem estar à venda: o status não ativo o esconde, e a marcação em post exige o produto ativo e publicado no canal.
-- A publicação por API num canal de aplicativo parece feita, porque não acusa erro. Só o aplicativo mostra se o produto apareceu.
+- A publicação por API num canal de aplicativo não acusa erro. Só o aplicativo mostra se o produto apareceu.
 - A busca de variantes pelo SKU também acha um SKU mais longo que começa igual. O `find` do adaptador fica só com o exato.
-- O preço volta da loja como texto, como "188.00". O adaptador o lê como número antes de comparar.
-- O campo de atributo com o mesmo nome parece valer para toda categoria. Cada categoria aceita só os seus.
+- O preço volta da loja como texto, como "188.00". O adaptador o lê como número.
+- O campo de atributo de mesmo nome não vale para toda categoria. Cada uma aceita só os seus.
 - O nome do arquivo, como "peça isolada", parece provar o que a foto mostra. Abra a imagem: ela pode mostrar o conjunto.
 - “Já enviei” e a miniatura no campo parecem provar que a tabela é a do produto. Só a imagem aberta mostra de quem ela é.
 - O título da loja parece poder seguir a grafia que outro canal devolve. Ele segue a do registro, como tanGa.

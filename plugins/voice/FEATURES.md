@@ -12,7 +12,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Decide the level, the context, and the tags of a voice-vocabulary term before it is registered
 - **Properties**:
-  - Lives at `plugins/voice/skills/classificar-estado-do-termo/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/classificar-estado-do-termo/SKILL.md`
   - Rates a term on five levels: forbidden, strongly_discouraged, discouraged, allowed_with_care, and allowed
   - Reads the brand sources named in the project instructions before answering or writing. An ambiguous channel, audience, line, commercial intent, or situation waits for a question
   - Keeps a term that only fits one context on a middle level, with when. allowed and forbidden stay general rules
@@ -27,7 +27,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Read the voice vocabulary by word and by whole expression, before writing or checking a text of the brand
 - **Properties**:
-  - Lives at `plugins/voice/skills/consultar-vocabulario/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/consultar-vocabulario/SKILL.md`
   - Reads with the tags of who speaks, of the event, and of the channel
   - Does not register or correct a term, write the text, or decide the level of a term
 - **Test Criteria**:
@@ -37,7 +37,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Register and update one or more voice-vocabulary terms
 - **Properties**:
-  - Lives at `plugins/voice/skills/definir-vocabulario/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/definir-vocabulario/SKILL.md`
   - Builds the plan for one language and hands each stage to classificar-estado-do-termo, validar-plano-de-vocabulario, and gravar-termos-no-vocabulario
   - Takes the language from the whole communication, not from the file at hand: an English e-mail goes to en, and an English word inside Portuguese text goes to pt-BR
   - Uses insert when the person is registering and does not name a mode, update when an existing term changes, and upsert when the batch does both
@@ -54,7 +54,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Search, test, and write voice-vocabulary terms
 - **Properties**:
-  - Lives at `plugins/voice/skills/gravar-termos-no-vocabulario/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/gravar-termos-no-vocabulario/SKILL.md`
   - Finds which terms of a plan are already stored in one call, with `lookup-terms` or the MCP tool `lookup_terms`, reading an expression of more than one word as a whole
   - Corrects a stored term by sending only the fields that change, reading the row before and after, and clearing a field only when the person asks
   - Searches the spelling before it writes, keeps a plural, a gender, and an accent as their own rows, and suggests the other forms without writing them
@@ -76,7 +76,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Profile how a person or a channel writes from a real sample and register the patterns in the glossary
 - **Properties**:
-  - Lives at `plugins/voice/skills/perfilar-tom-de-voz/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/perfilar-tom-de-voz/SKILL.md`
   - Profiles only on an explicit request, or when another skill has the tone study turned on in its parameters
   - Reads the sample from the source named in the project instructions and leaves out the messages of the requester and of bots
   - Extracts only patterns that repeat, and writes a short summary of the tone where the project instructions say
@@ -93,7 +93,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Say whether a term or its gender, number, or spelling variations are in the glossary
 - **Properties**:
-  - Lives at `plugins/voice/skills/procurar-variacao-de-termo/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/procurar-variacao-de-termo/SKILL.md`
   - Reads every form in one call with `node node_modules/harness/vocabulary/dist/cli.js lookup-terms`, or the MCP tool `lookup_terms` without a terminal, and stops without both
   - Says which forms are registered, with their state, and which are not
   - Suggests registering the missing forms and asks the state of each one, without writing
@@ -106,7 +106,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Write, suggest, review, and rewrite brand text in the project's voice
 - **Properties**:
-  - Lives at `plugins/voice/skills/redigir-com-tom-de-voz/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/redigir-com-tom-de-voz/SKILL.md`
   - Writes in the voice of the project that is open and reads that project's glossary, with `node node_modules/harness/vocabulary/dist/cli.js lookup` and `exists` when there is a terminal and the CLI is installed, and with the MCP tools when there is no terminal or the CLI is not available
   - Without a terminal and without the MCP server, reads the glossary only from a source the project instructions name, or stops
   - Reads the glossary with the tags of the speaker, the event, and the channel of the text, so a term of another context stays out
@@ -126,7 +126,7 @@ Skills of the `voice` plugin, for the tone of voice of a brand or a person: the 
 - **Stability**: experimental
 - **Description**: Check the fields of a voice-vocabulary plan before it is written
 - **Properties**:
-  - Lives at `plugins/voice/skills/validar-plano-de-vocabulario/SKILL.md`, in the `voice` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/voice/skills/validar-plano-de-vocabulario/SKILL.md`
   - Keeps categories English words in every language, translated by the Categorias parameter, and keeps the term and the notes in that language
   - Keeps the explanation of the word in description and the reason to use it in reason, without copying one into the other
   - Reports an expected field the person did not give as incomplete, and passes the Validação dos campos parameter as validation

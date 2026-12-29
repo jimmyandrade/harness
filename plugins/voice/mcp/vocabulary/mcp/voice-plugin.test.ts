@@ -17,15 +17,14 @@ const json = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T
 describe("the voice plugin", () => {
   const { plugins } = json<{ plugins: { name: string; mcpServers?: Record<string, Server> }[] }>(join(ROOT, ".claude-plugin/marketplace.json"))
   const voice = plugins.find(({ name }) => name === "voice")?.mcpServers?.vocabulary
-  const core = json<{ mcpServers: Record<string, Server> }>(join(ROOT, ".claude-plugin/plugin.json")).mcpServers.vocabulary
 
   it("starts the vocabulary server with the launcher in its own folder", () => {
     assert.deepEqual([voice?.command, voice?.args], ["sh", [`\${CLAUDE_PLUGIN_ROOT}/${LAUNCHER}`]])
   })
 
-  it("starts the same server as the core, which keeps it until 2.0", () => {
-    assert.deepEqual(core?.args, [`\${CLAUDE_PLUGIN_ROOT}/plugins/voice/${LAUNCHER}`])
-    assert.deepEqual(voice?.env, core?.env)
+  it("is the only plugin that starts the server, so a project without it does not load the tools", () => {
+    assert.equal(json<{ mcpServers?: object }>(join(ROOT, ".claude-plugin/plugin.json")).mcpServers, undefined)
+    assert.deepEqual(plugins.filter(({ mcpServers }) => mcpServers?.vocabulary).map(({ name }) => name), ["voice"])
   })
 
   it("has the version and the dependencies of the core, which reports them as its own", () => {

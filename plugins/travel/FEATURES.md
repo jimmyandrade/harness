@@ -12,7 +12,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: See or organize what a car or motorcycle owes or costs, such as tax, insurance, fines, points, tolls, toll tag, installments, or repairs
 - **Properties**:
-  - Lives at `plugins/travel/skills/acompanhar-veiculo/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.9.3
+  - Lives at `plugins/travel/skills/acompanhar-veiculo/SKILL.md`, at version 0.9.3
   - Records contracts and debts through definir-obrigacao-financeira and each bill or payment through lancar-despesa-pessoal or lancar-despesa-da-empresa, linked to the vehicle
   - Turns a regularization plan into one obligation per line and one expense per due date, and checks that installments add up to each total
   - Tells a received notice from a status checked at the traffic authority of the state of registration
@@ -27,7 +27,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Quote and compare candidate lodgings for a trip before choosing the dates and booking, reading the travel policy, who travels and the lowest reviews, and record every candidate, refused ones included, with the reason
 - **Properties**:
-  - Lives at `plugins/travel/skills/cotar-hospedagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.3.1
+  - Lives at `plugins/travel/skills/cotar-hospedagem/SKILL.md`, at version 0.3.1
   - Reads the lowest reviews of every candidate before presenting it, including a place the person already stayed in
   - On a trip by car, checks the plate of the vehicle against the driving restriction of the destination, and shows the saving of a restricted day next to its risk
   - Links every lodging it cites to its listing, with the dates and guests filled in, and puts the link of the record next to it, never in its place
@@ -40,7 +40,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Define the lodging of a trip after the choice, with its status and what it asks after the booking, such as documents, vehicle and arrival, and answer the host
 - **Properties**:
-  - Lives at `plugins/travel/skills/definir-hospedagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.37.0
+  - Lives at `plugins/travel/skills/definir-hospedagem/SKILL.md`, at version 0.37.0
   - Keeps the place in an accommodation (listing, address, host, access per layer, rating) and each stay in a lodging linked to it, with dates, status, guests, booking code and refund policy
   - Asks the host about each access layer by name, never offering one layer's method as an alternative to another's
 - **Test Criteria**:
@@ -50,7 +50,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Register, update, deduplicate, and organize one canonical trip of the business
 - **Properties**:
-  - Lives at `plugins/travel/skills/definir-viagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.7.6
+  - Lives at `plugins/travel/skills/definir-viagem/SKILL.md`, at version 0.7.6
   - Reads the trip, lodging, locality, and schedule lists and their property names from the data mapping of the project
   - Keeps one canonical trip on the trip list, locates it by origin, destination, and equal or overlapping dates before any create, treats BH and Belo Horizonte as the same origin and RJ, Rio, and Rio de Janeiro as the same destination, updates a safe match, asks when several match or the match is unsafe, asks for a missing route or dates instead of creating, and creates one trip with only confirmed data when none matches. Keeps origin, destination, dates, lodging, and existing investments on that trip. Resolves origin and destination through the locality list, links the page that already matches the name or the abbreviation, and does not create a locality
   - Chooses the travel stage from the closed list. Saída is leaving home, the hotel, or a meeting point. Ida and Volta are the general outbound and return legs when no more specific milestone exists. Check-in confirms the trip or enters the lodging. Embarque is boarding. Decolagem and Pouso are the flight's actual departure and arrival. Transfer is organized ground movement. Atividade is a visit or program. Check-out is leaving the lodging. Airport arrival keeps an empty stage
@@ -73,7 +73,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Predict how long a car trip takes from the history of the same route, with the arrival time for a given departure or the departure time for a desired arrival, and the margin for the appointment window
 - **Properties**:
-  - Lives at `plugins/travel/skills/prever-tempo-de-viagem/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.3.2
+  - Lives at `plugins/travel/skills/prever-tempo-de-viagem/SKILL.md`, at version 0.3.2
   - Does not register the trip, choose the departure for the person or record expenses
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -82,7 +82,7 @@ Skills of the `travel` plugin, for trips: lodging quotes and stays, trips, vehic
 - **Stability**: experimental
 - **Description**: Record the fuel price seen or paid at a roadside station, with time, brand, side of the road, map location, and the receipt as an expense when the person fills up
 - **Properties**:
-  - Lives at `plugins/travel/skills/registrar-preco-de-combustivel/SKILL.md`, in the `travel` plugin, which the `core` also loads until 2.0, at version 0.1.7
+  - Lives at `plugins/travel/skills/registrar-preco-de-combustivel/SKILL.md`, at version 0.1.7
   - Reads the fuel price database from the data source the person gives, uses the database lookup skill when it is missing, and stops when it is not in the connected workspace
   - Treats every price the person tells as a station on the trip's side of the road without asking, and keeps a station the person calls out as on the opposite side out, because the person cannot turn to fill up there
   - Creates one row per station notice and never merges two notices because the brand, price, or place candidate match, and links look-alike rows with a do-not-confuse-with relation in both directions
