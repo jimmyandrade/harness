@@ -4,7 +4,7 @@ description: Cria, edita e confere filtros de e-mail. Testa o critério na conta
 compatibility: O resumo de buscas requer Python 3.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - organizar-emails
     - rotular-conversa

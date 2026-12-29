@@ -4,7 +4,7 @@ description: Classifica remetentes de spam por uma árvore de decisão, grava a 
 compatibility: Requer Python 3 para montar as listas.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-filtro-de-email
     - organizar-emails
