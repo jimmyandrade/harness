@@ -23,8 +23,6 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_empresa["definir-empresa"]
-    definir_perfil_social["definir-perfil-social"]
     investigar_problema["investigar-problema"]
   end
   subgraph calendar["calendar"]
@@ -32,6 +30,10 @@ flowchart LR
   end
   subgraph connections["connections"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_perfil_social["definir-perfil-social"]
   end
   subgraph finance["finance"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]

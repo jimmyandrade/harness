@@ -15,28 +15,11 @@ flowchart LR
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
-    definir_empresa["definir-empresa"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
-    definir_negociacao["definir-negociacao"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
     emitir_documento_oficial["emitir-documento-oficial"]
     investigar_problema["investigar-problema"]
-    mencionar_pessoa["mencionar-pessoa"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  definir_contrato --> definir_empresa
-  definir_contrato --> definir_pessoa
-  definir_empresa --> definir_perfil_social
-  definir_negociacao --> definir_empresa
-  definir_negociacao --> definir_pessoa
-  definir_perfil_social --> definir_empresa
-  definir_perfil_social --> definir_pessoa
-  definir_pessoa --> definir_empresa
-  definir_pessoa --> definir_perfil_social
-  definir_pessoa --> mencionar_pessoa
   investigar_problema --> definir_artigo_da_base_de_conhecimento
-  investigar_problema --> definir_pessoa
-  mencionar_pessoa --> definir_pessoa
 ```

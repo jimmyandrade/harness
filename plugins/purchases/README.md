@@ -16,7 +16,7 @@ flowchart LR
     pesquisar_compra["pesquisar-compra"]
     realizar_compra["realizar-compra"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
   end

@@ -45,12 +45,12 @@ flowchart LR
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
-  subgraph core["Core"]
-    definir_pessoa["definir-pessoa"]
-    mencionar_pessoa["mencionar-pessoa"]
-  end
   subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph contacts["contacts"]
+    definir_pessoa["definir-pessoa"]
+    mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph data["data"]
     anexar_arquivo["anexar-arquivo"]

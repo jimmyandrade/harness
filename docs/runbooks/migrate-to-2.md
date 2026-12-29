@@ -12,6 +12,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 |---|---|---|
 | `calendar` | keeps events, guests, or dates in a calendar | All of them |
 | `connections` | reaches services by MCP servers, APIs, or the browser, or signs in to sites | All of them |
+| `contacts` | keeps a record of companies, people, or negotiations | All of them |
 | `content` | makes brand content: posts, copy, videos, campaigns | All of them |
 | `data` | keeps records in a database, or reads images, audio, and files | All of them |
 | `engineering` | writes code, or opens issues and pull requests | All of them |
@@ -33,7 +34,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, checks the spelling of names, writes links, researches cultural references, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`. `content`, `fashion`, `finance`, `meetings`, `messages`, `opportunities`, `purchases`, `relationship`, and `retail` also install `contacts`, which installs `places`.
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 

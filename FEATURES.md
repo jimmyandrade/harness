@@ -106,12 +106,24 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
+### contacts
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of companies, people, their social profiles, and negotiations (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/contacts`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Depends on `data` and `places`, and the plugins that record a company or a person in more than one skill depend on it
+  - Does not depend on `voice`, so a project does not start the vocabulary server to keep a contact
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
 ### places
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of countries, states, cities, and venues (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/places`, `strict: false`, skills from `./skills/`, and the core as dependency
-  - Depends on `data`, and `opportunities` depends on it
+  - Depends on `data`, and `contacts` and `opportunities` depend on it
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
@@ -191,7 +203,6 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/messages`, `strict: false`, skills from `./skills/`, and its dependencies
   - `opportunities` and `relationship` depend on it, as ADR 0048 decides, and the other plugins say what to do without it
-  - The skills that also serve outside of messages stay in the core, such as `mencionar-pessoa`
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

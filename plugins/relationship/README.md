@@ -20,6 +20,8 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  end
+  subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
