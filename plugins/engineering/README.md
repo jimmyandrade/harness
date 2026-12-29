@@ -48,7 +48,6 @@ flowchart LR
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     concluir_tarefa["concluir-tarefa"]
     definir_pessoa["definir-pessoa"]
-    definir_registro_de_reuniao["definir-registro-de-reuniao"]
     definir_tarefa["definir-tarefa"]
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
@@ -58,6 +57,9 @@ flowchart LR
     procurar_tarefa["procurar-tarefa"]
     rotular_item["rotular-item"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph meetings["meetings"]
+    definir_registro_de_reuniao["definir-registro-de-reuniao"]
   end
   subgraph messages["messages"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
