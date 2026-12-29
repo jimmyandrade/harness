@@ -34,7 +34,6 @@ flowchart LR
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_agenda["definir-agenda"]
-    definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_cronograma["definir-cronograma"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
@@ -60,7 +59,6 @@ flowchart LR
     procurar_email["procurar-email"]
     procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
-    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
     triar_conversas["triar-conversas"]
@@ -71,9 +69,11 @@ flowchart LR
     definir_roteiro_de_video["definir-roteiro-de-video"]
   end
   subgraph finance["finance"]
+    definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     fazer_fechamento["fazer-fechamento"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
   end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]

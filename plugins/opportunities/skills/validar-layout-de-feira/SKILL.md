@@ -3,7 +3,7 @@ name: validar-layout-de-feira
 description: Confere um layout ou mapa de feira contra a planta, as regras da organização e as baias já usadas. Usada ao revisar um layout projetado, receber o mapa ou escolher e trocar de baia. NÃO serve para projetar o layout, reservar a baia nem registrar a negociação.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - anexar-arquivo-no-notion
     - ler-conversa-no-whatsapp
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `finance` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

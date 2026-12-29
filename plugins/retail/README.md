@@ -31,14 +31,14 @@ flowchart LR
     publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
     publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
+    registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
+    sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_ativo_imobilizado["definir-ativo-imobilizado"]
-    definir_composicao_textil["definir-composicao-textil"]
     definir_grafia["definir-grafia"]
     definir_janela_de_contato["definir-janela-de-contato"]
     definir_perfil_social["definir-perfil-social"]
@@ -47,16 +47,14 @@ flowchart LR
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escrever_data["escrever-data"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
-    registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     rotular_item["rotular-item"]
-    sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph content["content"]
@@ -65,14 +63,19 @@ flowchart LR
     extrair_historia["extrair-historia"]
   end
   subgraph fashion["fashion"]
+    acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
+    cadastrar_look["cadastrar-look"]
+    definir_composicao_textil["definir-composicao-textil"]
     definir_molde["definir-molde"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph finance["finance"]
     conciliar_recebimento["conciliar-recebimento"]
+    definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
+    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
   end
   subgraph opportunities["opportunities"]
     acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
@@ -205,4 +208,18 @@ flowchart LR
   registrar_funil_da_expografia --> lancar_venda
   registrar_funil_da_expografia --> ler_visita_em_video
   registrar_funil_da_expografia --> procurar_venda
+  registrar_preco_de_produto_fisico --> cadastrar_look
+  registrar_preco_de_produto_fisico --> definir_formato_do_preco
+  registrar_preco_de_produto_fisico --> escrever_valor_monetario
+  registrar_preco_de_produto_fisico --> gerenciar_estoque
+  registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
+  registrar_preco_de_produto_fisico --> publicar_produto_fisico_na_shopify
+  registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
+  sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
+  sincronizar_estoque_dos_canais --> gerenciar_estoque
+  sincronizar_estoque_dos_canais --> identificar_duplicata
+  sincronizar_estoque_dos_canais --> lancar_venda
+  sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_estoque_dos_canais --> publicar_produto_fisico
+  sincronizar_estoque_dos_canais --> publicar_produto_fisico_na_shopify
 ```

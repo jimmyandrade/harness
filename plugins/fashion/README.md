@@ -11,6 +11,7 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph fashion["fashion"]
+    acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     cadastrar_colecao["cadastrar-colecao"]
     cadastrar_croqui["cadastrar-croqui"]
     cadastrar_foto_de_moda["cadastrar-foto-de-moda"]
@@ -18,25 +19,27 @@ flowchart LR
     cadastrar_midia_bruta["cadastrar-midia-bruta"]
     criar_croqui["criar-croqui"]
     criar_estampa["criar-estampa"]
+    definir_aplicacao_textil["definir-aplicacao-textil"]
     definir_aviamento["definir-aviamento"]
+    definir_composicao_textil["definir-composicao-textil"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
+    definir_estampa["definir-estampa"]
     definir_molde["definir-molde"]
+    definir_tecido["definir-tecido"]
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    definir_aplicacao_textil["definir-aplicacao-textil"]
-    definir_composicao_textil["definir-composicao-textil"]
     definir_cor["definir-cor"]
     definir_empresa["definir-empresa"]
-    definir_estampa["definir-estampa"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
-    definir_tecido["definir-tecido"]
+    definir_tarefa["definir-tarefa"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph finance["finance"]
@@ -56,6 +59,11 @@ flowchart LR
   subgraph voice["voice"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
+  acompanhar_producao_de_produto_fisico --> anexar_arquivo_no_notion
+  acompanhar_producao_de_produto_fisico --> definir_tarefa
+  acompanhar_producao_de_produto_fisico --> gerenciar_estoque
+  acompanhar_producao_de_produto_fisico --> identificar_duplicata
+  acompanhar_producao_de_produto_fisico --> procurar_antes_de_perguntar
   cadastrar_colecao --> cadastrar_look
   cadastrar_colecao --> identificar_duplicata
   cadastrar_colecao --> procurar_antes_de_perguntar
@@ -81,6 +89,11 @@ flowchart LR
   criar_croqui --> procurar_antes_de_perguntar
   criar_croqui --> tratar_foto_de_moda
   criar_estampa --> definir_estampa
+  definir_aplicacao_textil --> anexar_arquivo_no_notion
+  definir_aplicacao_textil --> definir_composicao_textil
+  definir_aplicacao_textil --> definir_estampa
+  definir_aplicacao_textil --> identificar_duplicata
+  definir_aplicacao_textil --> procurar_antes_de_perguntar
   definir_aviamento --> definir_cor
   definir_aviamento --> definir_empresa
   definir_aviamento --> definir_grafia
@@ -90,14 +103,36 @@ flowchart LR
   definir_aviamento --> identificar_duplicata
   definir_aviamento --> lancar_despesa_da_empresa
   definir_aviamento --> procurar_antes_de_perguntar
+  definir_composicao_textil --> acompanhar_producao_de_produto_fisico
+  definir_composicao_textil --> definir_aplicacao_textil
+  definir_composicao_textil --> definir_estampa
+  definir_composicao_textil --> definir_tarefa
+  definir_composicao_textil --> definir_tecido
+  definir_composicao_textil --> identificar_duplicata
+  definir_composicao_textil --> procurar_antes_de_perguntar
   definir_cuidados_de_conservacao --> definir_aplicacao_textil
   definir_cuidados_de_conservacao --> definir_composicao_textil
   definir_cuidados_de_conservacao --> definir_tecido
   definir_cuidados_de_conservacao --> procurar_antes_de_perguntar
   definir_cuidados_de_conservacao --> redigir_com_tom_de_voz
+  definir_estampa --> anexar_arquivo_no_notion
+  definir_estampa --> definir_composicao_textil
+  definir_estampa --> definir_tecido
+  definir_estampa --> identificar_duplicata
+  definir_estampa --> procurar_antes_de_perguntar
   definir_molde --> definir_tecido
   definir_molde --> gerar_tabela_de_medidas
   definir_molde --> procurar_antes_de_perguntar
+  definir_tecido --> acompanhar_producao_de_produto_fisico
+  definir_tecido --> anexar_arquivo_no_notion
+  definir_tecido --> definir_composicao_textil
+  definir_tecido --> definir_empresa
+  definir_tecido --> definir_estampa
+  definir_tecido --> definir_tarefa
+  definir_tecido --> gerenciar_estoque
+  definir_tecido --> identificar_duplicata
+  definir_tecido --> ler_conversa_no_whatsapp
+  definir_tecido --> procurar_antes_de_perguntar
   gerar_foto_de_moda --> cadastrar_foto_de_moda
   gerar_foto_de_moda --> cadastrar_midia_bruta
   gerar_foto_de_moda --> definir_tecido

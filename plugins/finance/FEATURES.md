@@ -4,9 +4,21 @@ locale: en
 
 # finance
 
-Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `finance` plugin, for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
+
+### atualizar-cadastro-fiscal
+- **Stability**: experimental
+- **Description**: Change the data of a tax registration on a government portal, and then update the source of truth
+- **Properties**:
+  - Lives at `plugins/finance/skills/atualizar-cadastro-fiscal/SKILL.md`
+  - Changes only the fields that the holder confirmed, one by one
+  - Leaves the declarations of the portal for the person to accept
+  - Has the steps of the MEI portal, including its daily limit of changes
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real registration is changed and the source of truth matches it
 
 ### completar-despesa-de-compra
 - **Stability**: experimental
@@ -32,6 +44,70 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - [ ] Two sales with the same gross amount get their own net release
   - [ ] A missing sale detail stops the skill with a question and the gross is not recorded as received
   - [ ] An entry without a sale that is a card withdrawal is not registered as a sale
+
+### definir-ativo-imobilizado
+- **Stability**: experimental
+- **Description**: Register, review, and govern a durable fixed asset
+- **Properties**:
+  - Lives at `plugins/finance/skills/definir-ativo-imobilizado/SKILL.md`
+  - Reads the fixed asset list and its property names from the data mapping of the project, when the person does not name another list
+  - Keeps durable, identifiable, non-fungible assets in the fixed asset list
+  - States whether the item goes to the fixed asset list or the stock list before creating or linking a page
+  - Keeps a durable good subject to depreciation, such as a machine, tool, rack, mannequin, display, computer, or structure, in the fixed asset list
+  - Sends fabric, trim, thread, buttons, labels, packaging, production inputs, and consumable office material to the stock list through gerenciar-estoque, including when the purchase was an investment
+  - Asks before creating or linking when the destination is unclear, including a hybrid item that wears and can be repaired, and when the choice is among fixed assets, stock, parts, production, or financial context alone
+  - On create or update, links the matching entry from the expense list through the cost and investment entries when that property exists, and keeps the amount paid, the purchase date, the supplier, and the evidence used
+  - Leaves the financial entry that originated the purchase to lancar-despesa-da-empresa, and does not treat the origin as resolved when no reliable entry exists
+  - Starts a purchase of a durable good from that entry, and records the amount paid, the purchase date, and the buyer as the responsible person
+  - Relates an existing cost category and an existing owner company, and does not treat the closed brand list as the company
+  - Sends a supplier, manufacturer, brand company, or owning company to definir-empresa for lookup, registration, or reconciliation
+  - Stores the SKU without a hyphen
+  - Leaves state, maintenance, repair, loan, partnership, write-off, disposal, sale, loss, exchange, and depreciation of an existing asset to registrar-ciclo-do-ativo
+  - Reads "do we have this asset today" as whether that fixed-asset record exists now, leaves that search to identificar-duplicata, and asks when the sentence does not separate the day from the asset
+  - Searches similar assets in the data source through identificar-duplicata before creating or updating one, using the name, category, kind, brand, model, SKU, open and closed dimensions, supplier, purchase date, price, photo, product link, and financial entry when they exist
+  - Shows what matches and what differs on a compatible asset, asks before merging, updating, linking, or creating, and does not create a duplicate from a slightly different title or description
+  - Reads a receipt, invoice, item photo, product link, or context when it brings useful data, fills the matching structured property, keeps the financial receipt on the expense entry, and uses the page body for context, a decision, a pending item, or a note without a property
+  - Leaves that search to identificar-duplicata and merging the same asset to mesclar-registro
+  - Reads the size and the color written in an item description and stores each one in its own property
+  - Stores a size without an axis as the number alone and asks whether it is the width or the height
+  - Keeps a trait without a property, such as the color, in the asset notes, names the missing property, and proposes it; creates it only when the person agrees or asks, then moves the value there and updates the data mapping
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses stock, recording the payment, the asset life cycle, what is on today, an existence-only check, merging the same asset, creating the company, and creating the cost category
+
+### definir-cartao
+- **Stability**: experimental
+- **Description**: Record, review, and update a credit or debit card, and link an expense to the card that paid it
+- **Properties**:
+  - Lives at `plugins/finance/skills/definir-cartao/SKILL.md`
+  - Titles the page with `Padrão do nome do cartão`
+  - Keeps only the last four digits, and never the full number
+  - Keeps a card of a person with that person, even when it pays for the business
+  - Records a virtual card number as a card of its own, linked to the physical one
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real card is recorded in the project list
+
+### definir-codigo-fiscal
+- **Stability**: experimental
+- **Description**: Register, review, and validate the NCM tax code of a good and link it to the variants
+- **Properties**:
+  - Lives at `plugins/finance/skills/definir-codigo-fiscal/SKILL.md`
+  - Leaves the duplicate check to identificar-duplicata and keeps one record per code number
+  - Saves as the source a stable official link that opens the code, checked before saving, and fills the source when it is empty or broken
+  - Keeps in the code record only the characteristics that lead to the classification (kind of good, use, predominant material and, for clothing, construction), never the products that use it
+  - Records every confirmation, decision, or status change as a dated comment on the code page
+  - Reads the predominant material from the composition list and never copies the composition to the code
+  - For clothing, asks for the construction (knit or woven) together with the fiber, because the construction decides the chapter first
+  - Moves a code to the AI-validated status after checking the official source, the composition, and the characteristics, and to the person-validated status, the stronger one, only with a person's yes
+  - Asks all the classification traits at once when a variant is registered or launched: kind of good, how it is used, closing side, construction, and each material with its percentage
+  - Publishes the code to the online store in the country harmonized code of the variant, keeping the code list as the source
+  - Breaks a tie between two fitting headings with the project's tie-break criteria, applied in order, such as the lowest tax burden for the company's tax regime or the less gender-oriented heading, and leaves the choice to the person when none decides
+  - For the lowest tax burden, reads the rate from the code list, or from the official source when it is missing, and records it on the code page with the source. The tax burden only breaks a tie that the chapter notes and the General Rules of Interpretation leave open
+  - Links the code to the variant, not to the unit, and links it to the product only as a temporary step while the variant has no field
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses issuing the invoice, registering the material, and setting the price
 
 ### definir-conta-bancaria
 - **Stability**: experimental
@@ -148,6 +224,22 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - [x] The skill is present at that path
   - [ ] The scenarios in `features/fazer-fechamento.feature` pass in Notion and in the spreadsheet
 
+### gerenciar-pedidos-de-delivery
+- **Stability**: experimental
+- **Description**: Manage the food orders placed in a delivery app, during a trip or in any period: read the history, decide whose each order is, check it against the recorded food expenses and point out what is missing
+- **Properties**:
+  - Lives at `plugins/finance/skills/gerenciar-pedidos-de-delivery/SKILL.md`
+  - Takes the order history from what the person brought, never inventing an order, and asks for the detail of an order before recording it
+  - Decides whether an order belongs to the trip or period by its delivery address, not by its date alone, and leaves out the orders delivered elsewhere, such as the city of origin
+  - Searches the expenses of the trip or period and the ones recorded without the link, compares by order number, amount paid, date and place, and completes the link on the existing expense instead of creating another
+  - Treats a second card of the same place near a recorded order as a possible redelivery, asking before pointing it out as missing
+  - Hands each missing order to lancar-despesa-da-empresa, with the trip when there is one, and a personal one to lancar-despesa-pessoal
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] An order delivered in the city of origin on the day of departure stays out of the list
+  - [ ] An expense recorded without the trip is linked, not duplicated
+  - [ ] Three cases validated with the person
+
 ### identificar-pagamento
 - **Stability**: experimental
 - **Description**: Identify who received an expense already paid and from which account the money left, and link both to the same expense
@@ -247,6 +339,21 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses sales, expenses, durable assets, and debts with charges
+
+### registrar-ciclo-do-ativo
+- **Stability**: experimental
+- **Description**: Record what happens to a durable asset after it exists
+- **Properties**:
+  - Lives at `plugins/finance/skills/registrar-ciclo-do-ativo/SKILL.md`
+  - Reads the fixed asset list and its property names from the data mapping of the project, when the person does not name another list
+  - Records state, maintenance, repair, loan, partnership, write-off, disposal, sale, loss, exchange, and depreciation on the existing asset
+  - Uses the partnerships and loans property for a loan or partnership, and the purchase date plus the price paid for depreciation
+  - Writes Observações patrimoniais when no structured property exists, and suggests a property without creating it before a yes
+  - Does not delete the page, invent a depreciation method, create a status property, or create the asset page
+  - Leaves a payment that has financial evidence to lancar-despesa-da-empresa, and does not create an expense without that evidence
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses registering the asset, choosing stock, recording the payment, and creating the company
 
 ### revisar-financas
 - **Stability**: experimental

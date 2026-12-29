@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - definir-empresa
     - gerenciar-estoque
@@ -28,11 +28,17 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `finance` ou `retail`, pule a parte deles e diga qual falta.
+Sem o plugin `retail`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
-Cadastrar, revisar, auditar ou vincular um ativo imobilizado, ou saber se o item vai para ativo ou estoque, é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista de ativos imobilizados do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Se a lista de ativos imobilizados não estiver no workspace conectado, pare. Não use a lista de outro workspace. Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca e depreciação do bem que já existe seguem `registrar-ciclo-do-ativo`. "Temos algum bem hoje?" quer dizer se o registro desse ativo já existe. Segue `identificar-duplicata`. Não é a agenda. Se a frase não separa o dia do bem, pergunte. Não escolha.
+Cadastrar, revisar, auditar ou vincular um ativo imobilizado, ou saber se o item vai para ativo ou estoque, é esta habilidade.
+
+A pessoa informa o data source na execução. Sem essa indicação, use a lista de ativos imobilizados do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Se a lista de ativos imobilizados não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+
+Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca e depreciação do bem que já existe seguem `registrar-ciclo-do-ativo`.
+
+"Temos algum bem hoje?" quer dizer se o registro desse ativo já existe. Segue `identificar-duplicata`. Não é a agenda. Se a frase não separa o dia do bem, pergunte. Não escolha.
 
 ```mermaid
 flowchart LR
@@ -49,7 +55,15 @@ flowchart LR
 
 ### Passo 2
 
-A lista de ativos imobilizados guarda o bem durável, não esgotável e sujeito a depreciação, em unidade identificável e não fungível, mantido para produzir, servir, alugar ou administrar por mais de um período. Sai do balanço por baixa, venda ou fim da vida útil. Sujeito a depreciação classifica o bem. O cálculo segue `registrar-ciclo-do-ativo`. Compra, despesa, investimento, comprovante, nota, recibo ou contexto de item controlável pede o destino antes de criar ou vincular. Máquina, equipamento, mobiliário, ferramenta, arara, manequim, expositor, computador e estrutura ficam na lista de ativos imobilizados. A quantidade das unidades identificáveis permanece no ativo. Tecido, aviamento, linha, botão, etiqueta, embalagem, insumo de produção e material administrativo consumível vão para a lista de estoque quando se esgotam, se consomem, diminuem com o uso, ou se controlam por quantidade, metragem, unidade, lote, rolo, pacote, kit ou volume. Compra por investimento não muda esse destino. O cadastro segue `gerenciar-estoque`. Item híbrido, como tesoura que desgasta e pode ser consertada, ou dúvida entre a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só contexto financeiro: peça confirmação. Não crie. Não vincule.
+A lista de ativos imobilizados guarda o bem durável, não esgotável e sujeito a depreciação, em unidade identificável e não fungível, mantido para produzir, servir, alugar ou administrar por mais de um período. Sai do balanço por baixa, venda ou fim da vida útil. Sujeito a depreciação classifica o bem. O cálculo segue `registrar-ciclo-do-ativo`.
+
+Compra, despesa, investimento, comprovante, nota, recibo ou contexto de item controlável pede o destino antes de criar ou vincular.
+
+Máquina, equipamento, mobiliário, ferramenta, arara, manequim, expositor, computador e estrutura ficam na lista de ativos imobilizados. A quantidade das unidades identificáveis permanece no ativo.
+
+Tecido, aviamento, linha, botão, etiqueta, embalagem, insumo de produção e material administrativo consumível vão para a lista de estoque quando se esgotam, se consomem, diminuem com o uso, ou se controlam por quantidade, metragem, unidade, lote, rolo, pacote, kit ou volume. Compra por investimento não muda esse destino. O cadastro segue `gerenciar-estoque`.
+
+Item híbrido, como tesoura que desgasta e pode ser consertada, ou dúvida entre a lista de ativos imobilizados, a lista de estoque, a lista de produtos, a produção ou só contexto financeiro: peça confirmação. Não crie. Não vincule.
 
 ```mermaid
 flowchart LR

@@ -11,8 +11,12 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph finance["finance"]
+    atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
     completar_despesa_de_compra["completar-despesa-de-compra"]
     conciliar_recebimento["conciliar-recebimento"]
+    definir_ativo_imobilizado["definir-ativo-imobilizado"]
+    definir_cartao["definir-cartao"]
+    definir_codigo_fiscal["definir-codigo-fiscal"]
     definir_conta_bancaria["definir-conta-bancaria"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     definir_obrigacao_financeira["definir-obrigacao-financeira"]
@@ -22,12 +26,14 @@ flowchart LR
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
     enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
     fazer_fechamento["fazer-fechamento"]
+    gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     identificar_pagamento["identificar-pagamento"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
     projetar_caixa["projetar-caixa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
+    registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
   end
   subgraph core["Core"]
@@ -35,8 +41,6 @@ flowchart LR
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_agenda["definir-agenda"]
-    definir_ativo_imobilizado["definir-ativo-imobilizado"]
-    definir_cartao["definir-cartao"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
@@ -48,6 +52,7 @@ flowchart LR
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    mesclar_registro["mesclar-registro"]
     organizar_emails["organizar-emails"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -90,6 +95,20 @@ flowchart LR
   conciliar_recebimento --> lancar_venda
   conciliar_recebimento --> procurar_antes_de_perguntar
   conciliar_recebimento --> rotular_item
+  definir_ativo_imobilizado --> definir_empresa
+  definir_ativo_imobilizado --> gerenciar_estoque
+  definir_ativo_imobilizado --> identificar_duplicata
+  definir_ativo_imobilizado --> lancar_despesa_da_empresa
+  definir_ativo_imobilizado --> mesclar_registro
+  definir_ativo_imobilizado --> reconhecer_imagem
+  definir_ativo_imobilizado --> registrar_ciclo_do_ativo
+  definir_cartao --> completar_despesa_de_compra
+  definir_cartao --> definir_conta_bancaria
+  definir_cartao --> definir_empresa
+  definir_cartao --> definir_pessoa
+  definir_cartao --> identificar_duplicata
+  definir_cartao --> lancar_despesa_da_empresa
+  definir_codigo_fiscal --> identificar_duplicata
   definir_conta_bancaria --> definir_empresa
   definir_conta_bancaria --> definir_pessoa
   definir_conta_bancaria --> identificar_duplicata
@@ -154,6 +173,11 @@ flowchart LR
   fazer_fechamento --> lancar_venda
   fazer_fechamento --> organizar_ponto_de_contato
   fazer_fechamento --> revisar_financas
+  gerenciar_pedidos_de_delivery --> definir_viagem
+  gerenciar_pedidos_de_delivery --> identificar_duplicata
+  gerenciar_pedidos_de_delivery --> lancar_despesa_da_empresa
+  gerenciar_pedidos_de_delivery --> lancar_despesa_pessoal
+  gerenciar_pedidos_de_delivery --> reconhecer_imagem
   identificar_pagamento --> definir_empresa
   identificar_pagamento --> identificar_duplicata
   identificar_pagamento --> lancar_despesa_da_empresa
@@ -200,6 +224,10 @@ flowchart LR
   registrar_aporte_ou_retirada --> escrever_valor_monetario
   registrar_aporte_ou_retirada --> lancar_despesa_da_empresa
   registrar_aporte_ou_retirada --> lancar_venda
+  registrar_ciclo_do_ativo --> definir_ativo_imobilizado
+  registrar_ciclo_do_ativo --> identificar_duplicata
+  registrar_ciclo_do_ativo --> lancar_despesa_da_empresa
+  registrar_ciclo_do_ativo --> mesclar_registro
   revisar_financas --> definir_lancamento_financeiro
   revisar_financas --> definir_planejamento_financeiro
   revisar_financas --> gerenciar_estoque

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-ativo-imobilizado
     - identificar-duplicata
@@ -24,11 +24,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `finance` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
-
 ### Passo 1
 
-Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca ou depreciação de um bem durável que já existe é esta habilidade. A pessoa informa o data source na execução. Sem essa indicação, use a lista do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Se a lista de ativos imobilizados não estiver no workspace conectado, pare. Não use a lista de outro workspace. Cadastrar ou atualizar o bem segue `definir-ativo-imobilizado`. Não crie a página aqui. Pagamento com evidência financeira segue `lancar-despesa-da-empresa`. Sem essa evidência, não crie despesa.
+Estado, manutenção, conserto, empréstimo, parceria, baixa, descarte, venda, perda, troca ou depreciação de um bem durável que já existe é esta habilidade.
+
+A pessoa informa o data source na execução. Sem essa indicação, use a lista do mapeamento de dados do projeto. O nome de cada propriedade vem desse mapeamento. Se a lista de ativos imobilizados não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+
+Cadastrar ou atualizar o bem segue `definir-ativo-imobilizado`. Não crie a página aqui. Pagamento com evidência financeira segue `lancar-despesa-da-empresa`. Sem essa evidência, não crie despesa.
 
 ```mermaid
 flowchart LR
