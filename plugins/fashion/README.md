@@ -22,6 +22,7 @@ flowchart LR
     definir_aplicacao_textil["definir-aplicacao-textil"]
     definir_aviamento["definir-aviamento"]
     definir_composicao_textil["definir-composicao-textil"]
+    definir_cor["definir-cor"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
     definir_estampa["definir-estampa"]
     definir_molde["definir-molde"]
@@ -31,12 +32,10 @@ flowchart LR
   end
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    definir_cor["definir-cor"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -50,6 +49,7 @@ flowchart LR
   end
   subgraph photos["photos"]
     enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
@@ -112,6 +112,13 @@ flowchart LR
   definir_composicao_textil --> definir_tecido
   definir_composicao_textil --> identificar_duplicata
   definir_composicao_textil --> procurar_antes_de_perguntar
+  definir_cor --> definir_empresa
+  definir_cor --> definir_estampa
+  definir_cor --> definir_grafia
+  definir_cor --> definir_tecido
+  definir_cor --> gerenciar_estoque
+  definir_cor --> identificar_duplicata
+  definir_cor --> procurar_antes_de_perguntar
   definir_cuidados_de_conservacao --> definir_aplicacao_textil
   definir_cuidados_de_conservacao --> definir_composicao_textil
   definir_cuidados_de_conservacao --> definir_tecido

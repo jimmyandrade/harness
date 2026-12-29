@@ -3,7 +3,7 @@ name: projetar-layout-de-feira
 description: Projeta opções de layout de uma feira, com baias de mesma área e visibilidade e araras, mesas e cadeiras por expositora. Usada quando o negócio organiza ou cota uma feira e precisa da planta de baias. NÃO serve para conferir mapa pronto nem escolher baia como expositora.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - layout
   related:
@@ -39,7 +39,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `finance` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `finance`, `photos` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

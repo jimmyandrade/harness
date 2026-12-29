@@ -4,7 +4,7 @@ description: Cadastra ou revisa um artista ou banda na base de artistas a partir
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.3"
+  version: "0.8.4"
   related:
     - definir-empresa
     - definir-perfil-social
@@ -108,7 +108,11 @@ Mostre o plano e as pendências, e espere a confirmação. Depois crie a página
 
 ### Passo 5
 
-Antes de criar um perfil, consulte os perfis sociais pela URL e pelo título: o perfil do Spotify pode já ter sido criado, com as métricas, por uma automação da base. Os perfis que faltam seguem `definir-perfil-social` e entram em `perfis sociais`. O do Spotify usa o `Modelo do perfil do Spotify`, com o título no padrão de `Título do perfil do Spotify`. Se o canal do perfil não existir na base de canais, pare e peça. Não crie o canal. A pessoa por trás do artista solo, ou cada integrante da banda, segue `definir-pessoa` quando o material dá o nome completo, e entra em `integrantes`. CPF e RG de cada pessoa vão nos campos próprios da página dela, nunca no corpo da página do artista nem em observações. Ligue `line-ups` só a um line-up que existe.
+Antes de criar um perfil, consulte os perfis sociais pela URL e pelo título: o perfil do Spotify pode já ter sido criado, com as métricas, por uma automação da base. Os perfis que faltam seguem `definir-perfil-social` e entram em `perfis sociais`. O do Spotify usa o `Modelo do perfil do Spotify`, com o título no padrão de `Título do perfil do Spotify`. Se o canal do perfil não existir na base de canais, pare e peça. Não crie o canal.
+
+A pessoa por trás do artista solo, ou cada integrante da banda, segue `definir-pessoa` quando o material dá o nome completo, e entra em `integrantes`. CPF e RG de cada pessoa vão nos campos próprios da página dela, nunca no corpo da página do artista nem em observações.
+
+Ligue `line-ups` só a um line-up que existe.
 
 ```mermaid
 flowchart LR
@@ -197,7 +201,9 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Cadastre o Artista Exemplo. A busca não achou nada.
 
-Plano: nome Artista Exemplo; grafias "AE"; o e-mail do material; o link do artista no Spotify, sem idioma nem parâmetro, e o ID; o link do canal no YouTube; nascimento pela imprensa, em `Cidade - UF`; já tocou marcado; comentários datados com a apresentação, a matéria e a chegada do e-mail, em ordem cronológica; notas internas com os três vídeos no canal do evento e o registro da apresentação que falta na base de eventos; status de curadoria de entrada; mini bio vazia, para a coleta do Spotify. Pendências: cidade, Instagram, telefone e a pessoa, sem nome completo no material. Os 261 ouvintes mensais ficaram fora do texto. O perfil do Spotify já existia, criado pela automação: só o do YouTube foi criado.
+Plano: nome Artista Exemplo; grafias "AE"; o e-mail do material; o link do artista no Spotify, sem idioma nem parâmetro, e o ID; o link do canal no YouTube; nascimento pela imprensa, em `Cidade - UF`; já tocou marcado; comentários datados com a apresentação, a matéria e a chegada do e-mail, em ordem cronológica; notas internas com os três vídeos no canal do evento e o registro da apresentação que falta na base de eventos; status de curadoria de entrada; mini bio vazia, para a coleta do Spotify.
+
+Pendências: cidade, Instagram, telefone e a pessoa, sem nome completo no material. Os 261 ouvintes mensais ficaram fora do texto. O perfil do Spotify já existia, criado pela automação: só o do YouTube foi criado.
 
 ### Atualize o e-mail da Artista Exemplo. Ela mandou outro.
 

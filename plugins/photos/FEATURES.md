@@ -45,18 +45,6 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
   - [x] The script is tested on synthetic images, with a light piece, an enclosed light detail, and a grey shadow
   - [ ] A real product image is cut out and its edge reviewed
 
-### google-photos server
-- **Stability**: experimental
-- **Description**: MCP server that brings the photos a person picks on the Google Photos page
-- **Properties**:
-  - Lives at `plugins/photos/mcp/google-photos/`, declared in `.claude-plugin/marketplace.json`. The `core` does not declare it
-  - Uses only the Picker API, on macOS, with a Google credential of the person
-  - Keeps the login in the macOS keychain and saves only in the folder of the settings
-- **Test Criteria**:
-  - [x] The server starts from a clean copy of the plugin folder
-  - [x] Each protection listed in the README of the server has a test
-  - [ ] Connect, pick, download, and disconnect validated with a real Google account
-
 ### enquadrar-foto-de-produto
 - **Stability**: experimental
 - **Description**: Put the approved photo of a product on the format of each sales channel, with the whole garment and no AI, and fix a cropped link preview
@@ -67,3 +55,15 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] Five photos of a live store were reframed and replaced
+
+### escolher-ferramentas-de-imagem
+- **Stability**: experimental
+- **Description**: Choose which combinations of model and stack generate an image, in which order the versions show, and what they cost
+- **Properties**:
+  - Lives at `plugins/photos/skills/escolher-ferramentas-de-imagem/SKILL.md`
+  - Reads the performance of each combination in `Banco dos modelos por stack`
+  - Keeps a combination out of the ranking until it has `Mínimo de fotos avaliadas`
+  - Does not count a pending review as a rejection
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real generation uses the ranking

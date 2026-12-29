@@ -439,6 +439,28 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - [ ] A second result for the same validation edits the existing comment and updates the count, with no second comment
   - [ ] The comment lists what was not checked and never claims absence of regression
 
+### sincronizar-status-da-tarefa
+- **Stability**: experimental
+- **Description**: Move tasks, cards, or issues through their status flow from the state of the pull request linked to each one
+- **Properties**:
+  - Lives at `plugins/engineering/skills/sincronizar-status-da-tarefa/SKILL.md`
+  - Runs after a commit is created and after a pull request changes state, without waiting for the person to ask for a status sweep
+  - Works with any task tracker, reading from the project instructions the task query, the status flow, the status for a merged, ready, draft, or blocked pull request, the labels that mean blocked, how a task links to a pull request, and whether to confirm the plan
+  - Links a task to a pull request only after reading its title and body, and marks a link made only by subject
+  - Starts from the pull request that just changed, compares its subject with open tasks, and records the link after the plan is confirmed
+  - Records the link on the open pull request, or on the task when the pull request is already merged
+  - With no status flow, records the confirmed link and leaves the status unchanged
+  - Does not close a task by scanning the open list. The task closes when the citing pull request is still open, then merges, and the task's done criterion is met
+  - Leaves unchanged, with the reason, a task whose pull request was closed without merging, cites another key, or needs judgment
+  - Writes a plan, rereads the task and the pull request before running it, and asks for confirmation when the project says so
+  - Moves one task at a time, one status step at a time, and reads the returned status before the next step
+  - Records a denied or failed call as not done, with the status the task really has, without retrying or working around it
+  - Reports by final status from what the tool returned, and counts the totals from the final list
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] After a commit or a pull request state change, the skill runs without a separate sweep request
+  - [ ] Three cases validated with the person
+
 ### testar-ponta-a-ponta
 - **Stability**: experimental
 - **Description**: Plan, run, and debug end-to-end tests
