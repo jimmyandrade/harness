@@ -47,7 +47,6 @@ flowchart LR
     anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     concluir_tarefa["concluir-tarefa"]
-    criar_habilidade["criar-habilidade"]
     definir_pessoa["definir-pessoa"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
     definir_tarefa["definir-tarefa"]
@@ -63,6 +62,9 @@ flowchart LR
   subgraph messages["messages"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    criar_habilidade["criar-habilidade"]
   end
   subgraph voice["voice"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]

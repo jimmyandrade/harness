@@ -106,35 +106,6 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] A work branch as the default, an old core pin, or a missing Renovate app is handled before any tool runbook
   - [ ] A token test that answers `401` asks to copy again without generating a new token, and one that answers `200` stores the secret from the clipboard and clears it
 
-### criar-habilidade
-- **Stability**: production
-- **Description**: Write the smallest skill that still triggers
-- **Properties**:
-  - Lives at `.agents/skills/criar-habilidade/SKILL.md`
-  - Treats the skill as a living document and repeats while feedback asks for it
-  - Brings a skill from a business harness to the core one at a time, after an audit that removes every company, business rule, workspace, and database name, keeping the name, the version, and `metadata.aliases`, and only when one text serves both businesses
-  - Says "instruções do projeto" in the skill text, never a file, path, workspace, or page
-  - Sends undertriggering and overtriggering to descrever-habilidade-ou-schema, and inconsistent results, failed calls, and corrections to evoluir-habilidade
-  - Keeps the skill test as Portuguese Gherkin in features/
-  - Reads the skill-md output model for the shape of SKILL.md, and follows descrever-habilidade-ou-schema for the name and evoluir-habilidade for the version
-  - Does not create a skill that only gathers good practices. Each practice goes into the skill of the task where it applies, and a new skill is proposed only for a task that no skill covers, named after that task
-  - Before proposing a new skill, measures the existing skill of the subject with medir-habilidade and shows the numbers, since every new skill's catalog entry loads on every turn; with room, the lesson goes into that skill
-  - When a step routes to another skill, or routes more than one outcome, that step contains a Mermaid flowchart in the direction from mermaid.flowchart_direction
-  - An empty placeholder stays on 0.0.x and its body may be only the title
-  - Does not store a person, a date, or an alias in SKILL.md except inside Exemplos de entrada e saída, which opens with "Estes exemplos ilustram fatos. Eles podem não estar no data source."; the checker requires that sentence in every skill; the fact stays in the data source, and a test in features/ or evals.json may use it
-  - Keeps the folder and the frontmatter name in ASCII kebab-case, and writes the level-1 title and the body in natural language with correct spelling and every diacritic. The title is in sentence case: a capital letter only at the start and in proper nouns, as in "Procurar e-mail" or "Publicar no Notion"
-  - Writes each input example as a level-3 heading and its output as the next paragraph, with a blank line between pairs. The checker rejects `dl`, `dt`, and `dd`, which Notion does not show
-  - Ends every skill with Scripts disponíveis, naming each script and the command that runs it
-  - Does not edit code, write a non-skill page, only tune a description, or write the skill page in Notion
-  - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
-  - Cites another skill by its name between backticks, or in a Mermaid diagram node, so the checker and the skill graph recognize the citation
-  - Gives every new skill the `Modo de aprendizado` parameter and a last step that hands over to evoluir-habilidade
-  - Groups the sentences of one theme on a line and separates themes with a blank line, so the text reads easily and a change shows in the diff, and keeps a command out of the step
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses code edits, a non-skill page, description-only work, and writing the skill in Notion
-  - [ ] A request for a skill of good practices sends each practice to the skill of its task instead
-
 ### definir-cronograma
 - **Stability**: experimental
 - **Description**: Create, update, and check the schedule steps linked to an opportunity or a contact point, including the published programme of a fair read from the official source, without creating an agenda event
@@ -228,23 +199,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing, reviewing, or altering the Google Calendar event, auditing time use, the day or week lookup, a significant date, travel, and replacing health guidance
-
-### definir-arquivos-da-habilidade
-- **Stability**: experimental
-- **Description**: Place the scripts, references, templates, and tests of a skill, and write Scripts disponíveis
-- **Properties**:
-  - Lives at `.agents/skills/definir-arquivos-da-habilidade/SKILL.md`, split from criar-habilidade, which points to it
-  - Has a script find the project through `HARNESS_ROOT` or the working folder and the core through its own location, never reading a core file the project has its own of
-  - Keeps a skill's data in a folder named after it, and creates the skill before moving the data there
-  - Keeps a script used by one skill in its `scripts/`, and a script used by several in `.agents/scripts/<nome>/`
-  - Names scripts and shared script folders in `Idioma do nome dos scripts`, English by default and overridable in the project instructions
-  - Keeps input and output templates out of the body, with one sentence that says when to read them
-  - Opens a cited output model from the project's or the core's models folder, or in Notion from `Banco de modelos no Notion` or by its exact title, and says it is missing instead of inventing the format
-  - Keeps commands out of the steps and lists them only in Scripts disponíveis, with a path for Notion, where the script may be missing
-  - Keeps a case decision the skill learns from the person in a Mermaid decision tree in a `.mmd` file next to `config.yaml`, read top to bottom
-  - Regenerates the skill graph in the skills `README.md` after `metadata.related` changes, and does not commit while the Lefthook check fails
-- **Test Criteria**:
-  - [x] The skill is present at that path
 
 ### definir-fonte-de-dados
 - **Stability**: experimental
@@ -740,27 +694,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses writing the Google Calendar event, reserving career time, auditing time use, and looking up the day
 
-### descrever-habilidade-ou-schema
-- **Stability**: experimental
-- **Description**: Write or correct a skill or schema description, and test whether a skill description triggers, even when the person does not say description
-- **Properties**:
-  - Lives at `.agents/skills/descrever-habilidade-ou-schema/SKILL.md`
-  - Does not write the skill body, grade output quality, describe a product, or write the skill page in Notion
-  - Writes every description in the third person, always. The first sentence says what the skill does. "Usada quando" follows with the intent of whoever asks and does not open the description. "Use essa habilidade sempre que" is an imperative and does not belong. "NÃO serve para" closes the description when there is something the skill must not do
-  - Keeps the triggers in the description, because Notion automatic use loads that property and decides from it whether to load the skill
-  - Requires a trigger suite with an obvious task and a paraphrased request that should load the skill, and an unrelated topic plus a near miss the skill does not cover that should not
-  - On undertriggering, when the skill does not load, the person enables it by hand, or asks when to use it, adds detail and the technical term
-  - On overtriggering, when the skill loads for an irrelevant query, the person disables it, or the purpose is confusing, tightens the negative triggers
-  - Leaves the skill name and the prompt examples out of the description; the examples stay in the body
-  - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
-  - Rewrites a schema description and each property description that already has text, and keeps every fact already there
-  - Writes the description of the project instructions too, in their frontmatter: it fires on any task of the workspace, and `NÃO serve para` covers changing the instructions themselves
-  - Names the skill in ASCII kebab-case with the verb first: `procurar` to know whether something exists, `definir` when creating, reviewing, and editing share the same criteria, `criar` only to create, `revisar` only to review, and `lancar` for a sale or an expense; the entity may be more than one word, up to 64 characters, and deleting a resource gets no skill
-  - Renames the skill, a script, or a workflow when its scope changes
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses writing the body, grading output, describing a product, and writing the skill page in Notion
-
 ### emitir-documento-oficial
 - **Stability**: experimental
 - **Description**: Issue official certificates and clearances as PDFs from government portals, starting with the CCMEI
@@ -878,24 +811,6 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] Only caches that rebuild themselves are proposed for deletion, and the person's files show only their size
   - [ ] The agent hands over the delete command and deletes nothing itself
 
-### medir-habilidade
-- **Stability**: experimental
-- **Description**: Measure a skill's size and the profile of a run
-- **Properties**:
-  - Lives at `.agents/skills/medir-habilidade/SKILL.md`
-  - Reports body tokens and their share of the body limit, plus lines, words, body characters, and catalog tokens
-  - Uses the same body slice and token encoding as the skill check
-  - Reads the limits from the project of the measured skill, with the core configuration as fallback
-  - Treats a body or a line count at the limit as failing, and a word or catalog count at the limit as passing
-  - Profiles a run that already happened: duration and the step that spent the time
-  - Does not decide whether the skill met the case, and does not write the eval JSON
-  - Runs in Claude, Cursor, or another harness
-  - A session without a terminal stops before looking for the script, does not open the repository to run it, and does not estimate numbers
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses a session without a terminal, opening the repository from it, testing whether the skill met the case, evolving the skill, and writing the eval
-  - [x] A limit missing from the project comes from the harness that ships the skill, and a limit in the project wins
-
 ### mencionar-pessoa
 - **Stability**: experimental
 - **Description**: Cite a person in a published text with a real mention instead of the name as text
@@ -937,15 +852,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses avoiding a duplicate, registering the disambiguation relation, creating the record, locking spelling, and deleting without an order
-
-### migrar-habilidade-legada
-
-Moves what a legacy skill page teaches into the harness skills.
-
-- Lives at `.agents/skills/migrar-habilidade-legada/SKILL.md`
-- Reads the whole page, with its properties, comments, and history, without assuming a structure
-- Shows the tabela-de-migracao output model with the destination of each rule, and changes nothing before the choice
-- Strikes only what was migrated, records the migration status, and never deletes the page
 
 ### procurar-agenda
 - **Stability**: experimental
@@ -1030,24 +936,6 @@ Moves what a legacy skill page teaches into the harness skills.
   - [ ] A receipt and the matching transaction reach the expense workflow without a written request to record them
   - [ ] A receipt with a dictated expense command reaches lancar-despesa-da-empresa with the requested operation intact
 
-### revisar-habilidade
-- **Stability**: experimental
-- **Description**: Review a written skill, flag description and structure issues, and suggest tests from its purpose
-- **Properties**:
-  - Lives at `.agents/skills/revisar-habilidade/SKILL.md`
-  - Flags a vague description, a missing trigger, and a structural problem. A description is always in the third person and opens with what the skill does. "Usada quando" follows and does not open it. "Use essa habilidade sempre que" is an imperative and does not belong. "NÃO serve para" closes it when there is something the skill must not do
-  - Flags a step written as one line, and a step that cites a command instead of leaving it in Scripts disponíveis
-  - Flags a step that calls another skill with "por" instead of "siga" or "usando a habilidade"
-  - Identifies the risk of triggering too often or too rarely
-  - Suggests an obvious task and a paraphrased request that should trigger, and an unrelated topic plus a near miss that should not
-  - Suggests each acceptance criterion already written as a Portuguese Gherkin example, and a with-skill against without-skill comparison
-  - Does not write the feature file, create the first version, run the test, or write the skill page in Notion
-  - A request that arrives through a copy, synced or installed by dependency or plugin, writes through criar-commit and criar-pull-request in the source repository
-  - Checks the structure of a skill against the skill-md output model
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses creating the first version, running the test and editing the skill, only measuring size, and writing the skill page in Notion
-
 ### revisar-uso-do-tempo
 - **Stability**: experimental
 - **Description**: Audit whether planned time supports the priority objective, and review the body of work
@@ -1109,22 +997,6 @@ Moves what a legacy skill page teaches into the harness skills.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses recording an event that already has a time, creating an all-day stand-in, deciding the guest, the production day, and the day lookup
-
-### testar-habilidade
-- **Stability**: experimental
-- **Description**: Test a skill with a real run and compare it with the previous version and without the skill
-- **Properties**:
-  - Lives at `.agents/skills/testar-habilidade/SKILL.md`
-  - Asks for the skill, the task, the inputs, and the outputs before judging
-  - Records a case in evals/evals.json only after the person ran the prompt, and never invents one
-  - Records each acceptance criterion the person sent as a Portuguese Gherkin feature in features/, one feature per functionality the person uses, starting with # language: pt, and counts it as validated only after that run. A step, the text format, and a diff are not a feature
-  - Compares the current skill, the previous version when it exists, and a run without the skill, only when the person asks while `Executar testes` is `sob pedido`, the default, or on every test when it is `sempre`
-  - Compares the run without the skill and with the skill on back-and-forth, failed calls, and tokens, from the run record
-  - Starts every run clean, in a child task or a separate session
-  - Edits the validated skill in the same conversation through evoluir-habilidade
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [ ] Three cases validated with the person
 
 ### transcrever-audio-e-video
 - **Stability**: experimental

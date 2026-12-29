@@ -217,6 +217,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "skill-authoring",
+      "source": "./plugins/skill-authoring",
+      "description": "Skills to write skills: creating, describing, reviewing, testing, measuring, and migrating them.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }
