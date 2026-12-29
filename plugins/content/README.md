@@ -33,15 +33,17 @@ flowchart LR
     responder_comentario["responder-comentario"]
   end
   subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph data["data"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]

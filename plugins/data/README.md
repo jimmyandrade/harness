@@ -22,7 +22,6 @@ flowchart LR
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
@@ -30,6 +29,9 @@ flowchart LR
   end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
   end
   subgraph finance["finance"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]

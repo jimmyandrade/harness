@@ -13,7 +13,6 @@ flowchart LR
   subgraph core["Core"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
     definir_empresa["definir-empresa"]
@@ -24,11 +23,8 @@ flowchart LR
     emitir_documento_oficial["emitir-documento-oficial"]
     investigar_problema["investigar-problema"]
     mencionar_pessoa["mencionar-pessoa"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
-  configurar_harness_de_negocio --> usar_gerenciador_de_senhas
-  contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
@@ -43,5 +39,4 @@ flowchart LR
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
   mencionar_pessoa --> definir_pessoa
-  usar_gerenciador_de_senhas --> configurar_harness_de_negocio
 ```

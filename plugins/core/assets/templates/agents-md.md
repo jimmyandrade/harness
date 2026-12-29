@@ -19,6 +19,7 @@ Este documento contém instruções que, dependendo da ferramenta utilizada, pod
 - Procure o fato nas fontes conectadas, como o cadastro, a tarefa, a página do assunto e a mensagem. Pergunte só o que faltar nelas, dizendo onde procurou, ou a decisão que é da pessoa.
 - Confira o que uma leitura ao seu alcance responde, em vez de oferecer a conferência.
 - Busque a página pelo nome antes de pedir o link dela.
+- Uma ferramenta falhou ou falta: tente os outros meios antes de pedir à pessoa. Uma negativa de permissão não se contorna.
 - Siga a habilidade que cobre a tarefa em vez de fazê-la à mão.
 - Uma pergunta pede a resposta, e não a execução.
 

@@ -19,11 +19,13 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_pessoa["definir-pessoa"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     procurar_agenda["procurar-agenda"]
+  end
+  subgraph connections["connections"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]

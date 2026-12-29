@@ -36,13 +36,15 @@ flowchart LR
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
   subgraph core["Core"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
   end
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
