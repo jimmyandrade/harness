@@ -3,6 +3,14 @@
   "owner": { "name": "Example" },
   "plugins": [
     { "name": "example", "source": "." },
-    { "name": "core", "source": { "source": "url", "url": "https://github.com/jimmyandrade/harness.git", "ref": "vX.Y.Z" } }
+    { "name": "core", "source": { "source": "url", "url": "https://github.com/jimmyandrade/harness.git", "ref": "vX.Y.Z" } },
+    {
+      "name": "skill-authoring",
+      "source": { "source": "git-subdir", "url": "https://github.com/jimmyandrade/harness.git", "path": "plugins/skill-authoring", "ref": "vX.Y.Z" },
+      "description": "Skills to write skills: creating, describing, reviewing, testing, measuring, and migrating them.",
+      "strict": false,
+      "skills": ["./skills/"],
+      "dependencies": ["core"]
+    }
   ]
 }

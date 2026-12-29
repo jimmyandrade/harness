@@ -12,10 +12,8 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph core["Core"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
-    configurar_harness_de_negocio["configurar-harness-de-negocio"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
-    definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     emitir_documento_oficial["emitir-documento-oficial"]
     investigar_problema["investigar-problema"]
   end
