@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza o artigo da base de conhecimento que respon
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - capturar-tela-de-passo-a-passo
     - criar-habilidade
@@ -52,7 +52,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

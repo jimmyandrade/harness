@@ -3,7 +3,7 @@ name: definir-politica
 description: Cria e atualiza as políticas do negócio, como venda, envio, atendimento, troca e devolução, com a fonte e a vigência, a partir de uma decisão ou de uma regra externa nova. Usada quando uma plataforma, um parceiro ou a pessoa muda uma regra, mesmo sem dizer política. NÃO serve para skill, instruções do projeto, artigo de como fazer nem tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   aliases:
     - definir-playbook
   related:
@@ -27,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `calendar` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `calendar`, `meetings` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

@@ -19,6 +19,7 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    garantir_ingresso["garantir-ingresso"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     preencher_propriedades_da_oportunidade["preencher-propriedades-da-oportunidade"]
@@ -39,7 +40,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
     reconhecer_imagem["reconhecer-imagem"]
@@ -77,6 +77,9 @@ flowchart LR
   end
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+  end
+  subgraph production["production"]
+    abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
   end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
@@ -180,6 +183,14 @@ flowchart LR
   definir_inscricao --> procurar_inscricao
   definir_inscricao --> procurar_oportunidade
   definir_inscricao --> rotular_item
+  garantir_ingresso --> abrir_vendas_na_tiqueteira
+  garantir_ingresso --> definir_agenda
+  garantir_ingresso --> definir_empresa
+  garantir_ingresso --> definir_inscricao
+  garantir_ingresso --> definir_pessoa
+  garantir_ingresso --> procurar_agenda
+  garantir_ingresso --> procurar_oportunidade
+  garantir_ingresso --> redigir_com_tom_de_voz
   inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
   inscrever_na_oportunidade --> acompanhar_retornos_pendentes
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade

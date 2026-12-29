@@ -4,7 +4,7 @@ locale: en
 
 # meetings
 
-Skills of the `meetings` plugin, for meetings: finding the recording, keeping the record, taking the tasks out, and publishing the minutes. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `meetings` plugin, for meetings: finding the recording, keeping the record, taking the tasks out, publishing the minutes, and recording decisions. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -54,6 +54,18 @@ Skills of the `meetings` plugin, for meetings: finding the recording, keeping th
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] Three cases validated with the person
+
+### formalizar-decisao
+- **Stability**: experimental
+- **Description**: Take a decision about behavior to who decides it, and record the answer in the task and in the pull request
+- **Properties**:
+  - Lives at `plugins/meetings/skills/formalizar-decisao/SKILL.md`
+  - Brings the question, the hypothesis, and what is already defined
+  - Works in a meeting, a message, or a document, from the refinement to the desk check
+  - Leaves the text of the message to the skills of `messages`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real decision is recorded in the task
 
 ### levantar-gravacoes-de-reunioes
 - **Stability**: experimental

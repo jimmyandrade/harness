@@ -34,9 +34,7 @@ flowchart LR
     emitir_documento_oficial["emitir-documento-oficial"]
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    formalizar_decisao["formalizar-decisao"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
-    garantir_ingresso["garantir-ingresso"]
     identificar_duplicata["identificar-duplicata"]
     investigar_problema["investigar-problema"]
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
@@ -59,7 +57,6 @@ flowchart LR
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  definir_artigo_da_base_de_conhecimento --> formalizar_decisao
   definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
@@ -103,11 +100,8 @@ flowchart LR
   definir_referencia_cultural --> escrever_link
   definir_referencia_cultural --> identificar_duplicata
   definir_referencia_cultural --> procurar_antes_de_perguntar
-  formalizar_decisao --> escrever_link
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
-  garantir_ingresso --> definir_empresa
-  garantir_ingresso --> definir_pessoa
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
   identificar_duplicata --> mesclar_registro

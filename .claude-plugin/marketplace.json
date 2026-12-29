@@ -75,7 +75,7 @@
     {
       "name": "opportunities",
       "source": "./plugins/opportunities",
-      "description": "Skills for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them.",
+      "description": "Skills for opportunities: fairs, public calls, events, applications, tickets, and the physical contact points that come from them.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -239,7 +239,7 @@
     {
       "name": "meetings",
       "source": "./plugins/meetings",
-      "description": "Skills for meetings: finding the recording, keeping the record, taking the tasks out, and publishing the minutes.",
+      "description": "Skills for meetings: finding the recording, keeping the record, taking the tasks out, publishing the minutes, and recording decisions.",
       "strict": false,
       "skills": [
         "./skills/"
