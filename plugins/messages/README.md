@@ -45,7 +45,6 @@ flowchart LR
     verificar_origem_do_link["verificar-origem-do-link"]
   end
   subgraph core["Core"]
-    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
@@ -70,6 +69,7 @@ flowchart LR
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph engineering["engineering"]
+    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
     procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
   end

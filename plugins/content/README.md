@@ -34,7 +34,6 @@ flowchart LR
   end
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -59,6 +58,9 @@ flowchart LR
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
+  end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
   end
   subgraph tasks["tasks"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.33.1"
+  version: "0.33.2"
   related:
     - definir-empresa
     - definir-grafia
@@ -48,7 +48,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-Sem os plugins `data`, `messages` ou `retail`, pule a parte deles e diga qual falta. Sem o plugin `voice`, confira a grafia no cadastro.
+Sem os plugins `data`, `messages`, `places` ou `retail`, pule a parte deles e diga qual falta. Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

@@ -89,7 +89,8 @@
         "messages",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "places"
       ]
     },
     {
@@ -296,6 +297,19 @@
       ],
       "dependencies": [
         "core"
+      ]
+    },
+    {
+      "name": "places",
+      "source": "./plugins/places",
+      "description": "Skills for places: countries, states, and cities, and the venue where something happens, with its address and its spaces.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data"
       ]
     }
   ]

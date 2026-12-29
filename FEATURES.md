@@ -89,7 +89,18 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and its dependencies. It has the `desenvolvimento-de-negocios` and `producao-cultural` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The ticket skills stay in the core, and `definir-pagamento-da-inscricao` stays in `finance`
+  - `definir-pagamento-da-inscricao` stays in `finance`
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
+### places
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of countries, states, cities, and venues (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/places`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Depends on `data`, and `opportunities` depends on it
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
@@ -211,16 +222,15 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### engineering
 - **Stability**: experimental
-- **Description**: Area plugin with the 30 skills to write software in a repository: commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, and post-mortems (#884)
+- **Description**: Area plugin with the skills to write software in a repository: commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, post-mortems, the news of a product, and disk space (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/engineering`, `strict: false`, skills from `./skills/`, and its dependencies. It has no agents
   - `core:criar-commit` is now `engineering:criar-commit`, and a project that writes code enables the plugin. ADR 0045 says why, and `docs/runbooks/migrate-to-2.md` how
   - Keeps its skill entries in the `FEATURES.md` at its root, the graph of its skills in the `README.md` there, and the output models that only its skills use in `assets/templates/`
-  - The skills about tasks, decisions, meetings, and writing skills stay in the core. Where one cites a skill of this plugin, it also says what to do without it
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency, and no core manifest lists its folder
   - [x] A skill name lives in one folder only
-  - [ ] Installing the plugin next to the core shows the 30 skills as `engineering:<name>`
+  - [ ] Installing the plugin next to the core shows its skills as `engineering:<name>`
 
 ### vocabulary
 - **Stability**: experimental

@@ -26,7 +26,6 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -48,6 +47,9 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     rotular_conversa["rotular-conversa"]
+  end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
   end
   subgraph retail["retail"]
     escrever_texto_de_produto["escrever-texto-de-produto"]

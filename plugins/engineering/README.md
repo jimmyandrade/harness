@@ -17,6 +17,7 @@ flowchart LR
     avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
     comparar_interface_com_o_design["comparar-interface-com-o-design"]
+    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     criar_commit["criar-commit"]
     criar_copia_de_trabalho["criar-copia-de-trabalho"]
     criar_pull_request["criar-pull-request"]
@@ -30,6 +31,7 @@ flowchart LR
     fechar_pull_request["fechar-pull-request"]
     levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
     levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
+    liberar_espaco_em_disco["liberar-espaco-em-disco"]
     limpar_copias_de_trabalho["limpar-copias-de-trabalho"]
     mesclar_pull_request["mesclar-pull-request"]
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
@@ -44,9 +46,7 @@ flowchart LR
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
   subgraph core["Core"]
-    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     definir_pessoa["definir-pessoa"]
-    liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -60,6 +60,7 @@ flowchart LR
   subgraph messages["messages"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
   end
   subgraph skill-authoring["skill-authoring"]
     criar_habilidade["criar-habilidade"]
@@ -108,6 +109,8 @@ flowchart LR
   comparar_interface_com_o_design --> escrever_codigo
   comparar_interface_com_o_design --> publicar_revisao_de_codigo
   comparar_interface_com_o_design --> validar_acessibilidade_da_interface
+  comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
+  comunicar_novidade_do_produto --> redigir_com_tom_de_voz
   criar_commit -.-> atualizar_branch_do_pull_request
   criar_commit -.-> criar_pull_request
   criar_commit -.-> fatiar_pull_request
@@ -168,6 +171,7 @@ flowchart LR
   levantar_contexto_do_pull_request --> definir_registro_de_reuniao
   levantar_contexto_do_pull_request --> levantar_ambiente_do_repositorio
   levantar_contexto_do_pull_request --> mesclar_pull_request
+  liberar_espaco_em_disco --> limpar_copias_de_trabalho
   limpar_copias_de_trabalho --> criar_copia_de_trabalho
   limpar_copias_de_trabalho --> criar_pull_request
   limpar_copias_de_trabalho --> liberar_espaco_em_disco

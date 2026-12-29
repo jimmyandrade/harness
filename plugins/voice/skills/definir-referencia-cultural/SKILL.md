@@ -4,7 +4,7 @@ description: Registra, no banco de referências do projeto, uma fonte sobre uma 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.2"
+  version: "0.2.3"
   related:
     - procurar-fonte-de-dados
     - identificar-duplicata
@@ -41,7 +41,7 @@ Antes de pesquisar na web, procure no banco pelo termo, pelo povo, pela língua 
 
 Registre cada fonte achada, inclusive a que você descartou como prova, com o motivo. Cada registro leva título, tipo, tema, instituição ou autor, link, data da consulta e resumo curto. Escreva no resumo o que a fonte afirma e o que ela não traz, como a palavra que não aparece.
 Classifique a fonte em um dos `Níveis da fonte`, diga a língua e o povo de que trata e escolha um dos `Usos`. Um resumo gerado por IA e uma lista de nomes sem autoria ficam como `pista`.
-Quando a fonte tem localidade, siga `definir-localidade-geografica`. O link sai como `escrever-link` manda, e o link de uma obra aponta para a obra ou diz que aponta para a página sobre ela.
+Quando a fonte tem localidade, siga `definir-localidade-geografica`, do plugin `places`. Sem ele, ligue a cidade que já existe na lista e diga qual falta. O link sai como `escrever-link` manda, e o link de uma obra aponta para a obra ou diz que aponta para a página sobre ela.
 
 ### Passo 4
 

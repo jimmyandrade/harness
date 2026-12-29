@@ -4,7 +4,7 @@ locale: en
 
 # engineering
 
-Skills of the `engineering` plugin, to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, and repository documents. How they relate is in `README.md`, in this folder.
+Skills of the `engineering` plugin, to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, repository documents, the news of a product for who uses it, and the disk space of the computer. How they relate is in `README.md`, in this folder.
 
 ## Features
 
@@ -114,6 +114,22 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - Does not pick between two designs that disagree: it shows the two values and asks
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### comunicar-novidade-do-produto
+- **Stability**: experimental
+- **Description**: Decide whether merged work brings anything new for the people who use the product and, when it does, write the announcement without technical terms
+- **Properties**:
+  - Lives at `plugins/engineering/skills/comunicar-novidade-do-produto/SKILL.md`
+  - Reads the audience, who publishes, the channel, and the language of the announcement from the project instructions
+  - When it has to ask who publishes or the channel, offers only the channels the project instructions name, and puts the option of not announcing last
+  - Reads each pull request of a merge or a period, and decides by the diff, not by the commit type
+  - Without anything new for the audience, says so and writes no announcement, even when asked for one
+  - Writes what changes in practice, where people notice it, who is affected, what to do, and from when
+  - Shows the text and asks before publishing to a channel it can reach; otherwise hands the text over to copy
+- **Test Criteria**:
+  - [x] A day of 21 maintenance pull requests yields no announcement
+  - [ ] A period with a visible change yields an announcement without technical terms
+  - [ ] Without a publisher or a channel in the project instructions, the question suggests no channel and puts not announcing last
 
 ### criar-commit
 - **Stability**: experimental
@@ -316,6 +332,21 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - Labels an open pull request without a label before any merge is proposed
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### liberar-espaco-em-disco
+- **Stability**: experimental
+- **Description**: Free disk space on a Mac without losing a file, only from caches that rebuild themselves
+- **Properties**:
+  - Lives at `plugins/engineering/skills/liberar-espaco-em-disco/SKILL.md`
+  - Does not sync to Notion, because it needs a shell
+  - Measures free space and swap first, then the known folders in the background, one level deeper in the largest
+  - Sorts each item into a cache that rebuilds itself, a cache its app clears better, or a file of the person, which it only sizes
+  - Never deletes by itself: hands over the delete command for the person to run, even after a yes
+  - Measures again after each cleanup and reports the space freed against the baseline
+  - Explains that Activity Monitor totals bytes written since boot and that swap moves free space up and down
+- **Test Criteria**:
+  - [ ] Only caches that rebuild themselves are proposed for deletion, and the person's files show only their size
+  - [ ] The agent hands over the delete command and deletes nothing itself
 
 ### limpar-copias-de-trabalho
 - **Stability**: experimental

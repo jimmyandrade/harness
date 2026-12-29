@@ -3,7 +3,7 @@ name: dividir-mensagem
 description: Decide como o rascunho de uma mensagem sai, em mensagens curtas por ideia, numa só ou em partes numeradas pelo limite de caracteres, e devolve as mensagens na ordem do envio com a contagem de cada uma. Usada quando um texto de WhatsApp vai ser mostrado ou enviado, ou quando passa do limite. Não serve para escrever o texto, enviar a mensagem nem decidir o tom.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - enviar-mensagem-no-whatsapp
     - comunicar-novidade-do-produto
@@ -50,7 +50,7 @@ Um aviso com o anexo, o pedido de confirmação dele e uma pergunta sobre outro 
 
 Um rascunho de um tipo listado em `Mensagem única para` não se divide por ideia: vai numa mensagem, com uma linha em branco entre as ideias, até o limite, com o endereço à parte.
 
-Com `Comunicado numa mensagem só` em `sim`, o comunicado de produto também não se divide por ideia, como `comunicar-novidade-do-produto` manda. Um pedido que acompanha o anúncio vai em outra mensagem, depois do comunicado.
+Com `Comunicado numa mensagem só` em `sim`, o comunicado de produto também não se divide por ideia, como `comunicar-novidade-do-produto`, do plugin `engineering`, manda. Um pedido que acompanha o anúncio vai em outra mensagem, depois do comunicado.
 
 Com `Fechamento em mensagem separada` em `sim`, o fechamento vai numa mensagem própria, a última.
 
