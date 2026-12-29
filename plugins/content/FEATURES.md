@@ -272,6 +272,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Asks for two or three sample answers before drafting many, and does not take a sample as a yes to publish
   - Shows every answer in full and publishes only after a yes, from the profile that published the post
   - Reloads the post after each answer to check that it is inside the conversation, and redoes a detached one only once, after a yes
-  - Does not comment on another account's post, answer direct messages, or moderate
+  - Proposes one personal thank-you direct message per person who commented, within the limit of the network, with a yes of its own
+  - Reads the Meta Business Suite inbox with a tested page script that never publishes or sends
+  - Does not comment on another account's post, answer received direct messages, or moderate
 - **Test Criteria**:
   - [x] The skill is present at that path
