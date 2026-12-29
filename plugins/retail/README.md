@@ -35,9 +35,6 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
-  subgraph core["Core"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-  end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
   end
@@ -98,6 +95,9 @@ flowchart LR
   end
   subgraph relationship["relationship"]
     registrar_atendimento["registrar-atendimento"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
   end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]

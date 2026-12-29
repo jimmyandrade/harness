@@ -31,17 +31,20 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `relationship` | serves customers or a community, or follows sales by the stage of the funnel | All of them |
 | `retail` | sells products | All of them |
 | `skill-authoring` | writes or tests its own skills, or writes the project instructions | All of them |
+| `support` | investigates problems, or writes articles for a knowledge base | All of them |
 | `tasks` | keeps tasks, goals, routines, or priorities | All of them |
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, checks the spelling of names, writes links, researches cultural references, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`. `content`, `fashion`, `finance`, `legal`, `meetings`, `messages`, `opportunities`, `purchases`, `relationship`, and `retail` also install `contacts`, which installs `places`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, `opportunities`, and `support` also install `tasks`, which installs `calendar`. `content`, `fashion`, `finance`, `meetings`, `messages`, `music`, `opportunities`, `purchases`, `places`, `relationship`, `retail`, `support`, and `tasks` also install `data`. `opportunities` also installs `places`. `content` and `retail` also install `connections`. `content`, `fashion`, `finance`, `legal`, `meetings`, `messages`, `opportunities`, `purchases`, `relationship`, and `retail` also install `contacts`, which installs `places`.
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 
 `rotular-item` has a new name: `core:rotular-item` becomes `messages:rotular-conversa`. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. A skill that labeled a pull request with it follows `engineering:criar-pull-request`. Check: `grep -rn "rotular-item" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
 
 `procurar-antes-de-perguntar` was split. `core:procurar-antes-de-perguntar` becomes `data:procurar-fonte-de-dados`, which finds a database, a list, or a field. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. Its rules about asking the person now sit in the `core:responder-a-pessoa` output style. In a project that uses Cursor or Codex, copy the section `Antes de perguntar à pessoa` of `node_modules/harness/plugins/skill-authoring/assets/templates/agents-md.md` into `AGENTS.md`. The section also has the short rule for a tool that fails, which a project without `connections` keeps. Check: `grep -rnE "procurar-(antes-de-perguntar|banco-de-dados)" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
+
+The agent `core:estrategista-de-dados` becomes `data:estrategista-de-dados`, in the file `analista-de-bi.md`, and `core:gestao-de-projeto` becomes `tasks:gestao-de-projeto`.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 

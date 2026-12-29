@@ -10,9 +10,5 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "skills": [
     "./.agents/skills/"
-  ],
-  "agents": [
-    "./plugins/core/agents/analista-de-bi.md",
-    "./plugins/core/agents/gestao-de-projeto.md"
   ]
 }

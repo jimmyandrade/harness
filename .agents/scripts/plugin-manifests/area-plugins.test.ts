@@ -19,6 +19,7 @@ const AREAS: Record<string, string[]> = {
   home: ["core"],
   voice: ["core"],
   music: ["core", "data"],
+  support: ["core", "data", "tasks"],
   legal: ["core", "contacts"],
   contacts: ["core", "data", "places"],
   connections: ["core"],
@@ -62,7 +63,7 @@ test("the marketplace lists each area plugin with its skills, its agents, and wh
   }
 })
 
-test("no agent sits in the root agents/ folder, which the core manifest hides (#2317)", () => {
+test("no agent sits in the root agents/ folder, which the core would load (#2317)", () => {
   assert.deepEqual(agentFiles("agents"), [])
 })
 
@@ -77,14 +78,13 @@ test("each agent has a name and a description, which the main agent reads to cho
   }
 })
 
-test("the core loads only its own skills and agents, and starts no server (#884)", () => {
+test("the core loads only its own skills, has no agent, and starts no server (#884)", () => {
   for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
     assert.deepEqual(list(json<Manifest>(manifest).skills), ["./.agents/skills/"], manifest)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
-  const agents = agentFiles("plugins/core/agents").map((name) => `./plugins/core/agents/${name}`)
-  assert.ok(agents.length > 0)
-  assert.deepEqual(list(core.agents), agents, "Claude Code takes agent files, not folders")
+  assert.deepEqual(agentFiles("plugins/core/agents"), [])
+  assert.equal(core.agents, undefined)
   assert.equal(core.mcpServers, undefined)
 })
 
@@ -446,6 +446,16 @@ test("the legal plugin has the skill and the agents of contracts and trademarks,
   }
 })
 
+test("the support plugin has the skills that investigate a problem and write the article that answers it (#884)", () => {
+  const moved: Record<string, string[]> = {
+    support: ["capturar-tela-de-passo-a-passo", "definir-artigo-da-base-de-conhecimento", "investigar-problema"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
@@ -518,6 +528,11 @@ test("the legal plugin has the agents of the law and of trademarks, and no skill
     .flatMap((plugin) => folders(`plugins/${plugin}/skills`).map((name) => `plugins/${plugin}/skills/${name}/SKILL.md`))
     .flatMap((path) => [...readFileSync(join(ROOT, path), "utf8").matchAll(/^"Agente[^"]*": "(core:[a-z-]+)"$/gm)].map((match) => match[1] ?? ""))
   assert.deepEqual(cited.filter((name) => !core.includes(name)), [])
+})
+
+test("the agent of metrics sits in data, and the agent of projects sits in tasks (#884)", () => {
+  assert.ok(agentFiles("plugins/data/agents").includes("analista-de-bi.md"))
+  assert.ok(agentFiles("plugins/tasks/agents").includes("gestao-de-projeto.md"))
 })
 
 test("the relationship plugin has the community and customer experience agents", () => {

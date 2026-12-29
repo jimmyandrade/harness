@@ -21,10 +21,6 @@ flowchart LR
     reconhecer_imagem["reconhecer-imagem"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
-  subgraph core["Core"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    investigar_problema["investigar-problema"]
-  end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
   end
@@ -57,6 +53,10 @@ flowchart LR
   end
   subgraph skill-authoring["skill-authoring"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+    investigar_problema["investigar-problema"]
   end
   subgraph voice["voice"]
     definir_grafia["definir-grafia"]
