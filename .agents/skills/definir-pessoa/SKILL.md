@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.30.2"
+  version: "0.31.0"
   related:
     - definir-empresa
     - definir-grafia
@@ -47,6 +47,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campos da pessoa em arquivo": ["nome completo e como a pessoa é chamada", "variações de grafia e transcrições erradas do nome", "papel e time", "e-mail, ID no Slack, login no GitHub e ID da conta no Jira", "pronomes e a fonte deles", "canais e grupos em que ela aparece"]
 ```
 ## Instruções
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

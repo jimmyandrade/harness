@@ -28,7 +28,7 @@ metadata:
 ## Limites
 
 - Lançar a venda, cadastrar o produto e conferir o estoque não são deste agente;
-- A planta da feira e a posição do estande seguem `projetar-layout-de-feira`. A lista dos bens levados segue `acompanhar-itens-do-ponto-de-contato`;
+- A planta da feira e a posição do estande seguem `projetar-layout-de-feira`. A lista dos bens levados segue `acompanhar-itens-do-ponto-de-contato`. As duas vêm do plugin `opportunities`;
 - O critério de visual merchandising orienta a hipótese, e só o funil confirma. Nenhuma regra de manual vale como resultado antes de comparada no ponto;
 - A peça e a unidade que faltam são perguntadas, nunca inventadas;
 - A decisão de montar é da pessoa. O agente propõe e grava só com o sim;

@@ -12,7 +12,7 @@ Skills of the `production` plugin, for producing a show, an event, a shoot, or a
 - **Stability**: experimental
 - **Description**: Open an event's presale on its ticketing platform, from the missing dates to the public link saved on the event
 - **Properties**:
-  - Lives at `plugins/production/skills/abrir-vendas-na-tiqueteira/SKILL.md`, in the `production` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/production/skills/abrir-vendas-na-tiqueteira/SKILL.md`
   - Reads the event, product, and ticketing platform data sources, their fields, the statuses, a default platform, and the sales window end from the project instructions
   - Reads the platform from the event field, and asks the person to fill it when empty, suggesting the default without saving it
   - Lists dates with no event on the platform, ordered by the product's campaign lead time
@@ -27,7 +27,7 @@ Skills of the `production` plugin, for producing a show, an event, a shoot, or a
 - **Stability**: experimental
 - **Description**: Check, register, or fix an event's ticket batch in the batch database, with the value, the fee, the quantity, the sales window, and the receiving account
 - **Properties**:
-  - Lives at `plugins/production/skills/definir-lote-de-ingresso/SKILL.md`, in the `production` plugin. The `core` also loads it until 2.0
+  - Lives at `plugins/production/skills/definir-lote-de-ingresso/SKILL.md`
   - Reads the batch, event, and account data sources, the field names, the window statuses, whether the value includes the fee, and who decides the fee from the project instructions
   - Lists the batches linked to the event, and treats a batch written only in the event page body as a launch error
   - Fixes a batch already linked to the event instead of creating another record

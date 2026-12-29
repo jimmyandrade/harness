@@ -18,7 +18,7 @@ The vocabulary reads and writes the brand glossary of the project that is open, 
 
 ### Install
 
-The skills ship in the `core` plugin, which a business harness lists in its own marketplace at a release tag. In Claude Code the `core` and the `voice` plugins start the vocabulary server, and from 2.0 on only `voice` does, as `docs/adr/0044-move-the-vocabulary-and-the-tone-of-voice-into-their-own-plugin.md` decides. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
+The skills ship in the `core` plugin, which a business harness lists in its own marketplace at a release tag. Each area, such as `finance`, `voice`, or `engineering`, is a plugin of its own that a project enables when it uses it, as `docs/adr/0046-stop-loading-the-area-plugins-from-the-core.md` decides. In Claude Code the `voice` plugin starts the vocabulary server. It needs Node.js 24.22.1 or newer on the `PATH` of the app.
 
 Every other host installs the package in the project that holds the glossary:
 

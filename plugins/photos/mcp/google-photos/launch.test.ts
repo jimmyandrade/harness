@@ -28,8 +28,8 @@ describe("the photos plugin", () => {
   })
 
   it("is the only plugin that starts the server, so a project without photos does not load it", () => {
-    const core = json<{ mcpServers: object }>(join(ROOT, ".claude-plugin/plugin.json"))
-    assert.equal("google-photos" in core.mcpServers, false)
+    assert.deepEqual(plugins.filter(({ mcpServers }) => mcpServers?.["google-photos"]).map(({ name }) => name), ["photos"])
+    assert.equal(json<{ mcpServers?: object }>(join(ROOT, ".claude-plugin/plugin.json")).mcpServers, undefined)
   })
 
   it("uses the versions the core already checks", () => {

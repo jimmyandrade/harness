@@ -3,7 +3,7 @@ name: definir-jornada-de-producao
 description: Use essa habilidade sempre que for definir a jornada de produção, o dia útil, o feriado, o sábado, o domingo ou a alternância de sábados, mesmo sem dizer jornada. NÃO use para gravar o evento, saber o que já está no dia, agenda de popstar, nem organizar o ponto de contato.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.3.0"
   related:
     - definir-agenda
     - definir-agenda-de-popstar
@@ -24,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `opportunities` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

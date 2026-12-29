@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.7.0"
   aliases:
     - definir-lancamento
   related:
@@ -65,6 +65,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
     - financiamentos
 ```
 ## Instruções
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

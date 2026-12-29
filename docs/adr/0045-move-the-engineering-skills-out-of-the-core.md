@@ -28,4 +28,4 @@ The other area plugins moved while the core kept loading their folders, so no na
 - A project that writes code enables `engineering` next to the core. Without it, `/core:criar-commit` and the other 29 names stop working.
 - Each skill keeps its own name, so the parameters under it in the project instructions do not change.
 - A Cursor project that links only `.agents/skills` no longer sees them.
-- `escrever-texto-da-revisao` and others use the tone of voice. When a later step of the stack makes the core stop loading `voice`, `engineering` needs it as a dependency, or a way to work without it.
+- `escrever-texto-da-revisao` and others use the tone of voice. ADR 0046 says how they work without `voice`.

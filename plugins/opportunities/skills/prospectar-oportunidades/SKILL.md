@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.12.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -55,6 +55,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `content`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -271,18 +273,18 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 
 ## Pegadinhas
 
-- A viagem ativa parece só um aviso. Ela decide a localidade-alvo e as datas em comum.
-- A prioridade da localidade e a prioridade de busca do grupo são duas. A primeira diz se procura ali, a segunda diz por onde começar.
+- A viagem ativa decide a localidade-alvo e as datas em comum.
+- A prioridade da localidade e a prioridade de busca do grupo são duas. A primeira diz se procura ali, a segunda, por onde começar.
 - O resultado mais recente da busca parece o mais importante. A fila é a prioridade do grupo.
 - Os dias de feira parecem tempo livre. Eles ficam fora da programação registrada.
 - Candidato que combina parece pronto quando está cadastrado. Falta o caminho para participar e quem escreve à organização.
 - O convite parece pedir a resposta primeiro. A resposta é a última etapa: antes dela vêm a pesquisa e o registro da oportunidade.
 - Oferecer o cadastro da organização, do perfil e do local parece cuidado. É pergunta que a pessoa já respondeu ao pedir o registro.
 - O ticket médio parece dado que se guarda para a negociação. Na primeira mensagem ele filtra: a organização vê o público que a marca procura, e a marca vê se o público é dela.
-- O formulário parece um detalhe a deixar para depois da mensagem direta. Ele é a porta da organização: se existe, a inscrição nele vem antes, e a mensagem segue a inscrição.
+- O formulário parece um detalhe a deixar para depois da mensagem direta. Se existe, a inscrição nele vem antes, e a mensagem segue a inscrição.
 - A frase da marca parece fazer parte de toda apresentação. Na primeira mensagem à organização ela fica de fora, mesmo quando o texto da marca a pede em outros lugares.
 - A bio do perfil parece só apresentação. Ela é onde a organização anuncia a data antes de abrir a inscrição, e a data dela é pista até a organização confirmar.
-- A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, a skill só o compara com o playbook e com o canvas.
+- A pergunta "combina com o negócio?" parece pedir uma busca nova. Com o candidato na mão, só o compare com o playbook e o canvas.
 
 ## Scripts disponíveis
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.0"
   related:
     - definir-lancamento-financeiro
     - definir-planejamento-financeiro
@@ -35,6 +35,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Nome do ponto de contato": "ponto de contato"
 ```
 ## Instruções
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

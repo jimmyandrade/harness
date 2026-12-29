@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   aliases:
     - agenda de popstar
   related:
@@ -43,6 +43,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "descanso"
 ```
 ## Instruções
+
+As habilidades do plugin `travel` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

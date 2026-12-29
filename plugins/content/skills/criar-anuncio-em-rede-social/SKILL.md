@@ -4,7 +4,7 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
@@ -31,6 +31,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Variações automáticas do criativo": "não"
 "Modo de aprendizado": "perguntar"
 ```
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ## Instruções
 

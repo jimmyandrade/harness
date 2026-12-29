@@ -12,7 +12,7 @@ Skills of the `home` plugin, for the home of a person, starting with the occurre
 - **Stability**: experimental
 - **Description**: Open, correct and follow up an occurrence on the portal of a condominium, such as Bydoor
 - **Properties**:
-  - Lives at `plugins/home/skills/abrir-ocorrencia-no-condominio/SKILL.md`, in the `home` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Lives at `plugins/home/skills/abrir-ocorrencia-no-condominio/SKILL.md`, at version 0.2.0
   - Checks the sequence of times with the person before writing, because the portal does not let anyone edit what is registered
   - Separates facts from numbered requests, puts first what is lost with time, and accuses nobody
   - Confirms a day said by half, such as "on Friday", and the day of a forwarded message before writing the date

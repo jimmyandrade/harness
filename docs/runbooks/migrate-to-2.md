@@ -8,58 +8,49 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 
 ## Find out which plugins the project uses
 
-| Plugin | Enable it when the project | Old name | New name |
-|---|---|---|---|
-| `engineering` | writes code, or opens issues and pull requests | `core:<skill>` | `engineering:<skill>` |
+| Plugin | Enable it when the project | Skills that lose the `core:` name |
+|---|---|---|
+| `content` | makes brand content: posts, copy, videos, campaigns | All of them |
+| `engineering` | writes code, or opens issues and pull requests | All of them |
+| `fashion` | makes or photographs clothes | `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `gerar-foto-de-moda`, `tratar-foto-de-moda` |
+| `finance` | records or reviews money | All of them |
+| `home` | handles the home of a person, such as the condominium | All of them |
+| `music` | works with recordings and songs | `definir-fonograma`, `definir-obra-musical` |
+| `opportunities` | looks for fairs, public calls, and applications | All of them |
+| `photos` | finds, brings, or prepares photos and images | All of them |
+| `production` | produces an event or a show | `abrir-vendas-na-tiqueteira`, `definir-lote-de-ingresso` |
+| `relationship` | serves customers or a community | All of them |
+| `retail` | sells products | All of them |
+| `travel` | plans trips | All of them |
+| `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 
-The skills of `engineering` are:
-
-- `acompanhar-fila-de-revisao`
-- `atender-revisao-de-pull-request`
-- `atualizar-branch-do-pull-request`
-- `avaliar-atualizacoes-de-dependencia`
-- `classificar-melhoria-tecnica`
-- `comparar-interface-com-o-design`
-- `criar-commit`
-- `criar-copia-de-trabalho`
-- `criar-pull-request`
-- `definir-issue-do-github`
-- `definir-post-mortem`
-- `escrever-codigo`
-- `escrever-documento-do-repositorio`
-- `escrever-teste`
-- `escrever-texto-da-revisao`
-- `fatiar-pull-request`
-- `fechar-pull-request`
-- `levantar-ambiente-do-repositorio`
-- `levantar-contexto-do-pull-request`
-- `limpar-copias-de-trabalho`
-- `mesclar-pull-request`
-- `pedir-revisao-de-pr-no-slack`
-- `preparar-tarefa-do-pull-request`
-- `procurar-pedido-de-revisao`
-- `publicar-resposta-de-revisao`
-- `publicar-revisao-de-codigo`
-- `registrar-evidencia-visual`
-- `registrar-resultados-da-validacao-na-tarefa`
-- `testar-ponta-a-ponta`
-- `validar-acessibilidade-da-interface`
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
 ```bash
-grep -rnE "core:(acompanhar-fila-de-revisao|atender-revisao-de-pull-request|atualizar-branch-do-pull-request|avaliar-atualizacoes-de-dependencia|classificar-melhoria-tecnica|comparar-interface-com-o-design|criar-commit|criar-copia-de-trabalho|criar-pull-request|definir-issue-do-github|definir-post-mortem|escrever-codigo|escrever-documento-do-repositorio|escrever-teste|escrever-texto-da-revisao|fatiar-pull-request|fechar-pull-request|levantar-ambiente-do-repositorio|levantar-contexto-do-pull-request|limpar-copias-de-trabalho|mesclar-pull-request|pedir-revisao-de-pr-no-slack|preparar-tarefa-do-pull-request|procurar-pedido-de-revisao|publicar-resposta-de-revisao|publicar-revisao-de-codigo|registrar-evidencia-visual|registrar-resultados-da-validacao-na-tarefa|testar-ponta-a-ponta|validar-acessibilidade-da-interface)" . --exclude-dir=node_modules --exclude-dir=.git
+grep -rnoE "core:[a-z][a-z-]+" . --exclude-dir=node_modules --exclude-dir=.git
 ```
 
-Replace `core:` with `engineering:` in each line found. A name without a prefix does not change, and neither do the parameters under the name of a skill in `AGENTS.md`.
+For each name found, look for its plugin and replace `core` with it. A name that stays in the core, such as `core:responder-a-pessoa`, does not change. A name without a prefix does not change either, and neither do the parameters under the name of a skill in `AGENTS.md`.
 
-Check: the command prints nothing.
+```bash
+ls -d node_modules/harness/plugins/*/skills/<skill> node_modules/harness/plugins/*/agents/<agent>.md
+```
 
-## List the plugin in a business marketplace
+Check: every name that the first command prints is a skill, an agent, or an output style of the core.
 
-Skip this step in a project that uses the marketplace of this repository, which already lists the plugin.
+## Move the vocabulary server
 
-Add the entry to `plugins` in `.claude-plugin/marketplace.json`, with the tag that `core` uses.
+Skip this step when the project does not use the vocabulary server through the plugin. Only the `voice` plugin starts it, so its tools go from `mcp__plugin_core_vocabulary__<tool>` to `mcp__plugin_voice_vocabulary__<tool>`. Replace the old prefix in the permissions of `.claude/settings.json` and in the agents that list tools.
+
+Check: after the plugin is enabled, `/mcp` lists `plugin:voice:vocabulary` as connected.
+
+## List the plugins in a business marketplace
+
+Skip this step in a project that uses the marketplace of this repository, which already lists every plugin.
+
+Add one entry per plugin of the first step to `plugins` in `.claude-plugin/marketplace.json`, with the tag that `core` uses. This is the one of `engineering`. Copy `description`, `dependencies`, and `mcpServers` of the others from `node_modules/harness/.claude-plugin/marketplace.json`: `photos` and `voice` have `mcpServers`, and a plugin that depends on `voice` needs its entry too.
 
 ```json
 {
@@ -72,10 +63,10 @@ Add the entry to `plugins` in `.claude-plugin/marketplace.json`, with the tag th
 }
 ```
 
-Check: `jq -r '.plugins[].name' .claude-plugin/marketplace.json` lists `engineering`.
+Check: `jq -r '.plugins[].name' .claude-plugin/marketplace.json` lists every plugin of the first step.
 
-## Enable the plugin
+## Enable the plugins
 
-Add `"engineering@<marketplace>": true` to `enabledPlugins` in `.claude/settings.json`, and install it on each machine as [Install the plugin for the project](claude-code.md#install-the-plugin-for-the-project) shows. For Codex, follow [Install the plugins](codex.md#install-the-plugins). For Cursor, link `node_modules/harness/plugins/engineering/skills` as [Load the skills in Cursor](cursor.md) shows for the core.
+Add `"<plugin>@<marketplace>": true` to `enabledPlugins` in `.claude/settings.json`, for each plugin, and install it on each machine as [Install the plugin for the project](claude-code.md#install-the-plugin-for-the-project) shows. For Codex, follow [Install the plugins](codex.md#install-the-plugins). For Cursor, link `node_modules/harness/plugins/<plugin>/skills` as [Load the skills in Cursor](cursor.md) shows for the core.
 
-Check: in a new session, typing `/engineering:` lists the skills.
+Check: in a new session, typing `/<plugin>:` lists the skills of each plugin.

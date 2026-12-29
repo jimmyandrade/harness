@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.22.4"
+  version: "0.23.0"
   aliases:
     - organizar-feira
   related:
@@ -36,6 +36,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Agendas": []
 ```
 ## Instruções
+
+As habilidades dos plugins `finance` e `travel` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

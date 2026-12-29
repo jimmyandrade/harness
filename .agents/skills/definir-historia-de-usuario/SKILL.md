@@ -3,7 +3,7 @@ name: definir-historia-de-usuario
 description: Escreve, revisa e refina a história de usuário de uma demanda que muda a experiência de uma pessoa em qualquer ponto de contato do negócio, não só no site, com os critérios de aceitação e todos os textos da interface no tom de voz. Usada quando a demanda afeta um cliente, um público ou um parceiro, mesmo sem dizer história. NÃO serve para cadastrar a tarefa, abrir a issue nem triar a demanda.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-issue-do-github
     - definir-tarefa
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 

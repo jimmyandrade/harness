@@ -13,16 +13,19 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills and agents for the fashion area, such as trims, care labels, patterns, and the photos of the clothes. Until 2.0 the core also loads the two photo skills, so with both on each of them shows twice.",
+      "description": "Skills and agents for the fashion area, such as trims, care labels, patterns, and the photos of the clothes.",
       "strict": false,
       "skills": [
         "./skills/"
+      ],
+      "dependencies": [
+        "core"
       ]
     },
     {
       "name": "finance",
       "source": "./plugins/finance",
-      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -34,7 +37,7 @@
     {
       "name": "retail",
       "source": "./plugins/retail",
-      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -46,7 +49,7 @@
     {
       "name": "travel",
       "source": "./plugins/travel",
-      "description": "Skills for trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills for trips: lodging quotes and stays, trips, vehicles, travel time, and fuel prices.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -58,19 +61,20 @@
     {
       "name": "content",
       "source": "./plugins/content",
-      "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers.",
       "strict": false,
       "skills": [
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "voice"
       ]
     },
     {
       "name": "opportunities",
       "source": "./plugins/opportunities",
-      "description": "Skills for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -82,7 +86,7 @@
     {
       "name": "photos",
       "source": "./plugins/photos",
-      "description": "Skills to find, bring, and prepare photos and images, with a Google Photos MCP server that reads only the photos the person picks. The server comes only with this plugin and needs a Google credential of your own. Until 2.0 the core also loads the skills, so with both on each skill shows twice.",
+      "description": "Skills to find, bring, and prepare photos and images, with a Google Photos MCP server that reads only the photos the person picks. The server comes only with this plugin and needs a Google credential of your own.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -106,19 +110,20 @@
     {
       "name": "relationship",
       "source": "./plugins/relationship",
-      "description": "Skills and agents for the relationship with customers and community: customer conversations, service records, feedback, and fans. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills and agents for the relationship with customers and community: customer conversations, service records, feedback, and fans.",
       "strict": false,
       "skills": [
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "voice"
       ]
     },
     {
       "name": "home",
       "source": "./plugins/home",
-      "description": "Skills for the home of a person, starting with the occurrences on the condominium portal. Until 2.0 the core also loads them: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills for the home of a person, starting with the occurrences on the condominium portal.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -130,7 +135,7 @@
     {
       "name": "voice",
       "source": "./plugins/voice",
-      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone. It has the vocabulary MCP server. Until 2.0 the core also loads the skills and starts the server: enable this plugin instead of the core only from 2.0 on.",
+      "description": "Skills for the tone of voice of a brand or a person: the vocabulary, with its terms, levels, and examples, the tone profile, and the text written in that tone. It has the vocabulary MCP server.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -154,7 +159,7 @@
     {
       "name": "engineering",
       "source": "./plugins/engineering",
-      "description": "Skills to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, and post-mortems. The core does not load them: a project that writes code enables this plugin next to the core.",
+      "description": "Skills to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, and post-mortems.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -166,7 +171,7 @@
     {
       "name": "music",
       "source": "./plugins/music",
-      "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management. The core does not load the agents. Until 2.0 it also loads the skills that came from it, so with both on each of those shows twice.",
+      "description": "Skills and agents for music work: arrangement, musical direction, recording, mixing, mastering, phonogram registration, copyright, booking, and artist management.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -178,7 +183,7 @@
     {
       "name": "production",
       "source": "./plugins/production",
-      "description": "Skills and agents for producing a show, an event, a shoot, or another cultural project: executive, technical, location, and set production, artistic direction, casting, and ticketing. The core does not load the agents. Until 2.0 it also loads the skills that came from it, so with both on each of those shows twice.",
+      "description": "Skills and agents for producing a show, an event, a shoot, or another cultural project: executive, technical, location, and set production, artistic direction, casting, and ticketing.",
       "strict": false,
       "skills": [
         "./skills/"

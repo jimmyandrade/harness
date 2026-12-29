@@ -54,7 +54,7 @@ REPO="$(jq -r --arg m "$MARKETPLACE" '.extraKnownMarketplaces[$m].source.repo' .
 "$CLAUDE" plugin install "core@$MARKETPLACE" --scope project
 ```
 
-A project that writes code also installs the `engineering` plugin, which the core does not load. A business marketplace lists it first, as [Move to 2.0](migrate-to-2.md#list-the-plugin-in-a-business-marketplace) shows.
+Each area plugin that the project uses is installed the same way, such as `engineering` in a project that writes code. A business marketplace lists it first, as [Move to 2.0](migrate-to-2.md#list-the-plugins-in-a-business-marketplace) shows.
 
 ```bash
 "$CLAUDE" plugin install "engineering@$MARKETPLACE" --scope project

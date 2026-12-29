@@ -3,7 +3,7 @@ name: acompanhar-retornos-pendentes
 description: Mantém uma rotina por canal, como e-mail, WhatsApp e site ou aplicativo, que lê as conversas em espera, o aviso que uma tarefa espera e a condição que um painel deve mostrar, avisa quando chegam e entrega o resultado à sessão. Usada quando uma mensagem espera resposta, uma tarefa espera um aviso ou um status precisa mudar num painel. Não serve para escrever a resposta, entrar com senha nem criar uma rotina por mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.9.7"
+  version: "0.10.0"
   related:
     - acompanhar-resposta-no-whatsapp
     - definir-hospedagem
@@ -46,6 +46,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `finance` ou `travel`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -289,12 +291,12 @@ A rotina do e-mail avisou. A sessão gravou na página da hospedagem o estaciona
 
 - Um atendimento por robô ou por chat parece igual a qualquer contato que espera resposta. Ele responde em minutos e encerra a conversa se ninguém volta, então a cadência espaçada o perde.
 - O e-mail do anfitrião de uma plataforma de hospedagem não vem do próprio anfitrião, e sim da plataforma. A etiqueta fica na conversa do e-mail.
-- O aviso de uma plataforma não responde a nenhuma mensagem enviada e chega sem etiqueta. A etiqueta de espera não serve para achá-lo: a busca é pelo remetente, pelo assunto ou pelo código.
+- O aviso de uma plataforma não responde a nenhuma mensagem enviada e chega sem etiqueta. Busque-o pelo remetente, pelo assunto ou pelo código.
 - A página pública de uma empresa parece mostrar o status da conta. Ela só tem oferta e formulário de captação, que a rotina não preenche: a condição está na área logada.
 - O gerenciador de senhas conectado parece fazer o login. Ele só libera a credencial para a ferramenta de preenchimento, que pode faltar na sessão, e o captcha continua sendo da pessoa.
 - A aba do WhatsApp Web é da sessão dona. A rotina do site abre uma aba nova e não mexe nela.
 - Abrir uma conversa do WhatsApp marca as mensagens como lidas para quem enviou. A rotina lê a lista.
-- Repassar a resposta parece cumprir o aviso. A página do assunto continua com o dado antigo até alguém gravá-lo: grave antes de responder, sem esperar a pessoa pedir.
+- Repassar a resposta parece cumprir o aviso. A página do assunto continua com o dado antigo: grave antes de responder, sem esperar o pedido.
 - Uma conversa do e-mail pode passar de cem mil caracteres. A rotina lê só o texto de cada mensagem nova.
 - A rotina agendada roda só com o app aberto. Fechado, ela roda na próxima abertura.
 
