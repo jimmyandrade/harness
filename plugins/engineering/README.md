@@ -46,11 +46,9 @@ flowchart LR
     anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     criar_habilidade["criar-habilidade"]
-    definir_idioma_da_conversa["definir-idioma-da-conversa"]
     definir_pessoa["definir-pessoa"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
     definir_tarefa["definir-tarefa"]
-    enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
@@ -60,6 +58,10 @@ flowchart LR
     rotular_item["rotular-item"]
     sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph messages["messages"]
+    definir_idioma_da_conversa["definir-idioma-da-conversa"]
+    enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
   end
   subgraph voice["voice"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]

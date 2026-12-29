@@ -19,7 +19,6 @@ flowchart LR
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
   end
   subgraph core["Core"]
-    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
     anexar_arquivo["anexar-arquivo"]
     definir_agenda["definir-agenda"]
     definir_empresa["definir-empresa"]
@@ -28,11 +27,8 @@ flowchart LR
     escrever_data["escrever-data"]
     escrever_valor_monetario["escrever-valor-monetario"]
     identificar_duplicata["identificar-duplicata"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
-    organizar_emails["organizar-emails"]
     pesquisar_compra["pesquisar-compra"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_email["procurar-email"]
     realizar_compra["realizar-compra"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
@@ -41,6 +37,12 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+  end
+  subgraph messages["messages"]
+    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    organizar_emails["organizar-emails"]
+    procurar_email["procurar-email"]
   end
   subgraph opportunities["opportunities"]
     definir_inscricao["definir-inscricao"]

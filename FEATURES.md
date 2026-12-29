@@ -45,7 +45,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/content`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance`, `retail` and `travel`
   - Holds the agents `copywriter`, `roteirista`, `especialista-de-seo-geo`, `estrategista-de-redes-sociais`, `gestao-de-redes-sociais` and `gestao-de-trafego`
-  - The vocabulary and the tone of voice are in the `voice` plugin, as ADR 0044 decides, and the message skills stay in the core
+  - The vocabulary and the tone of voice are in the `voice` plugin, as ADR 0044 decides, and the message skills are in `messages`, as ADR 0048 decides
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
@@ -86,9 +86,21 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of opportunities: fairs, public calls, events, applications, and the physical contact points that come from them (#884)
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core as dependency, like `travel`. It has the `desenvolvimento-de-negocios` and `producao-cultural` agents
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/opportunities`, `strict: false`, skills from `./skills/`, and the core and `messages` as dependencies. It has the `desenvolvimento-de-negocios` and `producao-cultural` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The ticket skills stay in the core, and `definir-pagamento-da-inscricao` stays in `finance`
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
+### messages
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of WhatsApp, email, and Slack (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/messages`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - `opportunities` and `relationship` depend on it, as ADR 0048 decides, and the other plugins say what to do without it
+  - The skills that also serve outside of messages stay in the core, such as `rotular-item` and `mencionar-pessoa`
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
@@ -97,10 +109,10 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Area plugin with the skills and agents of the relationship with customers and community (#884)
 - **Properties**:
-  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/relationship`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/relationship`, `strict: false`, skills from `./skills/`, and the core, `voice`, and `messages` as dependencies
   - Has the `gestao-de-comunidade` and `analista-de-experiencia-do-cliente` agents
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The skills that write and send messages stay in the core, as ADR 0040 says
+  - The skills that write and send messages are in `messages`, which it depends on, as ADR 0048 decides
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only

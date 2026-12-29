@@ -15,6 +15,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `fashion` | makes or photographs clothes | `acompanhar-producao-de-produto-fisico`, `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `definir-aplicacao-textil`, `definir-composicao-textil`, `definir-estampa`, `definir-tecido`, `gerar-foto-de-moda`, `tratar-foto-de-moda` |
 | `finance` | records or reviews money | All of them |
 | `home` | handles the home of a person, such as the condominium | All of them |
+| `messages` | reads or sends messages by WhatsApp, email, or Slack | All of them |
 | `music` | works with recordings and songs | `definir-fonograma`, `definir-obra-musical` |
 | `opportunities` | looks for fairs, public calls, and applications | All of them |
 | `photos` | finds, brings, or prepares photos and images | All of them |
@@ -24,7 +25,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 

@@ -80,7 +80,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "messages"
       ]
     },
     {
@@ -117,7 +118,8 @@
       ],
       "dependencies": [
         "core",
-        "voice"
+        "voice",
+        "messages"
       ]
     },
     {
@@ -184,6 +186,18 @@
       "name": "production",
       "source": "./plugins/production",
       "description": "Skills and agents for producing a show, an event, a shoot, or another cultural project: executive, technical, location, and set production, artistic direction, casting, and ticketing.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "messages",
+      "source": "./plugins/messages",
+      "description": "Skills for WhatsApp, email, and Slack: reading, writing, sending, and correcting messages, sorting conversations, and following up on replies.",
       "strict": false,
       "skills": [
         "./skills/"

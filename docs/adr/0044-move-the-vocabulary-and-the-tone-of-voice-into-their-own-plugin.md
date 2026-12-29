@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Changes ADR 0036, which kept these skills in the core, and ADR 0019, which starts the vocabulary server from the core. ADR 0046 ends the transition it describes.
+Accepted. Changes ADR 0036, which kept these skills in the core, and ADR 0019, which starts the vocabulary server from the core. ADR 0046 ends the transition it describes. ADR 0048 moves the skills that write and send messages to the `messages` plugin.
 
 ## Context
 

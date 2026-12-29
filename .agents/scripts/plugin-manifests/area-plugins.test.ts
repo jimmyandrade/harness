@@ -6,21 +6,22 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
-/** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`. */
+/** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`, and one that works through conversations depends on `messages`. */
 const AREAS: Record<string, string[]> = {
   fashion: ["core"],
   finance: ["core"],
   retail: ["core"],
   travel: ["core"],
   content: ["core", "voice"],
-  opportunities: ["core"],
+  opportunities: ["core", "messages"],
   photos: ["core"],
-  relationship: ["core", "voice"],
+  relationship: ["core", "voice", "messages"],
   home: ["core"],
   voice: ["core"],
   music: ["core"],
   production: ["core"],
   engineering: ["core"],
+  messages: ["core"],
 }
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
@@ -177,6 +178,44 @@ test("the relationship plugin diagnoses the three funnels, each one with its own
   const { evals } = JSON.parse(readFileSync(join(path, "evals/evals.json"), "utf8")) as { evals: unknown[] }
   assert.ok(evals.length >= 3, "one case per funnel")
   assert.ok(existsSync(join(path, "features/diagnosticar-funil.feature")))
+})
+
+test("the messages plugin has the skills of WhatsApp, email, and Slack, with the models that only they use (#884)", () => {
+  assert.deepEqual(folders("plugins/messages/skills").sort(), [
+    "abordar-contato",
+    "acompanhar-resposta-no-whatsapp",
+    "acompanhar-retornos-pendentes",
+    "anexar-arquivo-no-whatsapp",
+    "bloquear-remetente-de-spam",
+    "comparar-mensagem-enviada",
+    "conferir-mensagem-contra-a-conversa",
+    "corrigir-mensagem-enviada",
+    "definir-filtro-de-email",
+    "definir-idioma-da-conversa",
+    "definir-janela-de-contato",
+    "delegar-aviso-de-plataforma",
+    "dividir-mensagem",
+    "enviar-email",
+    "enviar-mensagem-no-slack",
+    "enviar-mensagem-no-whatsapp",
+    "escolher-canal-de-resposta",
+    "ler-anexo-da-conversa",
+    "ler-conversa-no-whatsapp",
+    "manter-contato-no-whatsapp",
+    "organizar-emails",
+    "procurar-email",
+    "procurar-resposta-pronta",
+    "rascunhar-pedido-de-suporte",
+    "redigir-mensagem-para-uma-pessoa",
+    "retomar-rascunho-pendente",
+    "revisar-respostas-salvas",
+    "triar-conversas",
+    "usar-whatsapp-web",
+  ])
+  for (const model of ["arvore-de-decisao-da-triagem", "passagem-de-turno-do-whatsapp", "rascunho-de-mensagem", "relatorio-de-conversas"]) {
+    assert.ok(existsSync(join(ROOT, `plugins/messages/assets/templates/${model}.md`)), model)
+    assert.equal(existsSync(join(ROOT, `plugins/core/assets/templates/${model}.md`)), false, model)
+  }
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

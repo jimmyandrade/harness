@@ -3,7 +3,7 @@ name: enviar-comprovante-de-pagamento
 description: Escolhe o canal do comprovante de pagamento, acha o endereço que a organização já mandou e envia o arquivo depois do sim. Usada quando a pessoa pagou algo e o comprovante precisa chegar a quem cobrou, mesmo sem dizer comprovante. NÃO serve para registrar o pagamento, lançar a despesa nem escrever o resto da mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - anexar-arquivo-no-whatsapp
     - enviar-email
@@ -24,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

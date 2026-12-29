@@ -3,7 +3,7 @@ name: abrir-ocorrencia-no-condominio
 description: Abre, corrige e acompanha uma ocorrência no portal do condomínio, como o Bydoor, com o relato, os pedidos e as fotos aprovados. Usada quando a pessoa quer registrar um problema do prédio, mesmo sem dizer ocorrência. NÃO serve para enviar e-mail à administração, avisar vizinhos nem dar parecer jurídico.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - anexar-arquivo
     - enviar-email
@@ -24,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
