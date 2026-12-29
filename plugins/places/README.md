@@ -14,7 +14,7 @@ flowchart LR
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
   end
   subgraph data["data"]

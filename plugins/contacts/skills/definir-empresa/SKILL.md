@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.2"
+  version: "0.18.3"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -30,7 +30,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `data`, `finance`, `messages`, `places` ou `tasks`, pule a parte deles e diga qual falta. Sem `voice`, confira a grafia no cadastro.
+Sem os plugins `finance`, `messages` ou `tasks`, pule a parte deles e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 

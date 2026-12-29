@@ -30,7 +30,7 @@ flowchart LR
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
     definir_pessoa["definir-pessoa"]
   end

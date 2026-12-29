@@ -20,7 +20,8 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -33,7 +34,8 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -47,7 +49,8 @@
       "dependencies": [
         "core",
         "data",
-        "connections"
+        "connections",
+        "contacts"
       ]
     },
     {
@@ -75,7 +78,8 @@
         "core",
         "voice",
         "data",
-        "connections"
+        "connections",
+        "contacts"
       ]
     },
     {
@@ -92,7 +96,8 @@
         "calendar",
         "tasks",
         "data",
-        "places"
+        "places",
+        "contacts"
       ]
     },
     {
@@ -131,7 +136,8 @@
         "core",
         "voice",
         "messages",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -220,7 +226,8 @@
         "core",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -233,7 +240,8 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -260,7 +268,8 @@
         "core",
         "calendar",
         "tasks",
-        "data"
+        "data",
+        "contacts"
       ]
     },
     {
@@ -324,6 +333,20 @@
       ],
       "dependencies": [
         "core"
+      ]
+    },
+    {
+      "name": "contacts",
+      "source": "./plugins/contacts",
+      "description": "Skills for contacts: companies, people, their social profiles, the history of what was talked and agreed with them, and how to mention a person.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "data",
+        "places"
       ]
     }
   ]

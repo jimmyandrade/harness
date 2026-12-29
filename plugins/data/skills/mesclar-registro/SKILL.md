@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.4"
+  version: "0.13.0"
   related:
     - definir-empresa
     - definir-grafia
@@ -23,6 +23,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Listas que excluem a duplicata reconciliada": []
 ```
 ## Instruções
+
+As habilidades do plugin `contacts` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

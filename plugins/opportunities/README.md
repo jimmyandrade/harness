@@ -32,12 +32,6 @@ flowchart LR
     revisar_oportunidade["revisar-oportunidade"]
     validar_layout_de_feira["validar-layout-de-feira"]
   end
-  subgraph core["Core"]
-    definir_empresa["definir-empresa"]
-    definir_negociacao["definir-negociacao"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     definir_cronograma["definir-cronograma"]
@@ -45,6 +39,12 @@ flowchart LR
     escrever_data["escrever-data"]
     procurar_agenda["procurar-agenda"]
     sincronizar_cronograma["sincronizar-cronograma"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph content["content"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]

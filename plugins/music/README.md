@@ -16,7 +16,7 @@ flowchart LR
     definir_obra_musical["definir-obra-musical"]
     procurar_artista["procurar-artista"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
