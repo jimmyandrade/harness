@@ -9,8 +9,8 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 /** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
 const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship", "home", "voice"]
 
-/** Every area plugin. Each one holds skills, agents, or both. The core does not load music and production, so a project that does not enable them does not carry their catalog (#2317). */
-const AREAS = [...LOADED_BY_CORE, "music", "production"]
+/** Every area plugin. Each one holds skills, agents, or both. The core does not load music, production, and engineering, so a project that does not enable them does not carry their catalog (#2317, #884). */
+const AREAS = [...LOADED_BY_CORE, "music", "production", "engineering"]
 
 /** The skills that used to live in the core and moved to a plugin it does not load. It loads only these until 2.0, by their own folder, and no other skill of the plugin (#2323). */
 const MOVED_FROM_CORE = [
@@ -92,6 +92,53 @@ test("the voice plugin has the skills of the vocabulary and the tone of voice, a
     "redigir-com-tom-de-voz",
     "validar-plano-de-vocabulario",
   ])
+})
+
+test("the engineering plugin has the skills of code, pull requests, and reviews, and the core does not load them (#884)", () => {
+  const skills = folders("plugins/engineering/skills").sort()
+  assert.deepEqual(skills, [
+    "acompanhar-fila-de-revisao",
+    "atender-revisao-de-pull-request",
+    "atualizar-branch-do-pull-request",
+    "avaliar-atualizacoes-de-dependencia",
+    "classificar-melhoria-tecnica",
+    "comparar-interface-com-o-design",
+    "criar-commit",
+    "criar-copia-de-trabalho",
+    "criar-pull-request",
+    "definir-issue-do-github",
+    "definir-post-mortem",
+    "escrever-codigo",
+    "escrever-documento-do-repositorio",
+    "escrever-teste",
+    "escrever-texto-da-revisao",
+    "fatiar-pull-request",
+    "fechar-pull-request",
+    "levantar-ambiente-do-repositorio",
+    "levantar-contexto-do-pull-request",
+    "limpar-copias-de-trabalho",
+    "mesclar-pull-request",
+    "pedir-revisao-de-pr-no-slack",
+    "preparar-tarefa-do-pull-request",
+    "procurar-pedido-de-revisao",
+    "publicar-resposta-de-revisao",
+    "publicar-revisao-de-codigo",
+    "registrar-evidencia-visual",
+    "registrar-resultados-da-validacao-na-tarefa",
+    "testar-ponta-a-ponta",
+    "validar-acessibilidade-da-interface",
+  ])
+  assert.deepEqual(folders(".agents/skills").filter((name) => skills.includes(name)), [])
+  for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
+    assert.deepEqual(list(json<Manifest>(manifest).skills).filter((path) => path.includes("engineering")), [], manifest)
+  }
+})
+
+test("the engineering plugin keeps the models that only its skills use", () => {
+  for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
+    assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
+    assert.equal(existsSync(join(ROOT, `plugins/core/assets/templates/${model}.md`)), false, model)
+  }
 })
 
 test("an agent file lives in one folder only", () => {

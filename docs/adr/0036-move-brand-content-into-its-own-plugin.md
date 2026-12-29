@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. ADR 0044 moves the vocabulary and the tone of voice to the `voice` plugin.
+Accepted. ADR 0044 moves the vocabulary and the tone of voice to the `voice` plugin, and ADR 0045 moves technical writing to `engineering`.
 
 ## Context
 

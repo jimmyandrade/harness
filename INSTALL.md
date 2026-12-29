@@ -42,6 +42,7 @@ Each runbook is a list of steps with a command and a check, written for an agent
 | [`docs/runbooks/cursor.md`](docs/runbooks/cursor.md) | Once per project | The links Cursor follows to the project and core skills, or the Cursor team plugins. Grok Bot does not load them |
 | [`docs/runbooks/claude-code.md`](docs/runbooks/claude-code.md) | Once per project, and the install step once per machine | The project skills link and the `core` plugin |
 | [`docs/runbooks/codex.md`](docs/runbooks/codex.md) | Once per machine and project | The marketplace and the plugins in Codex |
+| [`docs/runbooks/migrate-to-2.md`](docs/runbooks/migrate-to-2.md) | Once per repository that comes from 1.x | The plugins that the core stops loading in 2.0 |
 | [`docs/runbooks/notion.md`](docs/runbooks/notion.md) | Once per business repository | The mapping, a connection used only by the sync, the token, and the sync job |
 | [`docs/runbooks/renovate.md`](docs/runbooks/renovate.md) | Once per repository, optional | The Renovate preset, app, and portal settings that move the core pins on each release |
 

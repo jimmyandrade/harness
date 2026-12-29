@@ -34,7 +34,7 @@ MARKETPLACE="$(jq -r .name .claude-plugin/marketplace.json)"
 jq -r '.plugins[].name' .claude-plugin/marketplace.json | while read -r plugin; do codex plugin add "$plugin@$MARKETPLACE"; done
 ```
 
-A project that only uses the core runs `codex plugin add core@harness` instead.
+A project that only uses the core runs `codex plugin add core@harness` instead, and also `codex plugin add engineering@harness` when it writes code.
 
 Check: `codex plugin list --marketplace "$MARKETPLACE"` shows every plugin as `installed, enabled`, and `core` comes from the tag in `.claude-plugin/marketplace.json`.
 
@@ -42,7 +42,7 @@ Check: `codex plugin list --marketplace "$MARKETPLACE"` shows every plugin as `i
 
 Open a new Codex session in the project. Sessions opened before the install do not see the plugins.
 
-Check: `/skills` lists the project skills and the core skills, such as `criar-commit`.
+Check: `/skills` lists the project skills and the core skills, such as `criar-habilidade`. A project that writes code also lists those of `engineering`, such as `criar-commit`.
 
 ## Do not
 

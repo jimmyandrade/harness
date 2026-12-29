@@ -3,7 +3,7 @@ name: preparar-tarefa-do-pull-request
 description: Garante a tarefa da demanda antes do pull request e confere se a descrição de qualquer card segue o modelo do tipo. Usada quando falta a tarefa, quando o PR já existe sem ela, ao implementar uma issue e ao escrever ou editar um card, mesmo subtarefa. Não cria sozinha nem escolhe o projeto por um card parecido. Não serve para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.13.2"
   related:
     - definir-tarefa
     - evoluir-habilidade
@@ -67,7 +67,9 @@ Com PR, confira o estado dele agora, antes de redigir qualquer texto sobre ele. 
 
 Se `Onde ficam as tarefas` está vazio, diga que o projeto não usa rastreador e pare. Resolva o projeto ou a lista da tarefa pelo repositório, com `Projeto da tarefa por repositório`. Sem mapeamento, pergunte uma vez e grave a resposta. Um card parecido noutro projeto não preenche o projeto.
 
-Antes de propor qualquer escrita na tarefa, em qualquer projeto, leia o `Mapa de permissões`. Uma ação `não` não é proposta nem tentada: diga à pessoa que ela não tem essa permissão lá e ofereça o contorno registrado, como mandar o texto pronto a quem é dono da tarefa. Uma ação `desconhecido` pode ser proposta, com o aviso de que é a primeira tentativa. Sem entrada para o projeto, descubra ao menos a permissão de criar e registre as outras como `desconhecido`. Depois de cada escrita, grave o resultado: `sim` se foi aceita, `não` se foi recusada com mensagem de permissão. Um erro de validação da própria ferramenta não é recusa de permissão e não vira `não`: avise que é problema da ferramenta e sugira tentar numa sessão nova.
+Antes de propor qualquer escrita na tarefa, em qualquer projeto, leia o `Mapa de permissões`. Uma ação `não` não é proposta nem tentada: diga à pessoa que ela não tem essa permissão lá e ofereça o contorno registrado, como mandar o texto pronto a quem é dono da tarefa. Uma ação `desconhecido` pode ser proposta, com o aviso de que é a primeira tentativa. Sem entrada para o projeto, descubra ao menos a permissão de criar e registre as outras como `desconhecido`.
+
+Depois de cada escrita, grave o resultado: `sim` se foi aceita, `não` se foi recusada com mensagem de permissão. Um erro de validação da própria ferramenta não é recusa de permissão e não vira `não`: avise que é problema da ferramenta e sugira tentar numa sessão nova.
 
 Toda demanda tem uma tarefa. Não pule por causa do estado do PR, como rascunho ou em andamento, por ser um ajuste de ferramenta ou de documentação, nem por ainda não haver PR.
 
@@ -81,7 +83,11 @@ Fora do modelo, reescreva a descrição para o modelo nesse turno, sem inventar 
 
 ### Passo 4
 
-Se não achou nada, sugira a criação e peça o contexto que falta: o resumo real da demanda, o tipo e o projeto. O projeto fica ambíguo enquanto a pessoa não disser a chave, salvo quando `Prefixo da chave do projeto` tem um único valor: esse valor é a chave. Com vários, mostre só esses e espere a escolha. Chave fora da lista não entra. Um card parecido noutro projeto não escolhe o projeto, não preenche o prefixo e não aumenta a lista. "Crie o card" sem a chave do projeto não é a resposta do projeto quando o prefixo está vazio ou tem vários valores. Com um único prefixo, esse pedido usa o prefixo. No chat, se a pessoa está na frente. No resumo da execução, se foi chamada por uma automação. Nunca crie sem a resposta, e nunca crie uma tarefa vazia, genérica ou copiada de um título técnico sem revisão. Sem contexto suficiente, pergunte de novo.
+Se não achou nada, sugira a criação e peça o contexto que falta: o resumo real da demanda, o tipo e o projeto. O projeto fica ambíguo enquanto a pessoa não disser a chave, salvo quando `Prefixo da chave do projeto` tem um único valor: esse valor é a chave. Com vários, mostre só esses e espere a escolha. Chave fora da lista não entra. Um card parecido noutro projeto não escolhe o projeto, não preenche o prefixo e não aumenta a lista.
+
+"Crie o card" sem a chave do projeto não é a resposta do projeto quando o prefixo está vazio ou tem vários valores. Com um único prefixo, esse pedido usa o prefixo. No chat, se a pessoa está na frente. No resumo da execução, se foi chamada por uma automação.
+
+Nunca crie sem a resposta, e nunca crie uma tarefa vazia, genérica ou copiada de um título técnico sem revisão. Sem contexto suficiente, pergunte de novo.
 
 ### Passo 5
 

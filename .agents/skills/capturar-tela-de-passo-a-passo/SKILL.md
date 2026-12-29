@@ -3,7 +3,7 @@ name: capturar-tela-de-passo-a-passo
 description: Captura o print de cada passo de uma tela, com o estado do passo à vista, o carregamento terminado e os dados pessoais cobertos, e entrega as imagens. Usada quando um artigo ou guia precisa de print, mesmo sem dizer print. NÃO serve para a prova visual de um pull request, nem para subir a imagem.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-artigo-da-base-de-conhecimento
     - evoluir-habilidade
@@ -97,7 +97,7 @@ Esperei a foto de capa carregar em cada tema, olhei cada captura antes de guarda
 
 - A tela não abre na conexão, mesmo depois da tentativa de capturá-la: escreva o passo, diga qual ficou sem print e o que a tentativa mostrou.
 - O passo é de um aparelho físico: não há tela. Peça a foto do passo à pessoa e use-a, com a legenda do que ela mostra.
-- O pedido é a prova visual de um pull request: use `registrar-evidencia-visual`.
+- O pedido é a prova visual de um pull request: use `registrar-evidencia-visual`, do plugin `engineering`. Sem ele, capture a tela antes e depois da mudança e ponha as duas na descrição.
 
 ## Pegadinhas
 

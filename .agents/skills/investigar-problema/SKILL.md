@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.0"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -127,7 +127,8 @@ Uma tarefa para corrigir o que achou só é oferecida depois que a causa está e
 ### Passo 5
 
 Ao terminar, pergunte se a pessoa quer cada item de `Registros ao fim da investigação`.
-O artigo segue `definir-artigo-da-base-de-conhecimento` e o post-mortem segue `definir-post-mortem`.
+O artigo segue `definir-artigo-da-base-de-conhecimento` e o post-mortem segue `definir-post-mortem`, do plugin `engineering`.
+Sem o plugin, escreva o post-mortem com o que aconteceu, o impacto, a linha do tempo, a causa e as ações, sem culpar ninguém.
 Escreva só o que a pessoa escolher. Investigação sem causa achada também pergunta: o post-mortem registra o que se sabe.
 
 ### Passo 6

@@ -19,7 +19,7 @@ Each step ends with a check.
 
 Check: `test -d node_modules/harness/.agents/skills && echo ok` prints `ok`.
 
-The link covers only `.agents/skills`. The skills of the area plugins, under `node_modules/harness/plugins/<plugin>/skills`, such as `finance`, `retail`, `travel`, `content` and `photos`, need a link of their own, or the Cursor team plugins below.
+The link covers only `.agents/skills`. The skills of the area plugins, under `node_modules/harness/plugins/<plugin>/skills`, such as `engineering`, `finance`, `retail`, `travel`, `content` and `photos`, need a link of their own, or the Cursor team plugins below.
 
 ## Create the link
 
@@ -44,7 +44,7 @@ Check: `ls .cursor/skills/ .agents/skills/` lists the skills of both layers and 
 
 Open the project in Cursor, then open Customize → Skills, or type `/` in the chat.
 
-Check: the list shows the skills of the project and the core skills, such as `criar-commit`.
+Check: the list shows the skills of the project and the core skills, such as `criar-habilidade`.
 
 ## Optional: install the skills as Cursor plugins
 

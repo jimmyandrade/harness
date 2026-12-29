@@ -3,7 +3,7 @@ name: revisar-habilidade
 description: Revisa uma skill já escrita e sinaliza descrição vaga, gatilho faltando ou problema de estrutura. Usada quando a pessoa quer ver o risco de disparar demais ou de menos, ou sugerir casos a partir do propósito, mesmo sem dizer revisar. NÃO serve para criar a primeira versão, executar o teste e editar a skill, só medir tamanho, nem gravar a página no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.12.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -100,7 +100,7 @@ Deve disparar: montar um workspace novo, criar um projeto, iniciar um projeto pa
 - O pedido é executar o teste: use `testar-habilidade`.
 - O pedido é só o disparo: use `descrever-habilidade-ou-schema`.
 - O propósito não fala de planilha, chamada ou limite: não sugira esse caso.
-- O pedido chega por uma cópia, sincronizada ou instalada por dependência ou plugin: não edite a cópia. A escrita segue `criar-commit` e `criar-pull-request` no repositório de origem.
+- O pedido chega por uma cópia, sincronizada ou instalada por dependência ou plugin: não edite a cópia. A escrita segue `criar-commit` e `criar-pull-request` no repositório de origem. As duas vêm do plugin `engineering`. Sem ele, siga as instruções do repositório para commit e pull request.
 
 ## Pegadinhas
 

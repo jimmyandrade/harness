@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.38.2"
+  version: "0.39.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -63,9 +63,9 @@ Antes de commitar o rename, procure o nome antigo em `FEATURES.md`, em `README.m
 
 Antes de cada commit e de cada push numa branch que já teve PR, inclusive a segunda lição do mesmo pedido, confira o estado do PR como o Passo 4 manda.
 
-No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `criar-pull-request`. Não pergunte se a pessoa quer a lição em um commit. `Criar pull request ao terminar` decide a abertura: `rascunho` abre em rascunho, `sim` abre pronto, `não` não publica e a resposta diz o nome da branch.
+No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `criar-pull-request`. Sem o plugin `engineering`, use o git. Não pergunte se a pessoa quer o commit. `Criar pull request ao terminar` decide a abertura: `rascunho` abre em rascunho, `sim` abre pronto, `não` não publica, e a resposta diz a branch.
 
-Depois, proponha um caso real, de um pedido ou registro da pessoa, nunca de um título de sessão; sem ele, peça um. Sem execução, a mudança não conta como validada.
+Depois, proponha um caso real, de um pedido ou registro da pessoa, nunca de um título de sessão, ou peça um. Sem execução, a mudança não está validada.
 
 Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0029): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
 

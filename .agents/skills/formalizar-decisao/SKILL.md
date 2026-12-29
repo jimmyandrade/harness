@@ -3,10 +3,11 @@ name: formalizar-decisao
 description: Leva uma decisão de comportamento a quem decide, com a dúvida, a hipótese e o que já está definido, e formaliza a resposta na tarefa e no pull request, em qualquer canal ou documento e em qualquer momento, do refinamento ao desk check. Usada quando surge uma dúvida ou uma escolha de comportamento que não é sua, mesmo sem dizer decisão. Não serve para dúvida de código, status de entrega nem para escrever o texto da mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - abrir-thread-de-decisao
   related:
+    - definir-tarefa
     - ler-conversa-no-whatsapp
     - criar-pull-request
     - definir-registro-de-reuniao
@@ -83,7 +84,7 @@ Quando a resposta chegar, em qualquer canal, formalize:
 Quando outra pessoa concorda, a entrada diz quem decidiu e quem concordou, e cada mensagem que sustenta a decisão entra com o seu permalink.
 3. A área só lista decisão tomada e formalizada. Decisão pendente fica fora dela.
 4. Atualize os critérios de aceite da tarefa, como manda `preparar-tarefa-do-pull-request`.
-5. Escreva o porquê na descrição do pull request, como manda `criar-pull-request`.
+5. Escreva o porquê na descrição do pull request, como manda `criar-pull-request`. Esta e a do item 4 vêm do plugin `engineering`: sem ele, faça as duas atualizações direto, no modelo que a tarefa e o pull request já usam.
 6. Atualize o teste, a story e a evidência que a decisão muda.
 7. Diga a quem participou onde a decisão ficou registrada.
 
@@ -113,7 +114,7 @@ O que ficou ambíguo fica pendente, como o Passo 6 manda.
 
 Um documento não é o registro, e quem o escreveu não precisa mudar de canal: formalizar é de quem implementa.
 Trate os pontos antes de responder, porque um "recebi" não fecha o assunto.
-Cada card e cada pull request afetado recebe o link do documento e os critérios de aceite atualizados, cada ponto ganha teste e evidência visual, como `registrar-evidencia-visual` manda, e o link de preview ou de ambiente que vai à pessoa é aberto antes, para conferir que ela consegue acessá-lo, sem VPN, login ou permissão que falte.
+Cada card e cada pull request afetado recebe o link do documento e os critérios de aceite atualizados, cada ponto ganha teste e evidência visual, como `registrar-evidencia-visual`, do plugin `engineering`, manda, e o link de preview ou de ambiente que vai à pessoa é aberto antes, para conferir que ela consegue acessá-lo, sem VPN, login ou permissão que falte.
 A resposta diz onde cada decisão ficou e traz esse link.
 
 ## Problemas comuns
@@ -247,7 +248,7 @@ Li o documento inteiro e listei quatro pontos. Linkei o documento, com o título
 - A ferramenta de tarefas aceita criar o bloco de decisão por API: crie por ela, no estado de decidido, e confira na tela.
 - A decisão aparece num artigo ou numa página de documentação: registre-a do mesmo jeito, no `Registro de decisão`, com os mesmos campos.
 - Quem decide manda os ajustes num documento, sem ter sido perguntada: siga o Passo 7 e não peça que ela use o card ou o pull request.
-- A tarefa ainda não existe: siga `preparar-tarefa-do-pull-request` antes de formalizar.
+- A tarefa ainda não existe: siga `preparar-tarefa-do-pull-request`, ou `definir-tarefa` sem o plugin `engineering`, antes de formalizar.
 - A dúvida é de código: ela vai para o pull request, não para esta habilidade.
 - A fonte que responde é mais antiga que uma mudança posterior no mesmo assunto: não a use como decisão. Leve a data das duas à pessoa.
 - A proposta de quem implementa difere da história, do desenho ou de uma ata: não consulte quem decidiu. Aponte a diferença a quem propôs e peça o ajuste.

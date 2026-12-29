@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -114,7 +114,7 @@ Termos proibidos e alternativas vêm do vocabulário, não desta habilidade.
 - Uma resposta dentro de uma thread existente nunca leva título nem PS. Antes de abrir um post novo, confira se o canal já tem uma thread sobre o assunto e responda nela.
 - Quando a pessoa confirma a participação numa call combinada na conversa, a resposta traz o link da chamada, o dia e a hora. O evento fica na agenda por `definir-agenda`.
 - Um aviso ao time inteiro segue `Aviso ao canal inteiro`: com a thread, o post novo leva só o título, com o `Emoji do título de aviso ao time` (vazio usa o do post) e o `Título do aviso ao time`, e cada assunto do detalhe vai numa resposta. Siga `Pessoa do caso em aviso ao time` e `Material de apoio em aviso ao time`. Com `Menção ao canal em aviso ao time` em `nunca`, não use `@channel`, `@here` nem grupo. Com `Pedido de ciência por reação em aviso ao time` em `não`, não peça reação. `Rascunho de aviso ao time` diz o que vira rascunho, e a entrega segue `entregar-rascunho-de-mensagem`.
-- O pedido de revisão de pull request segue `pedir-revisao-de-pr-no-slack`.
+- O pedido de revisão de pull request segue `pedir-revisao-de-pr-no-slack`, do plugin `engineering`. Sem ele, redija um título curto, uma frase de pedido e o link do pull request.
 
 **Escrita**
 

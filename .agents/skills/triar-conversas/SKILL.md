@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.2"
+  version: "0.15.0"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -95,7 +95,7 @@ Para cada pessoa que escreve na conversa, ou que ela cita como contato de uma or
 
 Leia o modelo de saída `arvore-de-decisao-da-triagem`. No começo da varredura, leia o `Arquivo da árvore de decisão`, quando preenchido, ou a página que `Página da árvore de decisão` nomeia, na fonte de dados do negócio, e siga a árvore dela. Sem os dois, siga o modelo e proponha no relatório criar o arquivo ou a página com ele; crie só com o sim da pessoa.
 
-Para cada mensagem ou conversa, a primeira pergunta da árvore com resposta sim decide o destino: ponto de atenção no relatório, `procurar-pedido-de-revisao` para o pedido de revisão de pull request, o Passo 4 para o pedido de ação, prazo ou resposta do negócio, o Passo 5 para o problema numa edição, mesmo de outra marca, e para o comunicado ou convite de evento, e ignorar quando nenhuma pergunta serve.
+Em cada mensagem ou conversa, a primeira resposta sim da árvore decide o destino: ponto de atenção no relatório, `procurar-pedido-de-revisao` para o pedido de revisão de pull request (sem ela, atenção), o Passo 4 para o pedido de ação, prazo ou resposta do negócio, o Passo 5 para o problema numa edição, mesmo de outra marca, o comunicado ou o convite de evento, e ignorar quando nenhuma serve.
 
 Ignorar é não criar tarefa nem ação, e mesmo assim deixar um registro curto: o que era, de qual conversa, por que ficou sem ação e a data, no `Formato da data com dia da semana`. Nada é descartado sem registro, porque o histórico serve para consultar depois o que o negócio já decidiu. Quando o assunto já existe, como a oportunidade, o ponto de contato ou a edição, o registro é um comentário da página, como o da intercorrência do Passo 5. Sem o assunto cadastrado, o registro vai no relatório. Ele nunca vira tarefa.
 
@@ -242,7 +242,7 @@ Segui `procurar-oportunidade`, que não achou a edição, e cadastrei a oportuni
 
 ### veja o que chegou nas conversas
 
-No WhatsApp, o grupo da Feira Exemplo teve um áudio de uma expositora às 09h08. Transcrevi o áudio e o classifiquei pelo texto. No Slack, um pedido de revisão de PR foi para `procurar-pedido-de-revisao`. As outras conversas não tiveram interação.
+No WhatsApp, o grupo da Feira Exemplo teve um áudio de uma expositora às 09h08. Transcrevi o áudio e o classifiquei pelo texto. No Slack, um pedido de revisão de PR foi para `procurar-pedido-de-revisao`. As outras ficaram como estavam.
 
 ### o áudio era a expositora reclamando que puseram a barraca dela fora do setor de joias
 

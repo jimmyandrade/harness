@@ -3,7 +3,7 @@ name: criar-habilidade
 description: Cria, adiciona e escreve skills a partir de uma tarefa real. Usada quando a pessoa quer uma skill nova, mesmo sem dizer skill. NÃO serve para editar código, escrever página que não seja skill, otimizar só a descrição nem gravar a skill no Notion.
 metadata:
   author: jimmyandrade
-  version: "3.26.0"
+  version: "3.27.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -203,7 +203,7 @@ Se você gravar o endereço de um banco ou usar o banco que a conexão mostrou, 
 
 Se você criar ou alterar a habilidade numa cópia, como a página do Notion ou a cópia que outro projeto recebe por dependência ou plugin, a próxima sincronização ou a próxima instalação apaga essa escrita.
 
-1. Antes de gravar, confira de onde a skill vem. Escreva no repositório de origem, seguindo `criar-commit` e `criar-pull-request`, inclusive a conferência do título e da descrição, uma vez e depois do push.
+1. Antes de gravar, confira de onde a skill vem. Escreva no repositório de origem, seguindo `criar-commit` e `criar-pull-request`, inclusive a conferência do título e da descrição, uma vez e depois do push. As duas vêm do plugin `engineering`. Sem ele, siga as instruções do repositório para commit e pull request.
 2. Não edite a cópia.
 
 ### Pegadinha genérica
