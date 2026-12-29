@@ -17,6 +17,22 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### criar-anuncio-em-rede-social
+- **Stability**: experimental
+- **Description**: Set up, check, and follow a paid ad on a social network, such as a boosted post, up to the draft that the person publishes
+- **Properties**:
+  - Lives at `plugins/content/skills/criar-anuncio-em-rede-social/SKILL.md`, and starts at version 0.1.0
+  - Looks for an active ad or a pending draft of the same post, from anyone with access to the account, before setting one up
+  - Compares the products shown on each slide with the tagged ones, and the store with the catalog, before any money goes in
+  - Checks the balance, the tax, the spending limit, and the daily minimum, and never raises the budget
+  - Turns off the defaults that nobody chose, such as creative variations and the expansion beyond the target place
+  - Stops before the button that publishes, because it accepts the terms and the charge
+  - Reads the ad on the platform after an approval notice, and says what differs from the draft
+  - Does not create the artwork, plan the content campaign, or publish the ad
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A whole ad is set up with the skill
+
 ### criar-imagem-para-rede-social
 - **Stability**: experimental
 - **Description**: Create a ready-to-publish image for the feed, Stories, or an ad, with composition, embedded text, and visual identity
