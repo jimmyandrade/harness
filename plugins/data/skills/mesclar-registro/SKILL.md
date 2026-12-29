@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.3"
+  version: "0.12.4"
   related:
     - definir-empresa
     - definir-grafia
@@ -76,7 +76,9 @@ No registro duplicado, acrescente uma nota curta de que ele é duplicata do can�
 
 ### Passo 5
 
-Apagar só com ordem da pessoa, salvo a duplicata já reconciliada numa lista de `Listas que excluem a duplicata reconciliada`. Nessas listas, ao finalizar a reconciliação, confirme que os dados úteis e as relações estão no canônico e exclua a duplicata. Não arquive. Duplicata arquivada não resolve governança, busca nem reconciliação. Se a exclusão puder perder informação, ou houver dúvida sobre a duplicidade, peça confirmação antes de excluir. Nas outras listas, antes de apagar, grave o plano: cada propriedade e cada relação da duplicata, e se cabe no canônico. Valide o plano nas duas páginas. Se couber com segurança, mescle tudo no canônico e só então apague. Se houver conflito, devolva o diff do que está inconsistente e confirme qual valor é canônico. Não apague antes da confirmação. Valor que sai do canônico fica na propriedade que a lista já tem para valor morto. Sem essa propriedade, fica no corpo da página. Não crie a propriedade.
+Apagar só com ordem da pessoa, salvo a duplicata já reconciliada numa lista de `Listas que excluem a duplicata reconciliada`. Nessas listas, ao finalizar a reconciliação, confirme que os dados úteis e as relações estão no canônico e exclua a duplicata. Não arquive. Duplicata arquivada não resolve governança, busca nem reconciliação. Se a exclusão puder perder informação, ou houver dúvida sobre a duplicidade, peça confirmação antes de excluir.
+
+Nas outras listas, antes de apagar, grave o plano: cada propriedade e cada relação da duplicata, e se cabe no canônico. Valide o plano nas duas páginas. Se couber com segurança, mescle tudo no canônico e só então apague. Se houver conflito, devolva o diff do que está inconsistente e confirme qual valor é canônico. Não apague antes da confirmação. Valor que sai do canônico fica na propriedade que a lista já tem para valor morto. Sem essa propriedade, fica no corpo da página. Não crie a propriedade.
 
 ```mermaid
 flowchart LR

@@ -19,16 +19,18 @@ flowchart LR
     registrar_atendimento["registrar-atendimento"]
   end
   subgraph core["Core"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    identificar_duplicata["identificar-duplicata"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     rotular_item["rotular-item"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph fashion["fashion"]

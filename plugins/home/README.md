@@ -14,8 +14,10 @@ flowchart LR
     abrir_ocorrencia_no_condominio["abrir-ocorrencia-no-condominio"]
   end
   subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
   end
   subgraph messages["messages"]
     enviar_email["enviar-email"]

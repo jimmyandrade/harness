@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -30,7 +30,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `finance` ou `tasks`, pule a parte deles e diga qual falta.
+Sem os plugins `data`, `finance` ou `tasks`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 

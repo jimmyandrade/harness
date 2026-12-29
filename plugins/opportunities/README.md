@@ -32,7 +32,6 @@ flowchart LR
     validar_layout_de_feira["validar-layout-de-feira"]
   end
   subgraph core["Core"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_local_fisico["definir-local-fisico"]
@@ -40,9 +39,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    identificar_duplicata["identificar-duplicata"]
-    mesclar_registro["mesclar-registro"]
-    reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
@@ -56,6 +52,12 @@ flowchart LR
   subgraph content["content"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph finance["finance"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]

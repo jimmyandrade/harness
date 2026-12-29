@@ -24,8 +24,10 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
-    identificar_duplicata["identificar-duplicata"]
     rotular_item["rotular-item"]
+  end
+  subgraph data["data"]
+    identificar_duplicata["identificar-duplicata"]
   end
   subgraph engineering["engineering"]
     criar_commit["criar-commit"]

@@ -36,19 +36,14 @@ flowchart LR
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
   subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_grafia["definir-grafia"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    identificar_duplicata["identificar-duplicata"]
-    mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     rotular_item["rotular-item"]
-    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
@@ -57,6 +52,13 @@ flowchart LR
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     escrever_copywriting["escrever-copywriting"]
     extrair_historia["extrair-historia"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph fashion["fashion"]
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]

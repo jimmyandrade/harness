@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.17.1"
   related:
     - definir-data-significativa
     - definir-grafia
@@ -28,7 +28,13 @@ As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. 
 
 ### Passo 1
 
-Buscar ou cadastrar um registro novo pede esta checagem antes de criar. A pessoa informa o data source na execução. Quando o mapeamento de dados do projeto descreve essa lista, o nome de cada propriedade vem dele. Este texto usa os conceitos: o título, as Variações de nome, Não confundir com e o contexto da desambiguação. Se o data source não estiver no workspace conectado, pare. Não use a lista de outro workspace. A habilidade da entidade cria o registro. Esta habilidade não cria, não mescla e não apaga. Cravar a grafia fica com `definir-grafia`. Consolidar nomes fica com `mesclar-registro`. O vínculo de nomes parecidos que são outra entidade fica nesta habilidade. Fonte que usa esta habilidade para desambiguação mantém no esquema, no mínimo, o título como nome canônico, Variações de nome em texto, Não confundir com como relação, e o contexto da desambiguação em texto, ou a propriedade equivalente de cada uma. O contexto explica a diferença permanente. Ele não entra em Variações de nome nem na grafia. Sem uma dessas propriedades, avise e proponha a criação. Não dê a desambiguação por pronta. Não crie a propriedade antes do sim. Título, URL e variações de um perfil social ficam com `definir-perfil-social`. O vínculo desse perfil também fica com `definir-perfil-social`.
+Buscar ou cadastrar um registro novo pede esta checagem antes de criar. A pessoa informa o data source na execução. Quando o mapeamento de dados do projeto descreve essa lista, o nome de cada propriedade vem dele. Este texto usa os conceitos: o título, as Variações de nome, Não confundir com e o contexto da desambiguação. Se o data source não estiver no workspace conectado, pare. Não use a lista de outro workspace.
+
+A habilidade da entidade cria o registro. Esta habilidade não cria, não mescla e não apaga. Cravar a grafia fica com `definir-grafia`. Consolidar nomes fica com `mesclar-registro`. O vínculo de nomes parecidos que são outra entidade fica nesta habilidade.
+
+Fonte que usa esta habilidade para desambiguação mantém no esquema, no mínimo, o título como nome canônico, Variações de nome em texto, Não confundir com como relação, e o contexto da desambiguação em texto, ou a propriedade equivalente de cada uma. O contexto explica a diferença permanente. Ele não entra em Variações de nome nem na grafia. Sem uma dessas propriedades, avise e proponha a criação. Não dê a desambiguação por pronta. Não crie a propriedade antes do sim.
+
+Título, URL e variações de um perfil social ficam com `definir-perfil-social`. O vínculo desse perfil também fica com `definir-perfil-social`.
 
 ### Passo 2
 

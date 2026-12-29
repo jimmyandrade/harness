@@ -11,8 +11,6 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
@@ -21,7 +19,6 @@ flowchart LR
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
     definir_empresa["definir-empresa"]
-    definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     definir_local_fisico["definir-local-fisico"]
@@ -35,51 +32,34 @@ flowchart LR
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
-    identificar_duplicata["identificar-duplicata"]
     investigar_problema["investigar-problema"]
-    levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
-    mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
-    transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
-  anexar_arquivo --> anexar_arquivo_no_notion
-  anexar_arquivo_no_notion --> anexar_arquivo
-  anexar_arquivo_no_notion --> procurar_antes_de_perguntar
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
   definir_empresa --> definir_grafia
   definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
-  definir_empresa --> identificar_duplicata
-  definir_empresa --> mesclar_registro
   definir_empresa --> rotular_item
-  definir_fonte_de_dados --> procurar_antes_de_perguntar
   definir_grafia --> definir_perfil_social
   definir_grafia --> definir_pessoa
-  definir_grafia --> identificar_duplicata
-  definir_grafia --> mesclar_registro
   definir_instrucoes_do_projeto --> escrever_link
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
   definir_local_fisico --> definir_localidade_geografica
-  definir_local_fisico --> identificar_duplicata
   definir_localidade_geografica --> definir_empresa
   definir_localidade_geografica --> definir_grafia
-  definir_localidade_geografica --> identificar_duplicata
-  definir_localidade_geografica --> mesclar_registro
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_negociacao --> procurar_antes_de_perguntar
@@ -87,36 +67,19 @@ flowchart LR
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
-  definir_perfil_social --> identificar_duplicata
-  definir_perfil_social --> mesclar_registro
   definir_pessoa --> definir_empresa
   definir_pessoa --> definir_grafia
   definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
-  definir_pessoa --> identificar_duplicata
   definir_pessoa --> mencionar_pessoa
   definir_referencia_cultural --> conferir_termo_de_outro_idioma
   definir_referencia_cultural --> definir_localidade_geografica
   definir_referencia_cultural --> escrever_link
-  definir_referencia_cultural --> identificar_duplicata
   definir_referencia_cultural --> procurar_antes_de_perguntar
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
-  identificar_duplicata --> definir_grafia
-  identificar_duplicata --> definir_perfil_social
-  identificar_duplicata --> mesclar_registro
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
-  investigar_problema --> levantar_fatos_na_fonte
-  levantar_fatos_na_fonte --> definir_artigo_da_base_de_conhecimento
-  levantar_fatos_na_fonte --> investigar_problema
   mencionar_pessoa --> definir_pessoa
-  mesclar_registro --> definir_empresa
-  mesclar_registro --> definir_grafia
-  mesclar_registro --> definir_perfil_social
-  mesclar_registro --> identificar_duplicata
-  procurar_antes_de_perguntar --> identificar_duplicata
-  reconhecer_imagem --> contornar_falha_de_ferramenta
-  reconhecer_imagem --> definir_grafia
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio
 ```
