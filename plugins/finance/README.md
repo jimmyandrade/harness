@@ -31,6 +31,7 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    procurar_cnpj["procurar-cnpj"]
     projetar_caixa["projetar-caixa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
@@ -44,6 +45,7 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -212,6 +214,9 @@ flowchart LR
   ler_pagamentos_da_plataforma --> definir_viagem
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
+  procurar_cnpj --> completar_despesa_de_compra
+  procurar_cnpj --> definir_empresa
+  procurar_cnpj --> definir_perfil_social
   projetar_caixa --> criar_oportunidade
   projetar_caixa --> definir_agenda
   projetar_caixa --> definir_planejamento_financeiro

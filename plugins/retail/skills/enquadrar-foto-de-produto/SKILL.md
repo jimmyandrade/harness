@@ -4,7 +4,7 @@ description: Põe a foto aprovada de um produto no formato de cada canal de vend
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - publicar-produto-fisico
     - tratar-foto-de-moda
@@ -31,7 +31,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `fashion` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `fashion` e `photos` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -128,8 +128,8 @@ Reenquadrei a foto aprovada em 1:1 pelo script, mostrei o antes e o depois, guar
 
 ## Scripts disponíveis
 
-- `.agents/scripts/frame-product-photo/frame_product_photo.py`: desenha a foto no formato pedido, com a peça inteira, e imprime o método em JSON.
+- `scripts/frame_product_photo.py`: desenha a foto no formato pedido, com a peça inteira, e imprime o método em JSON.
 
-1. `python3 -I .agents/scripts/frame-product-photo/frame_product_photo.py "<foto>" --ratio 1:1 --margin 0.05 --out "<nova.png>"`.
-2. Várias fotos: `--out-dir "<pasta>"`. O antes e depois sai de `.agents/scripts/contact-sheet/contact_sheet.py`.
+1. `python3 -I scripts/frame_product_photo.py "<foto>" --ratio 1:1 --margin 0.05 --out "<nova.png>"`.
+2. Várias fotos: `--out-dir "<pasta>"`. O antes e depois sai de `<pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py`.
 3. `scripts/meta_debugger.js`: rode o arquivo na página `https://developers.facebook.com/tools/debug/?q=<endereço codificado>`, chame `metaDebugger.scrape()`, espere a página recarregar, rode o arquivo de novo e chame `metaDebugger.read()`.

@@ -9,4 +9,4 @@ The browser is the last resort. The skill first tries a connector or a command l
 
 Open the search address in the browser first, so the person's browser passes the site's check, then send the content of `cnpj_search.js` through the browser tool's JavaScript call. Do not get around the check. Confirm each CNPJ found with a lookup API by number, from the parameter `APIs de consulta de CNPJ`, before using it. A site may list a limited number of pages per name: `complete` false, or a common name, means "not found" is not proof.
 
-Test: `node --test .agents/scripts/cnpj-search/cnpj_search.test.js`.
+Test: `node --test plugins/finance/skills/procurar-cnpj/scripts/cnpj_search.test.js`.

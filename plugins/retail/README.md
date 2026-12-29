@@ -19,6 +19,7 @@ flowchart LR
     definir_expografia["definir-expografia"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     gerar_modelo_3d_de_produto["gerar-modelo-3d-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
@@ -85,7 +86,6 @@ flowchart LR
     projetar_layout_de_feira["projetar-layout-de-feira"]
   end
   subgraph photos["photos"]
-    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph relationship["relationship"]
@@ -137,6 +137,11 @@ flowchart LR
   definir_politica --> delegar_aviso_de_plataforma
   definir_politica --> escrever_data
   definir_politica --> formalizar_decisao
+  enquadrar_foto_de_produto --> anexar_arquivo
+  enquadrar_foto_de_produto --> auditar_publicacao_do_produto
+  enquadrar_foto_de_produto --> publicar_produto_fisico
+  enquadrar_foto_de_produto --> recortar_fundo_de_imagem
+  enquadrar_foto_de_produto --> tratar_foto_de_moda
   escrever_texto_de_produto --> definir_composicao_textil
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia

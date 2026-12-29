@@ -45,17 +45,6 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
   - [x] The script is tested on synthetic images, with a light piece, an enclosed light detail, and a grey shadow
   - [ ] A real product image is cut out and its edge reviewed
 
-### enquadrar-foto-de-produto
-- **Stability**: experimental
-- **Description**: Put the approved photo of a product on the format of each sales channel, with the whole garment and no AI, and fix a cropped link preview
-- **Properties**:
-  - Lives at `plugins/photos/skills/enquadrar-foto-de-produto/SKILL.md`, and starts at version 0.1.0
-  - Runs `frame_product_photo.py` of the `core`, and asks before replacing a photo that is live or publishing a theme
-  - `meta_debugger.js` asks the Meta Sharing Debugger to read a product link again and reads the preview, without logging in
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] Five photos of a live store were reframed and replaced
-
 ### escolher-ferramentas-de-imagem
 - **Stability**: experimental
 - **Description**: Choose which combinations of model and stack generate an image, in which order the versions show, and what they cost

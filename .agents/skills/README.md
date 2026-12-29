@@ -63,7 +63,6 @@ flowchart LR
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
@@ -128,7 +127,6 @@ flowchart LR
   definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
   definir_empresa --> mesclar_registro
-  definir_empresa --> procurar_cnpj
   definir_empresa --> rotular_item
   definir_fonte_de_dados --> procurar_antes_de_perguntar
   definir_grafia --> definir_perfil_social
@@ -165,7 +163,6 @@ flowchart LR
   definir_perfil_social --> definir_pessoa
   definir_perfil_social --> identificar_duplicata
   definir_perfil_social --> mesclar_registro
-  definir_perfil_social --> procurar_cnpj
   definir_pessoa --> definir_empresa
   definir_pessoa --> definir_grafia
   definir_pessoa --> definir_localidade_geografica
@@ -227,8 +224,6 @@ flowchart LR
   procurar_agenda --> revisar_uso_do_tempo
   procurar_antes_de_perguntar --> identificar_duplicata
   procurar_antes_de_perguntar --> procurar_tarefa
-  procurar_cnpj --> definir_empresa
-  procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
   procurar_data_significativa --> escrever_data
   reconhecer_imagem --> contornar_falha_de_ferramenta
