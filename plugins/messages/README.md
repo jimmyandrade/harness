@@ -62,7 +62,6 @@ flowchart LR
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_tarefa["procurar-tarefa"]
-    realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -96,6 +95,9 @@ flowchart LR
     procurar_inscricao["procurar-inscricao"]
     procurar_oportunidade["procurar-oportunidade"]
     prospectar_oportunidades["prospectar-oportunidades"]
+  end
+  subgraph purchases["purchases"]
+    realizar_compra["realizar-compra"]
   end
   subgraph relationship["relationship"]
     diagnosticar_funil["diagnosticar-funil"]

@@ -205,6 +205,18 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "purchases",
+      "source": "./plugins/purchases",
+      "description": "Skills for buying: the requirement, the search for options, the request for a quote, and the order.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
+      ]
     }
   ]
 }

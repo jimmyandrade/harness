@@ -93,6 +93,17 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
+### purchases
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of buying, from the requirement to the order (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/purchases`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - What was paid is recorded by `finance`, and what arrives in stock by `retail`
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
 ### messages
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of WhatsApp, email, and Slack (#884)
