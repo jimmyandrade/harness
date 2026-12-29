@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -61,7 +61,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem o plugin `messages`, pule a parte dele e diga qual falta.
+Sem os plugins `messages` ou `photos`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -269,7 +269,7 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - O envio do arquivo ao Notion vale para um anexo só. Duas páginas com a mesma ficha pedem dois envios.
 - O PDF anexado no corpo de uma página não muda de lugar sozinho quando o campo de arquivo é criado. Mova-o para o campo e tire-o do corpo.
 - Num cadastro fora do Notion, o campo de arquivo pode ter outro nome ou não existir. `Campo do arquivo da ficha` decide.
-- A ficha tem várias páginas, e a primeira traz só os dados técnicos e o começo das recomendações. Um leitor de PDF que para na primeira página perde os cuidados de costura e de enfesto.
+- A ficha tem várias páginas, e a primeira traz só os dados técnicos e o começo das recomendações. Quem para na primeira perde os cuidados de costura e de enfesto.
 - A nota fiscal e a cotação costumam trazer a composição, a largura e a gramatura, mas não os cuidados. A falta de ficha não quer dizer falta de composição.
 - A foto do tecido pode ter a composição só no nome do arquivo, sem texto legível no conteúdo.
 
@@ -278,5 +278,5 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - `scripts/read_fabric_photos.py`: lê fotos de tecido na máquina, no macOS.
 
 1. Fotos em lote: `python3 scripts/read_fabric_photos.py <pasta>` devolve em JSON os grupos pela pausa (`--gap`, em segundos), o texto lido em cada foto e as cópias quase iguais (`--alike`).
-2. Folha de contato de cada grupo: `python3 .agents/scripts/contact-sheet/contact_sheet.py <saida.jpg> <fotos...>`.
+2. Folha de contato de cada grupo: `python3 <pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py <saida.jpg> <fotos...>`.
 3. Produto pronto: o primeiro comando com a foto do produto e as fotos dos tecidos, e `--alike` maior.

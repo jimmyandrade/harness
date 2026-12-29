@@ -48,13 +48,13 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
   end
   subgraph photos["photos"]
-    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph retail["retail"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
   end

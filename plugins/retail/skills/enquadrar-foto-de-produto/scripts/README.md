@@ -3,7 +3,7 @@
 Puts a product photo that already exists on the fixed format of a sales channel, with the garment whole and centred. It generates no image and spends no AI token: it reframes the approved photo on the computer.
 
 ```sh
-python3 .agents/scripts/frame-product-photo/frame_product_photo.py jacket.png --out jacket-1x1.png
+python3 plugins/retail/skills/enquadrar-foto-de-produto/scripts/frame_product_photo.py jacket.png --out jacket-1x1.png
 # {"source": "jacket.png", "output": "jacket-1x1.png", "method": "alpha", ...}
 ```
 
@@ -15,4 +15,4 @@ python3 .agents/scripts/frame-product-photo/frame_product_photo.py jacket.png --
 - Several photos go with `--out-dir`, one PNG each. The original is never overwritten.
 - Exit code: 0 on success, 2 on a bad or unreadable photo, 3 outside macOS or when the file cannot be written.
 - It compiles `frame_product_photo.swift` once per version of the source, in the temporary folder.
-- Test: `python3 .agents/scripts/frame-product-photo/test_frame_product_photo.py`. The drawing tests run only on macOS with `swiftc`.
+- Test: `python3 plugins/retail/skills/enquadrar-foto-de-produto/scripts/test_frame_product_photo.py`. The drawing tests run only on macOS with `swiftc`.

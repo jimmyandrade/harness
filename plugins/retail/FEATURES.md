@@ -117,6 +117,17 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### enquadrar-foto-de-produto
+- **Stability**: experimental
+- **Description**: Put the approved photo of a product on the format of each sales channel, with the whole garment and no AI, and fix a cropped link preview
+- **Properties**:
+  - Lives at `plugins/retail/skills/enquadrar-foto-de-produto/SKILL.md`, and starts at version 0.1.0
+  - Runs its own `frame_product_photo.py`, and asks before replacing a photo that is live or publishing a theme
+  - `meta_debugger.js` asks the Meta Sharing Debugger to read a product link again and reads the preview, without logging in
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] Five photos of a live store were reframed and replaced
+
 ### escrever-texto-de-produto
 - **Stability**: experimental
 - **Description**: Write the title, description, SEO title and meta description of a physical product in the brand voice, with the archetype mix, storytelling, copywriting, SEO and GEO, adapted to each sales channel

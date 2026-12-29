@@ -5,7 +5,7 @@ Reads the balance, the statement and the money still to be released of a Mercado
 It only reads. It calls the report endpoints and nothing that moves money: no Pix, transfer or payment.
 
 ```bash
-MERCADO_PAGO_ACCESS_TOKEN=... node .agents/scripts/mercado-pago-balance/mercado-pago.ts --from 2026-12-01 --to 2026-12-14
+MERCADO_PAGO_ACCESS_TOKEN=... node plugins/finance/skills/revisar-financas/scripts/mercado-pago.ts --from 2026-12-01 --to 2026-12-14
 ```
 
 The token is the production Access Token of the account owner, from Your integrations in Mercado Pago Developers. The script reads it from `MERCADO_PAGO_ACCESS_TOKEN` and never writes or prints it. Keep it in the environment or a password manager, not in a file of the repository. Without `--from` and `--to`, it reads the last 30 days. The dates are days in Brasília time.
@@ -29,4 +29,4 @@ curl -s -w "\n%{http_code}\n" -X POST -H "Authorization: Bearer $MERCADO_PAGO_AC
 
 Scheduled debits do not appear in the API: a report shows a debit only when it is charged.
 
-Test: `node --test .agents/scripts/mercado-pago-balance/mercado-pago.test.ts`. The fixtures follow the shape of the responses in the Mercado Pago reference, with made-up values.
+Test: `node --test plugins/finance/skills/revisar-financas/scripts/mercado-pago.test.ts`. The fixtures follow the shape of the responses in the Mercado Pago reference, with made-up values.

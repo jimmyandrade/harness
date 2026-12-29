@@ -4,7 +4,7 @@ description: Acha o CNPJ de uma empresa ou de um MEI pelo nome no registro públ
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - completar-despesa-de-compra
     - definir-empresa
@@ -28,8 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
-
-As habilidades do plugin `finance` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -110,7 +108,7 @@ A chave da API de busca não existe na sessão, então a pulei e abri o site de 
 
 - `curl -s "<URL de APIs de consulta de CNPJ>"`: confirma um CNPJ pelo número, sem chave.
 - `curl -s -H "<cabecalho>: $<chave>" "<URL de APIs de busca de CNPJ por nome>"`: busca pelo nome, só com a chave definida.
-- `.agents/scripts/cnpj-search/cnpj_search.js`: `await cnpjSearch.search("<URL de Sites de busca de CNPJ por nome>", "<nome>", { uf: "<UF>" })` devolve os CNPJs achados e se a busca foi completa.
+- `scripts/cnpj_search.js`: `await cnpjSearch.search("<URL de Sites de busca de CNPJ por nome>", "<nome>", { uf: "<UF>" })` devolve os CNPJs achados e se a busca foi completa.
 
 1. Rode a busca pelo nome em cada API com chave.
 2. Sem resposta, abra a URL do site no navegador, envie o script pela chamada de JavaScript e chame `search` com cada nome.

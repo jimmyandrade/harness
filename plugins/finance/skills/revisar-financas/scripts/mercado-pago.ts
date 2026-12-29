@@ -5,7 +5,7 @@
  * It only reads: it calls the report endpoints and nothing that moves money.
  * The token comes from MERCADO_PAGO_ACCESS_TOKEN and is never written or printed.
  *
- *   node .agents/scripts/mercado-pago-balance/mercado-pago.ts --from 2026-12-01 --to 2026-12-14
+ *   node plugins/finance/skills/revisar-financas/scripts/mercado-pago.ts --from 2026-12-01 --to 2026-12-14
  */
 
 /** The base address of the Mercado Pago API. */

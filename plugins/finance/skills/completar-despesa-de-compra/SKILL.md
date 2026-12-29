@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.4.0"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
@@ -50,7 +50,7 @@ A nota fiscal do pedido traz a razão social e o CNPJ de quem emitiu. Com eles, 
 
 Compra com nota fiscal: baixe o PDF e o XML de cada nota, de todos os envios, sem pedir o sim, e anexe os arquivos com `anexar-arquivo-no-notion`. Numa sessão em que baixar arquivo exige o sim da pessoa, peça uma vez, nomeando o PDF e o XML de cada nota, para não anexar só um dos dois. A nota fica no arquivo da despesa, junto com os comprovantes que já estão. Comprovante que não abre ou não sobe segue `lancar-despesa-da-empresa`: diga o motivo e não marque como anexado.
 
-Compare o valor de cada nota com o preço registrado do bem e a soma das notas com o total pago. Diferença: leia o item, o frete, o desconto e o tipo de pagamento de cada nota com `.agents/scripts/nfe-summary/nfe_summary.py`, mostre as contas e as hipóteses, e deixe o preço do bem como está até a pessoa decidir qual vale. Não deixe a diferença como pendência sem essa leitura.
+Compare o valor de cada nota com o preço registrado do bem e a soma das notas com o total pago. Diferença: leia o item, o frete, o desconto e o tipo de pagamento de cada nota com `scripts/nfe_summary.py`, mostre as contas e as hipóteses, e deixe o preço do bem como está até a pessoa decidir qual vale. Não deixe a diferença como pendência sem essa leitura.
 
 Compare o destinatário da nota com a pessoa ou a empresa que comprou. Quando a nota sai em nome de pessoa física numa compra da empresa, diga isso na resposta e grave num comentário datado da página da despesa, não na observação nem no corpo. É um fato do cadastro, não uma orientação fiscal. Quando a pessoa decide manter a nota assim, registre a decisão e a data.
 
@@ -141,6 +141,6 @@ Abri o pedido no marketplace e a nota fiscal trouxe o emitente e o CNPJ. Cadastr
 
 ## Scripts disponíveis
 
-- `python3 .agents/scripts/nfe-summary/nfe_summary.py <nota.xml>...`: o emitente, o destinatário, os itens, os totais e o tipo de pagamento de cada nota, e a soma dos totais.
+- `python3 scripts/nfe_summary.py <nota.xml>...`: o emitente, o destinatário, os itens, os totais e o tipo de pagamento de cada nota, e a soma dos totais.
 
 1. Rode o script nos XML das notas antes de comparar com o preço pago.

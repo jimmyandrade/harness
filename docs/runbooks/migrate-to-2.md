@@ -30,6 +30,8 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 
 In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`.
 
+`photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
+
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
 ```bash
@@ -43,6 +45,26 @@ ls -d node_modules/harness/plugins/*/skills/<skill> node_modules/harness/plugins
 ```
 
 Check: every name that the first command prints is a skill, an agent, or an output style of the core.
+
+## Change the paths of the scripts
+
+Skip this step when the project does not call a script of `.agents/scripts/` of the harness. These moved to the plugin that uses them, under `node_modules/harness/plugins/`:
+
+| Script | New folder |
+|---|---|
+| `cnpj-search` | `finance/skills/procurar-cnpj/scripts/` |
+| `contact-sheet` | `photos/scripts/contact-sheet/` |
+| `frame-product-photo` | `retail/skills/enquadrar-foto-de-produto/scripts/` |
+| `google-flow` | `photos/skills/gerar-imagem-com-ia/scripts/` |
+| `mercado-pago-balance` | `finance/skills/revisar-financas/scripts/` |
+| `nfe-summary` | `finance/skills/completar-despesa-de-compra/scripts/` |
+| `receive-files` | `photos/scripts/receive-files/` |
+
+```bash
+grep -rnE "agents/scripts/(cnpj-search|contact-sheet|frame-product-photo|google-flow|mercado-pago-balance|nfe-summary|receive-files)" . --exclude-dir=node_modules --exclude-dir=.git
+```
+
+Check: the command prints nothing.
 
 ## Move the vocabulary server
 

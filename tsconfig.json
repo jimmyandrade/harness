@@ -14,7 +14,7 @@
   },
   "include": [
     ".agents/scripts/sync-notion-pages/**/*.ts",
-    ".agents/scripts/mercado-pago-balance/**/*.ts",
+    "plugins/*/skills/*/scripts/**/*.ts",
     "plugins/*/mcp/**/*.ts"
   ]
 }

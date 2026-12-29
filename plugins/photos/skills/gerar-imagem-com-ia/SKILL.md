@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -203,7 +203,8 @@ Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões
 ## Scripts disponíveis
 
 - `alpha_from_pair.py`: remonta o PNG com transparência a partir de capturas sobre branco e sobre preto, e imprime `uncovered`, `transparent` e `box`.
-- Em `.agents/scripts/`: `google-flow` (Google Flow), `receive-files` (receptor local) e `contact-sheet` (folha de comparação).
+- `google_flow.js`: roda na página do Google Flow.
+- Em `<pasta do plugin photos>/scripts/`: `receive-files` (receptor local) e `contact-sheet` (folha de comparação).
 
-1. `python3 .agents/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
+1. `python3 <pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
 2. `python3 -I scripts/alpha_from_pair.py --out "<imagem.png>" --crop <crop> <tile> "<sobre-branco.png>" "<sobre-preto.png>"`, com um `<tile>` e duas capturas por pedaço.

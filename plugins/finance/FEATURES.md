@@ -305,6 +305,18 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### procurar-cnpj
+- **Stability**: experimental
+- **Description**: Find the CNPJ of a company or a sole trader by name in the public registry, and confirm it by number
+- **Properties**:
+  - Lives at `plugins/finance/skills/procurar-cnpj/SKILL.md`
+  - Runs `cnpj_search.js` in the page of a search site when no API answers by name
+  - Does not take an incomplete search as proof that the company does not exist
+  - Leaves the record of the company to `definir-empresa`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real company is found by name and confirmed by number
+
 ### projetar-caixa
 - **Stability**: experimental
 - **Description**: Project the cash of the next fairs and other opportunities, from each participation's reserve to the period total compared with the recommended safe cash
