@@ -26,6 +26,7 @@ flowchart LR
     lancar_venda["lancar-venda"]
     ler_visita_em_video["ler-visita-em-video"]
     procurar_venda["procurar-venda"]
+    publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
     publicar_produto_fisico["publicar-produto-fisico"]
     publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
     publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
@@ -105,6 +106,7 @@ flowchart LR
   auditar_publicacao_do_produto --> enquadrar_foto_de_produto
   auditar_publicacao_do_produto --> gerar_tabela_de_medidas
   auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> publicar_catalogo_nos_canais
   auditar_publicacao_do_produto --> publicar_produto_fisico
   auditar_publicacao_do_produto --> publicar_produto_fisico_na_shopify
   auditar_publicacao_do_produto --> registrar_preco_de_produto_fisico
@@ -167,6 +169,9 @@ flowchart LR
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
   procurar_venda --> procurar_antes_de_perguntar
+  publicar_catalogo_nos_canais --> auditar_publicacao_do_produto
+  publicar_catalogo_nos_canais --> contornar_falha_de_ferramenta
+  publicar_catalogo_nos_canais --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> anexar_arquivo_no_notion
   publicar_produto_fisico --> auditar_publicacao_do_produto
   publicar_produto_fisico --> enquadrar_foto_de_produto
