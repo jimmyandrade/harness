@@ -268,6 +268,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/responder-comentario/SKILL.md`
   - Validates the comment and asks a short question, and never answers with only an emoji
+  - Uses the network's professional inbox when there is one, and records dated facts about each person in an internal note, never a deduction or sensitive data
+  - Asks for two or three sample answers before drafting many, and does not take a sample as a yes to publish
   - Shows every answer in full and publishes only after a yes, from the profile that published the post
   - Reloads the post after each answer to check that it is inside the conversation, and redoes a detached one only once, after a yes
   - Does not comment on another account's post, answer direct messages, or moderate
