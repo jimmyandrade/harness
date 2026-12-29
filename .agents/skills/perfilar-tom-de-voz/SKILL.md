@@ -3,14 +3,15 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-negociacao
     - definir-vocabulario
-    - evoluir-habilidade
     - enviar-mensagem-no-whatsapp
+    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - rotular-item
+    - validar-plano-de-vocabulario
 ---
 
 # Perfilar tom de voz
@@ -69,7 +70,7 @@ Com `Termos a registrar` em `todos`, cada palavra, emoji e stop word da amostra 
 1. Leia de uma vez quais já existem no vocabulário. Termo que já existe não se muda: a nossa mensagem que usa um termo proibido é um achado para a pessoa, e não uma permissão.
 2. Tire nome de pessoa e de empresa, dado pessoal e erro de digitação.
 3. Separe o que sobrou em stop words, palavras comuns e marcas de estilo, como o alongamento e a abreviação.
-4. Mostre a quantidade de cada grupo e o nível proposto, e peça um sim por grupo, não por palavra.
+4. Mostre a quantidade de cada grupo, o nível proposto e os exemplos, e peça um sim por grupo, não por palavra.
 
 O resumo fica onde `Onde guardar o resumo do tom` manda, como as notas do contato no WhatsApp e o cadastro da pessoa. Com histórico entregue, grave o resumo nas notas do contato e na página da pessoa, e use-o nos próximos rascunhos. Quem for escrever para ela consulta esse resumo, por `redigir-com-tom-de-voz`.
 
@@ -83,7 +84,7 @@ Perfilar com um rascunho esperando o sim não tira o rascunho da vista. Na mesma
 
 ### Passo 6
 
-Conteúdo de conversa privada só serve para derivar o padrão. Nunca reproduza um trecho literal dele em outro contexto. Um link da amostra nunca entra no termo nem no exemplo: no lugar dele vai um marcador, como `[link da tarefa]`.
+Conteúdo de conversa privada serve para derivar o padrão e para dar exemplo aos termos. A frase real só sai da conversa para os `examples` do vocabulário, com marcador no lugar de nome e de dado pessoal, como `validar-plano-de-vocabulario` diz. Nunca reproduza um trecho literal dela em outro contexto, como o resumo do tom, uma mensagem, uma issue ou um PR. Um link da amostra nunca entra no termo nem no exemplo: no lugar dele vai um marcador, como `[link da tarefa]`.
 
 ### Passo 7
 
@@ -137,10 +138,10 @@ Se você deixar o rótulo ligado depois de a pessoa finalizar, a conversa parece
 
 ### Trecho privado reproduzido
 
-Se você citar uma mensagem da conversa privada para justificar um termo, o conteúdo privado aparece em outro contexto.
+Se você citar uma mensagem da conversa privada no resumo ou numa mensagem a outra pessoa, o conteúdo privado aparece em outro contexto.
 
 1. Descreva o padrão com suas palavras.
-2. Não cole trecho literal.
+2. Deixe o trecho literal só nos `examples` do vocabulário, com os marcadores.
 
 ## Exemplos de entrada e saída
 
@@ -156,7 +157,7 @@ Li o histórico inteiro, sem as nossas mensagens, e anotei o alcance: de março 
 
 ### Perfile como a Ana conversa comigo
 
-Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e "tá" e pede as coisas em forma de pergunta. Registrei termos curtos com a etiqueta dela e um resumo. Não citei nenhuma mensagem literal.
+Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e "tá" e pede as coisas em forma de pergunta. Registrei termos curtos com a etiqueta dela, cada um com a frase em que apareceu e `[nome]` no lugar dos nomes. O resumo não cita nenhuma mensagem.
 
 ## Casos-limite
 
@@ -175,7 +176,7 @@ Li o histórico da nossa conversa privada. Ela alonga as vogais, abrevia "pra" e
 - O perfil de uma pessoa não vale para outra, nem o de um canal para uma pessoa.
 - Uma palavra que usamos numa mensagem antiga parece aprovada. Ela pode ser proibida hoje: o vocabulário decide, e não a conversa.
 - Uma frase que a pessoa disse uma vez parece um padrão. Só entra no resumo o que se repete.
-- A conversa privada serve para derivar o padrão, nunca para ser citada.
+- A conversa privada parece não poder dar exemplo. A frase real entra nos `examples` de um vocabulário privado, com marcador, e em nenhum outro lugar.
 - O histórico entregue parece só contexto para o rascunho. Ele pede o perfil e o registro na fonte de dados na mesma rodada.
 - Uma conversa com o rótulo ligado parece perfil pronto. Ela ainda aprende: só a pessoa a finaliza.
 

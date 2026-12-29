@@ -3,7 +3,7 @@ name: validar-plano-de-vocabulario
 description: Use essa habilidade sempre que, ao cadastrar termos do vocabulário do tom de voz, for preciso validar os campos do plano antes de gravar, como categorias, motivo, descrição, exemplos e quem decidiu, mesmo sem dizer validar. NÃO use para cadastrar o termo, decidir o nível dele, gravar no vocabulário, nem inventar um campo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
     - classificar-estado-do-termo
     - definir-vocabulario
@@ -51,6 +51,7 @@ Valide o plano antes de gravar.
 - Um termo não é o próprio exemplo. A mesma grafia não entra duas vezes.
 - `term`, `examples`, `rejected` e `alternatives` nunca levam link real. No lugar do link, escreva um marcador entre colchetes, como `[link da tarefa]`. O endereço da página de origem fica em `source`. A escrita recusa o termo com `http://` ou `https://` nesses campos.
 - `state` é a permissão. `description` não repete o estado. Só a stop word, com `stop_word: true`, pode vir sem `state`.
+- Termo tirado de uma conversa, de um comentário ou de uma página leva em `examples` a frase real em que apareceu, salvo em `forbidden` e `strongly_discouraged`, em que ela vai em `rejected`. `source` não a substitui. Siga "Exemplo de conversa".
 - Exemplo de contexto e exemplo mais longo ficam em `examples`. Termo já cadastrado fica em `related`.
 - Documentação complementar só quando a pessoa pedir.
 - Validação falha: corrija e valide de novo. Não grave.
@@ -96,6 +97,16 @@ Se você completar descrição ou exemplo que a pessoa não deu, o vocabulário 
 1. Use só o que ela enviou.
 2. Se faltar campo, peça.
 3. Não grave até o plano fechar.
+
+### Exemplo de conversa
+
+Se você gravar só a `source`, o vocabulário diz de onde a palavra saiu e não mostra como ela é usada.
+
+1. Leve a frase como foi escrita. Uma frase pode servir a vários termos.
+2. Troque nome de pessoa, de empresa e de evento, perfil, telefone, e-mail e endereço por um marcador, como `[nome]`.
+3. Com o vocabulário num repositório privado, a frase de uma conversa privada pode entrar assim. Num repositório público, ou sem saber qual é, escreva uma frase adaptada e diga que ela é sua.
+4. O exemplo também vira uma linha, com o nível do termo. Corte o trecho que tem um termo proibido ou evitado, sem reescrever o resto.
+5. Termo sem frase que sirva fica sem exemplo: diga qual.
 
 ### Link real no exemplo
 

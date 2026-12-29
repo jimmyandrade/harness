@@ -1285,6 +1285,7 @@ How these skills relate is in `README.md`, in this folder.
   - Builds the plan for one language and hands each stage to classificar-estado-do-termo, validar-plano-de-vocabulario, and gravar-termos-no-vocabulario
   - Takes the language from the whole communication, not from the file at hand: an English e-mail goes to en, and an English word inside Portuguese text goes to pt-BR
   - Uses insert when the person is registering and does not name a mode, update when an existing term changes, and upsert when the batch does both
+  - Keeps the sentence where each term appeared and shows it as the example before the yes
   - Sends a question about a missing term or its variations to procurar-variacao-de-termo
   - Leaves writing brand text to redigir-com-tom-de-voz, and does not invent a term
   - Stores a labeled before-and-after pair as two terms in one batch: the before phrase is forbidden and points at the after phrase, which is allowed
@@ -1661,7 +1662,7 @@ Moves what a legacy skill page teaches into the harness skills.
   - Never changes a term that is already registered because an old message used it
   - Registers the concrete patterns with `definir-vocabulario` under the tag of the person or channel, preferring small reusable terms to whole phrases
   - Records where the sample came from, and shows the requester what it derived
-  - Never quotes a message from a private conversation in another context
+  - Uses a sentence from a private conversation only as an example in a private glossary, with placeholders, and never quotes it in another context
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing text, registering a loose term, and profiling without a request
@@ -2012,6 +2013,7 @@ Moves what a legacy skill page teaches into the harness skills.
   - Reports an expected field the person did not give as incomplete, and passes the Validação dos campos parameter as validation
   - Records who decided with an individual e-mail, never a shared role account, and keeps the history of a term in notes
   - Writes a placeholder, such as [link da tarefa], in place of a real link in the term and its examples, and keeps the address in source
+  - Gives a term taken from a conversation the real sentence as its example, with a placeholder for names and personal data, and an adapted sentence when the glossary is not in a private repository
   - Refuses to write when the validation fails, and does not invent a field
 - **Test Criteria**:
   - [x] The skill is present at that path

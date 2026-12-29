@@ -770,6 +770,7 @@ flowchart LR
   perfilar_tom_de_voz --> enviar_mensagem_no_whatsapp
   perfilar_tom_de_voz --> redigir_com_tom_de_voz
   perfilar_tom_de_voz --> rotular_item
+  perfilar_tom_de_voz --> validar_plano_de_vocabulario
   pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
   pesquisar_compra --> definir_negociacao
