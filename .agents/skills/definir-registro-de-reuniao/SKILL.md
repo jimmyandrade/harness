@@ -3,7 +3,7 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.17.4"
+  version: "0.18.0"
   related:
     - definir-agenda
     - definir-grafia
@@ -144,7 +144,9 @@ Depois de cada confirmação, a mesma mensagem já traz o próximo pendente com 
 
 ### Passo 8
 
-Toda reunião registrada ou corrigida em arquivo local ganha uma linha no índice, com data, horário, título, participantes e o nome do registro, em ordem de data. No Notion, as propriedades da página fazem esse papel. No Confluence, a árvore de páginas sob o endereço dos registros faz. No Google Drive, a pasta faz, e só um documento fora da pasta ganha uma linha com o link no documento de índice. Nesses casos não há linha a escrever. Nunca deixe um registro fora do índice. Quando a pessoa pede o comentário nas tarefas que a reunião cita, siga `preparar-tarefa-do-pull-request`, com só o que o resumo diz e sem trecho da transcrição.
+Toda reunião registrada ou corrigida em arquivo local ganha uma linha no índice, com data, horário, título, participantes e o nome do registro, em ordem de data. No Notion, as propriedades da página fazem esse papel. No Confluence, a árvore de páginas sob o endereço dos registros faz. No Google Drive, a pasta faz, e só um documento fora da pasta ganha uma linha com o link no documento de índice. Nesses casos não há linha a escrever. Nunca deixe um registro fora do índice.
+
+Quando a pessoa pede o comentário nas tarefas que a reunião cita, siga `preparar-tarefa-do-pull-request`, do plugin `engineering`, ou comente pela ferramenta do rastreador, com só o que o resumo diz e sem trecho da transcrição.
 A ata publicada num destino compartilhado segue `publicar-ata-de-reuniao`.
 
 ### Passo 9

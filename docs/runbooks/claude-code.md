@@ -54,7 +54,13 @@ REPO="$(jq -r --arg m "$MARKETPLACE" '.extraKnownMarketplaces[$m].source.repo' .
 "$CLAUDE" plugin install "core@$MARKETPLACE" --scope project
 ```
 
-Check: the last command prints `Successfully installed plugin: core@<marketplace> (scope: project)`. When `.claude/settings.json` only changes in formatting, discard that change.
+A project that writes code also installs the `engineering` plugin, which the core does not load. A business marketplace lists it first, as [Move to 2.0](migrate-to-2.md#list-the-plugin-in-a-business-marketplace) shows.
+
+```bash
+"$CLAUDE" plugin install "engineering@$MARKETPLACE" --scope project
+```
+
+Check: each install prints `Successfully installed plugin: <plugin>@<marketplace> (scope: project)`. When `.claude/settings.json` only changes in formatting, discard that change.
 
 ## Confirm in a new session
 

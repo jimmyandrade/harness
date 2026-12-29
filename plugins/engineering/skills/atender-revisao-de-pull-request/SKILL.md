@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.30.0"
+  version: "0.30.1"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -99,7 +99,11 @@ Valide antes de commitar, com o que `levantar-ambiente-do-repositorio` achar par
 ### Passo 5
 
 Corrija na branch do PR, seguindo `criar-commit`, com a mensagem dizendo o que mudou e nunca "ajustes da revisão". Um commit por assunto quando as mudanças forem independentes. Não reescreva o conteúdo dos commits que já estão no PR por conta própria.
-Se a branch estiver atrás da base, atualize antes de aplicar, na cópia separada. Siga `atualizar-branch-do-pull-request`: rebase sobre a base remota, resolva o conflito nos commits rebaseados e substitua a branch publicada. O atendimento já autoriza essa substituição. Não avise e não peça. Se há pull requests abertos empilhados em cima, atualize cada branch de cima na mesma cópia, na ordem, para o diff de cada um continuar só com os arquivos daquela pergunta. A branch aberta no clone da pessoa não é reescrita lá: a publicada anda, e o relatório diz que a pasta ficou no commit antigo. Envie a branch, seguindo `criar-pull-request`, antes de responder, para o commit citado já estar no PR. Depois desse push, uma vez, confira o título e a descrição. Não confira a cada commit. Se um dos dois deixou de contar o que a branch faz, atualize os dois, como `criar-pull-request` manda.
+Se a branch estiver atrás da base, atualize antes de aplicar, na cópia separada. Siga `atualizar-branch-do-pull-request`: rebase sobre a base remota, resolva o conflito nos commits rebaseados e substitua a branch publicada. O atendimento já autoriza essa substituição. Não avise e não peça.
+
+Se há pull requests abertos empilhados em cima, atualize cada branch de cima na mesma cópia, na ordem, para o diff de cada um continuar só com os arquivos daquela pergunta. A branch aberta no clone da pessoa não é reescrita lá: a publicada anda, e o relatório diz que a pasta ficou no commit antigo.
+
+Envie a branch, seguindo `criar-pull-request`, antes de responder, para o commit citado já estar no PR. Depois desse push, uma vez, confira o título e a descrição. Não confira a cada commit. Se um dos dois deixou de contar o que a branch faz, atualize os dois, como `criar-pull-request` manda.
 
 Se a decisão vale além deste PR, grave a lição nas instruções do projeto e commite antes de responder. Uma recusa que vai se repetir também entra. Correção pontual fica só na resposta. Regra de negócio ou de um repositório fica nas skills do projeto ou nas instruções dele, e o harness core nunca a recebe.
 

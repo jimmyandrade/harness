@@ -4,7 +4,7 @@ description: Configura um harness de negócio novo seguindo os runbooks do core,
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.6.0"
   related:
     - levantar-ambiente-do-repositorio
     - definir-issue-do-github
@@ -36,7 +36,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Confirme que o repositório aberto é um harness de negócio novo, com `Papel do repositório atual` em `harness`.
 O core já está configurado: no repositório do core, diga isso e não mude nada.
-Siga `levantar-ambiente-do-repositorio` e leia a ficha antes do primeiro passo.
+Siga `levantar-ambiente-do-repositorio`, do plugin `engineering`, e leia a ficha antes do primeiro passo.
+Sem o plugin, leia as instruções do projeto, o manifesto e o arquivo de versão do runtime.
 
 ### Passo 2
 
@@ -97,7 +98,7 @@ No GitHub App da release, confira além do runbook:
 
 ### Passo 6
 
-Quando uma tela difere do runbook, guarde os prints, os do próprio agente quando ele opera o navegador, e, ao terminar, abra a issue por `definir-issue-do-github` e o pull request por `criar-pull-request` no core.
+Quando uma tela difere do runbook, guarde os prints, os do próprio agente quando ele opera o navegador, e, ao terminar, abra a issue por `definir-issue-do-github` e o pull request por `criar-pull-request` no core. As duas vêm do plugin `engineering`: sem ele, entregue o texto pronto da issue à pessoa.
 Recorte cada print na área que importa e tire nome de pessoa, de negócio, de espaço de trabalho, de espaço de equipe e de conexão.
 Um print com segredo visível não entra: peça outro.
 

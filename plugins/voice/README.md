@@ -21,8 +21,6 @@ flowchart LR
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
   end
   subgraph core["Core"]
-    criar_commit["criar-commit"]
-    criar_pull_request["criar-pull-request"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
@@ -31,6 +29,10 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     rotular_item["rotular-item"]
+  end
+  subgraph engineering["engineering"]
+    criar_commit["criar-commit"]
+    criar_pull_request["criar-pull-request"]
   end
   subgraph retail["retail"]
     escrever_texto_de_produto["escrever-texto-de-produto"]

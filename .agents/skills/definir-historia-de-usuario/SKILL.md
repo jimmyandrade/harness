@@ -3,7 +3,7 @@ name: definir-historia-de-usuario
 description: Escreve, revisa e refina a história de usuário de uma demanda que muda a experiência de uma pessoa em qualquer ponto de contato do negócio, não só no site, com os critérios de aceitação e todos os textos da interface no tom de voz. Usada quando a demanda afeta um cliente, um público ou um parceiro, mesmo sem dizer história. NÃO serve para cadastrar a tarefa, abrir a issue nem triar a demanda.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - definir-issue-do-github
     - definir-tarefa
@@ -63,7 +63,7 @@ Quando a história nasce de um bug, como um erro, um print, um vídeo, um regist
 
 ### Passo 6
 
-Quando a entrega sai, cada critério de aceitação vira um requisito numerado no `spec.md` da funcionalidade, como `escrever-documento-do-repositorio` manda. A história continua na tarefa como registro da demanda.
+Quando a entrega sai, cada critério de aceitação vira um requisito numerado no `spec.md` da funcionalidade, no modelo de saída `especificacao-de-funcionalidade`. Com o plugin `engineering`, siga `escrever-documento-do-repositorio`. A história continua na tarefa como registro da demanda.
 
 ### Passo 7
 
@@ -107,7 +107,7 @@ O print foi para a propriedade de evidência, e o corpo da tarefa ficou com a hi
 
 ## Casos-limite
 
-- A demanda não muda a experiência de ninguém, como uma troca de biblioteca: não é história. Siga `definir-tarefa` ou `definir-issue-do-github`.
+- A demanda não muda a experiência de ninguém, como uma troca de biblioteca: não é história. Siga `definir-tarefa`, ou `definir-issue-do-github` com o plugin `engineering`.
 - A história não tem tela, etapa nem formulário: a seção de textos da interface sai.
 - O nome de uma propriedade não está nos parâmetros nem no mapeamento de dados do projeto: pergunte antes de gravar.
 - A tarefa já tem uma história no corpo: revise essa, sem escrever outra embaixo.

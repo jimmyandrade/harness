@@ -4,7 +4,7 @@ description: Sincroniza o status de tarefas, cards ou issues com o estado do pul
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   models:
     - relato-de-status-da-tarefa
   related:
@@ -75,7 +75,7 @@ Busca pela chave traz PR que só cita a chave: abra o título e o corpo antes de
 Partindo do pull request, compare o assunto dele com o título de cada tarefa aberta.
 Ligação feita só pelo assunto entra no plano marcada como "ligada pelo assunto".
 
-Veja o estado de cada PR como no primeiro passo de `levantar-contexto-do-pull-request`: aberto, mesclado ou fechado, rascunho ou pronto, e as etiquetas.
+Veja o estado de cada PR: aberto, mesclado ou fechado, rascunho ou pronto, e as etiquetas.
 
 ```mermaid
 flowchart LR

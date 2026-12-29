@@ -17,6 +17,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Skills come from `.agents/skills/`. Each one arrives after its audit
   - Its own agents are in `plugins/core/agents/`, listed one by one in `plugin.json`, as ADR 0042 decides
   - Until 2.0 it also loads the skills of `plugins/finance/skills/`, `plugins/retail/skills/`, `plugins/travel/skills/`, `plugins/content/skills/`, `plugins/opportunities/skills/`, `plugins/photos/skills/`, `plugins/relationship/skills/`, `plugins/home/skills/` and `plugins/voice/skills/`, and the agents of `plugins/finance/agents/`, `plugins/retail/agents/`, `plugins/travel/agents/`, `plugins/content/agents/`, `plugins/opportunities/agents/`, `plugins/photos/agents/` and `plugins/relationship/agents/`, and `cadastrar-foto-de-moda`, `cadastrar-midia-bruta`, `tratar-foto-de-moda`, and `gerar-foto-de-moda` of the `fashion` plugin, `definir-fonograma` and `definir-obra-musical` of `music`, and `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso` of `production`, each by its own folder, listed in its `plugin.json`, so every `core:<name>` that existed keeps working after the move to the area plugins
+  - It does not load the skills of `plugins/engineering/skills/`, as ADR 0045 decides. `docs/runbooks/migrate-to-2.md` has the new names
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
   - `Forma do harness` is `repositório próprio`, `repositório existente`, or `próprio e repositórios`. The role of the open repository is `harness` or `projeto`. `global` uses this plugin as the single install and adds no files to that repository. A project role in `próprio e repositórios` installs the business harness and the core. `INSTALL.md` explains how that differs from the glossary and the skills folder
@@ -134,6 +135,19 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Test Criteria**:
   - [x] The marketplace lists both plugins with the core as dependency, and the core lists only the four skills that came from it
   - [x] Every agent file has a name and a description, and none is in the root `agents/` folder
+
+### engineering
+- **Stability**: experimental
+- **Description**: Area plugin with the 30 skills to write software in a repository: commits, code, tests, issues, pull requests, code review, repository documents, visual evidence, accessibility, and post-mortems (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/engineering`, `strict: false`, skills from `./skills/`, and the core as dependency. It has no agents
+  - The core does not load it, so `core:criar-commit` is now `engineering:criar-commit`, and a project that writes code enables the plugin. ADR 0045 says why, and `docs/runbooks/migrate-to-2.md` how
+  - Keeps its skill entries in the `FEATURES.md` at its root, the graph of its skills in the `README.md` there, and the output models that only its skills use in `assets/templates/`
+  - The skills about tasks, decisions, meetings, and writing skills stay in the core. Where one cites a skill of this plugin, it also says what to do without it
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency, and no core manifest lists its folder
+  - [x] A skill name lives in one folder only
+  - [ ] Installing the plugin next to the core shows the 30 skills as `engineering:<name>`
 
 ### vocabulary
 - **Stability**: experimental

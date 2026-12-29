@@ -3,7 +3,7 @@ name: levantar-contexto-do-pull-request
 description: Levanta o contexto de um pull request antes de revisar, responder ou ajustar. Cobre o estado, as convenções do repositório, os comentários já feitos, o card e as conversas ligados, o propósito e o trabalho parecido. Usada em PR de outra pessoa e no seu. Não serve para revisar o diff nem publicar texto.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.11.2"
   related:
     - criar-pull-request
     - definir-registro-de-reuniao
@@ -51,7 +51,9 @@ Compare o título e a descrição de cada uma com o assunto.
 Se só uma combina, siga com ela e diga na primeira frase que o número veio trocado e qual você usou.
 Se mais de uma combina, ou nenhuma, mostre as candidatas com o título e pergunte qual vale, sem seguir com nenhuma.
 
-Um PR aberto sem rótulo recebe um antes de qualquer proposta de merge. Escolha o rótulo que descreve a mudança pelo tipo do Conventional Commits, como `criar-pull-request` manda: `fix` usa o de bug, `docs` o de documentação. Sem tipo no título, o tipo segue o que a mudança faz. Com `Rótulo do PR sem rótulo` em `aplicar` e permissão de escrita, siga `rotular-item` para o PR, com essa escolha e `Criar rótulo que falta` em `não`, e diga qual rótulo ficou. Com `sugerir`, sem permissão ou sem rótulo que sirva, sugira o rótulo, o mais próximo ou um novo, e pergunte. A proposta de merge espera o rótulo.
+Um PR aberto sem rótulo recebe um antes de qualquer proposta de merge. Escolha o rótulo que descreve a mudança pelo tipo do Conventional Commits, como `criar-pull-request` manda: `fix` usa o de bug, `docs` o de documentação. Sem tipo no título, o tipo segue o que a mudança faz.
+
+Com `Rótulo do PR sem rótulo` em `aplicar` e permissão de escrita, siga `rotular-item` para o PR, com essa escolha e `Criar rótulo que falta` em `não`, e diga qual rótulo ficou. Com `sugerir`, sem permissão ou sem rótulo que sirva, sugira o rótulo, o mais próximo ou um novo, e pergunte. A proposta de merge espera o rótulo.
 
 Leia a descrição do PR por inteiro, o corpo e não só o título: ela diz o escopo, o que ficou fora, o que está simulado ou atrás de uma chave de funcionalidade e como testar.
 Registre na ficha que a descrição foi lida, para quem revisa poder dizer isso com verdade.

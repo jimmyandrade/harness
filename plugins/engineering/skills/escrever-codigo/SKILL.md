@@ -3,7 +3,7 @@ name: escrever-codigo
 description: Aplica as preferências de código da pessoa antes de escrever ou alterar código, como comentários, tokens de design, estilo inline e o que fazer antes de criar um componente. Usada quando uma mudança vai escrever ou alterar código, inclusive quando o pedido é implementar uma issue. Não serve para testes, para commit nem para decidir a arquitetura. O pedido de implementar só termina quando a resposta tem o link do pull request.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.17.1"
   related:
     - comparar-interface-com-o-design
     - criar-commit
@@ -43,7 +43,9 @@ Siga `Cópia de trabalho` antes de escrever. Com `worktree`, o ideal, crie um gi
 
 Se a demanda é uma issue ou uma tarefa, leia antes os detalhes dela com `procurar-tarefa`.
 
-Chame `levantar-ambiente-do-repositorio` para achar a convenção de código e as habilidades do repositório, nas instruções do projeto e nas habilidades do próprio repositório. Ela vale mais que qualquer preferência desta habilidade. Diga à pessoa quando uma preferência dela contraria o repositório e siga o repositório. Se a demanda é uma issue do rastreador, siga `preparar-tarefa-do-pull-request` para conferir se a descrição está no modelo do tipo antes de escrever. Não escreva código enquanto a descrição estiver fora do modelo. Antes de escrever o código, siga `escrever-teste`: com TDD, o padrão dela, o teste que falha vem primeiro, e o código é o que o faz passar.
+Chame `levantar-ambiente-do-repositorio` para achar a convenção de código e as habilidades do repositório, nas instruções do projeto e nas habilidades do próprio repositório. Ela vale mais que qualquer preferência desta habilidade. Diga à pessoa quando uma preferência dela contraria o repositório e siga o repositório. Se a demanda é uma issue do rastreador, siga `preparar-tarefa-do-pull-request` para conferir se a descrição está no modelo do tipo antes de escrever. Não escreva código enquanto a descrição estiver fora do modelo.
+
+Antes de escrever o código, siga `escrever-teste`: com TDD, o padrão dela, o teste que falha vem primeiro, e o código é o que o faz passar.
 
 Toda escolha de convenção que o código pede, como o nome de uma constante, de um arquivo ou de um tipo, a estrutura da pasta e a forma de um export, sai do repositório e nunca do hábito.
 Antes de escolher, procure a regra nas instruções do projeto, nas habilidades e nos guias do repositório, e leia a que achar.
@@ -56,7 +58,9 @@ Diga o autor, a data e o commit de cada linha, e diga também quem só passou pe
 
 ### Passo 2
 
-Siga `Comentários no código`. Com um valor vazio, não comente o que o código já diz. Escreva os comentários no `Idioma dos comentários`. O comentário que explica uma função, um teste, uma constante ou outra declaração vai num bloco de documentação logo acima dela, como `/** */` do JSDoc em JavaScript e TypeScript, mesmo com uma frase só. O comentário de linha, como `//`, fica para uma frase curta que cabe numa linha, dentro do corpo. Várias linhas de `//` seguidas viram um bloco de documentação. Uma diretiva para uma ferramenta, como desligar uma regra de lint numa linha, continua sendo comentário de linha, com o motivo.
+Siga `Comentários no código`. Com um valor vazio, não comente o que o código já diz. Escreva os comentários no `Idioma dos comentários`. O comentário que explica uma função, um teste, uma constante ou outra declaração vai num bloco de documentação logo acima dela, como `/** */` do JSDoc em JavaScript e TypeScript, mesmo com uma frase só.
+
+O comentário de linha, como `//`, fica para uma frase curta que cabe numa linha, dentro do corpo. Várias linhas de `//` seguidas viram um bloco de documentação. Uma diretiva para uma ferramenta, como desligar uma regra de lint numa linha, continua sendo comentário de linha, com o motivo.
 
 ### Passo 3
 

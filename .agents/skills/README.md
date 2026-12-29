@@ -12,7 +12,6 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph core["Core"]
     abordar_contato["abordar-contato"]
-    acompanhar_fila_de_revisao["acompanhar-fila-de-revisao"]
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
     acompanhar_resposta_no_whatsapp["acompanhar-resposta-no-whatsapp"]
     acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
@@ -20,16 +19,11 @@ flowchart LR
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
-    atender_revisao_de_pull_request["atender-revisao-de-pull-request"]
-    atualizar_branch_do_pull_request["atualizar-branch-do-pull-request"]
     atualizar_cadastro_fiscal["atualizar-cadastro-fiscal"]
     auditar_tarefas["auditar-tarefas"]
-    avaliar_atualizacoes_de_dependencia["avaliar-atualizacoes-de-dependencia"]
     bloquear_remetente_de_spam["bloquear-remetente-de-spam"]
     capturar_perfil_social["capturar-perfil-social"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
-    classificar_melhoria_tecnica["classificar-melhoria-tecnica"]
-    comparar_interface_com_o_design["comparar-interface-com-o-design"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     concluir_tarefa["concluir-tarefa"]
@@ -39,10 +33,7 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     convidar_para_evento["convidar-para-evento"]
     corrigir_mensagem_enviada["corrigir-mensagem-enviada"]
-    criar_commit["criar-commit"]
-    criar_copia_de_trabalho["criar-copia-de-trabalho"]
     criar_habilidade["criar-habilidade"]
-    criar_pull_request["criar-pull-request"]
     definir_agenda["definir-agenda"]
     definir_agenda_de_popstar["definir-agenda-de-popstar"]
     definir_aplicacao_textil["definir-aplicacao-textil"]
@@ -66,7 +57,6 @@ flowchart LR
     definir_historia_de_usuario["definir-historia-de-usuario"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
-    definir_issue_do_github["definir-issue-do-github"]
     definir_janela_de_contato["definir-janela-de-contato"]
     definir_jornada_de_producao["definir-jornada-de-producao"]
     definir_link_rastreavel["definir-link-rastreavel"]
@@ -77,7 +67,6 @@ flowchart LR
     definir_okr["definir-okr"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_post_mortem["definir-post-mortem"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_referencia_cultural["definir-referencia-cultural"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
@@ -97,16 +86,10 @@ flowchart LR
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_canal_de_resposta["escolher-canal-de-resposta"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
-    escrever_codigo["escrever-codigo"]
     escrever_data["escrever-data"]
-    escrever_documento_do_repositorio["escrever-documento-do-repositorio"]
     escrever_link["escrever-link"]
-    escrever_teste["escrever-teste"]
-    escrever_texto_da_revisao["escrever-texto-da-revisao"]
     escrever_valor_monetario["escrever-valor-monetario"]
     extrair_tarefas_da_reuniao["extrair-tarefas-da-reuniao"]
-    fatiar_pull_request["fatiar-pull-request"]
-    fechar_pull_request["fechar-pull-request"]
     formalizar_decisao["formalizar-decisao"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     garantir_ingresso["garantir-ingresso"]
@@ -115,23 +98,17 @@ flowchart LR
     investigar_problema["investigar-problema"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
-    levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
-    levantar_contexto_do_pull_request["levantar-contexto-do-pull-request"]
     levantar_fatos_na_fonte["levantar-fatos-na-fonte"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
-    limpar_copias_de_trabalho["limpar-copias-de-trabalho"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
     medir_habilidade["medir-habilidade"]
     mencionar_pessoa["mencionar-pessoa"]
-    mesclar_pull_request["mesclar-pull-request"]
     mesclar_registro["mesclar-registro"]
     migrar_habilidade_legada["migrar-habilidade-legada"]
     organizar_emails["organizar-emails"]
     pedir_cotacao_ao_fornecedor["pedir-cotacao-ao-fornecedor"]
-    pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]
     pesquisar_compra["pesquisar-compra"]
-    preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -139,20 +116,15 @@ flowchart LR
     procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_email["procurar-email"]
-    procurar_pedido_de_revisao["procurar-pedido-de-revisao"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     procurar_tarefa["procurar-tarefa"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
-    publicar_resposta_de_revisao["publicar-resposta-de-revisao"]
-    publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
     rascunhar_pedido_de_suporte["rascunhar-pedido-de-suporte"]
     realizar_compra["realizar-compra"]
     reconhecer_imagem["reconhecer-imagem"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
-    registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
-    registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
     revisar_habilidade["revisar-habilidade"]
     revisar_respostas_salvas["revisar-respostas-salvas"]
@@ -162,12 +134,10 @@ flowchart LR
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
     sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     testar_habilidade["testar-habilidade"]
-    testar_ponta_a_ponta["testar-ponta-a-ponta"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     triar_conversas["triar-conversas"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
-    validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
   abordar_contato --> definir_empresa
@@ -175,12 +145,6 @@ flowchart LR
   abordar_contato --> definir_negociacao
   abordar_contato --> definir_pessoa
   abordar_contato --> diagnosticar_funil
-  acompanhar_fila_de_revisao --> atender_revisao_de_pull_request
-  acompanhar_fila_de_revisao --> enviar_mensagem_no_slack
-  acompanhar_fila_de_revisao --> levantar_contexto_do_pull_request
-  acompanhar_fila_de_revisao --> priorizar_itens
-  acompanhar_fila_de_revisao --> procurar_pedido_de_revisao
-  acompanhar_fila_de_revisao --> publicar_revisao_de_codigo
   acompanhar_producao_de_produto_fisico --> anexar_arquivo_no_notion
   acompanhar_producao_de_produto_fisico --> definir_tarefa
   acompanhar_producao_de_produto_fisico --> identificar_duplicata
@@ -215,32 +179,8 @@ flowchart LR
   anexar_arquivo_no_whatsapp --> ler_conversa_no_whatsapp
   anexar_arquivo_no_whatsapp --> realizar_compra
   anexar_arquivo_no_whatsapp --> usar_whatsapp_web
-  atender_revisao_de_pull_request --> atualizar_branch_do_pull_request
-  atender_revisao_de_pull_request --> criar_commit
-  atender_revisao_de_pull_request --> criar_pull_request
-  atender_revisao_de_pull_request --> escrever_link
-  atender_revisao_de_pull_request --> escrever_teste
-  atender_revisao_de_pull_request --> fatiar_pull_request
-  atender_revisao_de_pull_request --> fechar_pull_request
-  atender_revisao_de_pull_request --> levantar_ambiente_do_repositorio
-  atender_revisao_de_pull_request --> levantar_contexto_do_pull_request
-  atender_revisao_de_pull_request --> mencionar_pessoa
-  atender_revisao_de_pull_request --> mesclar_pull_request
-  atender_revisao_de_pull_request --> preparar_tarefa_do_pull_request
-  atender_revisao_de_pull_request --> priorizar_itens
-  atender_revisao_de_pull_request --> publicar_resposta_de_revisao
-  atender_revisao_de_pull_request --> publicar_revisao_de_codigo
-  atender_revisao_de_pull_request --> registrar_evidencia_visual
-  atender_revisao_de_pull_request --> rotular_item
-  atualizar_branch_do_pull_request --> atender_revisao_de_pull_request
-  atualizar_branch_do_pull_request --> criar_pull_request
-  atualizar_branch_do_pull_request --> fechar_pull_request
   auditar_tarefas --> concluir_tarefa
   auditar_tarefas --> definir_tarefa
-  avaliar_atualizacoes_de_dependencia --> atender_revisao_de_pull_request
-  avaliar_atualizacoes_de_dependencia --> criar_commit
-  avaliar_atualizacoes_de_dependencia --> criar_pull_request
-  avaliar_atualizacoes_de_dependencia --> mesclar_pull_request
   bloquear_remetente_de_spam --> definir_filtro_de_email
   bloquear_remetente_de_spam --> organizar_emails
   bloquear_remetente_de_spam --> procurar_email
@@ -248,11 +188,6 @@ flowchart LR
   capturar_perfil_social --> definir_perfil_social
   capturar_perfil_social --> reconhecer_imagem
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
-  capturar_tela_de_passo_a_passo --> registrar_evidencia_visual
-  classificar_melhoria_tecnica --> priorizar_itens
-  comparar_interface_com_o_design --> escrever_codigo
-  comparar_interface_com_o_design --> publicar_revisao_de_codigo
-  comparar_interface_com_o_design --> validar_acessibilidade_da_interface
   comparar_mensagem_enviada --> enviar_mensagem_no_slack
   comunicar_novidade_do_produto --> enviar_mensagem_no_whatsapp
   concluir_tarefa --> definir_tarefa
@@ -264,9 +199,6 @@ flowchart LR
   conferir_mensagem_contra_a_conversa --> redigir_mensagem_para_uma_pessoa
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
-  configurar_harness_de_negocio --> criar_pull_request
-  configurar_harness_de_negocio --> definir_issue_do_github
-  configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   convidar_para_evento --> acompanhar_resposta_no_whatsapp
@@ -279,32 +211,10 @@ flowchart LR
   convidar_para_evento --> ler_conversa_no_whatsapp
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
-  criar_commit -.-> atualizar_branch_do_pull_request
-  criar_commit -.-> criar_pull_request
-  criar_commit -.-> fatiar_pull_request
-  criar_commit -.-> mesclar_pull_request
-  criar_commit -.-> sincronizar_status_da_tarefa
-  criar_copia_de_trabalho --> criar_commit
-  criar_copia_de_trabalho --> criar_habilidade
-  criar_copia_de_trabalho --> criar_pull_request
-  criar_copia_de_trabalho --> levantar_ambiente_do_repositorio
-  criar_copia_de_trabalho --> limpar_copias_de_trabalho
-  criar_habilidade --> criar_commit
-  criar_habilidade --> criar_pull_request
   criar_habilidade --> definir_arquivos_da_habilidade
   criar_habilidade --> descrever_habilidade_ou_schema
   criar_habilidade --> medir_habilidade
   criar_habilidade --> testar_habilidade
-  criar_pull_request --> atualizar_branch_do_pull_request
-  criar_pull_request --> criar_commit
-  criar_pull_request --> escrever_link
-  criar_pull_request --> fatiar_pull_request
-  criar_pull_request --> mesclar_pull_request
-  criar_pull_request --> registrar_evidencia_visual
-  criar_pull_request --> registrar_resultados_da_validacao_na_tarefa
-  criar_pull_request --> rotular_item
-  criar_pull_request --> sincronizar_status_da_tarefa
-  criar_pull_request --> validar_acessibilidade_da_interface
   definir_agenda --> convidar_para_evento
   definir_agenda --> definir_agenda_de_popstar
   definir_agenda --> definir_convidado
@@ -395,15 +305,11 @@ flowchart LR
   definir_grafia --> definir_pessoa
   definir_grafia --> identificar_duplicata
   definir_grafia --> mesclar_registro
-  definir_historia_de_usuario --> definir_issue_do_github
   definir_historia_de_usuario --> definir_tarefa
-  definir_historia_de_usuario --> escrever_documento_do_repositorio
   definir_historia_de_usuario --> procurar_tarefa
   definir_idioma_da_conversa --> definir_pessoa
   definir_instrucoes_do_projeto --> criar_habilidade
   definir_instrucoes_do_projeto --> escrever_link
-  definir_issue_do_github --> criar_pull_request
-  definir_issue_do_github --> levantar_ambiente_do_repositorio
   definir_janela_de_contato --> definir_pessoa
   definir_janela_de_contato --> escrever_data
   definir_jornada_de_producao --> definir_agenda
@@ -450,7 +356,6 @@ flowchart LR
   definir_pessoa --> ler_conversa_no_whatsapp
   definir_pessoa --> mencionar_pessoa
   definir_pessoa --> usar_whatsapp_web
-  definir_post_mortem --> definir_tarefa
   definir_recurso_de_aprendizado --> definir_agenda
   definir_recurso_de_aprendizado --> escrever_data
   definir_recurso_de_aprendizado --> procurar_agenda
@@ -465,7 +370,6 @@ flowchart LR
   definir_registro_de_reuniao --> identificar_duplicata
   definir_registro_de_reuniao --> levantar_gravacoes_de_reunioes
   definir_registro_de_reuniao --> mesclar_registro
-  definir_registro_de_reuniao --> preparar_tarefa_do_pull_request
   definir_registro_de_reuniao --> procurar_agenda
   definir_registro_de_reuniao --> publicar_ata_de_reuniao
   definir_requisito_de_compra --> identificar_duplicata
@@ -474,7 +378,6 @@ flowchart LR
   definir_reserva --> definir_agenda_de_popstar
   definir_reserva --> revisar_uso_do_tempo
   definir_reserva --> sincronizar_cronograma
-  definir_rotina --> acompanhar_fila_de_revisao
   definir_rotina --> acompanhar_resposta_no_whatsapp
   definir_rotina --> ler_conversa_no_whatsapp
   definir_rotina --> usar_whatsapp_web
@@ -502,8 +405,6 @@ flowchart LR
   delegar_aviso_de_plataforma --> organizar_emails
   delegar_aviso_de_plataforma --> procurar_tarefa
   delegar_aviso_de_plataforma --> rotular_item
-  descrever_habilidade_ou_schema --> criar_commit
-  descrever_habilidade_ou_schema --> criar_pull_request
   descrever_habilidade_ou_schema --> revisar_habilidade
   descrever_habilidade_ou_schema --> testar_habilidade
   diagnosticar_funil --> abordar_contato
@@ -525,7 +426,6 @@ flowchart LR
   enviar_mensagem_no_slack --> enviar_mensagem_no_whatsapp
   enviar_mensagem_no_slack --> escrever_link
   enviar_mensagem_no_slack --> formatar_texto_no_navegador
-  enviar_mensagem_no_slack --> pedir_revisao_de_pr_no_slack
   enviar_mensagem_no_whatsapp --> acompanhar_resposta_no_whatsapp
   enviar_mensagem_no_whatsapp --> anexar_arquivo_no_whatsapp
   enviar_mensagem_no_whatsapp --> conferir_mensagem_contra_a_conversa
@@ -548,51 +448,18 @@ flowchart LR
   escolher_canal_de_resposta --> escrever_link
   escolher_canal_de_resposta --> redigir_mensagem_para_uma_pessoa
   escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
-  escrever_codigo --> comparar_interface_com_o_design
-  escrever_codigo --> criar_commit
-  escrever_codigo --> criar_pull_request
-  escrever_codigo --> definir_issue_do_github
-  escrever_codigo --> escrever_teste
-  escrever_codigo --> levantar_ambiente_do_repositorio
-  escrever_codigo --> preparar_tarefa_do_pull_request
-  escrever_codigo --> procurar_tarefa
-  escrever_link --> criar_pull_request
   escrever_link --> enviar_mensagem_no_slack
   escrever_link --> ler_conversa_no_whatsapp
-  escrever_link --> publicar_resposta_de_revisao
-  escrever_link --> publicar_revisao_de_codigo
-  escrever_teste --> criar_commit
-  escrever_teste --> escrever_codigo
-  escrever_teste --> levantar_ambiente_do_repositorio
-  escrever_texto_da_revisao --> definir_idioma_da_conversa
-  escrever_texto_da_revisao --> levantar_contexto_do_pull_request
-  escrever_texto_da_revisao --> publicar_resposta_de_revisao
-  escrever_texto_da_revisao --> publicar_revisao_de_codigo
   extrair_tarefas_da_reuniao --> definir_registro_de_reuniao
   extrair_tarefas_da_reuniao --> definir_tarefa
   extrair_tarefas_da_reuniao --> identificar_duplicata
   extrair_tarefas_da_reuniao --> procurar_tarefa
-  fatiar_pull_request --> atender_revisao_de_pull_request
-  fatiar_pull_request --> atualizar_branch_do_pull_request
-  fatiar_pull_request --> criar_commit
-  fatiar_pull_request --> criar_pull_request
-  fatiar_pull_request --> fechar_pull_request
-  fatiar_pull_request --> mesclar_pull_request
-  fechar_pull_request --> atender_revisao_de_pull_request
-  fechar_pull_request --> atualizar_branch_do_pull_request
-  fechar_pull_request --> criar_pull_request
-  fechar_pull_request --> fatiar_pull_request
-  fechar_pull_request --> limpar_copias_de_trabalho
-  fechar_pull_request --> mesclar_pull_request
-  fechar_pull_request --> sincronizar_status_da_tarefa
   formalizar_decisao --> anexar_arquivo_no_whatsapp
-  formalizar_decisao --> criar_pull_request
   formalizar_decisao --> definir_registro_de_reuniao
+  formalizar_decisao --> definir_tarefa
   formalizar_decisao --> enviar_mensagem_no_slack
   formalizar_decisao --> escrever_link
   formalizar_decisao --> ler_conversa_no_whatsapp
-  formalizar_decisao --> preparar_tarefa_do_pull_request
-  formalizar_decisao --> registrar_evidencia_visual
   formatar_texto_no_navegador --> enviar_mensagem_no_slack
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
@@ -610,7 +477,6 @@ flowchart LR
   investigar_problema --> acompanhar_retornos_pendentes
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
-  investigar_problema --> definir_post_mortem
   investigar_problema --> definir_tarefa
   investigar_problema --> enviar_email
   investigar_problema --> enviar_mensagem_no_whatsapp
@@ -650,16 +516,6 @@ flowchart LR
   ler_conversa_no_whatsapp --> transcrever_audio_e_video
   ler_conversa_no_whatsapp --> triar_conversas
   ler_conversa_no_whatsapp --> usar_whatsapp_web
-  levantar_ambiente_do_repositorio --> criar_commit
-  levantar_ambiente_do_repositorio --> criar_pull_request
-  levantar_ambiente_do_repositorio --> escrever_codigo
-  levantar_ambiente_do_repositorio --> escrever_teste
-  levantar_ambiente_do_repositorio --> levantar_contexto_do_pull_request
-  levantar_contexto_do_pull_request --> criar_pull_request
-  levantar_contexto_do_pull_request --> definir_registro_de_reuniao
-  levantar_contexto_do_pull_request --> levantar_ambiente_do_repositorio
-  levantar_contexto_do_pull_request --> mesclar_pull_request
-  levantar_contexto_do_pull_request --> rotular_item
   levantar_fatos_na_fonte --> definir_artigo_da_base_de_conhecimento
   levantar_fatos_na_fonte --> investigar_problema
   levantar_gravacoes_de_reunioes --> definir_registro_de_reuniao
@@ -667,10 +523,6 @@ flowchart LR
   levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao
   levantar_gravacoes_de_reunioes --> transcrever_audio_e_video
   levantar_gravacoes_de_reunioes --> usar_gerenciador_de_senhas
-  liberar_espaco_em_disco --> limpar_copias_de_trabalho
-  limpar_copias_de_trabalho --> criar_copia_de_trabalho
-  limpar_copias_de_trabalho --> criar_pull_request
-  limpar_copias_de_trabalho --> liberar_espaco_em_disco
   manter_contato_no_whatsapp --> definir_empresa
   manter_contato_no_whatsapp --> definir_negociacao
   manter_contato_no_whatsapp --> definir_pessoa
@@ -682,16 +534,6 @@ flowchart LR
   manter_contato_no_whatsapp --> usar_whatsapp_web
   medir_habilidade --> testar_habilidade
   mencionar_pessoa --> definir_pessoa
-  mesclar_pull_request --> atender_revisao_de_pull_request
-  mesclar_pull_request --> atualizar_branch_do_pull_request
-  mesclar_pull_request --> comunicar_novidade_do_produto
-  mesclar_pull_request --> criar_pull_request
-  mesclar_pull_request --> definir_issue_do_github
-  mesclar_pull_request --> enviar_mensagem_no_slack
-  mesclar_pull_request --> fatiar_pull_request
-  mesclar_pull_request --> fechar_pull_request
-  mesclar_pull_request --> limpar_copias_de_trabalho
-  mesclar_pull_request --> sincronizar_status_da_tarefa
   mesclar_registro --> definir_empresa
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
@@ -710,12 +552,6 @@ flowchart LR
   pedir_cotacao_ao_fornecedor --> definir_requisito_de_compra
   pedir_cotacao_ao_fornecedor --> ler_conversa_no_whatsapp
   pedir_cotacao_ao_fornecedor --> pesquisar_compra
-  pedir_revisao_de_pr_no_slack --> criar_pull_request
-  pedir_revisao_de_pr_no_slack --> enviar_mensagem_no_slack
-  pedir_revisao_de_pr_no_slack --> escrever_link
-  pedir_revisao_de_pr_no_slack --> preparar_tarefa_do_pull_request
-  pedir_revisao_de_pr_no_slack --> registrar_evidencia_visual
-  pedir_revisao_de_pr_no_slack --> registrar_resultados_da_validacao_na_tarefa
   pesquisar_compra --> definir_ativo_imobilizado
   pesquisar_compra --> definir_empresa
   pesquisar_compra --> definir_negociacao
@@ -724,12 +560,6 @@ flowchart LR
   pesquisar_compra --> ler_conversa_no_whatsapp
   pesquisar_compra --> pedir_cotacao_ao_fornecedor
   pesquisar_compra --> realizar_compra
-  preparar_tarefa_do_pull_request --> definir_tarefa
-  preparar_tarefa_do_pull_request --> formalizar_decisao
-  preparar_tarefa_do_pull_request --> levantar_contexto_do_pull_request
-  preparar_tarefa_do_pull_request --> priorizar_itens
-  preparar_tarefa_do_pull_request --> procurar_tarefa
-  preparar_tarefa_do_pull_request --> sincronizar_status_da_tarefa
   procurar_agenda --> definir_agenda
   procurar_agenda --> definir_agenda_de_popstar
   procurar_agenda --> definir_data_significativa
@@ -746,9 +576,6 @@ flowchart LR
   procurar_data_significativa --> escrever_data
   procurar_email --> definir_grafia
   procurar_email --> rotular_item
-  procurar_pedido_de_revisao --> acompanhar_fila_de_revisao
-  procurar_pedido_de_revisao --> definir_pessoa
-  procurar_pedido_de_revisao --> enviar_mensagem_no_slack
   procurar_resposta_pronta --> enviar_mensagem_no_whatsapp
   procurar_resposta_pronta --> identificar_duplicata
   procurar_resposta_pronta --> ler_conversa_no_whatsapp
@@ -758,20 +585,6 @@ flowchart LR
   publicar_ata_de_reuniao --> definir_agenda
   publicar_ata_de_reuniao --> definir_pessoa
   publicar_ata_de_reuniao --> definir_registro_de_reuniao
-  publicar_resposta_de_revisao --> atender_revisao_de_pull_request
-  publicar_resposta_de_revisao --> definir_pessoa
-  publicar_resposta_de_revisao --> escrever_link
-  publicar_resposta_de_revisao --> escrever_texto_da_revisao
-  publicar_resposta_de_revisao --> mencionar_pessoa
-  publicar_resposta_de_revisao --> registrar_evidencia_visual
-  publicar_revisao_de_codigo --> comparar_interface_com_o_design
-  publicar_revisao_de_codigo --> enviar_mensagem_no_slack
-  publicar_revisao_de_codigo --> escrever_link
-  publicar_revisao_de_codigo --> escrever_texto_da_revisao
-  publicar_revisao_de_codigo --> levantar_contexto_do_pull_request
-  publicar_revisao_de_codigo --> priorizar_itens
-  publicar_revisao_de_codigo --> usar_gerenciador_de_senhas
-  publicar_revisao_de_codigo --> validar_acessibilidade_da_interface
   rascunhar_pedido_de_suporte --> anexar_arquivo_no_whatsapp
   rascunhar_pedido_de_suporte --> enviar_mensagem_no_whatsapp
   rascunhar_pedido_de_suporte --> usar_whatsapp_web
@@ -799,21 +612,12 @@ flowchart LR
   registrar_ciclo_do_ativo --> definir_ativo_imobilizado
   registrar_ciclo_do_ativo --> identificar_duplicata
   registrar_ciclo_do_ativo --> mesclar_registro
-  registrar_evidencia_visual --> anexar_arquivo
-  registrar_evidencia_visual --> criar_pull_request
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
-  registrar_resultados_da_validacao_na_tarefa --> criar_pull_request
-  registrar_resultados_da_validacao_na_tarefa --> pedir_revisao_de_pr_no_slack
-  registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
-  registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
-  registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
   retomar_rascunho_pendente --> enviar_mensagem_no_whatsapp
   retomar_rascunho_pendente --> ler_conversa_no_whatsapp
-  revisar_habilidade --> criar_commit
   revisar_habilidade --> criar_habilidade
-  revisar_habilidade --> criar_pull_request
   revisar_habilidade --> descrever_habilidade_ou_schema
   revisar_habilidade --> testar_habilidade
   revisar_respostas_salvas --> identificar_duplicata
@@ -823,11 +627,9 @@ flowchart LR
   revisar_uso_do_tempo --> definir_agenda
   revisar_uso_do_tempo --> definir_agenda_de_popstar
   revisar_uso_do_tempo --> procurar_agenda
-  rotular_item --> criar_pull_request
   rotular_item --> definir_filtro_de_email
   rotular_item --> enviar_mensagem_no_whatsapp
   rotular_item --> ler_conversa_no_whatsapp
-  rotular_item --> levantar_contexto_do_pull_request
   rotular_item --> organizar_emails
   rotular_item --> triar_conversas
   rotular_item --> usar_whatsapp_web
@@ -841,17 +643,9 @@ flowchart LR
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
   sincronizar_status_da_tarefa --> concluir_tarefa
-  sincronizar_status_da_tarefa --> criar_commit
-  sincronizar_status_da_tarefa --> criar_pull_request
-  sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request
-  sincronizar_status_da_tarefa --> mesclar_pull_request
   testar_habilidade --> descrever_habilidade_ou_schema
   testar_habilidade --> medir_habilidade
   testar_habilidade --> revisar_habilidade
-  testar_ponta_a_ponta --> definir_issue_do_github
-  testar_ponta_a_ponta --> escrever_teste
-  testar_ponta_a_ponta --> preparar_tarefa_do_pull_request
-  testar_ponta_a_ponta --> registrar_resultados_da_validacao_na_tarefa
   transcrever_audio_e_video --> definir_registro_de_reuniao
   transcrever_audio_e_video --> ler_conversa_no_whatsapp
   transcrever_audio_e_video --> levantar_gravacoes_de_reunioes
@@ -867,7 +661,6 @@ flowchart LR
   triar_conversas --> ler_conversa_no_whatsapp
   triar_conversas --> manter_contato_no_whatsapp
   triar_conversas --> organizar_emails
-  triar_conversas --> procurar_pedido_de_revisao
   triar_conversas --> procurar_tarefa
   triar_conversas --> reconhecer_imagem
   triar_conversas --> rotular_item
@@ -885,8 +678,6 @@ flowchart LR
   usar_whatsapp_web --> rotular_item
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
-  validar_acessibilidade_da_interface --> levantar_ambiente_do_repositorio
-  validar_acessibilidade_da_interface --> registrar_resultados_da_validacao_na_tarefa
   verificar_origem_do_link --> organizar_emails
   verificar_origem_do_link --> procurar_email
 ```

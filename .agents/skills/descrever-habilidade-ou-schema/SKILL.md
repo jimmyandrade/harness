@@ -3,7 +3,7 @@ name: descrever-habilidade-ou-schema
 description: Escolhe o nome e redige, corrige e testa se a descrição de uma skill, das instruções do projeto ou de um schema dispara, em subdisparo, sobredisparo, paráfrase ou tópico sem relação. Usada quando o nome ou a descrição é o assunto, mesmo sem dizer descrição. NÃO serve para escrever o corpo da skill, avaliar a qualidade da saída, descrever produto nem gravar a página no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.23.1"
+  version: "0.24.0"
   related:
     - criar-commit
     - criar-pull-request
@@ -219,7 +219,7 @@ Explora, resume, limpa e gera gráfico de CSV, TSV ou planilha. Usada quando a p
 - A descrição já passa no treino e na validação: pare. A qualidade da saída fica em `testar-habilidade`.
 - A pessoa não nomeia o domínio: a descrição cobre essa formulação.
 - A consulta está em outro arquivo: mova para `evals/evals.json` e apague o arquivo.
-- O pedido chega por uma cópia, sincronizada ou instalada por dependência ou plugin: não edite a cópia. A escrita segue `criar-commit` e `criar-pull-request` no repositório de origem.
+- O pedido chega por uma cópia, sincronizada ou instalada por dependência ou plugin: não edite a cópia. A escrita segue `criar-commit` e `criar-pull-request` no repositório de origem. As duas vêm do plugin `engineering`. Sem ele, siga as instruções do repositório para commit e pull request.
 - A descrição do schema já existe: reescreva e mantenha cada fato. Não substitua.
 - A descrição do schema ainda não existe: escreva a primeira com o fato que a pessoa passou.
 - A descrição do schema nomeia um banco ou uma propriedade, inclusive um nome antigo: tire o nome. O fato permanece. O nome antigo fica no mapeamento.
