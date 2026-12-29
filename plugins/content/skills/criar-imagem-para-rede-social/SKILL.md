@@ -3,14 +3,12 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
     - escrever-copywriting
-    - procurar-antes-de-perguntar
     - escrever-link
-    - evoluir-habilidade
   models:
     - pedido-de-imagem-para-rede-social
 ---
@@ -29,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Área máxima do texto (%)": 25
 # `Habilidade de tom de voz` vazia quer dizer que o texto da peça segue só esta habilidade.
 "Habilidade de tom de voz": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -76,8 +73,6 @@ Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou 
 ### Passo 7
 
 Entregue uma imagem final por variação pedida, com uma nota curta: formato, finalidade, decisões essenciais e limitações. Todo registro citado leva o link, como `escrever-link` manda.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

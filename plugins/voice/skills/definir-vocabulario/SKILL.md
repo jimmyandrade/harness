@@ -3,12 +3,11 @@ name: definir-vocabulario
 description: Use essa habilidade sempre que for cadastrar ou atualizar um ou mais termos do vocabulário do tom de voz, mesmo sem dizer glossário, lote ou estado. NÃO use para escrever, revisar ou aprovar o texto da marca, classificar uma frase, perguntar quais variações de gênero, número ou grafia foram cadastradas, nem inventar um termo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.40.0"
+  version: "0.43.0"
   related:
     - classificar-estado-do-termo
     - definir-empresa
     - definir-pessoa
-    - evoluir-habilidade
     - gravar-termos-no-vocabulario
     - identificar-duplicata
     - procurar-variacao-de-termo
@@ -22,13 +21,14 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-"Modo de aprendizado": "perguntar"
 "Categorias": {}
 "Validação dos campos": "warn"
 "Domínio do e-mail de quem decide": ""
 ```
 
 ## Instruções
+
+As habilidades dos plugins `contacts` e `data` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -81,10 +81,6 @@ Quando o plano traz um campo que você redigiu, como `description`, `substitutio
 ### Passo 5
 
 Grave com `gravar-termos-no-vocabulario`. Passe `Validação dos campos`. Ele corrige sem apagar o resto da linha, pesquisa a grafia, testa com dry run e grava o plano inteiro numa escrita só. Não confirme o cadastro sem a resposta dele. Se `incomplete` voltar com itens, preencha agora e grave de novo com `update`, e diga a redação que é sua. Nunca termine com `incomplete` sem dizer o que falta.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

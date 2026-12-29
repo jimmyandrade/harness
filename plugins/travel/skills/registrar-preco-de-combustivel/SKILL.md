@@ -4,14 +4,13 @@ description: Registra o preço de combustível visto num posto da estrada, com d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.5.0"
   related:
     - definir-empresa
     - definir-viagem
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - escrever-valor-monetario
 ---
 
@@ -19,19 +18,15 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `finance` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `contacts`, `data` e `finance` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
-O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-antes-de-perguntar`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
+O registro é uma linha no banco de preços de combustível, uma por posto e por leitura. A pessoa informa o data source na execução. Sem ele, use `procurar-fonte-de-dados`; se o banco não existir no workspace conectado, pare e peça. Os conceitos do banco são: registro, data e hora, posto (empresa), local no mapa, combustível, preço por litro, se abastecemos, litros, valor pago, sentido da pista, viagem, veículo, comprovante (despesa), não confundir com (outras linhas do mesmo banco), quem informou e observações. Um conceito que o esquema não tem fica vazio e nomeado, sem criar propriedade.
 
 ### Passo 2
 
@@ -68,10 +63,6 @@ Quando abasteceram, siga esta ordem: leia o cupom, registre o preço e depois la
 ### Passo 7
 
 Releia a linha salva, confira os vínculos e responda com o link, o que ficou vazio e o que depende da pessoa. Quando a pessoa pedir a análise de onde parar, use só as linhas no sentido da viagem, compare o mesmo combustível e diga quantas leituras sustentam cada posto e quais não têm foto.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -152,7 +143,7 @@ Não criei a linha: o posto está na contramão e não dá para virar. Avisei qu
 - Dois postos da mesma bandeira e do mesmo preço no mesmo trecho são dois postos, até a pessoa dizer o contrário.
 - O horário do cupom é o do pagamento, não o da leitura da placa de outro posto.
 - A posição lida parece a do posto. Ela está à frente dele, porque o carro não para enquanto a pessoa avisa e a posição é consultada.
-- O Notion lê o trecho entre dois cifrões sem barra como fórmula: o valor em reais num texto segue `escrever-valor-monetario`.
+- O Notion lê o trecho entre dois cifrões sem barra como fórmula: num texto, escreva `R\$ 62,87`, como manda `escrever-valor-monetario`, do plugin `finance`.
 
 ## Scripts disponíveis
 

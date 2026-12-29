@@ -3,7 +3,7 @@ name: criar-copia-de-trabalho
 description: Cria a cópia de trabalho do git, uma worktree ao lado do clone, a partir da branch base atualizada, com a branch nomeada e o que falta ligado ao clone. Usada antes de escrever código, uma habilidade ou uma revisão num repositório quando `Cópia de trabalho` pede worktree. Não serve para remover cópias, instalar dependência nem rodar teste.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.5.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -29,10 +29,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Itens a ligar do clone": [".husky/_", "node_modules"]
 # `PR que depende de outro`: `sempre` faz a cópia nascer da branch do PR de cima da pilha, quando a pessoa já tem PR aberto no repositório.
 "PR que depende de outro": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades do plugin `skill-authoring` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -90,10 +91,6 @@ Responda com a pasta, a branch, o commit de onde nasceu, o que foi ligado e o ru
 Avise que o shell do chat volta para o clone a cada comando, então cada comando leva `cd` ou `git -C` para a cópia.
 Quem roda um teste em outro terminal entra na cópia e confere a branch antes.
 Quando o PR for mesclado, siga `limpar-copias-de-trabalho`.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

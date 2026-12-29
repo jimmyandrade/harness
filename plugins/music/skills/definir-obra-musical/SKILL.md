@@ -4,11 +4,10 @@ description: Cadastra ou revisa obra musical a partir de composição, letra, ca
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.2.0"
   related:
     - definir-fonograma
-    - evoluir-habilidade
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir obra musical
@@ -35,14 +34,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "1.ª linha do refrão": ""
   "Letra autenticada": ""
   "Letra sem autoria": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
 ### Passo 1
 
-Ache o data source com o nome `Nome do data source de obras` usando `procurar-antes-de-perguntar`, dizendo que o banco guarda obras musicais e que precisa dos campos de `Campos da base de obras`. Abra o data source e leia o esquema. Só peça o link se a procura não resolver. Não use um banco de outro workspace. Se `Campos da base de obras` estiver vazio, pergunte uma vez e pare.
+Ache o data source com o nome `Nome do data source de obras` usando `procurar-fonte-de-dados`, dizendo que o banco guarda obras musicais e que precisa dos campos de `Campos da base de obras`. Abra o data source e leia o esquema. Só peça o link se a procura não resolver. Não use um banco de outro workspace. Se `Campos da base de obras` estiver vazio, pergunte uma vez e pare.
 
 Antes de criar ou revisar, procure se a obra já existe: busque pelo título e pelos primeiros versos da letra. Não crie duplicata.
 
@@ -94,10 +92,6 @@ Mostre o plano e as pendências, e espere a confirmação. Depois crie a página
 ### Passo 5
 
 Releia a página gravada e confira cada campo contra o plano. Corrija o que divergir. Entregue o link da página, o que foi gravado e as pendências, cada uma com quem a resolve.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

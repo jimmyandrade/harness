@@ -7,6 +7,7 @@ Cursor reads .cursor-plugin/plugin.json, which repeats the fields both formats s
 Exits 1 when:
 - .cursor-plugin/plugin.json sets a shared field to another value than .claude-plugin/plugin.json,
   or sets it where the other does not;
+- .claude-plugin/plugin.json has no `name`, or no `skills` in a project with .agents/skills;
 - .claude-plugin/marketplace.json has a plugin source that Codex skips. Codex reads a `./` path,
   `.`, or a `url`, `git-subdir`, or `npm` object, and skips a `github` object without an error;
 - a .claude-plugin/plugin.json sits below the root, outside node_modules, .git, and .claude/worktrees.
@@ -29,7 +30,7 @@ CURSOR_PLUGIN = Path(".cursor-plugin") / "plugin.json"
 
 # Fields with the same meaning in a Claude Code and a Cursor plugin.json.
 SHARED_FIELDS = ("name", "version", "description", "author", "homepage", "repository", "license", "keywords", "skills")
-REQUIRED_FIELDS = ("name", "skills")
+REQUIRED_FIELDS = ("name",)
 CODEX_SOURCES = ("url", "git-subdir", "npm")
 SKIPPED_DIRECTORIES = ("node_modules", ".git")
 # Each directory here is a checkout of another branch, which git does not publish with this one.
@@ -61,9 +62,10 @@ def read_json(root: Path, relative: Path) -> tuple[dict | None, str | None]:
     return data, None
 
 
-def manifest_errors(claude: dict, cursor: dict) -> list[str]:
+def manifest_errors(claude: dict, cursor: dict, has_skills: bool) -> list[str]:
     errors = []
-    for field in REQUIRED_FIELDS:
+    # Neither host finds .agents/skills by itself, so without the field those skills would not load.
+    for field in (*REQUIRED_FIELDS, "skills") if has_skills else REQUIRED_FIELDS:
         if field not in claude:
             errors.append(f"{CLAUDE_PLUGIN}: `{field}` is required")
     for field in SHARED_FIELDS:
@@ -115,7 +117,7 @@ def check(root: Path) -> list[str]:
     if cursor is not None and not (root / CLAUDE_PLUGIN).is_file():
         errors.append(f"{CURSOR_PLUGIN}: {CLAUDE_PLUGIN} is missing; it is the source of truth")
     if cursor is not None and claude is not None:
-        errors += manifest_errors(claude, cursor)
+        errors += manifest_errors(claude, cursor, (root / ".agents" / "skills").is_dir())
     if marketplace is not None:
         errors += marketplace_errors(marketplace)
     errors += nested_plugin_errors(root)

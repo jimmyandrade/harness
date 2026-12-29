@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.3"
+  version: "0.5.0"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
     - definir-empresa
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
 ---
 
@@ -18,10 +17,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 ## Instruções
 
 ### Passo 1
@@ -50,7 +46,7 @@ A nota fiscal do pedido traz a razão social e o CNPJ de quem emitiu. Com eles, 
 
 Compra com nota fiscal: baixe o PDF e o XML de cada nota, de todos os envios, sem pedir o sim, e anexe os arquivos com `anexar-arquivo-no-notion`. Numa sessão em que baixar arquivo exige o sim da pessoa, peça uma vez, nomeando o PDF e o XML de cada nota, para não anexar só um dos dois. A nota fica no arquivo da despesa, junto com os comprovantes que já estão. Comprovante que não abre ou não sobe segue `lancar-despesa-da-empresa`: diga o motivo e não marque como anexado.
 
-Compare o valor de cada nota com o preço registrado do bem e a soma das notas com o total pago. Diferença: leia o item, o frete, o desconto e o tipo de pagamento de cada nota com `.agents/scripts/nfe-summary/nfe_summary.py`, mostre as contas e as hipóteses, e deixe o preço do bem como está até a pessoa decidir qual vale. Não deixe a diferença como pendência sem essa leitura.
+Compare o valor de cada nota com o preço registrado do bem e a soma das notas com o total pago. Diferença: leia o item, o frete, o desconto e o tipo de pagamento de cada nota com `scripts/nfe_summary.py`, mostre as contas e as hipóteses, e deixe o preço do bem como está até a pessoa decidir qual vale. Não deixe a diferença como pendência sem essa leitura.
 
 Compare o destinatário da nota com a pessoa ou a empresa que comprou. Quando a nota sai em nome de pessoa física numa compra da empresa, diga isso na resposta e grave num comentário datado da página da despesa, não na observação nem no corpo. É um fato do cadastro, não uma orientação fiscal. Quando a pessoa decide manter a nota assim, registre a decisão e a data.
 
@@ -68,8 +64,6 @@ Grave o final do cartão e as parcelas nas observações da despesa quando a lis
 Responda com o link da despesa e diga, para cada ponto, o que foi completado e o que ficou pendente: recebedora, comprovante, cartão, conta e pagador.
 
 O histórico da conferência, a decisão da pessoa e cada pendência entram como comentário datado na página da despesa, um por conferência, nunca como texto que substitui a observação anterior. Uma pendência resolvida na observação ganha a data e o desfecho, e a conversa fica no comentário.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -141,6 +135,6 @@ Abri o pedido no marketplace e a nota fiscal trouxe o emitente e o CNPJ. Cadastr
 
 ## Scripts disponíveis
 
-- `python3 .agents/scripts/nfe-summary/nfe_summary.py <nota.xml>...`: o emitente, o destinatário, os itens, os totais e o tipo de pagamento de cada nota, e a soma dos totais.
+- `python3 scripts/nfe_summary.py <nota.xml>...`: o emitente, o destinatário, os itens, os totais e o tipo de pagamento de cada nota, e a soma dos totais.
 
 1. Rode o script nos XML das notas antes de comparar com o preço pago.

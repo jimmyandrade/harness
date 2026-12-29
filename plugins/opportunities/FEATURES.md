@@ -4,7 +4,7 @@ locale: en
 
 # opportunities
 
-Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, tickets, classes and courses, and the physical contact points that come from them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -141,6 +141,35 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses only celebrating without saving, only looking up who registered, and deciding whether a task exists
+
+### definir-recurso-de-aprendizado
+- **Stability**: experimental
+- **Description**: Keep a class in the list of learning resources and on Google Calendar, linked to the opportunity
+- **Properties**:
+  - Lives at `plugins/opportunities/skills/definir-recurso-de-aprendizado/SKILL.md`
+  - Stores the class as a page in the list of learning resources, linked to the opportunity, for the transcription and the notes
+  - Keeps that page in sync with the event on Google Calendar
+  - Searches the calendar by title variations before saying the resource is not registered
+  - Creates or updates the page from the event's date, times, title, location, meeting link, and description
+  - Links the page to the canonical opportunity or group when the relation is clear
+  - A class may be online or in person, and the difference waits for what the person teaches
+  - Leaves the day or week lookup to procurar-agenda, and the calendar event to definir-agenda
+  - Writes the weekday beside each class date in replies and descriptions, after checking it against the event date, time, and time zone, and keeps Data e hora as a valid start and end
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses the day or week lookup, creating or changing the Google Calendar event, registering the opportunity, organizing the contact point, and creating the task
+
+### garantir-ingresso
+- **Stability**: experimental
+- **Description**: Get the ticket of an event on the ticket platform, free or paid, through the integration or the browser
+- **Properties**:
+  - Lives at `plugins/opportunities/skills/garantir-ingresso/SKILL.md`
+  - Looks for the event in the calendar and for an earlier registration first
+  - Leaves the sale of tickets to `abrir-vendas-na-tiqueteira`
+  - Leaves the record of the registration to `definir-inscricao`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real ticket is taken
 
 ### inscrever-na-oportunidade
 - **Stability**: experimental

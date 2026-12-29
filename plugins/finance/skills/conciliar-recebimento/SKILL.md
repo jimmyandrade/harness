@@ -5,25 +5,23 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.6.0"
   related:
     - conciliar-venda
     - lancar-venda
     - definir-lancamento-financeiro
     - lancar-despesa-da-empresa
-    - procurar-antes-de-perguntar
-    - rotular-item
-    - evoluir-habilidade
+    - procurar-fonte-de-dados
+    - rotular-conversa
 ---
 
 # Conciliar recebimento
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-antes-de-perguntar`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-fonte-de-dados`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco: o projeto define. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
 "Banco de contas bancárias": ""
@@ -33,7 +31,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `messages` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -56,7 +54,7 @@ Leia também todos os outros campos que o detalhe mostra, como o nome do cliente
 
 O comprovante completo da transação vai para o campo de comprovantes da venda, quando a venda ainda não tem um. Baixe o arquivo que a fonte oferece e anexe. Quando a fonte só envia o comprovante por e-mail ou SMS, pergunte à pessoa se envia para a caixa da empresa, e anexe o arquivo que chegar. Diga qual venda ficou sem comprovante.
 
-Depois de anexar o comprovante que chegou por e-mail, rotule a conversa por `rotular-item` e arquive. Arquivar é tirar a conversa da caixa de entrada, e não aplicar uma etiqueta com nome de arquivo. Cada cópia do mesmo comprovante, como a do pagador e a do recebedor, recebe o mesmo tratamento. Conversa cujo arquivo não foi anexado fica na entrada.
+Depois de anexar o comprovante que chegou por e-mail, rotule a conversa por `rotular-conversa` e arquive. Arquivar é tirar a conversa da caixa de entrada, e não aplicar uma etiqueta com nome de arquivo. Cada cópia do mesmo comprovante, como a do pagador e a do recebedor, recebe o mesmo tratamento. Conversa cujo arquivo não foi anexado fica na entrada.
 
 Quando a fonte permite uma nota na transação, grave nela a ligação de volta com o sistema: a venda, o cliente, cada unidade, cada variante, cada produto, a família do produto e o ponto de contato, cada um com o ID do registro. A nota pode ter limite de tamanho e recusar link, acento e pontuação: teste uma nota antes, e com a recusa grave uma nota por registro, só com letras, números e espaços. Registro que ainda não existe, como a unidade sem página, entra na nota como pendência.
 
@@ -78,10 +76,6 @@ Quando for saque, consulte em `Banco de contas bancárias` quem era titular da c
 - Conta da empresa: avise que o saque infla o faturamento e que a máquina não aceita cobrança sem venda, e recomende não repetir. Registre a entrada e a devolução como um par, em `definir-lancamento-financeiro`, com os comprovantes. Confirme o tratamento contábil com quem cuida da contabilidade.
 
 Se parte desse dinheiro pagou um débito da empresa, quem pagou segue `lancar-despesa-da-empresa`.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

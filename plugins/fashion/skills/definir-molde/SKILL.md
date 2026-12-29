@@ -5,14 +5,13 @@ allowed-tools: notion:notion-search notion:notion-fetch notion:notion-query-data
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   aliases:
     - molde
   related:
     - definir-tecido
     - gerar-tabela-de-medidas
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
+    - procurar-fonte-de-dados
 ---
 
 # Definir molde
@@ -22,10 +21,9 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Método de modelagem` é a página com o método de modelagem do projeto: as referências anatômicas, a base de partida, as folgas e a modelagem agênero. O método é do projeto e fica nessa página, nunca nesta habilidade.
 "Método de modelagem": ""
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de moldes` guarda cada molde, o tipo de peça e a versão.
 "Banco de moldes": ""
 # `Banco de medidas` guarda as medidas por molde e por tamanho, e diz se cada uma é do corpo, do molde ou da peça pronta.
@@ -101,10 +99,6 @@ Ao registrar, grave o molde e as medidas nos bancos, com o tipo de cada medida, 
 Grave a medida exata, com a casa decimal. O arredondamento da tabela de medidas da loja acontece só ao gerar a tabela, como `gerar-tabela-de-medidas` manda, e nunca volta para o `Banco de medidas`. Uma propriedade com o valor da tabela é uma fórmula sobre a medida exata, criada só com o sim da pessoa.
 
 Quando a pessoa traz uma gravação ou uma aula, proponha o princípio reutilizável, com a decisão, a pergunta, o critério, a relação entre medidas e a justificativa, para a página do `Método de modelagem`, e grave só depois do sim. O método não entra nesta habilidade.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,14 +3,12 @@ name: levantar-contexto-do-pull-request
 description: Levanta o contexto de um pull request antes de revisar, responder ou ajustar. Cobre o estado, as convenções do repositório, os comentários já feitos, o card e as conversas ligados, o propósito e o trabalho parecido. Usada em PR de outra pessoa e no seu. Não serve para revisar o diff nem publicar texto.
 metadata:
   author: jimmyandrade
-  version: "0.11.2"
+  version: "0.14.0"
   related:
     - criar-pull-request
     - definir-registro-de-reuniao
-    - evoluir-habilidade
     - levantar-ambiente-do-repositorio
     - mesclar-pull-request
-    - rotular-item
 ---
 
 # Levantar contexto do pull request
@@ -35,9 +33,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Criar o registro de refinamento que falta": "não"
 # `Rótulo do PR sem rótulo` é `aplicar` ou `sugerir`: com `aplicar`, o Passo 1 põe no PR o rótulo que serve quando você pode escrever no repositório. Com `sugerir`, só sugere.
 "Rótulo do PR sem rótulo": "aplicar"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `meetings` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -53,7 +52,7 @@ Se mais de uma combina, ou nenhuma, mostre as candidatas com o título e pergunt
 
 Um PR aberto sem rótulo recebe um antes de qualquer proposta de merge. Escolha o rótulo que descreve a mudança pelo tipo do Conventional Commits, como `criar-pull-request` manda: `fix` usa o de bug, `docs` o de documentação. Sem tipo no título, o tipo segue o que a mudança faz.
 
-Com `Rótulo do PR sem rótulo` em `aplicar` e permissão de escrita, siga `rotular-item` para o PR, com essa escolha e `Criar rótulo que falta` em `não`, e diga qual rótulo ficou. Com `sugerir`, sem permissão ou sem rótulo que sirva, sugira o rótulo, o mais próximo ou um novo, e pergunte. A proposta de merge espera o rótulo.
+Com `Rótulo do PR sem rótulo` em `aplicar` e permissão de escrita, aplique-o pelo Passo 6 de `criar-pull-request`, sem criar rótulo novo, e diga qual rótulo ficou. Com `sugerir`, sem permissão ou sem rótulo que sirva, sugira o rótulo, o mais próximo ou um novo, e pergunte. A proposta de merge espera o rótulo.
 
 Leia a descrição do PR por inteiro, o corpo e não só o título: ela diz o escopo, o que ficou fora, o que está simulado ou atrás de uma chave de funcionalidade e como testar.
 Registre na ficha que a descrição foi lida, para quem revisa poder dizer isso com verdade.
@@ -134,10 +133,6 @@ Entregue a ficha, com uma seção por passo: estado, checks e a descrição lida
 
 Comece pelo que muda o que quem chamou vai fazer. O rótulo aplicado ou sugerido no Passo 1 vem antes de qualquer proposta de merge. A ficha não opina sobre o diff nem escreve texto para publicar.
 
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
-
 ## Problemas comuns
 
 ### Convenções que parecem não existir
@@ -176,7 +171,7 @@ Se você levantar o contexto do item que a pessoa colou sem conferir o assunto, 
 Se você propuser o merge de um PR sem rótulo, ele entra na base sem a classificação que as notas da release e os filtros usam.
 
 1. Escolha o rótulo pelo tipo da mudança.
-2. Aplique por `rotular-item` ou sugira um, conforme `Rótulo do PR sem rótulo`.
+2. Aplique por `criar-pull-request` ou sugira um, conforme `Rótulo do PR sem rótulo`.
 3. Só então proponha o merge.
 
 ### Comentários que ficaram de fora
@@ -241,6 +236,6 @@ Na thread, a Ana sustenta a decisão com uma página de produto de produção, s
 ## Scripts disponíveis
 
 - `gh label list --repo <repositório>`: rótulos do Passo 1.
-- A aplicação do rótulo usa os comandos de `rotular-item`.
+- A aplicação do rótulo usa os comandos de `criar-pull-request`.
 
-1. Leia os rótulos para escolher ou sugerir, e aplique por `rotular-item` quando o Passo 1 manda.
+1. Leia os rótulos para escolher ou sugerir, e aplique por `criar-pull-request` quando o Passo 1 manda.

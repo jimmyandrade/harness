@@ -4,10 +4,9 @@ description: Cadastra ou revisa fonograma a partir de gravação, ISRC, links de
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - definir-obra-musical
-    - evoluir-habilidade
 ---
 
 # Definir fonograma
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   "data de lançamento": ""
   "créditos": ""
   "obra musical": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -90,10 +88,6 @@ Mostre o plano e as pendências, e espere a confirmação. Depois crie a página
 ### Passo 5
 
 Releia a página gravada e confira cada campo contra o plano. Corrija o que divergir. Entregue o link da página, o que foi gravado e as pendências, cada uma com quem a resolve.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

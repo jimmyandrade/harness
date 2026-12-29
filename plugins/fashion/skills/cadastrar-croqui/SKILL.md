@@ -4,11 +4,10 @@ description: Registra o croqui no banco, com imagens, dados e vínculos com peç
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - criar-croqui
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
+    - procurar-fonte-de-dados
 ---
 
 # Cadastrar croqui
@@ -17,7 +16,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de croquis` guarda um registro por croqui.
 "Banco de croquis": ""
 # `Propriedade das imagens enviadas` recebe o que a pessoa mandou. `Propriedade das imagens da IA` recebe o que a IA gerou ou atualizou.
@@ -25,7 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade das imagens da IA": ""
 # `Propriedade da imagem final` guarda a imagem canônica, um arquivo. Vazio ou ausente no banco, não se preenche.
 "Propriedade da imagem final": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -54,8 +52,6 @@ Propriedade ou opção que o banco não tem: diga qual falta e não a crie sem o
 ### Passo 4
 
 Entregue o link do registro e o que ficou sem preencher.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

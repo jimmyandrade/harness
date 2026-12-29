@@ -3,13 +3,12 @@ name: revisar-inscricoes
 description: Varre a lista de inscrições em oportunidades, avança cada uma no Kanban quando há prova e sinaliza o que falta, como data e hora do envio, quem fez, comprovante e oportunidade. Usada na rotina de revisão ou quando a pessoa pede para conferir as inscrições, mesmo sem dizer revisar. NÃO serve para inscrever, cadastrar uma inscrição nova nem responder quem se inscreveu.
 metadata:
   author: jimmyandrade
-  version: "0.2.3"
+  version: "0.3.0"
   related:
     - ler-conversa-no-whatsapp
     - criar-oportunidade
     - definir-grafia
     - definir-inscricao
-    - evoluir-habilidade
     - procurar-email
     - procurar-inscricao
     - procurar-oportunidade
@@ -21,12 +20,11 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -78,10 +76,6 @@ O que a prova não resolve fica sem gravar. Leia os comentários da página ante
 Releia cada página gravada e confira o status e os campos contra o que você quis gravar. Não diga que gravou sem essa leitura.
 
 Leia o modelo de saída `relatorio-de-inscricoes` quando for gerar a saída. Cada inscrição leva o link da página, o status antes e depois e o que falta.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

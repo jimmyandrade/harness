@@ -3,22 +3,18 @@ name: limpar-copias-de-trabalho
 description: Remove as cópias de trabalho do git e as branches locais já mescladas na base, inclusive as de outras sessões, depois de conferir que nada se perde. Usada ao terminar o trabalho de uma sessão ou quando sobram cópias de trabalho ou branches locais de código. Não serve para liberar espaço em disco em geral nem para apagar arquivo da pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.7.2"
+  version: "0.8.0"
   related:
     - criar-copia-de-trabalho
     - criar-pull-request
     - liberar-espaco-em-disco
-    - evoluir-habilidade
 ---
 
 # Limpar cópias de trabalho
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -116,10 +112,6 @@ Ao descrever o que uma branch ou um pull request faz, separe a explicação do p
 Não troque o processo por "aceitou um commit", "apagou o nome" nem pelo título do commit.
 Não liste, sem a pessoa pedir, todos os arquivos e commits envolvidos: a explicação fica longa.
 Não junte o conjunto numa frase e não ofereça listá-lo num turno seguinte.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -14,9 +14,8 @@ metadata:
     - definir-tarefa
     - definir-estampa
     - definir-tecido
-    - evoluir-habilidade
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir composição têxtil
@@ -26,8 +25,7 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
-# Nomes de banco e de parte: o projeto define. Banco vazio: use `procurar-antes-de-perguntar` antes de perguntar. Parte vazia: pergunte uma vez e não escolha.
+# Nomes de banco e de parte: o projeto define. Banco vazio: use `procurar-fonte-de-dados` antes de perguntar. Parte vazia: pergunte uma vez e não escolha.
 # `Banco de materiais do produto`: uma linha por parte e material de cada produto.
 "Banco de materiais do produto": ""
 # `Parte canônica`: a parte que as fórmulas do produto leem para a composição principal e o prefixo do SKU.
@@ -42,7 +40,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 Ache o produto pelo nome e pelas variações de nome, e leia todas as linhas de materiais dele antes de mexer.
 
-Os nomes vêm das instruções do projeto. Com `Banco de materiais do produto` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda uma linha por parte e tecido de cada produto.
+Os nomes vêm das instruções do projeto. Com `Banco de materiais do produto` vazio, use `procurar-fonte-de-dados`, dizendo que o banco guarda uma linha por parte e tecido de cada produto.
 
 Uma linha é uma parte do produto num tecido: a frente é um tecido, o forro é outro. O tecido tem a composição e a estampa, e a linha só o liga à parte, sem copiar nada dele. A parte vem da opção do campo Parte: a pessoa diz "estrutura" ou "tampa do bolso", e você usa a opção mais próxima e diz qual usou. Parte que não existe pede o sim da pessoa antes de criar a opção, com o nome e a descrição. Não crie propriedade nova no produto para isso.
 
@@ -87,10 +85,6 @@ Correção que a pessoa pede é gravada, não só comentada. O comentário guard
 
 Na resposta, dê o link de cada linha criada ou mudada e a decisão que falta.
 
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
-
 ## Problemas comuns
 
 ### Duas faces na parte canônica
@@ -127,7 +121,7 @@ Se você listar uma composição por linha, a etiqueta repete o mesmo tecido no 
 Se você escolher um banco ou uma parte que o projeto não definiu, a linha cai no lugar errado e a fórmula do produto lê outra.
 
 1. Leia os parâmetros nas instruções do projeto.
-2. Banco vazio: use `procurar-antes-de-perguntar`.
+2. Banco vazio: use `procurar-fonte-de-dados`.
 3. Parte vazia: pergunte uma vez.
 4. Não escolha.
 
@@ -149,7 +143,7 @@ frente em um tecido de 100% CO, uma linha de recorte em uma malha e outra em out
 - A estampa é do tecido, não dos materiais do produto: outra estampa é outro tecido, cadastrado por `definir-tecido`, e a linha do produto troca para ele. Recorte não é aplicação.
 - A aplicação é da variante, cadastrada por `definir-aplicacao-textil`, não do produto nem do tecido: ela vai por cima do tecido e muda de uma variante para outra. A mesma peça pode ter uma variante com aplicação e outra sem, então a propriedade é opcional e aceita de 0 a N registros. Ela não é tecido e não vira linha de materiais. Se vai na etiqueta, o cadastro dela diz.
 - A pessoa usa um apelido para o tecido: confira o nome no banco de tecidos antes de ligar a linha.
-- O banco está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`. Parte vazia: pergunte uma vez.
+- O banco está vazio nas instruções do projeto: use `procurar-fonte-de-dados`. Parte vazia: pergunte uma vez.
 
 ## Pegadinhas
 

@@ -4,13 +4,12 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.1"
+  version: "0.20.0"
   related:
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - escrever-legenda-do-post
     - editar-video-curto
     - extrair-historia
-    - evoluir-habilidade
   models:
     - roteiro-de-video
 ---
@@ -23,13 +22,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Habilidade de tom de voz` vazia quer dizer que as falas seguem só esta habilidade.
 "Habilidade de tom de voz": ""
-# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-fonte-de-dados`.
 "Arquétipos da marca": ""
 # `Referências de roteiro de vídeo` lista as fontes de formato e de técnica da marca, como o banco de benchmarking, os exemplos de formato editorial e os recursos de aprendizado sobre roteiro. Vazio quer dizer que o formato vem do pedido.
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -138,11 +136,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] Todo fato tem fonte. Nada foi inventado.
 - [ ] O áudio é licenciado ou recriado, e está no nicho.
 - [ ] Cada empecilho tem saída.
-- [ ] A persona segue `Arquétipos da marca`, do banco de peso acima de zero ou da lista, com o banco achado por `procurar-antes-de-perguntar` quando falta, ou sai marcada como inferida.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+- [ ] A persona segue `Arquétipos da marca`, do banco de peso acima de zero ou da lista, com o banco achado por `procurar-fonte-de-dados` quando falta, ou sai marcada como inferida.
 
 ## Problemas comuns
 

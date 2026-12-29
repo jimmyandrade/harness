@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the skill graphs: Mermaid graphs of how skills relate.
 
-.agents/skills/README.md shows the skills of .agents/skills. The project is
+.agents/skills/README.md shows the skills of .agents/skills, when the project has that folder. The project is
 HARNESS_ROOT, or the working directory when it is unset. When the project is not
 this harness, the core group shows a fixed node for the core plugin and only the
 core skills, of the core or of its plugins, that project skills declare in
@@ -12,7 +12,6 @@ Each plugin with skills, in plugins/<plugin>/skills, gets plugins/<plugin>/READM
 a group named after the plugin with its skills and their arrows, and, for each
 source outside it (the core or the project, then each other plugin), a group with
 only the skills its skills point to. In a project, the core skills form one group.
-The skills in HIDDEN get no node and no arrows.
 A skill that lists metadata.related draws solid arrows to those skills. A skill
 without that list draws dotted arrows to the skills its body cites: names between
 backticks in prose, or names in a Mermaid diagram.
@@ -31,10 +30,6 @@ from pathlib import Path
 import yaml
 
 README = Path(".agents") / "skills" / "README.md"
-
-# Skills every skill may call at the end. Drawn, they would add an arrow from almost every
-# node and push the graph over Mermaid's edge limit, so they get no node and no arrows.
-HIDDEN = {"evoluir-habilidade"}
 
 
 def load_parameters():
@@ -93,8 +88,6 @@ def read_folder(folder: Path, layer: str, group: str) -> list[Skill]:
         metadata = front.get("metadata") or {}
         related = metadata.get("related")
         name = str(front.get("name") or path.parent.name)
-        if name in HIDDEN:
-            continue
         skills.append(
             Skill(
                 name=name,
@@ -226,7 +219,7 @@ def build_plugin(root: Path, plugin: str, core: Path) -> str:
 
 def build_all(project: Path, core: Path) -> list[tuple[Path, str]]:
     """Every README this script writes, by path from the project root, with its text."""
-    graphs = [(README, build(project, core))]
+    graphs = [(README, build(project, core))] if (project / README.parent).is_dir() else []
     for plugin in plugin_names(project):
         graphs.append((Path("plugins") / plugin / "README.md", build_plugin(project, plugin, core)))
     return graphs

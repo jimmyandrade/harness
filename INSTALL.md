@@ -25,7 +25,7 @@ The current repository is the one open in the session. Each project sets its own
 | Form | What the business has | Role `harness` | Role `projeto` |
 |---|---|---|---|
 | `repositório próprio` | One business harness repository | This repository is that harness. `Instalação do harness` is `repositório`. Run `docs/runbooks/business-repository.md` | `Instalação do harness` is `global`. This repository does not receive a dependency, a skills link, plugin files, or the MCP server. It uses the plugin already installed in the tool |
-| `repositório existente` | No separate harness repository. The harness is installed in a repository that already exists, such as a site | Does not apply | `Instalação do harness` is `repositório`. The core skills serve the code workflow. The glossary may live in this repository, with `Glossário no repositório atual` at `sim`, when the copy should be pushed with the site |
+| `repositório existente` | No separate harness repository. The harness is installed in a repository that already exists, such as a site | Does not apply | `Instalação do harness` is `repositório`. The skills of `engineering` serve the code workflow. The glossary may live in this repository, with `Glossário no repositório atual` at `sim`, when the copy should be pushed with the site |
 | `próprio e repositórios` | A business harness repository, and the other repositories install that harness together with the core | This repository is the business harness. `Instalação do harness` is `repositório` | `Instalação do harness` is `repositório`. Install the business harness and the core. `global` is the wrong value for this role |
 
 `Instalação do harness` is still `repositório` or `global` for the current repository. `global` uses the install already present in the tool and adds no second copy here. `Harness no repositório atual` set to `não` only blocks this repository. It does not choose a form, and it does not mean `global`. A combination that the table does not list asks once and stops.
@@ -39,7 +39,7 @@ Each runbook is a list of steps with a command and a check, written for an agent
 | Runbook | Run it | It sets up |
 |---|---|---|
 | [`docs/runbooks/business-repository.md`](docs/runbooks/business-repository.md) | Once per business repository | Layout, core pin, checker, CI check, marketplace |
-| [`docs/runbooks/cursor.md`](docs/runbooks/cursor.md) | Once per project | The links Cursor follows to the project and core skills, or the Cursor team plugins. Grok Bot does not load them |
+| [`docs/runbooks/cursor.md`](docs/runbooks/cursor.md) | Once per project | The links Cursor follows to the skills of each plugin, or the Cursor team plugins. Grok Bot does not load them |
 | [`docs/runbooks/claude-code.md`](docs/runbooks/claude-code.md) | Once per project, and the install step once per machine | The project skills link and the `core` plugin |
 | [`docs/runbooks/codex.md`](docs/runbooks/codex.md) | Once per machine and project | The marketplace and the plugins in Codex |
 | [`docs/runbooks/migrate-to-2.md`](docs/runbooks/migrate-to-2.md) | Once per repository that comes from 1.x | The plugins that the core stops loading in 2.0 |

@@ -3,7 +3,7 @@ name: definir-politica
 description: Cria e atualiza as políticas do negócio, como venda, envio, atendimento, troca e devolução, com a fonte e a vigência, a partir de uma decisão ou de uma regra externa nova. Usada quando uma plataforma, um parceiro ou a pessoa muda uma regra, mesmo sem dizer política. NÃO serve para skill, instruções do projeto, artigo de como fazer nem tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.8.0"
   aliases:
     - definir-playbook
   related:
@@ -11,7 +11,6 @@ metadata:
     - formalizar-decisao
     - definir-tarefa
     - definir-artigo-da-base-de-conhecimento
-    - evoluir-habilidade
     - escrever-data
 ---
 
@@ -22,10 +21,11 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades dos plugins `calendar`, `meetings`, `support` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -64,10 +64,6 @@ Preencha quem decidiu e a data da decisão nas propriedades da política, quando
 A regra que pede ação até uma data também vira tarefa por `definir-tarefa`.
 
 Mostre o link da política, a regra como ficou, a vigência e a tarefa, quando houver.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.0"
+  version: "0.31.1"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -19,7 +19,7 @@ metadata:
     - gerar-tabela-de-medidas
     - lancar-venda
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - evoluir-habilidade
 ---
 
@@ -31,11 +31,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual. O canal não guarda a foto original: ela é copiada de lá, nunca baixada e subida à mão.
 "Fonte da verdade das fotos": ""
-# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: pergunte uma vez, diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""
-# `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga cada produto aos canais em que ele está.
+# `Banco das publicações de produto` tem uma página por produto em cada canal, com o status da publicação. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco liga cada produto aos canais em que ele está.
 "Banco das publicações de produto": ""
 # `Propriedade das marcas do produto` traz as marcas da coleção do produto: uma numa revenda ou na casa, mais de uma numa collab. O nome dela é do negócio. Vazia: o fornecedor e o tirar do ar por marca ficam como antes, e a resposta recomenda o campo uma vez.
 "Propriedade das marcas do produto": ""
@@ -45,12 +45,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade do peso da variante": ""
 # `Propriedade da origem do peso` diz se ele foi medido, informado ou estimado. Vazia: a origem vai só no comentário.
 "Propriedade da origem do peso": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
-
-Sem o plugin `photos`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -80,7 +77,7 @@ Todo produto com tamanho que vai a um canal ganha a tabela de medidas, sem esper
 
 Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
 
-Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. Sem o plugin `skill-authoring`, diga à pessoa o que falta. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
 
 Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
 
@@ -155,10 +152,6 @@ O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Merca
 - O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
 A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug na Shopify.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

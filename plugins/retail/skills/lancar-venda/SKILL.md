@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.26.0"
   aliases:
     - definir-venda
   models:
@@ -16,12 +16,11 @@ metadata:
     - definir-lancamento-financeiro
     - associar-venda-a-pessoa
     - registrar-preco-de-produto-fisico
-    - evoluir-habilidade
     - gerenciar-estoque
     - sincronizar-estoque-dos-canais
     - identificar-duplicata
     - lancar-despesa-da-empresa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - procurar-venda
     - definir-perfil-social
     - registrar-ciclo-do-ativo
@@ -32,10 +31,9 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-antes-de-perguntar`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-fonte-de-dados`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Nomes de banco: o projeto define. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
 # Opcional. Vazio: a venda não vincula unidade, não marca a situação dela e não mexe no saldo, e o produto vendido entra pelo mapeamento.
@@ -58,7 +56,7 @@ Cadastrar, completar ou corrigir uma venda de um ou mais produtos é esta habili
 
 A página de venda serve para acompanhar a evolução das vendas e o retorno. A evolução usa a data real e as peças. O retorno por ponto de contato usa o ponto já vinculado. Não crie propriedade de retorno e não grave um número para ele.
 
-`Banco de vendas` vazio: use `procurar-antes-de-perguntar`, dizendo que o banco guarda as vendas. Não use a lista de outro workspace.
+`Banco de vendas` vazio: use `procurar-fonte-de-dados`, dizendo que o banco guarda as vendas. Não use a lista de outro workspace.
 
 ```mermaid
 flowchart LR
@@ -153,8 +151,6 @@ Propriedade que não existe: sugira e espere o sim. Não crie. Um caso isolado n
 Leia o modelo de saída `venda-lancada` quando for gerar a saída.
 
 Unidade marcada como vendida sem venda vinculada: diga qual é e pergunte. Não crie a venda.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

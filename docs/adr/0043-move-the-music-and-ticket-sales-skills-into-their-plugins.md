@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Changes ADR 0039 for `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`.
+Accepted. Changes ADR 0039 for `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`. ADR 0056 moves `garantir-ingresso` to `opportunities`.
 
 ## Context
 

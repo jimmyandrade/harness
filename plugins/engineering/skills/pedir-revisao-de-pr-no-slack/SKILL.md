@@ -3,12 +3,11 @@ name: pedir-revisao-de-pr-no-slack
 description: Redige o pedido de revisão de um pull request para o canal do time no Slack e entrega o rascunho com o link da thread, usando enviar-mensagem-no-slack. Usada quando o PR está pronto e a organização pede revisão pelo Slack, ou quando a pessoa pede apoio para revisar. Não serve para revisar o PR nem para outra mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.9.5"
+  version: "0.11.0"
   related:
     - criar-pull-request
     - enviar-mensagem-no-slack
     - escrever-link
-    - evoluir-habilidade
     - preparar-tarefa-do-pull-request
     - registrar-evidencia-visual
     - registrar-resultados-da-validacao-na-tarefa
@@ -39,9 +38,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fuso horário": ""
 # `Respeitar a agenda`: com `sim`, o horário agendado pula a ausência e o foco da pessoa.
 "Respeitar a agenda": "não"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -92,10 +92,6 @@ Entregue o rascunho e o link do canal, ou da thread, como diz `enviar-mensagem-n
 Antes, mostre o texto exato e o horário agendado no fuso da pessoa: o sim autoriza esse texto e esse horário. Uma mensagem agendada não é resposta numa thread que ainda não existe. A resposta diz o horário agendado.
 
 Quem recebe o pedido por mensagem direta é orientado a usar o canal, para o pedido ter mais visibilidade e entrar no rodízio.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

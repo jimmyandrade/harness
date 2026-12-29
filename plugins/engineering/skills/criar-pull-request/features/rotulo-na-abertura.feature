@@ -32,3 +32,16 @@ Funcionalidade: Rótulo na abertura do pull request
       Quando a habilidade abre o pull request
       Então o comando de criação leva o rótulo do tipo e o Rótulo de PR bloqueado
       E a descrição diz o que falta para mesclar
+
+    Exemplo: O rótulo de bloqueio falta no repositório
+      Dado que o merge depende de algo fora do PR
+      E o repositório não tem o Rótulo de PR bloqueado
+      Quando a habilidade abre o pull request
+      Então o rótulo de bloqueio é criado e aplicado
+
+    Exemplo: O bloqueio sai
+      Dado que o PR tem o Rótulo de PR bloqueado
+      E o que faltava foi feito
+      Quando a habilidade atualiza o pull request
+      Então o PR fica só com o rótulo do tipo
+      E a descrição não diz mais o que faltava

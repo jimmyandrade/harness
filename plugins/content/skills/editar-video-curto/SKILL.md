@@ -4,12 +4,11 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.13.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
     - escolher-ferramentas-de-imagem
-    - evoluir-habilidade
 ---
 
 # Editar vídeo curto
@@ -86,9 +85,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   imageBoxes: [[288, 478], [1150, 1248]]
   eyesY: 650
   minFontShare: 0.67
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -162,10 +162,6 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Zonas na versão final: antes de exportar, tire um quadro de cada legenda e de cada texto do editor e confira a caixa inteira, com o fundo, contra as zonas do Passo 3. Vale também para um projeto antigo reaberto, que pode ser de antes da regra.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
 - Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

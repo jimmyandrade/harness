@@ -3,10 +3,9 @@ name: definir-post-mortem
 description: Escreve, revisa e publica o post-mortem de um incidente, com impacto, linha do tempo, causa, ações e o que muda no padrão, sem caça às bruxas, no destino e no modelo do projeto. Usada quando algo deu errado e o caso precisa ficar registrado, mesmo sem dizer post-mortem. Não serve para ata de reunião, relatório de teste nem para cadastrar a tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-tarefa
-    - evoluir-habilidade
 ---
 
 # Definir post-mortem
@@ -32,7 +31,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Ações"
   - "O que muda no padrão"
   - "Referências"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -119,10 +117,6 @@ Mostre o título, o destino e o texto, e peça o sim.
 Publique só depois do sim.
 Responda com o link da página publicada e a lista do Passo 6.
 Ofereça cadastrar cada ação aberta como tarefa, por `definir-tarefa`.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

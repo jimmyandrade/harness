@@ -4,12 +4,11 @@ description: Cadastra, atualiza, revisa e consulta um look e as peças que o com
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - cadastrar-foto-de-moda
     - identificar-duplicata
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
+    - procurar-fonte-de-dados
 ---
 
 # Cadastrar look
@@ -18,13 +17,12 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de looks` guarda um registro por composição. `Banco de produtos` é a fonte das peças.
 "Banco de looks": ""
 "Banco de produtos": ""
 # `Mínimo de peças no look` é quantas peças confirmadas o cadastro exige para ser concluído.
 "Mínimo de peças no look": 2
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -60,8 +58,6 @@ Numa consulta, responda as peças confirmadas e as fotos do look, e diga o que a
 ### Passo 5
 
 Entregue o link do registro e o que ficou sem preencher ou confirmar.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

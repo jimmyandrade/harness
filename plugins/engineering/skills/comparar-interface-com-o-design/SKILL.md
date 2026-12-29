@@ -3,12 +3,11 @@ name: comparar-interface-com-o-design
 description: Compara a tela ou o componente que o código renderiza com o desenho, por tamanho de tela, tema, estado e rolagem, e diz o que bateu e cada diferença com os dois valores. Usada ao revisar ou abrir um pull request que muda tela, componente ou estilo. NÃO serve para escrever o código, validar acessibilidade nem decidir entre dois desenhos.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - escrever-codigo
     - publicar-revisao-de-codigo
     - validar-acessibilidade-da-interface
-    - evoluir-habilidade
 ---
 
 # Comparar interface com o design
@@ -19,7 +18,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Tokens de design` diz onde ficam os tokens do projeto e como ler o nome de cada um. Vazio, procure no sistema de estilos e nas instruções do projeto.
 "Tokens de design": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -58,10 +56,6 @@ Num componente que rola, como um carrossel ou uma lista, meça o início e o fim
 
 Diga o que bateu e cada diferença com os dois valores e a linha do código, como "no desenho 44px e no código 40px".
 Sem o desenho, diga onde você procurou. Nunca escreva só que não comparou.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

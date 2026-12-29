@@ -3,12 +3,10 @@ name: gerar-modelo-3d-de-produto
 description: Gera o modelo 3D de um produto físico a partir de fotos, em GLB para a loja, conferindo cada peça contra elas. Usada quando pedem a malha ou o 3D de um produto. NÃO serve para foto nem publicação.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - publicar-produto-fisico-na-shopify
     - gerar-tabela-de-medidas
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
 ---
 
 # Gerar modelo 3D de produto
@@ -19,14 +17,13 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado, com a descrição do projeto 3D. Vazio: entregue o arquivo e a descrição na conversa e diga que não estão registrados.
 "Fonte da verdade dos modelos 3D": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
 ### Passo 1
 
-Ache as fotos do produto, por `procurar-antes-de-perguntar`: o produto inteiro de frente, de verso e de lado. Cada ferragem, costura, alça, nó ou fecho pede também um close de frente e um inclinado.
+Ache as fotos no registro do produto e nas pastas de fotos do projeto, antes de pedi-las à pessoa: o produto inteiro de frente, de verso e de lado. Cada ferragem, costura, alça, nó ou fecho pede também um close de frente e um inclinado.
 
 A foto de frente esconde a profundidade: um arame que abraça as duas faces parece um risco só. Sem o close inclinado de uma peça, peça-o antes de modelá-la.
 
@@ -69,10 +66,6 @@ No vídeo do produto, o modelo se mexe: gira, se aproxima e vira de lado no mome
 Fonte, cores, fundos, cards e formatos são os que o design system da marca já define, lidos nele antes de desenhar: uma cor lisa escolhida à parte não é a identidade. Página ou aplicativo real que aparece no vídeo entra como captura de tela da própria página, porque a tela redesenhada parece falsa.
 
 O que o vídeo usa como exemplo e a pessoa compradora pode trocar, como o endereço que uma tag abre, aparece na tela como exemplo, junto do que dá para escolher.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

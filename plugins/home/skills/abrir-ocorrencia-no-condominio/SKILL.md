@@ -3,12 +3,11 @@ name: abrir-ocorrencia-no-condominio
 description: Abre, corrige e acompanha uma ocorrência no portal do condomínio, como o Bydoor, com o relato, os pedidos e as fotos aprovados. Usada quando a pessoa quer registrar um problema do prédio, mesmo sem dizer ocorrência. NÃO serve para enviar e-mail à administração, avisar vizinhos nem dar parecer jurídico.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.5.0"
   related:
     - anexar-arquivo
     - enviar-email
     - enviar-mensagem-no-whatsapp
-    - evoluir-habilidade
     - usar-gerenciador-de-senhas
 ---
 
@@ -20,10 +19,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Endereço do portal do condomínio` é a página em que a pessoa entra. Vazio, ache-a pelo site do sistema que o condomínio usa.
 "Endereço do portal do condomínio": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades dos plugins `data` e `messages` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -62,7 +62,7 @@ Se o caso envolve saúde, crime, dano ou conflito com vizinho, ofereça uma cons
 
 ### Passo 4
 
-Entre no portal pelo Chrome da pessoa. Siga `usar-gerenciador-de-senhas`; se o login não sair, peça que a pessoa entre na aba e diga qual botão usar. Não digite a senha.
+Entre no portal pelo Chrome da pessoa. Siga `usar-gerenciador-de-senhas`, do plugin `connections`; sem ele, ou se o login não sair, peça que a pessoa entre na aba e diga qual botão usar. Não digite a senha.
 
 No Bydoor, o caminho é:
 
@@ -109,10 +109,6 @@ Se o andamento só tem texto da pessoa, a administração não respondeu por ali
 Confira também se as fotos continuam anexadas. Se a pessoa perdeu as originais, ofereça baixar as do portal, e baixe só com o sim.
 
 Prazo vencido sem resposta vai à pessoa com o próximo passo possível, como cobrar por escrito ou levar o caso ao órgão público que cuida do assunto. Quem decide é ela.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

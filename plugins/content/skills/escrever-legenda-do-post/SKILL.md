@@ -3,11 +3,11 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.14.0"
   aliases:
     - definir-legenda-do-post
   related:
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - definir-reel-do-instagram
     - criar-carrossel-do-instagram
     - editar-video-curto
@@ -16,7 +16,6 @@ metadata:
     - comparar-mensagem-enviada
     - definir-vocabulario
     - extrair-historia
-    - evoluir-habilidade
   models:
     - legenda-do-post
 ---
@@ -33,14 +32,15 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências da estratégia de conteúdo": []
 # `Diferencial da marca` é o que a marca vende além do produto. Vazio quer dizer que a legenda segue só o material do post.
 "Diferencial da marca": ""
-# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-fonte-de-dados`.
 "Arquétipos da marca": ""
 # `Modelo de capa` é o componente ou o quadro do design system da marca para a capa do post, por rede. Vazio quer dizer que a capa sai sem modelo, e a resposta diz isso.
 "Modelo de capa": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -54,7 +54,7 @@ O máximo de caracteres, a quantidade ideal e o máximo de hashtags saem do regi
 
 O perfil autor é o perfil que publica. Collab e perfil convidado não entram nele.
 
-Antes de escrever, abra cada item de `Referências da estratégia de conteúdo` e ache, com `procurar-antes-de-perguntar`, o que a base de conhecimento do projeto guarda sobre a rede do post, como as sessões de uma consultoria, um curso ou um guia. Leia cada fonte na íntegra. A página de estratégia que resume uma consultoria não substitui as sessões dela.
+Antes de escrever, abra cada item de `Referências da estratégia de conteúdo` e ache, pelo nome da rede, o que a base de conhecimento do projeto guarda sobre a rede do post, como as sessões de uma consultoria, um curso ou um guia. Leia cada fonte na íntegra. A página de estratégia que resume uma consultoria não substitui as sessões dela.
 
 Leve para a legenda o que essas fontes dizem de tamanho, linguagem, CTA e palavras de busca na rede. Quando duas fontes discordarem, mostre as duas e pergunte. A resposta traz o link de cada fonte lida e o que ela decidiu na legenda. Sem fonte sobre a rede, diga que não achou.
 
@@ -64,7 +64,7 @@ A legenda complementa o post. Conta o que o vídeo, a imagem ou os slides não c
 
 Escreva para quem ainda não conhece o perfil: sem "como vocês já sabem", jargão interno, piada interna nem referência a post anterior. Termo de ofício ou de negócio que o público talvez não conheça, como o nome de uma máquina, sai ou vem explicado em palavras comuns. Corte o que não acrescenta informação, desejo ou prova.
 
-Quando o material conta uma história, como uma cena, uma lembrança ou a origem de algo, a legenda é escrita como história, mesmo que um produto apareça, e não descreve o produto. O método é o de `extrair-historia`, com fatos e cena vindos da pessoa. O jeito de contar segue o arquétipo de maior peso em `Arquétipos da marca`; vazio ou não encontrado, ache o banco com `procurar-antes-de-perguntar`. O slogan da marca só entra quando a história pede.
+Quando o material conta uma história, como uma cena, uma lembrança ou a origem de algo, a legenda é escrita como história, mesmo que um produto apareça, e não descreve o produto. O método é o de `extrair-historia`, com fatos e cena vindos da pessoa. O jeito de contar segue o arquétipo de maior peso em `Arquétipos da marca`; vazio ou não encontrado, ache o banco com `procurar-fonte-de-dados`. O slogan da marca só entra quando a história pede.
 
 Sem história, com `Diferencial da marca`, um post de produto, coleção, drop, bastidor ou campanha mostra esse diferencial. Texto que só descreve o produto ganha o contexto de criação, a intenção estética ou o significado antes de fechar.
 
@@ -156,10 +156,6 @@ Leia o modelo de saída `legenda-do-post` quando for gerar a saída.
 Quando a pessoa publicar outra legenda no lugar da sugerida, ou o post já tiver saído, compare as duas trecho por trecho, como `comparar-mensagem-enviada` faz, e passe a `definir-vocabulario` as palavras e o jeito que são dela. Sem sugestão anterior, use só a publicada. Erro de digitação não vira termo: aponte-o para a pessoa corrigir no post.
 
 Os comentários do post que ficaram sem resposta seguem `responder-comentario`.
-
-### Passo 12
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

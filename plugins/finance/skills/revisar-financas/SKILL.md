@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - definir-lancamento-financeiro
     - definir-planejamento-financeiro
@@ -71,7 +71,7 @@ A leitura usa o que a fonte já tem. Não refaça os controles do zero e não in
 
 ### Passo 3
 
-O saldo da conta Mercado Pago, o dinheiro a liberar e o extrato recente saem do script `mercado-pago-balance`, antes do navegador. Ele lê o token de `MERCADO_PAGO_ACCESS_TOKEN` e só consulta relatórios: não move dinheiro.
+O saldo da conta Mercado Pago, o dinheiro a liberar e o extrato recente saem do script `mercado-pago.ts`, antes do navegador. Ele lê o token de `MERCADO_PAGO_ACCESS_TOKEN` e só consulta relatórios: não move dinheiro.
 
 ```mermaid
 flowchart LR
@@ -202,7 +202,7 @@ Não havia margem desejada. Perguntei. Não inventei o custo.
 ## Scripts disponíveis
 
 - `read -rs "MERCADO_PAGO_ACCESS_TOKEN?Token: " && export MERCADO_PAGO_ACCESS_TOKEN`: a pessoa cola o token no terminal dela, sem que ele apareça na tela nem no chat.
-- `node .agents/scripts/mercado-pago-balance/mercado-pago.ts --from <AAAA-MM-DD> --to <AAAA-MM-DD>`: devolve em JSON o saldo do fim do período, o extrato e as liberações futuras da conta Mercado Pago. Sem as datas, lê os últimos 30 dias.
+- `node scripts/mercado-pago.ts --from <AAAA-MM-DD> --to <AAAA-MM-DD>`: devolve em JSON o saldo do fim do período, o extrato e as liberações futuras da conta Mercado Pago. Sem as datas, lê os últimos 30 dias.
 
 1. Confira que `MERCADO_PAGO_ACCESS_TOKEN` está no ambiente, sem mostrar o valor. Sem ele, a pessoa roda o comando de leitura.
 2. Rode o script com o intervalo do pedido.

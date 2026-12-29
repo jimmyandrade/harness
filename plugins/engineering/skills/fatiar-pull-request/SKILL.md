@@ -3,7 +3,7 @@ name: fatiar-pull-request
 description: Corta a demanda em um rascunho por pergunta de revisão, empilha esses rascunhos e liga a pilha no GitHub. Usada quando a mesma demanda junta a chave, o componente e o lugar em que ele aparece, ou quando PRs abertos dependem uns dos outros. NÃO serve para commits da mesma pergunta nem para mesclar.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - criar-pull-request
     - criar-commit
@@ -11,7 +11,6 @@ metadata:
     - atualizar-branch-do-pull-request
     - fechar-pull-request
     - mesclar-pull-request
-    - evoluir-habilidade
 ---
 
 # Fatiar pull request
@@ -29,7 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "PR que depende de outro": ""
 # `PR espelho para testar a pilha`: `sim` abre sem perguntar, `perguntar` pergunta antes e `não` nunca abre. O espelho é um PR de rascunho com a mesma branch do degrau de cima e a `main` como base, para o repositório rodar o pipeline e o preview que só roda contra a `main`.
 "PR espelho para testar a pilha": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -111,10 +109,6 @@ Na cópia de trabalho, dê à branch local o nome da branch de destino, para a m
 `gh stack rebase` e `gh stack sync` reescrevem commits e enviam com `--force-with-lease`.
 Num PR com revisão em andamento, as threads podem ficar desatualizadas: avise a pessoa antes de rodar.
 O merge da pilha segue `mesclar-pull-request`.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

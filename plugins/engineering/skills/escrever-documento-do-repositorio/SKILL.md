@@ -3,9 +3,7 @@ name: escrever-documento-do-repositorio
 description: Escreve e atualiza os documentos Markdown de um repositório, como o mapa da arquitetura, a lista de funcionalidades, a especificação de cada funcionalidade, o índice de instalação, os runbooks e as decisões de arquitetura. Usada quando um documento do repositório é criado ou muda, mesmo sem dizer documento. NÃO serve para o SKILL.md, as instruções do projeto, o pull request nem o changelog.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
-  related:
-    - evoluir-habilidade
+  version: "0.5.0"
 ---
 
 # Escrever documento do repositório
@@ -20,7 +18,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Pasta das especificações": "specs"
 # `Idioma das especificações` é o idioma em que cada `spec.md` é escrito.
 "Idioma das especificações": "inglês"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -70,10 +67,6 @@ Em todo documento Markdown, confira antes de terminar:
 1. O frontmatter declara o `locale`, menos no changelog, que o Release Please reescreve; na licença, que não muda; no arquivo do Claude que só importa as instruções do projeto; nas instruções do projeto, cujo idioma é o parâmetro `Idioma das instruções do projeto`; e em cada `SKILL.md`, que segue o formato de skill.
 2. Um passo ou uma seção citada, do mesmo documento ou de outro, aparece pelo nome, com um link relativo e a âncora, nunca pelo número.
 3. Nenhuma release aparece no texto, como `v1.2.3`, fora do changelog. Cite o arquivo que fixa a versão, como o `package.json`, e use `vX.Y.Z` como exemplo. O Renovate move a versão fixada e não o texto, que fica velho na release seguinte.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,10 +3,9 @@ name: definir-formato-do-preco
 description: Use essa habilidade sempre que for decidir o formato de um preço de venda, redondo ou quebrado, a terminação e o arredondamento do preço à vista ou parcelado, mesmo sem dizer formato. NÃO use para registrar o preço, o histórico, a justificativa nem lançar a venda.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - registrar-preco-de-produto-fisico
-    - evoluir-habilidade
 ---
 
 # Definir formato do preço
@@ -16,7 +15,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Terminação que fecha o preço quebrado, como `,90` em R$ 449,90. Só vale quando o Passo 1 aceita o preço quebrado.
 "Terminação do preço quebrado": ",90"
 # Terminação do preço à vista que a pessoa comunica como desconto, como `9` em R$ 299 ou `,90` em R$ 299,90. Vazio: o preço à vista segue a decisão do Passo 1, como qualquer outro.
@@ -61,10 +59,6 @@ Veja se a peça está numa faixa comercial em que reduzir a barreira ajuda a con
 O preço à vista de `Terminação do preço à vista` pode ficar logo abaixo da barreira, como R$ 299, porque é preço de conversão.
 
 O preço também comunica posicionamento. Diga se o número escolhido comunica decisão, confiança e valor autoral, ou conversão, oportunidade e menor barreira de compra. Não recomende o quebrado só porque parece mais barato, sem ver se combina com a marca. Na dúvida, pergunte à pessoa: "esse preço precisa vender por impulso ou sustentar desejo?".
-
-### Passo 2
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

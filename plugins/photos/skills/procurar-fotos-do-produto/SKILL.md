@@ -3,27 +3,23 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.6.0"
   related:
     - cadastrar-midia-bruta
     - tratar-foto-de-moda
     - gerar-foto-de-moda
     - escrever-link
-    - evoluir-habilidade
 ---
 
 # Procurar fotos do produto
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -85,10 +81,6 @@ Valide antes de responder.
 - [ ] Nada foi baixado nem cadastrado sem o sim da pessoa.
 - [ ] Cada registro citado leva o link da página, como `escrever-link` manda.
 
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
-
 ## Problemas comuns
 
 ### Foto procurada só depois do material
@@ -144,7 +136,7 @@ Achei o álbum no registro da feira de sábado, com 24 fotos. Há mais um álbum
 
 ## Scripts disponíveis
 
-- `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()` e `sendAll(urls, receptor, prefixo)`, que devolve, por foto, o nome, o status, o tamanho e se chegou. O receptor é `.agents/scripts/receive-files/receive_files.py`, do `core`.
+- `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()` e `sendAll(urls, receptor, prefixo)`, que devolve, por foto, o nome, o status, o tamanho e se chegou. O receptor é `<pasta do plugin photos>/scripts/receive-files/receive_files.py`.
 - O MCP `google-photos` vem só com o plugin `photos` e tem `connection_status`, `connect`, `start_selection`, `check_selection`, `download_selection` e `disconnect`. A credencial do Google e a pasta são configuradas pela pessoa, como diz `plugins/photos/mcp/google-photos/README.md`.
 
 1. Para baixar pelo script, rode o receptor em segundo plano e mande o conteúdo de `google_photos.js` à página, que bloqueia carregar script de fora. A chamada pode passar do limite de tempo da ferramenta e seguir na página: confira os arquivos na pasta do receptor.

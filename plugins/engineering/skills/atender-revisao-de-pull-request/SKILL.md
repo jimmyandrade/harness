@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.30.1"
+  version: "0.32.0"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -13,7 +13,6 @@ metadata:
     - criar-pull-request
     - escrever-link
     - escrever-teste
-    - evoluir-habilidade
     - fatiar-pull-request
     - fechar-pull-request
     - levantar-ambiente-do-repositorio
@@ -25,7 +24,6 @@ metadata:
     - publicar-resposta-de-revisao
     - publicar-revisao-de-codigo
     - registrar-evidencia-visual
-    - rotular-item
 ---
 
 # Atender revisão de pull request
@@ -55,9 +53,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Rótulo de PR a rever": "question"
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` trabalha num git worktree novo da `main`, nunca no clone da pessoa. Vazio trabalha onde a pessoa já está.
 "Cópia de trabalho": "worktree"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -83,7 +82,7 @@ Decida cada comentário válido pelo que ele aponta. O bot vê só o diff. Use a
 - **Muda comportamento:** o que a `Régua de mudança de comportamento` aponta, ou, sem régua, qualquer mudança de resultado, de borda, de validação ou de efeito. Com `Aprovação para mudar comportamento` em `pedir`, não aplique sem a aprovação da pessoa: mostre o que muda, o risco e a recomendação.
 - **Discordância:** a sugestão parece errada, contradiz a convenção do repositório ou quebra o escopo do PR. Não aplique. Responda em forma de pergunta, com o motivo.
 - **Fora de escopo:** boa ideia que não é deste PR. Não aplique e proponha registrá-la à parte.
-- **Existência do PR:** quem revisa questiona se a mudança deve existir, como uma skill que talvez não faça sentido. A decisão é da pessoa: leve a pergunta com as opções. Até ela decidir, o PR fica aberto e em rascunho, com o `Rótulo de PR a rever` seguindo `rotular-item`, que usa o rótulo existente de mesmo sentido em vez de criar um parecido, e a thread fica aberta. Não feche o PR nem apague a branch por conta própria.
+- **Existência do PR:** quem revisa questiona se a mudança deve existir, como uma skill que talvez não faça sentido. A decisão é da pessoa: leve a pergunta com as opções. Até ela decidir, o PR fica aberto e em rascunho, com o `Rótulo de PR a rever` seguindo `criar-pull-request`, que usa o rótulo existente de mesmo sentido, e a thread fica aberta. Não feche o PR nem apague a branch por conta própria.
 - **Promessa do autor:** o comentário do próprio autor, num self-review ou numa resposta, diz que vai deixar uma evidência visual, testar no navegador ou atualizar a descrição. É tarefa sua, não da pessoa: gere a evidência com `registrar-evidencia-visual` para aquele cenário, inclusive hover, foco e variantes como com e sem link, peça o sim, grave na descrição do PR e responda a thread com o link. Um "atualizar na descrição" ou "isso tem que estar na descrição" vira edição da descrição.
 
 As perguntas do próprio autor num self-review são perguntas de revisão como as de qualquer pessoa. Leia cada uma com a lente de `publicar-revisao-de-codigo/references/lente-de-revisao.md`.
@@ -116,7 +115,7 @@ A resposta segue `publicar-resposta-de-revisao`. Não reescreva aqui o texto, a 
 ### Passo 7
 
 Com `Pedir nova revisão ao final` em `sim`, peça nova revisão a quem solicitou mudanças, só depois de tudo aplicado ou respondido.
-Se sobrou um item dela esperando decisão, não peça ainda e diga isso.
+Se sobrou item dela esperando decisão, não peça e diga isso.
 No self review, a pessoa é a mesma: não peça revisão de novo.
 Nunca peça a um bot.
 
@@ -124,13 +123,9 @@ Nunca peça a um bot.
 
 Antes de entregar, leia de novo as threads do PR. Cada ponto tratado tem a sua resposta publicada, e a thread está resolvida quando `publicar-resposta-de-revisao` manda resolver. Falta alguma: volte ao Passo 6 agora, em vez de relatar a falta como pendência. Só fica aberta a thread que espera decisão da pessoa ou uma resposta que ela ainda vai ler, com o motivo no placar. Em modo agendado, a falta vai no resumo.
 
-Cite quem revisou como manda `mencionar-pessoa`.
+Cite quem revisou em `@login`, como `mencionar-pessoa`, de `contacts`.
 
 Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por autor, e o que ficou esperando decisão. O relatório sai no `Idioma do relatório`, com cada PR como link, como manda `escrever-link`, e com `Agrupar o relatório por prioridade` em `sim` agrupa por Deve ter, Deveria ter, Poderia ter e Não terá agora. Diga se ainda há thread aberta, se pediu nova revisão e o que a validação não conseguiu. Devolva para quem chamou, com o endereço do PR. O merge segue `criar-pull-request`, que decide também pelos checks.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -276,7 +271,6 @@ Achei cinco comentários abertos. Dois eram estruturais, um nome e um texto, e a
 - Uma sugestão de bot e uma de pessoa se classificam pela mesma régua.
 - Aprovar o PR de outra pessoa não é papel desta habilidade.
 - Contar à pessoa na conversa o que mudou parece responder o comentário. A thread continua sem resposta.
-- Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
 
 ## Scripts disponíveis
 

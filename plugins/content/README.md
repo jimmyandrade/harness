@@ -14,11 +14,13 @@ flowchart LR
     analisar_perfil_social["analisar-perfil-social"]
     capturar_perfil_social["capturar-perfil-social"]
     comentar_em_post["comentar-em-post"]
+    criar_anuncio_em_rede_social["criar-anuncio-em-rede-social"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
     criar_enquete["criar-enquete"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     criar_imagem_para_rede_social["criar-imagem-para-rede-social"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
+    definir_link_rastreavel["definir-link-rastreavel"]
     definir_reel_do_instagram["definir-reel-do-instagram"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
@@ -31,33 +33,54 @@ flowchart LR
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     responder_comentario["responder-comentario"]
   end
-  subgraph core["Core"]
-    comparar_mensagem_enviada["comparar-mensagem-enviada"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
-    definir_grafia["definir-grafia"]
-    definir_localidade_geografica["definir-localidade-geografica"]
-    definir_medicao_de_metrica["definir-medicao-de-metrica"]
+    procurar_data_significativa["procurar-data-significativa"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
+  end
+  subgraph data["data"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
+    reconhecer_imagem["reconhecer-imagem"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
+  end
+  subgraph messages["messages"]
+    comparar_mensagem_enviada["comparar-mensagem-enviada"]
     delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
-    escrever_link["escrever-link"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_data_significativa["procurar-data-significativa"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
-    reconhecer_imagem["reconhecer-imagem"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
-    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph photos["photos"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
   end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
+  end
+  subgraph retail["retail"]
+    publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
+  subgraph tasks["tasks"]
+    definir_medicao_de_metrica["definir-medicao-de-metrica"]
+  end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
@@ -73,10 +96,15 @@ flowchart LR
   comentar_em_post --> redigir_com_tom_de_voz
   comentar_em_post --> responder_comentario
   comentar_em_post --> usar_gerenciador_de_senhas
+  criar_anuncio_em_rede_social --> contornar_falha_de_ferramenta
+  criar_anuncio_em_rede_social --> definir_campanha_de_conteudo
+  criar_anuncio_em_rede_social --> definir_grafia
+  criar_anuncio_em_rede_social --> formalizar_decisao
+  criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
-  criar_carrossel_do_instagram --> procurar_antes_de_perguntar
+  criar_carrossel_do_instagram --> procurar_fonte_de_dados
   criar_enquete --> criar_ideia_de_conteudo
   criar_enquete --> definir_campanha_de_conteudo
   criar_enquete --> definir_grafia
@@ -88,7 +116,6 @@ flowchart LR
   criar_imagem_para_rede_social --> escrever_copywriting
   criar_imagem_para_rede_social --> escrever_link
   criar_imagem_para_rede_social --> gerar_imagem_com_ia
-  criar_imagem_para_rede_social --> procurar_antes_de_perguntar
   definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
   definir_campanha_de_conteudo --> escrever_copywriting
   definir_campanha_de_conteudo --> planejar_calendario_de_conteudo
@@ -96,11 +123,11 @@ flowchart LR
   definir_reel_do_instagram --> definir_roteiro_de_video
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
-  definir_reel_do_instagram --> procurar_antes_de_perguntar
+  definir_reel_do_instagram --> procurar_fonte_de_dados
   definir_roteiro_de_video --> editar_video_curto
   definir_roteiro_de_video --> escrever_legenda_do_post
   definir_roteiro_de_video --> extrair_historia
-  definir_roteiro_de_video --> procurar_antes_de_perguntar
+  definir_roteiro_de_video --> procurar_fonte_de_dados
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
@@ -119,7 +146,7 @@ flowchart LR
   escrever_legenda_do_post --> definir_vocabulario
   escrever_legenda_do_post --> editar_video_curto
   escrever_legenda_do_post --> extrair_historia
-  escrever_legenda_do_post --> procurar_antes_de_perguntar
+  escrever_legenda_do_post --> procurar_fonte_de_dados
   escrever_legenda_do_post --> redigir_com_tom_de_voz
   escrever_legenda_do_post --> responder_comentario
   escrever_press_release --> escrever_copywriting
@@ -142,6 +169,7 @@ flowchart LR
   responder_comentario --> definir_pessoa
   responder_comentario --> definir_vocabulario
   responder_comentario --> escrever_legenda_do_post
+  responder_comentario --> evoluir_habilidade
   responder_comentario --> perfilar_tom_de_voz
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz

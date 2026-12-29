@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.22.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -13,11 +13,9 @@ metadata:
     - registrar-preco-de-produto-fisico
     - sincronizar-estoque-dos-canais
     - identificar-duplicata
-    - procurar-antes-de-perguntar
     - redigir-com-tom-de-voz
     - consultar-vocabulario
     - definir-vocabulario
-    - evoluir-habilidade
 ---
 
 # Publicar produto físico na Shopify
@@ -30,7 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Canais exigidos": []
 # `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio, vale o arquivo que a pessoa aprovar na conversa, e a resposta diz que ele não está registrado.
 "Fonte da verdade dos modelos 3D": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -132,10 +129,6 @@ Antes de enviar, leia `models`: modelo igual já no produto não se envia de nov
 Releia `models` até o estado ser `READY`, porque a loja processa o modelo depois de aceitar o envio. Em `FAILED`, diga o erro que voltou. Com `READY`, abra a página do produto e confira se o tema mostra o visualizador 3D: sem ele, diga que o tema não o exibe.
 
 O modelo 3D não conta como foto, nem no limite de fotos nem na prontidão do Passo 7. Outro canal só recebe o modelo quando o adaptador dele tiver a operação: diga que ele ficou de fora.
-
-### Passo 12
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -18,32 +18,37 @@ flowchart LR
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
   end
-  subgraph core["Core"]
-    abordar_contato["abordar-contato"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    definir_tarefa["definir-tarefa"]
-    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    formalizar_decisao["formalizar-decisao"]
-    identificar_duplicata["identificar-duplicata"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     mencionar_pessoa["mencionar-pessoa"]
-    priorizar_itens["priorizar-itens"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_resposta_pronta["procurar-resposta-pronta"]
-    redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
-    rotular_item["rotular-item"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
-    triar_conversas["triar-conversas"]
-    usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph fashion["fashion"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_tecido["definir-tecido"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
+  end
+  subgraph messages["messages"]
+    abordar_contato["abordar-contato"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    procurar_resposta_pronta["procurar-resposta-pronta"]
+    redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
+    rotular_conversa["rotular-conversa"]
+    triar_conversas["triar-conversas"]
+    usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph opportunities["opportunities"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
   end
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
@@ -52,13 +57,20 @@ flowchart LR
     procurar_venda["procurar-venda"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
+    priorizar_itens["priorizar-itens"]
+  end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   analisar_atendimento --> consultar_vocabulario
   analisar_atendimento --> priorizar_itens
-  analisar_atendimento --> procurar_antes_de_perguntar
+  analisar_atendimento --> procurar_fonte_de_dados
   analisar_atendimento --> redigir_com_tom_de_voz
   analisar_atendimento --> registrar_atendimento
   atender_cliente --> definir_feedback_de_cliente
@@ -84,11 +96,11 @@ flowchart LR
   definir_feedback_de_cliente --> escrever_texto_de_produto
   definir_feedback_de_cliente --> identificar_duplicata
   definir_feedback_de_cliente --> ler_conversa_no_whatsapp
-  definir_feedback_de_cliente --> procurar_antes_de_perguntar
+  definir_feedback_de_cliente --> procurar_fonte_de_dados
   definir_feedback_de_cliente --> procurar_resposta_pronta
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> registrar_atendimento
-  definir_feedback_de_cliente --> rotular_item
+  definir_feedback_de_cliente --> rotular_conversa
   diagnosticar_funil --> abordar_contato
   diagnosticar_funil --> atender_cliente
   diagnosticar_funil --> definir_feedback_de_cliente
@@ -102,7 +114,7 @@ flowchart LR
   registrar_atendimento --> definir_negociacao
   registrar_atendimento --> definir_pessoa
   registrar_atendimento --> identificar_duplicata
-  registrar_atendimento --> procurar_antes_de_perguntar
+  registrar_atendimento --> procurar_fonte_de_dados
   registrar_atendimento --> procurar_venda
   registrar_atendimento --> transcrever_audio_e_video
 ```

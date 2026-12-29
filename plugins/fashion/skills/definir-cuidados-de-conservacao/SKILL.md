@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
     - definir-tecido
-    - evoluir-habilidade
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
 ---
 
@@ -22,14 +21,13 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Edição da NBR NM ISO 3758` é o ano da edição cujos símbolos a etiqueta usa.
 "Edição da NBR NM ISO 3758": "2026"
 # `Edição citada pelo regulamento técnico` é o ano da edição que o regulamento técnico de etiquetagem têxtil em vigor cita. Quando o regulamento passar a citar outra edição, mude este valor.
 "Edição citada pelo regulamento técnico": "2013"
-# `Agente de norma ou lei` confirma o sentido de um símbolo ou uma regra do regulamento, com o item e a fonte. Vazio, a dúvida volta à pessoa como ponto em aberto.
-"Agente de norma ou lei": "core:assessoria-juridica"
-# Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# `Agente de norma ou lei` confirma o sentido de um símbolo ou uma regra do regulamento, com o item e a fonte. Vazio, ou sem o plugin dele instalado, a dúvida volta à pessoa como ponto em aberto.
+"Agente de norma ou lei": "legal:assessoria-juridica"
+# Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Onde gravar os cuidados` é `variante` ou `tecido e aplicação`. Com `variante`, a variante tem uma propriedade por processo de cuidado. Com `tecido e aplicação`, o cuidado fica no tecido e na aplicação, e o da variante é calculado das partes, com o padrão do projeto no processo que nenhuma parte define.
 "Onde gravar os cuidados": "variante"
 # `Banco de variantes`: com `variante` em `Onde gravar os cuidados`, a variante tem uma propriedade por processo de cuidado e a fonte de cada um.
@@ -50,7 +48,7 @@ As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem
 
 O cuidado da etiqueta é da variante, não do tecido. Ache a variante pelo nome e pelas variações de nome, e leia as linhas de materiais dela, como `definir-composicao-textil` as grava, as aplicações, como `definir-aplicacao-textil` as liga, e os cuidados já gravados, na variante ou nas partes, conforme `Onde gravar os cuidados`.
 
-Com `tecido e aplicação`, a variante não guarda cuidado: não crie nem sugira propriedade de cuidado nela. Com `Banco de variantes` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda uma propriedade por processo de cuidado. Banco fora do workspace conectado: pare.
+Com `tecido e aplicação`, a variante não guarda cuidado: não crie nem sugira propriedade de cuidado nela. Com `Banco de variantes` vazio, use `procurar-fonte-de-dados`, dizendo que o banco guarda uma propriedade por processo de cuidado. Banco fora do workspace conectado: pare.
 
 ### Passo 2
 
@@ -101,10 +99,6 @@ Termo de ofício que a cliente pode não conhecer vem no próprio item depois da
 Ao criar ou revisar o `Banco de cuidados`, cada cuidado fica na categoria do processo do símbolo, afirmativo ou negativo: "não secar em tambor" é de secagem em tambor, não de uma categoria de proibições. Corrija a categoria antes de usar o cuidado.
 
 Em cada categoria, o nível começa em 0 no mais brando e sobe de um em um, sem repetir nem pular. Ao mover um cuidado de categoria, refaça a sequência das duas.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

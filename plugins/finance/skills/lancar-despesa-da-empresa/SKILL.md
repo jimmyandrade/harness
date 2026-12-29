@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.2"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Moedas estrangeiras": []
 ```
 ## Instruções
+
+Sem o plugin `messages`, pule a parte dele e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -188,10 +190,10 @@ Desconto por antecipação, juros e multa mudam o valor pago, não o original: g
 Anexe os originais na propriedade mapeada de comprovantes na mesma execução do lançamento, sem novo reconhecimento e sem pedir confirmação adicional. O arquivo local sobe como `anexar-arquivo-no-notion` manda. Recupere os anexos já enviados do histórico antes de declarar que estão inacessíveis. Use a referência de arquivo aceita pela ferramenta: um ID de anexo da conversa não é um ID de arquivo da fonte de dados.
 Erro de arquivo não encontrado exige conferir a referência original e usar o formato suportado, sem pedir novo envio nem tratar a falha como falta do comprovante. Se a ferramenta recusar o arquivo enviado ao criar a página, crie a página sem o anexo, com a conciliação em `A conciliar`, anexe o arquivo ao lançamento já criado e confira o anexo na página salva antes de marcar como comprovado.
 
-Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`: diga o motivo e o que a pessoa precisa liberar, e a despesa não segue como comprovada.
-Ao complementar, mantenha as evidências e os dados confirmados já gravados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
+Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`, do plugin `connections`: diga o motivo e o que liberar, e a despesa não segue como comprovada.
+Ao complementar, mantenha as evidências e os dados confirmados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
 
-Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: primeiro grave, depois envie, e o anexo sai do arquivo da despesa.
+Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: grave, depois envie, e o anexo sai do arquivo da despesa.
 
 Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeira, o câmbio, a data e a fonte do câmbio, e o valor convertido na `Moeda`. Sem o câmbio na evidência, pergunte. Não invente o câmbio. A moeda de um valor lido com cifrão e sem sigla vem da ordem de `escrever-valor-monetario`.
 
@@ -272,21 +274,21 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 - O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`, na mesma execução.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
 - Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
-- Venda ou frase mista: `definir-lancamento-financeiro`. Não grave a venda aqui.
+- Venda ou frase mista: `definir-lancamento-financeiro`.
 - A pessoa informa um valor diferente do que a evidência mostra: grave o da evidência e aponte a diferença. Não troque pelo valor informado.
 
 ## Pegadinhas
 
-- Rastrear o lançamento parece criar o ativo. O lançamento fica aqui. A página do bem fica em `definir-ativo-imobilizado`, chamada na mesma execução.
-- Venda recebida na hora parece este gasto. A frase mista começa em `definir-lancamento-financeiro`.
+- Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`.
+- Venda recebida na hora não é gasto. A frase mista começa em `definir-lancamento-financeiro`.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
-- Perguntar o produto parece o próximo passo depois do print de um Pix. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
+- O print de um Pix não pede logo a pergunta sobre o produto. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
 - Nota fiscal e print de cartão podem ser o mesmo gasto. Dois arquivos não são duas despesas.
 - Uma tela pode dizer "Crédito" como modalidade do cartão, não como entrada de receita.
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
-- Uma chave Pix parecida com a do cadastro parece a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
-- O recibo parece dizer quem pagou. Ele traz o viajante e o final do cartão, não o titular.
-- A pessoa pagadora parece independente da conta que pagou. Sem sinal de que outra pessoa arcou, ela é a titular da conta.
+- Uma chave Pix parecida não é a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.
+- O recibo não diz quem pagou. Ele traz o viajante e o final do cartão.
+- A pessoa pagadora parece independente da conta que pagou. Sem sinal de outra pessoa, ela é a titular da conta.
 - A conta da despesa anterior da mesma recebedora parece a conta desta. Leia a origem do comprovante: CPF é conta pessoal, CNPJ no nome é conta da empresa.
 - O mapeamento pode estar atrás da base. Um nome de propriedade que o esquema não mostra é divergência do mapeamento, não falta de acesso nem campo vazio.
 

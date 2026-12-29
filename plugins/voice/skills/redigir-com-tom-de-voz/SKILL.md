@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.35.1"
+  version: "0.37.0"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -15,7 +15,6 @@ metadata:
     - ler-conversa-no-whatsapp
     - definir-negociacao
     - redigir-mensagem-para-uma-pessoa
-    - evoluir-habilidade
 ---
 
 # Redigir com tom de voz
@@ -28,9 +27,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Público": ""
 # `Fontes da apresentação da marca` são as páginas ou os textos com a narrativa da marca: quem a representa e como a fonte descreve essa pessoa, o conceito de cada coleção ou linha e os valores que a marca defende. Vazio quer dizer que a habilidade procura essa narrativa no workspace antes de escrever e só pergunta se não achar.
 "Fontes da apresentação da marca": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -123,10 +123,6 @@ flowchart LR
 ```
 
 Evento com convidada, convidado ou organização de fora, quando a pessoa pede o título: o título é vivo, específico e útil para a busca. Guarda o nome canônico que a pessoa ou a fonte já deram. Quando couber, leva edição, data, cidade e contexto curto. Título só com «Reservado», «Evento», «Reunião» ou «Feira», sem qualificador, não entra. Provisório pode começar com «Reservado para» ou «A confirmar» e leva o nome canônico do contexto. Horário, convidados, link e página não entram no título. Se o título criativo dificultar a busca, mantenha o nome canônico e diga isso.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -54,6 +54,19 @@ class PluginManifestsTest(unittest.TestCase):
         write(self.root, manifests.CURSOR_PLUGIN, {**PLUGIN, "displayName": "Example"})
         self.assertEqual(manifests.check(self.root), [])
 
+    def test_a_plugin_without_a_skills_folder_needs_no_skills_field(self) -> None:
+        plugin = {key: value for key, value in PLUGIN.items() if key != "skills"}
+        write(self.root, manifests.CLAUDE_PLUGIN, plugin)
+        write(self.root, manifests.CURSOR_PLUGIN, plugin)
+        self.assertEqual(manifests.check(self.root), [])
+
+    def test_a_skills_folder_that_the_manifest_leaves_out_fails(self) -> None:
+        plugin = {key: value for key, value in PLUGIN.items() if key != "skills"}
+        (self.root / ".agents" / "skills").mkdir(parents=True)
+        write(self.root, manifests.CLAUDE_PLUGIN, plugin)
+        write(self.root, manifests.CURSOR_PLUGIN, plugin)
+        self.assertEqual(manifests.check(self.root), [f"{manifests.CLAUDE_PLUGIN}: `skills` is required"])
+
     def test_a_different_shared_field_fails(self) -> None:
         write(self.root, manifests.CLAUDE_PLUGIN, PLUGIN)
         write(self.root, manifests.CURSOR_PLUGIN, {**PLUGIN, "skills": "./skills/"})
@@ -85,12 +98,14 @@ class PluginManifestsTest(unittest.TestCase):
         write(self.root, manifests.CLAUDE_MARKETPLACE, {"plugins": [{"name": "example", "source": "."}, {"name": "core", "source": url}]})
         self.assertEqual(manifests.check(self.root), [])
 
-    def test_renovate_reads_the_core_pin_of_the_business_marketplace(self) -> None:
+    def test_renovate_reads_every_harness_pin_of_the_business_marketplace(self) -> None:
         manager = json.loads((CORE / "default.json").read_text(encoding="utf-8"))["customManagers"][0]
         patterns = [re.compile(text.replace("(?<", "(?P<")) for text in manager["matchStrings"]]
         text = (CORE / "examples" / "business-harness" / manifests.CLAUDE_MARKETPLACE).read_text(encoding="utf-8")
         found = [match.groupdict() for pattern in patterns for match in pattern.finditer(text)]
-        self.assertEqual(found, [{"depName": "jimmyandrade/harness", "currentValue": "vX.Y.Z"}])
+        pinned = [plugin["name"] for plugin in json.loads(text)["plugins"] if plugin["source"] != "."]
+        self.assertEqual(pinned, ["core", "skill-authoring"])
+        self.assertEqual(found, [{"depName": "jimmyandrade/harness", "currentValue": "vX.Y.Z"}] * len(pinned))
 
     def test_a_nested_plugin_manifest_fails(self) -> None:
         write(self.root, manifests.CLAUDE_PLUGIN, PLUGIN)

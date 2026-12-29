@@ -4,14 +4,13 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.7"
+  version: "0.3.0"
   related:
     - consultar-vocabulario
     - priorizar-itens
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
     - registrar-atendimento
-    - evoluir-habilidade
   models:
     - analise-de-atendimento
     - briefing-de-atendimento
@@ -23,16 +22,17 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-antes-de-perguntar`.
+# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-fonte-de-dados`.
 "Banco de atendimentos": ""
 # `Fontes de referência da análise` é a lista do que serve de critério, cada item com o tipo e o local da fonte. Os tipos são `práticas de venda`, `roteiro de abordagem`, `política`, `tom de voz`, `cadastro de produtos` e `recurso de aprendizado`. Vazio: a habilidade para e pede a lista.
 "Fontes de referência da análise": []
 # `Tempo de resposta aceitável` é o tempo máximo de resposta de cada canal, como `{"mensagem": "4 horas"}`. Canal sem valor, como o atendimento falado: a habilidade mede e registra o tempo, sem dar nota por ele.
 "Tempo de resposta aceitável": {}
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades do plugin `tasks` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -80,7 +80,6 @@ Não deixe uma cópia da análise no corpo quando ela já está nas anotações.
 Responda com o link da linha, as orientações, o que ficou `sem fonte` ou fora da conversa e as divergências achadas.
 A contagem de atendimentos por dia e por ponto de contato não é desta habilidade: diga que ela é da rotina de análise de dados.
 Esta habilidade só analisa. Ela não registra o atendimento nem escreve à pessoa cliente.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

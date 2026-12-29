@@ -19,6 +19,8 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
+    garantir_ingresso["garantir-ingresso"]
     inscrever_na_oportunidade["inscrever-na-oportunidade"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     preencher_propriedades_da_oportunidade["preencher-propriedades-da-oportunidade"]
@@ -30,43 +32,29 @@ flowchart LR
     revisar_oportunidade["revisar-oportunidade"]
     validar_layout_de_feira["validar-layout-de-feira"]
   end
-  subgraph core["Core"]
-    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+  subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     definir_cronograma["definir-cronograma"]
+    definir_reserva["definir-reserva"]
+    escrever_data["escrever-data"]
+    procurar_agenda["procurar-agenda"]
+    sincronizar_cronograma["sincronizar-cronograma"]
+  end
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
-    definir_local_fisico["definir-local-fisico"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_reserva["definir-reserva"]
-    definir_rotina["definir-rotina"]
-    definir_tarefa["definir-tarefa"]
-    enviar_email["enviar-email"]
-    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
-    escrever_data["escrever-data"]
-    garantir_ingresso["garantir-ingresso"]
-    identificar_duplicata["identificar-duplicata"]
-    ler_anexo_da_conversa["ler-anexo-da-conversa"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
-    mesclar_registro["mesclar-registro"]
-    organizar_emails["organizar-emails"]
-    procurar_agenda["procurar-agenda"]
-    procurar_email["procurar-email"]
-    procurar_tarefa["procurar-tarefa"]
-    reconhecer_imagem["reconhecer-imagem"]
-    rotular_item["rotular-item"]
-    sincronizar_cronograma["sincronizar-cronograma"]
-    triar_conversas["triar-conversas"]
-    usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph content["content"]
     criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     definir_roteiro_de_video["definir-roteiro-de-video"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph finance["finance"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
@@ -75,14 +63,42 @@ flowchart LR
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
   end
+  subgraph messages["messages"]
+    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
+    enviar_email["enviar-email"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    ler_anexo_da_conversa["ler-anexo-da-conversa"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    organizar_emails["organizar-emails"]
+    procurar_email["procurar-email"]
+    rotular_conversa["rotular-conversa"]
+    triar_conversas["triar-conversas"]
+    usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph photos["photos"]
+    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+  end
+  subgraph places["places"]
+    definir_local_fisico["definir-local-fisico"]
+    definir_localidade_geografica["definir-localidade-geografica"]
+  end
+  subgraph production["production"]
+    abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
+  end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
     definir_politica["definir-politica"]
+  end
+  subgraph tasks["tasks"]
+    definir_rotina["definir-rotina"]
+    definir_tarefa["definir-tarefa"]
+    procurar_tarefa["procurar-tarefa"]
   end
   subgraph travel["travel"]
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   acompanhar_edital --> criar_oportunidade
@@ -171,7 +187,18 @@ flowchart LR
   definir_inscricao --> procurar_email
   definir_inscricao --> procurar_inscricao
   definir_inscricao --> procurar_oportunidade
-  definir_inscricao --> rotular_item
+  definir_inscricao --> rotular_conversa
+  definir_recurso_de_aprendizado --> definir_agenda
+  definir_recurso_de_aprendizado --> escrever_data
+  definir_recurso_de_aprendizado --> procurar_agenda
+  garantir_ingresso --> abrir_vendas_na_tiqueteira
+  garantir_ingresso --> definir_agenda
+  garantir_ingresso --> definir_empresa
+  garantir_ingresso --> definir_inscricao
+  garantir_ingresso --> definir_pessoa
+  garantir_ingresso --> procurar_agenda
+  garantir_ingresso --> procurar_oportunidade
+  garantir_ingresso --> redigir_com_tom_de_voz
   inscrever_na_oportunidade --> acompanhar_itens_do_ponto_de_contato
   inscrever_na_oportunidade --> acompanhar_retornos_pendentes
   inscrever_na_oportunidade --> analisar_regulamento_da_oportunidade
@@ -244,7 +271,7 @@ flowchart LR
   prospectar_oportunidades --> definir_viagem
   prospectar_oportunidades --> inscrever_na_oportunidade
   prospectar_oportunidades --> procurar_oportunidade
-  prospectar_oportunidades --> rotular_item
+  prospectar_oportunidades --> rotular_conversa
   revisar_inscricoes --> criar_oportunidade
   revisar_inscricoes --> definir_grafia
   revisar_inscricoes --> definir_inscricao

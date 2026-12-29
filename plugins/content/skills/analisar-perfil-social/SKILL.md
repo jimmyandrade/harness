@@ -4,11 +4,10 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - capturar-perfil-social
     - definir-perfil-social
-    - evoluir-habilidade
   models:
     - perfil-social
 ---
@@ -37,7 +36,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Destino da análise": "corpo da página do perfil social"
 # `Quando já existe análise publicada` é `perguntar`, `mesclar`, `substituir`, `nunca substituir` ou `automático`. `perguntar` mostra as duas análises e espera a escolha. `mesclar` grava uma análise só, com o que há de melhor nas duas. `substituir` põe a nova no lugar da anterior. `nunca substituir` deixa a anterior como está e acrescenta a nova abaixo. `automático` mescla quando as duas leem o mesmo perfil no mesmo período e acrescenta abaixo quando o perfil mudou e a comparação no tempo importa.
 "Quando já existe análise publicada": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -123,10 +121,6 @@ Quando as notas divergem, a nota segue a leitura que cobriu mais do perfil. Em `
 Com `automático`, diga na resposta o caminho escolhido e por quê. Com `perguntar`, não grave antes da resposta.
 
 Ligue o perfil ao que ele representa, como `definir-perfil-social` manda.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

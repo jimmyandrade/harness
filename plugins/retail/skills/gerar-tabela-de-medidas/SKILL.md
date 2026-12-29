@@ -3,11 +3,9 @@ name: gerar-tabela-de-medidas
 description: Gera a tabela de medidas de um produto em imagem, com as medidas do registro, o arredondamento e o aviso do projeto. Usada quando um produto vai a um canal, precisa do guia de tamanhos ou de refazer a tabela, mesmo sem pedi-la, e recusa estimar medida de roupa. NÃO serve para calcular o molde nem publicar o produto.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-molde
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
 ---
 
 # Gerar tabela de medidas
@@ -36,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Aviso da tabela de medidas": ""
 # `Tabela de medidas nativa do canal`, a que o canal monta a partir de campos, é `só a pedido` ou `não`.
 "Tabela de medidas nativa do canal": "só a pedido"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -104,10 +101,6 @@ Entregue o arquivo e anote num comentário datado na página do produto as medid
 Levar a imagem ao canal é da habilidade que publica nele. A tabela que o canal monta a partir de campos segue `Tabela de medidas nativa do canal`, porque fica genérica e sem a marca. Quando ela for pedida, leva as mesmas medidas arredondadas e, se o canal tiver onde receber o texto, o aviso.
 
 Quando a regra, o aviso ou a story muda, as tabelas já publicadas continuam como estavam: diga quais produtos têm a antiga e refaça as que a pessoa pedir.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

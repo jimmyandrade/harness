@@ -48,6 +48,53 @@ def write_skill(
     (folder / "SKILL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+class LearningLoopTest(unittest.TestCase):
+    """The learning loop is said once, outside the skills (#889)."""
+
+    STEP = "### Passo 1\n\nAo terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.\n"
+    PARAMETER = '## Parâmetros de configuração\n\n```yaml\n"Modo de aprendizado": "perguntar"\n```\n'
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.checker = load_checker(Path(cls.tmp.name))
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.tmp.cleanup()
+        os.environ.pop("HARNESS_ROOT", None)
+
+    def errors(self, body: str, name: str = "abrir-pedido") -> list[str]:
+        return [finding.message for finding in self.checker.learning_errors(list(enumerate(body.splitlines(), 1)), name)]
+
+    def test_the_parameter_in_a_skill_fails(self) -> None:
+        errors = self.errors(self.PARAMETER)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Global", errors[0])
+
+    def test_the_last_step_in_a_skill_fails(self) -> None:
+        errors = self.errors(self.STEP)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("evoluir-habilidade", errors[0])
+
+    def test_a_skill_that_writes_skills_has_no_exception_for_the_step(self) -> None:
+        self.assertEqual(len(self.errors(self.STEP, "criar-habilidade")), 1)
+
+    def test_the_skill_that_owns_the_parameter_passes(self) -> None:
+        self.assertEqual(self.errors(self.PARAMETER, "evoluir-habilidade"), [])
+
+    def test_a_citation_that_belongs_to_the_task_passes(self) -> None:
+        self.assertEqual(self.errors("Peça o caminho e grave a seção com `evoluir-habilidade`."), [])
+
+    def test_a_skill_without_parameters_says_so_and_needs_no_block(self) -> None:
+        body = "## Parâmetros de configuração\n\nEsta habilidade não tem parâmetros.\n\n## Instruções\n"
+        self.assertEqual(self.checker.parameter_errors(list(enumerate(body.splitlines(), 1))), [])
+
+    def test_an_empty_parameter_section_still_fails(self) -> None:
+        body = "## Parâmetros de configuração\n\n## Instruções\n"
+        self.assertEqual(len(self.checker.parameter_errors(list(enumerate(body.splitlines(), 1)))), 1)
+
+
 class RelatedSkillsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

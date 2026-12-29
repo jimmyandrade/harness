@@ -3,13 +3,12 @@ name: definir-prestacao-de-contas
 description: Faz a prestação de contas de um repasse recebido, cruzando o extrato da conta com os gastos lançados e declarando o que ficou fora do repasse. Usada quando quem repassou o dinheiro pede a prestação, quando o prazo dela chega ou quando se concilia um extrato, mesmo sem dizer prestação. NÃO serve para lançar o gasto, fechar o caixa de um ponto de contato nem redigir a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   related:
     - definir-conta-bancaria
     - definir-grafia
     - definir-negociacao
     - enviar-email
-    - evoluir-habilidade
     - fazer-fechamento
     - lancar-despesa-da-empresa
     - procurar-email
@@ -21,14 +20,11 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+As habilidades dos plugins `messages` e `voice` citadas aqui só existem com eles instalados. Sem `messages`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 
@@ -93,7 +89,7 @@ O texto para quem repassou passa por `redigir-com-tom-de-voz`. O envio segue `en
 
 ### Passo 6
 
-Registre o envio no histórico da negociação, como `definir-negociacao` manda. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Registre o envio no histórico da negociação, como `definir-negociacao` manda.
 
 ## Problemas comuns
 

@@ -4,27 +4,23 @@ description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo 
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - procurar-fotos-do-produto
     - cadastrar-foto-de-moda
     - definir-pessoa
     - escrever-link
-    - evoluir-habilidade
 ---
 
 # Cadastrar mídia bruta
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela. Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -79,10 +75,6 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] A autoria veio da pessoa, e não do aparelho.
 - [ ] Cada mídia está ligada ao produto dos dois lados, e nenhuma está no campo da tratada.
 - [ ] Cada registro citado leva o link da página, como `escrever-link` manda.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

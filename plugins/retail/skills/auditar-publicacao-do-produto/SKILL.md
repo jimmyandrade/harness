@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.11.0"
   related:
     - enquadrar-foto-de-produto
     - contornar-falha-de-ferramenta
     - definir-grafia
     - gerar-tabela-de-medidas
-    - evoluir-habilidade
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - publicar-catalogo-nos-canais
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico
@@ -26,11 +25,11 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco de publicações de produto` guarda uma página por produto e canal, com o status e o link do produto no canal. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco liga produto, canal de venda e status. Os nomes das propriedades vêm do mapeamento de dados do projeto.
+# `Banco de publicações de produto` guarda uma página por produto e canal, com o status e o link do produto no canal. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco liga produto, canal de venda e status. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de publicações de produto": ""
 # `Canais de venda` lista os canais em que todo produto deve estar. Vazio, vale a lista de canais que o banco de publicações traz.
 "Canais de venda": []
-# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
 # `Propriedade do limite de fotos do canal` diz quantas fotos de produto o canal aceita. O nome dela é do negócio. Vazia: diga que o limite não está registrado e recomende o campo, sem criar a propriedade.
 "Propriedade do limite de fotos do canal": ""
@@ -38,12 +37,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fonte da verdade das fotos": ""
 # `Fonte da verdade dos modelos 3D` é o lugar onde o modelo 3D do produto fica e é aprovado. Vazio: não cobre modelo 3D de canal nenhum.
 "Fonte da verdade dos modelos 3D": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
-As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -83,10 +81,6 @@ Responda com uma tabela, uma linha por canal: o status e o link do registro, o q
 Esta habilidade não publica nem corrige. A correção segue a skill do canal, como `publicar-produto-fisico-na-shopify` ou `publicar-produto-fisico`, a de vários produtos segue `publicar-catalogo-nos-canais`, e o preço segue `registrar-preco-de-produto-fisico`.
 O registro que faltou ou divergiu entra como proposta: diga qual página criar ou mudar, com o canal, o status e o link, e grave só com o sim da pessoa para essa página.
 A foto sem par entra como proposta de trazê-la à fonte, ligada ao produto e à espera de revisão, sem aprovar por ela.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -5,13 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.2"
+  version: "0.7.0"
   related:
     - lancar-despesa-pessoal
     - procurar-data-significativa
     - lancar-despesa-da-empresa
     - organizar-emails
-    - evoluir-habilidade
 ---
 
 # Definir obrigação financeira
@@ -31,9 +30,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Agendas por contexto` liga cada contexto à agenda que recebe os lembretes dele.
 "Agendas por contexto": []
 "Antecedência do lembrete": "1 dia"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -90,7 +90,7 @@ Lembrete de vencimento vai para a agenda do contexto em `Agendas por contexto`, 
 
 ### Passo 8
 
-Confira a página salva. Entregue a obrigação, a situação, o próximo vencimento com o valor e as pendências. Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
+Confira a página salva. Entregue a obrigação, a situação, o próximo vencimento com o valor e as pendências.
 
 ## Problemas comuns
 

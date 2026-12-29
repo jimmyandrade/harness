@@ -3,12 +3,11 @@ name: diagnosticar-visibilidade-em-ia
 description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
     - redigir-com-tom-de-voz
-    - evoluir-habilidade
 ---
 
 # Diagnosticar visibilidade em IA
@@ -30,10 +29,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "sem marca"
   - "sazonalidade"
   - "presença física"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -59,7 +59,7 @@ Leia só o título, o endereço e o trecho de cada resultado, por categoria: con
 
 Resultado oculto pelo filtro, com o nome junto da marca, é sinal de colisão com conteúdo adulto: confirme com o filtro desligado. Dê um veredito por nome, limpo, ambíguo ou colide, com as buscas feitas, o que apareceu, o país e o idioma. Uma busca é uma amostra: diga que o resultado varia por lugar e idioma.
 
-Para o nome ambíguo, proponha desambiguar com o tipo do produto e a marca no título, ou mudar o nome. Para o que colide, proponha mudar o nome. O nome é decisão da pessoa: o parecer de marca e a anterioridade vão para a `propriedade-industrial`, a origem da palavra para a `curadoria-de-referencias-culturais` e o novo nome para a `direcao-criativa`.
+Para o nome ambíguo, proponha desambiguar com o tipo do produto e a marca no título, ou mudar o nome. Para o que colide, proponha mudar o nome. O nome é decisão da pessoa: o parecer de marca e a anterioridade vão para a `propriedade-industrial`, do plugin `legal`, a origem da palavra para a `curadoria-de-referencias-culturais` e o novo nome para a `direcao-criativa`.
 
 ### Passo 4
 
@@ -89,8 +89,6 @@ Texto vai a `redigir-com-tom-de-voz` e arte a quem a faz. Política, artigo da b
 ### Passo 7
 
 Responda com o plano, o estado de cada superfície e o que não foi lido nem medido.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

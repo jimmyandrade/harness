@@ -4,7 +4,7 @@ description: Desenha o croqui-base, o croqui de uma peça e o editorial de um lo
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   aliases:
     - croqui
   related:
@@ -12,8 +12,7 @@ metadata:
     - tratar-foto-de-moda
     - gerar-imagem-com-ia
     - definir-molde
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
+    - procurar-fonte-de-dados
   models:
     - croqui-base
 ---
@@ -28,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de personas": ""
 # `Persona-base padrão` é a persona usada quando o pedido não indica nenhuma. Vazio, pergunte.
 "Persona-base padrão": ""
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 "Banco de produtos": ""
 "Banco de looks": ""
 "Banco de moldes": ""
@@ -41,7 +40,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "agachada de lado"
 # `Imagem de persona gerada por IA` é `sim` ou `não`. `sim` permite gerar a imagem foto realista de uma persona, só para uso interno.
 "Imagem de persona gerada por IA": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -84,8 +82,6 @@ A imagem de uma persona a partir de um croqui é foto realista, não ilustraçã
 ### Passo 5
 
 Entregue os arquivos, a persona usada e o que foi deduzido. Para registrar, siga `cadastrar-croqui`. O traçado de molde segue `definir-molde`.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

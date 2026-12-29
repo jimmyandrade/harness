@@ -18,34 +18,42 @@ flowchart LR
     prever_tempo_de_viagem["prever-tempo-de-viagem"]
     registrar_preco_de_combustivel["registrar-preco-de-combustivel"]
   end
-  subgraph core["Core"]
-    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
-    anexar_arquivo["anexar-arquivo"]
+  subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
+    escrever_data["escrever-data"]
+    sincronizar_cronograma["sincronizar-cronograma"]
+  end
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escrever_data["escrever-data"]
-    escrever_valor_monetario["escrever-valor-monetario"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
     identificar_duplicata["identificar-duplicata"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
-    organizar_emails["organizar-emails"]
-    pesquisar_compra["pesquisar-compra"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_email["procurar-email"]
-    realizar_compra["realizar-compra"]
-    sincronizar_cronograma["sincronizar-cronograma"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
   subgraph finance["finance"]
     definir_obrigacao_financeira["definir-obrigacao-financeira"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+  end
+  subgraph messages["messages"]
+    acompanhar_retornos_pendentes["acompanhar-retornos-pendentes"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    organizar_emails["organizar-emails"]
+    procurar_email["procurar-email"]
   end
   subgraph opportunities["opportunities"]
     definir_inscricao["definir-inscricao"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_oportunidade["procurar-oportunidade"]
+  end
+  subgraph purchases["purchases"]
+    pesquisar_compra["pesquisar-compra"]
+    realizar_compra["realizar-compra"]
   end
   subgraph retail["retail"]
     definir_politica["definir-politica"]
@@ -100,5 +108,5 @@ flowchart LR
   registrar_preco_de_combustivel --> escrever_valor_monetario
   registrar_preco_de_combustivel --> identificar_duplicata
   registrar_preco_de_combustivel --> lancar_despesa_da_empresa
-  registrar_preco_de_combustivel --> procurar_antes_de_perguntar
+  registrar_preco_de_combustivel --> procurar_fonte_de_dados
 ```

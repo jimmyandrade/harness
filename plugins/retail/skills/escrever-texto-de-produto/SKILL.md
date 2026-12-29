@@ -3,10 +3,10 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.1"
   related:
     - definir-vocabulario
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
     - escrever-copywriting
     - extrair-historia
@@ -23,7 +23,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-antes-de-perguntar`.
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-fonte-de-dados`.
 "Arquétipos da marca": ""
 # `Fontes de storytelling` lista as páginas da base de conhecimento com o método de contar histórias e de vender que a marca segue. Vazio: procure na base de conhecimento por storytelling e venda antes de escrever.
 "Fontes de storytelling": []
@@ -34,12 +34,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Nome comercial do material no texto público": "não"
 "Limite do título de SEO": 60
 "Limite da meta descrição": 160
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
-As habilidades dos plugins `content` e `voice` citadas aqui só existem com eles instalados. Sem `content`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+As habilidades dos plugins `content`, `skill-authoring` e `voice` citadas aqui só existem com eles instalados. Sem `content` ou `skill-authoring`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 
@@ -47,7 +46,7 @@ Leia o produto inteiro no registro antes de escrever: a página, as variantes, a
 
 Leia também as objeções registradas para o produto na lista de feedbacks. O título de SEO, a descrição e a meta descrição respondem a cada uma com o fato confirmado, como o jeito de usar que muda o caimento, ou o que o produto não faz, sem citar a pessoa nem repetir a queixa. O nome do produto não muda.
 
-Fato que o texto precisa e o registro não tem, como a composição do tecido, segue `procurar-antes-de-perguntar` e depois é perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
+Fato que o texto precisa e o registro não tem, como a composição do tecido, é procurado nas fontes conectadas e só depois perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
 
 Com `Nome comercial do material no texto público` em `não`, nenhum texto que o público lê diz o nome comercial do tecido ou do material, o código do artigo, a fabricante nem a fornecedora, porque o nome leva um concorrente até a fornecedora. Vale para o título, a descrição, a sugestão da IA, os campos de SEO, o texto alternativo e as etiquetas de busca.
 
@@ -57,7 +56,7 @@ A descrição sugerida pela IA no registro também é texto do produto. Sempre q
 
 ### Passo 2
 
-Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-antes-de-perguntar` para achar o banco. Escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
+Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-fonte-de-dados` para achar o banco. Escreva com o mix: o arquétipo de maior peso dá a voz principal, e os outros entram na proporção do peso. Leia a descrição de cada arquétipo na fonte, e não o significado genérico do nome. Na resposta que mostra o texto, diga em uma linha por arquétipo onde ele aparece.
 
 Leia as `Fontes de storytelling` antes de escrever e aplique o método delas, como começar perto do momento da cena, ancorar tempo e lugar, usar um objeto simbólico e mostrar a ação em vez de nomear a emoção. A história de uma pessoa que o texto conta, como a de quem criou a peça, segue `extrair-historia`. O copywriting segue `escrever-copywriting`: o texto responde à dúvida que segura a compra, como o jeito de usar, com o que combina e o que vem junto.
 
@@ -88,10 +87,6 @@ Quando o projeto tem o agente `copywriter`, a escrita dos Passos 1 a 5 vai para 
 ### Passo 6
 
 Com o sim, grave o texto no produto, no registro. Cada canal recebe a descrição adaptada na publicação: leia a `Propriedade da formatação da descrição` na página do canal. Com texto rico, o nome de cada produto e de cada coleção vai em negrito e a palavra estrangeira em itálico. Com texto simples, a descrição vai sem marcação, e a lista vai com hífens. Num canal com limite menor, mostre o corte antes de gravar. A publicação segue a habilidade do canal.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

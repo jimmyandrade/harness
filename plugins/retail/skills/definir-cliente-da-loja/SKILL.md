@@ -4,15 +4,14 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.14.0"
   related:
     - definir-pessoa
     - definir-perfil-social
     - identificar-duplicata
     - definir-tarefa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - registrar-atendimento
-    - evoluir-habilidade
 ---
 
 # Definir cliente da loja
@@ -27,17 +26,16 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo do cliente na loja": ""
 # `Metacampos de link do cliente na loja` liga cada link da pessoa ao metacampo de cliente da loja que o guarda, como `"Página no Notion": custom.notion_page` e `WhatsApp: custom.whatsapp`. Vazio, os links ficam na nota do cliente.
 "Metacampos de link do cliente na loja": {}
-# `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-antes-de-perguntar`.
+# `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-fonte-de-dados`.
 "Banco de interesses em produtos": ""
-# `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-antes-de-perguntar`, dizendo que o banco lista os canais de venda.
+# `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
 # `Propriedade do cadastro de clientes do canal` diz se o canal guarda cadastro de clientes. O nome dela é do negócio. Vazia: procure-a no banco, e só depois pergunte. Não crie a propriedade.
 "Propriedade do cadastro de clientes do canal": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
-As habilidades do plugin `relationship` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `relationship` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -84,8 +82,6 @@ Os nomes das propriedades do banco de interesses vêm do mapeamento de dados do 
 ### Passo 5
 
 Responda o que foi achado, criado ou atualizado em cada canal, com o link de cada cliente e da página da pessoa, e o que ficou pendente, como o canal que espera o e-mail que nenhuma fonte trouxe.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

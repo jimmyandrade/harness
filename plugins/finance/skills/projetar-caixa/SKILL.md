@@ -5,15 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - criar-oportunidade
     - definir-agenda
     - definir-planejamento-financeiro
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - organizar-ponto-de-contato
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - revisar-financas
 ---
 
@@ -24,10 +23,9 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 "Formato do período de referência": "DD/MM/AAAA a DD/MM/AAAA"
 "Método de custo de participação": "taxa de inscrição + custo operacional complementar médio + contingência"
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 "Banco de oportunidades": ""
 "Banco de localidades": ""
 "Banco de pontos de contato": ""
@@ -61,7 +59,7 @@ flowchart LR
 
 ### Passo 2
 
-Consulte `Banco de oportunidades` e, para os pisos, `Banco de localidades`. Os nomes das propriedades vêm do mapeamento de dados do projeto. Banco vazio: use `procurar-antes-de-perguntar`, dizendo que um guarda as oportunidades e o outro os pisos por localidade. Não use o banco de outro espaço.
+Consulte `Banco de oportunidades` e, para os pisos, `Banco de localidades`. Os nomes das propriedades vêm do mapeamento de dados do projeto. Banco vazio: use `procurar-fonte-de-dados`, dizendo que um guarda as oportunidades e o outro os pisos por localidade. Não use o banco de outro espaço.
 
 Nem toda oportunidade é feira efetiva. A feira efetiva é a participação em `Banco de pontos de contato`, off-line ou on-line, em que o negócio realiza vendas. Não trate a oportunidade como participação confirmada.
 
@@ -137,10 +135,6 @@ Todo número vem da fonte ou dos parâmetros. Não fixe outro número no lugar d
 Quando a projeção usa dado histórico para taxa, custo complementar, piso ou premissa, liste cada referência: oportunidade, ponto de contato, grupo, localidade, período ou registro.
 
 Separe referência histórica, período de referência projetado e parâmetro atual. Premissa que veio só dos parâmetros não ganha histórico. Não invente referência. A tabela da resposta omite as `Colunas omitidas na tabela da projeção`.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

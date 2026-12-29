@@ -19,6 +19,7 @@ flowchart LR
     definir_expografia["definir-expografia"]
     definir_formato_do_preco["definir-formato-do-preco"]
     definir_politica["definir-politica"]
+    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     gerar_modelo_3d_de_produto["gerar-modelo-3d-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
@@ -34,33 +35,28 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
-  subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+  subgraph calendar["calendar"]
+    escrever_data["escrever-data"]
+  end
+  subgraph connections["connections"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_grafia["definir-grafia"]
-    definir_janela_de_contato["definir-janela-de-contato"]
+  end
+  subgraph contacts["contacts"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
-    delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
-    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escrever_data["escrever-data"]
-    escrever_valor_monetario["escrever-valor-monetario"]
-    formalizar_decisao["formalizar-decisao"]
-    identificar_duplicata["identificar-duplicata"]
-    manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
-    mesclar_registro["mesclar-registro"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_resposta_pronta["procurar-resposta-pronta"]
-    rotular_item["rotular-item"]
-    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
     escrever_copywriting["escrever-copywriting"]
     extrair_historia["extrair-historia"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
+    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph fashion["fashion"]
     acompanhar_producao_de_produto_fisico["acompanhar-producao-de-produto-fisico"]
@@ -74,8 +70,20 @@ flowchart LR
     conciliar_recebimento["conciliar-recebimento"]
     definir_ativo_imobilizado["definir-ativo-imobilizado"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
+  end
+  subgraph messages["messages"]
+    definir_janela_de_contato["definir-janela-de-contato"]
+    delegar_aviso_de_plataforma["delegar-aviso-de-plataforma"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
+    procurar_resposta_pronta["procurar-resposta-pronta"]
+    rotular_conversa["rotular-conversa"]
   end
   subgraph opportunities["opportunities"]
     acompanhar_itens_do_ponto_de_contato["acompanhar-itens-do-ponto-de-contato"]
@@ -83,14 +91,23 @@ flowchart LR
     projetar_layout_de_feira["projetar-layout-de-feira"]
   end
   subgraph photos["photos"]
-    enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph relationship["relationship"]
     registrar_atendimento["registrar-atendimento"]
   end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
+  end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
@@ -103,14 +120,13 @@ flowchart LR
   associar_venda_a_pessoa --> identificar_duplicata
   associar_venda_a_pessoa --> lancar_venda
   associar_venda_a_pessoa --> manter_contato_no_whatsapp
-  associar_venda_a_pessoa --> procurar_antes_de_perguntar
   associar_venda_a_pessoa --> procurar_resposta_pronta
-  associar_venda_a_pessoa --> rotular_item
+  associar_venda_a_pessoa --> rotular_conversa
   auditar_publicacao_do_produto --> contornar_falha_de_ferramenta
   auditar_publicacao_do_produto --> definir_grafia
   auditar_publicacao_do_produto --> enquadrar_foto_de_produto
   auditar_publicacao_do_produto --> gerar_tabela_de_medidas
-  auditar_publicacao_do_produto --> procurar_antes_de_perguntar
+  auditar_publicacao_do_produto --> procurar_fonte_de_dados
   auditar_publicacao_do_produto --> publicar_catalogo_nos_canais
   auditar_publicacao_do_produto --> publicar_produto_fisico
   auditar_publicacao_do_produto --> publicar_produto_fisico_na_shopify
@@ -123,7 +139,7 @@ flowchart LR
   definir_cliente_da_loja --> definir_pessoa
   definir_cliente_da_loja --> definir_tarefa
   definir_cliente_da_loja --> identificar_duplicata
-  definir_cliente_da_loja --> procurar_antes_de_perguntar
+  definir_cliente_da_loja --> procurar_fonte_de_dados
   definir_cliente_da_loja --> registrar_atendimento
   definir_expografia --> acompanhar_itens_do_ponto_de_contato
   definir_expografia --> anexar_arquivo
@@ -135,20 +151,24 @@ flowchart LR
   definir_politica --> delegar_aviso_de_plataforma
   definir_politica --> escrever_data
   definir_politica --> formalizar_decisao
+  enquadrar_foto_de_produto --> anexar_arquivo
+  enquadrar_foto_de_produto --> auditar_publicacao_do_produto
+  enquadrar_foto_de_produto --> publicar_produto_fisico
+  enquadrar_foto_de_produto --> recortar_fundo_de_imagem
+  enquadrar_foto_de_produto --> tratar_foto_de_moda
   escrever_texto_de_produto --> definir_composicao_textil
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> evoluir_habilidade
   escrever_texto_de_produto --> extrair_historia
-  escrever_texto_de_produto --> procurar_antes_de_perguntar
+  escrever_texto_de_produto --> procurar_fonte_de_dados
   escrever_texto_de_produto --> publicar_produto_fisico
   escrever_texto_de_produto --> publicar_produto_fisico_na_shopify
   escrever_texto_de_produto --> redigir_com_tom_de_voz
   gerar_modelo_3d_de_produto --> gerar_tabela_de_medidas
-  gerar_modelo_3d_de_produto --> procurar_antes_de_perguntar
   gerar_modelo_3d_de_produto --> publicar_produto_fisico_na_shopify
   gerar_tabela_de_medidas --> definir_molde
-  gerar_tabela_de_medidas --> procurar_antes_de_perguntar
   gerenciar_estoque --> definir_ativo_imobilizado
   gerenciar_estoque --> definir_lancamento_financeiro
   gerenciar_estoque --> identificar_duplicata
@@ -161,7 +181,7 @@ flowchart LR
   lancar_venda --> gerenciar_estoque
   lancar_venda --> identificar_duplicata
   lancar_venda --> lancar_despesa_da_empresa
-  lancar_venda --> procurar_antes_de_perguntar
+  lancar_venda --> procurar_fonte_de_dados
   lancar_venda --> procurar_venda
   lancar_venda --> publicar_produto_fisico_na_shopify
   lancar_venda --> registrar_ciclo_do_ativo
@@ -173,7 +193,7 @@ flowchart LR
   procurar_venda --> definir_grafia
   procurar_venda --> lancar_despesa_da_empresa
   procurar_venda --> lancar_venda
-  procurar_venda --> procurar_antes_de_perguntar
+  procurar_venda --> procurar_fonte_de_dados
   publicar_catalogo_nos_canais --> auditar_publicacao_do_produto
   publicar_catalogo_nos_canais --> contornar_falha_de_ferramenta
   publicar_catalogo_nos_canais --> publicar_produto_fisico_na_shopify
@@ -181,16 +201,16 @@ flowchart LR
   publicar_produto_fisico --> auditar_publicacao_do_produto
   publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
+  publicar_produto_fisico --> evoluir_habilidade
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
-  publicar_produto_fisico --> procurar_antes_de_perguntar
+  publicar_produto_fisico --> procurar_fonte_de_dados
   publicar_produto_fisico --> publicar_produto_fisico_na_blackzap
   publicar_produto_fisico --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> registrar_preco_de_produto_fisico
   publicar_produto_fisico --> sincronizar_estoque_dos_canais
   publicar_produto_fisico_na_blackzap --> cadastrar_foto_de_moda
-  publicar_produto_fisico_na_blackzap --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_blackzap --> publicar_produto_fisico
   publicar_produto_fisico_na_blackzap --> recortar_fundo_de_imagem
   publicar_produto_fisico_na_blackzap --> registrar_preco_de_produto_fisico
@@ -199,7 +219,6 @@ flowchart LR
   publicar_produto_fisico_na_shopify --> definir_vocabulario
   publicar_produto_fisico_na_shopify --> gerar_tabela_de_medidas
   publicar_produto_fisico_na_shopify --> identificar_duplicata
-  publicar_produto_fisico_na_shopify --> procurar_antes_de_perguntar
   publicar_produto_fisico_na_shopify --> publicar_produto_fisico
   publicar_produto_fisico_na_shopify --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_shopify --> registrar_preco_de_produto_fisico
@@ -212,14 +231,14 @@ flowchart LR
   registrar_preco_de_produto_fisico --> definir_formato_do_preco
   registrar_preco_de_produto_fisico --> escrever_valor_monetario
   registrar_preco_de_produto_fisico --> gerenciar_estoque
-  registrar_preco_de_produto_fisico --> procurar_antes_de_perguntar
+  registrar_preco_de_produto_fisico --> procurar_fonte_de_dados
   registrar_preco_de_produto_fisico --> publicar_produto_fisico_na_shopify
   registrar_preco_de_produto_fisico --> sincronizar_estoque_dos_canais
   sincronizar_estoque_dos_canais --> acompanhar_producao_de_produto_fisico
   sincronizar_estoque_dos_canais --> gerenciar_estoque
   sincronizar_estoque_dos_canais --> identificar_duplicata
   sincronizar_estoque_dos_canais --> lancar_venda
-  sincronizar_estoque_dos_canais --> procurar_antes_de_perguntar
+  sincronizar_estoque_dos_canais --> procurar_fonte_de_dados
   sincronizar_estoque_dos_canais --> publicar_produto_fisico
   sincronizar_estoque_dos_canais --> publicar_produto_fisico_na_shopify
 ```

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.19.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -14,10 +14,9 @@ metadata:
     - definir-empresa
     - definir-estampa
     - definir-tarefa
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir tecido
@@ -27,8 +26,7 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
-# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de tecidos`: uma página por tecido e cor, ligada à empresa e à composição.
 "Banco de tecidos": ""
 # `Banco de composição de fibras`: uma linha por percentual e fibra, como `88% PES`.
@@ -37,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de estampas": ""
 # `Campo do arquivo da ficha`: campo de arquivo do cadastro de tecidos que guarda o PDF da ficha. Vazio, o PDF vai no corpo da página, ou onde o sistema de cadastro usa para anexos.
 "Campo do arquivo da ficha": ""
-# `Campo da foto do tecido`: campo de arquivo que guarda a foto do tecido. Vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco.
+# `Campo da foto do tecido`: campo de arquivo que guarda a foto do tecido. Vazio, use `procurar-fonte-de-dados` para achar o campo de arquivo do banco.
 "Campo da foto do tecido": ""
 # `Comando da amostra do tecido`: comando que gera o ícone recortado e a capa a partir da foto. Vazio, recorte só o tecido e use a imagem nos dois.
 "Comando da amostra do tecido": ""
@@ -51,7 +49,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo da situação da avaliação": ""
 # `Situações da avaliação`: os valores desse campo, na ordem. O que está em estoque vem do estoque, não daqui.
 "Situações da avaliação": ["Pesquisado", "Amostra avaliada", "Aprovado", "Descartado", "Comprado"]
-# `Campo das evidências visuais`: campo de arquivo para fotos da amostra, prints e etiquetas. Vazio, procure o campo de arquivo do banco com `procurar-antes-de-perguntar`.
+# `Campo das evidências visuais`: campo de arquivo para fotos da amostra, prints e etiquetas. Vazio, procure o campo de arquivo do banco com `procurar-fonte-de-dados`.
 "Campo das evidências visuais": ""
 # `Campos dos metadados`: de cada dado para o campo do cadastro. Os dados: código do artigo e da cor, nome na fabricante, apelido, variações de nome, ciclo, cores, padronagem, técnicas, largura, gramatura, rendimento, encolhimentos, fabricante, loja, remessa, data da pesquisa, coleções candidatas, disponibilidade e o que conferir.
 "Campos dos metadados": {}
@@ -60,6 +58,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `messages`, `photos` ou `tasks`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -95,7 +95,7 @@ Sem arquivo na página, peça a ficha técnica ou a etiqueta e o fornecedor. Qua
 
 Mostre o que achou, com o link de cada fonte, e redija o pedido ao fornecedor só com o que faltar.
 
-Os nomes dos bancos vêm das instruções do projeto. Com `Banco de tecidos` ou `Banco de composição de fibras` vazio, use `procurar-antes-de-perguntar` para cada um, dizendo que o primeiro guarda tecidos por cor e o segundo as linhas de composição por fibra. Não mude a estrutura de nenhum dos dois.
+Os nomes dos bancos vêm das instruções do projeto. Com `Banco de tecidos` ou `Banco de composição de fibras` vazio, use `procurar-fonte-de-dados` para cada um, dizendo que o primeiro guarda tecidos por cor e o segundo as linhas de composição por fibra. Não mude a estrutura de nenhum dos dois.
 
 Leia o arquivo inteiro. Uma ficha de nota fiscal traz vários tecidos, cada um a partir de um cabeçalho de dados técnicos com o código e o nome do tecido. De cada tecido da ficha, tire o código, o nome, a composição, a largura, a gramatura, o rendimento, o encolhimento e os cuidados de lavar, passar e costurar.
 
@@ -160,10 +160,6 @@ Antes de orçamento, compra ou produção, liste o que falta de composição, la
 
 Com a foto de um tecido estampado, cadastre a estampa por `definir-estampa`, ligada ao tecido. Sem a foto, o tecido fica pendente: diga o que falta e não invente. O tecido criado antes da data de corte não é cobrado e o que falta nele não vira pendência, porque a foto e a ficha de muitos tecidos antigos não existem.
 
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
-
 ## Problemas comuns
 
 ### Ficha pedida sem procurar
@@ -207,7 +203,7 @@ Se você corrigir a composição de um tecido que veio de outra compra, o regist
 Se você usar um nome de banco que o projeto não definiu, a escrita cai no banco errado ou num que não existe.
 
 1. Leia `Banco de tecidos` e `Banco de composição de fibras` nas instruções do projeto.
-2. Vazios, use `procurar-antes-de-perguntar`.
+2. Vazios, use `procurar-fonte-de-dados`.
 3. Não invente um nome.
 
 ### Amostra tratada como estoque
@@ -257,7 +253,7 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - A composição vem só da etiqueta, sem ficha: grave a composição e cobre a ficha e os dados técnicos.
 - A composição está só na nota fiscal ou na cotação: grave com o link da fonte e cobre os cuidados que faltam.
 - O tecido é de antes da data de corte e não tem foto nem ficha: não cobre e não bloqueie.
-- Um banco ou o campo da foto está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
+- Um banco ou o campo da foto está vazio nas instruções do projeto: use `procurar-fonte-de-dados`.
 
 ## Pegadinhas
 
@@ -267,8 +263,8 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - O envio do arquivo ao Notion vale para um anexo só. Duas páginas com a mesma ficha pedem dois envios.
 - O PDF anexado no corpo de uma página não muda de lugar sozinho quando o campo de arquivo é criado. Mova-o para o campo e tire-o do corpo.
 - Num cadastro fora do Notion, o campo de arquivo pode ter outro nome ou não existir. `Campo do arquivo da ficha` decide.
-- A ficha tem várias páginas, e a primeira traz só os dados técnicos e o começo das recomendações. Um leitor de PDF que para na primeira página perde os cuidados de costura e de enfesto.
-- A nota fiscal e a cotação costumam trazer a composição, a largura e a gramatura, mas não os cuidados. A falta de ficha não quer dizer falta de composição.
+- A ficha tem várias páginas, e a primeira traz só os dados técnicos e o começo das recomendações. Quem para na primeira perde os cuidados de costura e de enfesto.
+- A nota fiscal e a cotação costumam trazer a composição, a largura e a gramatura, mas não os cuidados. Sem ficha, ainda pode haver composição.
 - A foto do tecido pode ter a composição só no nome do arquivo, sem texto legível no conteúdo.
 
 ## Scripts disponíveis
@@ -276,5 +272,5 @@ A etiqueta não tem ficha. Gravei a composição dela, com o link da fonte, e di
 - `scripts/read_fabric_photos.py`: lê fotos de tecido na máquina, no macOS.
 
 1. Fotos em lote: `python3 scripts/read_fabric_photos.py <pasta>` devolve em JSON os grupos pela pausa (`--gap`, em segundos), o texto lido em cada foto e as cópias quase iguais (`--alike`).
-2. Folha de contato de cada grupo: `python3 .agents/scripts/contact-sheet/contact_sheet.py <saida.jpg> <fotos...>`.
+2. Folha de contato de cada grupo: `python3 <pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py <saida.jpg> <fotos...>`.
 3. Produto pronto: o primeiro comando com a foto do produto e as fotos dos tecidos, e `--alike` maior.

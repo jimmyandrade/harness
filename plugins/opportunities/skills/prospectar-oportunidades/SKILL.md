@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -20,10 +20,9 @@ metadata:
     - definir-rotina
     - definir-tarefa
     - definir-viagem
-    - evoluir-habilidade
     - inscrever-na-oportunidade
     - procurar-oportunidade
-    - rotular-item
+    - rotular-conversa
 ---
 
 # Prospectar oportunidades
@@ -51,7 +50,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Máximo de candidatos por execução": 5
 "Máximo de buscas na web por execução": 10
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -146,10 +144,6 @@ Quando a organização já tem formulário de inscrição ou de curadoria, a ins
 A apresentação da marca na primeira mensagem é uma frase só, com o que ela é e de onde vem, como "marca autoral de moda de Belo Horizonte". A frase da marca, como o slogan, não entra: o momento com a organização é o de se apresentar e perguntar, não o de comunicar a marca.
 
 Com o sim da pessoa a participar, ofereça `criar-ideia-de-conteudo` para o que produzir no evento, `definir-tarefa` para cada pendência com ação e `definir-inscricao` para inscrever. Rodando por rotina, não pergunte no meio: cadastre o que passou, deixe a decisão para a pessoa e entregue o resumo. Diga o que ficou de fora por causa dos tetos.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -262,7 +256,7 @@ A localidade-alvo é São Paulo, porque a viagem está na janela. O festival de 
 - O candidato trazido não tem data ou ano em fonte confiável: pergunte antes de avaliar.
 
 - A localidade-alvo é vetada: não procure, diga o motivo e pare.
-- A oportunidade é vetada por falta de fit: as conversas dela, com a organização e com o grupo, ganham o estado `Sem fit`, por `rotular-item`.
+- A oportunidade é vetada por falta de fit: as conversas dela, com a organização e com o grupo, ganham o estado `Sem fit`, por `rotular-conversa`.
 - Sem viagem e sem localidade prioritária: use a `Localidade-sede`.
 - O canvas ou o playbook não está nas instruções do projeto: procure no workspace e sugira o que achou. Sem nada, proponha criar a página e entreviste a pessoa.
 - Rotina sem canvas ou sem playbook: não prospecte e deixe a falta no resumo.

@@ -4,15 +4,13 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
     - tratar-foto-de-moda
     - recortar-fundo-de-imagem
     - registrar-preco-de-produto-fisico
-    - procurar-antes-de-perguntar
-    - evoluir-habilidade
 ---
 
 # Publicar produto físico na BlackZAP
@@ -23,7 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Propriedade da campanha ativa do canal` diz o código da campanha em que o canal vende agora. O nome dela é do negócio. Vazia: pergunte uma vez e recomende o campo, sem criar a propriedade.
 "Propriedade da campanha ativa do canal": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -57,10 +54,6 @@ O `deactivate` desliga a oferta só na campanha configurada. Encerrar em todas a
 ### Passo 4
 
 A pessoa só entra no portal: o login é dela, e tudo o que vem depois, como subir a foto, é do agente. Fora do navegador, o token vem por `BLACKZAP_TOKEN`; na página do portal, o adaptador usa a sessão dela, e o agente nunca lê o token.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

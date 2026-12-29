@@ -5,17 +5,16 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.11.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
   related:
     - anexar-arquivo-no-notion
     - definir-tarefa
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Acompanhar produção de produto físico
@@ -24,10 +23,9 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
-Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-antes-de-perguntar`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
+Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-fonte-de-dados`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Bancos.
 "Banco de produtos": ""
 "Banco de variações e produção": ""
@@ -64,7 +62,7 @@ Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções
 
 ## Instruções
 
-As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -72,7 +70,7 @@ A produção fica nos registros do produto, não em tarefa. O produto fica no `B
 
 Cada unidade física é uma linha do `Banco de unidades`, ligada à variação pela `Relação da unidade com a variação`. A etiqueta fica nela.
 
-Banco sem valor: use `procurar-antes-de-perguntar` para cada um, dizendo para que serve. Não use a lista de outro workspace.
+Banco sem valor: use `procurar-fonte-de-dados` para cada um, dizendo para que serve. Não use a lista de outro workspace.
 
 ```mermaid
 flowchart LR
@@ -150,10 +148,6 @@ O status da produção é o macro do produto. Mude só quando a pessoa disser, o
 ### Passo 6
 
 Com `Ligação com o estoque` preenchida, siga o que ela diz. Vazia, não mova nem leia estoque, nem invente campo de estoque. Insumo segue `gerenciar-estoque`.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

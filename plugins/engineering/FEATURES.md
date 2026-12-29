@@ -4,7 +4,7 @@ locale: en
 
 # engineering
 
-Skills of the `engineering` plugin, to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, and repository documents. How they relate is in `README.md`, in this folder.
+Skills of the `engineering` plugin, to write software in a repository: branches, commits, code, tests, issues, pull requests, code review, repository documents, the news of a product for who uses it, and the disk space of the computer. How they relate is in `README.md`, in this folder.
 
 ## Features
 
@@ -115,6 +115,22 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### comunicar-novidade-do-produto
+- **Stability**: experimental
+- **Description**: Decide whether merged work brings anything new for the people who use the product and, when it does, write the announcement without technical terms
+- **Properties**:
+  - Lives at `plugins/engineering/skills/comunicar-novidade-do-produto/SKILL.md`
+  - Reads the audience, who publishes, the channel, and the language of the announcement from the project instructions
+  - When it has to ask who publishes or the channel, offers only the channels the project instructions name, and puts the option of not announcing last
+  - Reads each pull request of a merge or a period, and decides by the diff, not by the commit type
+  - Without anything new for the audience, says so and writes no announcement, even when asked for one
+  - Writes what changes in practice, where people notice it, who is affected, what to do, and from when
+  - Shows the text and asks before publishing to a channel it can reach; otherwise hands the text over to copy
+- **Test Criteria**:
+  - [x] A day of 21 maintenance pull requests yields no announcement
+  - [ ] A period with a visible change yields an announcement without technical terms
+  - [ ] Without a publisher or a channel in the project instructions, the question suggests no channel and puts not announcing last
+
 ### criar-commit
 - **Stability**: experimental
 - **Description**: Commit finished work as atomic commits with a message in the project language and pattern
@@ -171,7 +187,7 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - `Fatiar por subtarefa` is `não` by default: commits of the same theme stay on the open pull request for that theme. `sim` opens one pull request per subtask. Stacking is for a theme that depends on a pull request still outside the base
   - When the branch already has a pull request or is behind the base branch, follows `atualizar-branch-do-pull-request` before the push
   - The label follows the commit type, not the file extension. `fix` uses the bug label. `docs` uses the documentation label. A Markdown file that corrects an error gets the bug label
-  - Hands the labels to `rotular-item`: the type label, plus `Rótulo de PR bloqueado` (`blocked` by default) when the merge waits on something outside the pull request, such as a secret, another pull request, or a step by a person. The description says what is missing, and the label comes off once the block clears
+  - Applies the labels itself, reusing the ones that exist: the type label, plus `Rótulo de PR bloqueado` (`blocked` by default) when the merge waits on something outside the pull request, such as a secret, another pull request, or a step by a person. The description says what is missing, and the label comes off once the block clears
   - Writes each step sentence on its own line, and keeps a command in Scripts disponíveis
   - At the end, follows `sincronizar-status-da-tarefa`
   - A merge request goes to mesclar-pull-request once the pull request is open
@@ -317,6 +333,21 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### liberar-espaco-em-disco
+- **Stability**: experimental
+- **Description**: Free disk space on a Mac without losing a file, only from caches that rebuild themselves
+- **Properties**:
+  - Lives at `plugins/engineering/skills/liberar-espaco-em-disco/SKILL.md`
+  - Does not sync to Notion, because it needs a shell
+  - Measures free space and swap first, then the known folders in the background, one level deeper in the largest
+  - Sorts each item into a cache that rebuilds itself, a cache its app clears better, or a file of the person, which it only sizes
+  - Never deletes by itself: hands over the delete command for the person to run, even after a yes
+  - Measures again after each cleanup and reports the space freed against the baseline
+  - Explains that Activity Monitor totals bytes written since boot and that swap moves free space up and down
+- **Test Criteria**:
+  - [ ] Only caches that rebuild themselves are proposed for deletion, and the person's files show only their size
+  - [ ] The agent hands over the delete command and deletes nothing itself
+
 ### limpar-copias-de-trabalho
 - **Stability**: experimental
 - **Description**: Remove the git worktrees and the local branches already merged into the base, including those of other sessions, after checking that nothing is lost
@@ -438,6 +469,28 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - [ ] A result from the local environment is never recorded in the section of another stage
   - [ ] A second result for the same validation edits the existing comment and updates the count, with no second comment
   - [ ] The comment lists what was not checked and never claims absence of regression
+
+### sincronizar-status-da-tarefa
+- **Stability**: experimental
+- **Description**: Move tasks, cards, or issues through their status flow from the state of the pull request linked to each one
+- **Properties**:
+  - Lives at `plugins/engineering/skills/sincronizar-status-da-tarefa/SKILL.md`
+  - Runs after a commit is created and after a pull request changes state, without waiting for the person to ask for a status sweep
+  - Works with any task tracker, reading from the project instructions the task query, the status flow, the status for a merged, ready, draft, or blocked pull request, the labels that mean blocked, how a task links to a pull request, and whether to confirm the plan
+  - Links a task to a pull request only after reading its title and body, and marks a link made only by subject
+  - Starts from the pull request that just changed, compares its subject with open tasks, and records the link after the plan is confirmed
+  - Records the link on the open pull request, or on the task when the pull request is already merged
+  - With no status flow, records the confirmed link and leaves the status unchanged
+  - Does not close a task by scanning the open list. The task closes when the citing pull request is still open, then merges, and the task's done criterion is met
+  - Leaves unchanged, with the reason, a task whose pull request was closed without merging, cites another key, or needs judgment
+  - Writes a plan, rereads the task and the pull request before running it, and asks for confirmation when the project says so
+  - Moves one task at a time, one status step at a time, and reads the returned status before the next step
+  - Records a denied or failed call as not done, with the status the task really has, without retrying or working around it
+  - Reports by final status from what the tool returned, and counts the totals from the final list
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] After a commit or a pull request state change, the skill runs without a separate sweep request
+  - [ ] Three cases validated with the person
 
 ### testar-ponta-a-ponta
 - **Stability**: experimental

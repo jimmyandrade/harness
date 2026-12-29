@@ -4,13 +4,12 @@ description: Configura e audita o agente de IA que responde clientes no WhatsApp
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   related:
     - consultar-vocabulario
     - ler-conversa-no-whatsapp
     - definir-artigo-da-base-de-conhecimento
     - definir-politica
-    - evoluir-habilidade
     - formalizar-decisao
     - triar-conversas
     - usar-whatsapp-web
@@ -28,12 +27,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes que a IA aprende": ["políticas", "catálogo", "perguntas frequentes"]
 # `Respostas revisadas por rodada` é `todas` ou um número. A revisão compara cada resposta da IA com o vocabulário e as políticas.
 "Respostas revisadas por rodada": "todas"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
 
-As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -119,10 +117,6 @@ flowchart LR
 ```
 
 Depois de pausar, abra a tela e confira que a IA parou. Só então diga que parou e registre.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

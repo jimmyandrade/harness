@@ -3,9 +3,8 @@ name: avaliar-atualizacoes-de-dependencia
 description: Use essa habilidade sempre que houver PR de atualização de dependência do Dependabot ou do Renovate para avaliar, testar ou mesclar, mesmo sem dizer o nome do bot. NÃO use para atualizar uma dependência à mão nem para PR que não seja de bot.
 metadata:
   author: jimmyandrade
-  version: "0.9.9"
+  version: "0.10.0"
   related:
-    - evoluir-habilidade
     - criar-commit
     - criar-pull-request
     - mesclar-pull-request
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Label": "dependencies"
 # `Agrupar pacotes relacionados` é `perguntar`, que propõe o agrupamento e espera a resposta, ou `automático`, que abre o PR da configuração sem perguntar.
 "Agrupar pacotes relacionados": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -93,10 +91,6 @@ flowchart LR
 ```
 
 Os checks da base são os do commit de merge, de qualquer serviço: workflow, deploy ou outro. Um PR que o bot mescla sozinho, pelo automerge da configuração dele, pode entrar antes da vez dele e sem a sua avaliação. Ele sai da fila como mesclado pelo bot: confira os checks do commit de merge na base, como num merge seu, e diga na fila que ele entrou sem avaliação. Não reverta nem reabra. Se os checks ficarem vermelhos, pare e mostre a falha. A fila termina quando não sobra PR de nenhum dos `Autores dos bots`.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

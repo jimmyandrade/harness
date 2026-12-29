@@ -4,7 +4,7 @@ description: Registra um atendimento falado a uma pessoa cliente, com a transcri
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.5.0"
   related:
     - anexar-arquivo-no-notion
     - consultar-vocabulario
@@ -13,10 +13,9 @@ metadata:
     - definir-negociacao
     - definir-pessoa
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - procurar-venda
     - transcrever-audio-e-video
-    - evoluir-habilidade
   models:
     - briefing-de-atendimento
 ---
@@ -27,13 +26,12 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-antes-de-perguntar`.
+# `Banco de atendimentos` é o banco que guarda uma linha por atendimento. Vazio: use `procurar-fonte-de-dados`.
 "Banco de atendimentos": ""
 # `Origem da transcrição` é `nota de reunião`, `áudio local` ou `perguntar`. `nota de reunião` lê a transcrição que a ferramenta de notas já gravou, `áudio local` transcreve o arquivo no computador e `perguntar` escolhe a cada atendimento.
 "Origem da transcrição": "perguntar"
 # `Aviso de gravação` é a frase que quem atende diz à pessoa cliente antes de gravar. Vazio: a skill não escreve a frase e pede a do projeto.
 "Aviso de gravação": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -65,7 +63,7 @@ Guarde o áudio como arquivo da linha, por `anexar-arquivo-no-notion`. Na nota d
 
 Separe quem atendeu da pessoa cliente pelo que cada fala diz, porque a transcrição atribui as vozes sem saber quem é quem.
 Se a fala não decide, pergunte e não escreva o briefing.
-Corrija a marca pela `consultar-vocabulario` e cada produto pelo cadastro de produtos, por `procurar-antes-de-perguntar`. Um produto que o cadastro não tem não é inventada: confira com a pessoa.
+Corrija a marca pela `consultar-vocabulario` e cada produto pelo nome no cadastro de produtos. Um produto que o cadastro não tem não é inventado: confira com a pessoa.
 A correção vale só no briefing. A transcrição bruta continua como saiu.
 
 Quando a pessoa que atendeu descreve um produto sem dizer o nome, como "o colete de fundo preto com um pássaro", ache o produto no cadastro e confirme com ela que é esse. Confirmado, grave a descrição dela nas variações de nome do produto, para a próxima busca achar o produto pelas características.
@@ -93,7 +91,6 @@ Sem interesse na conversa, não crie nenhum e diga isso. Um interesse que já ex
 ### Passo 7
 
 Responda com o link da linha, o que ficou vazio, se o áudio e o aviso foram confirmados e os interesses ligados.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

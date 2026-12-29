@@ -24,46 +24,54 @@ flowchart LR
     definir_pagamento_da_inscricao["definir-pagamento-da-inscricao"]
     definir_planejamento_financeiro["definir-planejamento-financeiro"]
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
+    emitir_documento_oficial["emitir-documento-oficial"]
     enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     fazer_fechamento["fazer-fechamento"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     identificar_pagamento["identificar-pagamento"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     lancar_despesa_pessoal["lancar-despesa-pessoal"]
     ler_pagamentos_da_plataforma["ler-pagamentos-da-plataforma"]
+    procurar_cnpj["procurar-cnpj"]
     projetar_caixa["projetar-caixa"]
     registrar_aporte_ou_retirada["registrar-aporte-ou-retirada"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
   end
-  subgraph core["Core"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
-    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
-    definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
-    definir_localidade_geografica["definir-localidade-geografica"]
-    definir_negociacao["definir-negociacao"]
-    definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
-    enviar_email["enviar-email"]
-    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
-    escrever_valor_monetario["escrever-valor-monetario"]
-    identificar_duplicata["identificar-duplicata"]
-    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
-    mesclar_registro["mesclar-registro"]
-    organizar_emails["organizar-emails"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     procurar_data_significativa["procurar-data-significativa"]
-    procurar_email["procurar-email"]
-    reconhecer_imagem["reconhecer-imagem"]
-    rotular_item["rotular-item"]
-    usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph connections["connections"]
+    contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph content["content"]
     comentar_em_post["comentar-em-post"]
     criar_enquete["criar-enquete"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
+    reconhecer_imagem["reconhecer-imagem"]
+  end
+  subgraph messages["messages"]
+    anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
+    enviar_email["enviar-email"]
+    enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
+    organizar_emails["organizar-emails"]
+    procurar_email["procurar-email"]
+    rotular_conversa["rotular-conversa"]
+    usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph opportunities["opportunities"]
     consultar_responsavel_pela_oportunidade["consultar-responsavel-pela-oportunidade"]
@@ -72,10 +80,20 @@ flowchart LR
     definir_inscricao["definir-inscricao"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
   end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
+  end
   subgraph retail["retail"]
     conciliar_venda["conciliar-venda"]
+    definir_formato_do_preco["definir-formato-do-preco"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
   end
   subgraph travel["travel"]
     cotar_hospedagem["cotar-hospedagem"]
@@ -83,8 +101,10 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
+  atualizar_cadastro_fiscal --> evoluir_habilidade
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
@@ -93,8 +113,8 @@ flowchart LR
   conciliar_recebimento --> definir_lancamento_financeiro
   conciliar_recebimento --> lancar_despesa_da_empresa
   conciliar_recebimento --> lancar_venda
-  conciliar_recebimento --> procurar_antes_de_perguntar
-  conciliar_recebimento --> rotular_item
+  conciliar_recebimento --> procurar_fonte_de_dados
+  conciliar_recebimento --> rotular_conversa
   definir_ativo_imobilizado --> definir_empresa
   definir_ativo_imobilizado --> gerenciar_estoque
   definir_ativo_imobilizado --> identificar_duplicata
@@ -161,10 +181,12 @@ flowchart LR
   definir_prestacao_de_contas --> procurar_email
   definir_prestacao_de_contas --> redigir_com_tom_de_voz
   definir_prestacao_de_contas --> usar_whatsapp_web
+  emitir_documento_oficial --> evoluir_habilidade
   enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
   enviar_comprovante_de_pagamento --> enviar_email
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
-  enviar_comprovante_de_pagamento --> rotular_item
+  enviar_comprovante_de_pagamento --> rotular_conversa
+  escrever_valor_monetario --> definir_formato_do_preco
   fazer_fechamento --> consultar_responsavel_pela_oportunidade
   fazer_fechamento --> criar_ponto_de_contato
   fazer_fechamento --> definir_conta_bancaria
@@ -208,14 +230,18 @@ flowchart LR
   ler_pagamentos_da_plataforma --> cotar_hospedagem
   ler_pagamentos_da_plataforma --> definir_hospedagem
   ler_pagamentos_da_plataforma --> definir_viagem
+  ler_pagamentos_da_plataforma --> evoluir_habilidade
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
+  procurar_cnpj --> completar_despesa_de_compra
+  procurar_cnpj --> definir_empresa
+  procurar_cnpj --> definir_perfil_social
   projetar_caixa --> criar_oportunidade
   projetar_caixa --> definir_agenda
   projetar_caixa --> definir_planejamento_financeiro
   projetar_caixa --> lancar_despesa_da_empresa
   projetar_caixa --> organizar_ponto_de_contato
-  projetar_caixa --> procurar_antes_de_perguntar
+  projetar_caixa --> procurar_fonte_de_dados
   projetar_caixa --> revisar_financas
   registrar_aporte_ou_retirada --> definir_ativo_imobilizado
   registrar_aporte_ou_retirada --> definir_conta_bancaria

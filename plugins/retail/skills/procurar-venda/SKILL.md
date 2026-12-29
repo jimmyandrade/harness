@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.4"
+  version: "0.2.0"
   related:
     - definir-grafia
-    - evoluir-habilidade
     - lancar-despesa-da-empresa
     - conciliar-venda
     - lancar-venda
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Procurar venda
@@ -24,10 +23,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Banco de vendas` é o mesmo de `lancar-venda`: sem valor aqui nem na `Global`, vale o da entrada dela. Os nomes das propriedades vêm do mapeamento de dados do projeto.
 "Banco de vendas": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -41,7 +41,7 @@ flowchart LR
   Q -->|gasto| D[lancar-despesa-da-empresa]
 ```
 
-As vendas ficam em `Banco de vendas`. Com ele vazio, siga `procurar-antes-de-perguntar`, dizendo que o banco guarda as vendas e tem a data e a hora da venda, o valor e a pessoa cliente. Não use a lista de outro workspace.
+As vendas ficam em `Banco de vendas`. Com ele vazio, siga `procurar-fonte-de-dados`, dizendo que o banco guarda as vendas e tem a data e a hora da venda, o valor e a pessoa cliente. Não use a lista de outro workspace.
 
 Este texto usa conceitos, e o mapeamento de dados do projeto diz o nome de cada propriedade: a data e a hora da venda, o valor pago pelos produtos, o valor com frete, o valor recebido, o status do pagamento, a pessoa cliente, o ponto de contato, as unidades, o produto, o número do pedido, o link do pedido e o identificador da transação.
 
@@ -86,10 +86,6 @@ Várias: mostre todas e diga o que distingue cada uma, como a hora, o valor ou a
 Nenhuma: diga cada critério usado, com o valor buscado, e que não achou nesse banco, com o link dele. Mostre as que batem em parte, se houver. Não crie a venda. Se a pessoa quer lançá-la, o pedido segue `lancar-venda`.
 
 Quando outra habilidade chamou, devolva a ela as vendas achadas ou a falta delas. Atualizar, confirmar ou criar é decisão dela.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
@@ -144,7 +140,7 @@ Se você procurar a receita de um período sem ler as datas dos pontos de contat
 Se você escolher um banco ou uma propriedade que o projeto não definiu, a busca lê a lista errada e diz que a venda não existe.
 
 1. Leia o parâmetro e o mapeamento de dados do projeto.
-2. Banco vazio: siga `procurar-antes-de-perguntar`.
+2. Banco vazio: siga `procurar-fonte-de-dados`.
 3. Não escreva nome de banco nesta habilidade.
 
 ## Exemplos de entrada e saída

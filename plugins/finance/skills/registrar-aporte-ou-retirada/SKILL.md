@@ -4,7 +4,7 @@ description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou t
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -12,7 +12,6 @@ metadata:
     - definir-ativo-imobilizado
     - definir-obrigacao-financeira
     - definir-conta-bancaria
-    - evoluir-habilidade
     - escrever-valor-monetario
 ---
 
@@ -35,7 +34,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Doação"
   - "Retirada de lucro"
   - "Retirada de capital"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -95,10 +93,6 @@ A página citada no comentário, como a movimentação ligada ou a conta, entra 
 ### Passo 6
 
 A resposta abre com a tabela de movimentação, sentido, natureza, valor e saldo a devolver. Depois vêm o parecer, o que falta decidir e o link da página.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

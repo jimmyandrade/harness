@@ -17,6 +17,22 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
 
+### criar-anuncio-em-rede-social
+- **Stability**: experimental
+- **Description**: Set up, check, and follow a paid ad on a social network, such as a boosted post, up to the draft that the person publishes
+- **Properties**:
+  - Lives at `plugins/content/skills/criar-anuncio-em-rede-social/SKILL.md`, and starts at version 0.1.0
+  - Looks for an active ad or a pending draft of the same post, from anyone with access to the account, before setting one up
+  - Compares the products shown on each slide with the tagged ones, and the store with the catalog, before any money goes in
+  - Checks the balance, the tax, the spending limit, and the daily minimum, and never raises the budget
+  - Turns off the defaults that nobody chose, such as creative variations and the expansion beyond the target place
+  - Stops before the button that publishes, because it accepts the terms and the charge
+  - Reads the ad on the platform after an approval notice, and says what differs from the draft
+  - Does not create the artwork, plan the content campaign, or publish the ad
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A whole ad is set up with the skill
+
 ### criar-imagem-para-rede-social
 - **Stability**: experimental
 - **Description**: Create a ready-to-publish image for the feed, Stories, or an ad, with composition, embedded text, and visual identity
@@ -326,3 +342,25 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses screenshots of a screen, scoring, registering, and publishing
+
+### definir-link-rastreavel
+- **Stability**: experimental
+- **Description**: Build, review, or fix the UTM parameters of a link by the standard meaning of each parameter, with no internal id or personal data
+- **Properties**:
+  - Lives at `plugins/content/skills/definir-link-rastreavel/SKILL.md`
+  - Answers to the earlier names `definir-link-utm`, `definir-parametros-utm`, `definir-rastreio-de-link`, and `gerar-link-com-parametros-utm` through `metadata.aliases`
+  - Reads the allowed sources and mediums from a field of a data source in the connected workspace when the project names one, or else from the parameter lists, and asks instead of inventing a value
+  - Reads the own domains from parameters
+  - Puts the internal role of a team member who promotes with their own profile in `utm_marketing_tactic`, from the `Táticas` list, with their public handle in the campaign name and never their name
+  - Builds `utm_campaign` from the `Modelo do nome da campanha` template when the project sets one, dropping a bracketed part with its separator when its value is empty, and treats a generator, API, MCP or command line that builds the name another way as a failed check
+  - Keeps `utm_term` empty except for a paid keyword or an automation keyword
+  - Separates words in every value with one `Separador`, underscore by default, in every place that builds links (site, on-screen generator, API, MCP, command line), and converts slugs to it
+  - Never puts an internal id (page, database, record, user, or CRM) or personal data in any parameter, and uses the public name, such as the event slug, in `utm_campaign`
+  - Allows `utm_id` only for a public campaign id: one from an external platform, or one the project generates, which may combine the event with who promotes it (the brand, an artist, or an influencer); never a UUID or an id the site API returns
+  - Keeps `utm_id` optional in a link generator, whether a screen, an API, an MCP, or a command line, and never fills it with the event id
+  - Puts UTM on a link to the same site only when the `UTM em link no mesmo site` parameter says so, for sites whose next page forwards the UTMs to another site
+  - Says "link to the same site" and "link to another site" instead of "internal link", which also names the internal area of a site
+  - Reviews a link, a generator, or code and names each failed check, where it is, and the right value
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] Three cases validated with the person
