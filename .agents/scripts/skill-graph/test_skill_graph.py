@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -167,9 +168,16 @@ class SkillGraphTest(unittest.TestCase):
         self.assertIn("conciliar_recebimento --> evoluir_habilidade", graph.build_plugin(self.core, "finance", self.core))
 
     def test_every_plugin_with_skills_gets_its_readme(self) -> None:
+        shutil.rmtree(self.core / ".agents" / "skills")
         write_skill(self.core, "conciliar-recebimento", plugin="finance")
         (self.core / "plugins" / "empty" / "skills").mkdir(parents=True)
         paths = [path.as_posix() for path, _ in graph.build_all(self.core, self.core)]
+        self.assertEqual(paths, ["plugins/finance/README.md"])
+
+    def test_a_project_with_its_own_skills_folder_also_gets_its_readme(self) -> None:
+        write_skill(self.project, "abrir-pedido")
+        write_skill(self.project, "conciliar-recebimento", plugin="finance")
+        paths = [path.as_posix() for path, _ in graph.build_all(self.project, self.core)]
         self.assertEqual(paths, [".agents/skills/README.md", "plugins/finance/README.md"])
 
     def test_a_project_plugin_gets_its_readme_and_stays_out_of_the_project_readme(self) -> None:
@@ -199,7 +207,7 @@ class CoreOnlyProjectTest(unittest.TestCase):
             project = Path(tmp)
             (project / ".git").mkdir()
             (project / ".agents").mkdir()
-            (project / ".agents" / "skills").symlink_to(HERE.parents[1] / "skills")
+            (project / ".agents" / "skills").symlink_to(HERE.parents[2] / "plugins" / "engineering" / "skills")
             result = subprocess.run(
                 [sys.executable, str(HERE / "skill-graph.py"), "--check"],
                 env={**os.environ, "HARNESS_ROOT": str(project)},

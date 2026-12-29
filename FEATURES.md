@@ -6,17 +6,17 @@ locale: en
 
 ## Features
 
-Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.agents/skills/README.md`. Each plugin under `plugins/` keeps its own `FEATURES.md` and `README.md` at its root, such as `plugins/finance/FEATURES.md` and `plugins/finance/README.md`.
+Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and its own `README.md`, with how they relate, at its root, such as `plugins/finance/FEATURES.md` and `plugins/finance/README.md`.
 
 ### core
 - **Stability**: experimental
-- **Description**: Plugin with the shared skills, for Claude Code, Codex, and Cursor
+- **Description**: Plugin with the rules of every answer and the checks that every project shares, for Claude Code, Codex, and Cursor
 - **Properties**:
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
-  - Skills come from `.agents/skills/`. Each one arrives after its audit
+  - Has no skill, so its manifests list none. One that serves every project, and no area, goes into `plugins/core/skills/`, after its audit, as ADR 0070 decides
   - Has no agent. One that serves every project goes into `plugins/core/agents/`, listed in `plugin.json`, as ADR 0067 decides
-  - Loads only its own skills, and starts no server, as ADR 0046 decides. A project enables each area plugin it uses, and `docs/runbooks/migrate-to-2.md` has the new names
+  - Loads no area plugin, and starts no server, as ADR 0046 decides. A project enables each area plugin it uses, and `docs/runbooks/migrate-to-2.md` has the new names
   - A skill, an agent, or a model that cites a skill of a plugin it does not depend on names that plugin and says what to do without it. A test checks the name
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. One of them is to look in the sources before asking the person, which the `agents-md` model repeats in short for Cursor and Codex, as ADR 0059 decides. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - The same style and the `agents-md` model say when to learn from a run, for every skill, with `Modo de aprendizado` in `Global`, as ADR 0068 decides
@@ -35,7 +35,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, closing, and official certificates. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
   - ADR 0047 moved into them the skills of cards, fixed assets, tax codes, food delivery orders, prices, and stock in the channels
-  - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
+  - A Cursor project links the `skills/` folder of each plugin it uses, as `docs/runbooks/cursor.md` shows
 - **Test Criteria**:
   - [x] The marketplace lists both plugins with the core as dependency
   - [x] A skill name and an agent file live in one folder only
@@ -343,7 +343,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Stability**: experimental
 - **Description**: Show how the skills of a repository relate, as a Mermaid graph
 - **Properties**:
-  - Script `.agents/scripts/skill-graph/run-graph.sh` writes `.agents/skills/README.md`, which GitHub renders when the folder is opened
+  - Script `.agents/scripts/skill-graph/run-graph.sh` writes `.agents/skills/README.md`, when the project has that folder, and `plugins/<plugin>/README.md`, which GitHub renders when the folder is opened
   - In a business harness, the project skills and the core skills are separate groups. The Core group shows a fixed node for the `core` plugin and only the core skills that project skills declare in `metadata.related`; body citations only link project skills, and arrows only leave project skills, so a core release that adds or relates core skills leaves the project graph unchanged
   - A solid arrow comes from `metadata.related`. A dotted arrow is a skill cited in the body of a skill that does not declare `metadata.related` yet. A citation is a skill name between backticks in prose, or a name in a Mermaid diagram
   - `run-check.sh` fails when the README is out of date, at the first line that differs, which a pull request shows inline in GitHub Actions

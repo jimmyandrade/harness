@@ -63,6 +63,12 @@ test("the marketplace lists each area plugin with its skills, its agents, and wh
   }
 })
 
+test("a schema that one plugin uses sits in that plugin (#884)", () => {
+  assert.ok(existsSync(join(ROOT, "plugins/contacts/schemas/person-record.schema.json")))
+  assert.ok(existsSync(join(ROOT, "plugins/messages/schemas/blocked-sender.schema.json")))
+  assert.deepEqual(readdirSync(join(ROOT, ".agents/schemas")).sort(), ["skill-page.schema.json", "template-page.schema.json"])
+})
+
 test("no agent sits in the root agents/ folder, which the core would load (#2317)", () => {
   assert.deepEqual(agentFiles("agents"), [])
 })
@@ -78,9 +84,12 @@ test("each agent has a name and a description, which the main agent reads to cho
   }
 })
 
-test("the core loads only its own skills, has no agent, and starts no server (#884)", () => {
+test("the core sits in plugins/core/, and loads no skill, no agent, and no server (#884)", () => {
+  assert.equal(existsSync(join(ROOT, ".agents/skills")), false)
+  assert.equal(existsSync(join(ROOT, "plugins/core/skills")), false)
+  assert.ok(existsSync(join(ROOT, "plugins/core/FEATURES.md")))
   for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
-    assert.deepEqual(list(json<Manifest>(manifest).skills), ["./.agents/skills/"], manifest)
+    assert.equal(json<Manifest>(manifest).skills, undefined, `${manifest} lists plugins/core/skills/ once the core has a skill`)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
   assert.deepEqual(agentFiles("plugins/core/agents"), [])
@@ -98,7 +107,6 @@ test("a skill, an agent, or a model that cites a skill of a plugin it does not d
   const files = readdirSync(join(ROOT, "plugins")).flatMap((plugin) =>
     [...skillFiles(`plugins/${plugin}/skills`), ...markdown(`plugins/${plugin}/agents`), ...markdown(`plugins/${plugin}/assets/templates`)].map((path) => ({ path, plugin })),
   )
-  files.push(...skillFiles(".agents/skills").map((path) => ({ path, plugin: "core" })))
   const missing = files.flatMap(({ path, plugin }) => {
     const body = readFileSync(join(ROOT, path), "utf8").split(/^---$/m).slice(2).join("---")
     const cited = new Set([...body.matchAll(/`([a-z0-9-]+)`/g)].map((match) => owner.get(match[1] ?? "")))
@@ -110,7 +118,7 @@ test("a skill, an agent, or a model that cites a skill of a plugin it does not d
 })
 
 test("a skill name lives in one folder only", () => {
-  const names = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)].filter((path) => existsSync(join(ROOT, path))).flatMap(folders)
+  const names = readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`).filter((path) => existsSync(join(ROOT, path))).flatMap(folders)
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
 })
 
@@ -168,7 +176,6 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
     "testar-ponta-a-ponta",
     "validar-acessibilidade-da-interface",
   ])
-  assert.deepEqual(folders(".agents/skills").filter((name) => skills.includes(name)), [])
 })
 
 test("the skills of clothes, money, selling, and social profiles sit in the plugin of their area (#884)", () => {
@@ -354,11 +361,10 @@ test("the labels of a conversation sit in messages, and engineering labels its p
 
 test("the search for a data source sits in data, and looking before asking is a rule of every answer (#884)", () => {
   assert.ok(folders("plugins/data/skills").includes("procurar-fonte-de-dados"))
-  assert.ok(!folders(".agents/skills").includes("procurar-antes-de-perguntar"))
   for (const path of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     assert.match(readFileSync(join(ROOT, path), "utf8"), /^#{2,3} Antes de perguntar à pessoa$/m, path)
   }
-  const texts = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+  const texts = readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)
     .filter((path) => existsSync(join(ROOT, path)))
     .flatMap((path) => folders(path).map((name) => `${path}/${name}/SKILL.md`))
   const citing = texts.filter((path) => (readFileSync(join(ROOT, path), "utf8").split(/^---$/m).slice(2).join("---")).includes("procurar-antes-de-perguntar"))
@@ -419,7 +425,7 @@ test("the output style and the project model say when to learn from a run, for e
 })
 
 test("no skill repeats when to learn from a run, which the output style says once (#888)", () => {
-  const texts = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+  const texts = readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)
     .filter((path) => existsSync(join(ROOT, path)))
     .flatMap((path) => folders(path).map((name) => `${path}/${name}/SKILL.md`))
     .filter((path) => !path.includes("/evoluir-habilidade/"))
@@ -433,8 +439,6 @@ test("the skill-authoring plugin has the skill that changes a skill, and the cor
   assert.ok(folders("plugins/skill-authoring/skills").includes("evoluir-habilidade"))
   assert.ok(existsSync(join(ROOT, "plugins/skill-authoring/assets/templates/skill-md.md")), "skill-md")
   assert.equal(existsSync(join(ROOT, "plugins/core/assets/templates/skill-md.md")), false)
-  assert.deepEqual(folders(".agents/skills"), [])
-  assert.deepEqual(entries(".agents/skills/FEATURES.md"), [])
   for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     const section = readFileSync(join(ROOT, file), "utf8").split(/^## Depois de uma habilidade$/m)[1]?.split(/^## /m)[0] ?? ""
     assert.match(section, /plugin `skill-authoring`/, `${file} says where the skill comes from`)
@@ -506,13 +510,11 @@ test("an agent file lives in one folder only", () => {
 const entries = (path: string): string[] =>
   existsSync(join(ROOT, path)) ? [...readFileSync(join(ROOT, path), "utf8").matchAll(/^### (\S+)$/gm)].map((match) => match[1] ?? "") : []
 
-test("each plugin lists its skills in the FEATURES.md at its root, and the core list keeps none of them (#2029)", () => {
-  const core = entries(".agents/skills/FEATURES.md")
+test("each plugin lists its skills in the FEATURES.md at its root (#2029)", () => {
   for (const plugin of readdirSync(join(ROOT, "plugins"))) {
     if (!existsSync(join(ROOT, "plugins", plugin, "skills"))) continue
     const skills = folders(`plugins/${plugin}/skills`).sort()
     assert.deepEqual(entries(`plugins/${plugin}/FEATURES.md`).sort(), skills, `plugins/${plugin}/FEATURES.md`)
-    assert.deepEqual(core.filter((name) => skills.includes(name)), [], `.agents/skills/FEATURES.md keeps ${plugin} skills`)
   }
 })
 
@@ -523,7 +525,7 @@ const agentSkills = (path: string): string[] => {
 }
 
 test("each agent of a plugin lists only skills that exist in the core or in a plugin", () => {
-  const skills = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
+  const skills = readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)
     .filter((path) => existsSync(join(ROOT, path)))
     .flatMap(folders)
   for (const plugin of readdirSync(join(ROOT, "plugins"))) {
