@@ -4,7 +4,7 @@ description: Leva até a tela final o pedido de compra que a pessoa mandou fazer
 compatibility: Precisa de navegador.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
     - ler-conversa-no-whatsapp
     - definir-ativo-imobilizado
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `finance`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `finance` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 

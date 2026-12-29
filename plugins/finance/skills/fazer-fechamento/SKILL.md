@@ -4,7 +4,7 @@ description: Faz o fechamento financeiro de um ponto de contato, como evento, sh
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
@@ -42,6 +42,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades dos plugins `opportunities` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

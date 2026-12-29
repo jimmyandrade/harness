@@ -3,7 +3,7 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - definir-idioma-da-conversa
     - evoluir-habilidade
@@ -37,6 +37,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
+As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem ele, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+
 ### Passo 1
 
 Siga `definir-idioma-da-conversa` para a pessoa que recebe a revisão, passando `Idioma da revisão sem preferência conhecida`, `Idioma pelo histórico`, `Gravar o idioma levantado` e `Frase sobre o idioma`, com as revisões que ela publicou como histórico, nos PRs de outras pessoas e nos seus.
@@ -47,7 +49,7 @@ O idioma sai desse perfil, com o histórico dos textos dela, e nunca do idioma d
 Antes de escrever, inclusive no rascunho agendado, consulte o vocabulário com `redigir-com-tom-de-voz`: agradecimento e fecho vêm dele, nunca de memória. Um comentário de achado diz o que você viu, por que importa e o que muda para quem usa ou mantém o código, e termina convidando a pessoa a responder.
 
 Antes de mostrar ou publicar, classifique o corpo, cada comentário e a tradução como `redigir-com-tom-de-voz` manda, e troque o que vier proibido.
-Um texto que não passou pela classificação não é mostrado.
+Com o plugin `voice` instalado, um texto que não passou pela classificação não é mostrado.
 
 Uma aprovação sem achado é curta: abre com o `@login` de quem abriu, agradece a ajuda concreta deste PR e diz que a revisão não achou nada bloqueante.
 Não descreve o que o PR faz nem lista o que foi conferido. O que foi verificado e o que não foi vai para quem chamou, no Passo 3, e não para o texto publicado.

@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. It carries out the sentence of `docs/adr/0018-bring-the-vocabulary-back-into-this-repository.md` that says the `core` plugin starts the vocabulary server, which the repository did not do until now. ADR 0044 moves the launcher to the `voice` plugin, which also starts the server, and the core stops starting it in 2.0.
+Superseded by ADR 0046, which leaves the server only in the `voice` plugin. It carries out the sentence of `docs/adr/0018-bring-the-vocabulary-back-into-this-repository.md` that says the `core` plugin starts the vocabulary server, which the repository did not do until now. ADR 0044 moves the launcher to the `voice` plugin, which also starts the server, and the core stops starting it in 2.0.
 
 ## Context
 

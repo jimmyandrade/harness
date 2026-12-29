@@ -4,7 +4,7 @@ description: Registra o dinheiro que uma pessoa ligada à empresa põe nela ou t
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-lancamento-financeiro
     - lancar-venda
@@ -38,6 +38,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

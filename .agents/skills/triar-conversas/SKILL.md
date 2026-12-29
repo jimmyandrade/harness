@@ -4,7 +4,7 @@ description: Varre as conversas com mensagem nova nos canais configurados, como 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   models:
     - arvore-de-decisao-da-triagem
     - relatorio-de-conversas
@@ -71,6 +71,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
+Sem os plugins `engineering` ou `opportunities`, pule a parte deles e diga qual falta.
+
 ### Passo 1
 
 Leia cada canal de `Fontes`. O WhatsApp segue `ler-conversa-no-whatsapp`: o canal e as mensagens não lidas. A aba e o aviso de outra janela seguem `usar-whatsapp-web`. O Slack é lido pelo MCP conectado do Slack: canais, grupos e mensagens diretas. Canal de `Fontes` sem MCP conectado fica de fora, e o relatório diz isso. E-mail não entra aqui: a caixa fica com `organizar-emails`.
@@ -95,7 +97,7 @@ Para cada pessoa que escreve na conversa, ou que ela cita como contato de uma or
 
 Leia o modelo de saída `arvore-de-decisao-da-triagem`. No começo da varredura, leia o `Arquivo da árvore de decisão`, quando preenchido, ou a página que `Página da árvore de decisão` nomeia, na fonte de dados do negócio, e siga a árvore dela. Sem os dois, siga o modelo e proponha no relatório criar o arquivo ou a página com ele; crie só com o sim da pessoa.
 
-Em cada mensagem ou conversa, a primeira resposta sim da árvore decide o destino: ponto de atenção no relatório, `procurar-pedido-de-revisao` para o pedido de revisão de pull request (sem ela, atenção), o Passo 4 para o pedido de ação, prazo ou resposta do negócio, o Passo 5 para o problema numa edição, mesmo de outra marca, o comunicado ou o convite de evento, e ignorar quando nenhuma serve.
+Em cada mensagem ou conversa, a primeira resposta sim da árvore decide o destino: ponto de atenção no relatório, `procurar-pedido-de-revisao` para o pedido de revisão de pull request, o Passo 4 para o pedido de ação, prazo ou resposta do negócio, o Passo 5 para o problema numa edição, mesmo de outra marca, o comunicado ou o convite de evento, e ignorar quando nenhuma serve.
 
 Ignorar é não criar tarefa nem ação, e mesmo assim deixar um registro curto: o que era, de qual conversa, por que ficou sem ação e a data, no `Formato da data com dia da semana`. Nada é descartado sem registro, porque o histórico serve para consultar depois o que o negócio já decidiu. Quando o assunto já existe, como a oportunidade, o ponto de contato ou a edição, o registro é um comentário da página, como o da intercorrência do Passo 5. Sem o assunto cadastrado, o registro vai no relatório. Ele nunca vira tarefa.
 
@@ -267,8 +269,8 @@ Mostrei as duas ações, dizendo que a reação todo o grupo vê e que o favorit
 
 ## Pegadinhas
 
-- Abrir a conversa marca as mensagens como lidas, também para quem enviou. Não é motivo para avisar a pessoa a cada varredura.
-- A imagem da organização sem legenda parece enfeite. Costuma ser o mapa com os valores da edição.
+- Abrir a conversa marca as mensagens como lidas, também para quem enviou. Não avise a cada varredura.
+- A imagem da organização sem legenda costuma ser o mapa de valores.
 
 ## Scripts disponíveis
 

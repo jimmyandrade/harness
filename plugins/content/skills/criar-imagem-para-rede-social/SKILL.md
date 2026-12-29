@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

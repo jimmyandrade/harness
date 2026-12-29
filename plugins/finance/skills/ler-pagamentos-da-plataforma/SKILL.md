@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.4"
+  version: "0.3.0"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
@@ -27,6 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `travel` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

@@ -3,7 +3,7 @@ name: cotar-hospedagem
 description: Cota e compara hospedagens candidatas de uma viagem antes de decidir a data e de reservar, lendo a política de viagem, o cadastro de quem viaja e as avaliações mais baixas, e guarda cada candidata, inclusive a recusada, com o motivo. Usada quando a pessoa quer achar, comparar ou escolher onde ficar, mesmo sem dizer cotar. Não serve para responder o que a hospedagem pede depois da reserva, ler a reserva nem pagar.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   related:
     - definir-empresa
     - definir-hospedagem
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades dos plugins `finance` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.6"
+  version: "0.8.0"
   related:
     - acompanhar-veiculo
     - definir-agenda
@@ -29,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem os plugins `finance` ou `opportunities`, pule a parte deles e diga qual falta.
 
 ### Passo 1
 
@@ -398,7 +400,7 @@ A viagem que já casava foi atualizada. BH entrou como a mesma origem de Belo Ho
 
 - Uma passagem nova parece uma viagem nova. Origem, destino e datas que já casam são a mesma viagem.
 - Embarque e decolagem parecem o mesmo marco. Cada um tem horário próprio e fica numa linha. A ida e a busca no aeroporto usam a decolagem.
-- A hora que falta parece dia inteiro, hora aproximada ou a hora do marco seguinte. A data fica e a hora fica vazia até a confirmação.
+- A hora que falta parece dia inteiro, hora aproximada ou a hora do marco seguinte. A hora fica vazia até a confirmação.
 - O horário do voo parece o do embarque, e o do embarque parece o da decolagem. Cada um fica no próprio marco. O fim planejado só entra com o término desse mesmo fato.
 - Ida e Volta parecem cobrir embarque, decolagem, pouso e transfer. Elas entram quando não há marco mais específico.
 - Não há propriedade de número do voo. O número entra no contexto do marco, sem repetir data, hora ou local.
@@ -406,7 +408,7 @@ A viagem que já casava foi atualizada. BH entrou como a mesma origem de Belo Ho
 - Clima e vestuário parecem produto da empresa. São frio, calor, seco, chuva e o tipo de roupa a levar. Siga o flowchart do Passo 4.
 - O endereço parece campo da viagem. Ele fica na hospedagem ligada a ela. Uma viagem pode ter mais de uma.
 - Duas fontes parecem uma escolha. As duas permanecem, salvo a mais recente e explicitamente oficial. A lacuna fica vazia e nomeada.
-- BH parece outra cidade. É a mesma origem de Belo Horizonte. RJ, Rio e Rio de Janeiro são o mesmo destino. Datas sobrepostas são a mesma viagem quando a rota casa.
+- BH é a mesma origem de Belo Horizonte. RJ, Rio e Rio de Janeiro são o mesmo destino. Datas sobrepostas são a mesma viagem quando a rota casa.
 - A cidade parece texto livre. Origem e destino são páginas da lista de localidades. Siga o flowchart do Passo 2.
 - «Nossa viagem é na terça?» parece pedido de cadastro. É pergunta. Não cria.
 

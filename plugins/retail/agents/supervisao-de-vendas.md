@@ -17,7 +17,7 @@ metadata:
 
 ## Funções
 
-- Analisar os atendimentos registrados que ainda não têm análise, como manda `analisar-atendimento`, lendo a transcrição bruta inteira e o briefing;
+- Analisar os atendimentos registrados que ainda não têm análise, como manda `analisar-atendimento`, do plugin `relationship`, lendo a transcrição bruta inteira e o briefing;
 - Apontar o que repetir e o que ajustar no próximo atendimento, com a fonte de cada critério;
 - Registrar o atendimento falado antes de analisá-lo, quando ele ainda não está no banco, como manda `registrar-atendimento`;
 - Acompanhar se a orientação da análise anterior apareceu no atendimento seguinte;

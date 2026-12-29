@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for elaborar, cadastrar, revisar ou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.4.0"
   aliases:
     - contratos
   related:
@@ -45,6 +45,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `fashion` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

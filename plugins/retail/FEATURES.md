@@ -12,7 +12,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Compare the displays of a physical contact point by the rate of each stage of the stand funnel and the time of the visit, and suggest the next display to test
 - **Properties**:
-  - Lives at `plugins/retail/skills/analisar-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.0
+  - Lives at `plugins/retail/skills/analisar-expografia/SKILL.md`, at version 0.1.0
   - Reads the visits recorded by registrar-funil-da-expografia and compares only displays of the same contact point
   - Points to the stage where each display loses the largest share of people, and splits visits with and without a product presentation
   - Marks a display with fewer visits than `Mínimo de visitas por expografia` as an insufficient sample and leaves it out of the choice
@@ -26,7 +26,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Decide who the person of a sale is, checking the name, the payer, and namesakes before linking, label the contact who paid, and decide when an in-person sale to a consumer can stay without a person
 - **Properties**:
-  - Lives at `plugins/retail/skills/associar-venda-a-pessoa/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.4.2
+  - Lives at `plugins/retail/skills/associar-venda-a-pessoa/SKILL.md`, at version 0.4.2
   - Does not record the sale itself
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -35,7 +35,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Audit on which sales channels a physical product is published, comparing the project's publication record with what each channel shows, and propose what to record
 - **Properties**:
-  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/auditar-publicacao-do-produto/SKILL.md`
   - Audits one product, or the whole catalog when several may share the same gap, grouping the products by the channels they miss, and hands the bulk fix to publicar-catalogo-nos-canais
   - Does not publish or fix the product
   - Reads `Fonte da verdade das fotos` and reports each channel photo with no counterpart there, or with one not yet approved
@@ -48,7 +48,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Reconcile the same sale coming from several sources, such as a late online store order, the receipt, and the person's account, field by field
 - **Properties**:
-  - Lives at `plugins/retail/skills/conciliar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/conciliar-venda/SKILL.md`
   - Reads the sales database from the project instructions, falling back to the entry of lancar-venda
   - Links a late store order to the original sale found by procurar-venda, keeping the real date, payment, amount, and context, and stops with a question when the original sale is missing
   - Keeps the order number, the confirmation id, and the transaction id as three separate fields
@@ -65,7 +65,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Find, create, or update the customer of a person in the store, physical or virtual, and link it to the person's record
 - **Properties**:
-  - Lives at `plugins/retail/skills/definir-cliente-da-loja/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/definir-cliente-da-loja/SKILL.md`
   - Gives the audience type the project names to a person who showed interest and has not bought, and registers the WhatsApp as a social profile
   - Treats the link of a store customer as a request to register the person, through definir-pessoa, when the list has no page for them
   - Searches the list of people restricted to it, by name and phone, instead of the whole workspace
@@ -81,7 +81,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Register, change, and replicate the display of a physical contact point as a version with a date and time window, a hypothesis, and the reason of each piece on its support
 - **Properties**:
-  - Lives at `plugins/retail/skills/definir-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.1.1
+  - Lives at `plugins/retail/skills/definir-expografia/SKILL.md`, at version 0.1.1
   - Reads the display list and the pieces list from the project data mapping, and recommends them without creating them when they are missing
   - Creates a new display, derived from the current one, whenever the setup changes, and closes the current window at the start of the new one
   - Links each piece to the unit on display, not to the variant, with support, level, side, order, sizes on display, and the reason the person gave
@@ -96,7 +96,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Decide whether a sale price is round or broken, its ending, and the rounding of the cash and installment prices
 - **Properties**:
-  - Lives at `plugins/retail/skills/definir-formato-do-preco/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/definir-formato-do-preco/SKILL.md`
   - Keeps the round price as the default and accepts a broken one only with a stated function, such as conversion, entry product, campaign, clearance, or a price barrier
   - Rounds a price that comes from a fee or an installment term up to the nearest round price and shows that the net value is not below the base price
   - Gives the cash price the ending the project sets and says that it is a conversion price
@@ -110,7 +110,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Create and update the business policies, such as sale, shipping, service, exchange, and return, with source and validity, from a decision or a new external rule
 - **Properties**:
-  - Lives at `plugins/retail/skills/definir-politica/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.3.0
+  - Lives at `plugins/retail/skills/definir-politica/SKILL.md`, at version 0.3.0
   - Fills who decided and the decision date in the policy properties, and leaves them empty and asks when the source does not say
   - Dates each change comment in the person's time zone
   - Does not change skills or the project instructions
@@ -149,7 +149,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Generate the size chart of a product as an image, from the measurements of the registry, with the project's rounding and notice
 - **Properties**:
-  - Lives at `plugins/retail/skills/gerar-tabela-de-medidas/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Lives at `plugins/retail/skills/gerar-tabela-de-medidas/SKILL.md`, and starts at version 0.1.0
   - Makes the image with the story in `Story da tabela de medidas`, found through its repository, file, and address parameters, never by hand, with the brand and background of their parameters, by default the project brand and the channel page color, and a caption saying whether a measurement is of the finished piece or of the body
   - Puts every size on sale in the chart, and leaves out and names a size with no recorded measurement
   - Accepts a finished measurement taken on the garment, written on the pattern, or set by the pattern maker as a change to the pattern, and says where it comes from
@@ -169,7 +169,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Update the balance of an exhaustible item and leave payment outside
 - **Properties**:
-  - Lives at `plugins/retail/skills/gerenciar-estoque/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/gerenciar-estoque/SKILL.md`
   - Reads the stock list and its property names from the data mapping of the project, when the person does not name another list
   - Updates the current balance for an entry or an exit and leaves an unknown balance empty
   - Accepts only metro, unidade, pacote, rolo, and kit as the balance unit
@@ -183,7 +183,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Register, complete, or correct a sale of one or more products, linking the customer and units that already exist and leaving an audit trail
 - **Properties**:
-  - Lives at `plugins/retail/skills/lancar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/lancar-venda/SKILL.md`
   - Reads the sales database, the optional units database, and the invoice rule from the project instructions, and asks once when a value other than a database is empty, and calls the database lookup skill for a database
   - Follows procurar-venda before creating, by order number, order link, and transaction id, or by the real date, the customer, and the units when none of the three exists
   - Sends a late store order or another source of the same sale to conciliar-venda
@@ -204,7 +204,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Read, on the Mac, a video of a person in front of the stand with Apple Vision, split the visit into phases, and turn them into funnel events with the fewest tokens
 - **Properties**:
-  - Lives at `plugins/retail/skills/ler-visita-em-video/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.1
+  - Lives at `plugins/retail/skills/ler-visita-em-video/SKILL.md`, at version 0.2.1
   - Extracts one frame per second and reads each with Vision: people, where their feet are, hand height against the shoulders, and scene labels
   - With zones marked once per display and camera on a grid over an empty frame, names the zone where the person stands, such as a rack, the mirror, or the fitting room
   - Without zones, splits the visit into empty, present, reaching, and far phases, and joins a one-second detector miss
@@ -221,7 +221,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Answer whether a sale was already registered and which sales happened on a day, of a product, or for a person, reading only
 - **Properties**:
-  - Lives at `plugins/retail/skills/procurar-venda/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/procurar-venda/SKILL.md`
   - Reads the sales database from the project instructions, falling back to the entry of lancar-venda, and calls the database lookup skill when it is empty
   - Searches by date or period, product or variant, customer, touchpoint, order number, order link, transaction id, and amount, with every criterion the person gave
   - Finds the page of the person, product, unit, or touchpoint first and searches the sales linked to it, with every spelling of a name through definir-grafia
@@ -241,7 +241,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Publish in bulk the active products missing from the sales channels of the store, the ones in stock first, and tag what was fixed
 - **Properties**:
-  - Lives at `plugins/retail/skills/publicar-catalogo-nos-canais/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/publicar-catalogo-nos-canais/SKILL.md`
   - Starts from the catalog audit of auditar-publicacao-do-produto and notes which channels each product misses before publishing
   - Publishes the active products in stock first, then the ones out of stock, and leaves drafts and archived products out, by name
   - Adds to each fixed product a dated audit tag and a tag with what was missing until the date of the fix, without removing any tag
@@ -256,7 +256,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Publish, fix, and take off a physical product in a sales channel, such as the Mercado Pago catalog, with the rules every channel shares and one adapter per channel
 - **Properties**:
-  - Lives at `plugins/retail/skills/publicar-produto-fisico/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/publicar-produto-fisico/SKILL.md`
   - Keeps `publicar-produto-fisico-no-mercado-pago` in `metadata.aliases`, so its parameters and its Notion page still apply
   - Reaches each channel in the order of the execution channels, and turns a call found in the browser into an adapter operation with a test
   - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
@@ -288,7 +288,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Publish, update, and take off a physical product in the BlackZAP retailer portal, with the campaign, the single subcategory, and the offer price
 - **Properties**:
-  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-blackzap/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-blackzap/SKILL.md`
   - Follows publicar-produto-fisico for every rule all channels share, and reaches the portal through the BlackZAP adapter of that skill
   - Reads the active campaign code from the sales channel page and turns a product of a past campaign back on with `activate`, never `create`
   - Asks for the offer price when the registry has none
@@ -301,7 +301,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop, with the size chart image
 - **Properties**:
-  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-shopify/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-na-shopify/SKILL.md`
   - Keeps `publicar-produto-fisico-na-loja-virtual` and `definir-produto-na-loja` in `metadata.aliases`
   - Follows publicar-produto-fisico for every rule all channels share, and reaches the store through the Shopify adapter of that skill
   - Changes a handle with the redirect from the old address and points earlier redirects straight at the new one
@@ -320,7 +320,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
 - **Stability**: experimental
 - **Description**: Record, during a physical contact point, the path of each person in front of the pieces, from passing by to buying or leaving, per unit and on the current display
 - **Properties**:
-  - Lives at `plugins/retail/skills/registrar-funil-da-expografia/SKILL.md`, in the `retail` plugin, which the `core` also loads until 2.0, at version 0.2.0
+  - Lives at `plugins/retail/skills/registrar-funil-da-expografia/SKILL.md`, at version 0.2.0
   - Finds the current display through definir-expografia and registers it first when there is none
   - Turns short sentences told during the event into timed events: passing, stopped, touched, in hand, mirror, trying on, back on the rack, bought, and left
   - Keeps one state per unit, so the same person can have one piece in the fitting room and another in hand

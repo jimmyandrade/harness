@@ -6,7 +6,7 @@ locale: en
 
 An MCP host is the application a person talks to. It reads a list of MCP servers and starts them. There are two ways to start the `vocabulary` server, and a host uses one of them, never both.
 
-- Claude Code with the `core` plugin starts it by itself. `.claude-plugin/plugin.json` declares it, so there is nothing to clone, install, or build. [Start the server from the `core` plugin](#start-the-server-from-the-core-plugin) explains how it runs and how to point it at a glossary.
+- Claude Code with the `voice` plugin starts it by itself. `.claude-plugin/marketplace.json` declares it, so there is nothing to clone, install, or build. [Start the server from the `voice` plugin](#start-the-server-from-the-voice-plugin) explains how it runs and how to point it at a glossary.
 - Every other host, and Claude Code when the plugin cannot start the server, reads a project list that comes from the npm dependency. The list is `.agents/mcp.json`, with `mcpServers` as the first key. The steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on set it up.
 
 The server reads the glossary in `.agents/glossary/` of the project that is open. `HARNESS_GLOSSARY_DIR` points it at another directory.
@@ -15,15 +15,15 @@ Cursor reads `.cursor/mcp.json`. Claude Code reads `.mcp.json` at the project ro
 
 `.mcp.json` is a link to `.agents/mcp.json`, not a second copy. Run the steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on from the root of the project, after the project has a `package.json`. A link replaces the whole file it points from: copy anything you still need into `.agents/mcp.json` first. If you move the clone, create the links again. Each step ends with a check.
 
-## Start the server from the `core` plugin
+## Start the server from the `voice` plugin
 
-The plugin declares a server named `vocabulary`. Claude Code shows it as `plugin:core:vocabulary` and starts it when the plugin is enabled, in every project. It runs `plugins/voice/mcp/vocabulary/mcp/launch.sh`, which:
+The plugin declares a server named `vocabulary`. Claude Code shows it as `plugin:voice:vocabulary` and starts it when the plugin is enabled, in every project. It runs `mcp/vocabulary/mcp/launch.sh` of that plugin, which:
 
 1. Stops with a message on stderr when `node` is missing, when its version is older than 24.22.1, or when it does not strip TypeScript types by default. The message names the version found and the version required, and every message of the launcher ends with what to do, after `What to do:`. The plugin ships the server as TypeScript, with no `dist/`, and Node.js strips types outside `node_modules`, where the plugin does not live. The launcher cannot choose a Node.js: it runs the first `node` on the `PATH` of the app that started it, as `docs/adr/0020-require-node-24-22-1-for-the-vocabulary-server.md` decides.
-2. Runs `npm ci --omit=dev --ignore-scripts` inside the folder of the `voice` plugin, which in the `core` is `plugins/voice/`, when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it and say so on stderr. The launcher that creates the file `claim` in the lock folder is the one that installs, because the `mkdir` of Ubuntu 26.04 can answer success to two launchers at once. The lock also holds the process number of its launcher: a lock whose launcher died is taken over at once, and one whose launcher is alive is respected for as long as the install takes. A launcher that gets INT or TERM during the install stops npm, frees the lock, and exits without starting the server. `prepare` is skipped because it compiles with the development dependencies.
+2. Runs `npm ci --omit=dev --ignore-scripts` inside the folder of the `voice` plugin, when `node_modules/.vocabulary-installed` is missing. The launcher writes that file only after npm ci finishes, so a `node_modules` left half-installed gets installed again. That happens once per plugin version, on the first start, and needs npm and the registry. When the host starts the server twice at once, only one launcher installs, under the lock `.vocabulary-install.lock` in the plugin folder, and the others wait for it and say so on stderr. The launcher that creates the file `claim` in the lock folder is the one that installs, because the `mkdir` of Ubuntu 26.04 can answer success to two launchers at once. The lock also holds the process number of its launcher: a lock whose launcher died is taken over at once, and one whose launcher is alive is respected for as long as the install takes. A launcher that gets INT or TERM during the install stops npm, frees the lock, and exits without starting the server. `prepare` is skipped because it compiles with the development dependencies.
 3. Runs `mcp/vocabulary/mcp/index.ts` of that folder.
 
-The `voice` plugin declares the same server, which Claude Code shows as `plugin:voice:vocabulary`. Until 2.0 the `core` declares it too, so a project with both enabled has it twice: disable one of them in `/mcp`. From 2.0 on, only `voice` starts it.
+No other plugin declares it. In 1.x the `core` plugin did, as `plugin:core:vocabulary`.
 
 The glossary is `.agents/glossary/` of the project that is open: the plugin passes `HARNESS_ROOT=${CLAUDE_PROJECT_DIR}`. To read another directory, such as a glossary you keep for every project, set `HARNESS_GLOSSARY_DIR` in the environment Claude Code starts with, for example in the `env` of `~/.claude/settings.json`. The plugin reads it with an empty default, so it needs no edit.
 
@@ -35,7 +35,7 @@ A project of a business that keeps its glossary in another repository, the busin
 
 The server does not look for the business harness by itself. When the folder it reads is missing, its error names the folder and this variable.
 
-When the server cannot start, the `core` skills still load. The cause can be a Node.js older than 24.22.1 on the `PATH`, no npm, no network on the first start, or a `node_modules` that an older launcher left half-installed, as `TROUBLESHOOTING.md` describes. Claude Code lists `plugin:core:vocabulary` as failed in `/mcp`, and the launcher says why on stderr. Use the steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on, which do not depend on the plugin.
+When the server cannot start, the skills still load. The cause can be a Node.js older than 24.22.1 on the `PATH`, no npm, no network on the first start, or a `node_modules` that an older launcher left half-installed, as `TROUBLESHOOTING.md` describes. Claude Code lists `plugin:voice:vocabulary` as failed in `/mcp`, and the launcher says why on stderr. Use the steps from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on, which do not depend on the plugin.
 
 To make a Node.js 24.22.1 or newer the one the plugin finds, make it the default of your version manager and start the app again, because an app keeps the `PATH` it was opened with. With `nvm`:
 
@@ -44,18 +44,18 @@ nvm install 24.22.1
 nvm alias default 24.22.1
 ```
 
-Quit and reopen the app, then check that `/mcp` lists `plugin:core:vocabulary` as connected. A shell that already ran `nvm use` for another version does not change the `PATH` of an app that is already open.
+Quit and reopen the app, then check that `/mcp` lists `plugin:voice:vocabulary` as connected. A shell that already ran `nvm use` for another version does not change the `PATH` of an app that is already open.
 
-Do not run two servers named `vocabulary`. A server you configured by hand, in `.mcp.json`, in `~/.claude.json`, or with `claude mcp add`, is a second server next to `plugin:core:vocabulary`, with its own tool names, so the agent sees every tool twice. Pick one:
+Do not run two servers named `vocabulary`. A server you configured by hand, in `.mcp.json`, in `~/.claude.json`, or with `claude mcp add`, is a second server next to `plugin:voice:vocabulary`, with its own tool names, so the agent sees every tool twice. Pick one:
 
 - Keep the plugin: remove the server you configured, with `claude mcp remove vocabulary --scope user`, `--scope project`, or `--scope local`, whichever `claude mcp list` shows.
-- Keep your server, for example one from a clone or from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on: disable `plugin:core:vocabulary` in `/mcp`.
+- Keep your server, for example one from a clone or from [Install the package and write the project list](#install-the-package-and-write-the-project-list) on: disable `plugin:voice:vocabulary` in `/mcp`.
 
-Check: `/mcp` in Claude Code lists `plugin:core:vocabulary` as connected and no other `vocabulary` server. To test the launcher without a host, run `sh plugins/voice/mcp/vocabulary/mcp/launch.sh < /dev/null && echo ok` from the plugin folder: it prints `ok`.
+Check: `/mcp` in Claude Code lists `plugin:voice:vocabulary` as connected and no other `vocabulary` server. To test the launcher without a host, run `sh plugins/voice/mcp/vocabulary/mcp/launch.sh < /dev/null && echo ok` from the plugin folder: it prints `ok`.
 
 ## Install the package and write the project list
 
-Skip this step and the ones after it in Claude Code while the plugin server of [Start the server from the `core` plugin](#start-the-server-from-the-core-plugin) is connected: a second `vocabulary` server duplicates every tool.
+Skip this step and the ones after it in Claude Code while the plugin server of [Start the server from the `voice` plugin](#start-the-server-from-the-voice-plugin) is connected: a second `vocabulary` server duplicates every tool.
 
 ```bash
 npm install --save-dev github:jimmyandrade/harness

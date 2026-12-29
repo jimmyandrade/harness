@@ -152,7 +152,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Record and classify each fashion photo, with type, angle, scene, links, file name, alternative text, status, and history
 - **Properties**:
-  - Lives at `plugins/fashion/skills/cadastrar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.11.1
+  - Lives at `plugins/fashion/skills/cadastrar-foto-de-moda/SKILL.md`, at version 0.11.1
   - Reads a photo and drafts its alternative text on the Mac with its own scripts
   - Makes the approved main photo of a product the icon and cover of its page, its variants, and its units, through `anexar-arquivo-no-notion`
   - Does not treat, recreate, or publish the photo
@@ -163,7 +163,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Register each photo as it was captured, the raw media, with the original file, the original name, the source, the type, the angle, and the alternative text
 - **Properties**:
-  - Lives at `plugins/fashion/skills/cadastrar-midia-bruta/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Lives at `plugins/fashion/skills/cadastrar-midia-bruta/SKILL.md`, and starts at version 0.1.0
   - Asks for the album or the original file when the image came through the conversation, which is a reduced copy
   - Puts the original in the same record that held a reduced copy, with no second record
   - Reads the authorship from the person, not from the owner of the device
@@ -176,7 +176,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Create a new image of a garment or look from real photos, keeping the product and the model
 - **Properties**:
-  - Lives at `plugins/fashion/skills/gerar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, and starts at version 0.1.0
+  - Lives at `plugins/fashion/skills/gerar-foto-de-moda/SKILL.md`, and starts at version 0.1.0
   - Generates through gerar-imagem-com-ia and reviews with the `revisao-de-foto-de-moda` template
   - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
 - **Test Criteria**:
@@ -186,7 +186,7 @@ Skills of the `fashion` plugin, for the fashion area, such as trims, care labels
 - **Stability**: experimental
 - **Description**: Improve a fashion photo that already exists, without creating another image
 - **Properties**:
-  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, in the `fashion` plugin, which the `core` also loads until 2.0, at version 0.16.0
+  - Lives at `plugins/fashion/skills/tratar-foto-de-moda/SKILL.md`, at version 0.16.0
   - Cuts the garment with its own script and takes the background out through recortar-fundo-de-imagem
   - Sends a photo that does not exist yet to gerar-foto-de-moda
 - **Test Criteria**:

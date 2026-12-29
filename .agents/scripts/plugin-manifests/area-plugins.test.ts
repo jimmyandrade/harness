@@ -6,20 +6,24 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
-/** The area plugins whose skills and agents the core keeps loading until 2.0 (#2027, #2083, #884). */
-const LOADED_BY_CORE = ["finance", "retail", "travel", "content", "opportunities", "photos", "relationship", "home", "voice"]
+/** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`. */
+const AREAS: Record<string, string[]> = {
+  fashion: ["core"],
+  finance: ["core"],
+  retail: ["core"],
+  travel: ["core"],
+  content: ["core", "voice"],
+  opportunities: ["core"],
+  photos: ["core"],
+  relationship: ["core", "voice"],
+  home: ["core"],
+  voice: ["core"],
+  music: ["core"],
+  production: ["core"],
+  engineering: ["core"],
+}
 
-/** Every area plugin. Each one holds skills, agents, or both. The core does not load music, production, and engineering, so a project that does not enable them does not carry their catalog (#2317, #884). */
-const AREAS = [...LOADED_BY_CORE, "music", "production", "engineering"]
-
-/** The skills that used to live in the core and moved to a plugin it does not load. It loads only these until 2.0, by their own folder, and no other skill of the plugin (#2323). */
-const MOVED_FROM_CORE = [
-  ...["cadastrar-foto-de-moda", "cadastrar-midia-bruta", "tratar-foto-de-moda", "gerar-foto-de-moda"].map((name) => `plugins/fashion/skills/${name}`),
-  ...["definir-fonograma", "definir-obra-musical"].map((name) => `plugins/music/skills/${name}`),
-  ...["abrir-vendas-na-tiqueteira", "definir-lote-de-ingresso"].map((name) => `plugins/production/skills/${name}`),
-]
-
-type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[] }
+type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
 type Marketplace = { plugins: (Manifest & { name: string; source: string })[] }
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(join(ROOT, path), "utf8")) as T
@@ -32,16 +36,17 @@ const folders = (path: string): string[] =>
 const agentFiles = (path: string): string[] =>
   existsSync(join(ROOT, path)) ? readdirSync(join(ROOT, path)).filter((name) => name.endsWith(".md")).sort() : []
 
-test("the marketplace lists each area plugin with its skills, its agents, and the core as dependency", () => {
+test("the marketplace lists each area plugin with its skills, its agents, and what it depends on", () => {
   const { plugins } = json<Marketplace>(".claude-plugin/marketplace.json")
-  for (const area of AREAS) {
+  assert.deepEqual(plugins.map(({ name }) => name).sort(), ["core", ...Object.keys(AREAS)].sort())
+  for (const [area, dependencies] of Object.entries(AREAS)) {
     const plugin = plugins.find((entry) => entry.name === area)
     assert.ok(plugin, `${area} is in the marketplace`)
     assert.equal(plugin.source, `./plugins/${area}`)
     const skills = existsSync(join(ROOT, `plugins/${area}/skills`)) ? folders(`plugins/${area}/skills`) : []
     assert.deepEqual(list(plugin.skills), skills.length > 0 ? ["./skills/"] : [], `${area} lists its skills folder when it has skills`)
     assert.equal(plugin.agents, undefined, "the agents/ folder of the plugin loads by default")
-    assert.deepEqual(plugin.dependencies, ["core"])
+    assert.deepEqual(plugin.dependencies, dependencies, area)
     assert.ok(skills.length + agentFiles(`plugins/${area}/agents`).length > 0, `${area} has skills or agents`)
   }
 })
@@ -61,24 +66,41 @@ test("each agent has a name and a description, which the main agent reads to cho
   }
 })
 
-test("the core loads the skills and agents of the plugins in LOADED_BY_CORE, and of no other area plugin, so no core name breaks", () => {
+test("the core loads only its own skills and agents, and starts no server (#884)", () => {
   for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
-    const core = json<Manifest>(manifest)
-    assert.deepEqual(list(core.skills), ["./.agents/skills/", ...LOADED_BY_CORE.map((area) => `./plugins/${area}/skills/`), ...MOVED_FROM_CORE.map((path) => `./${path}/`)], manifest)
+    assert.deepEqual(list(json<Manifest>(manifest).skills), ["./.agents/skills/"], manifest)
   }
   const core = json<Manifest>(".claude-plugin/plugin.json")
-  const agents = ["core", ...LOADED_BY_CORE].flatMap((plugin) => agentFiles(`plugins/${plugin}/agents`).map((name) => `./plugins/${plugin}/agents/${name}`))
+  const agents = agentFiles("plugins/core/agents").map((name) => `./plugins/core/agents/${name}`)
   assert.ok(agents.length > 0)
   assert.deepEqual(list(core.agents), agents, "Claude Code takes agent files, not folders")
+  assert.equal(core.mcpServers, undefined)
+})
+
+/** The person may not have the plugin of a cited skill, so the text has to say where it comes from. A dependency is always installed, so it needs no mention. */
+test("a skill, an agent, or a model that cites a skill of a plugin it does not depend on names that plugin", () => {
+  const plugins = readdirSync(join(ROOT, "plugins")).filter((plugin) => existsSync(join(ROOT, "plugins", plugin, "skills")))
+  const owner = new Map(plugins.flatMap((plugin) => folders(`plugins/${plugin}/skills`).map((name) => [name, plugin] as const)))
+  const markdown = (path: string): string[] =>
+    existsSync(join(ROOT, path)) ? readdirSync(join(ROOT, path)).filter((name) => name.endsWith(".md")).map((name) => `${path}/${name}`) : []
+  const skillFiles = (path: string): string[] => (existsSync(join(ROOT, path)) ? folders(path).map((name) => `${path}/${name}/SKILL.md`) : [])
+  const files = readdirSync(join(ROOT, "plugins")).flatMap((plugin) =>
+    [...skillFiles(`plugins/${plugin}/skills`), ...markdown(`plugins/${plugin}/agents`), ...markdown(`plugins/${plugin}/assets/templates`)].map((path) => ({ path, plugin })),
+  )
+  files.push(...skillFiles(".agents/skills").map((path) => ({ path, plugin: "core" })))
+  const missing = files.flatMap(({ path, plugin }) => {
+    const body = readFileSync(join(ROOT, path), "utf8").split(/^---$/m).slice(2).join("---")
+    const cited = new Set([...body.matchAll(/`([a-z0-9-]+)`/g)].map((match) => owner.get(match[1] ?? "")))
+    return [...cited]
+      .filter((name) => name !== undefined && name !== plugin && !(AREAS[plugin] ?? []).includes(name) && !body.includes(`\`${name}\``))
+      .map((name) => `${path} does not name ${name}`)
+  })
+  assert.deepEqual(missing, [])
 })
 
 test("a skill name lives in one folder only", () => {
   const names = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)].filter((path) => existsSync(join(ROOT, path))).flatMap(folders)
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
-})
-
-test("the skills that moved from the core live in their plugin", () => {
-  assert.deepEqual(MOVED_FROM_CORE.filter((path) => !existsSync(join(ROOT, path, "SKILL.md"))), [])
 })
 
 test("the voice plugin has the skills of the vocabulary and the tone of voice, and the core folder has none of them", () => {
@@ -94,7 +116,7 @@ test("the voice plugin has the skills of the vocabulary and the tone of voice, a
   ])
 })
 
-test("the engineering plugin has the skills of code, pull requests, and reviews, and the core does not load them (#884)", () => {
+test("the engineering plugin has the skills of code, pull requests, and reviews, and the core folder has none of them (#884)", () => {
   const skills = folders("plugins/engineering/skills").sort()
   assert.deepEqual(skills, [
     "acompanhar-fila-de-revisao",
@@ -129,9 +151,6 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
     "validar-acessibilidade-da-interface",
   ])
   assert.deepEqual(folders(".agents/skills").filter((name) => skills.includes(name)), [])
-  for (const manifest of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
-    assert.deepEqual(list(json<Manifest>(manifest).skills).filter((path) => path.includes("engineering")), [], manifest)
-  }
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.28.0"
+  version: "0.29.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -49,6 +49,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `photos`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -257,8 +259,8 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Pegadinhas
 
-- A resposta 201 parece sucesso. No Mercado Pago, o sucesso está no `status` do corpo, e o adaptador já o lê.
-- O painel parece ter API pública. Muitos canais só têm as chamadas do próprio painel, e o adaptador as guarda.
+- No Mercado Pago, a resposta 201 não basta: o sucesso está no `status` do corpo, que o adaptador lê.
+- O painel parece ter API pública. Muitos canais só têm as do painel, que o adaptador guarda.
 
 ## Scripts disponíveis
 

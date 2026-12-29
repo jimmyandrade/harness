@@ -12,7 +12,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Complete an expense that came from an online or card purchase with the payee, the receipt, or who paid
 - **Properties**:
-  - Lives at `plugins/finance/skills/completar-despesa-de-compra/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.1.2
+  - Lives at `plugins/finance/skills/completar-despesa-de-compra/SKILL.md`, at version 0.1.2
   - Does not record the expense, register the company or the card, or handle a sale
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -21,7 +21,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Reconcile what the payment provider released with the sales, reading each sale's detail at the source, and keep entries that are not sales, such as a card cash withdrawal, out of the sales
 - **Properties**:
-  - Lives at `plugins/finance/skills/conciliar-recebimento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/conciliar-recebimento/SKILL.md`
   - Reads the sales database, the bank accounts database, and the source of the received amount from the project instructions, and calls the database lookup skill for a database
   - Opens the detail of every sale in the period and reads the gross amount, fee, net amount, release date and time, and transaction id
   - Records the net release as the amount received, never the gross, and asks when the detail is missing
@@ -37,7 +37,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Register, review, or update a bank or payment account, personal or business, and record what happened to it
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-conta-bancaria/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/definir-conta-bancaria/SKILL.md`
   - Leaves the existence-only check to identificar-duplicata, expenses to lancar-despesa-da-empresa, a received sale to the skill the project names, a missing company to definir-empresa, and a missing person to definir-pessoa
   - Treats a page whose title starts with a template title from the project instructions as a template and creates a new page instead of filling it
   - Links a business account to the holding company and a personal account to the holding person, and keeps both accounts of the same person apart
@@ -52,7 +52,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Interpret a simple sale, expense or financial money movement and route what is not that entry. Handles revenues, sales, expenses and payments. Do not confuse with musical or product launches.
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-lancamento-financeiro/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/definir-lancamento-financeiro/SKILL.md`
   - Reads `Moeda`, `Moedas estrangeiras`, `Habilidade de venda`, and `Habilidade de projeção de caixa` from the project instructions
   - Records an expense in a foreign currency with the original amount, the exchange rate, and the amount in `Moeda`, and asks when the rate is missing
   - Asks before recording when company or personal, sale or expense, or the payment form is missing
@@ -69,7 +69,8 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Register or review a contract or debt that generates charges, such as a plan, a consortium, a card, or a loan
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-obrigacao-financeira/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0  - Keeps the obligation apart from each bill or payment, which goes to lancar-despesa-pessoal or lancar-despesa-da-empresa
+  - Lives at `plugins/finance/skills/definir-obrigacao-financeira/SKILL.md`
+  - Keeps the obligation apart from each bill or payment, which goes to lancar-despesa-pessoal or lancar-despesa-da-empresa
   - Sets the context from the original purpose and the status from evidence, with a review date or a review condition for a postponed debt
   - Treats a collection agency, a negotiation offer, or a "CPF notified" subject as unconfirmed, and points to the creditor's official channel
   - Always states the due date with the amount, or says the amount is missing and where to find it
@@ -83,7 +84,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Read a quote or proposal a supplier sends, check price, deadline, and validity against the conversation, and record it where the project says
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-orcamento-de-fornecedor/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.3.2
+  - Lives at `plugins/finance/skills/definir-orcamento-de-fornecedor/SKILL.md`, at version 0.3.2
   - Does not research purchase prices, decide whether to close, or answer the supplier
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -92,7 +93,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Handle the deadline, amount, deposit, or Pix key to pay a registration or a spot at a fair or event, and the organizer's post after the payment
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-pagamento-da-inscricao/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.5.3
+  - Lives at `plugins/finance/skills/definir-pagamento-da-inscricao/SKILL.md`, at version 0.5.3
   - Does not record the status of the registration
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -101,7 +102,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Build or revise one month of financial planning
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-planejamento-financeiro/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/definir-planejamento-financeiro/SKILL.md`
   - Reads `Moeda` and `Habilidade de projeção de caixa` from the project instructions
   - Plans sales, expenses, a profit goal, cash, and practical actions for the month
   - Asks for a forecast or a goal the person did not state, and does not invent them
@@ -114,7 +115,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Account for a transfer received, matching the account statement with the recorded expenses and declaring what stayed outside the transfer
 - **Properties**:
-  - Lives at `plugins/finance/skills/definir-prestacao-de-contas/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.1.5
+  - Lives at `plugins/finance/skills/definir-prestacao-de-contas/SKILL.md`, at version 0.1.5
   - Does not record the expenses themselves
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -123,7 +124,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Choose the channel for a payment receipt, find the address the organization already sent, and send the file after the person's yes
 - **Properties**:
-  - Lives at `plugins/finance/skills/enviar-comprovante-de-pagamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.1.1
+  - Lives at `plugins/finance/skills/enviar-comprovante-de-pagamento/SKILL.md`, at version 0.1.1
   - Does not record the payment, enter the expense, or write the rest of the message
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -132,7 +133,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Close the finances of one touchpoint, such as an event, a show or a pop-up, or of an interval, in Notion or in a spreadsheet
 - **Properties**:
-  - Lives at `plugins/finance/skills/fazer-fechamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/fazer-fechamento/SKILL.md`
   - Reads `Onde fica o fechamento`, `Nome do ponto de contato`, `Apelidos de intervalo`, `Início da semana`, `Regras de divisão`, `Fontes` and `Moeda` from the project instructions
   - Asks what to close when the request names neither a touchpoint nor an interval, and asks whether the closing lives in Notion or the spreadsheet when `Onde fica o fechamento` is empty
   - Edits the existing spreadsheet and never creates a new file, and stops when the connector cannot edit it
@@ -151,7 +152,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Identify who received an expense already paid and from which account the money left, and link both to the same expense
 - **Properties**:
-  - Lives at `plugins/finance/skills/identificar-pagamento/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/identificar-pagamento/SKILL.md`
   - Resolves the recipient company by the name and the tax number on the evidence, and never takes the payment institution or a deduced legal name for it
   - Uses identificar-duplicata before creating, and definir-empresa only with proven data
   - Compares each identifier on the receipt with the registered recipient and shows both values side by side before going on when one differs, even by a letter
@@ -166,7 +167,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Record a payment and trace the financial entry that originated a durable asset
 - **Properties**:
-  - Lives at `plugins/finance/skills/lancar-despesa-da-empresa/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/lancar-despesa-da-empresa/SKILL.md`
   - Reads the expense list and its property names from the data mapping of the project, when the person does not name another list
   - Checks each mapped property name against the source schema, uses the equivalent property the schema shows when a mapped name is missing, such as a renamed title, reports the divergence so the mapping gets fixed, and asks before writing when no safe equivalent exists
   - Records a payment in a currency of `Moedas estrangeiras` with the original amount, the exchange rate, its date and source, and the amount in `Moeda`, and asks when the rate is missing
@@ -194,7 +195,8 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Find or record a personal expense, such as a purchase, a bill, an installment, or a payment slip
 - **Properties**:
-  - Lives at `plugins/finance/skills/lancar-despesa-pessoal/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0  - Never records a personal expense in the company list, even for a partner
+  - Lives at `plugins/finance/skills/lancar-despesa-pessoal/SKILL.md`
+  - Never records a personal expense in the company list, even for a partner
   - Links a bill to the obligation that generated it, with the installment as number/total
   - Leaves the payment date empty until there is a receipt, and keeps original and paid amounts apart
   - Records who paid when someone other than the debtor pays
@@ -206,7 +208,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Read the payments and receipts of a platform, such as Airbnb, in the account the person is signed in to, and return date, amount, method, reference, period, and installments per payment
 - **Properties**:
-  - Lives at `plugins/finance/skills/ler-pagamentos-da-plataforma/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0, at version 0.2.3
+  - Lives at `plugins/finance/skills/ler-pagamentos-da-plataforma/SKILL.md`, at version 0.2.3
   - Does not pay, or read the conversation with the host
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -215,7 +217,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Project the cash of the next fairs and other opportunities, from each participation's reserve to the period total compared with the recommended safe cash
 - **Properties**:
-  - Lives at `plugins/finance/skills/projetar-caixa/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/projetar-caixa/SKILL.md`
   - Reads the opportunity, location, and contact point sources and every figure (recommended safe cash, contingency, minimum cost for a smaller point, default horizon) from the project instructions, and asks once when one is empty
   - Uses the registration fee of the specific fair, falls back to the location floor as a provisional fee and says so, and never assumes zero
   - Computes the projected safe cash as the larger of the costs already booked and the safe fee plus the complementary cost, times one plus the contingency, and takes the larger of that and the group floor as the reserve
@@ -234,7 +236,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Record the money a person tied to the company puts into it or takes out of it, such as a contribution, a loan, a repayment, or a withdrawal, after the opinion of the accounting agent
 - **Properties**:
-  - Lives at `plugins/finance/skills/registrar-aporte-ou-retirada/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/registrar-aporte-ou-retirada/SKILL.md`
   - Reads the movements list from the data source the person gives or from the project instructions, and stops when it is not in the connected workspace
   - Checks that the destination account belongs to the company by the tax number of the Pix key on the receipt
   - Calls the accounting agent with the facts and shows its opinion before saving, and keeps the nature as to be confirmed until the person decides
@@ -250,7 +252,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Stability**: experimental
 - **Description**: Read cash, profit, the income statement, cash flow, diagnosis, audit, or selling price
 - **Properties**:
-  - Lives at `plugins/finance/skills/revisar-financas/SKILL.md`, in the `finance` plugin, which the `core` also loads until 2.0
+  - Lives at `plugins/finance/skills/revisar-financas/SKILL.md`
   - Reads `Moeda` and `Habilidade de projeção de caixa` from the project instructions, and leaves the cash projection to the skill it names, when there is one
   - Reads what is already recorded and does not create an entry
   - Presents financial figures in `Moeda`, tables first, then a short summary, alerts, and practical guidance
