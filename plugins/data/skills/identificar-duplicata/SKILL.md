@@ -1,11 +1,11 @@
 ---
 name: identificar-duplicata
-description: Use essa habilidade sempre que for buscar ou cadastrar um registro e evitar uma duplicata, inclusive por nome alternativo ou grafia diferente, ou quando dois nomes parecidos não são a mesma entidade, mesmo sem dizer duplicata, dedup ou dedupe. NÃO use para consolidar nomes, apagar, criar o registro, cravar a grafia, nem escolher entre parecidos.
-allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-update-page notion:notion-create-comment
+description: Use essa habilidade sempre que for buscar ou cadastrar um registro e evitar uma duplicata, inclusive por nome alternativo ou grafia diferente, ou quando dois nomes ou registros parecidos não são a mesma entidade, mesmo sem dizer duplicata, dedup ou dedupe. NÃO use para consolidar nomes, apagar, criar o registro, cravar a grafia, nem escolher entre parecidos.
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-update-page notion:notion-update-data-source notion:notion-create-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.17.1"
+  version: "0.18.0"
   related:
     - definir-data-significativa
     - definir-grafia
@@ -32,7 +32,9 @@ Buscar ou cadastrar um registro novo pede esta checagem antes de criar. A pessoa
 
 A habilidade da entidade cria o registro. Esta habilidade não cria, não mescla e não apaga. Cravar a grafia fica com `definir-grafia`. Consolidar nomes fica com `mesclar-registro`. O vínculo de nomes parecidos que são outra entidade fica nesta habilidade.
 
-Fonte que usa esta habilidade para desambiguação mantém no esquema, no mínimo, o título como nome canônico, Variações de nome em texto, Não confundir com como relação, e o contexto da desambiguação em texto, ou a propriedade equivalente de cada uma. O contexto explica a diferença permanente. Ele não entra em Variações de nome nem na grafia. Sem uma dessas propriedades, avise e proponha a criação. Não dê a desambiguação por pronta. Não crie a propriedade antes do sim.
+Fonte que usa esta habilidade para desambiguação mantém no esquema, no mínimo, o título como nome canônico, Variações de nome em texto, Não confundir com como relação, e o contexto da desambiguação em texto, ou a propriedade equivalente de cada uma. O contexto explica a diferença permanente. Ele não entra em Variações de nome nem na grafia. Sem uma dessas propriedades, avise e proponha a criação. Não dê a desambiguação por pronta. Não crie a propriedade antes do sim. A habilidade da entidade que manda criar a relação vale como o sim.
+
+Lista de lançamentos, como a de despesas, só precisa do título e de Não confundir com: a diferença entre dois lançamentos fica em comentário datado, e a falta de Variações de nome e do contexto não a deixa incompleta.
 
 Título, URL e variações de um perfil social ficam com `definir-perfil-social`. O vínculo desse perfil também fica com `definir-perfil-social`.
 
@@ -76,7 +78,9 @@ flowchart LR
   I -->|sim| J[Liga na hora]
   J --> K[Atualiza a variação]
   I -->|não| L[Diz que não existe]
-  L --> P[Propõe a relação]
+  L --> T{A habilidade da entidade manda criar?}
+  T -->|sim| R
+  T -->|não| P[Propõe a relação]
   P --> Q{Autorizou?}
   Q -->|sim| R[Cria e então liga]
   Q -->|não| S[Não conclui]
@@ -96,6 +100,19 @@ A diferença permanente, como categoria, produto semelhante, localidade, endere�
 Contato, preço, disponibilidade, resposta, decisão, status, prazo e mudança operacional vão em comentário datado. Com a propriedade específica, não guarde o contexto permanente no corpo nem em observação geral.
 
 Sem Não confundir com, diga que não existe e proponha criá-la como relação para o próprio banco, ou para o banco adequado. Não crie antes do sim. Com o sim, crie a propriedade e só então registre a desambiguação. Banco que já tem pares parecidos conhecidos: sugira ou faça o vínculo desses pares. Não consolide conceitos diferentes.
+
+Dúvida ou confusão entre dois registros, da pessoa ou sua, em qualquer momento da tarefa, pede a comparação na mesma passada. Abra as duas páginas e compare os identificadores, as datas, os valores e as evidências. Confirmados como distintos, ligue os dois em Não confundir com, sem esperar pedido. Se a evidência não resolve, pergunte e não ligue.
+
+O vínculo entra nas duas páginas, sem apagar o que já existe:
+
+1. Leia a relação inteira de cada página. A gravação troca o valor todo.
+2. Some a outra página às que já estão e grave a lista completa.
+3. Releia a segunda página antes de gravá-la: uma relação sincronizada já pode ter trazido o vínculo.
+4. Confira nas duas que o vínculo novo entrou e que os anteriores continuam.
+
+A relação que falta é criada como autorrelação, da lista para ela mesma, com o nome que o mapeamento traz ou, sem ele, `Não confundir com`. Procure antes no esquema, para não criar a segunda. Se o mapeamento não a traz, avise para incluí-la. Sem permissão ou ferramenta para mudar o esquema, diga isso e deixe o vínculo como pendência.
+
+Cada uma das duas páginas recebe dois comentários datados: um explica por que os registros são distintos, com o identificador, o valor e a data de cada um e o link do outro; o outro registra a alteração da propriedade, com o que havia, o que entrou e o motivo. Mantenha os comentários que já existem e não repita o que já diz o mesmo.
 
 Data significativa segue `definir-data-significativa`. Perfil social segue `definir-perfil-social`, inclusive o vínculo. Sem confirmação, nomeie cada um e pergunte. Não escolha. Não crie.
 
@@ -175,6 +192,14 @@ Se você consolidar nomes parecidos que são outra entidade, duas entidades vira
 2. Preencha Não confundir com na hora. Sem segurança sobre as páginas, pergunte antes de salvar.
 3. Sem Não confundir com, diga que não existe e proponha a relação. Com o sim, crie e só então ligue. Variação, grafia, observação e corpo não substituem o vínculo.
 
+### Vínculo que apaga os anteriores
+
+Se você gravar só a página nova na relação, os vínculos que já estavam somem.
+
+1. Leia a relação inteira antes de gravar.
+2. Grave os vínculos anteriores mais o novo, nas duas páginas.
+3. Releia as duas. Se um vínculo sumiu, restaure-o na mesma passada.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -190,6 +215,10 @@ Cada uma permaneceu com o seu registro canônico. Liguei as duas em Não confund
 ### Estes nomes parecem e são entidades diferentes.
 
 Cada entidade permaneceu com o seu registro canônico. Liguei em Não confundir com. Não consolidei.
+
+### Essas duas despesas da mesma loja são a mesma? Pedido 1001, de R\$ 40,00, e pedido 1002, de R\$ 65,00.
+
+Abri as duas e comparei pedido, valor, data e comprovante: são compras distintas. A primeira já tinha outra despesa em Não confundir com, e a mantive. Liguei uma à outra nas duas páginas e deixei em cada uma o comentário datado da diferença e o da alteração da propriedade.
 
 ### perfilexemplo___ tá duplicado?
 

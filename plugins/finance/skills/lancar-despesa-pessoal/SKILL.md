@@ -1,16 +1,17 @@
 ---
 name: lancar-despesa-pessoal
 description: Use essa habilidade sempre que for buscar ou registrar um gasto pessoal, como compra, fatura, parcela ou boleto de uma pessoa, mesmo sem dizer lançar. NÃO use para gasto da empresa, nem para cadastrar o contrato ou a dívida.
-allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-create-comment
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-update-data-source notion:notion-create-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - anexar-arquivo-no-notion
     - definir-grafia
     - definir-obrigacao-financeira
     - evoluir-habilidade
+    - identificar-duplicata
     - lancar-despesa-da-empresa
     - escrever-valor-monetario
 ---
@@ -46,6 +47,8 @@ flowchart LR
 
 A pessoa informa o data source na execução, que é a lista de despesas dela. Sem essa indicação, use a lista do mapeamento de dados do projeto, com os nomes de propriedade dele. Se a lista não estiver no workspace conectado, pare. Não use a lista de outra pessoa nem de outro workspace. Busque antes de criar, pelo recebedor, valor, vencimento e parcela. Fatura e comprovante da mesma cobrança são uma despesa só.
 
+Dúvida ou confusão entre duas despesas, em qualquer passo: compare recebedor, pedido ou fatura, valor, datas e parcela. Distintas, ligue as duas em `Não confundir com` e comente em ambas, como `identificar-duplicata` manda. Sem a relação na lista, crie a autorrelação `Não confundir com`, sem pedir o sim. Sem prova de que são distintas, pergunte e não ligue.
+
 ### Passo 3
 
 Antes de qualquer gravação, confira e marque este checklist com o que a evidência e o contexto já sustentam:
@@ -58,7 +61,7 @@ Antes de qualquer gravação, confira e marque este checklist com o que a evidê
 
 O recebedor e a modalidade Pix não identificam o produto nem sua finalidade. Dizer apenas “despesa pessoal” ou “despesa da empresa” só confirma a natureza. Consulte o contexto e os registros relacionados; reúna as perguntas que faltam, espere as respostas e só depois grave. Não repita perguntas já respondidas nem exija campos sem relação com o gasto. Não use nome genérico de recebedor como substituto da identificação.
 
-Use apenas categorias e relações existentes, sustentadas pelos dados confirmados. Sem propriedade de categoria no mapeamento, informe a limitação; não crie estrutura nem grave uma categoria inventada no corpo. Isso não impede registrar um gasto já identificado com os vínculos disponíveis. Uma informação opcional ausente não substitui a identificação obrigatória do produto e da finalidade.
+Use apenas categorias e relações existentes, sustentadas pelos dados confirmados. Sem propriedade de categoria no mapeamento, informe a limitação; não crie a propriedade nem grave uma categoria inventada no corpo. Isso não impede registrar um gasto já identificado com os vínculos disponíveis. Uma informação opcional ausente não substitui a identificação obrigatória do produto e da finalidade.
 
 ```mermaid
 flowchart LR

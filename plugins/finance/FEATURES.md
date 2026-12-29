@@ -25,6 +25,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
 - **Description**: Complete an expense that came from an online or card purchase with the payee, the receipt, or who paid
 - **Properties**:
   - Lives at `plugins/finance/skills/completar-despesa-de-compra/SKILL.md`, at version 0.1.2
+  - Confirms that the order belongs to the expense before attaching anything, and links a distinct expense that raises doubt
   - Does not record the expense, register the company or the card, or handle a sale
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -265,6 +266,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - Records a payment in a currency of `Moedas estrangeiras` with the original amount, the exchange rate, its date and source, and the amount in `Moeda`, and asks when the rate is missing
   - Searches by recipient variations, document, amount, date, and payment method before creating an expense, without asking permission to search
   - Reuses an existing entry and preserves its evidence instead of recording the same purchase twice
+  - Compares two expenses that raise doubt, links distinct ones in Não confundir com on both pages through identificar-duplicata, and creates that self-relation when the list lacks it
   - Records an absent expense in the same execution when its business purpose is confirmed or inferable from context, and asks when that purpose is uncertain
   - Keeps original evidence in the mapped attachment property and reports missing optional fields without inventing them
   - Searches the cost category by product and purpose before leaving it empty, links the one that fits, proposes the most specific when several fit, and suggests creating a category with a name and group when none fits, creating it only after the person agrees
@@ -292,6 +294,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - Links a bill to the obligation that generated it, with the installment as number/total
   - Leaves the payment date empty until there is a receipt, and keeps original and paid amounts apart
   - Records who paid when someone other than the debtor pays
+  - Compares two expenses that raise doubt, links distinct ones in Não confundir com on both pages through identificar-duplicata, and creates that self-relation when the list lacks it
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] Three cases validated with the person
