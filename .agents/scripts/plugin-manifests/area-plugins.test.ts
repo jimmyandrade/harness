@@ -167,6 +167,18 @@ test("the skills of clothes, money, selling, and social profiles sit in the plug
   assert.ok(existsSync(join(ROOT, "plugins/content/assets/templates/perfil-social.md")), "only analisar-perfil-social uses this model")
 })
 
+test("the relationship plugin diagnoses the three funnels, each one with its own learning resources (#884)", () => {
+  const path = join(ROOT, "plugins/relationship/skills/diagnosticar-funil")
+  assert.ok(existsSync(path), "the skill sits in the plugin")
+  const skill = readFileSync(join(path, "SKILL.md"), "utf8")
+  for (const key of ["Recursos de aprendizado do funil", "Recursos do funil de venda ao cliente final", "Recursos do funil de experiência do cliente"]) {
+    assert.ok(skill.includes(`"${key}": []`), key)
+  }
+  const { evals } = JSON.parse(readFileSync(join(path, "evals/evals.json"), "utf8")) as { evals: unknown[] }
+  assert.ok(evals.length >= 3, "one case per funnel")
+  assert.ok(existsSync(join(path, "features/diagnosticar-funil.feature")))
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)

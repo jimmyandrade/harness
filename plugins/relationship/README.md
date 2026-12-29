@@ -15,14 +15,17 @@ flowchart LR
     atender_cliente["atender-cliente"]
     configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
     definir_feedback_de_cliente["definir-feedback-de-cliente"]
+    diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
   end
   subgraph core["Core"]
+    abordar_contato["abordar-contato"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_tarefa["definir-tarefa"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     formalizar_decisao["formalizar-decisao"]
@@ -47,6 +50,7 @@ flowchart LR
     definir_politica["definir-politica"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
+    registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]
@@ -60,6 +64,7 @@ flowchart LR
   atender_cliente --> definir_feedback_de_cliente
   atender_cliente --> definir_negociacao
   atender_cliente --> definir_pessoa
+  atender_cliente --> diagnosticar_funil
   atender_cliente --> mencionar_pessoa
   atender_cliente --> redigir_mensagem_para_uma_pessoa
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
@@ -84,6 +89,12 @@ flowchart LR
   definir_feedback_de_cliente --> redigir_com_tom_de_voz
   definir_feedback_de_cliente --> registrar_atendimento
   definir_feedback_de_cliente --> rotular_item
+  diagnosticar_funil --> abordar_contato
+  diagnosticar_funil --> atender_cliente
+  diagnosticar_funil --> definir_feedback_de_cliente
+  diagnosticar_funil --> definir_negociacao
+  diagnosticar_funil --> definir_recurso_de_aprendizado
+  diagnosticar_funil --> registrar_funil_da_expografia
   registrar_atendimento --> anexar_arquivo_no_notion
   registrar_atendimento --> consultar_vocabulario
   registrar_atendimento --> definir_cliente_da_loja

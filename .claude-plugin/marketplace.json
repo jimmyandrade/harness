@@ -110,7 +110,7 @@
     {
       "name": "relationship",
       "source": "./plugins/relationship",
-      "description": "Skills and agents for the relationship with customers and community: customer conversations, service records, feedback, and fans.",
+      "description": "Skills and agents for the relationship with customers and community: customer conversations, funnel stages, service records, feedback, and fans.",
       "strict": false,
       "skills": [
         "./skills/"

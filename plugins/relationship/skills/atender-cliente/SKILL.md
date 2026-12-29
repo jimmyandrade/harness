@@ -3,11 +3,12 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
     - definir-pessoa
+    - diagnosticar-funil
     - mencionar-pessoa
     - redigir-mensagem-para-uma-pessoa
     - evoluir-habilidade
@@ -38,7 +39,11 @@ Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` ant
 
 ### Passo 2
 
-Diga em que etapa a pessoa está: descoberta, interesse, comparação, prova, negociação, decisão, pagamento, entrega, pós-venda ou encerrada. Considere o que o cadastro diz do potencial dela: compras anteriores, urgência, data marcada e engajamento. Sem dado para dizer a etapa, pergunte o que falta antes de uma mensagem de fechamento.
+Com recursos configurados para o funil dela, a etapa vem de `diagnosticar-funil`: o de venda ao cliente final antes da compra, e o de experiência do cliente depois dela.
+
+Sem esses recursos, diga em que etapa a pessoa está: descoberta, interesse, comparação, prova, negociação, decisão, pagamento, entrega, pós-venda ou encerrada.
+
+Nos dois casos, considere o que o cadastro diz do potencial dela: compras anteriores, urgência, data marcada e engajamento. Sem dado para dizer a etapa, pergunte o que falta antes de uma mensagem de fechamento.
 
 A conversa sem resposta há mais de `Horas até a conversa parada` está parada. Reconheça a pausa e retome conforme a etapa antes de dar a pessoa por perdida. Sem a data e a hora da nossa última mensagem, peça-as ou diga a incerteza.
 
