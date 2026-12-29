@@ -8,6 +8,20 @@ Skills of the `music` plugin, for music work: sound recordings, musical works, c
 
 ## Features
 
+### definir-artista
+- **Stability**: experimental
+- **Description**: Register or review an artist or band in the artists database from loose material
+- **Properties**:
+  - Lives at `plugins/music/skills/definir-artista/SKILL.md`, moved from a business harness
+  - Reads the artists data source name, the field names, the entry curation status, the page and Spotify profile templates, and the sensitive and automatic fields from the project instructions
+  - Finds the artists data source by that name through the database lookup skill and asks for the link only when the lookup does not resolve it
+  - Runs procurar-artista first, and stops when it finds several pages
+  - Shows a plan with the current value, the proposed value, and the source of each field, and writes only after confirmation
+  - Keeps dated facts in chronological comments on the artist page, never in the internal notes
+  - Writes sensitive fields only with the artist's consent, and keeps member documents on each person's page
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
 ### definir-fonograma
 - **Stability**: experimental
 - **Description**: Register or review a sound recording from its ISRC, streaming links, key, tempo, or credits, linked to its musical work
@@ -35,3 +49,15 @@ Skills of the `music` plugin, for music work: sound recordings, musical works, c
 - **Test Criteria**:
   - [ ] A new work gets one page with the lyrics in the body, and the missing ISWC listed as pending
   - [ ] A work that already exists is revised, not duplicated
+
+### procurar-artista
+- **Stability**: experimental
+- **Description**: Find whether an artist or band is already in the artists database from loose material
+- **Properties**:
+  - Lives at `plugins/music/skills/procurar-artista/SKILL.md`, with `scripts/read-profile.py`, moved from a business harness
+  - Reads the artists and events data source names, the related data sources, and the field names from the project instructions
+  - Searches one identifier at a time by exact query, and treats a matching name alone as a hypothesis
+  - Reads Spotify and YouTube links through their embed and oEmbed pages, which answer without login
+  - Writes nothing and routes to definir-artista or mesclar-registro
+- **Test Criteria**:
+  - [x] The skill is present at that path

@@ -26,10 +26,8 @@ flowchart LR
     definir_agenda_de_popstar["definir-agenda-de-popstar"]
     definir_arquivos_da_habilidade["definir-arquivos-da-habilidade"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_artista["definir-artista"]
     definir_contrato["definir-contrato"]
     definir_convidado["definir-convidado"]
-    definir_cor["definir-cor"]
     definir_cronograma["definir-cronograma"]
     definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
@@ -38,7 +36,6 @@ flowchart LR
     definir_historia_de_usuario["definir-historia-de-usuario"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     definir_jornada_de_producao["definir-jornada-de-producao"]
-    definir_link_rastreavel["definir-link-rastreavel"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
@@ -56,7 +53,6 @@ flowchart LR
     definir_tipo_do_evento["definir-tipo-do-evento"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
     emitir_documento_oficial["emitir-documento-oficial"]
-    escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
     escrever_data["escrever-data"]
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -78,7 +74,6 @@ flowchart LR
     priorizar_itens["priorizar-itens"]
     procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_artista["procurar-artista"]
     procurar_cnpj["procurar-cnpj"]
     procurar_data_significativa["procurar-data-significativa"]
     procurar_tarefa["procurar-tarefa"]
@@ -89,7 +84,6 @@ flowchart LR
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
     sincronizar_cronograma["sincronizar-cronograma"]
-    sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     testar_habilidade["testar-habilidade"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -137,21 +131,12 @@ flowchart LR
   definir_artigo_da_base_de_conhecimento --> definir_tarefa
   definir_artigo_da_base_de_conhecimento --> formalizar_decisao
   definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
-  definir_artista --> definir_empresa
-  definir_artista --> definir_perfil_social
-  definir_artista --> definir_pessoa
-  definir_artista --> procurar_antes_de_perguntar
-  definir_artista --> procurar_artista
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
   definir_convidado --> definir_agenda
   definir_convidado --> procurar_agenda
   definir_convidado --> revisar_uso_do_tempo
   definir_convidado --> sincronizar_cronograma
-  definir_cor --> definir_empresa
-  definir_cor --> definir_grafia
-  definir_cor --> identificar_duplicata
-  definir_cor --> procurar_antes_de_perguntar
   definir_cronograma --> definir_agenda
   definir_cronograma --> definir_jornada_de_producao
   definir_cronograma --> procurar_data_significativa
@@ -245,7 +230,6 @@ flowchart LR
   definir_tipo_do_evento --> procurar_agenda
   descrever_habilidade_ou_schema --> revisar_habilidade
   descrever_habilidade_ou_schema --> testar_habilidade
-  escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
   extrair_tarefas_da_reuniao --> definir_registro_de_reuniao
   extrair_tarefas_da_reuniao --> definir_tarefa
   extrair_tarefas_da_reuniao --> identificar_duplicata
@@ -300,8 +284,6 @@ flowchart LR
   procurar_agenda --> revisar_uso_do_tempo
   procurar_antes_de_perguntar --> identificar_duplicata
   procurar_antes_de_perguntar --> procurar_tarefa
-  procurar_artista --> definir_artista
-  procurar_artista --> mesclar_registro
   procurar_cnpj --> definir_empresa
   procurar_cnpj --> definir_perfil_social
   procurar_data_significativa --> definir_data_significativa
@@ -324,7 +306,6 @@ flowchart LR
   sincronizar_cronograma --> definir_convidado
   sincronizar_cronograma --> definir_jornada_de_producao
   sincronizar_cronograma --> procurar_agenda
-  sincronizar_status_da_tarefa --> concluir_tarefa
   testar_habilidade --> descrever_habilidade_ou_schema
   testar_habilidade --> medir_habilidade
   testar_habilidade --> revisar_habilidade

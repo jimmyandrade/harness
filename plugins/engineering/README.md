@@ -39,12 +39,14 @@ flowchart LR
     publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
     registrar_evidencia_visual["registrar-evidencia-visual"]
     registrar_resultados_da_validacao_na_tarefa["registrar-resultados-da-validacao-na-tarefa"]
+    sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
+    concluir_tarefa["concluir-tarefa"]
     criar_habilidade["criar-habilidade"]
     definir_pessoa["definir-pessoa"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
@@ -56,7 +58,6 @@ flowchart LR
     priorizar_itens["priorizar-itens"]
     procurar_tarefa["procurar-tarefa"]
     rotular_item["rotular-item"]
-    sincronizar_status_da_tarefa["sincronizar-status-da-tarefa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph messages["messages"]
@@ -213,6 +214,11 @@ flowchart LR
   registrar_resultados_da_validacao_na_tarefa --> preparar_tarefa_do_pull_request
   registrar_resultados_da_validacao_na_tarefa --> registrar_evidencia_visual
   registrar_resultados_da_validacao_na_tarefa --> sincronizar_status_da_tarefa
+  sincronizar_status_da_tarefa --> concluir_tarefa
+  sincronizar_status_da_tarefa --> criar_commit
+  sincronizar_status_da_tarefa --> criar_pull_request
+  sincronizar_status_da_tarefa --> levantar_contexto_do_pull_request
+  sincronizar_status_da_tarefa --> mesclar_pull_request
   testar_ponta_a_ponta --> definir_issue_do_github
   testar_ponta_a_ponta --> escrever_teste
   testar_ponta_a_ponta --> preparar_tarefa_do_pull_request

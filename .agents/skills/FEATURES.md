@@ -329,20 +329,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses writing a skill, a playbook, a user story, and a task
 
-### definir-artista
-- **Stability**: experimental
-- **Description**: Register or review an artist or band in the artists database from loose material
-- **Properties**:
-  - Lives at `.agents/skills/definir-artista/SKILL.md`, moved from a business harness
-  - Reads the artists data source name, the field names, the entry curation status, the page and Spotify profile templates, and the sensitive and automatic fields from the project instructions
-  - Finds the artists data source by that name through the database lookup skill and asks for the link only when the lookup does not resolve it
-  - Runs procurar-artista first, and stops when it finds several pages
-  - Shows a plan with the current value, the proposed value, and the source of each field, and writes only after confirmation
-  - Keeps dated facts in chronological comments on the artist page, never in the internal notes
-  - Writes sensitive fields only with the artist's consent, and keeps member documents on each person's page
-- **Test Criteria**:
-  - [x] The skill is present at that path
-
 ### definir-convidado
 - **Stability**: experimental
 - **Description**: Check each person's participation and locality before inviting them
@@ -358,27 +344,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses recording the event time, syncing an untimed item, updating a registration, and auditing time use
-
-### definir-cor
-- **Stability**: experimental
-- **Description**: Catalog a supplier or manufacturer color and link it to fabrics, trims, threads, and stock items
-- **Properties**:
-  - Lives at `.agents/skills/definir-cor/SKILL.md`
-  - Writes the color number as text with the characters the supplier gave, including a leading zero and the library abbreviation, and never writes one library's hex on another
-  - Titles the page with the company and the number, adding the commercial name in parentheses only when the supplier catalog gives it, and links the company in the company relation
-  - Leaves the commercial name empty until confirmed and never assumes a generic visual name
-  - Records the origin of the hex in the page body, not in the name variations, and leaves metals without a hex
-  - Never starts a trial or a subscription and does not get around the Pantone paywall
-  - Takes the family from the color page of the supplier library, warns only when the registered family differs from it, and does not correct it alone
-  - Looks the color up before another skill links it to an item, and creates it with the company and the number when it is missing
-  - Calls the duplicate and database lookup skills, and the company and spelling skills for the company
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] A code with a leading zero is written as text
-  - [x] The TCX and TPG hex are never swapped
-  - [x] The page title follows the company, number, and optional commercial name
-  - [x] A color without an official name keeps the name empty
-  - [x] A missing color is created with the company and the number before the link is made
 
 ### definir-data-significativa
 - **Stability**: experimental
@@ -500,28 +465,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses recording the event, the day lookup, the popstar agenda, and organizing the contact point
-
-### definir-link-rastreavel
-- **Stability**: experimental
-- **Description**: Build, review, or fix the UTM parameters of a link by the standard meaning of each parameter, with no internal id or personal data
-- **Properties**:
-  - Lives at `.agents/skills/definir-link-rastreavel/SKILL.md`
-  - Answers to the earlier names `definir-link-utm`, `definir-parametros-utm`, `definir-rastreio-de-link`, and `gerar-link-com-parametros-utm` through `metadata.aliases`
-  - Reads the allowed sources and mediums from a field of a data source in the connected workspace when the project names one, or else from the parameter lists, and asks instead of inventing a value
-  - Reads the own domains from parameters
-  - Puts the internal role of a team member who promotes with their own profile in `utm_marketing_tactic`, from the `Táticas` list, with their public handle in the campaign name and never their name
-  - Builds `utm_campaign` from the `Modelo do nome da campanha` template when the project sets one, dropping a bracketed part with its separator when its value is empty, and treats a generator, API, MCP or command line that builds the name another way as a failed check
-  - Keeps `utm_term` empty except for a paid keyword or an automation keyword
-  - Separates words in every value with one `Separador`, underscore by default, in every place that builds links (site, on-screen generator, API, MCP, command line), and converts slugs to it
-  - Never puts an internal id (page, database, record, user, or CRM) or personal data in any parameter, and uses the public name, such as the event slug, in `utm_campaign`
-  - Allows `utm_id` only for a public campaign id: one from an external platform, or one the project generates, which may combine the event with who promotes it (the brand, an artist, or an influencer); never a UUID or an id the site API returns
-  - Keeps `utm_id` optional in a link generator, whether a screen, an API, an MCP, or a command line, and never fills it with the event id
-  - Puts UTM on a link to the same site only when the `UTM em link no mesmo site` parameter says so, for sites whose next page forwards the UTMs to another site
-  - Says "link to the same site" and "link to another site" instead of "internal link", which also names the internal area of a site
-  - Reviews a link, a generator, or code and names each failed check, where it is, and the right value
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [ ] Three cases validated with the person
 
 ### definir-localidade-geografica
 - **Stability**: experimental
@@ -1049,18 +992,6 @@ Moves what a legacy skill page teaches into the harness skills.
   - [x] The description opens on a nickname of the calendar from the project, and on a question about how the day is, what the person has today, or what is already on the day or the week
   - [x] The description refuses reverse planning, auditing time use, reserving, creating or changing the agenda, registering a significant date, and managing travel
 
-### procurar-artista
-- **Stability**: experimental
-- **Description**: Find whether an artist or band is already in the artists database from loose material
-- **Properties**:
-  - Lives at `.agents/skills/procurar-artista/SKILL.md`, with `scripts/read-profile.py`, moved from a business harness
-  - Reads the artists and events data source names, the related data sources, and the field names from the project instructions
-  - Searches one identifier at a time by exact query, and treats a matching name alone as a hypothesis
-  - Reads Spotify and YouTube links through their embed and oEmbed pages, which answer without login
-  - Writes nothing and routes to definir-artista or mesclar-registro
-- **Test Criteria**:
-  - [x] The skill is present at that path
-
 ### procurar-data-significativa
 - **Stability**: experimental
 - **Description**: Say when a significant date falls, or whether it is already in the list of significant dates
@@ -1200,28 +1131,6 @@ Moves what a legacy skill page teaches into the harness skills.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses recording an event that already has a time, creating an all-day stand-in, deciding the guest, the production day, and the day lookup
-
-### sincronizar-status-da-tarefa
-- **Stability**: experimental
-- **Description**: Move tasks, cards, or issues through their status flow from the state of the pull request linked to each one
-- **Properties**:
-  - Lives at `.agents/skills/sincronizar-status-da-tarefa/SKILL.md`
-  - Runs after a commit is created and after a pull request changes state, without waiting for the person to ask for a status sweep
-  - Works with any task tracker, reading from the project instructions the task query, the status flow, the status for a merged, ready, draft, or blocked pull request, the labels that mean blocked, how a task links to a pull request, and whether to confirm the plan
-  - Links a task to a pull request only after reading its title and body, and marks a link made only by subject
-  - Starts from the pull request that just changed, compares its subject with open tasks, and records the link after the plan is confirmed
-  - Records the link on the open pull request, or on the task when the pull request is already merged
-  - With no status flow, records the confirmed link and leaves the status unchanged
-  - Does not close a task by scanning the open list. The task closes when the citing pull request is still open, then merges, and the task's done criterion is met
-  - Leaves unchanged, with the reason, a task whose pull request was closed without merging, cites another key, or needs judgment
-  - Writes a plan, rereads the task and the pull request before running it, and asks for confirmation when the project says so
-  - Moves one task at a time, one status step at a time, and reads the returned status before the next step
-  - Records a denied or failed call as not done, with the status the task really has, without retrying or working around it
-  - Reports by final status from what the tool returned, and counts the totals from the final list
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [ ] After a commit or a pull request state change, the skill runs without a separate sweep request
-  - [ ] Three cases validated with the person
 
 ### testar-habilidade
 - **Stability**: experimental
