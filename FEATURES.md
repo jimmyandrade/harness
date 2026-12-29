@@ -33,6 +33,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Agents load from the default `agents/` folder of each plugin
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
+  - ADR 0047 moved into them the skills of cards, fixed assets, tax codes, food delivery orders, prices, and stock in the channels
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
 - **Test Criteria**:
   - [x] The marketplace lists both plugins with the core as dependency
@@ -40,7 +41,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### content
 - **Stability**: experimental
-- **Description**: Area plugin with the skills and agents of brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers
+- **Description**: Area plugin with the skills and agents of brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, analysis of social profiles, and visibility in search and AI answers
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/content`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance`, `retail` and `travel`
   - Holds the agents `copywriter`, `roteirista`, `especialista-de-seo-geo`, `estrategista-de-redes-sociais`, `gestao-de-redes-sociais` and `gestao-de-trafego`

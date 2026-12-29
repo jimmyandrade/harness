@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -39,7 +39,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `content`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `content` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
+As habilidades dos plugins `content`, `finance`, `retail` e `voice` citadas aqui só existem com eles instalados. Sem `content`, `finance` ou `retail`, pule essa parte e diga qual plugin falta. Sem `voice`, escreva no tom das instruções do projeto e diga que o vocabulário não foi conferido.
 
 ### Passo 1
 
@@ -301,8 +301,8 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 ## Pegadinhas
 
 - O campo de telefone pode validar só os dígitos com o DDD.
-- A aba arrastada parece perdida quando o grupo da sessão some. O preenchimento fica como rascunho.
-- O bairro parece dizer se é periferia. Ele pode conter uma vila listada pela prefeitura, e o critério é o da organização.
+- A aba arrastada não se perde quando o grupo some: fica o rascunho.
+- O bairro não diz se é periferia. Pode ter uma vila listada pela prefeitura, e vale o critério da organização.
 
 ## Scripts disponíveis
 

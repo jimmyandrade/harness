@@ -4,7 +4,7 @@ locale: en
 
 # retail
 
-Skills of the `retail` plugin, for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `retail` plugin, for selling: sales, customers, stock in every channel, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -331,3 +331,29 @@ Skills of the `retail` plugin, for selling: sales, customers, stock, prices, sto
   - [x] The skill is present at that path
   - [x] `node --test` covers every allowed transition, refused transitions, leaving with a piece in hand, presentations, outcome, and time
   - [ ] Three cases validated with the person
+
+### registrar-preco-de-produto-fisico
+- **Stability**: experimental
+- **Description**: Record, change, suggest, or check the price of physical products, with the history of each change
+- **Properties**:
+  - Lives at `plugins/retail/skills/registrar-preco-de-produto-fisico/SKILL.md`
+  - Reads the source of the history before asking for an earlier price or the date of a change
+  - Adds a new line for each change, and never edits or deletes an old one
+  - Gives a product without history an initial line, without making up a price or a date
+  - Lists the channels that repeat the price in `Canais que repetem o preço`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real price change is recorded with its history
+
+### sincronizar-estoque-dos-canais
+- **Stability**: experimental
+- **Description**: Take the stock counted in the units database to the online store and the Mercado Pago catalog
+- **Properties**:
+  - Lives at `plugins/retail/skills/sincronizar-estoque-dos-canais/SKILL.md`
+  - Counts the units, and never lets the number of a channel decide
+  - Finds each variant by its stored SKU, and leaves an invalid or conflicting SKU out with the reason
+  - Shows the plan and waits for a yes, and reads each channel again after writing
+  - Never deletes a variant that sold out
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real sync leaves both channels with the count of the database

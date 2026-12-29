@@ -20,12 +20,10 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_composicao_textil["definir-composicao-textil"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
-    definir_tecido["definir-tecido"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -39,6 +37,10 @@ flowchart LR
     transcrever_audio_e_video["transcrever-audio-e-video"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph fashion["fashion"]
+    definir_composicao_textil["definir-composicao-textil"]
+    definir_tecido["definir-tecido"]
   end
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]

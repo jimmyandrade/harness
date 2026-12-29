@@ -13,7 +13,7 @@
     {
       "name": "fashion",
       "source": "./plugins/fashion",
-      "description": "Skills and agents for the fashion area, such as trims, care labels, patterns, and the photos of the clothes.",
+      "description": "Skills and agents for the fashion area, such as fabrics, prints, trims, care labels, patterns, the production of each unit, and the photos of the clothes.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -25,7 +25,7 @@
     {
       "name": "finance",
       "source": "./plugins/finance",
-      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, and closing.",
+      "description": "Skills and agents for the money of a business: entries, accounts, obligations, reconciliation, cash flow, statements, closing, cards, fixed assets, and tax codes.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -37,7 +37,7 @@
     {
       "name": "retail",
       "source": "./plugins/retail",
-      "description": "Skills and agents for selling: sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points.",
+      "description": "Skills and agents for selling: sales, customers, stock in every channel, prices, store publishing, store policies, and the displays and stand funnel of physical contact points.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -61,7 +61,7 @@
     {
       "name": "content",
       "source": "./plugins/content",
-      "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, and visibility in search and AI answers.",
+      "description": "Skills and agents for brand content: copywriting, post captions, carousels, Reels, video scripts, content ideas and calendar, campaigns, comments on posts, analysis of social profiles, and visibility in search and AI answers.",
       "strict": false,
       "skills": [
         "./skills/"
