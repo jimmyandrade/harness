@@ -82,6 +82,8 @@ How these skills relate is in `README.md`, in this folder.
   - When a reviewer questions whether the pull request should exist, takes the decision to the person and keeps the pull request open, as a draft, with `Rótulo de PR a rever` (`question` by default, a label GitHub creates in every repository), until the person decides
   - Works in a separate copy of the repository, validates before committing, and never pushes a change that breaks the validation. Does not rewrite the content of commits already in the pull request on its own
   - When the branch is behind the base, rebases onto the remote base, resolves the conflict, and replaces the published branch without asking. The attendance is the authorization that criar-pull-request requires. Updating the branch is not approval to apply a behavior change
+  - Takes a message that holds only the link of a review or a comment as the whole request: apply, reply, and resolve, for every open thread of the pull request
+  - Reads the threads again before the tally, and goes back to reply on any handled thread that has no answer
   - Records a lesson that outlives the pull request in the project instructions
   - Pushes the branch after each fix and before replying, so a reply never cites a commit missing from the pull request
   - After the push, once, checks the pull request title and description against the code that went up and updates whichever no longer says what the branch does. Several commits in the same push are one check
@@ -98,6 +100,7 @@ How these skills relate is in `README.md`, in this folder.
   - [ ] A comment that no longer applies is answered with why, and resolved
   - [ ] A suggestion that changes behavior is shown to the person and not applied without approval
   - [ ] A thread without an answer stays open and shows in the tally
+  - [ ] With only the link of a review, every handled thread has a reply with the commit and is resolved before the tally
 
 ### atualizar-branch-do-pull-request
 - **Stability**: experimental
