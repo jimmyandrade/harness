@@ -3,7 +3,7 @@ name: escrever-data
 description: Escreve data e hora em qualquer texto no fuso da pessoa, com o dia da semana calculado, o período com início e fim e a data relativa resolvida. Usada sempre que uma resposta, tabela, mensagem ou agendamento traz data, hora, "hoje" ou "amanhã", mesmo sem dizer data. NÃO serve para criar o evento, contar prazo de regulamento nem escolher a data.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - evoluir-habilidade
 ---
@@ -116,7 +116,7 @@ A mensagem chegou de madrugada. Mostrei quarta-feira, 02/12/2026, e quinta-feira
 
 ## Scripts disponíveis
 
-- `python3 .agents/scripts/weekday/weekday.py <AAAA-MM-DD>...`: o dia da semana de cada data, no Passo 2. Com `--extenso`, a data por extenso. Num projeto que instala o core, o script fica em `node_modules/harness/.agents/scripts/weekday/`.
+- `python3 scripts/weekday.py <AAAA-MM-DD>...`: o dia da semana de cada data, no Passo 2. Com `--extenso`, a data por extenso.
 - `TZ=<Fuso horário> date '+%Y-%m-%d %H:%M %A'`: a data e a hora locais, nos Passos 1 e 4.
 
 1. Leia a data e a hora locais, converta cada carimbo para o fuso e calcule o dia da semana de cada data antes de escrever.

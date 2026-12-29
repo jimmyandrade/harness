@@ -3,7 +3,7 @@ name: diagnosticar-visibilidade-em-ia
 description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
@@ -34,6 +34,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

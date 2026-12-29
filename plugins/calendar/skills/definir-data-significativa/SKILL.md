@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.3"
+  version: "0.7.4"
   related:
     - procurar-data-significativa
     - escrever-data
@@ -33,7 +33,9 @@ Cadastrar, revisar e alterar um registro na lista de datas significativas é est
 
 ### Passo 2
 
-A lista de datas significativas e o nome de cada propriedade vêm do mapeamento de dados do projeto. Este texto usa os conceitos: o evento, que é o título, a data, a categoria, a fonte e as observações. Lista ausente da conexão: pare. Não use lista de outro workspace. Sem início e fim no material, peça. Não invente a janela. Número que não está no material: peça. Feriado ou data comemorativa sem fonte no material: siga o uso das fontes de calendário. `{year}` é o ano da data. `{country}` é o código do país daquela fonte. Fonte com `{country}` e sem o código: pergunte. A data que não está no material sai da página consultada. Não invente a data.
+A lista de datas significativas e o nome de cada propriedade vêm do mapeamento de dados do projeto. Este texto usa os conceitos: o evento, que é o título, a data, a categoria, a fonte e as observações. Lista ausente da conexão: pare. Não use lista de outro workspace.
+
+Sem início e fim no material, peça. Não invente a janela. Número que não está no material: peça. Feriado ou data comemorativa sem fonte no material: siga o uso das fontes de calendário. `{year}` é o ano da data. `{country}` é o código do país daquela fonte. Fonte com `{country}` e sem o código: pergunte. A data que não está no material sai da página consultada. Não invente a data.
 
 ### Passo 3
 

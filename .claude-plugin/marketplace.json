@@ -55,7 +55,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "calendar"
       ]
     },
     {
@@ -81,7 +82,8 @@
       ],
       "dependencies": [
         "core",
-        "messages"
+        "messages",
+        "calendar"
       ]
     },
     {
@@ -203,7 +205,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "calendar"
       ]
     },
     {
@@ -234,6 +237,19 @@
       "name": "meetings",
       "source": "./plugins/meetings",
       "description": "Skills for meetings: finding the recording, keeping the record, taking the tasks out, and publishing the minutes.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "calendar"
+      ]
+    },
+    {
+      "name": "calendar",
+      "source": "./plugins/calendar",
+      "description": "Skills for the calendar: events, guests, holds, the use of time, dates in text, and holidays.",
       "strict": false,
       "skills": [
         "./skills/"

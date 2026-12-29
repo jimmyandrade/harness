@@ -20,20 +20,13 @@ flowchart LR
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    convidar_para_evento["convidar-para-evento"]
-    definir_agenda["definir-agenda"]
-    definir_agenda_de_popstar["definir-agenda-de-popstar"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
-    definir_convidado["definir-convidado"]
-    definir_cronograma["definir-cronograma"]
-    definir_data_significativa["definir-data-significativa"]
     definir_empresa["definir-empresa"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
     definir_historia_de_usuario["definir-historia-de-usuario"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
-    definir_jornada_de_producao["definir-jornada-de-producao"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
@@ -43,12 +36,9 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_referencia_cultural["definir-referencia-cultural"]
-    definir_reserva["definir-reserva"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
-    definir_tipo_do_evento["definir-tipo-do-evento"]
     emitir_documento_oficial["emitir-documento-oficial"]
-    escrever_data["escrever-data"]
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
     formalizar_decisao["formalizar-decisao"]
@@ -61,14 +51,10 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_registro["mesclar-registro"]
     priorizar_itens["priorizar-itens"]
-    procurar_agenda["procurar-agenda"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_data_significativa["procurar-data-significativa"]
     procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
-    revisar_uso_do_tempo["revisar-uso-do-tempo"]
     rotular_item["rotular-item"]
-    sincronizar_cronograma["sincronizar-cronograma"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     verificar_origem_do_link["verificar-origem-do-link"]
@@ -85,25 +71,6 @@ flowchart LR
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
-  convidar_para_evento --> definir_agenda
-  convidar_para_evento --> definir_convidado
-  convidar_para_evento --> definir_pessoa
-  definir_agenda --> convidar_para_evento
-  definir_agenda --> definir_agenda_de_popstar
-  definir_agenda --> definir_convidado
-  definir_agenda --> definir_data_significativa
-  definir_agenda --> definir_grafia
-  definir_agenda --> definir_jornada_de_producao
-  definir_agenda --> definir_reserva
-  definir_agenda --> definir_tipo_do_evento
-  definir_agenda --> escrever_data
-  definir_agenda --> procurar_agenda
-  definir_agenda --> revisar_uso_do_tempo
-  definir_agenda --> sincronizar_cronograma
-  definir_agenda_de_popstar --> definir_agenda
-  definir_agenda_de_popstar --> definir_reserva
-  definir_agenda_de_popstar --> procurar_agenda
-  definir_agenda_de_popstar --> revisar_uso_do_tempo
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
   definir_artigo_da_base_de_conhecimento --> definir_historia_de_usuario
   definir_artigo_da_base_de_conhecimento --> definir_tarefa
@@ -111,16 +78,6 @@ flowchart LR
   definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
-  definir_convidado --> definir_agenda
-  definir_convidado --> procurar_agenda
-  definir_convidado --> revisar_uso_do_tempo
-  definir_convidado --> sincronizar_cronograma
-  definir_cronograma --> definir_agenda
-  definir_cronograma --> definir_jornada_de_producao
-  definir_cronograma --> procurar_data_significativa
-  definir_cronograma --> sincronizar_cronograma
-  definir_data_significativa --> escrever_data
-  definir_data_significativa --> procurar_data_significativa
   definir_empresa --> definir_grafia
   definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
@@ -136,9 +93,6 @@ flowchart LR
   definir_historia_de_usuario --> definir_tarefa
   definir_historia_de_usuario --> procurar_tarefa
   definir_instrucoes_do_projeto --> escrever_link
-  definir_jornada_de_producao --> definir_agenda
-  definir_jornada_de_producao --> definir_agenda_de_popstar
-  definir_jornada_de_producao --> procurar_agenda
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
   definir_local_fisico --> definir_localidade_geografica
@@ -150,12 +104,10 @@ flowchart LR
   definir_medicao_de_metrica --> definir_okr
   definir_medicao_de_metrica --> identificar_duplicata
   definir_medicao_de_metrica --> reconhecer_imagem
-  definir_negociacao --> definir_agenda
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_negociacao --> procurar_antes_de_perguntar
   definir_negociacao --> rotular_item
-  definir_negociacao --> sincronizar_cronograma
   definir_okr --> definir_medicao_de_metrica
   definir_okr --> definir_tarefa
   definir_perfil_social --> definir_empresa
@@ -169,38 +121,21 @@ flowchart LR
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> identificar_duplicata
   definir_pessoa --> mencionar_pessoa
-  definir_recurso_de_aprendizado --> definir_agenda
-  definir_recurso_de_aprendizado --> escrever_data
-  definir_recurso_de_aprendizado --> procurar_agenda
   definir_referencia_cultural --> conferir_termo_de_outro_idioma
   definir_referencia_cultural --> definir_localidade_geografica
   definir_referencia_cultural --> escrever_link
   definir_referencia_cultural --> identificar_duplicata
   definir_referencia_cultural --> procurar_antes_de_perguntar
-  definir_reserva --> definir_agenda
-  definir_reserva --> definir_agenda_de_popstar
-  definir_reserva --> revisar_uso_do_tempo
-  definir_reserva --> sincronizar_cronograma
   definir_tarefa --> auditar_tarefas
   definir_tarefa --> definir_grafia
-  definir_tarefa --> escrever_data
   definir_tarefa --> procurar_antes_de_perguntar
   definir_tarefa --> procurar_tarefa
-  definir_tipo_do_evento --> definir_agenda
-  definir_tipo_do_evento --> definir_agenda_de_popstar
-  definir_tipo_do_evento --> definir_recurso_de_aprendizado
-  definir_tipo_do_evento --> definir_reserva
-  definir_tipo_do_evento --> definir_tarefa
-  definir_tipo_do_evento --> procurar_agenda
   formalizar_decisao --> definir_tarefa
   formalizar_decisao --> escrever_link
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
-  garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa
   garantir_ingresso --> definir_pessoa
-  garantir_ingresso --> procurar_agenda
-  identificar_duplicata --> definir_data_significativa
   identificar_duplicata --> definir_grafia
   identificar_duplicata --> definir_perfil_social
   identificar_duplicata --> mesclar_registro
@@ -216,24 +151,9 @@ flowchart LR
   mesclar_registro --> definir_grafia
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
-  procurar_agenda --> definir_agenda
-  procurar_agenda --> definir_agenda_de_popstar
-  procurar_agenda --> definir_data_significativa
-  procurar_agenda --> definir_recurso_de_aprendizado
-  procurar_agenda --> escrever_data
-  procurar_agenda --> revisar_uso_do_tempo
   procurar_antes_de_perguntar --> identificar_duplicata
   procurar_antes_de_perguntar --> procurar_tarefa
-  procurar_data_significativa --> definir_data_significativa
-  procurar_data_significativa --> escrever_data
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> definir_grafia
-  revisar_uso_do_tempo --> definir_agenda
-  revisar_uso_do_tempo --> definir_agenda_de_popstar
-  revisar_uso_do_tempo --> procurar_agenda
-  sincronizar_cronograma --> definir_agenda
-  sincronizar_cronograma --> definir_convidado
-  sincronizar_cronograma --> definir_jornada_de_producao
-  sincronizar_cronograma --> procurar_agenda
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio
 ```

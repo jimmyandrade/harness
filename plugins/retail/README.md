@@ -44,7 +44,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
-    escrever_data["escrever-data"]
     escrever_valor_monetario["escrever-valor-monetario"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -52,6 +51,9 @@ flowchart LR
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
+  end
+  subgraph calendar["calendar"]
+    escrever_data["escrever-data"]
   end
   subgraph content["content"]
     diagnosticar_visibilidade_em_ia["diagnosticar-visibilidade-em-ia"]
