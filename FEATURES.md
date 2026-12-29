@@ -177,10 +177,10 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### skill-authoring
 - **Stability**: experimental
-- **Description**: Plugin with the skills that create, describe, review, test, measure, and migrate skills (#884)
+- **Description**: Plugin with the skills that create, describe, review, test, measure, and migrate skills, and the ones that start a harness (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/skill-authoring`, `strict: false`, skills from `./skills/`, and its dependencies
-  - `evoluir-habilidade` stays in the core, because almost every skill hands its lesson to it, and so do `definir-instrucoes-do-projeto` and `configurar-harness-de-negocio`
+  - `evoluir-habilidade` stays in the core, because almost every skill hands its lesson to it
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

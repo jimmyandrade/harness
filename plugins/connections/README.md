@@ -14,7 +14,7 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
-  subgraph core["Core"]
+  subgraph skill-authoring["skill-authoring"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
   end
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas

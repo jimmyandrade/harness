@@ -11,18 +11,32 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 ```mermaid
 flowchart LR
   subgraph skill-authoring["skill-authoring"]
+    configurar_harness_de_negocio["configurar-harness-de-negocio"]
     criar_habilidade["criar-habilidade"]
     definir_arquivos_da_habilidade["definir-arquivos-da-habilidade"]
+    definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
     medir_habilidade["medir-habilidade"]
     migrar_habilidade_legada["migrar-habilidade-legada"]
     revisar_habilidade["revisar-habilidade"]
     testar_habilidade["testar-habilidade"]
   end
+  subgraph connections["connections"]
+    usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
   subgraph engineering["engineering"]
     criar_commit["criar-commit"]
     criar_pull_request["criar-pull-request"]
+    definir_issue_do_github["definir-issue-do-github"]
+    levantar_ambiente_do_repositorio["levantar-ambiente-do-repositorio"]
   end
+  subgraph voice["voice"]
+    escrever_link["escrever-link"]
+  end
+  configurar_harness_de_negocio --> criar_pull_request
+  configurar_harness_de_negocio --> definir_issue_do_github
+  configurar_harness_de_negocio --> levantar_ambiente_do_repositorio
+  configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   criar_habilidade --> criar_commit
   criar_habilidade --> criar_pull_request
   criar_habilidade --> definir_arquivos_da_habilidade
@@ -30,6 +44,8 @@ flowchart LR
   criar_habilidade --> medir_habilidade
   criar_habilidade --> testar_habilidade
   definir_arquivos_da_habilidade --> criar_habilidade
+  definir_instrucoes_do_projeto --> criar_habilidade
+  definir_instrucoes_do_projeto --> escrever_link
   descrever_habilidade_ou_schema --> criar_commit
   descrever_habilidade_ou_schema --> criar_pull_request
   descrever_habilidade_ou_schema --> revisar_habilidade

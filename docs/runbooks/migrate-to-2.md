@@ -29,7 +29,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `purchases` | looks for, quotes, or buys products and services | All of them |
 | `relationship` | serves customers or a community, or follows sales by the stage of the funnel | All of them |
 | `retail` | sells products | All of them |
-| `skill-authoring` | writes or tests its own skills | All of them |
+| `skill-authoring` | writes or tests its own skills, or writes the project instructions | All of them |
 | `tasks` | keeps tasks, goals, routines, or priorities | All of them |
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, checks the spelling of names, writes links, researches cultural references, or uses the vocabulary server | All of them |
@@ -40,7 +40,7 @@ In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becom
 
 `rotular-item` has a new name: `core:rotular-item` becomes `messages:rotular-conversa`. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. A skill that labeled a pull request with it follows `engineering:criar-pull-request`. Check: `grep -rn "rotular-item" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
 
-`procurar-antes-de-perguntar` was split. `core:procurar-antes-de-perguntar` becomes `data:procurar-fonte-de-dados`, which finds a database, a list, or a field. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. Its rules about asking the person now sit in the `core:responder-a-pessoa` output style. In a project that uses Cursor or Codex, copy the section `Antes de perguntar à pessoa` of `node_modules/harness/plugins/core/assets/templates/agents-md.md` into `AGENTS.md`. The section also has the short rule for a tool that fails, which a project without `connections` keeps. Check: `grep -rnE "procurar-(antes-de-perguntar|banco-de-dados)" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
+`procurar-antes-de-perguntar` was split. `core:procurar-antes-de-perguntar` becomes `data:procurar-fonte-de-dados`, which finds a database, a list, or a field. Replace the old name everywhere, with or without a prefix, including its entry in the parameters of `AGENTS.md`. Its rules about asking the person now sit in the `core:responder-a-pessoa` output style. In a project that uses Cursor or Codex, copy the section `Antes de perguntar à pessoa` of `node_modules/harness/plugins/skill-authoring/assets/templates/agents-md.md` into `AGENTS.md`. The section also has the short rule for a tool that fails, which a project without `connections` keeps. Check: `grep -rnE "procurar-(antes-de-perguntar|banco-de-dados)" . --exclude-dir=node_modules --exclude-dir=.git` prints nothing.
 
 Look for the old names in the repository, such as in its instructions, its skills, its agents, and its scheduled tasks.
 
