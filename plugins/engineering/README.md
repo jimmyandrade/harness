@@ -45,9 +45,6 @@ flowchart LR
     testar_ponta_a_ponta["testar-ponta-a-ponta"]
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
-  subgraph core["Core"]
-    evoluir_habilidade["evoluir-habilidade"]
-  end
   subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -69,6 +66,7 @@ flowchart LR
   end
   subgraph skill-authoring["skill-authoring"]
     criar_habilidade["criar-habilidade"]
+    evoluir_habilidade["evoluir-habilidade"]
   end
   subgraph tasks["tasks"]
     concluir_tarefa["concluir-tarefa"]

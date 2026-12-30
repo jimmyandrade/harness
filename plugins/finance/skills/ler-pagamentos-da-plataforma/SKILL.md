@@ -4,7 +4,7 @@ description: Lê a lista de pagamentos e os recibos de uma plataforma, como o Ai
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   aliases:
     - ler-pagamentos-do-airbnb
   related:
@@ -25,7 +25,7 @@ Esta habilidade não tem parâmetros.
 
 ## Instruções
 
-As habilidades do plugin `travel` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `skill-authoring` e `travel` citadas aqui só existem com eles instalados. Sem um deles, pule a parte dele e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

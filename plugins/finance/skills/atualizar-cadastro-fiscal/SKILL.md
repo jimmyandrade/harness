@@ -3,7 +3,7 @@ name: atualizar-cadastro-fiscal
 description: Altera os dados de um cadastro fiscal nos portais do governo, como o do MEI, só nos campos que o titular confirmou, e depois atualiza a fonte de verdade com os valores novos. Usada quando muda o telefone, o e-mail, o endereço ou a atividade de uma empresa, mesmo sem dizer cadastro. Não serve para abrir ou fechar empresa, mudar a natureza jurídica nem emitir certidão.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - evoluir-habilidade
 ---
@@ -24,7 +24,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Ache o cadastro que muda e a seção dele no Passo 4.
-Um cadastro sem seção não é alterado de memória: diga que falta o caminho e peça uma sessão gravada, ou o endereço do serviço, para criar a seção com `evoluir-habilidade`.
+Um cadastro sem seção não é alterado de memória: diga que falta o caminho e peça uma sessão gravada, ou o endereço do serviço, para criar a seção com `evoluir-habilidade`. Sem o plugin `skill-authoring`, entregue o caminho escrito à pessoa e diga que o plugin falta.
 
 ### Passo 2
 

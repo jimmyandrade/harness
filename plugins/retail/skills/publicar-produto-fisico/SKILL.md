@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.31.0"
+  version: "0.31.1"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -77,7 +77,7 @@ Todo produto com tamanho que vai a um canal ganha a tabela de medidas, sem esper
 
 Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
 
-Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. Sem o plugin `skill-authoring`, diga à pessoa o que falta. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
 
 Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
 

@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -35,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `messages` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
+As habilidades dos plugins `messages` e `skill-authoring` citadas aqui só existem com eles instalados. Sem um deles, pule a parte dele e diga qual plugin falta. Não invente a regra dela.
 
 ```mermaid
 flowchart LR

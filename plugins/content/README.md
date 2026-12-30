@@ -33,9 +33,6 @@ flowchart LR
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
     responder_comentario["responder-comentario"]
   end
-  subgraph core["Core"]
-    evoluir_habilidade["evoluir-habilidade"]
-  end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -73,6 +70,9 @@ flowchart LR
   end
   subgraph retail["retail"]
     publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
+  end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
   end
   subgraph tasks["tasks"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
