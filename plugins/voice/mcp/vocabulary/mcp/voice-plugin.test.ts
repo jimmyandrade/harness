@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { cpSync, mkdtempSync, readFileSync } from "node:fs"
+import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { spawnSync } from "node:child_process"
 import { tmpdir } from "node:os"
 import { basename, join } from "node:path"
@@ -41,8 +41,10 @@ describe("the voice plugin", () => {
 })
 
 /** Copies only the plugin folder, as an install does. The first start needs npm and the registry. */
-it("the launcher answers from a copy of the plugin folder alone", { timeout: 300_000 }, () => {
-  const copy = join(mkdtempSync(join(tmpdir(), "voice-plugin-")), "voice")
+it("the launcher answers from a copy of the plugin folder alone", { timeout: 300_000 }, (t) => {
+  const parent = mkdtempSync(join(tmpdir(), "voice-plugin-"))
+  t.after(() => rmSync(parent, { recursive: true, force: true, maxRetries: 3 }))
+  const copy = join(parent, "voice")
   cpSync(PLUGIN, copy, { recursive: true, filter: (path) => basename(path) !== "node_modules" })
   const input = [
     { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "test", version: "0" } } },
