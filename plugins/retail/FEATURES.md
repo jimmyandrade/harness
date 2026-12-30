@@ -270,7 +270,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
   - Lives at `plugins/retail/skills/publicar-produto-fisico/SKILL.md`
   - Keeps `publicar-produto-fisico-no-mercado-pago` in `metadata.aliases`, so its parameters and its Notion page still apply
   - Reaches each channel in the order of the execution channels, and turns a call found in the browser into an adapter operation with a test
-  - Each adapter in `scripts/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
+  - Each adapter in `plugins/retail/scripts/sales-channels/` has the operations of `port.js`, `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify`, and `deactivate`, or lists the ones the channel lacks in `unsupported`
   - Checks every SKU with `productPort.isValidSku` before writing it, and never overwrites a different channel SKU in silence
   - Reads the photo limit of the channel in the sales channels database before every upload
   - Changes the photo of a variant in one adapter call, `setPicture`, that reads the item again and says whether the photo is there and the status is the same
@@ -288,7 +288,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
   - Fills the Shopify vendor with `productPort.brandName`: the partner alone for a resale, the house first and the partner joined by " x " for a collab, never the maker
 - **Test Criteria**:
   - [x] The skill is present at that path
-  - [x] `scripts/contract.test.js` runs every adapter against a fake channel with `npm test`
+  - [x] `plugins/retail/scripts/sales-channels/contract.test.js` runs every adapter against a fake channel with `npm test`
   - [x] The Mercado Pago adapter keeps the SKU and the quantity it read on a photo-only update
   - [x] The Shopify adapter keeps only the exact SKU from a variant search and reads the price as a number
   - [x] Every adapter's `setPicture` reports `ok` only when the item read again has the photo

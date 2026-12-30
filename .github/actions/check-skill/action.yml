@@ -31,14 +31,14 @@ runs:
         CHECK_SKILL_BASE: ${{ inputs.base }}
         CHECK_SKILL_HEAD: ${{ inputs.head }}
         CHECK_SKILL_REPORT: ${{ runner.temp }}/check-skill-report.md
-      run: '"$GITHUB_ACTION_PATH/../../../.agents/scripts/check-skill/run-check.sh"'
+      run: '"$GITHUB_ACTION_PATH/../../../plugins/skill-authoring/scripts/check-skill/run-check.sh"'
     - name: Comment the skill check on the pull request
       if: always() && inputs.comment == 'true' && github.event_name == 'pull_request'
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
       run: >-
-        python3 "$GITHUB_ACTION_PATH/../../../.agents/scripts/check-skill/comment-report.py"
+        python3 "$GITHUB_ACTION_PATH/../../../plugins/skill-authoring/scripts/check-skill/comment-report.py"
         "${{ github.repository }}"
         "${{ github.event.pull_request.number }}"
         "${{ runner.temp }}/check-skill-report.md"

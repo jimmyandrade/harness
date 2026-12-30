@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.41.1"
+  version: "0.41.2"
   related:
     - criar-commit
     - criar-habilidade
@@ -96,7 +96,7 @@ Leia o registro da execução, não só o resultado final. Se o agente gasta tem
 
 Se o próximo trecho deixar o corpo sem folga abaixo de `Tokens do corpo`, veja antes se ele é a forma de uma saída, como a estrutura de um arquivo: a forma vira um modelo de saída citado pelo nome, sem skill nova. O que não é forma vira outra habilidade, com a responsabilidade separada antes de escrever. Antes de mover para um modelo ou separar, mostre por que, para onde vai cada trecho e o nome de cada modelo ou habilidade, e espere a escolha da pessoa.
 
-Antes de commitar, rode a checagem que o lefthook roda no pre-commit. Sem `.git/hooks/pre-commit`, rode `.agents/scripts/check-skill/run-check.sh`. Falha, ou corpo no limite, barra o commit e o push. Não diga que está pronto. O tamanho e o profiling seguem `medir-habilidade`.
+Antes de commitar, rode a checagem que o lefthook roda no pre-commit. Sem `.git/hooks/pre-commit`, rode `<pasta do plugin skill-authoring>/scripts/check-skill/run-check.sh`. Falha, ou corpo no limite, barra o commit e o push. Não diga que está pronto. O tamanho e o profiling seguem `medir-habilidade`.
 
 Checagem que não roda no ambiente, como por bloqueio de rede, não reprova a skill: rode-a numa sessão no computador da pessoa, com o repositório de origem. A mudança não fica só num arquivo de patch, porque o destino dela é o pull request. Quando ela chega a um pull request, apague o arquivo de patch que ficou para trás e ofereça apagar a branch duplicada.
 
@@ -105,7 +105,7 @@ Antes de commitar, releia as linhas que a edição acrescentou. Cada parágrafo 
 ### Passo 3
 
 Sempre que a skill for executada, compare os rastros do agente entre os casos. Se ele reinventar sozinho a mesma lógica em cada execução, como gerar um gráfico, analisar um formato ou validar a saída, avise a pessoa.
-Script escrito na hora para uma execução não morre com a sessão: teste-o uma vez, grave-o no mesmo turno em `scripts/` quando só esta skill usa, ou em `.agents/scripts/<nome>/` quando várias usam, liste-o em `Scripts disponíveis` da skill e passe a chamá-lo. A resposta diz onde ele ficou. A lógica deixa de ser reescrita a cada execução, e o token de montar o script não se gasta de novo. O script que valida as próprias skills é o caso global: a checagem roda igual, em vez de o agente rederivar as regras.
+Script escrito na hora para uma execução não morre com a sessão: teste-o uma vez, grave-o no mesmo turno em `scripts/` quando só esta skill usa, ou onde `definir-arquivos-da-habilidade` manda quando várias usam, liste-o em `Scripts disponíveis` da skill e passe a chamá-lo. A resposta diz onde ele ficou. A lógica deixa de ser reescrita a cada execução, e o token de montar o script não se gasta de novo. O script que valida as próprias skills é o caso global: a checagem roda igual, em vez de o agente rederivar as regras.
 
 Script que quebra, escrito na hora ou já salvo, não se corrige só para a sessão: evolua o script no repositório de origem, para ele cobrir o caso que quebrou e mais de uma situação, e suba a versão da skill. A resposta diz por que ele quebrou e que agora cobre também esse caso, como "o script quebrou com arquivo fora de ordem; evoluí o script e ele também reordena".
 
@@ -218,7 +218,7 @@ Se você só anotar o teste, ou só anotar o que a pessoa respondeu, e não edit
 Se você deixar o agente reescrever a mesma lógica em cada caso, a saída muda sem mudança na tarefa, e cada execução gasta token de novo.
 
 1. Compare os rastros entre os casos.
-2. Grave o script em `scripts/`, ou em `.agents/scripts/<nome>/` se várias skills usam, com o nome e o lugar que `definir-arquivos-da-habilidade` manda, e diga à pessoa onde ficou.
+2. Grave o script em `scripts/`, ou onde `definir-arquivos-da-habilidade` manda se várias skills usam, e diga à pessoa onde ficou.
 3. Teste o script uma vez e passe a chamá-lo.
 
 ### Script consertado só na sessão
@@ -263,7 +263,7 @@ A skill mudou no repositório de origem e o pull request saiu no mesmo turno, em
 - A conferência é uma vez, depois do push, e não a cada lição.
 - O corpo cheio parece pedir uma skill nova. Quando o trecho é forma, como a estrutura de um arquivo, um modelo de saída resolve sem pesar no catálogo.
 - Uma mudança pedida entra direto e se valida depois, com um caso real.
-- A mesma lógica reescrita em cada caso vira script salvo e listado na skill, no mesmo turno. Script de várias skills fica em `.agents/scripts/<nome>/`.
+- A mesma lógica reescrita em cada caso vira script salvo e listado na skill, no mesmo turno.
 - O conserto de script que não volta ao repositório se refaz na próxima execução.
 - Pedido feito numa cópia, sincronizada ou instalada por dependência ou plugin, parece permissão para gravá-la. A cópia é só leitura. A edição vai no repositório de origem. Siga `criar-commit`.
 - Pedir o repositório parece o passo que falta. A skill fica em `Pasta das habilidades`, no repositório de origem. A cópia instalada não é esse repositório. Sem acesso, a mudança pronta é a entrega.

@@ -51,7 +51,7 @@ Each runbook is a list of steps with a command and a check, written for an agent
 From the root, run the checker and the tests.
 
 ```bash
-.agents/scripts/check-skill/run-check.sh
+plugins/skill-authoring/scripts/check-skill/run-check.sh
 npm ci
 npx tsc --noEmit
 npm test

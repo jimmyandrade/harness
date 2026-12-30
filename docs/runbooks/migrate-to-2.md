@@ -75,7 +75,28 @@ Check: every name that the `core:` command prints is an output style of the core
 
 ## Change the paths of the scripts
 
-Skip this step when the project does not call a script of `.agents/scripts/` of the harness. These moved to the plugin that uses them, under `node_modules/harness/plugins/`:
+`node_modules/harness/.agents/` no longer exists. `lefthook.yml` calls the checker from there, so every business harness does this step. The addresses of the GitHub actions do not change.
+
+These moved inside `node_modules/harness/`:
+
+| Before | Now |
+|---|---|
+| `.agents/scripts/check-skill/` and `.agents/scripts/skill-graph/` | `plugins/skill-authoring/scripts/` |
+| The other scripts of `.agents/scripts/`, such as `skill-folder-icon` and `reinstall-dependencies` | `scripts/` |
+| `.agents/schemas/` | `schemas/` |
+| `.agents/mappings/` | `examples/notion-mappings/` |
+
+From the root of the project, change them in every file that git tracks:
+
+```bash
+git grep -lE "node_modules/harness/\.agents/" -- ':!CHANGELOG.md' | while read -r file; do
+  perl -pi -e 's#node_modules/harness/\.agents/scripts/(check-skill|skill-graph)/#node_modules/harness/plugins/skill-authoring/scripts/$1/#g; s#node_modules/harness/\.agents/scripts/(check-file-tree|check-models|core-pins|plugin-manifests|project-parameters|reinstall-dependencies|skill-folder-icon)/#node_modules/harness/scripts/$1/#g; s#node_modules/harness/\.agents/schemas/#node_modules/harness/schemas/#g; s#node_modules/harness/\.agents/mappings/#node_modules/harness/examples/notion-mappings/#g' "$file"
+done
+```
+
+The adapters of `publicar-produto-fisico` are now in `plugins/retail/scripts/sales-channels/`, and `read_photo.py` and `notion_upload.py` of `cadastrar-foto-de-moda` are in `plugins/fashion/scripts/read-photo/` and `plugins/fashion/scripts/notion-upload/`.
+
+These had already left for the plugin that uses them, under `node_modules/harness/plugins/`:
 
 | Script | New folder |
 |---|---|
@@ -90,9 +111,10 @@ Skip this step when the project does not call a script of `.agents/scripts/` of 
 
 ```bash
 grep -rnE "agents/scripts/(cnpj-search|contact-sheet|frame-product-photo|google-flow|mercado-pago-balance|nfe-summary|receive-files|weekday)" . --exclude-dir=node_modules --exclude-dir=.git
+git grep -nE "node_modules/harness/\.agents/" -- ':!CHANGELOG.md'
 ```
 
-Check: the command prints nothing.
+Check: the two commands print nothing.
 
 ## Say once when to learn from a run
 

@@ -3,7 +3,7 @@ name: descrever-habilidade-ou-schema
 description: Escolhe o nome e redige, corrige e testa se a descrição de uma skill, das instruções do projeto ou de um schema dispara, em subdisparo, sobredisparo, paráfrase ou tópico sem relação. Usada quando o nome ou a descrição é o assunto, mesmo sem dizer descrição. NÃO serve para escrever o corpo da skill, avaliar a qualidade da saída, descrever produto nem gravar a página no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.25.1"
   related:
     - criar-commit
     - criar-pull-request
@@ -77,7 +77,7 @@ No mesmo array, marque `split` como `train` ou `validation`. Não crie outro arq
 
 Rode cada consulta 3 vezes, em contexto limpo. Disparou se o agente carregou a skill. Não disparou se seguiu sem consultá-la. A taxa é a fração das rodadas em que disparou.
 Passa se `should_trigger` é verdadeiro e a taxa passa de 0,5, ou se é falso e a taxa fica abaixo de 0,5.
-A rodada se repete. Proponha um script testado uma vez. Com o aceite, grave em `scripts/` quando só esta skill usa, ou em `.agents/scripts/<nome>/` quando várias usam, e passe a chamá-lo. A detecção depende do cliente. Se o cliente permitir, pare assim que a skill for carregada ou o trabalho começar sem ela.
+A rodada se repete. Proponha um script testado uma vez. Com o aceite, grave em `scripts/` quando só esta skill usa, ou em `plugins/<plugin>/scripts/<nome>/`, ou `.agents/scripts/<nome>/` num harness de negócio, quando várias usam, e passe a chamá-lo. A detecção depende do cliente. Se o cliente permitir, pare assim que a skill for carregada ou o trabalho começar sem ela.
 
 ### Passo 7
 

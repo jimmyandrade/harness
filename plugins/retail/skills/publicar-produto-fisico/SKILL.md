@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.31.1"
+  version: "0.31.2"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -77,7 +77,7 @@ Todo produto com tamanho que vai a um canal ganha a tabela de medidas, sem esper
 
 Chegue ao canal pela `Ordem dos canais de execução` das instruções do projeto: MCP conectado, MCP a conectar, linha de comando, API e, por último, o navegador. No navegador, a página serve para descobrir as chamadas que ela faz; descobertas, elas viram operações do adaptador do canal, com teste, e os usos seguintes chamam o adaptador em vez de clicar.
 
-Cada canal tem um adaptador em `scripts/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. Sem o plugin `skill-authoring`, diga à pessoa o que falta. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
+Cada canal tem um adaptador em `<pasta do plugin retail>/scripts/sales-channels/`, com as operações do `port.js`: `find`, `read`, `create`, `update`, `uploadPicture`, `setPicture`, `verify` e `deactivate`. O que o canal não tem fica em `unsupported`: diga à pessoa que o canal não faz aquilo, sem contornar. Operação que falta no adaptador, ou que quebra, entra nele com teste, como `evoluir-habilidade` manda. Sem o plugin `skill-authoring`, diga à pessoa o que falta. O adaptador devolve o fato, como um campo que voltou diferente; o que fazer com ele segue estas instruções.
 
 Canal sem adaptador: diga isso, faça pelo caminho que a ordem permitir e proponha o adaptador uma vez.
 
@@ -257,15 +257,17 @@ Listei o catálogo e montei cada produto que faltava com o preço da coluna que 
 
 ## Scripts disponíveis
 
-- `scripts/port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)`, `compareFields(registro, canal)` e `brandName(marcas)`, que recebe `{ name, house }` de cada marca, e o `productAdapters` que cada adaptador preenche.
-- `scripts/mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
-- `scripts/shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`. O modelo 3D usa `stageModel`, `attachModel` e `models`.
-- `scripts/contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
-- `scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
-- `scripts/<canal>.test.js` e `scripts/port.test.js`: os testes de cada adaptador e os do porto.
+Todos ficam em `<pasta do plugin retail>/scripts/sales-channels/`, que as habilidades de cada canal também usam.
 
-1. Sirva a pasta `scripts/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
+- `port.js`: instala `productPort`, com `OPERATIONS`, `isValidSku(sku, skusDoRegistro)`, `compareFields(registro, canal)` e `brandName(marcas)`, que recebe `{ name, house }` de cada marca, e o `productAdapters` que cada adaptador preenche.
+- `mercado-pago.js`: o adaptador do catálogo do Mercado Pago, chamado de dentro do painel com a sessão da pessoa. Os endpoints e as armadilhas estão nos comentários dele.
+- `shopify.js`: o adaptador da Shopify, que monta cada operação GraphQL para o MCP conectado e lê a resposta, com `node shopify.js plan|parse <operação>` e `verify`. Tirar do ar é `plan archive` com o id do produto, seguido de uma leitura, e trocar a marca é `plan changeVendor`. Um teste ou uma página o liga com `connect(execute)`. O modelo 3D usa `stageModel`, `attachModel` e `models`.
+- `contract.test.js`: o teste de contrato que todo adaptador cumpre, com `node --test`.
+- `blackzap.js`: o adaptador do portal de lojistas da BlackZAP, que chama a API sem navegador, com `node blackzap.js <operação>` e o token por variável de ambiente, ou de dentro do portal com `configure({ program })`. Tem também `list`, `findByName` e `activate`.
+- `<canal>.test.js` e `port.test.js`: os testes de cada adaptador e os do porto.
+
+1. Sirva a pasta `<pasta do plugin retail>/scripts/sales-channels/` num servidor local em `127.0.0.1`, com os cabeçalhos `Access-Control-Allow-Origin` e `Access-Control-Allow-Private-Network`, e carregue de dentro da página, primeiro o `port.js` e depois o adaptador: `(0, eval)(await fetch('http://127.0.0.1:<porta>/port.js').then(r => r.text()))`. Assim o arquivo não passa pelo agente.
 2. Sem servidor local, mande o conteúdo dos dois arquivos uma vez pela execução de JavaScript na página.
 3. Chame as operações, como `await productAdapters["mercado-pago"].setPicture(id, url, nome)`, e leia `ok`.
 4. Num canal alcançado por uma ferramenta que o agente chama, como o MCP conectado, rode o `plan` da operação, mande pela ferramenta e passe a resposta ao `parse`, sem página.
-5. Adaptador novo: crie `scripts/<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente em `ADAPTERS` do `contract.test.js` o nome e a forma da resposta do canal a uma leitura.
+5. Adaptador novo: crie `<canal>.js`, registre-o em `productAdapters["<canal>"]` e acrescente em `ADAPTERS` do `contract.test.js` o nome e a forma da resposta do canal a uma leitura.

@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.1"
   related:
     - criar-habilidade
 ---
@@ -25,8 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 A pasta da skill tem `SKILL.md`. `scripts/`, `references/`, `assets/` e `features/` são opcionais. `features/` é o teste Gherkin, em português. `scripts/` é código executável. `references/` é documentação lida sob demanda.
-Script de uma skill fica em `scripts/` dela. No Notion, é arquivo dessa página. O que só as skills de um plugin usam fica em `plugins/<plugin>/scripts/<nome>/`, e o que o core usa ou serve ao repositório, em `.agents/scripts/<nome>/`. No Notion, não entra na página de uma skill só.
-O nome do script, e o da pasta dele em `.agents/scripts/`, fica no `Idioma do nome dos scripts`, sem acento e na convenção de nome da linguagem.
+Script de uma skill fica em `scripts/` dela. No Notion, é arquivo dessa página. O que só as skills de um plugin usam fica em `plugins/<plugin>/scripts/<nome>/`, e o que o core usa ou serve ao repositório, em `scripts/<nome>/` na raiz do core. Num harness de negócio, o que várias skills usam fica em `.agents/scripts/<nome>/`. O que só uma GitHub Action usa fica em `.github/scripts/`, e o teste fica ao lado do script. No Notion, não entra na página de uma skill só.
+O nome do script, e o da pasta dele, fica no `Idioma do nome dos scripts`, sem acento e na convenção de nome da linguagem.
 O nome e o lugar seguem essa regra desde a proposta, inclusive numa lista na conversa, antes de o arquivo existir.
 Antes de propor um script, decida pelo [Passo 3](#passo-3) se ele é preciso: comando curto ou de ferramenta que já resolve fica listado em `Scripts disponíveis`, e só comando longo vira script.
 Script devolve informação, como JSON ou texto. Quem a mostra é o agente, num widget ou num artefato, também a de um trabalho longo em tempo real: o script escreve o estado e o agente o lê e o exibe. Não grave página HTML dentro de um script, nem faça o script servir uma página.
@@ -93,7 +93,7 @@ Se você propuser um script com uma página HTML embutida, ou que serve uma pág
 
 Se você deixar em uma skill um script que outras também usam, ele fica preso na página dessa skill.
 
-1. Mova para `plugins/<plugin>/scripts/<nome>/` do plugin que o usa ou, se é do core ou do repositório, para `.agents/scripts/<nome>/`.
+1. Mova para `plugins/<plugin>/scripts/<nome>/` do plugin que o usa ou, se é do core ou do repositório, para `scripts/<nome>/`. Num harness de negócio, para `.agents/scripts/<nome>/`.
 2. Aponte as skills para esse caminho.
 3. Não anexe o arquivo à página de uma skill só.
 
@@ -103,11 +103,11 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### Duas skills passam a rodar o mesmo script de checagem
 
-O script sai de `scripts/` da primeira skill e vai para `.agents/scripts/check-skill/`. As duas citam o comando em `Scripts disponíveis`, e nenhum passo repete o comando.
+O script sai de `scripts/` da primeira skill e vai para `plugins/skill-authoring/scripts/check-skill/`. As duas citam o comando em `Scripts disponíveis`, e nenhum passo repete o comando.
 
 ## Casos-limite
 
-- O script vale para uma skill: `scripts/` dentro dela. Vale para várias: `.agents/scripts/<nome>/`.
+- O script vale para uma skill: `scripts/` dentro dela. Vale para várias do mesmo plugin: `plugins/<plugin>/scripts/<nome>/`. Num harness de negócio: `.agents/scripts/<nome>/`.
 - A skill passaria do limite de linhas ou de tokens do corpo: proponha separar uma responsabilidade que não dependa do armazenamento, com o porquê, o destino de cada trecho e o nome de cada skill. Não mande o detalhe de um modo de armazenamento para `references/` nem para uma skill própria.
 - A skill quer mostrar o andamento de um trabalho longo: o script escreve o estado e o agente o exibe, sem página no script.
 - O script já existe com o nome em outro idioma: renomeie para o `Idioma do nome dos scripts` e atualize `Scripts disponíveis`.
@@ -125,8 +125,8 @@ O script sai de `scripts/` da primeira skill e vai para `.agents/scripts/check-s
 
 ## Scripts disponíveis
 
-- `.agents/scripts/skill-graph/run-graph.sh`: gera o `README.md` da pasta de skills.
-- `.agents/scripts/check-skill/run-check.sh`: roda a checagem que o Lefthook roda no commit.
+- `<pasta do plugin skill-authoring>/scripts/skill-graph/run-graph.sh`: gera o `README.md` da pasta de skills.
+- `<pasta do plugin skill-authoring>/scripts/check-skill/run-check.sh`: roda a checagem que o Lefthook roda no commit.
 
-1. Depois de mudar `metadata.related`, rode `.agents/scripts/skill-graph/run-graph.sh`.
-2. Antes de commitar, rode `.agents/scripts/check-skill/run-check.sh` quando não houver hook de pre-commit.
+1. Depois de mudar `metadata.related`, rode `<pasta do plugin skill-authoring>/scripts/skill-graph/run-graph.sh`.
+2. Antes de commitar, rode `<pasta do plugin skill-authoring>/scripts/check-skill/run-check.sh` quando não houver hook de pre-commit.
