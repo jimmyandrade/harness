@@ -35,7 +35,6 @@ flowchart LR
   end
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
-    definir_data_significativa["definir-data-significativa"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
     definir_medicao_de_metrica["definir-medicao-de-metrica"]
@@ -45,9 +44,12 @@ flowchart LR
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_data_significativa["procurar-data-significativa"]
     reconhecer_imagem["reconhecer-imagem"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph calendar["calendar"]
+    definir_data_significativa["definir-data-significativa"]
+    procurar_data_significativa["procurar-data-significativa"]
   end
   subgraph messages["messages"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]

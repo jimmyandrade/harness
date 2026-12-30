@@ -17,16 +17,18 @@ flowchart LR
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
   end
   subgraph core["Core"]
-    definir_agenda["definir-agenda"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     definir_tarefa["definir-tarefa"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
-    procurar_agenda["procurar-agenda"]
     procurar_tarefa["procurar-tarefa"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph calendar["calendar"]
+    definir_agenda["definir-agenda"]
+    procurar_agenda["procurar-agenda"]
   end
   subgraph engineering["engineering"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]

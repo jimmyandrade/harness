@@ -3,7 +3,7 @@ name: medir-visibilidade-em-ia
 description: Use essa habilidade sempre que for medir sessões, pedidos e receita vindos de IA e a visibilidade da marca nas respostas das IAs, como menções, citações, Share of Voice, posição e sentimento, mês a mês e contra a mesma sazonalidade do ano anterior, mesmo sem dizer GEO. NÃO use para decidir o que mudar no site, medir só a busca tradicional nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.2.0"
   related:
     - definir-medicao-de-metrica
     - procurar-data-significativa
@@ -29,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
