@@ -34,6 +34,11 @@ A lista de campanhas de conteúdo e o nome de cada propriedade vêm do mapeament
 
 A campanha é a narrativa estratégica de uma janela. Ela se desdobra em vários posts. É campanha a iniciativa com conceito, período, objetivo, público, promessa ou vários desdobramentos, como data comercial, lançamento, coleção ou drop; é post a peça única que se publica. Pedido com os dois cria a campanha primeiro e o post como desdobramento. Na dúvida, pergunte, explicando a diferença.
 
+Uma campanha tem vários posts, e um post é de no máximo uma campanha. A ligação é uma relação entre as duas listas, visível dos dois lados. Um link no texto não a substitui. Sem a relação no mapeamento, procure-a no esquema das duas listas:
+
+- **Existe:** use-a e proponha completar o mapeamento. Não crie a segunda.
+- **Não existe:** proponha criá-la, com o limite de uma campanha por post. Com o sim da pessoa, crie-a, ponha-a no mapeamento e ligue os posts que já existem.
+
 Antes de criar, busque a campanha pelo nome, pela janela, pelo tema, pela coleção, pelo drop, pela oportunidade e pela data significativa. Se já existe, revise essa página.
 
 ```mermaid
@@ -83,7 +88,7 @@ Ao retomar uma campanha, leia a seção "Onde paramos" e os posts dela antes de 
 Registre onde a campanha parou. Outra sessão, outra conta ou outra pessoa vai continuar o trabalho sem ver esta conversa nem a pasta deste computador. Registre na mesma rodada em que uma peça sai, fica em espera, muda ou é descartada, e sempre que a pessoa toma uma decisão sobre a campanha, sem esperar que ela peça.
 
 1. Junte o que foi feito. Se outra sessão trabalhou na campanha, leia o que ela fez. Confira na fonte cada pendência antes de repeti-la.
-2. Ponha o que é de uma peça no post dela: texto da arte, legenda, figurinha, produto, origem da imagem, data e hora, prova da publicação e decisão. A peça que ainda não está na lista de posts entra por `planejar-calendario-de-conteudo`.
+2. Ponha o que é de uma peça no post dela: texto da arte, legenda, figurinha, produto, origem da imagem, data e hora, prova da publicação e decisão. A peça que ainda não está na lista de posts entra por `planejar-calendario-de-conteudo`. Ligue cada post à campanha pela relação do Passo 1. Se ele já é de outra campanha, mostre as duas e pergunte antes de trocar.
 3. Ponha o que é da campanha na seção "Onde paramos" do modelo `campanha-de-conteudo`, no topo da página: a situação de cada peça com o link, o que falta, os anúncios, os aprendizados, as regras combinadas e as conversas em aberto.
 4. Anexe os arquivos às páginas. Um caminho de pasta local não serve para quem retoma.
 5. Escreva como não conferido o que você não conferiu, e como não aprovado o que a pessoa não aprovou.
@@ -103,6 +108,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] A parte de mídia paga, quando existe, passou pelo subagente `gestao-de-trafego-pago`.
 - [ ] A campanha de plataforma traz prazo de inscrição, preço-alvo, estoque, anúncios e LIVEs.
 - [ ] Numa campanha que já começou, a seção "Onde paramos" tem data e hora, e cada peça tem um post com o arquivo e a situação.
+- [ ] Todo post da campanha aparece nela pela relação.
 - [ ] Você releu as páginas gravadas, e nenhuma depende de um arquivo local ou desta conversa.
 
 Mostre o link da página, a janela no `Formato da data com dia da semana`, o status e o que ficou pendente.

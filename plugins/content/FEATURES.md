@@ -121,6 +121,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Keeps the status in line with the window, and records the origin when a post topic becomes a campaign without deleting that post
   - Starts the editorial goal from `Referências da estratégia de conteúdo`, and any reference the person gives
   - Leaves the posts of the campaign to planejar-calendario-de-conteudo
+  - Links each post to at most one campaign through a relation, and proposes creating the relation when the lists do not have it
   - Tells a campaign from a single post, and searches by theme, collection, opportunity and date before creating one
   - Records where the campaign stopped on its page and on its posts, with the files attached, so another session, account, or person resumes it without the conversation or the local folder
 - **Test Criteria**:
