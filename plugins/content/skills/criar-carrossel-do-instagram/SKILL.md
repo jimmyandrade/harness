@@ -3,12 +3,14 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.1"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
     - escrever-legenda-do-post
     - planejar-calendario-de-conteudo
+    - criar-imagem-para-rede-social
+    - publicar-post-no-instagram
 ---
 
 # Criar carrossel do Instagram
@@ -27,6 +29,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Altura mínima (px)": 1440
 # `Área inferior livre (%)` é a faixa da base de cada imagem que fica sem texto nem elemento importante, porque a interface do Instagram a cobre.
 "Área inferior livre (%)": 20
+# `Área superior livre (%)` é a faixa do topo que fica sem logotipo nem texto, para dar respiro e fugir dos avisos da tela.
+"Área superior livre (%)": 9
+# `Chamada para arrastar` é `perguntar`, `vídeo`, `seta` ou `não`. `perguntar` pergunta em cada carrossel. `vídeo` mostra a palavra, a seta e a borda do próximo slide entrando. `seta` mostra só a palavra e a seta.
+"Chamada para arrastar": "perguntar"
 # `Slides em vídeo` lista os slides do carrossel que são vídeo. O segundo slide pode ser vídeo mesmo fora da lista. Lista vazia quer dizer que nenhum slide precisa ser vídeo.
 "Slides em vídeo":
   - "primeiro"
@@ -39,6 +45,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Cor do fundo do ajuste": ""
 # `Habilidade de tom de voz` vazia quer dizer que a legenda e os textos dos slides seguem só esta habilidade.
 "Habilidade de tom de voz": ""
+# `Linha editorial das peças` é `Global`: o mesmo nome e um valor só, para todas as habilidades. Lista o que a marca decidiu mostrar e evitar nas peças orgânicas. Vazia, vale só a estratégia de conteúdo.
+"Linha editorial das peças": []
+# `Referências da identidade visual` lista as páginas ou arquivos com a tipografia, a seta e o logotipo da marca. Vazia, procure antes de perguntar.
+"Referências da identidade visual": []
 # `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista, como ["Jester 60%"]. Vazio ou banco não encontrado: ache o banco com `procurar-fonte-de-dados`.
 "Arquétipos da marca": ""
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
@@ -94,6 +104,8 @@ Estruture a narrativa partindo de uma tendência, pauta cultural, notícia ou co
 Responda "O que isso significa para o meu público?" na capa ou nos primeiros slides.
 Os dois primeiros slides funcionam como dobradinha de retenção: dois ganchos complementares que levam a pessoa a passar os slides, sem gastar o conteúdo principal no início.
 
+A chamada para arrastar entra só nesses dois slides e segue `Chamada para arrastar`. Com `perguntar`, faça a pergunta antes de fechar a arte. A palavra vem do vocabulário da marca, e a seta, das `Referências da identidade visual`. As duas são pequenas e ficam perto da borda direita, fora do rosto. No vídeo, a foto fica parada, e só uma borda fina do próximo slide entra por cima dela e volta.
+
 Cada slide leva um ponto só, com título grande, frases curtas e pouco texto, sem jargão nem ambiguidade.
 A sequência vai da promessa à prova e entrega valor ao longo do caminho, com um fechamento forte.
 A mensagem principal se entende em uma leitura rápida no celular, e o ritmo mira `Consumo mínimo no feed (%)`.
@@ -102,7 +114,10 @@ Quando o tema permitir, faça do carrossel um material de consulta, como um chec
 
 Quando existe um Reel sobre o mesmo tema, o carrossel o continua: aprofunda com explicação, etapas, detalhes ou exemplos, mantém a promessa dele e usa um CTA coerente com o dele.
 
+As fotos seguem a `Linha editorial das peças`, e a repetição de foto e a anotação do que a pessoa disse dela seguem `criar-imagem-para-rede-social`. Não misture cena com pessoa e foto de produto isolado, nem alguns slides de um look com o resto de outro, a não ser que o tema peça.
+
 Os slides de `Slides em vídeo` são vídeo, e o último fecha com o CTA em movimento.
+Nele, a foto também fica parada: o que se move é o logotipo, o texto ou a luz, num ciclo sem emenda.
 Sem vídeo para um deles, peça o vídeo à pessoa ou sugira animar a arte, e diga na resposta qual slide ainda está sem vídeo.
 
 Numa imagem única, a imagem é o gancho, e a legenda desenvolve o recorte.
@@ -129,7 +144,8 @@ Num post que vai ser patrocinado, escreva para quem já segue ou interage com a 
 ### Passo 5
 
 O último slide do carrossel é um CTA direto, com uma ação clara e única.
-Nenhum slide do meio leva botão de CTA.
+Ele é um convite, com o logotipo, respiro em volta e pouco texto, e não descreve o produto quando a `Linha editorial das peças` vende um estilo de vida.
+Nenhum slide do meio leva botão de CTA. A chamada para arrastar não é CTA.
 Na imagem única, o CTA fica na legenda.
 
 ### Passo 6
@@ -138,8 +154,8 @@ Confira cada imagem pelas especificações do Passo 2:
 
 - A proporção e a resolução mínima do formato.
 - Uma foto do acervo fora da proporção segue `Ajuste de foto fora da proporção` e `Cor do fundo do ajuste`, e, com os dois vazios, a sugestão espera a escolha da pessoa.
-- Nada sobreposto na área inferior livre do formato, para não conflitar com a interface do Instagram.
-- Texto sempre legível, sem prints de sites.
+- Nada sobreposto na área inferior livre do formato, para não conflitar com a interface do Instagram, nem logotipo ou texto na `Área superior livre (%)`.
+- Texto sempre legível, fora do rosto e da estampa, sem prints de sites.
 - Bastidor com boa luz, enquadramento e acabamento, que mostra o cuidado com o material, a técnica ou a direção e se liga a um ponto de valor: o porquê, o como ou o resultado. Sem imagem assim, peça outra.
 - Na grade de prévia do perfil, os números de página do Instagram ficam fora das imagens, então não reserve espaço para eles.
 
@@ -158,21 +174,34 @@ Peça e coleção aparecem como prontas, sem afirmar o que a fonte não confirma
 
 ### Passo 8
 
+Escreva o texto alternativo de cada slide, sem exceção, inclusive o dos vídeos e o da imagem única.
+
+- Conte a ideia do post, não só a cena. Se a foto brinca com um ponto de vista, como o do objeto para onde a pessoa olha, o texto põe quem lê nesse lugar, e a piada continua fazendo sentido para quem não vê.
+- Traga o texto escrito na arte. Num vídeo, diga que é vídeo, se tem som e o que se move.
+- Cite o produto pelo nome cadastrado, com a cor do cadastro: a luz da foto engana.
+
+Mostre todos os textos na conversa, em texto corrido, um por slide, sem negrito nem link, para a pessoa poder ouvi-los. Só vale o texto que ela aprovou, e o que mudar volta a ela.
+
+### Passo 9
+
 Dê crédito a quem criou o material: na legenda, marque cada pessoa ou perfil que fez as fotos, os vídeos ou a arte.
 Quando uma só autoria de `Autorias que viram collab` produziu todas as fotos e os vídeos do post, ela entra também como collab.
 O fotógrafo é só um exemplo: a autoria pode ser quem produziu o vídeo, uma agência que gravou ou um coletivo.
 Sem saber quem produziu o material, pergunte antes de finalizar.
 Marcação e collab novas entram só com o sim da pessoa.
 
-### Passo 9
+### Passo 10
 
-Registre o post na lista de posts, com as propriedades do mapeamento: assunto, legenda, formato, ao menos um eixo narrativo, perfil autor, créditos, collabs, hashtags e local quando houver, e o status.
+Registre o post na lista de posts, com as propriedades do mapeamento: assunto, legenda, formato, ao menos um eixo narrativo, perfil autor, créditos, collabs, hashtags e local quando houver, o texto alternativo aprovado de cada slide, e o status.
 
 O corpo da página guarda só texto: o roteiro, o texto e a orientação visual de cada slide, as decisões criativas e o contexto. Ele não repete a legenda.
 
 As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo.
+A cartela com todos os slides e as anotações sobre as fotos vão cada uma na sua propriedade, quando o mapeamento as tem, e não na de mídias.
 Mídia que já está no corpo vai para essa propriedade e sai do corpo depois de conferida lá.
-Se a lista não tem a propriedade de mídias, não grave as mídias: diga que ela falta e espere a pessoa.
+Se a lista não tem a propriedade de mídias ou a do texto alternativo, não grave esse dado em outro lugar: diga que ela falta e espere a pessoa.
+
+A publicação é de `publicar-post-no-instagram`, com o post registrado e os textos aprovados.
 
 ## Problemas comuns
 
@@ -196,6 +225,13 @@ Se você usar a proporção ou a resolução de memória, o post sai fora do for
 
 1. Leia o registro do formato.
 2. Use o parâmetro só como substituição, e diga que usou.
+
+### Texto alternativo que só descreve
+
+Se você escrever só "pessoa de casaco laranja olha para a câmera", quem usa leitor de tela perde a piada do slide.
+
+1. Escreva o que a cena quer dizer dentro da ideia do post.
+2. Leia o texto sem a imagem: a brincadeira precisa fazer sentido sozinha.
 
 ### Texto na área inferior
 
@@ -246,6 +282,8 @@ Saída:
 - O acervo só tinha fotos, então a resposta pediu um vídeo para o primeiro e o último slide e sugeriu animar a arte.
 - A janela de 7 dias tinha 1 carrossel, abaixo da meta mínima, e o post serve ao objetivo de posicionamento da marca.
 - O fotógrafo está marcado na legenda e proposto como collab.
+- A pessoa escolheu a chamada em vídeo nos slides 1 e 2, com a palavra do vocabulário da marca.
+- Os 8 textos alternativos foram à conversa em texto corrido e entraram no registro depois do sim.
 
 ### Revisar uma imagem única com a resolução abaixo do formato
 
@@ -277,6 +315,7 @@ Saída:
 
 ## Scripts disponíveis
 
-- Nenhum.
+- `python3 scripts/add_swipe_hint.py <slide>.png <saída>.mp4 --word <palavra>.png --arrow <seta>.png --next <próximo slide>.png` faz o slide em vídeo. Com a saída em `.png` e sem `--next`, faz a versão com a seta. Pede o ffmpeg, e o `--help` diz as opções. A palavra e a seta são PNG transparente, desenhados com a identidade da marca.
 
-1. Não há script para executar.
+1. Rode depois de aprovar a arte dos slides 1, 2 e 3. Faça primeiro a versão com a seta do slide 2, que entra como próximo slide do vídeo do slide 1.
+2. Sem o script, como no Notion, diga que a chamada em vídeo precisa de uma sessão com o harness no computador.

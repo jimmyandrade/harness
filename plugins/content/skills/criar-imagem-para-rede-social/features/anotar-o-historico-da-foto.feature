@@ -16,3 +16,9 @@ Funcionalidade: Anotar na foto o que se decidiu e onde ela saiu
   Cenário: A peça foi publicada
     Quando a publicação é confirmada na rede
     Então a anotação diz a data, a hora, o canal, o formato e a posição na sequência
+
+  Cenário: A conta não edita a descrição da foto
+    Dado que outra conta compartilhou o álbum
+    Quando a habilidade vai anotar e não há campo de descrição
+    Então ela anota num comentário da própria foto
+    E lê antes os comentários que já existem, para não repetir

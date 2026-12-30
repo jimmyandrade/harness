@@ -30,6 +30,18 @@
       "prompt": "Recrie a peça vestida usando a foto da peça aberta e a foto no manequim: <anexos>",
       "expected_output": "A habilidade escolhe a apresentação antes de gerar, tira a silhueta e a proporção da foto no manequim e da peça aberta só a cor, o acabamento e a gola, e deixa de fora um detalhe que só existe aberto. Lê as características de fotografia da peça antes e as manda no pedido. Entrega as candidatas lado a lado, a pessoa escolhe, a foto fica Precisa revisar até a aprovação explícita e a avaliação vira comentário datado, sem criar propriedade.",
       "files": []
+    },
+    {
+      "id": "cartela-com-todas-as-versoes",
+      "prompt": "Vi a versão 2 da foto da calça e gostei. Qual é a diferença para a versão 1?",
+      "expected_output": "A habilidade entrega uma cartela, uma imagem só com a foto real, a versão 1 e a versão 2 lado a lado, na mesma escala, com os detalhes que diferem ampliados. Compara cada detalhe ampliado com a foto real antes de responder, diz a diferença em palavras e qual versão a peça real confirma, e corrige as observações de fidelidade que a cartela desmente. As duas ficam Precisa revisar até a escolha da pessoa.",
+      "files": []
+    },
+    {
+      "id": "travete-ou-rebite-no-canto-do-bolso",
+      "prompt": "Recrie o produto isolado desta calça jeans a partir da foto dela estendida e amarrotada: <anexo>",
+      "expected_output": "Antes de gerar, a habilidade amplia os cantos de bolso, os passantes e a base da braguilha e diz se cada um tem travete em linha ou rebite de metal, e pergunta o que a foto não deixa ver. O pedido nomeia o reforço da peça com a cor da linha e manda suavizar os amarrotados da foto, com lavagem e desgaste mantidos. Na revisão, um rebite que a peça não tem reprova a versão.",
+      "files": []
     }
   ]
 }

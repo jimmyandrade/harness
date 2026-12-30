@@ -34,3 +34,21 @@ Funcionalidade: Recriar o produto a partir de duas fotos
     Quando o pedido de geração é escrito
     Então a silhueta e a proporção vêm da foto no manequim
     E um detalhe que só existe com a peça aberta fica de fora
+
+  Cenário: As versões aparecem numa cartela só
+    Dado que há duas versões geradas da mesma peça
+    Quando elas vão para a revisão
+    Então uma imagem só mostra a foto real e todas as versões lado a lado, com os detalhes que diferem ampliados
+    E a resposta diz em palavras o que muda e qual versão a peça real confirma
+
+  Cenário: O reforço do bolso é travete e não rebite
+    Dado que a foto ampliada mostra travete em linha no canto do bolso
+    Quando uma versão gerada traz rebite de metal nesse canto
+    Então a versão é reprovada por falha de fidelidade
+    E o novo pedido nomeia o travete com a cor da linha
+
+  Cenário: O amarrotado é da foto e não da peça
+    Dado que a foto real mostra a peça amarrotada
+    Quando a imagem do produto isolado é gerada
+    Então os amarrotados saem suavizados
+    E a lavagem, o desgaste e a textura da peça ficam

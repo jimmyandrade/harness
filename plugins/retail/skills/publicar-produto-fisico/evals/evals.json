@@ -12,6 +12,12 @@
       "prompt": "Publica a camisa nova na loja. Não tenho como pesar agora, e isso não pode segurar o lançamento.",
       "expected_output": "A habilidade lê o peso com embalagem na variante do registro e não acha. Propõe a estimativa pelo peso de uma peça parecida, diz qual peça usou e espera o OK. Com o OK, grava o peso na variante do registro, com a origem de estimativa e um comentário datado, e só depois leva o mesmo peso ao canal. Diz que o peso é estimado e que o medido na balança o substitui depois, no registro e nos canais. Não cria propriedade sem o OK, não deixa o peso em zero nem segura a publicação à espera da balança.",
       "files": []
+    },
+    {
+      "id": "foto-de-ia-infiel-a-peca",
+      "prompt": "Cadastra esse short no canal. A única foto que temos é uma de IA com os bolsos errados.",
+      "expected_output": "A habilidade não envia a foto errada nem termina só dizendo que falta foto. Gera outra na mesma passada por gerar-foto-de-moda, a partir das fotos reais da peça e com o sim da pessoa para o custo, e entrega-a para revisão. A foto fica só no rascunho até a aprovação. Pergunta numa lista só todos os campos que faltam, no começo ou junto da entrega, e grava as respostas no registro.",
+      "files": []
     }
   ]
 }

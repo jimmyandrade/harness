@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.22.1"
+  version: "0.23.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -64,7 +64,17 @@ Toda variante leva SKU, em cada lançamento e em cada correção. Variante sem S
 
 ### Passo 5
 
-Os atributos do produto no registro, como cuidados, características e comprimento, vão para os campos de atributo da categoria, com as entradas que já existem lá. Não crie entrada nova sem a pessoa. Um atributo que falta no registro segue o Passo 1 de `publicar-produto-fisico`: pergunte e grave a resposta no registro antes de gravar na categoria. Um atributo que a categoria não aceita fica na descrição, e a resposta diz qual ficou fora dos campos.
+Antes de dizer que o produto está cadastrado, leia na loja a lista inteira de campos dele e preencha cada um que o registro, as fotos ou a pessoa respondem:
+
+- Os atributos da categoria e as definições de metacampo do produto ligadas a ela.
+- As definições de metacampo da variante, como o comprimento, a largura e a altura do pacote, que um aplicativo de frete usa, e o preço de atacado.
+- O país de origem, a embalagem de envio, a descrição, o SEO e a foto.
+
+Liste cada campo que ficou vazio e o motivo, mesmo o que não se aplica, como os avisos legais. O que falta segue o Passo 1 de `publicar-produto-fisico`: uma lista só de perguntas, com a resposta gravada no registro.
+
+Os atributos do registro, como cuidados, características e comprimento, usam as entradas que já existem na loja. A entrada que falta e cujo valor já está na taxonomia da Shopify é criada no próprio cadastro. Só o rótulo fora da taxonomia espera o sim da pessoa. Um atributo que a categoria não aceita fica na descrição, e a resposta diz qual.
+
+As embalagens da loja podem divergir das do registro: compare os nomes e as medidas, mostre a divergência e corrija-a com o sim. Para embalagem, a API só tem `shippingPackageUpdate`, `shippingPackageDelete` e `shippingPackageMakeDefault`: listar e criar é na tela de configurações do painel.
 
 ### Passo 6
 
@@ -79,12 +89,12 @@ A descrição da Shopify aceita texto rico: o nome de cada produto e de cada col
 O produto está pronto para venda e para marcação num post quando:
 
 - [ ] Tem ao menos uma foto aprovada pela pessoa, e a primeira mostra o produto sozinho. A foto do conjunto ou do look com outros produtos não conta.
-- [ ] A descrição foi aprovada pela pessoa. Sugestão da IA não aprovada não é gravada.
-- [ ] O título e o slug passaram pelos Passos 2 e 3.
+- [ ] A descrição foi aprovada pela pessoa. A proposta da IA fica só no rascunho, marcada no registro como pendente de aprovação.
+- [ ] O título e o slug passaram pelos Passos 2 e 3, e os campos, pelo Passo 5.
 - [ ] O status está ativo, e cada variante tem preço e SKU, com o estoque gravado por `sincronizar-estoque-dos-canais`.
 - [ ] O produto está publicado em cada canal de `Canais exigidos`.
 
-A lista vale também quando a pessoa pede para ativar ou publicar. Com item faltando, o produto fica em rascunho: complete antes o que o registro já tem, diga o que falta e quem faz, e ative quando a lista estiver completa.
+A lista vale também quando a pessoa pede para ativar ou publicar. Com item faltando, o produto fica em rascunho: complete o Passo 5, com a foto gerada e a descrição proposta para a pessoa revisar, diga o que falta e quem faz, e ative quando a lista estiver completa.
 
 ### Passo 8
 
@@ -92,7 +102,7 @@ Num canal que um aplicativo da Shopify gerencia, como o do Instagram e o do TikT
 
 O TikTok Shop recebe o produto pela sincronização a partir da Shopify, e só aceita o produto com a categoria, a marca e os atributos que ele exige preenchidos. Antes de pedir a sincronização, leia no aplicativo do TikTok Shop o que falta no produto e complete na Shopify o que o registro já tem, mais toda informação útil do registro que o aplicativo aceite, mesmo a que ele não exige.
 
-O peso segue o Passo 1 de `publicar-produto-fisico` e entra também na variante da Shopify, que calcula o frete com ele. O que o registro não tem, como as medidas da embalagem, segue o mesmo passo: pergunte à pessoa, com o nome do campo, grave a resposta no registro ou num comentário datado e leve-a ao formulário.
+O peso segue o Passo 1 de `publicar-produto-fisico` e entra também na variante da Shopify, que calcula o frete com ele. As medidas da embalagem que faltam seguem o mesmo passo e vão ao formulário.
 
 A tabela de medidas não se pergunta: é a imagem feita por `gerar-tabela-de-medidas`, com o `Fundo da tabela de medidas` dela, que vazio é o branco da página de produto do TikTok Shop. Ela entra no campo da tabela de medidas do formulário do aplicativo, antes de Salvar e sincronizar.
 
@@ -139,13 +149,6 @@ Se você copiar o nome do registro sem consultar o vocabulário, a loja publica 
 1. Consulte o nome inteiro no vocabulário antes de gravar o título.
 2. Proibido ou com a caixa errada: mostre a grafia certa e renomeie com o sim.
 
-### Slug que corta o nome
-
-Se você aceitar um slug sem uma palavra do nome, o endereço, o link do post e o registro dizem coisas diferentes.
-
-1. Derive o slug do nome completo.
-2. Mostre o alerta e o slug proposto antes de gravar.
-
 ### Slug trocado sem redirecionamento
 
 Se você trocar o slug de um produto já divulgado sem redirecionar, os links antigos dão erro.
@@ -160,27 +163,19 @@ Se você disser que o produto pode ser marcado no post sem conferir o Passo 7, a
 1. Rode a lista do Passo 7, também quando o pedido é só ativar.
 2. Diga cada item que falta e quem faz.
 
-### Descrição alterada sem sincronizar
+### Campo da loja em branco
 
-Se você grava a descrição nova no registro e não a leva à loja, os dois textos dizem coisas diferentes.
+Se você disser que o cadastro está pronto sem ler a lista de campos da loja, a pessoa acha os vazios um a um no painel.
 
-1. Valide o texto contra o vocabulário.
-2. Grave na loja na mesma passada.
-
-### Tamanhos na descrição
-
-Se você escrever na descrição os tamanhos à venda, o texto fica errado na próxima venda.
-
-1. Tire a frase sobre tamanhos e disponibilidade.
-2. Deixe os tamanhos nas variantes.
+1. Leia as definições da categoria e da variante e preencha-as, como o Passo 5 manda.
+2. Diga cada campo vazio e o motivo, com as perguntas numa lista só.
 
 ### Produto parado no TikTok Shop
 
 Se você pedir a sincronização sem completar a categoria, a marca e os atributos que o TikTok Shop exige, o produto não chega lá, e nada avisa na Shopify.
 
 1. Leia no aplicativo o que falta e complete o que o registro tem.
-2. Campo que o registro não tem, como as medidas da embalagem: pergunte e grave no registro, sem inventar.
-3. Confira o estado depois da sincronização e diga o motivo da recusa.
+2. Confira o estado depois da sincronização e diga o motivo da recusa.
 
 ### Tabela de medidas pedida à pessoa
 
@@ -211,13 +206,6 @@ Se você puser no fornecedor da Shopify quem fabricou a peça, a peça de uma ma
 1. Preencha o `vendor` com `productPort.brandName` das marcas do produto.
 2. Deixe quem fabricou fora dele.
 
-### Resposta sem link
-
-Se você disser que criou ou alterou um produto sem mandar o link, a pessoa precisa procurar o produto para conferir.
-
-1. Mande o link do painel de cada produto.
-2. Com o produto ativo, mande também o endereço público.
-
 ### Modelo 3D dado como publicado
 
 Se você disser que o modelo 3D está na loja logo depois do envio, a loja pode ter recusado o arquivo no processamento, ou o tema não o mostrar.
@@ -231,7 +219,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### ativa o Cropped Nadador tanGa
 
-Conferi o Passo 7: o produto não tinha foto aprovada nem descrição aprovada. Mantive o rascunho, completei título, preço e SKU do registro e disse que faltavam a foto e a descrição e quem aprova cada uma. Não ativei nem publiquei em canal.
+Conferi o Passo 7: o produto não tinha foto nem descrição aprovadas. Mantive o rascunho, preenchi os campos do Passo 5, pus nele a foto gerada e a descrição proposta e pedi a revisão das duas, com uma lista só do que faltava responder. Não ativei nem publiquei em canal.
 
 ### use "calca-dupla-nhee" como slug da Calça Dupla Face nhEe
 
@@ -253,8 +241,6 @@ Abri a imagem do campo: o título era de um short, e não salvei. Com o arquivo 
 - O slug adequado já existe em outro produto: pergunte. Não acrescente sufixo de número em silêncio.
 - A pessoa insiste num slug fora da regra: grave com o alerta dito, sem repetir a objeção.
 - A busca acha um produto parecido de outra peça: mostre o link e diga por que parece outra, sem criar nem apagar.
-- A categoria não aceita um atributo do registro: deixe-o na descrição e diga qual ficou fora.
-- O formulário do TikTok Shop não salva sem peso e medidas da embalagem, e o registro e a Shopify não os têm: pergunte à pessoa e siga o Passo 1 de `publicar-produto-fisico`, que diz onde gravar cada um e quando o peso estimado serve.
 - A rede da sessão bloqueia o endereço de envio da foto: com o sim da pessoa, suba-a pelo navegador dela em Conteúdo > Arquivos, com o texto alternativo do registro, e ligue-a com `attachPicture` e `setPicture`.
 - A pessoa pede a tabela nativa do Seller Center, com `Tabela de medidas nativa do canal` em `só a pedido`: monte-a com as medidas do registro e anote o pedido no comentário do produto.
 - O TikTok Shop recusa o produto: diga o motivo que o aplicativo mostra e o que corrigir, sem pedir a sincronização de novo antes da correção.

@@ -46,6 +46,10 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reads the ad on the platform after an approval notice, and says what differs from the draft
   - Does not create the artwork, plan the content campaign, or publish the ad
   - Reads the delivery while the ad runs, and warns when an active ad is barely shown
+  - Assumes that the person has never run an ad, and opens with what they need to do now, even when that is nothing
+  - Names the campaign, the ad set, and the ad after the post, the objective, and the dates, and opens each name with the post ID from the content database in brackets
+  - Explains the "Review and publish" button and its number, and which ad each pending edit belongs to
+  - Says which ad the spend belongs to, and that the amount is approximate while results are processed
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A whole ad is set up with the skill
@@ -57,6 +61,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Lives at `plugins/content/skills/criar-imagem-para-rede-social/SKILL.md`, and starts at version 0.1.0
   - Fills the `pedido-de-imagem-para-rede-social` template and generates through gerar-imagem-com-ia
   - Reviews contrast, spelling, format, and identity before delivering, and never invents a commercial condition
+  - Notes what the person said about each photo and where it was published in the description of the photo, or in a comment on it when the account cannot edit the description
   - Shows a labeled before and after of the piece before asking to swap a photo, and checks where the photo was already published
   - Delivers a story sequence as a table with the order, file, product tag, sticker, and a caption with an invitation for every story
   - Saves the final image as a lossless PNG at the exact size of the format, or as JPEG when the publishing API requires it, and checks it against `Aparelhos de publicação`
@@ -77,9 +82,13 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Makes the slides in `Slides em vídeo` a video, and says which one still has none
   - Never tells the public that the brand is testing or validating a piece
   - Keeps the final media in the media property, in publishing order, and only text in the page body
+  - Asks in each carousel, through `Chamada para arrastar`, whether the first two slides call the person to swipe, as a video or with an arrow, and takes the word from the vocabulary of the brand
+  - Draws that call with a script that keeps the photo still and brings in only the edge of the next slide
+  - Writes an alternative text for every slide, videos included, that carries the idea of the post, shows all of them for approval, and keeps the approved ones in the record of the post
   - Does not cover a Reel or a Story, register only the idea, plan the calendar, or publish the post
 - **Test Criteria**:
   - [x] The skill is present at that path
+  - [x] The script moves nothing but the arrow and the edge of the next slide, and never replaces the source image
 
 ### criar-enquete
 - **Stability**: experimental
@@ -242,6 +251,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reads in full what the project's knowledge base says about the network before writing, and links each source
   - Fits the hook in the part the network shows before "more", and shows that part in the answer
   - Checks whether the post is already out before writing and compares the published caption with the suggested one
+  - Credits who wears the product and who took the photos, and keeps a product that is not for sale in the credits at the end
+  - Says in one line that the post has alternative text, only when every image has it
   - Takes the tagged location from the record of the recording and asks for a chosen cover before the post goes out
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
@@ -311,6 +322,21 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
+
+### publicar-post-no-instagram
+- **Stability**: experimental
+- **Description**: Set up an approved carousel or single image on the Instagram website and publish it after the person says yes
+- **Properties**:
+  - Lives at `plugins/content/skills/publicar-post-no-instagram/SKILL.md`, and starts at version 0.1.0
+  - Checks that the post is not out yet and that the open account is the one that publishes
+  - Fills the caption and the alternative texts with a script in the page and reads them back, without pressing any button
+  - Compares the thumbnails with the approved order before the alternative texts, because going back a step can repeat a slide and erases the texts
+  - Shows the whole set and publishes only after a yes to it, with a single press
+  - Does not create the artwork or the caption, publish a Reel or a Story, or boost the post
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The page script still finds the field of each slide after it has text, and writes nothing when the count differs
+  - [ ] A whole carousel is published by running the skill. Its steps come from a carousel published before the skill existed
 
 ### registrar-enquete
 - **Stability**: experimental
