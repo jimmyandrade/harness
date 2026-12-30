@@ -4,7 +4,7 @@ locale: en
 
 # opportunities
 
-Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, and the physical contact points that come from them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `opportunities` plugin, for opportunities: fairs, public calls, events, applications, tickets, and the physical contact points that come from them. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -141,6 +141,18 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses only celebrating without saving, only looking up who registered, and deciding whether a task exists
+
+### garantir-ingresso
+- **Stability**: experimental
+- **Description**: Get the ticket of an event on the ticket platform, free or paid, through the integration or the browser
+- **Properties**:
+  - Lives at `plugins/opportunities/skills/garantir-ingresso/SKILL.md`
+  - Looks for the event in the calendar and for an earlier registration first
+  - Leaves the sale of tickets to `abrir-vendas-na-tiqueteira`
+  - Leaves the record of the registration to `definir-inscricao`
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real ticket is taken
 
 ### inscrever-na-oportunidade
 - **Stability**: experimental

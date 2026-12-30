@@ -44,7 +44,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -73,6 +72,9 @@ flowchart LR
     definir_lancamento_financeiro["definir-lancamento-financeiro"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
   end
   subgraph messages["messages"]
     definir_janela_de_contato["definir-janela-de-contato"]

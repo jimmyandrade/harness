@@ -25,7 +25,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
@@ -35,6 +34,9 @@ flowchart LR
   subgraph fashion["fashion"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_tecido["definir-tecido"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
   end
   subgraph messages["messages"]
     abordar_contato["abordar-contato"]

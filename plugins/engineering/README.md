@@ -48,7 +48,6 @@ flowchart LR
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
-    formalizar_decisao["formalizar-decisao"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     rotular_item["rotular-item"]
@@ -56,6 +55,7 @@ flowchart LR
   end
   subgraph meetings["meetings"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
+    formalizar_decisao["formalizar-decisao"]
   end
   subgraph messages["messages"]
     definir_idioma_da_conversa["definir-idioma-da-conversa"]

@@ -13,12 +13,14 @@ flowchart LR
   subgraph meetings["meetings"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
     extrair_tarefas_da_reuniao["extrair-tarefas-da-reuniao"]
+    formalizar_decisao["formalizar-decisao"]
     levantar_gravacoes_de_reunioes["levantar-gravacoes-de-reunioes"]
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
   end
   subgraph core["Core"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
+    escrever_link["escrever-link"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -29,7 +31,14 @@ flowchart LR
     procurar_agenda["procurar-agenda"]
   end
   subgraph engineering["engineering"]
+    criar_pull_request["criar-pull-request"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
+    registrar_evidencia_visual["registrar-evidencia-visual"]
+  end
+  subgraph messages["messages"]
+    anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]
+    enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
+    ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
   end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]
@@ -48,6 +57,15 @@ flowchart LR
   extrair_tarefas_da_reuniao --> definir_tarefa
   extrair_tarefas_da_reuniao --> identificar_duplicata
   extrair_tarefas_da_reuniao --> procurar_tarefa
+  formalizar_decisao --> anexar_arquivo_no_whatsapp
+  formalizar_decisao --> criar_pull_request
+  formalizar_decisao --> definir_registro_de_reuniao
+  formalizar_decisao --> definir_tarefa
+  formalizar_decisao --> enviar_mensagem_no_slack
+  formalizar_decisao --> escrever_link
+  formalizar_decisao --> ler_conversa_no_whatsapp
+  formalizar_decisao --> preparar_tarefa_do_pull_request
+  formalizar_decisao --> registrar_evidencia_visual
   levantar_gravacoes_de_reunioes --> definir_registro_de_reuniao
   levantar_gravacoes_de_reunioes --> procurar_agenda
   levantar_gravacoes_de_reunioes --> publicar_ata_de_reuniao

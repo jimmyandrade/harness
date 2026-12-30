@@ -41,7 +41,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
-    formalizar_decisao["formalizar-decisao"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     reconhecer_imagem["reconhecer-imagem"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
@@ -49,6 +48,9 @@ flowchart LR
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
+  end
+  subgraph meetings["meetings"]
+    formalizar_decisao["formalizar-decisao"]
   end
   subgraph messages["messages"]
     comparar_mensagem_enviada["comparar-mensagem-enviada"]

@@ -77,7 +77,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/travel`, `strict: false`, skills from `./skills/`, and the core as dependency, like `finance` and `retail`. It has the `coordenacao-de-viagens` agent
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - The lodging output models live in `plugins/travel/assets/templates/`, as ADR 0041 decides, and `garantir-ingresso` stays in the core, since it also serves events outside a trip
+  - The lodging output models live in `plugins/travel/assets/templates/`, as ADR 0041 decides, and `garantir-ingresso` is in `opportunities`, since it also serves events outside a trip
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
@@ -119,7 +119,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 
 ### meetings
 - **Stability**: experimental
-- **Description**: Area plugin with the skills of the record, the tasks, and the minutes of a meeting (#884)
+- **Description**: Area plugin with the skills of the record, the tasks, and the minutes of a meeting, and of decisions (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/meetings`, `strict: false`, skills from `./skills/`, and the core as dependency
   - The event of the meeting stays with `definir-agenda`, of `calendar`, and the transcription with `transcrever-audio-e-video`, of the core
@@ -190,7 +190,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Description**: Area plugins for music work (`music`) and for producing a show, an event, a shoot, or another cultural project (`production`) (#2317)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/music` and `./plugins/production`, `strict: false`, skills from `./skills/`, and the core as dependency
-  - `music` has `definir-artista`, `procurar-artista`, `definir-fonograma`, and `definir-obra-musical`, and `production` has `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`. `garantir-ingresso` stays in the core, as ADR 0043 says
+  - `music` has `definir-artista`, `procurar-artista`, `definir-fonograma`, and `definir-obra-musical`, and `production` has `abrir-vendas-na-tiqueteira` and `definir-lote-de-ingresso`. `garantir-ingresso` is in `opportunities`, as ADR 0056 says
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The music agent `booker` sells shows. A stand at a fashion fair goes to `desenvolvimento-de-negocios`, in `opportunities`. The production agent `contratante-de-show` hires a show for an event
 - **Test Criteria**:

@@ -303,6 +303,17 @@ test("the tasks plugin has the skills of the task, the goals, and the priorities
   assert.ok(existsSync(join(ROOT, "plugins/tasks/assets/templates/historia-de-usuario.md")), "historia-de-usuario")
 })
 
+test("the record of a decision sits in meetings and the ticket of an event in opportunities (#884)", () => {
+  const moved: Record<string, string[]> = {
+    meetings: ["formalizar-decisao"],
+    opportunities: ["garantir-ingresso"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
