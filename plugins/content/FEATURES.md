@@ -246,6 +246,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reads in full what the project's knowledge base says about the network before writing, and links each source
   - Fits the hook in the part the network shows before "more", and shows that part in the answer
   - Checks whether the post is already out before writing and compares the published caption with the suggested one
+  - Credits who wears the product and who took the photos, and keeps a product that is not for sale in the credits at the end
+  - Says in one line that the post has alternative text, only when every image has it
   - Takes the tagged location from the record of the recording and asks for a chosen cover before the post goes out
   - Shows `Diferencial da marca`, when set, on product posts
 - **Test Criteria**:
