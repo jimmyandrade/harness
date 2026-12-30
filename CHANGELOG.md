@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.0](https://github.com/jimmyandrade/harness/compare/v2.2.0...v2.3.0) (2026-12-30)
+
+
+### Features
+
+* **criar-imagem-para-rede-social:** save the final image without loss ([#2385](https://github.com/jimmyandrade/harness/issues/2385)) ([8172e71](https://github.com/jimmyandrade/harness/commit/8172e7182fc929deeea77fdacb48620c899526ca))
+* **criar-imagem-para-rede-social:** show a before and after when swapping a photo ([#2382](https://github.com/jimmyandrade/harness/issues/2382)) ([f61e7fc](https://github.com/jimmyandrade/harness/commit/f61e7fc50d983b6db4291aae2eb4e2ba4aa56091))
+* **planejar-calendario-de-conteudo:** date a late post by the day it goes out ([#2384](https://github.com/jimmyandrade/harness/issues/2384)) ([b40394c](https://github.com/jimmyandrade/harness/commit/b40394c29ac33b0ededbba41260cbe17a325b970))
+
 ## [2.2.0](https://github.com/jimmyandrade/harness/compare/v2.1.0...v2.2.0) (2026-12-30)
 
 
