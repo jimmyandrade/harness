@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
@@ -114,7 +114,7 @@ Quando o tema permitir, faça do carrossel um material de consulta, como um chec
 
 Quando existe um Reel sobre o mesmo tema, o carrossel o continua: aprofunda com explicação, etapas, detalhes ou exemplos, mantém a promessa dele e usa um CTA coerente com o dele.
 
-As fotos seguem a `Linha editorial das peças`, e a repetição de foto segue `criar-imagem-para-rede-social`. Não misture cena com pessoa e foto de produto isolado, nem alguns slides de um look com o resto de outro, a não ser que o tema peça.
+As fotos seguem a `Linha editorial das peças`, e a repetição de foto e a anotação do que a pessoa disse dela seguem `criar-imagem-para-rede-social`. Não misture cena com pessoa e foto de produto isolado, nem alguns slides de um look com o resto de outro, a não ser que o tema peça.
 
 Os slides de `Slides em vídeo` são vídeo, e o último fecha com o CTA em movimento.
 Nele, a foto também fica parada: o que se move é o logotipo, o texto ou a luz, num ciclo sem emenda.

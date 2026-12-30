@@ -183,6 +183,7 @@ flowchart LR
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
   publicar_post_no_instagram --> contornar_falha_de_ferramenta
   publicar_post_no_instagram --> criar_carrossel_do_instagram
+  publicar_post_no_instagram --> criar_imagem_para_rede_social
   publicar_post_no_instagram --> escrever_legenda_do_post
   publicar_post_no_instagram --> planejar_calendario_de_conteudo
   publicar_post_no_instagram --> usar_gerenciador_de_senhas

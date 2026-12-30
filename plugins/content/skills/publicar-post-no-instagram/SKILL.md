@@ -4,10 +4,11 @@ description: Monta no site do Instagram um carrossel ou uma imagem única já ap
 compatibility: Precisa de internet e de um navegador em que a pessoa já entrou no perfil da marca.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - contornar-falha-de-ferramenta
     - criar-carrossel-do-instagram
+    - criar-imagem-para-rede-social
     - escrever-legenda-do-post
     - planejar-calendario-de-conteudo
     - usar-gerenciador-de-senhas
@@ -87,7 +88,7 @@ Feche o aviso, abra o post pela grade do perfil e compare com o aprovado: a orde
 
 O colaborador recebe um convite, e o post mostra que ele ainda não aceitou. Avise a pessoa, porque só com o aceite o post aparece também no perfil dele.
 
-Registre na lista de posts o link, a data, a hora e o status de publicado, como `planejar-calendario-de-conteudo` conta um post no ar. Diga o que fica para o aplicativo, como marcar os produtos.
+Registre na lista de posts o link, a data, a hora e o status de publicado, como `planejar-calendario-de-conteudo` conta um post no ar. Anote em cada foto onde ela saiu, como `criar-imagem-para-rede-social` manda. Diga o que fica para o aplicativo, como marcar os produtos.
 
 ## Problemas comuns
 
