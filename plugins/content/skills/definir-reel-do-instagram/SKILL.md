@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.1"
+  version: "0.21.0"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Perfis por praça": "não"
 # `Formato do Reel` é o nome do registro do Reel na lista de formatos. Vazio quer dizer que a skill busca o formato de Reel do canal Instagram nessa lista e pergunta quando acha mais de um.
 "Formato do Reel": ""
+# `Linha editorial das peças` é `Global`: o mesmo nome e um valor só, para todas as habilidades. Lista o que a marca decidiu mostrar e evitar nas peças orgânicas, como ["cena com pessoa, que vende um estilo de vida", "sem preço nem nome de produto na arte"]. Vazia, vale só a estratégia de conteúdo.
+"Linha editorial das peças": []
 ```
 ## Instruções
 
@@ -86,7 +88,7 @@ O roteiro vem de `definir-roteiro-de-video`, com a largura e a altura do formato
 
 O Reel busca quem ainda não segue o perfil: ensina ao menos uma coisa curta ou dá uma informação útil e nova, num assunto central que represente a marca, assinado por ela, e dá um motivo para acompanhar o perfil.
 
-O CTA liga o conteúdo a uma peça, um benefício ou uma ocasião real, sem virar anúncio frio.
+O CTA liga o conteúdo a uma peça, um benefício ou uma ocasião real, sem virar anúncio frio. O Reel inteiro segue a `Linha editorial das peças`: se um vídeo pronto a contraria, diga em quê antes de propor a data.
 
 Para revisar um Reel que já existe, leia a página inteira antes de mudar: o corpo, as duas legendas, as hashtags e as observações editoriais. O que uma pessoa escreveu fica. Trecho do corpo sem autoria clara conta como humano. Para cada item que muda, entre gancho, roteiro, legenda, hashtags e CTA, mostre o antes, o depois e o que melhora: mais claro, mais curto, mais cativante ou dentro dos critérios de publicação. Item que não melhora fica como está. Grave só com o sim da pessoa. Trocar um trecho humano pede o sim para aquele trecho.
 

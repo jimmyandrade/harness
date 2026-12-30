@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.21.0"
   related:
     - procurar-fonte-de-dados
     - escrever-legenda-do-post
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
+# `Linha editorial das peças` é `Global`: o mesmo nome e um valor só, para todas as habilidades. Lista o que a marca decidiu mostrar e evitar nas peças orgânicas, como ["cena com pessoa, que vende um estilo de vida", "sem preço nem nome de produto na arte"]. Vazia, vale só a estratégia de conteúdo.
+"Linha editorial das peças": []
 ```
 ## Instruções
 
@@ -83,6 +85,7 @@ Leia o modelo de saída `roteiro-de-video` quando for gerar a saída.
 - A tensão acontece em situações que o público da marca reconhece na própria vida.
 - O fechamento entrega uma moral que dá para aplicar, sem palestra nem autoajuda.
 - Humor só quando ligado ao nicho, e o vídeo ainda ensina ou conta algo útil.
+- A cena, a fala e o texto na tela seguem a `Linha editorial das peças`. Quando ela pede estilo de vida, o vídeo mostra alguém vivendo o momento, sem preço nem nome de produto na tela.
 - Corte o que não acrescenta informação, desejo ou prova.
 - Cada fala vai em blockquote, com a marcação entre colchetes antes do texto falado. A marcação serve à gravação, à direção e à voz gerada por IA.
 - A marcação é específica: nomeia quem fala, o tom, o ritmo, o volume, a palavra da ênfase e o ponto da pausa. Tom genérico, como normal, neutro, natural ou "no tom da marca", não serve.

@@ -59,6 +59,9 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Shows a labeled before and after of the piece before asking to swap a photo, and checks where the photo was already published
   - Delivers a story sequence as a table with the order, file, product tag, sticker, and a caption with an invitation for every story
   - Saves the final image as a lossless PNG at the exact size of the format, or as JPEG when the publishing API requires it, and checks it against `Aparelhos de publicação`
+  - Keeps each story sticker at the size and place of `Espaço das figurinhas nos Stories`, and fits the photo around it, with an empty drawn space and a version without it
+  - Follows `Linha editorial das peças`, writes a deadline with its date, and tags only products in stock
+  - Writes the feedback on each photo, and where it was published, in `Registro das fotos`, without removing what is there
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A real image is created with the skill
@@ -157,6 +160,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Takes the default author profile from the Instagram profile linked to `Empresa do negócio` in the list of companies, or, with `Perfis por praça` set to `sim`, from the list of social profiles by the place of the Reel, and asks when either is missing
   - Defines the voice before writing or changing the script: the speaker owns the lines, the author profile owns the caption, the delivery notes name the speaker, the call to action points to the author profile, and only the profiles the person named are tagged
   - Writes for people who do not follow the profile yet: teaches one thing, signs as the brand and gives a reason to follow
+  - Says where a finished video goes against `Linha editorial das peças` before proposing a date
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, registering only the idea, publishing the post, and creating a carousel
@@ -197,6 +201,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Writes a hook that pays off in the same video, a contrast, a turn, an applicable moral and a minimum version to record
   - Takes the story of a person from `extrair-historia`, without changing its facts or its moment of change, and places the message right after the emotional peak
   - Writes the line breaks of the on-screen text by meaning, never splitting a hyphenated word, and leaves the preview, the zones and the final edit to editar-video-curto
+  - Follows `Linha editorial das peças` in the scenes, the lines, and the on-screen text
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses choosing words in the tone of voice, writing the caption, registering the post, and generating the video with AI
