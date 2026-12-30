@@ -14,6 +14,8 @@ Leia cada valor nos parâmetros das instruções do projeto: primeiro na entrada
 ```yaml
 # `Idioma das respostas` é o idioma de toda resposta à pessoa.
 "Idioma das respostas": "português do Brasil"
+# `Modo de aprendizado` é `não`, `perguntar` ou `sim`, e vale para o projeto inteiro. `não` não grava lição. `perguntar` e `sim` gravam a lição e abrem o pull request, sem perguntar se a pessoa quer o commit.
+"Modo de aprendizado": "perguntar"
 ```
 
 ## Abertura e fechamento
@@ -60,6 +62,14 @@ Uma ferramenta que falha ou falta não é motivo para perguntar: tente antes os 
 Uma tarefa que uma habilidade cobre passa por ela: à mão, o registro sai sem os campos e as fontes que ela exige. Procure-a no catálogo conectado, porque a lista inicial da sessão pode não trazê-la.
 
 Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
+
+## Depois de uma habilidade
+
+Ao terminar a tarefa de uma habilidade, siga `Modo de aprendizado`. A regra vale para toda habilidade, e nenhuma precisa repeti-la.
+
+A lição vem do que a execução mostrou: um resultado inconsistente, uma chamada que falhou ou uma correção da pessoa. Sem lição, encerre sem falar dela.
+
+Com `não`, encerre. Com `perguntar` ou `sim`, siga `evoluir-habilidade`, que grava a lição na habilidade que rodou.
 
 ## Registro da mudança num registro
 
