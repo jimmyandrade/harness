@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -28,6 +28,12 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Área máxima do texto (%)": 25
 # `Aparelhos de publicação` lista os modelos de celular de quem publica. Vazia, confira só pelo tamanho da rede.
 "Aparelhos de publicação": []
+# `Linha editorial das peças` é `Global`: o mesmo nome e um valor só, para todas as habilidades. Lista o que a marca decidiu mostrar e evitar nas peças orgânicas, como ["cena com pessoa, que vende um estilo de vida", "sem preço nem nome de produto na arte"]. Vazia, vale só a estratégia de conteúdo.
+"Linha editorial das peças": []
+# `Espaço das figurinhas nos Stories` guarda a posição e o tamanho de cada figurinha, em px de 1080 x 1920, lidos num print do aplicativo, como {"enquete de 3 opções": {"x": 100, "y": 560, "largura": 660, "altura": 480}}. Vazio, siga o Passo 5 para medir.
+"Espaço das figurinhas nos Stories": {}
+# `Registro das fotos` é onde fica o histórico de cada foto do acervo: a avaliação, o motivo e onde ela saiu.
+"Registro das fotos": "descrição da foto no acervo"
 # `Habilidade de tom de voz` vazia quer dizer que o texto da peça segue só esta habilidade.
 "Habilidade de tom de voz": ""
 ```
@@ -54,6 +60,10 @@ Defina o objetivo, a etapa do funil, o público, o canal, o posicionamento e a p
 
 Consulte as `Referências da identidade visual`: cores, tipografia, formas, texturas, imagens, logotipo e nível de maximalismo seguem a marca, salvo quando a pessoa pedir outra coisa.
 
+A peça orgânica segue a `Linha editorial das peças`. Quando ela pede estilo de vida, a cena mostra alguém vivendo o momento, e o produto aparece pela marcação da rede, não pelo texto da arte. Foto sem pessoa nem relação com a cena, só para preencher a sequência, não entra. O anúncio pago pode pedir outra coisa: pergunte.
+
+Prazo escrito na arte leva a data, como "até quarta, 30/12", e não "hoje" nem "amanhã" sozinhos. O story fica 24 horas no ar, e quem o vê no dia seguinte entende o dia errado.
+
 Escolha uma única mensagem principal, a hierarquia, o foco, uma ação e os elementos de apoio. Sem excesso de chamadas, selos ou elementos que concorrem.
 
 O texto embutido é curto, de leitura rápida, e ocupa no máximo a `Área máxima do texto (%)`. Gancho e chamada que vendem seguem `escrever-copywriting`, e as palavras, a `Habilidade de tom de voz`.
@@ -67,6 +77,15 @@ Peça com foto do acervo da pessoa não gera outra: escolha a foto e monte a com
 Antes de sugerir uma foto, procure onde ela já saiu, em qualquer formato, como carrossel, feed ou Stories. O registro do projeto e as publicações da rede dizem isso. Foto que já saiu só entra se a pessoa souber: diga em que publicação e em que posição.
 
 Monte a peça com a foto antes de sugerir. Se o texto ou a figurinha cobre o rosto, descarte a foto e procure outra.
+
+No story com enquete, caixinha, reação ou produto marcado, monte a arte em volta da figurinha:
+
+- O tamanho e o lugar são os de `Espaço das figurinhas nos Stories`, iguais em toda a sequência. Quem se ajusta é a foto. Não sugira diminuir a figurinha, que perde leitura.
+- Sem a medida, estime, diga que é estimada e peça um print da prévia no aplicativo. Meça no print, passe para 1080 x 1920 e proponha guardar a medida no parâmetro. O número de opções e o nome do produto mudam o tamanho.
+- A borda da figurinha fica na mesma linha vertical do começo do texto. Texto à esquerda se lê melhor.
+- Desenhe a vaga: um retângulo claro e discreto, uns 16 px menor que a figurinha, sem palavra dentro. A rede pode não mostrar a figurinha na web, e o que está escrito na vaga aparece.
+- O rosto, o texto e a vaga não se sobrepõem. O pé da tela fica livre para a legenda.
+- Entregue também a versão sem vaga, para publicar sem a figurinha.
 
 Grave a peça final sem perda: PNG de 8 bits, em sRGB, sem transparência, no tamanho exato do formato, que nos Stories é 1080 x 1920. A rede comprime de novo ao publicar, e o PNG evita que haja outra perda antes dela. Um arquivo maior não melhora: a rede reduz e comprime mais. Quando a publicação é por uma API que só aceita JPEG, como a do Instagram, grave o JPEG na qualidade mais alta que cabe no limite dela e diga por quê.
 
@@ -93,6 +112,8 @@ Para trocar a foto de uma peça, envie uma imagem de antes e depois na mesma men
 
 Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
 
+A coluna Marcar traz só peça em estoque. Consulte o estoque de cada peça que aparece na foto e diga qual ficou de fora e por quê.
+
 Uma sequência de stories sai numa tabela com as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda. Toda linha tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda da tabela.
 
 A legenda de um story tem no máximo 35 caracteres, contados por comando, com espaços e emojis. O Instagram corta a legenda longa com reticências, e o convite, que fica no fim, é o que some.
@@ -103,7 +124,20 @@ Toda tabela, inclusive a de uma resposta curta, leva em cada linha o link do arq
 
 Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
+### Passo 8
+
+Anote no `Registro das fotos` cada avaliação que a pessoa fizer, com o motivo dito, a data e a peça. Sem motivo, escreva que ela não disse. Confirmada a publicação, acrescente a data, a hora, o canal, o formato, a posição na sequência e o link. O que saiu pode diferir da cartela: confira a foto na rede antes de anotar.
+
+Acrescente ao fim e mantenha o texto que já está lá. Releia depois de gravar. O registro fica fora desta máquina, para outra sessão ler. Sem acesso a ele, entregue o texto pronto para a pessoa colar.
+
 ## Problemas comuns
+
+### Vaga com palavra dentro
+
+Se você escrever "etiqueta" ou "enquete" na vaga, quem vê pela web lê essa palavra no meio da arte.
+
+1. Deixe a vaga vazia e discreta.
+2. Olhe a arte sem a figurinha: ela não pode parecer defeito.
 
 ### Troca de foto só pelo número
 
