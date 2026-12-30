@@ -3,10 +3,9 @@ name: comunicar-novidade-do-produto
 description: Use essa habilidade sempre que um PR for mesclado, alguém perguntar o que há de novo no produto para quem o usa ou for rodar um reparo ou migração de dados que o público usa, mesmo sem dizer novidade, para decidir se há o que contar e escrever o comunicado sem termos técnicos. NÃO use para a descrição do PR, o changelog nem release notes técnicas.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - enviar-mensagem-no-whatsapp
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
 ---
 
@@ -28,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Idioma do comunicado": "português"
 # De preferência, `Habilidade de tom de voz` vem preenchida nas instruções do projeto. Vazia, ela só não foi informada: não quer dizer que o projeto não tem uma.
 "Habilidade de tom de voz": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -94,10 +92,6 @@ Sem essa ferramenta, ou com o canal vazio, o rascunho mostrado é o texto pronto
 ### Passo 5
 
 Depois de publicar, comente em cada PR comunicado o registro: o canal, a data e a hora da publicação. Esse comentário é o que a próxima sessão procura no Passo 1.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

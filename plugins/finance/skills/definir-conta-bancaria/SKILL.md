@@ -5,11 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.2.0"
   related:
     - definir-empresa
     - definir-pessoa
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
 ---
@@ -26,7 +25,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade de venda": ""
 # `Chave Pix nos dados para pagamento` com `obrigatória` faz os dados para pagamento, enviados a quem vai pagar, levarem a chave Pix principal da conta. Com `opcional`, a chave entra só se já estiver cadastrada.
 "Chave Pix nos dados para pagamento": "opcional"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -67,10 +65,6 @@ Grave o número da conta e o dígito nos campos próprios, se a lista os separa.
 O histórico da conta fica nos comentários da página, nunca no corpo. Histórico é envio dos dados a alguém, teste de ativação, transferência esperada ou recebida, uso da conta num evento, mudança de titular, e-mail ou telefone vinculado à conta sem campo próprio, e a diferença para outra conta parecida. Cada fato é um comentário que começa com a data do fato e cita a origem. O corpo da página fica vazio.
 
 Se encontrar histórico no corpo, copie para comentários datados, confira os comentários e só então peça para limpar o corpo. Menção a outra página no comentário usa o ID da página, sem a URL. Depois de comentar, leia os comentários e confira se cada menção abre a página certa.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

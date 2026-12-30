@@ -4,14 +4,13 @@ description: Diz em que etapa do funil um caso está e qual evidência sustenta 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - abordar-contato
     - atender-cliente
     - definir-feedback-de-cliente
     - definir-negociacao
     - definir-recurso-de-aprendizado
-    - evoluir-habilidade
     - registrar-funil-da-expografia
 ---
 
@@ -27,7 +26,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Recursos de aprendizado do funil": []
 "Recursos do funil de venda ao cliente final": []
 "Recursos do funil de experiência do cliente": []
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -73,10 +71,6 @@ flowchart LR
 ```
 
 O funil, a etapa e a evidência entram na resposta final sempre que esta habilidade é usada, mesmo quando a entrega principal é só uma mensagem pronta para copiar e enviar. Na etapa incerta, diga também o que falta saber.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

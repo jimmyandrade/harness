@@ -4,20 +4,16 @@ description: Tira o fundo de uma imagem e grava um PNG transparente sem aura. Us
 compatibility: Precisa de Python 3 e, para o script, de um macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - escolher-ferramentas-de-imagem
-    - evoluir-habilidade
 ---
 
 # Recortar fundo de imagem
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -55,10 +51,6 @@ Aura que sobra em objeto de cor saturada, como vermelho, laranja ou amarelo, sai
 ### Passo 4
 
 Entregue o PNG num arquivo novo, sem escrever por cima do original, e diga qual caminho usou e o que não saiu.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

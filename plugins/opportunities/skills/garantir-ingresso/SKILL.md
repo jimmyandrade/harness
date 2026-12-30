@@ -4,7 +4,7 @@ description: Garante o ingresso de um evento na tiqueteira, grátis ou pago, pel
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   aliases:
     - fazer-inscricao
   related:
@@ -16,7 +16,6 @@ metadata:
     - definir-empresa
     - redigir-com-tom-de-voz
     - abrir-vendas-na-tiqueteira
-    - evoluir-habilidade
 ---
 
 # Garantir ingresso
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "CNPJ na inscrição da empresa": "perguntar"
 # `Avisar quem se apresenta` é `perguntar`, que oferece avisar a palestrante, a facilitadora ou a atração que a pessoa vai, ou `não`.
 "Avisar quem se apresenta": "perguntar"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -124,7 +122,7 @@ Sem aviso, ofereça avisar que a pessoa vai prestigiar. Quando o convite veio de
 
 ### Passo 8
 
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`. Cada campo do checkout que não estava na tabela do Passo 4 entra nela, com a fonte que respondeu.
+Cada campo do checkout que não estava na tabela do Passo 4 entra nela, com a fonte que respondeu.
 
 ## Problemas comuns
 

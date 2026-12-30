@@ -3,12 +3,11 @@ name: perfilar-tom-de-voz
 description: Perfila o tom de voz de uma pessoa ou de um canal a partir de uma amostra real de mensagens e registra os padrões no vocabulário, com a etiqueta da pessoa ou do canal. Usada quando a pessoa pede para perfilar como alguém conversa ou o tom de um canal, e sempre que entrega o histórico de uma conversa. Não serve para escrever texto, cadastrar um termo solto nem perfilar sem pedido nem entrega de histórico.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - definir-negociacao
     - definir-vocabulario
     - enviar-mensagem-no-whatsapp
-    - evoluir-habilidade
     - redigir-com-tom-de-voz
     - rotular-conversa
     - validar-plano-de-vocabulario
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Onde guardar o resumo do tom": ""
 # `Rótulo de perfilamento em andamento` marca a conversa enquanto o perfil ainda aprende com cada mensagem nova. Liga ao começar e desliga ao finalizar. Vazio, não rotula.
 "Rótulo de perfilamento em andamento": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -91,10 +89,6 @@ Conteúdo de conversa privada serve para derivar o padrão e para dar exemplo ao
 ### Passo 7
 
 Com histórico entregue, registre-o na mesma rodada, por `definir-negociacao`, sem duplicar o que já está. Ao terminar, diga o que o perfil registrou, o que o histórico persistiu e o que ficou de fora, com o motivo.
-
-### Passo 8
-
-Siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

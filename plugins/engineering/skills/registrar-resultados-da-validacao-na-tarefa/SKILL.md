@@ -3,12 +3,11 @@ name: registrar-resultados-da-validacao-na-tarefa
 description: Registra na tarefa, num comentário só, os resultados da validação de cada etapa (local, preview do PR, pré-produção e produção), com o endereço do ambiente, para comprovar que foi testada. Usada quando a tarefa muda de etapa ou um teste novo roda, mesmo sem dizer comentar. Não serve para escrever a descrição, mudar o status nem registrar evidência visual.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   aliases:
     - registrar-validacao-na-tarefa
   related:
     - criar-pull-request
-    - evoluir-habilidade
     - pedir-revisao-de-pr-no-slack
     - preparar-tarefa-do-pull-request
     - registrar-evidencia-visual
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Navegadores da validação": ["Chrome", "Firefox", "Safari"]
 # `Destinos do endereço do ambiente` lista onde o endereço do ambiente da etapa entra, em toda etapa depois da local.
 "Destinos do endereço do ambiente": ["tarefa", "mensagem do Slack", "issue do GitHub", "descrição do PR"]
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -120,10 +118,6 @@ A ferramenta de comentário edita o seu e não apaga nenhum.
 Releia o comentário publicado e confira que o texto e os links estão como você escreveu.
 Se a descrição da tarefa ficou com uma frase que o comentário tornou velha, como "o passo manual ainda não foi feito", diga qual é e proponha a edição.
 Devolva o link direto do comentário.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

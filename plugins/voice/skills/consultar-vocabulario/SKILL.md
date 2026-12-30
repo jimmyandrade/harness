@@ -3,22 +3,18 @@ name: consultar-vocabulario
 description: Use essa habilidade sempre que, antes de escrever ou conferir um texto da marca, for preciso ler o vocabulário do tom de voz, por palavra e por expressão inteira, com as tags de quem fala, do evento e do canal, mesmo sem dizer glossário. NÃO use para cadastrar ou corrigir termo, escrever o texto, nem decidir o nível de um termo.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - redigir-com-tom-de-voz
     - definir-vocabulario
     - procurar-variacao-de-termo
-    - evoluir-habilidade
 ---
 
 # Consultar vocabulário
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -43,10 +39,6 @@ Classifique o texto: a resposta traz o nível de cada palavra em `words` e o de 
 Leia a linha inteira de cada termo permitido com ressalva, em especial o `when`. A palavra ou a frase só vale no contexto que o `when` descreve: a classificação não o aplica, e a leitura é sua. Um termo permitido só nesse contexto não é permitido fora dele.
 
 Devolva, por termo, se a gente usa, evita ou não usa, a troca recomendada de quem é evitado e o `when` de quem tem ressalva.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

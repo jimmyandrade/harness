@@ -4,11 +4,10 @@ description: Prevê o tempo de uma viagem de carro pelo histórico do mesmo trec
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
   related:
     - acompanhar-veiculo
     - definir-viagem
-    - evoluir-habilidade
     - organizar-ponto-de-contato
     - sincronizar-cronograma
     - escrever-data
@@ -22,7 +21,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Folga mínima em minutos` é o tempo que a previsão soma para imprevisto na estrada, como chuva, acidente e fila.
 "Folga mínima em minutos": "60"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -58,10 +56,6 @@ Quando a previsão do aplicativo e a sua diferirem, mostre as duas e a diferenç
 ### Passo 7
 
 Ao fim de cada trecho, peça a hora de saída, as paradas, com local, duração e motivo, e a hora de chegada. Grave no cronograma uma linha por saída, por parada e por chegada, seguindo `definir-viagem`. A leitura do computador de bordo vai na página do veículo, seguindo `acompanhar-veiculo`. Não invente hora.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

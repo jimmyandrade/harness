@@ -4,14 +4,13 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.2"
+  version: "0.20.0"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
     - definir-roteiro-de-video
     - escrever-legenda-do-post
     - planejar-calendario-de-conteudo
-    - evoluir-habilidade
   models:
     - reel-do-instagram
 ---
@@ -34,7 +33,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Perfis por praça": "não"
 # `Formato do Reel` é o nome do registro do Reel na lista de formatos. Vazio quer dizer que a skill busca o formato de Reel do canal Instagram nessa lista e pergunta quando acha mais de um.
 "Formato do Reel": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -140,10 +138,6 @@ Valide antes de mostrar. Corrija e repita até passar.
 Leia o modelo de saída `reel-do-instagram` quando for gerar a saída.
 
 Mostre também o link da página, o status, as contagens e o que ficou pendente.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

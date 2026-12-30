@@ -3,7 +3,7 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.20.3"
+  version: "0.21.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -20,7 +20,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Idioma das instruções do projeto": "português do Brasil"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -90,10 +89,6 @@ Para cada trecho que sai, crie ou atualize o destino antes de apagar daqui. Depo
 ### Passo 6
 
 Rode a checagem de skills de novo. Se passar do limite, volte ao Passo 2 e tire mais. Repita até passar.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,7 +3,7 @@ name: investigar-problema
 description: Conduz a investigação de um problema, como um acesso bloqueado, um cadastro que falha em portal alheio ou um erro, com tarefa, fatos e hipóteses, e oferece artigo e post-mortem. Use sempre que alguém relatar um problema, como um preço errado, ou pedir "investigue isso" com um link, antes de ler. NÃO use para escrever o artigo, o post-mortem nem corrigir código.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - procurar-tarefa
     - definir-tarefa
@@ -17,7 +17,6 @@ metadata:
     - enviar-mensagem-no-whatsapp
     - enviar-email
     - usar-whatsapp-web
-    - evoluir-habilidade
 ---
 
 # Investigar problema
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "post-mortem"
 # `Destino do dossiê` é o nome do banco ou do espaço, no sistema de conhecimento conectado, onde o dossiê de um problema em portal de outra empresa fica. Vazio, o dossiê vai na tarefa da investigação.
 "Destino do dossiê": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -132,10 +130,6 @@ Ao terminar, pergunte se a pessoa quer cada item de `Registros ao fim da investi
 O artigo segue `definir-artigo-da-base-de-conhecimento` e o post-mortem segue `definir-post-mortem`, do plugin `engineering`.
 Sem o plugin, escreva o post-mortem com o que aconteceu, o impacto, a linha do tempo, a causa e as ações, sem culpar ninguém.
 Escreva só o que a pessoa escolher. Investigação sem causa achada também pergunta: o post-mortem registra o que se sabe.
-
-### Passo 6
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

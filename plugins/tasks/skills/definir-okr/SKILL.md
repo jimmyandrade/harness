@@ -4,11 +4,10 @@ description: Cria, revisa e atualiza os objetivos e os key results de uma área 
 compatibility: Precisa de Python quando a execução é local.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - definir-medicao-de-metrica
     - definir-tarefa
-    - evoluir-habilidade
 ---
 
 # Definir OKR
@@ -31,7 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Diminuir"
 # `Fontes da estratégia` lista as páginas com a estratégia, a tática, a cultura e o planejamento que cada objetivo segue; vazia quer dizer que a pessoa indica na execução.
 "Fontes da estratégia": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -202,10 +200,6 @@ Toda mudança no valor-alvo, na data-alvo ou na métrica de um key result já gr
 O histórico fica nos comentários da página do key result quando a fonte de dados é o Notion, e no lugar equivalente a comentário nas outras fontes. Nunca vai para o corpo da página nem para uma propriedade, como as observações.
 Cada entrada é um comentário novo, com a data, o valor anterior, o valor novo e o porquê, nas palavras da pessoa, sem editar nem apagar os comentários antigos.
 Sem o porquê, pergunte antes de gravar a mudança.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

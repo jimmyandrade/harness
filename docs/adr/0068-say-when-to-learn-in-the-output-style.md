@@ -22,9 +22,12 @@ ADR 0025 takes the learning loop out of the skills and puts it in the project in
 - The `AGENTS.md` of the core only sets `Modo de aprendizado` in `Global`.
 - `perguntar` and `sim` record the lesson and open the pull request, as they do today. `não` records nothing. No new question is added.
 - A run with no lesson ends without a word about it.
-- The skills keep their own step until the next change, which removes it. Until then the rule is said twice, with the same result.
+- No skill has the parameter or the last step, and the checker rejects both. Only `evoluir-habilidade` declares the parameter, because it follows it.
+- A skill left without parameters keeps the section, with the sentence `Esta habilidade não tem parâmetros.` in place of the block.
+- The skill graph draws `evoluir-habilidade` again. ADR 0025 hid it because every skill pointed to it.
 
 ## Consequences
 
-- A project that uses neither the output style nor the section of the model has no reminder once the step leaves the skills.
+- A project that uses neither the output style nor the section of the model has no reminder.
+- A value of `Modo de aprendizado` under the name of a skill stops working, and only `Global` counts.
 - Changing how learning works is one edit in the style and one in the model.

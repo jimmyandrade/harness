@@ -3,10 +3,9 @@ name: organizar-emails
 description: Organiza e-mails por BASB e separa pessoal, trabalho e misto. Usada quando a pessoa quer triar a caixa, etiquetar ou configurar filtros. Não serve para responder mensagens, lançar despesas nem acompanhar veículos.
 metadata:
   author: jimmyandrade
-  version: "0.27.1"
+  version: "0.28.0"
   related:
     - procurar-email
-    - evoluir-habilidade
     - definir-obrigacao-financeira
     - lancar-despesa-pessoal
     - lancar-despesa-da-empresa
@@ -66,7 +65,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Critério de parada da árvore": "a primeira pergunta que bater decide"
 "Quando nenhuma pergunta da árvore bate": "perguntar à pessoa"
 "Registrar a regra nova na árvore": "sim"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -247,10 +245,6 @@ Checklist de conclusão:
 - [ ] Resultado lido de volta, sem arquivamento ou leitura indevidos.
 - [ ] Nenhuma conversa processada sem etiqueta de usuário, conferido na `Consulta de e-mails sem etiqueta`.
 - [ ] Ações pendentes e esperadas listadas, quando `Levantar itens de ação` pede.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

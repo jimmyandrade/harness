@@ -3,7 +3,7 @@ name: delegar-aviso-de-plataforma
 description: Transforma cada aviso de plataforma onde o negócio vende ou divulga, como campanha de vendas, missão de LIVE, regra nova ou pendência da conta, em campanha, tarefa ou política com responsável e prazo. Usada quando a triagem acha um aviso de marketplace, rede social ou loja virtual. NÃO serve para oportunidade de evento, posts nem decidir a participação.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.5.0"
   related:
     - organizar-emails
     - definir-campanha-de-conteudo
@@ -11,7 +11,6 @@ metadata:
     - procurar-tarefa
     - definir-politica
     - rotular-conversa
-    - evoluir-habilidade
 ---
 
 # Delegar aviso de plataforma
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
 # `Antecedência da tarefa`: quantos dias antes do fim da inscrição, ou do início da campanha quando não há inscrição, a tarefa vence, salvo prazo da plataforma mais cedo.
 "Antecedência da tarefa": 7
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -68,10 +66,6 @@ O estado da conversa segue `rotular-conversa`. A conversa delegada fica com aç�
 ### Passo 4
 
 Relate cada aviso numa linha: o tipo, o que foi criado ou atualizado, com o link, o responsável e o prazo no `Formato da data com dia da semana`. A campanha com janela passada aparece como perdida, com a próxima edição quando o aviso a cita, para o planejamento seguinte.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

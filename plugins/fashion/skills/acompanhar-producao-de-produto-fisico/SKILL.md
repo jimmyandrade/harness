@@ -5,14 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.1"
+  version: "0.11.0"
   aliases:
     - acompanhar-producao-de-produto
     - acompanhar-producao-de-peca
   related:
     - anexar-arquivo-no-notion
     - definir-tarefa
-    - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
     - procurar-fonte-de-dados
@@ -27,7 +26,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 Os nomes dos bancos e das propriedades são do negócio e ficam nas instruções do projeto. Esta habilidade só declara os parâmetros e não traz valor. Banco sem valor: use `procurar-fonte-de-dados`. Propriedade sem valor: pergunte uma vez e pare, sem usar um nome suposto.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # Bancos.
 "Banco de produtos": ""
 "Banco de variações e produção": ""
@@ -150,10 +148,6 @@ O status da produção é o macro do produto. Mude só quando a pessoa disser, o
 ### Passo 6
 
 Com `Ligação com o estoque` preenchida, siga o que ela diz. Vazia, não mova nem leia estoque, nem invente campo de estoque. Insumo segue `gerenciar-estoque`.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

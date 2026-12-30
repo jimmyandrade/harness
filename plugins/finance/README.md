@@ -39,6 +39,9 @@ flowchart LR
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
   end
+  subgraph core["Core"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     procurar_data_significativa["procurar-data-significativa"]
@@ -101,6 +104,7 @@ flowchart LR
     definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
+  atualizar_cadastro_fiscal --> evoluir_habilidade
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
@@ -177,6 +181,7 @@ flowchart LR
   definir_prestacao_de_contas --> procurar_email
   definir_prestacao_de_contas --> redigir_com_tom_de_voz
   definir_prestacao_de_contas --> usar_whatsapp_web
+  emitir_documento_oficial --> evoluir_habilidade
   enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
   enviar_comprovante_de_pagamento --> enviar_email
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
@@ -225,6 +230,7 @@ flowchart LR
   ler_pagamentos_da_plataforma --> cotar_hospedagem
   ler_pagamentos_da_plataforma --> definir_hospedagem
   ler_pagamentos_da_plataforma --> definir_viagem
+  ler_pagamentos_da_plataforma --> evoluir_habilidade
   ler_pagamentos_da_plataforma --> identificar_pagamento
   ler_pagamentos_da_plataforma --> lancar_despesa_da_empresa
   procurar_cnpj --> completar_despesa_de_compra

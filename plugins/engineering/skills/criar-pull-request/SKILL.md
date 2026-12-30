@@ -3,14 +3,13 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.48.1"
+  version: "0.49.0"
   models:
     - descricao-do-pr
   related:
     - atualizar-branch-do-pull-request
     - criar-commit
     - escrever-link
-    - evoluir-habilidade
     - fatiar-pull-request
     - mesclar-pull-request
     - registrar-evidencia-visual
@@ -57,7 +56,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Refatiar PR já aberto": ""
 # `Criar pull request ao terminar`: `rascunho`, `sim` ou `não`. O merge não entra aqui.
 "Criar pull request ao terminar": "rascunho"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -172,7 +170,7 @@ Diga se esta habilidade foi chamada.
 
 ### Passo 10
 
-Ao terminar, siga `sincronizar-status-da-tarefa` e depois `evoluir-habilidade` conforme `Modo de aprendizado`.
+Ao terminar, siga `sincronizar-status-da-tarefa`.
 
 ## Problemas comuns
 

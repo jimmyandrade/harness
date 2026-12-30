@@ -5,12 +5,11 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.2"
+  version: "0.5.0"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
     - definir-tecido
-    - evoluir-habilidade
     - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
 ---
@@ -22,7 +21,6 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-"Modo de aprendizado": "perguntar"
 # `Edição da NBR NM ISO 3758` é o ano da edição cujos símbolos a etiqueta usa.
 "Edição da NBR NM ISO 3758": "2026"
 # `Edição citada pelo regulamento técnico` é o ano da edição que o regulamento técnico de etiquetagem têxtil em vigor cita. Quando o regulamento passar a citar outra edição, mude este valor.
@@ -101,10 +99,6 @@ Termo de ofício que a cliente pode não conhecer vem no próprio item depois da
 Ao criar ou revisar o `Banco de cuidados`, cada cuidado fica na categoria do processo do símbolo, afirmativo ou negativo: "não secar em tambor" é de secagem em tambor, não de uma categoria de proibições. Corrija a categoria antes de usar o cuidado.
 
 Em cada categoria, o nível começa em 0 no mais brando e sobe de um em um, sem repetir nem pular. Ao mover um cuidado de categoria, refaça a sequência das duas.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

@@ -3,7 +3,7 @@ name: enviar-mensagem-no-slack
 description: Redige uma mensagem de Slack, num canal, thread ou DM, e entrega o rascunho com o link do destino. Só envia com a autorização explícita da pessoa. Usada quando a pessoa pede uma mensagem ou resposta no Slack. Não serve para achar conversa antiga nem cadastrar pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.19.0"
   related:
     - comparar-mensagem-enviada
     - formatar-texto-no-navegador
@@ -11,7 +11,6 @@ metadata:
     - definir-pessoa
     - definir-vocabulario
     - escrever-link
-    - evoluir-habilidade
     - pedir-revisao-de-pr-no-slack
     - enviar-mensagem-no-whatsapp
     - redigir-com-tom-de-voz
@@ -25,7 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Limite de rascunhos por canal` é quantos rascunhos você cria num mesmo canal nesta sessão, porque o Slack guarda poucos por canal.
 "Limite de rascunhos por canal": "1"
-"Modo de aprendizado": "perguntar"
 # `Emoji do título do post` é o shortcode que abre o título de um post novo, ou vazio para não ter emoji.
 "Emoji do título do post": ""
 # `PS no post novo` é `sim`, `não` ou `por canal`, e diz se o post termina com um PS pedindo para responder na thread.
@@ -191,10 +189,6 @@ Só depois de MCP conectado, MCP a conectar, CLI e API falharem, siga `formatar-
 ### Passo 7
 
 Quando a pessoa disser que enviou, ou que mandou do jeito que ela editou, siga `comparar-mensagem-enviada`.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

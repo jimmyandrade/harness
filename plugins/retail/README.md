@@ -35,6 +35,9 @@ flowchart LR
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
   end
+  subgraph core["Core"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
   end
@@ -157,6 +160,7 @@ flowchart LR
   escrever_texto_de_produto --> definir_vocabulario
   escrever_texto_de_produto --> diagnosticar_visibilidade_em_ia
   escrever_texto_de_produto --> escrever_copywriting
+  escrever_texto_de_produto --> evoluir_habilidade
   escrever_texto_de_produto --> extrair_historia
   escrever_texto_de_produto --> procurar_fonte_de_dados
   escrever_texto_de_produto --> publicar_produto_fisico
@@ -197,6 +201,7 @@ flowchart LR
   publicar_produto_fisico --> auditar_publicacao_do_produto
   publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
+  publicar_produto_fisico --> evoluir_habilidade
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda

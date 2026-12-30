@@ -4,13 +4,12 @@ description: Use essa habilidade sempre que for criar, revisar ou adaptar o rote
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.2"
+  version: "0.20.0"
   related:
     - procurar-fonte-de-dados
     - escrever-legenda-do-post
     - editar-video-curto
     - extrair-historia
-    - evoluir-habilidade
   models:
     - roteiro-de-video
 ---
@@ -29,7 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências de roteiro de vídeo": []
 # `Referências da estratégia de conteúdo` lista a página da fonte de dados e outras referências com a estratégia de conteúdo original da marca. Uma referência que a pessoa der no pedido vale junto. Sem nenhuma, o objetivo vem só da pessoa.
 "Referências da estratégia de conteúdo": []
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -139,10 +137,6 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] O áudio é licenciado ou recriado, e está no nicho.
 - [ ] Cada empecilho tem saída.
 - [ ] A persona segue `Arquétipos da marca`, do banco de peso acima de zero ou da lista, com o banco achado por `procurar-fonte-de-dados` quando falta, ou sai marcada como inferida.
-
-### Passo 7
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

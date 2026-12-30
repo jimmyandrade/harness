@@ -3,11 +3,10 @@ name: extrair-tarefas-da-reuniao
 description: Extrai os action items de uma reunião registrada e cria uma tarefa por item, sem duplicar, na sprint da data da reunião. Usada quando o status da reunião fica pronto para processar ou a pessoa pede as tarefas de uma reunião. Não serve para registrar a reunião, editar uma tarefa existente nem só saber se ela existe.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - definir-registro-de-reuniao
     - definir-tarefa
-    - evoluir-habilidade
     - identificar-duplicata
     - procurar-tarefa
 ---
@@ -23,7 +22,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Status da reunião em processamento": "Em processamento"
 "Status da reunião processada": "Concluída"
 "Status da tarefa nova": "Não iniciada"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -87,10 +85,6 @@ Crie cada tarefa nova com `definir-tarefa`: o título canônico, o `Status da ta
 ### Passo 7
 
 Mude o status da reunião para `Status da reunião processada`. Responda com uma linha por item: o título, criada ou já existente com o link, a sprint e o responsável. Diga a diferença de cada item parecido, a pergunta de cada item incerto, a pergunta de sprint de cada tarefa existente sem sprint e o aviso de sprint.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

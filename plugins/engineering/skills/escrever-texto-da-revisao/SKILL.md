@@ -3,10 +3,9 @@ name: escrever-texto-da-revisao
 description: Escreve o texto de uma revisão de pull request, o corpo e os comentários inline, no idioma da pessoa que recebe, com a postura de pergunta e o `@login` de quem abriu. Usada por quem publica uma revisão. Não serve para achar os problemas, decidir a ação da revisão nem publicar.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - definir-idioma-da-conversa
-    - evoluir-habilidade
     - levantar-contexto-do-pull-request
     - publicar-resposta-de-revisao
     - publicar-revisao-de-codigo
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Rótulo de prioridade no texto": "não"
 # `Abertura da revisão`: `versão curta e versão longa` escreve o par com os rótulos do vocabulário. `versão única` ou vazio escreve uma vez, sem rótulos. O vocabulário não cobre essa escolha.
 "Abertura da revisão": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -103,10 +101,6 @@ Separe o texto em parágrafos curtos, um por tema: onde está, o que acontece, c
 
 Devolva a quem chamou o corpo e cada comentário inline, com a linha de cada um, e o idioma escolhido com a base dele.
 Numa aprovação sem achado, devolva também o que foi conferido e o que não foi, fora do texto publicado.
-
-### Passo 4
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

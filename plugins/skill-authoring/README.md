@@ -21,6 +21,9 @@ flowchart LR
     revisar_habilidade["revisar-habilidade"]
     testar_habilidade["testar-habilidade"]
   end
+  subgraph core["Core"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -41,23 +44,29 @@ flowchart LR
   criar_habilidade --> criar_pull_request
   criar_habilidade --> definir_arquivos_da_habilidade
   criar_habilidade --> descrever_habilidade_ou_schema
+  criar_habilidade --> evoluir_habilidade
   criar_habilidade --> medir_habilidade
   criar_habilidade --> testar_habilidade
   definir_arquivos_da_habilidade --> criar_habilidade
   definir_instrucoes_do_projeto --> criar_habilidade
   definir_instrucoes_do_projeto --> escrever_link
+  definir_instrucoes_do_projeto --> evoluir_habilidade
   descrever_habilidade_ou_schema --> criar_commit
   descrever_habilidade_ou_schema --> criar_pull_request
+  descrever_habilidade_ou_schema --> evoluir_habilidade
   descrever_habilidade_ou_schema --> revisar_habilidade
   descrever_habilidade_ou_schema --> testar_habilidade
   medir_habilidade --> testar_habilidade
   migrar_habilidade_legada --> criar_habilidade
+  migrar_habilidade_legada --> evoluir_habilidade
   revisar_habilidade --> criar_commit
   revisar_habilidade --> criar_habilidade
   revisar_habilidade --> criar_pull_request
   revisar_habilidade --> descrever_habilidade_ou_schema
+  revisar_habilidade --> evoluir_habilidade
   revisar_habilidade --> testar_habilidade
   testar_habilidade --> descrever_habilidade_ou_schema
+  testar_habilidade --> evoluir_habilidade
   testar_habilidade --> medir_habilidade
   testar_habilidade --> revisar_habilidade
 ```

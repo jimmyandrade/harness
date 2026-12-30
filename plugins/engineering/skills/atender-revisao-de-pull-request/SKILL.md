@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.31.2"
+  version: "0.32.0"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -13,7 +13,6 @@ metadata:
     - criar-pull-request
     - escrever-link
     - escrever-teste
-    - evoluir-habilidade
     - fatiar-pull-request
     - fechar-pull-request
     - levantar-ambiente-do-repositorio
@@ -54,7 +53,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Rótulo de PR a rever": "question"
 # `Cópia de trabalho` é `Global` e cada skill pode sobrescrevê-lo. `worktree` trabalha num git worktree novo da `main`, nunca no clone da pessoa. Vazio trabalha onde a pessoa já está.
 "Cópia de trabalho": "worktree"
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -128,10 +126,6 @@ Antes de entregar, leia de novo as threads do PR. Cada ponto tratado tem a sua r
 Cite quem revisou em `@login`, como `mencionar-pessoa`, de `contacts`.
 
 Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por autor, e o que ficou esperando decisão. O relatório sai no `Idioma do relatório`, com cada PR como link, como manda `escrever-link`, e com `Agrupar o relatório por prioridade` em `sim` agrupa por Deve ter, Deveria ter, Poderia ter e Não terá agora. Diga se ainda há thread aberta, se pediu nova revisão e o que a validação não conseguiu. Devolva para quem chamou, com o endereço do PR. O merge segue `criar-pull-request`, que decide também pelos checks.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

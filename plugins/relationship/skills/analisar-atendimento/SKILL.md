@@ -4,14 +4,13 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.1"
+  version: "0.3.0"
   related:
     - consultar-vocabulario
     - priorizar-itens
     - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
     - registrar-atendimento
-    - evoluir-habilidade
   models:
     - analise-de-atendimento
     - briefing-de-atendimento
@@ -29,7 +28,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes de referência da análise": []
 # `Tempo de resposta aceitável` é o tempo máximo de resposta de cada canal, como `{"mensagem": "4 horas"}`. Canal sem valor, como o atendimento falado: a habilidade mede e registra o tempo, sem dar nota por ele.
 "Tempo de resposta aceitável": {}
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -82,7 +80,6 @@ Não deixe uma cópia da análise no corpo quando ela já está nas anotações.
 Responda com o link da linha, as orientações, o que ficou `sem fonte` ou fora da conversa e as divergências achadas.
 A contagem de atendimentos por dia e por ponto de contato não é desta habilidade: diga que ela é da rotina de análise de dados.
 Esta habilidade só analisa. Ela não registra o atendimento nem escreve à pessoa cliente.
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

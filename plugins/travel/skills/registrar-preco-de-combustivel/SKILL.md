@@ -4,11 +4,10 @@ description: Registra o preço de combustível visto num posto da estrada, com d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-empresa
     - definir-viagem
-    - evoluir-habilidade
     - identificar-duplicata
     - lancar-despesa-da-empresa
     - procurar-fonte-de-dados
@@ -19,11 +18,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
-
-```yaml
-"Modo de aprendizado": "perguntar"
-```
+Esta habilidade não tem parâmetros.
 
 ## Instruções
 
@@ -68,10 +63,6 @@ Quando abasteceram, siga esta ordem: leia o cupom, registre o preço e depois la
 ### Passo 7
 
 Releia a linha salva, confira os vínculos e responda com o link, o que ficou vazio e o que depende da pessoa. Quando a pessoa pedir a análise de onde parar, use só as linhas no sentido da viagem, compare o mesmo combustível e diga quantas leituras sustentam cada posto e quais não têm foto.
-
-### Passo 8
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

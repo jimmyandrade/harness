@@ -4,12 +4,11 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
     - definir-grafia
-    - evoluir-habilidade
     - formalizar-decisao
     - publicar-catalogo-nos-canais
 ---
@@ -28,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Quem responde às mensagens": ""
 # `Variações automáticas do criativo` é `não` ou `sim`. `não` desliga o recurso da plataforma que muda a imagem, o texto ou a música do post.
 "Variações automáticas do criativo": "não"
-"Modo de aprendizado": "perguntar"
 ```
 
 As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o `meetings`, peça o sim na própria conversa.
@@ -99,10 +97,6 @@ Se o anúncio no ar é diferente do que foi montado, diga a diferença sem corri
 ### Passo 9
 
 Depois do fim, leia o gasto, as visualizações e o resultado do objetivo, compare com a estimativa e registre na campanha, quando `definir-campanha-de-conteudo` tem uma.
-
-### Passo 10
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

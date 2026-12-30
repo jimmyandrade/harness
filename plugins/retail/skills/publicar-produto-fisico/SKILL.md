@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.30.1"
+  version: "0.31.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -45,7 +45,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade do peso da variante": ""
 # `Propriedade da origem do peso` diz se ele foi medido, informado ou estimado. Vazia: a origem vai só no comentário.
 "Propriedade da origem do peso": ""
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -153,10 +152,6 @@ O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Merca
 - O `deactivate` pausa a variante pela ação do próprio painel. A pausada guarda o estoque e traz `paused_by_seller` no `sub_status`; a sem estoque, não.
 
 A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug na Shopify.
-
-### Passo 9
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

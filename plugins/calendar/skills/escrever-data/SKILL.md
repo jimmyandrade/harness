@@ -3,9 +3,7 @@ name: escrever-data
 description: Escreve data e hora em qualquer texto no fuso da pessoa, com o dia da semana calculado, o período com início e fim e a data relativa resolvida. Usada sempre que uma resposta, tabela, mensagem ou agendamento traz data, hora, "hoje" ou "amanhã", mesmo sem dizer data. NÃO serve para criar o evento, contar prazo de regulamento nem escolher a data.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
-  related:
-    - evoluir-habilidade
+  version: "0.4.0"
 ---
 
 # Escrever data
@@ -18,7 +16,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fuso horário": ""
 # `Formato da data com dia da semana` é o formato de uma data que leva o dia da semana.
 "Formato da data com dia da semana": "terça-feira, 01/09/2026"
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -52,10 +49,6 @@ flowchart LR
 ```
 
 Entre 00h00 e 05h59, a pessoa pode estar no dia anterior e chamar de "amanhã" o dia que já começou: pergunte antes de agendar, enviar ou gravar. Se o texto a enviar cita um dia, como "no domingo", confira se ele combina com a data escolhida.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

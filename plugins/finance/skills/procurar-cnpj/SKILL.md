@@ -4,12 +4,11 @@ description: Acha o CNPJ de uma empresa ou de um MEI pelo nome no registro públ
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - completar-despesa-de-compra
     - definir-empresa
     - definir-perfil-social
-    - evoluir-habilidade
 ---
 
 # Procurar CNPJ
@@ -24,7 +23,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Sites de busca de CNPJ por nome": ["https://cnpj.biz/procura/{termo}"]
 # `APIs de consulta de CNPJ`: APIs gratuitas que confirmam pelo número a razão social, a situação e a UF, na ordem de uso. `{cnpj}` são os 14 dígitos.
 "APIs de consulta de CNPJ": ["https://brasilapi.com.br/api/cnpj/v1/{cnpj}", "https://open.cnpja.com/office/{cnpj}", "https://minhareceita.org/{cnpj}"]
-"Modo de aprendizado": "perguntar"
 ```
 
 ## Instruções
@@ -46,10 +44,6 @@ Cada CNPJ achado se confirma pelo número na primeira API de `APIs de consulta d
 ### Passo 4
 
 A resposta diz o CNPJ confirmado e a fonte, que meio respondeu e qual faltou, como a chave de uma API. Sem resultado, diz onde procurou, se a busca foi completa e por que não é prova, como um nome comum, e só então a pessoa é perguntada.
-
-### Passo 5
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

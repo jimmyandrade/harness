@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.1"
+  version: "0.14.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -12,7 +12,6 @@ metadata:
     - definir-tarefa
     - procurar-fonte-de-dados
     - registrar-atendimento
-    - evoluir-habilidade
 ---
 
 # Definir cliente da loja
@@ -33,7 +32,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco dos canais de venda": ""
 # `Propriedade do cadastro de clientes do canal` diz se o canal guarda cadastro de clientes. O nome dela é do negócio. Vazia: procure-a no banco, e só depois pergunte. Não crie a propriedade.
 "Propriedade do cadastro de clientes do canal": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -84,8 +82,6 @@ Os nomes das propriedades do banco de interesses vêm do mapeamento de dados do 
 ### Passo 5
 
 Responda o que foi achado, criado ou atualizado em cada canal, com o link de cada cliente e da página da pessoa, e o que ficou pendente, como o canal que espera o e-mail que nenhuma fonte trouxe.
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 

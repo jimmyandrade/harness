@@ -3,7 +3,7 @@ name: publicar-revisao-de-codigo
 description: Revisa um pull request e publica a revisão numa única review, com os comentários inline, no idioma de quem recebe e no tom do projeto. Usada quando a pessoa pede uma revisão ou outra habilidade precisa publicar uma. Não serve para tratar os comentários que você recebeu no seu PR.
 metadata:
   author: jimmyandrade
-  version: "0.30.2"
+  version: "0.31.0"
   aliases:
     - post-code-review
   related:
@@ -11,7 +11,6 @@ metadata:
     - enviar-mensagem-no-slack
     - escrever-link
     - escrever-texto-da-revisao
-    - evoluir-habilidade
     - levantar-contexto-do-pull-request
     - priorizar-itens
     - usar-gerenciador-de-senhas
@@ -60,7 +59,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Comentário de início da revisão` e `Etiqueta de revisão em andamento` avisam quem acompanha o PR de que a revisão começou: vazios, a habilidade não posta nem etiqueta nada.
 "Comentário de início da revisão": ""
 "Etiqueta de revisão em andamento": ""
-"Modo de aprendizado": "perguntar"
 ```
 ## Instruções
 
@@ -161,10 +159,6 @@ Limpe sempre, mesmo se algo falhou antes. Apague o comentário de início e reti
 Devolva a quem chamou o link da review e de cada comentário publicado, como manda `escrever-link`, e um resumo dos achados por prioridade, sem repetir o inline, com o nível de detalhe usado, quantos Poderia ter ficaram de fora, o que foi rodado, e o idioma escolhido com a base dele.
 
 Depois de publicar, use a thread do pedido que o Passo 2 achou e prepare o aviso de status nela com `enviar-mensagem-no-slack`, sem perguntar se a pessoa quer. Devolva o rascunho com o link da thread. Sem a thread, diga onde procurou.
-
-### Passo 13
-
-Ao terminar, siga `evoluir-habilidade` conforme `Modo de aprendizado`.
 
 ## Problemas comuns
 
