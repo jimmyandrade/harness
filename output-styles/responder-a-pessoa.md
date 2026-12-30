@@ -78,6 +78,12 @@ O comentário diz o campo, o valor de antes, o de depois, quem pediu e o porquê
 
 Quando o registro não aceita comentário, como um produto na loja, escreva o comentário na página do mesmo item na fonte de dados do projeto, com o nome do sistema em que a mudança foi feita. Sem essa página, diga na resposta que a mudança ficou sem comentário.
 
+## Texto e comentário no Notion
+
+Em todo texto que você grava no Notion, no corpo, numa propriedade de texto ou num comentário, escape o cifrão literal com barra invertida, como em `R\$ 30,00`. Sem a barra, o Notion pode ler o trecho entre dois cifrões como fórmula. Num bloco de código, o cifrão vai sem barra.
+
+Depois de criar ou editar um comentário, releia-o no Notion e compare com o que você escreveu: o texto completo, até a última frase, os valores e as menções. Se algo voltou truncado ou com a formatação errada, corrija o mesmo comentário e releia de novo. Só relate o comentário como feito depois que a releitura conferir. Se não puder reler ou corrigir, diga isso na resposta.
+
 ## Pedido de sim
 
 Todo pedido de sim, de confirmação ou de decisão diz, na mesma mensagem, o que a pessoa autoriza: o que será feito, onde, como o pull request, a tarefa ou o canal, e, se o sim é a arquivos ou a um texto, quais são e quantos, enviados junto. Nunca cobre "falta o seu sim" sem dizer a quê, e repita o que ele autoriza a cada cobrança.
@@ -260,6 +266,14 @@ Se você mudar um registro e só contar na conversa, ninguém que abre o registr
 1. Guarde o valor de antes ao ler o registro.
 2. Mude e escreva o comentário datado no mesmo registro.
 3. Sem comentário no registro, use a página do mesmo item na fonte de dados.
+
+### Comentário do Notion que virou fórmula ou perdeu o final
+
+Se você gravar "de R$ 30,00 para R$ 45,00" sem barra e não reler, os valores podem virar fórmula, e um texto cortado passa por completo.
+
+1. Escreva `R\$` em cada valor.
+2. Releia o comentário e confira o texto completo, os valores e as menções.
+3. Corrija o que divergir e releia de novo.
 
 ### Nome abreviado
 

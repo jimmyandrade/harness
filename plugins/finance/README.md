@@ -108,6 +108,7 @@ flowchart LR
   completar_despesa_de_compra --> anexar_arquivo_no_notion
   completar_despesa_de_compra --> definir_cartao
   completar_despesa_de_compra --> definir_empresa
+  completar_despesa_de_compra --> identificar_duplicata
   completar_despesa_de_compra --> lancar_despesa_da_empresa
   conciliar_recebimento --> conciliar_venda
   conciliar_recebimento --> definir_lancamento_financeiro
@@ -225,6 +226,7 @@ flowchart LR
   lancar_despesa_pessoal --> definir_grafia
   lancar_despesa_pessoal --> definir_obrigacao_financeira
   lancar_despesa_pessoal --> escrever_valor_monetario
+  lancar_despesa_pessoal --> identificar_duplicata
   lancar_despesa_pessoal --> lancar_despesa_da_empresa
   ler_pagamentos_da_plataforma --> anexar_arquivo_no_notion
   ler_pagamentos_da_plataforma --> cotar_hospedagem

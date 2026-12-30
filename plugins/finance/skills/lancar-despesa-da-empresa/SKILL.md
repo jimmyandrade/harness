@@ -1,11 +1,11 @@
 ---
 name: lancar-despesa-da-empresa
 description: Use essa habilidade sempre que for buscar ou registrar gasto da empresa, inclusive o que a pessoa mandou pagar, e nota, recibo, comprovante ou transação lidos de imagem sem pedido escrito. NÃO use para venda, gasto pessoal, cadastrar oportunidade, atualizar inscrição, criar tarefa, montar agenda nem cadastrar ativo.
-allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-create-comment
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-update-data-source notion:notion-create-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.2"
+  version: "0.20.1"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -104,11 +104,13 @@ flowchart LR
 
 Busque antes de criar e antes de oferecer o lançamento, sem pedir autorização para a leitura: o pagamento que a conversa mostrou pode já estar na lista. Achado, diga que já está, com o link, e não ofereça. Compare recebedor e suas variações de nome, documento ou cobrança, valor, data e meio de pagamento. Valor igual sozinho não confirma duplicata. Uma nota e um print da mesma transação são evidências de um lançamento, não duas despesas.
 
+Dúvida ou confusão entre duas despesas, em qualquer passo: compare-as. Distintas, ligue as duas em `Não confundir com` e comente em ambas, como `identificar-duplicata` manda. Sem a relação na lista, crie a autorrelação `Não confundir com`, sem pedir o sim.
+
 ```mermaid
 flowchart LR
   A[Busca o lançamento] --> B{Mesmo gasto?}
   B -->|sim| C[Reutiliza e complementa evidências]
-  B -->|duvidoso| D[Pergunta sem criar outro]
+  B -->|duvidoso| D[Compara; sem prova, pergunta sem criar outro]
   B -->|não encontrado| E{Gasto da empresa?}
   E -->|confirmado ou inferível do contexto| F{Identificação, classificação e dados financeiros suficientes?}
   E -->|incerto| G[Pergunta se é gasto da empresa]
@@ -149,7 +151,7 @@ Estorno, reembolso, cancelamento com devolução, ressarcimento ou auxílio de t
 
 Compra online ou no cartão, com recebedora, comprovante ou pagador por completar, segue `completar-despesa-de-compra`, e o cartão fica em `definir-cartao`.
 
-Antes de deixar a categoria de custo vazia, busque na lista que a propriedade de categoria aponta, pelo produto e pela finalidade confirmados, e pelas variações e grafias da categoria. Sem propriedade de categoria no mapeamento, informe a limitação; não crie estrutura nem grave uma categoria inventada no corpo. Isso não impede registrar um gasto já identificado com os vínculos disponíveis.
+Antes de deixar a categoria de custo vazia, busque na lista que a propriedade de categoria aponta, pelo produto e pela finalidade confirmados, e pelas variações e grafias da categoria. Sem propriedade de categoria no mapeamento, informe a limitação; não crie a propriedade nem grave categoria inventada no corpo. Isso não impede registrar um gasto já identificado com os vínculos disponíveis.
 
 ```mermaid
 flowchart LR
@@ -271,19 +273,17 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 ## Casos-limite
 
-- O pedido é a página do bem durável, a compra de item controlável ou a separação entre ativo e estoque: `definir-ativo-imobilizado`, na mesma execução.
+- Compra de item controlável: `definir-ativo-imobilizado`, na mesma execução.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
 - Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
-- Venda ou frase mista: `definir-lancamento-financeiro`.
 - A pessoa informa um valor diferente do que a evidência mostra: grave o da evidência e aponte a diferença. Não troque pelo valor informado.
 
 ## Pegadinhas
 
 - Rastrear o lançamento não cria o ativo. A página do bem fica em `definir-ativo-imobilizado`.
-- Venda recebida na hora não é gasto. A frase mista começa em `definir-lancamento-financeiro`.
+- Venda recebida na hora não é gasto.
 - O comprovante identifica a transferência, não necessariamente a compra. Recebedor e Pix não são produto nem finalidade.
 - O print de um Pix não pede logo a pergunta sobre o produto. O recibo ou a fatura da recebedora costuma estar no e-mail da pessoa: procure antes de perguntar.
-- Nota fiscal e print de cartão podem ser o mesmo gasto. Dois arquivos não são duas despesas.
 - Uma tela pode dizer "Crédito" como modalidade do cartão, não como entrada de receita.
 - "Não invente categoria" parece proibir propor uma. Proibido é gravar sem aceite. Buscar, propor a existente e sugerir criar a que falta fazem parte do lançamento.
 - Uma chave Pix parecida não é a mesma. Uma letra a mais ou a menos é discrepância: avise antes de seguir.

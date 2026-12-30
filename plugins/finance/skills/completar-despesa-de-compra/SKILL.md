@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - anexar-arquivo-no-notion
     - definir-cartao
     - definir-empresa
+    - identificar-duplicata
     - lancar-despesa-da-empresa
 ---
 
@@ -33,6 +34,8 @@ flowchart LR
 ```
 
 ### Passo 2
+
+Antes de completar, confira que o pedido é o desta despesa, pelo número, pelo valor e pela data. Dúvida ou confusão com outra despesa, como dois pedidos na mesma loja: compare as duas. Distintas, ligue-as em `Não confundir com` e comente em ambas, como `identificar-duplicata` e `lancar-despesa-da-empresa` mandam. Sem prova, pergunte antes de anexar.
 
 Compra de outra conta da plataforma, que a conta aberta na sessão não vê, devolve acesso negado: use o texto que a pessoa colou e os arquivos da nota que ela baixou: leia o XML com o script e anexe o PDF e o XML. O que ela não enviou, como o vendedor e o link, fica como pendência num comentário datado, sem pedir a conta de outra pessoa.
 

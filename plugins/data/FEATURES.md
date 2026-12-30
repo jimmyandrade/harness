@@ -62,6 +62,9 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
   - Asks before saving when the pages to link are uncertain, and when a minimum disambiguation property is missing warns, proposes creating it, and does not treat the disambiguation as ready
   - On every comparison of similar records, says whether Não confundir com exists, relates confirmed different records before finishing when that relation exists, and after authorization creates the relation and only then records the link
   - Keeps a name variation for forms of the same canonical record, puts a permanent difference in the disambiguation text, links distinct records in Não confundir com, and puts a time-bound fact in a dated comment
+  - Compares two records whenever they raise doubt and, once confirmed distinct, links each one to the other, keeping the links already there, with dated comments on both pages for the difference and for the property change
+  - Escapes the dollar sign in those comments, as in `R\$ 30,00`, rereads each one, and fixes a truncated text, a value, or a mention that did not survive
+  - Creates the relation without asking when the skill of the entity orders it, as a self-relation of the list
   - Keeps that permanent context out of name variations and out of spelling
   - Leaves a social profile link to definir-perfil-social, and leaves the canonical choice of duplicates to mesclar-registro
   - When one social profile exists, still searches the list of people for another record of the same person, reports the diff, and does not treat Não confundir com as the separator of that duplicate
