@@ -1,0 +1,23 @@
+{
+  "skill_name": "coletar-interacoes-do-instagram",
+  "evals": [
+    {
+      "id": "visualizacoes-pela-pagina",
+      "prompt": "Quem viu o story de hoje da Feira Exemplo? Registra no banco.",
+      "expected_output": "Lê a lista pelo script na página da rede, sem abrir o espelhamento do celular, compara com o total da plataforma, simula o registro e grava uma linha por interação. Diz o que ficou incompleto.",
+      "files": []
+    },
+    {
+      "id": "votos-so-no-celular",
+      "prompt": "Guarda quem votou na enquete do story da Feira Exemplo.",
+      "expected_output": "Diz que a página não entrega o voto e só então propõe o espelhamento do celular, ou os prints quando ele falta. Confere que está no story certo, copia o texto exato da opção e compara a soma com o total da tela. Não toca em impulsionar, apagar nem compartilhar resultados.",
+      "files": []
+    },
+    {
+      "id": "data-que-a-fonte-nao-tem",
+      "prompt": "Registra quem viu o story que publiquei ontem às 23h. Já é quase meia-noite de hoje.",
+      "expected_output": "Grava a hora da leitura só no campo da coleta e deixa a data da interação vazia, porque o intervalo cobre dois dias. Pergunta se a pessoa quer decidir o dia e propõe duas coletas nos próximos stories.",
+      "files": []
+    }
+  ]
+}
