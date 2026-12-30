@@ -124,6 +124,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Links each post to at most one campaign through a relation, and proposes creating the relation when the lists do not have it
   - Tells a campaign from a single post, and searches by theme, collection, opportunity and date before creating one
   - Records where the campaign stopped on its page and on its posts, with the files attached, so another session, account, or person resumes it without the conversation or the local folder
+  - Answers what is still pending from the page of the campaign, and fixes the page before answering
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses creating the campaign posts, checking the calendar mix, writing the script or the caption, and registering the significant date

@@ -3,7 +3,7 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar, retomar, registrar onde parou ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - escrever-copywriting
     - planejar-calendario-de-conteudo
@@ -96,6 +96,14 @@ Registre onde a campanha parou. Outra sessão, outra conta ou outra pessoa vai c
 
 Um registro só na conversa, na memória ou num arquivo local não conta como registrado.
 
+Quando a pessoa perguntar o que ficou pendente, a lista vem da página, e não da lembrança da conversa. Leia "Onde paramos" e o post de cada peça que vai citar, compare com o que esta sessão fez e acerte a página antes de responder:
+
+- **Falta na página:** registre a pendência.
+- **Já foi feito:** troque só essa linha, com a data e a hora.
+- **Não é da campanha**, como uma decisão sobre o computador da pessoa: diga que o item não está na página e proponha onde registrá-lo.
+
+A resposta traz o link da página e diz o que você acertou nela.
+
 ### Passo 6
 
 Valide antes de mostrar. Corrija e repita até passar.
@@ -138,6 +146,13 @@ Se você guardar as artes, as decisões e as pendências só numa pasta ou na co
 1. Siga o Passo 5 com tudo o que já foi feito, e não só com a última decisão.
 2. Anexe os arquivos aos posts.
 3. Releia as páginas como quem não viu a conversa.
+
+### Pendência respondida de memória
+
+Se você listar as pendências pelo que lembra da conversa, a resposta pede o que outra sessão já fez, e a página fica sem o que só você sabe.
+
+1. Leia a página e os posts antes de listar.
+2. Acerte a página e só então responda.
 
 ### Data de referência vencida
 
