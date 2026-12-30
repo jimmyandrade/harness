@@ -4,7 +4,7 @@ description: Registra as opções de uma enquete junto com o post, uma página p
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   aliases:
     - registrar-opcoes-de-enquete
   related:
@@ -48,6 +48,8 @@ flowchart LR
 Procure opções de enquete, votação, quiz ou resposta clicável no print ou no que a pessoa informou, mesmo que ela não as cite. Elas são dados obrigatórios do post, e não texto de orientação.
 
 Copie cada opção como foi publicada. Se alguma estiver ilegível, cortada ou ambígua, pare antes de gravar e peça só a transcrição dela. Não complete a enquete com uma opção suposta.
+
+Compare a opção publicada com o texto combinado, no post ou na campanha. Se saiu com erro de digitação, o título continua sendo o texto publicado, e o texto combinado vai no campo próprio do modelo, com a nota do erro. Sem fonte do texto combinado, pergunte e não suponha.
 
 ### Passo 2
 
@@ -111,6 +113,7 @@ O print mostra uma enquete com "trabalhando 💻" e "Na praia". Registrei o stor
 - **Opção que só difere pela maiúscula**: é outra opção. Crie-a como foi publicada e avise da semelhança.
 - **Quiz**: a resposta certa é uma opção como as outras. Diga qual é nas orientações do post, porque isso é briefing e não resultado.
 - **Votos já registrados sem a opção**: `coletar-interacoes-do-instagram` os liga depois que a opção existe.
+- **A opção com erro parece uma que já existe**: crie a página do texto publicado e não junte os votos no banco. O parecer da enquete a lê pelo texto combinado e diz que ela saiu com erro.
 
 ## Pegadinhas
 
