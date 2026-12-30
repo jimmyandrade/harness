@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Criar ideia de conteúdo
@@ -28,21 +28,30 @@ O post com roteiro, legenda e data de publicação fica na lista de posts. Esta 
 
 ### Passo 2
 
-Antes de criar, busque o pedaço do título e a URL que a pessoa trouxe. A mesma URL é a mesma ideia. Uma cena parecida com outra URL é outra ideia: mostre a página parecida e siga o cadastro.
+Antes de criar, busque o pedaço do título e o link que a pessoa trouxe. O mesmo conteúdo é a mesma ideia. Uma cena parecida com outro conteúdo é outra ideia: mostre a página parecida e siga o cadastro.
+
+Busque pelo código do conteúdo, que fica no caminho do link, e não pelo link inteiro. O parâmetro de rastreio, como `utm_source`, `igsh` ou `knvt`, muda a cada compartilhamento, e o mesmo post chega com links diferentes. O parâmetro que diz qual é o conteúdo, como o `v` de um vídeo do YouTube, conta.
 
 ```mermaid
 flowchart LR
-  A[Busca título e URL] --> B{Mesma URL?}
+  A[Busca título e código do link] --> B{Mesmo conteúdo?}
   B -->|sim| C[Mostra a página]
-  B -->|não| D[Cria em rascunho]
+  B -->|não| E[Lê a referência]
+  E --> D[Cria em rascunho]
 ```
 
 ### Passo 3
 
-Crie a página só com o que a pessoa afirmou.
+Com o link de uma referência, abra-a antes de criar a página. Leia a conta, a legenda, o formato e cada quadro do carrossel ou a cena do vídeo. É só leitura: não curta, comente, salve nem siga.
 
-1. A ideia é o título, curto, no feitio das ideias que a lista já tem. O formato entra no título quando a pessoa nomeou, como Reel.
-2. A descrição guarda a cena e o que a pessoa pediu para aparecer. Não vira roteiro nem legenda.
+Se a rede pede login ou não entrega o post, tente o navegador da sessão que já está logado, quando houver um. Não peça a senha. Se nada abrir, crie a página com o que a pessoa disse, escreva na descrição que a referência não foi lida e, na resposta, peça à pessoa uma captura ou uma frase sobre o que chamou a atenção nela.
+
+### Passo 4
+
+Crie a página só com o que a pessoa afirmou e com o que a referência mostra.
+
+1. A ideia é o título, curto, no feitio das ideias que a lista já tem. Ele diz a ideia, nunca o código do link. O formato entra no título quando a pessoa nomeou, como Reel.
+2. A descrição guarda a cena e o que a pessoa pediu para aparecer. Não vira roteiro nem legenda. Com uma referência lida, ela separa o que é do conteúdo original, com a conta e nas suas palavras, do que é a ideia para o negócio. A sua sugestão entra só como sugestão, e a resposta diz qual é.
 3. A URL do conteúdo original recebe o link como a pessoa escreveu. O nome da propriedade entra sem prefixo. Não deixe o link só na descrição.
 4. A data da captura inclui a data e a hora do instante do cadastro. O campo é data com hora. Essa hora separa ideias cadastradas no mesmo dia. Não grave só o dia. Não invente uma hora diferente da do cadastro.
 5. O status é em rascunho. Os status desta lista são em rascunho, em produção e transformado em conteúdo, com os nomes que o mapeamento dá.
@@ -50,9 +59,9 @@ Crie a página só com o que a pessoa afirmou.
 
 Não invente data de postagem, perfil, hashtag, eixo narrativo nem nome do áudio.
 
-### Passo 4
+### Passo 5
 
-Mostre o título, o status, a data da captura e o link. Na resposta, a data sai no formato da data com dia da semana e a hora, calculados a partir do instante do cadastro. A resposta não pede para nomear a habilidade.
+Mostre o título, o status, a data da captura e o link. Com uma referência, diga também o que não deu para ver ou ouvir nela. Na resposta, a data sai no formato da data com dia da semana e a hora, calculados a partir do instante do cadastro. A resposta não pede para nomear a habilidade.
 
 ## Problemas comuns
 
@@ -70,7 +79,15 @@ Se você guardar a URL só na descrição, a mesma referência entra de novo.
 
 1. Grave o link na URL do conteúdo original.
 2. A descrição fica com a cena.
-3. Antes de criar, busque essa URL.
+3. Antes de criar, busque o código do conteúdo que está nessa URL.
+
+### Referência que vira só um código
+
+Se você cadastrar a referência sem abrir o link, a ideia entra com o código do post no título e a descrição vazia, e ninguém lembra por que ela está na lista.
+
+1. Abra a referência antes de criar a página.
+2. Escreva no título a ideia, e na descrição a cena.
+3. Sem conseguir abrir, registre isso na descrição e peça à pessoa uma captura ou uma frase.
 
 ### URL com prefixo
 
@@ -107,8 +124,10 @@ A ideia entrou na lista de ideias de conteúdo, com status em rascunho. O títul
 ## Casos-limite
 
 - A lista de ideias de conteúdo não está no workspace conectado: pare.
-- A mesma URL já está numa ideia: mostre essa página e não crie outra.
-- Cena parecida com outra URL: mostre a página e crie esta.
+- O mesmo conteúdo já está numa ideia, ainda que com outro parâmetro de rastreio no link: mostre essa página e não crie outra.
+- Cena parecida com outro conteúdo: mostre a página e crie esta.
+- A pessoa mandou só o link: leia a referência e proponha o título a partir dela.
+- A referência não abriu: crie com o que a pessoa disse e diga que ela não foi lida.
 - A pessoa não deu data prevista: o campo fica vazio.
 - Várias ideias no mesmo dia: cada uma guarda a própria hora de captura.
 - A pessoa não nomeou o áudio: não invente o nome. O link basta.
@@ -117,7 +136,8 @@ A ideia entrou na lista de ideias de conteúdo, com status em rascunho. O títul
 ## Pegadinhas
 
 - A lista de posts parece o lugar do Reel. Sem data e hora de publicação, o registro é ideia e fica na lista de ideias de conteúdo.
-- Uma ideia com a mesma cena e outra URL parece a mesma. A URL do conteúdo original separa as referências.
+- Uma ideia com a mesma cena e outro conteúdo parece a mesma. O código do conteúdo no link separa as referências.
+- O mesmo post com outro link parece outra referência. Só o parâmetro de rastreio mudou.
 - O status em rascunho desta lista parece o rascunho da lista de posts. São listas diferentes.
 - Uma view pode citar um status que o cadastro não aceita. A ideia nova entra em rascunho.
 - O nome da propriedade parece precisar de prefixo na chamada. A URL do conteúdo original entra pelo nome do mapeamento, e o valor é o link.
