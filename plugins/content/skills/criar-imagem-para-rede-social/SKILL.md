@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -25,6 +25,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Referências da estratégia de conteúdo": []
 # `Área máxima do texto (%)` é a parte da imagem que o texto embutido pode ocupar.
 "Área máxima do texto (%)": 25
+# `Aparelhos de publicação` lista os modelos de celular de quem publica. Vazia, confira só pelo tamanho da rede.
+"Aparelhos de publicação": []
 # `Habilidade de tom de voz` vazia quer dizer que o texto da peça segue só esta habilidade.
 "Habilidade de tom de voz": ""
 ```
@@ -65,6 +67,10 @@ Antes de sugerir uma foto, procure onde ela já saiu, em qualquer formato, como 
 
 Monte a peça com a foto antes de sugerir. Se o texto ou a figurinha cobre o rosto, descarte a foto e procure outra.
 
+Grave a peça final sem perda: PNG de 8 bits, em sRGB, sem transparência, no tamanho exato do formato, que nos Stories é 1080 x 1920. A rede comprime de novo ao publicar, e o PNG evita que haja outra perda antes dela. Um arquivo maior não melhora: a rede reduz e comprime mais. Quando a publicação é por uma API que só aceita JPEG, como a do Instagram, grave o JPEG na qualidade mais alta que cabe no limite dela e diga por quê.
+
+Parta da foto na maior resolução disponível. Todo ajuste volta à montagem original: abrir e gravar de novo um JPEG soma perda a cada vez.
+
 ### Passo 6
 
 Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou gere de novo o que falhar:
@@ -75,6 +81,8 @@ Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou 
 - [ ] A proporção, a resolução e as áreas de segurança servem ao posicionamento.
 - [ ] A identidade visual confere com as referências.
 - [ ] Não há deformação nem artefato.
+- [ ] O arquivo gravado tem o formato, o tamanho e o espaço de cor do Passo 5, lidos por comando.
+- [ ] Com `Aparelhos de publicação`, o texto se lê na largura da tela de cada um, com a resolução vinda da página do fabricante.
 
 ### Passo 7
 
@@ -83,6 +91,8 @@ Entregue uma imagem final por variação pedida, com uma nota curta: formato, fi
 Para trocar a foto de uma peça, envie uma imagem de antes e depois na mesma mensagem da pergunta: a peça com a foto que sai e a peça com a que entra, lado a lado. Cada lado tem escrito nele o identificador da foto, onde ela já saiu, se foi aprovada e o produto que mostra.
 
 Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
+
+Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
 ## Problemas comuns
 
