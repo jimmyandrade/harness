@@ -8,6 +8,21 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 
 ## Features
 
+### coletar-interacoes-do-instagram
+- **Stability**: experimental
+- **Description**: Collect and register who viewed, liked, answered or voted in an Instagram story of the brand itself, without changing anything on Instagram
+- **Properties**:
+  - Lives at `plugins/content/skills/coletar-interacoes-do-instagram/SKILL.md`
+  - Reads viewers, likes and question box answers with a script in the page, and compares them with the total of the platform
+  - Uses the mirroring of the phone only for what the page does not give, such as the votes of a poll, and the screenshots of the person when there is no mirroring
+  - Keeps the date of the interaction apart from the date of the reading, and leaves the first one empty when the day is not certain
+  - Registers one row per interaction in Notion with a script that shows the plan first, writes only with `--write`, and creates nothing on a second run
+  - Leaves for the person a handle with two profiles, a vote that differs from the registered one, and a story without a content page
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The page script reads every page, says when a reading is incomplete, and stops at the first refusal
+  - [x] The Notion script never uses the time of the reading as the time of the interaction
+
 ### comentar-em-post
 - **Stability**: experimental
 - **Description**: Comment on another account's post on behalf of the brand, such as a fair, a partner or a media outlet

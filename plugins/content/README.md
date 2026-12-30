@@ -13,6 +13,7 @@ flowchart LR
   subgraph content["content"]
     analisar_perfil_social["analisar-perfil-social"]
     capturar_perfil_social["capturar-perfil-social"]
+    coletar_interacoes_do_instagram["coletar-interacoes-do-instagram"]
     comentar_em_post["comentar-em-post"]
     criar_anuncio_em_rede_social["criar-anuncio-em-rede-social"]
     criar_carrossel_do_instagram["criar-carrossel-do-instagram"]
@@ -89,6 +90,11 @@ flowchart LR
   capturar_perfil_social --> analisar_perfil_social
   capturar_perfil_social --> definir_perfil_social
   capturar_perfil_social --> reconhecer_imagem
+  coletar_interacoes_do_instagram --> capturar_perfil_social
+  coletar_interacoes_do_instagram --> contornar_falha_de_ferramenta
+  coletar_interacoes_do_instagram --> criar_enquete
+  coletar_interacoes_do_instagram --> responder_comentario
+  coletar_interacoes_do_instagram --> usar_gerenciador_de_senhas
   comentar_em_post --> contornar_falha_de_ferramenta
   comentar_em_post --> definir_negociacao
   comentar_em_post --> escrever_legenda_do_post
