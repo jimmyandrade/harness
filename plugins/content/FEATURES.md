@@ -291,6 +291,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Proposes the author profile of each post from the profiles linked to `Empresa do negócio`, by the channel of the format, or by the place of the post or event when `Perfis por praça` is `sim`
   - Creates nothing before the person approves, and sends each approved Reel to definir-reel-do-instagram
   - Investigates scheduled, past and reusable content before any new idea, and counts as published only a post with proof
+  - Dates a late post by the day it goes out, past `Tolerância da virada do dia`, and fixes the date everywhere it appears
   - Cleans up overdue planned posts, keeps story sequences at `Stories por sequência` and shows format and channel on every row
 - **Test Criteria**:
   - [x] The skill is present at that path
