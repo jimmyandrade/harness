@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch
 compatibility: Precisa de internet. A busca semântica na lista de tarefas usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   aliases:
     - encontrar-tarefa
     - verificar-tarefa-existente
@@ -44,7 +44,9 @@ Se o pedaço estiver só nas observações e o título for outro, leia as observ
 
 ### Passo 5
 
-Se nada for a mesma tarefa, diga que ela não existe na lista de tarefas, ou na lista que a pessoa indicou. Diga o pedaço buscado e que usou as duas buscas. Se houve nota parecida e o assunto não for inscrição nem ingresso, conte essa nota. Se não houve, diga que nada parecido apareceu nessa lista. Se o assunto for ingresso ou inscrição, siga `procurar-inscricao`. Não responda se a retirada aconteceu. Não consulte a lista de inscrições nesta habilidade. Nos outros assuntos, pergunte se a pessoa quer busca no workspace inteiro, porque essa busca gasta mais créditos. Não faça essa busca antes do sim. Não crie a tarefa.
+Se nada for a mesma tarefa, diga que ela não existe na lista de tarefas, ou na lista que a pessoa indicou. Diga o pedaço buscado e que usou as duas buscas. Se houve nota parecida e o assunto não for inscrição nem ingresso, conte essa nota. Se não houve, diga que nada parecido apareceu nessa lista.
+
+Se o assunto for ingresso ou inscrição, siga `procurar-inscricao`. Não responda se a retirada aconteceu. Não consulte a lista de inscrições nesta habilidade. Nos outros assuntos, pergunte se a pessoa quer busca no workspace inteiro, porque essa busca gasta mais créditos. Não faça essa busca antes do sim. Não crie a tarefa.
 
 ## Problemas comuns
 

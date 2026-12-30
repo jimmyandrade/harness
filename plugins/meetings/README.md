@@ -19,10 +19,8 @@ flowchart LR
   subgraph core["Core"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
     identificar_duplicata["identificar-duplicata"]
     mesclar_registro["mesclar-registro"]
-    procurar_tarefa["procurar-tarefa"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -32,6 +30,10 @@ flowchart LR
   end
   subgraph engineering["engineering"]
     preparar_tarefa_do_pull_request["preparar-tarefa-do-pull-request"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
+    procurar_tarefa["procurar-tarefa"]
   end
   definir_registro_de_reuniao --> definir_agenda
   definir_registro_de_reuniao --> definir_grafia

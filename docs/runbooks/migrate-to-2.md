@@ -26,10 +26,11 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `relationship` | serves customers or a community, or follows sales by the stage of the funnel | All of them |
 | `retail` | sells products | All of them |
 | `skill-authoring` | writes or tests its own skills | All of them |
+| `tasks` | keeps tasks, goals, routines, or priorities | All of them |
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 
-In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`.
+In each row, `core:<skill>` becomes `<plugin>:<skill>`, and `core:<agent>` becomes `<plugin>:<agent>`. The `FEATURES.md` of each plugin lists its skills. `content` and `relationship` also install `voice`, which they depend on. `opportunities` and `relationship` also install `messages`. `meetings`, `messages`, `opportunities`, and `travel` also install `calendar`. `engineering`, `meetings`, `messages`, and `opportunities` also install `tasks`, which installs `calendar`.
 
 `photos:enquadrar-foto-de-produto` becomes `retail:enquadrar-foto-de-produto`.
 

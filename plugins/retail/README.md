@@ -43,7 +43,6 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
     escrever_valor_monetario["escrever-valor-monetario"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
@@ -92,6 +91,9 @@ flowchart LR
   end
   subgraph relationship["relationship"]
     registrar_atendimento["registrar-atendimento"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
   end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]

@@ -13,17 +13,18 @@ const AREAS: Record<string, string[]> = {
   retail: ["core"],
   travel: ["core", "calendar"],
   content: ["core", "voice"],
-  opportunities: ["core", "messages", "calendar"],
+  opportunities: ["core", "messages", "calendar", "tasks"],
   photos: ["core"],
   relationship: ["core", "voice", "messages"],
   home: ["core"],
   voice: ["core"],
   music: ["core"],
+  tasks: ["core", "calendar"],
   production: ["core"],
-  engineering: ["core"],
-  messages: ["core", "calendar"],
+  engineering: ["core", "tasks"],
+  messages: ["core", "calendar", "tasks"],
   calendar: ["core"],
-  meetings: ["core", "calendar"],
+  meetings: ["core", "calendar", "tasks"],
   "skill-authoring": ["core"],
   purchases: ["core"],
 }
@@ -289,6 +290,17 @@ test("the calendar plugin has the skills of the calendar, the events, and the da
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
   }
+})
+
+test("the tasks plugin has the skills of the task, the goals, and the priorities (#884)", () => {
+  const moved: Record<string, string[]> = {
+    tasks: ["auditar-tarefas", "concluir-tarefa", "definir-historia-de-usuario", "definir-medicao-de-metrica", "definir-okr", "definir-rotina", "definir-tarefa", "priorizar-itens", "procurar-tarefa"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/tasks/assets/templates/historia-de-usuario.md")), "historia-de-usuario")
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

@@ -37,7 +37,6 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_grafia["definir-grafia"]
     definir_localidade_geografica["definir-localidade-geografica"]
-    definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -65,6 +64,9 @@ flowchart LR
   end
   subgraph retail["retail"]
     publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
+  end
+  subgraph tasks["tasks"]
+    definir_medicao_de_metrica["definir-medicao-de-metrica"]
   end
   subgraph voice["voice"]
     definir_vocabulario["definir-vocabulario"]

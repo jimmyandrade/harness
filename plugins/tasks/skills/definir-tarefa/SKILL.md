@@ -3,7 +3,7 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.22.1"
   aliases:
     - criar-tarefa
     - revisar-tarefa
@@ -30,8 +30,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Considerar pessoas informadas": "não"
 ```
 ## Instruções
-
-Sem o plugin `calendar`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -73,13 +71,23 @@ A definição de concluído é um checklist objetivo e curto. Cada item é evid�
 
 Não grave no corpo da página a oportunidade, o link nem a observação. O ponto de contato segue a `Habilidade do ponto de contato`, quando as instruções do projeto a indicarem. O link vai no link de referência. A observação vai nas observações.
 
-A tarefa, no conjunto do título, da definição de concluído, dos responsáveis e do prazo, responde a cinco pontos. Específica: o que será realizado, quem é responsável e quais passos. Mensurável: quanto, com um indicador que dá para acompanhar e saber quando chegou. Atingível: a equipe consegue de forma razoável; se a tarefa veio de outra pessoa, as restrições ficam ditas. Relevante: por que ela existe e qual benefício traz. Temporal: até quando está feita, quando começa e quando termina. O prazo é o término. Se o começo não estiver dito, falta o começo, salvo prazo no dia do pedido: o começo é esse dia. "Ir às gráficas" não responde o que será realizado nem quanto. Se algum ponto faltar, diga o que falta. Não invente o que será realizado, a quantidade, o benefício nem data que a pessoa não disse. Não preencha os responsáveis com alguém que a pessoa não nomeou.
+A tarefa, no conjunto do título, da definição de concluído, dos responsáveis e do prazo, responde a cinco pontos. Específica: o que será realizado, quem é responsável e quais passos. Mensurável: quanto, com um indicador que dá para acompanhar e saber quando chegou. Atingível: a equipe consegue de forma razoável; se a tarefa veio de outra pessoa, as restrições ficam ditas. Relevante: por que ela existe e qual benefício traz.
+
+Temporal: até quando está feita, quando começa e quando termina. O prazo é o término. Se o começo não estiver dito, falta o começo, salvo prazo no dia do pedido: o começo é esse dia. "Ir às gráficas" não responde o que será realizado nem quanto.
+
+Se algum ponto faltar, diga o que falta. Não invente o que será realizado, a quantidade, o benefício nem data que a pessoa não disse. Não preencha os responsáveis com alguém que a pessoa não nomeou.
 
 ### Passo 4
 
 Se for tarefa nova e faltar um ponto, pergunte antes de criar. Não invente. Junto, peça quem responde pela tarefa e os papéis com parâmetro em `sim`, quando a lista os tiver. Papel sem nome fica vazio. Quando criar, mostre o nome, o status e o link. Não marque como concluída, nem por atraso. Se o prazo já passou, a tarefa não está concluída e há alguém nos responsáveis, avise essa pessoa pelo nome que a tarefa está atrasada.
 
-Se for tarefa que já existe, dê o veredicto e o que falta em específica, mensurável, atingível, relevante e temporal. Não pule um ponto. Título que não diz o que será realizado não é correção: "Ir às gráficas" não passa. Prazo vazio e título sem data: diga que está vazio. Não invente a data. Prazo anterior à revisão e status diferente de concluído: diga que venceu, há quantos dias, e avise quem está nos responsáveis. Não marque concluído. Palavra de tempo nas observações sai. A data que já está no prazo permanece. Boa prática sem entrega não permanece como item. Duas tarefas do mesmo trabalho: sugira mesclar e não mescle. "Ir às gráficas e avaliar opções" não permanece. Não copie a data de criação. Se só uma tiver prazo, essa data permanece. Não cite tarefa que a pessoa não pediu. Feche com a lista do que fazer. Não altere título, status, prazo, definição de concluído nem os responsáveis nesta passada. Se a pessoa disser o benefício, grave nas observações nessa resposta, mantendo o que já está, inclusive o fato que ela separou desta tarefa. O verbo fica no presente, como viabiliza e amplia. O status concluído não põe o fato no passado. Vai não entra. Grafia em dúvida: siga `definir-grafia` e grave a forma correta. Não invente a grafia. Ao criar, siga o flowchart de Data fora do alcance.
+Se for tarefa que já existe, dê o veredicto e o que falta em específica, mensurável, atingível, relevante e temporal. Não pule um ponto. Título que não diz o que será realizado não é correção: "Ir às gráficas" não passa. Prazo vazio e título sem data: diga que está vazio. Não invente a data.
+
+Prazo anterior à revisão e status diferente de concluído: diga que venceu, há quantos dias, e avise quem está nos responsáveis. Não marque concluído. Palavra de tempo nas observações sai. A data que já está no prazo permanece.
+
+Boa prática sem entrega não permanece como item. Duas tarefas do mesmo trabalho: sugira mesclar e não mescle. "Ir às gráficas e avaliar opções" não permanece. Não copie a data de criação. Se só uma tiver prazo, essa data permanece. Não cite tarefa que a pessoa não pediu. Feche com a lista do que fazer. Não altere título, status, prazo, definição de concluído nem os responsáveis nesta passada.
+
+Se a pessoa disser o benefício, grave nas observações nessa resposta, mantendo o que já está, inclusive o fato que ela separou desta tarefa. O verbo fica no presente, como viabiliza e amplia. O status concluído não põe o fato no passado. Vai não entra. Grafia em dúvida: siga `definir-grafia` e grave a forma correta. Não invente a grafia. Ao criar, siga o flowchart de Data fora do alcance.
 
 ### Passo 5
 

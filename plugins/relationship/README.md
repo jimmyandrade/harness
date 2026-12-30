@@ -25,11 +25,9 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    definir_tarefa["definir-tarefa"]
     formalizar_decisao["formalizar-decisao"]
     identificar_duplicata["identificar-duplicata"]
     mencionar_pessoa["mencionar-pessoa"]
-    priorizar_itens["priorizar-itens"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -53,6 +51,10 @@ flowchart LR
     escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
+  end
+  subgraph tasks["tasks"]
+    definir_tarefa["definir-tarefa"]
+    priorizar_itens["priorizar-itens"]
   end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]

@@ -13,10 +13,8 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
-    auditar_tarefas["auditar-tarefas"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
-    concluir_tarefa["concluir-tarefa"]
     conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
@@ -25,19 +23,14 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_fonte_de_dados["definir-fonte-de-dados"]
     definir_grafia["definir-grafia"]
-    definir_historia_de_usuario["definir-historia-de-usuario"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
-    definir_medicao_de_metrica["definir-medicao-de-metrica"]
     definir_negociacao["definir-negociacao"]
-    definir_okr["definir-okr"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     definir_referencia_cultural["definir-referencia-cultural"]
-    definir_rotina["definir-rotina"]
-    definir_tarefa["definir-tarefa"]
     emitir_documento_oficial["emitir-documento-oficial"]
     escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -50,9 +43,7 @@ flowchart LR
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     mesclar_registro["mesclar-registro"]
-    priorizar_itens["priorizar-itens"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    procurar_tarefa["procurar-tarefa"]
     reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -62,18 +53,12 @@ flowchart LR
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo_no_notion --> anexar_arquivo
   anexar_arquivo_no_notion --> procurar_antes_de_perguntar
-  auditar_tarefas --> concluir_tarefa
-  auditar_tarefas --> definir_tarefa
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
-  concluir_tarefa --> definir_tarefa
-  concluir_tarefa --> procurar_antes_de_perguntar
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
   conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  definir_artigo_da_base_de_conhecimento --> definir_historia_de_usuario
-  definir_artigo_da_base_de_conhecimento --> definir_tarefa
   definir_artigo_da_base_de_conhecimento --> formalizar_decisao
   definir_artigo_da_base_de_conhecimento --> levantar_fatos_na_fonte
   definir_contrato --> definir_empresa
@@ -81,7 +66,6 @@ flowchart LR
   definir_empresa --> definir_grafia
   definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
-  definir_empresa --> definir_rotina
   definir_empresa --> identificar_duplicata
   definir_empresa --> mesclar_registro
   definir_empresa --> rotular_item
@@ -90,8 +74,6 @@ flowchart LR
   definir_grafia --> definir_pessoa
   definir_grafia --> identificar_duplicata
   definir_grafia --> mesclar_registro
-  definir_historia_de_usuario --> definir_tarefa
-  definir_historia_de_usuario --> procurar_tarefa
   definir_instrucoes_do_projeto --> escrever_link
   definir_local_fisico --> definir_empresa
   definir_local_fisico --> definir_grafia
@@ -101,15 +83,10 @@ flowchart LR
   definir_localidade_geografica --> definir_grafia
   definir_localidade_geografica --> identificar_duplicata
   definir_localidade_geografica --> mesclar_registro
-  definir_medicao_de_metrica --> definir_okr
-  definir_medicao_de_metrica --> identificar_duplicata
-  definir_medicao_de_metrica --> reconhecer_imagem
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_negociacao --> procurar_antes_de_perguntar
   definir_negociacao --> rotular_item
-  definir_okr --> definir_medicao_de_metrica
-  definir_okr --> definir_tarefa
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
@@ -126,11 +103,6 @@ flowchart LR
   definir_referencia_cultural --> escrever_link
   definir_referencia_cultural --> identificar_duplicata
   definir_referencia_cultural --> procurar_antes_de_perguntar
-  definir_tarefa --> auditar_tarefas
-  definir_tarefa --> definir_grafia
-  definir_tarefa --> procurar_antes_de_perguntar
-  definir_tarefa --> procurar_tarefa
-  formalizar_decisao --> definir_tarefa
   formalizar_decisao --> escrever_link
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
@@ -141,9 +113,7 @@ flowchart LR
   identificar_duplicata --> mesclar_registro
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
-  investigar_problema --> definir_tarefa
   investigar_problema --> levantar_fatos_na_fonte
-  investigar_problema --> procurar_tarefa
   levantar_fatos_na_fonte --> definir_artigo_da_base_de_conhecimento
   levantar_fatos_na_fonte --> investigar_problema
   mencionar_pessoa --> definir_pessoa
@@ -152,7 +122,6 @@ flowchart LR
   mesclar_registro --> definir_perfil_social
   mesclar_registro --> identificar_duplicata
   procurar_antes_de_perguntar --> identificar_duplicata
-  procurar_antes_de_perguntar --> procurar_tarefa
   reconhecer_imagem --> contornar_falha_de_ferramenta
   reconhecer_imagem --> definir_grafia
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio

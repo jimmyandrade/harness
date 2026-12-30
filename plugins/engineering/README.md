@@ -46,15 +46,11 @@ flowchart LR
   subgraph core["Core"]
     anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
-    concluir_tarefa["concluir-tarefa"]
     definir_pessoa["definir-pessoa"]
-    definir_tarefa["definir-tarefa"]
     escrever_link["escrever-link"]
     formalizar_decisao["formalizar-decisao"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
-    priorizar_itens["priorizar-itens"]
-    procurar_tarefa["procurar-tarefa"]
     rotular_item["rotular-item"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -67,6 +63,12 @@ flowchart LR
   end
   subgraph skill-authoring["skill-authoring"]
     criar_habilidade["criar-habilidade"]
+  end
+  subgraph tasks["tasks"]
+    concluir_tarefa["concluir-tarefa"]
+    definir_tarefa["definir-tarefa"]
+    priorizar_itens["priorizar-itens"]
+    procurar_tarefa["procurar-tarefa"]
   end
   subgraph voice["voice"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]

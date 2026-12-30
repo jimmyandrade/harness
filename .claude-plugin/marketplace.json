@@ -83,7 +83,8 @@
       "dependencies": [
         "core",
         "messages",
-        "calendar"
+        "calendar",
+        "tasks"
       ]
     },
     {
@@ -169,7 +170,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "tasks"
       ]
     },
     {
@@ -206,7 +208,8 @@
       ],
       "dependencies": [
         "core",
-        "calendar"
+        "calendar",
+        "tasks"
       ]
     },
     {
@@ -243,7 +246,8 @@
       ],
       "dependencies": [
         "core",
-        "calendar"
+        "calendar",
+        "tasks"
       ]
     },
     {
@@ -256,6 +260,19 @@
       ],
       "dependencies": [
         "core"
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "./plugins/tasks",
+      "description": "Skills for tasks: recording, looking up, reviewing, and completing them, routines, OKRs and their metrics, user stories, and priorities.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core",
+        "calendar"
       ]
     }
   ]
