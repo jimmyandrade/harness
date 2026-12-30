@@ -1,5 +1,82 @@
 # Changelog
 
+## [2.0.0](https://github.com/jimmyandrade/harness/compare/v1.199.0...v2.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* `node_modules/harness/.agents` no longer exists. A project changes the path of the checker in `lefthook.yml`, as `docs/runbooks/migrate-to-2.md` shows.
+* node_modules/harness/.agents/skills no longer exists. A project that links it, such as for Cursor, links the skills folder of each plugin instead, as docs/runbooks/migrate-to-2.md explains.
+* core:evoluir-habilidade becomes skill-authoring:evoluir-habilidade. Without the plugin, lessons are not recorded.
+* Modo de aprendizado under the name of a skill stops working. Set it once in Global, as docs/runbooks/migrate-to-2.md explains.
+* core:<name> becomes support:<name>, data:<name>, or tasks:<name>, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes legal:<name> or finance:<name>, as docs/runbooks/migrate-to-2.md shows. Agente de norma ou lei is now legal:assessoria-juridica by default.
+* core:<name> becomes skill-authoring:<name>, as docs/runbooks/migrate-to-2.md shows, and the agents-md model is in plugins/skill-authoring/assets/templates/.
+* core:<name> becomes contacts:<name>, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes connections:<name>, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes places:<name> or engineering:<name>, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes finance:<name>, messages:<name>, or opportunities:<name>, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes voice:<name> for the four skills and the agent, as docs/runbooks/migrate-to-2.md shows.
+* core:procurar-antes-de-perguntar becomes data:procurar-fonte-de-dados, and content, music, relationship, and tasks now install data, as docs/runbooks/migrate-to-2.md shows.
+* core:rotular-item becomes messages:rotular-conversa, and its entry in the project parameters takes the new name too, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes data:<name> for eight skills, as docs/runbooks/migrate-to-2.md shows.
+* core:formalizar-decisao becomes meetings:formalizar-decisao, and core:garantir-ingresso becomes opportunities:garantir-ingresso.
+* core:<name> becomes tasks:<name> for nine skills, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes calendar:<name> for fourteen skills, and the weekday script has a new path, as docs/runbooks/migrate-to-2.md shows.
+* core:procurar-cnpj becomes finance:procurar-cnpj, photos:enquadrar-foto-de-produto becomes retail:enquadrar-foto-de-produto, and the seven scripts have a new path, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes meetings:<name> for four skills, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes skill-authoring:<name> for seven skills, such as criar-habilidade. A repository that writes skills enables the plugin, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes purchases:<name> for four skills, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes <plugin>:<name> for six skills, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes messages:<name> for 29 skills, such as enviar-email and ler-conversa-no-whatsapp. A project that reads or sends messages enables the plugin, as docs/runbooks/migrate-to-2.md shows.
+* core:diagnosticar-funil becomes relationship:diagnosticar-funil. A project that uses it enables the relationship plugin. "Recursos de aprendizado do funil" keeps its name and its meaning.
+* core:<name> becomes <plugin>:<name> for 15 skills, such as definir-tecido and definir-ativo-imobilizado. A project that uses them enables the plugin, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes <plugin>:<name> for every skill and agent of an area plugin, and the vocabulary tools go from mcp__plugin_core_vocabulary__ to mcp__plugin_voice_vocabulary__. A project enables each area it uses, as docs/runbooks/migrate-to-2.md shows.
+* core:<name> becomes engineering:<name> for 30 skills, such as criar-commit and criar-pull-request. A project that writes code enables the engineering plugin, as docs/runbooks/migrate-to-2.md shows.
+
+### Features
+
+* **atender-revisao-de-pull-request:** reply and resolve before closing the review ([#2333](https://github.com/jimmyandrade/harness/issues/2333)) ([cfa5e35](https://github.com/jimmyandrade/harness/commit/cfa5e35a04749d3db15dffed9ce025cd01e1ce67))
+* collect Instagram story interactions and register poll options ([#2374](https://github.com/jimmyandrade/harness/issues/2374)) ([e7e688b](https://github.com/jimmyandrade/harness/commit/e7e688b38407015ac4020df1f1405d0c633ce482))
+* create the connections plugin ([#2359](https://github.com/jimmyandrade/harness/issues/2359)) ([1a0145f](https://github.com/jimmyandrade/harness/commit/1a0145f6fd9d66fe89562f431bd7d467f1b922e9)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* create the contacts plugin ([#2360](https://github.com/jimmyandrade/harness/issues/2360)) ([a3c56f0](https://github.com/jimmyandrade/harness/commit/a3c56f02198a15a751c25dae11ecd343f36d68a0)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* create the legal plugin ([#2362](https://github.com/jimmyandrade/harness/issues/2362)) ([7a835ee](https://github.com/jimmyandrade/harness/commit/7a835ee8487ecbcba88756c95930673071c929e5)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* create the places plugin and move product news and disk space ([#2358](https://github.com/jimmyandrade/harness/issues/2358)) ([ed482af](https://github.com/jimmyandrade/harness/commit/ed482aff9eea4d2224dd2bd7165a10207655527c)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* create the support plugin and leave the core without agents ([#2363](https://github.com/jimmyandrade/harness/issues/2363)) ([8944ddf](https://github.com/jimmyandrade/harness/commit/8944ddfd7b1367dd9a557780c478b2fa72258aba)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* **criar-anuncio-em-rede-social:** check the account and the products before a paid ad ([#2337](https://github.com/jimmyandrade/harness/issues/2337)) ([aaaff31](https://github.com/jimmyandrade/harness/commit/aaaff315110fd47fd9f1de53a04a1b66822b839d))
+* **definir-filtro-de-email:** block part of a sender and read less of the mailbox ([#2340](https://github.com/jimmyandrade/harness/issues/2340)) ([87462e1](https://github.com/jimmyandrade/harness/commit/87462e1bbd9e88da89291c428027249da0539be5))
+* **definir-fonte-de-dados:** send the link of a created database ([#2376](https://github.com/jimmyandrade/harness/issues/2376)) ([b172048](https://github.com/jimmyandrade/harness/commit/b172048d0edc51d172c58db591bf9972538e32f9))
+* diagnose the funnel of sales and of customer experience ([#2339](https://github.com/jimmyandrade/harness/issues/2339)) ([b2b2126](https://github.com/jimmyandrade/harness/commit/b2b2126bd53d67bfe3555ff4e5765569c3fcba6b)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* keep each area script in the plugin that uses it ([#2348](https://github.com/jimmyandrade/harness/issues/2348)) ([d355508](https://github.com/jimmyandrade/harness/commit/d35550857b32633672d767ae57c532d192ae1964)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* link distinct expenses that are easy to confuse ([#2357](https://github.com/jimmyandrade/harness/issues/2357)) ([9804a63](https://github.com/jimmyandrade/harness/commit/9804a63c6e15cec9fee77dc3ce3cc5f4f185a358))
+* move decisions to meetings and tickets to opportunities ([#2351](https://github.com/jimmyandrade/harness/issues/2351)) ([bd49ea1](https://github.com/jimmyandrade/harness/commit/bd49ea147c30bc10df00bee605df3100b9d2a839)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move evoluir-habilidade to the skill-authoring plugin ([#2366](https://github.com/jimmyandrade/harness/issues/2366)) ([e7e9716](https://github.com/jimmyandrade/harness/commit/e7e9716c88d9e86288cc06cb6054288e7d4d2282))
+* move money, browser text, and learning resources to their areas ([#2356](https://github.com/jimmyandrade/harness/issues/2356)) ([12bcfd7](https://github.com/jimmyandrade/harness/commit/12bcfd79b6bba15ca0b25edc7d6736c0f9130c34)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move names, links, and cultural references to voice ([#2355](https://github.com/jimmyandrade/harness/issues/2355)) ([b7b6299](https://github.com/jimmyandrade/harness/commit/b7b6299b943ff5dd4bce7d5a8173811259714af1)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move rotular-item to messages as rotular-conversa ([#2353](https://github.com/jimmyandrade/harness/issues/2353)) ([6ea477b](https://github.com/jimmyandrade/harness/commit/6ea477b06c11414e0c834b8026c20e2808d45881)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move six more skills to the plugin of their area ([#2344](https://github.com/jimmyandrade/harness/issues/2344)) ([fdbd3b0](https://github.com/jimmyandrade/harness/commit/fdbd3b04e051bdecf97e849e95cd2a6d75e25ee1)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the calendar skills into their own plugin ([#2349](https://github.com/jimmyandrade/harness/issues/2349)) ([5370652](https://github.com/jimmyandrade/harness/commit/537065242b2c2093f50733384c876ad31ec42420)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the core to plugins/core ([#2367](https://github.com/jimmyandrade/harness/issues/2367)) ([8c12231](https://github.com/jimmyandrade/harness/commit/8c12231f2db3391f852622bbe33eab35d1c7fecf))
+* move the data skills into their own plugin ([#2352](https://github.com/jimmyandrade/harness/issues/2352)) ([f4b9d71](https://github.com/jimmyandrade/harness/commit/f4b9d71c090c6e47e6f0960d42bbaa295c491f97)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the engineering skills out of the core into their own plugin ([#2335](https://github.com/jimmyandrade/harness/issues/2335)) ([bba049f](https://github.com/jimmyandrade/harness/commit/bba049f875b57ba3dd7f756104fe21dcaaa87639)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the meeting skills into their own plugin ([#2347](https://github.com/jimmyandrade/harness/issues/2347)) ([e170af6](https://github.com/jimmyandrade/harness/commit/e170af6804737060c7715d8cadb9aa6057071c2c)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the message skills into their own plugin ([#2341](https://github.com/jimmyandrade/harness/issues/2341)) ([605196a](https://github.com/jimmyandrade/harness/commit/605196afe87c26cb0f4f5c352ab71ed66e2d942f)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the purchase skills into their own plugin ([#2345](https://github.com/jimmyandrade/harness/issues/2345)) ([1e17c9e](https://github.com/jimmyandrade/harness/commit/1e17c9e9224cbfe0bfcbea53fb6fbb45b0353c9d)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the scripts of the core out of .agents ([1332fad](https://github.com/jimmyandrade/harness/commit/1332fad170163d4e5448e644c41df9904bac27a9))
+* move the skills of clothes, money, selling, and profiles to their plugins ([#2338](https://github.com/jimmyandrade/harness/issues/2338)) ([ec7ce4f](https://github.com/jimmyandrade/harness/commit/ec7ce4f3777b27ea8e29136a4a11c268c5c45635)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the skills that start a harness to skill-authoring ([#2361](https://github.com/jimmyandrade/harness/issues/2361)) ([38b3472](https://github.com/jimmyandrade/harness/commit/38b3472a680d792c898ab212f9f4ead59e9dae8d)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the skills that write skills into their own plugin ([#2346](https://github.com/jimmyandrade/harness/issues/2346)) ([4478887](https://github.com/jimmyandrade/harness/commit/4478887fce85a5dda6d2dc77509e989c3451cd3c)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* move the task skills into their own plugin ([#2350](https://github.com/jimmyandrade/harness/issues/2350)) ([fd0c806](https://github.com/jimmyandrade/harness/commit/fd0c8060198d16cd393bd7f118e39c534f5b788a)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* say once, for every skill, when to learn from a run ([#2364](https://github.com/jimmyandrade/harness/issues/2364)) ([6a1ac94](https://github.com/jimmyandrade/harness/commit/6a1ac94c9aa7766d77c66c02170365d74078b48d))
+* split procurar-antes-de-perguntar into a data skill and a rule of every answer ([#2354](https://github.com/jimmyandrade/harness/issues/2354)) ([e9a9162](https://github.com/jimmyandrade/harness/commit/e9a9162fc74e370bd99e80081a63f9dfac0856c6)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* stop loading the area plugins from the core ([#2336](https://github.com/jimmyandrade/harness/issues/2336)) ([4e8d2ef](https://github.com/jimmyandrade/harness/commit/4e8d2ef0668026613c1e718b424175511fbab025)), refs [#884](https://github.com/jimmyandrade/harness/issues/884)
+* stop repeating in every skill when to learn from a run ([#2365](https://github.com/jimmyandrade/harness/issues/2365)) ([5d8300f](https://github.com/jimmyandrade/harness/commit/5d8300f881c943419858a79e885fea0e50cc14a9))
+
+
+### Bug Fixes
+
+* **sync-notion-pages:** rename the page of a skill renamed in the core ([1332fad](https://github.com/jimmyandrade/harness/commit/1332fad170163d4e5448e644c41df9904bac27a9))
+
 ## [1.199.0](https://github.com/jimmyandrade/harness/compare/v1.198.1...v1.199.0) (2026-12-29)
 
 
