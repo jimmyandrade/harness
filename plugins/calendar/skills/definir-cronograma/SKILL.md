@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   aliases:
     - definir-programacao-da-oportunidade
   related:
@@ -43,24 +43,35 @@ flowchart LR
   Q -->|evento com início e fim| A[definir-agenda]
   Q -->|jornada de produção| J[definir-jornada-de-producao]
   Q -->|programação publicada| P[Passo 4]
-  Q -->|etapa de uma oportunidade| E[Passo 2]
+  Q -->|etapa ou cronograma de uma oportunidade| E[Passo 2]
 ```
 
 A oportunidade precisa existir. Saber se ela existe fica com `procurar-oportunidade`, e cadastrá-la fica com `criar-oportunidade`.
 
 ### Passo 2
 
+Toda oportunidade tem o cronograma preenchido, haja ou não participação, inscrição ou ponto de contato. Quando `criar-oportunidade` ou `revisar-oportunidade` chega aqui, ou o cronograma está vazio, leia a fonte inteira e grave uma etapa para cada marco que ela data, sem esperar a pessoa pedir:
+
+- **Antes do evento:** a abertura e o encerramento das inscrições, a seleção, o resultado e os prazos de pagamento ou de envio.
+- **Em cada dia do evento:** a montagem, a abertura, o fechamento e a desmontagem.
+
+A fonte que só traz os dias do evento rende a etapa de abertura de cada dia, sem horário. As sessões da programação seguem o Passo 4.
+
+Marco que a fonte não data, como a montagem, não vira etapa. Diga na resposta que a fonte não o informa e por qual canal perguntar à organização. Não estime a data, nem pela edição anterior.
+
 Antes de criar, busque no cronograma pela oportunidade, pelo nome da etapa e pela data. Existindo equivalente, atualize e não duplique.
 
 O nome da etapa é a ação em duas a cinco palavras, sem conectivo nem especificação, como "ao local do evento" ou "de acordo com o mapa", e sem orientação entre parênteses. O que mais houver vai no contexto e observações, sem repetir data, hora nem local, que ficam nas propriedades próprias.
 
-O tipo da etapa é uma das opções que a lista já tem. Não crie opção nova.
+O tipo da etapa é uma das opções que a lista já tem. Não crie opção nova. Marco sem opção própria, como o prazo da inscrição ou o resultado, leva a opção genérica de atividade e, sem ela, fica sem tipo. O nome da etapa diz qual é o marco.
 
 ### Passo 3
 
-A etapa liga sempre à oportunidade e, havendo ponto de contato correspondente, também a ele. A atividade formativa, sem ponto de venda, liga só à oportunidade. Não crie ponto de contato para ligar a etapa: a distinção segue `criar-ponto-de-contato`.
+A etapa liga sempre à oportunidade e, havendo ponto de contato correspondente, também a ele. A atividade formativa, sem ponto de venda, liga só à oportunidade. Enquanto não há ponto de contato, como antes do pagamento da vaga, a etapa também liga só à oportunidade, e recebe o ponto quando ele existir. Não crie ponto de contato para ligar a etapa: a distinção segue `criar-ponto-de-contato`.
 
-Antes de gravar a etapa, compare o dia dela com a data e o título da oportunidade. Etapa fora do período, ou título que cita menos dias do que a fonte afirma, é divergência: corrija a oportunidade por `revisar-oportunidade` antes de gravar a etapa, e diga o que mudou. A organização pode estender o evento, como num feriado, então releia a mensagem mais recente da fonte antes de confiar na data cadastrada.
+Antes de gravar a etapa de um dia do evento, compare esse dia com a data e o título da oportunidade. O marco que vem antes ou depois do evento, como a inscrição, o resultado, o pagamento ou a montagem na véspera, fica fora do período e não é divergência.
+
+Dia de evento fora do período, ou título que cita menos dias do que a fonte afirma, é divergência: corrija a oportunidade por `revisar-oportunidade` antes de gravar a etapa, e diga o que mudou. A organização pode estender o evento, como num feriado, então releia a mensagem mais recente da fonte antes de confiar na data cadastrada.
 
 Dia de feriado ou de ponte pede a confirmação do horário com a organização: pode valer o de sábado, o de domingo ou outro. Confira o feriado por `procurar-data-significativa` e faça a pergunta ao marcar a participação, sem esperar o dia chegar. Grave o horário só depois da resposta. Quando a oRnii organiza o evento, o comunicado traz o horário do feriado e avisa que a data pode mudar.
 
@@ -105,11 +116,19 @@ Se a fonte trouxer um dia da semana incompatível com a data, sinalize a diverg�
 
 ### Etapa fora da data da oportunidade
 
-Se você gravar a etapa sem comparar o dia com a data e o título da oportunidade, a oportunidade continua com os dias antigos e a pessoa descobre a divergência sozinha.
+Se você gravar a etapa de um dia do evento sem comparar o dia com a data e o título da oportunidade, a oportunidade continua com os dias antigos e a pessoa descobre a divergência sozinha.
 
-1. Compare o dia da etapa com o período e o título da oportunidade.
+1. Compare o dia do evento com o período e o título da oportunidade. Inscrição, resultado e pagamento ficam fora dele.
 2. Corrija a oportunidade por `revisar-oportunidade` e diga o que mudou.
 3. Em dia de feriado, confirme o horário com a organização antes de gravar.
+
+### Oportunidade sem etapas
+
+Se você esperar a participação ser decidida, ou o ponto de contato existir, para preencher o cronograma, os prazos passam sem ninguém ver.
+
+1. Grave as etapas assim que a oportunidade é cadastrada, ligadas só a ela.
+2. Diga quais marcos a fonte não informa.
+3. Não invente a data para o cronograma parecer completo.
 
 ### Nome de etapa com texto de orientação
 
@@ -159,6 +178,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Busquei antes e não havia equivalente. Criei a etapa com o nome Montagem do estande, o início planejado em terça-feira, 29/09/2026, às 8h, e a oportunidade ligada. Registrei um comentário com a origem, o canal e a hora da confirmação. Não criei evento na agenda.
 
+### Cadastrei o Festival Rota Sul de sábado, 03/10/2026, das 11h às 19h, com inscrição até sexta-feira, 11/09/2026, às 18h. A agenda está ocupada, e não vamos.
+
+Gravei três etapas, ligadas só à oportunidade: o encerramento das inscrições, a abertura e o fechamento. A lista não tem tipo para inscrição, então essa etapa levou o de atividade. A resposta disse que a fonte não informa a abertura das inscrições, o resultado, a montagem nem a desmontagem. Não criei ponto de contato nem evento na agenda.
+
 ### Consulte a programação do Festival Rota Sul. Você pode fazer isso sem confirmar comigo.
 
 Consultei a fonte oficial já identificada, sem pedir nova confirmação. A leitura rápida deu timeout, então usei a leitura mais completa e apresentei a programação inteira. Não inscrevi nem criei evento na agenda.
@@ -178,6 +201,8 @@ Corrigi o título e a data da oportunidade para os três dias antes de gravar as
 - A fonte oficial da programação não está identificada: pergunte qual é. Não procure a programação em página de terceiros.
 - A pessoa pede para escolher as sessões a que vai: a decisão é dela. Mostre as opções e não grave a escolha.
 - O mapeamento não tem onde guardar a etapa ou uma propriedade obrigatória: pare e diga qual falta.
+- O negócio não vai participar: o cronograma da oportunidade é preenchido do mesmo jeito.
+- A fonte não data nenhum marco além do dia do evento: grave a abertura de cada dia, sem horário, e diga o que falta.
 - A etapa sem ponto de venda: liga só à oportunidade. Não crie o ponto de contato.
 - Programação sem horário de início ou de fim: grave a etapa sem inventar o horário.
 - A mesma informação já está num comentário atual da etapa: não registre outro.
@@ -190,6 +215,7 @@ Corrigi o título e a data da oportunidade para os três dias antes de gravar as
 - O nome da etapa parece o lugar de explicar a regra. O nome é a ação, e a explicação vai no contexto e observações.
 - A data da oportunidade parece certa porque já está cadastrada. A organização pode estender o evento, como num feriado, e o título pode ficar com os dias antigos: releia a fonte antes de gravar a etapa.
 - Ausência de palestrante ou de sala parece lacuna a preencher. Ela permanece ausência.
+- Preencher o cronograma parece coisa de quem vai participar. Ele descreve a oportunidade, e não a presença do negócio.
 - Pôr a etapa no cronograma parece pô-la na agenda. A agenda segue `sincronizar-cronograma` e `definir-agenda`.
 
 ## Scripts disponíveis

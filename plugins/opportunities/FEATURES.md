@@ -71,7 +71,8 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
   - Checks that the edition year is covered by a cycle, creating the next cycle without duplicating and asking when the year is uncertain, and never promotes a past event to the future
   - Titles the offer without saying it belongs to the business, keeping one canonical opportunity for several candidates
   - Hands the visitor ticket, the exhibitor fee, the links, the venue, the e-mail label and the participation-by-day rule to preencher-propriedades-da-oportunidade, writing its values in the same save as the edition
-  - Hands the schedule steps and the published programme to definir-cronograma and the review of an edition that already exists to revisar-oportunidade
+  - Always fills the schedule of the edition through definir-cronograma in the same registration, whether or not the business takes part, and shows the steps saved and the milestones the source does not date
+  - Hands the published programme to definir-cronograma and the review of an edition that already exists to revisar-oportunidade
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses reviewing the edition, the group, the schedule, checking whether the opportunity exists, organizing the participation, registering someone, creating a task, and reading an image
@@ -336,6 +337,7 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
   - Turns body content actions into ideas and dated tasks, and asks when the date is not safe
   - Writes the strategic reading of fit as a permanent synthesis in the curation notes, without a checklist
   - Writes an incident as a dated comment on the edition, one comment per fact
+  - Completes the schedule of the edition through definir-cronograma when it is empty or misses a dated milestone, and keeps the source in the comment and the date in the step
   - Writes dates in the reply with `Formato da data com dia da semana`
 - **Test Criteria**:
   - [x] The skill is present at that path

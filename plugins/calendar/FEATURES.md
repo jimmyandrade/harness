@@ -116,9 +116,11 @@ Skills of the `calendar` plugin, for the calendar: events, guests, holds, the us
 - **Properties**:
   - Lives at `plugins/calendar/skills/definir-cronograma/SKILL.md`
   - Requires the opportunity to exist, through procurar-oportunidade or criar-oportunidade
+  - Fills the schedule of every opportunity, with or without participation, application, or contact point: one step per milestone the source dates, from the applications to the teardown, and at least the opening of each event day
+  - Reports a milestone the source does not date, with the channel to ask, instead of creating a step or estimating the date
   - Searches the schedule by opportunity, step name, and date before creating, and updates an equivalent instead of duplicating it
   - Names the step as the action in two to five words, with no connective, no specification, and no parenthetical guidance, and puts the rest in the context field without repeating date, time, or place
-  - Uses one of the step types the list already has and does not create a new one
+  - Uses one of the step types the list already has and does not create a new one; a milestone without its own type takes the generic activity type, or none
   - Links the step to the opportunity and, when there is a matching contact point, to it too, and does not create a contact point to link it
   - Writes start and end only from what the person or the source stated, and never invents a time or copies the next step's time
   - Writes a comment on the step with the action summary, the source, the channel, the confirmation date and time, and what is still pending, without duplicating a current one
