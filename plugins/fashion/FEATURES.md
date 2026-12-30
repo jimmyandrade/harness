@@ -64,12 +64,13 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Lives at `plugins/fashion/skills/criar-estampa/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
   - Starts from a photo or an existing base, and redoes only the step that is missing
   - Corrects color first, then cuts out and treats the element, and records the background decision
-  - Delivers the distributed motif as its own step, and does not close the repeat without a request
-  - Spreads motifs with a seeded script and draws each one in the nine neighbor positions to close the repeat
+  - Delivers the distributed motif as its own step, with edges that already meet and a three by three preview, and adjusts the repeat only on request
+  - Spreads motifs with a seeded script that draws each one in the nine neighbor positions, and picks the seed with the least overlap and emptiness
+  - Repeats in a straight, half-drop, or brick layout, and closes a continuous drawing by swapping its four quarters
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
 - **Test Criteria**:
   - [x] The skill is present at that path
-  - [x] What leaves one edge of the repeat enters on the opposite one
+  - [x] What leaves one edge of the tile enters on the opposite one, in the three layouts
   - [ ] A print made from a real photo is approved by the person
 
 ### definir-aviamento

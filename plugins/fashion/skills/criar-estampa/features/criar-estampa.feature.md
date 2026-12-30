@@ -25,8 +25,9 @@
 - Dado que a entrega com IA está em motivo distribuído
 - Quando a habilidade distribui os elementos
 - Então ela varia escala, rotação, espaçamento e direção
-- E entrega o motivo distribuído
-- Mas não fecha o raporte sem a pessoa pedir
+- E completa cada motivo cortado na borda no lado oposto
+- E entrega o motivo distribuído com a imagem dele repetido em três por três
+- Mas não ajusta o raporte sem a pessoa pedir
 
 ## Regra: o raporte não tem repetição óbvia
 
@@ -36,8 +37,17 @@
 - Quando a habilidade o constrói
 - Então ela decide onde entra cada filtro e diz a escolha
 - E expande a grade antes de fechar o raporte
+- E diz em qual arranjo o módulo repete
 - E desenha os motivos nas nove posições vizinhas do módulo
 - E confere o módulo repetido em três por três
+
+### Exemplo: Desenho contínuo
+
+- Dado que o desenho é contínuo, sem motivos recortados
+- Quando a habilidade fecha o raporte
+- Então ela divide o módulo em quatro partes e troca as opostas na diagonal
+- E preenche o centro sem encostar nas bordas
+- Mas não mistura a imagem com uma cópia deslocada
 
 ## Regra: a base limpa é preservada
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // @ts-check
-// Spreads cut-out motifs on a tile and, with --repeat, draws each one in the nine
-// neighbor positions so that the tile repeats without a seam. Needs ImageMagick 7.
+// Spreads cut-out motifs on a tile and draws each one in the nine neighbor positions
+// of the layout, so that the tile always repeats without a seam. Needs ImageMagick 7.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -10,7 +10,11 @@ import { parseArgs } from "node:util";
  * @typedef {{ width: number, height: number, count: number, motifs: number, seed: number,
  *   scale?: [number, number], rotation?: number }} Options
  * @typedef {{ motif: number, x: number, y: number, scale: number, angle: number }} Placement
+ * @typedef {"straight" | "half-drop" | "brick"} Layout
  */
+
+const LAYOUTS = ["straight", "half-drop", "brick"];
+const GAP_SAMPLES_PER_SIDE = 25;
 
 /** @param {number} seed */
 function random(seed) {
@@ -56,16 +60,69 @@ export function planPlacements({ width, height, count, motifs, seed, scale = [0.
 }
 
 /**
+ * In a half-drop, each column goes down half a tile. In a brick, each row goes
+ * half a tile to the side.
  * @template {{ x: number, y: number }} T
  * @param {T} placement
  * @param {number} width
  * @param {number} height
+ * @param {Layout} [layout]
  * @returns {T[]}
  */
-export function wrapCopies(placement, width, height) {
+export function wrapCopies(placement, width, height, layout = "straight") {
   return [-1, 0, 1].flatMap((column) =>
-    [-1, 0, 1].map((row) => ({ ...placement, x: placement.x + column * width, y: placement.y + row * height })),
+    [-1, 0, 1].map((row) => ({
+      ...placement,
+      x: placement.x + column * width + (layout === "brick" ? (row * width) / 2 : 0),
+      y: placement.y + row * height + (layout === "half-drop" ? (column * height) / 2 : 0),
+    })),
   );
+}
+
+/**
+ * How much two motifs overlap and how wide the largest empty area is, both in
+ * pixels and across the edges of the tile. Each motif counts as a circle.
+ * @param {Placement[]} placements
+ * @param {{ width: number, height: number, radii: number[], layout?: Layout }} tile
+ */
+export function measureSpread(placements, { width, height, radii, layout }) {
+  const circles = placements.map((placement) => ({
+    x: placement.x,
+    y: placement.y,
+    radius: radii[placement.motif] * placement.scale,
+    copies: wrapCopies(placement, width, height, layout),
+  }));
+  /** @param {{ x: number, y: number }} point @param {{ x: number, y: number }[]} copies */
+  const nearest = (point, copies) => Math.min(...copies.map((copy) => Math.hypot(copy.x - point.x, copy.y - point.y)));
+  let overlap = 0;
+  circles.forEach((circle, index) => {
+    for (const other of circles.slice(0, index)) {
+      overlap = Math.max(overlap, circle.radius + other.radius - nearest(circle, other.copies));
+    }
+  });
+  let gap = 0;
+  for (let column = 0; column < GAP_SAMPLES_PER_SIDE; column += 1) {
+    for (let row = 0; row < GAP_SAMPLES_PER_SIDE; row += 1) {
+      const point = { x: (column * width) / GAP_SAMPLES_PER_SIDE, y: (row * height) / GAP_SAMPLES_PER_SIDE };
+      gap = Math.max(gap, Math.min(...circles.map(({ copies, radius }) => nearest(point, copies) - radius)));
+    }
+  }
+  return { overlap: Math.round(overlap), gap: Math.round(gap) };
+}
+
+/**
+ * Tries consecutive seeds and keeps the one with the least overlap and emptiness.
+ * @param {Options} options
+ * @param {{ radii: number[], layout?: Layout, tries: number }} search
+ */
+export function chooseSeed(options, { radii, layout, tries }) {
+  const { width, height } = options;
+  const candidates = Array.from({ length: tries }, (_, index) => {
+    const seed = options.seed + index;
+    const spread = measureSpread(planPlacements({ ...options, seed }), { width, height, radii, layout });
+    return { seed, ...spread };
+  });
+  return candidates.reduce((best, next) => (next.overlap + next.gap < best.overlap + best.gap ? next : best));
 }
 
 /**
@@ -87,6 +144,22 @@ function magick(args) {
   return String(execFileSync("magick", args));
 }
 
+/**
+ * Three by three tiles. The middle column of a half-drop, and the middle row of a
+ * brick, starts half a tile later.
+ * @param {string} tile @param {number} width @param {number} height
+ * @param {Layout} layout @param {string} out
+ */
+function preview(tile, width, height, layout, out) {
+  const brick = layout === "brick";
+  const shift = { straight: "+0+0", "half-drop": `+0+${Math.round(height / 2)}`, brick: `+${Math.round(width / 2)}+0` }[layout];
+  const strip = brick ? "+append" : "-append";
+  const join = brick ? "-append" : "+append";
+  const straight = ["(", tile, tile, tile, strip, ")"];
+  const shifted = ["(", "(", tile, "-roll", shift, ")", "-duplicate", "2", strip, ")"];
+  magick([...straight, ...shifted, ...straight, join, out]);
+}
+
 /** @param {string[]} argv */
 function main(argv) {
   const { values, positionals: files } = parseArgs({
@@ -100,7 +173,8 @@ function main(argv) {
       scale: { type: "string", default: "0.8,1.2" },
       rotation: { type: "string", default: "180" },
       background: { type: "string", default: "none" },
-      repeat: { type: "boolean", default: false },
+      layout: { type: "string", default: "straight" },
+      tries: { type: "string", default: "1" },
       preview: { type: "string" },
       out: { type: "string" },
     },
@@ -112,17 +186,29 @@ function main(argv) {
   if (!(width > 0 && height > 0 && count > 0) || !values.out || files.length === 0) {
     throw new Error("Use --width, --height, --count, --out and at least one motif file.");
   }
-  for (const file of files) {
+  const tries = Number(values.tries);
+  if (!LAYOUTS.includes(values.layout) || !(tries >= 1)) {
+    throw new Error(`Use --layout with ${LAYOUTS.join(", ")}, and --tries with 1 or more.`);
+  }
+  const layout = /** @type {Layout} */ (values.layout);
+  const sizes = files.map((file) => {
     const [w, h] = magick(["identify", "-format", "%w %h\n", file]).split(/\s+/).map(Number);
     assertFits({ width: w, height: h }, scale[1], width, height);
-  }
-
-  const seed = Number(values.seed);
-  const placements = planPlacements({
-    width, height, count, motifs: files.length, seed, scale, rotation: Number(values.rotation),
+    return { width: w, height: h };
   });
+
+  const options = {
+    width, height, count, motifs: files.length, seed: Number(values.seed), scale, rotation: Number(values.rotation),
+  };
+  const radii = sizes.map((size) => (size.width + size.height) / 4);
+  const { seed, overlap, gap } = chooseSeed(options, { radii, layout, tries });
+  const placements = planPlacements({ ...options, seed });
   const layers = placements
-    .flatMap((placement) => (values.repeat ? wrapCopies(placement, width, height) : [placement]))
+    .flatMap((placement) => wrapCopies(placement, width, height, layout))
+    .filter(({ motif, x, y, scale: size }) => {
+      const reach = (Math.hypot(sizes[motif].width, sizes[motif].height) * size) / 2 + 1;
+      return x > -reach && x < width + reach && y > -reach && y < height + reach;
+    })
     .flatMap(({ motif, x, y, scale: size, angle }) => {
       const left = Math.round(x - width / 2);
       const top = Math.round(y - height / 2);
@@ -132,8 +218,8 @@ function main(argv) {
       ];
     });
   magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...layers, values.out]);
-  if (values.preview) magick(["-size", `${width * 3}x${height * 3}`, `tile:${values.out}`, values.preview]);
-  process.stdout.write(`${JSON.stringify({ out: values.out, repeat: values.repeat, seed, placements })}\n`);
+  if (values.preview) preview(values.out, width, height, layout, values.preview);
+  process.stdout.write(`${JSON.stringify({ out: values.out, layout, seed, overlap, gap, placements })}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
