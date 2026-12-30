@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - definir-cor
     - definir-empresa
@@ -16,7 +16,7 @@ metadata:
     - gerenciar-estoque
     - identificar-duplicata
     - lancar-despesa-da-empresa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir aviamento
@@ -27,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Modo de aprendizado": "perguntar"
-# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de aviamentos`: uma página por aviamento, com nome, descrição curta, medidas em milímetros, relação de uso, responsável, empresas e variações de nome.
 "Banco de aviamentos": "Aviamentos"
 # `Banco de custos de produtos`: onde o custo de cada produto é rastreado.
@@ -45,7 +45,7 @@ As habilidades dos plugins `finance` e `retail` citadas aqui só existem com ele
 
 ### Passo 1
 
-O aviamento tem um registro canônico no `Banco de aviamentos`. O produto se liga a esse registro e não guarda o aviamento como texto solto no corpo da página. Os nomes dos bancos e dos campos vêm das instruções do projeto. Com um banco vazio, use `procurar-antes-de-perguntar`. Não mude a estrutura do banco.
+O aviamento tem um registro canônico no `Banco de aviamentos`. O produto se liga a esse registro e não guarda o aviamento como texto solto no corpo da página. Os nomes dos bancos e dos campos vêm das instruções do projeto. Com um banco vazio, use `procurar-fonte-de-dados`. Não mude a estrutura do banco.
 
 Cada registro tem, no mínimo: `Nome do aviamento` (o título do banco), `Descrição curta`, `Usado em`, `Responsável`, `Empresa que desenhou` e `Empresa produtora`. Tem também `Variações de nome` e as medidas dos Passos 5 e 6.
 
@@ -65,7 +65,7 @@ Se a dúvida é qual registro é o correto, peça a confirmação antes de criar
 
 ### Passo 3
 
-A relação `Usado em` indica o que usa o aviamento. Não a chame de `Peças` nem de `Produtos`, porque isso se confunde com o nome de um banco. A relação inversa, no lado do produto, se chama `Aviamentos` ou `Aviamentos utilizados`. Se o projeto ainda não decidiu se `Usado em` liga ao produto, à variante ou à unidade, use `procurar-antes-de-perguntar` e ligue ao que ele definir.
+A relação `Usado em` indica o que usa o aviamento. Não a chame de `Peças` nem de `Produtos`, porque isso se confunde com o nome de um banco. A relação inversa, no lado do produto, se chama `Aviamentos` ou `Aviamentos utilizados`. Se o projeto ainda não decidiu se `Usado em` liga ao produto, à variante ou à unidade, use `procurar-fonte-de-dados` e ligue ao que ele definir.
 
 Ao cadastrar, revisar ou atualizar um produto que usa um aviamento, ligue pela relação estruturada. Texto solto no corpo da página da peça não substitui a relação.
 
@@ -161,7 +161,7 @@ Se você gravar a despesa da compra sem a confirmação, o gasto entra duas veze
 Se você usar um banco que o projeto não definiu, a escrita cai no banco errado.
 
 1. Leia os bancos nas instruções do projeto.
-2. Vazios, use `procurar-antes-de-perguntar`.
+2. Vazios, use `procurar-fonte-de-dados`.
 
 ## Exemplos de entrada e saída
 
@@ -188,8 +188,8 @@ Acrescentei "ilios" a `Variações de nome` do "Ilhós", sem mudar o nome.
 - Dois registros combinam com o nome: peça a confirmação antes de relacionar.
 - Só a empresa que fabrica é conhecida: preencha `Empresa produtora` e sinalize a outra.
 - A medida só existe em centímetros: converta para milímetros inteiros. Sem conversão exata, pergunte.
-- O projeto não definiu se `Usado em` liga a produto, variante ou unidade: use `procurar-antes-de-perguntar`.
-- Um banco ou campo está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
+- O projeto não definiu se `Usado em` liga a produto, variante ou unidade: use `procurar-fonte-de-dados`.
+- Um banco ou campo está vazio nas instruções do projeto: use `procurar-fonte-de-dados`.
 - A compra é só pagamento, sem aviamento a cadastrar: use `lancar-despesa-da-empresa`.
 
 ## Pegadinhas

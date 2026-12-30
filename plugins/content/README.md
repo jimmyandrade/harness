@@ -41,7 +41,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
@@ -49,6 +48,7 @@ flowchart LR
     procurar_data_significativa["procurar-data-significativa"]
   end
   subgraph data["data"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph meetings["meetings"]
@@ -93,12 +93,11 @@ flowchart LR
   criar_anuncio_em_rede_social --> definir_campanha_de_conteudo
   criar_anuncio_em_rede_social --> definir_grafia
   criar_anuncio_em_rede_social --> formalizar_decisao
-  criar_anuncio_em_rede_social --> procurar_antes_de_perguntar
   criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
-  criar_carrossel_do_instagram --> procurar_antes_de_perguntar
+  criar_carrossel_do_instagram --> procurar_fonte_de_dados
   criar_enquete --> criar_ideia_de_conteudo
   criar_enquete --> definir_campanha_de_conteudo
   criar_enquete --> definir_grafia
@@ -110,7 +109,6 @@ flowchart LR
   criar_imagem_para_rede_social --> escrever_copywriting
   criar_imagem_para_rede_social --> escrever_link
   criar_imagem_para_rede_social --> gerar_imagem_com_ia
-  criar_imagem_para_rede_social --> procurar_antes_de_perguntar
   definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
   definir_campanha_de_conteudo --> escrever_copywriting
   definir_campanha_de_conteudo --> planejar_calendario_de_conteudo
@@ -118,11 +116,11 @@ flowchart LR
   definir_reel_do_instagram --> definir_roteiro_de_video
   definir_reel_do_instagram --> escrever_legenda_do_post
   definir_reel_do_instagram --> planejar_calendario_de_conteudo
-  definir_reel_do_instagram --> procurar_antes_de_perguntar
+  definir_reel_do_instagram --> procurar_fonte_de_dados
   definir_roteiro_de_video --> editar_video_curto
   definir_roteiro_de_video --> escrever_legenda_do_post
   definir_roteiro_de_video --> extrair_historia
-  definir_roteiro_de_video --> procurar_antes_de_perguntar
+  definir_roteiro_de_video --> procurar_fonte_de_dados
   diagnosticar_visibilidade_em_ia --> medir_visibilidade_em_ia
   diagnosticar_visibilidade_em_ia --> procurar_data_significativa
   diagnosticar_visibilidade_em_ia --> redigir_com_tom_de_voz
@@ -141,7 +139,7 @@ flowchart LR
   escrever_legenda_do_post --> definir_vocabulario
   escrever_legenda_do_post --> editar_video_curto
   escrever_legenda_do_post --> extrair_historia
-  escrever_legenda_do_post --> procurar_antes_de_perguntar
+  escrever_legenda_do_post --> procurar_fonte_de_dados
   escrever_legenda_do_post --> redigir_com_tom_de_voz
   escrever_legenda_do_post --> responder_comentario
   escrever_press_release --> escrever_copywriting

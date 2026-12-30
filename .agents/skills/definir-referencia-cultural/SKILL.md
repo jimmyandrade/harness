@@ -4,9 +4,9 @@ description: Registra, no banco de referências do projeto, uma fonte sobre uma 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - identificar-duplicata
     - definir-localidade-geografica
     - escrever-link
@@ -31,7 +31,7 @@ As habilidades do plugin `data` citadas aqui só existem com ele instalado. Sem 
 
 ### Passo 1
 
-O banco de referências e o nome de cada propriedade vêm do mapeamento de dados do projeto. Sem o banco, siga `procurar-antes-de-perguntar` antes de perguntar. Sem o banco na conexão, pare e não diga que a referência não existe.
+O banco de referências e o nome de cada propriedade vêm do mapeamento de dados do projeto. Sem o banco, siga `procurar-fonte-de-dados` antes de perguntar. Sem o banco na conexão, pare e não diga que a referência não existe.
 
 ### Passo 2
 

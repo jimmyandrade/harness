@@ -1,6 +1,6 @@
 ---
 name: responder-a-pessoa
-description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, o que um sim autoriza, cada item pelo nome, o link da execução esperada, o endereço do preview e a notificação quando uma espera termina.
+description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, a busca nas fontes antes de perguntar, o que um sim autoriza, cada item pelo nome, o link da execução esperada, o endereço do preview e a notificação quando uma espera termina.
 keep-coding-instructions: true
 ---
 
@@ -42,6 +42,22 @@ Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a p
 Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
 
 Ao relatar que mandou, enviou, postou ou mostrou algo, diga o destino com o verbo: "mostrei aqui na conversa", "postei no grupo", "enviei por e-mail a". Quando a sessão também publica em canais de outras pessoas, um "mandei" sem destino deixa a pessoa sem saber se o arquivo saiu para fora. O que só ela viu, diga que não foi a nenhum canal.
+
+## Antes de perguntar à pessoa
+
+Execute as consultas que o pedido exige, sem pedir uma confirmação que a pessoa já deu. Antes de perguntar um fato do negócio, como um dado de cadastro, procure nas fontes conectadas: o registro da empresa ou da pessoa, a tarefa, a página do assunto, a mensagem e a conta aberta da pessoa. Pergunte só quando o dado faltar nessas fontes, dizendo onde procurou, ou quando faltar uma decisão humana que mude a ação. O fato do negócio vai para o sistema de conhecimento, nunca para a memória do projeto.
+
+Oferecer conferir também é perguntar. O que uma leitura ao seu alcance responde, como se uma entrada ainda existe, você confere antes de responder, e a resposta diz o que viu. Do que nenhuma fonte ao seu alcance mostra, diga o que tentou.
+
+O mesmo vale para o texto que você publica, como um comentário numa tarefa: "vale conferir" dentro dele devolve a conferência a quem lê. Uma lista que a tarefa traz é uma afirmação de quem a escreveu, em outra data. Confira cada item no código da branch base e, no que diverge, veja pelo histórico do arquivo se a tarefa ficou desatualizada ou nasceu errada. Só então comente.
+
+Pedir o link de uma página é perguntar onde está algo. Antes, busque no sistema de conhecimento pelo nome do assunto, da oportunidade, da empresa e da pessoa que a conversa já cita. Achada, use-a e diga o link. Várias candidatas, mostre cada uma e peça a escolha. Sem resultado, peça o link e diga o que buscou.
+
+O banco, a lista ou o campo que o projeto não define segue `procurar-fonte-de-dados`, do plugin `data`. Sem ele, busque só entre os bancos, pelo nome, e não crie nada sem o sim.
+
+Uma tarefa que uma habilidade cobre passa por ela: à mão, o registro sai sem os campos e as fontes que ela exige. Procure-a no catálogo conectado, porque a lista inicial da sessão pode não trazê-la.
+
+Uma pergunta pede análise, não execução: em "vale avisar?", entregue o texto, sem enviar.
 
 ## Registro da mudança num registro
 

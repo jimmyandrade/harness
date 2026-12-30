@@ -19,7 +19,7 @@ The core still had skills that many areas use, such as the ones about duplicates
 - `data` depends only on the core.
 - `fashion`, `finance`, `meetings`, `messages`, `opportunities`, `purchases`, and `retail` depend on `data`, because many of their skills look for duplicates, attach files, or read images. The other plugins and the core name it and say what to do without it.
 - `recognize.py` looks for the core above it, in the repository, and beside its plugin, in the plugin cache, as `measure.py` does since ADR 0051.
-- `procurar-antes-de-perguntar` stays in the core for now.
+- `procurar-antes-de-perguntar` stays in the core for now. ADR 0059 splits it, and `data` gets the search for a database.
 
 ## Consequences
 

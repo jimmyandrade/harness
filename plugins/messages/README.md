@@ -52,7 +52,6 @@ flowchart LR
     escrever_link["escrever-link"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     mencionar_pessoa["mencionar-pessoa"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     convidar_para_evento["convidar-para-evento"]
@@ -67,6 +66,7 @@ flowchart LR
   subgraph data["data"]
     anexar_arquivo["anexar-arquivo"]
     identificar_duplicata["identificar-duplicata"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
   end
@@ -168,7 +168,6 @@ flowchart LR
   conferir_mensagem_contra_a_conversa --> definir_tarefa
   conferir_mensagem_contra_a_conversa --> enviar_mensagem_no_whatsapp
   conferir_mensagem_contra_a_conversa --> ler_conversa_no_whatsapp
-  conferir_mensagem_contra_a_conversa --> procurar_antes_de_perguntar
   conferir_mensagem_contra_a_conversa --> redigir_mensagem_para_uma_pessoa
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
@@ -304,7 +303,7 @@ flowchart LR
   procurar_resposta_pronta --> enviar_mensagem_no_whatsapp
   procurar_resposta_pronta --> identificar_duplicata
   procurar_resposta_pronta --> ler_conversa_no_whatsapp
-  procurar_resposta_pronta --> procurar_antes_de_perguntar
+  procurar_resposta_pronta --> procurar_fonte_de_dados
   procurar_resposta_pronta --> redigir_com_tom_de_voz
   procurar_resposta_pronta --> revisar_respostas_salvas
   procurar_resposta_pronta --> usar_whatsapp_web
@@ -331,7 +330,7 @@ flowchart LR
   retomar_rascunho_pendente --> enviar_mensagem_no_whatsapp
   retomar_rascunho_pendente --> ler_conversa_no_whatsapp
   revisar_respostas_salvas --> identificar_duplicata
-  revisar_respostas_salvas --> procurar_antes_de_perguntar
+  revisar_respostas_salvas --> procurar_fonte_de_dados
   revisar_respostas_salvas --> procurar_resposta_pronta
   revisar_respostas_salvas --> redigir_com_tom_de_voz
   revisar_respostas_salvas --> usar_whatsapp_web

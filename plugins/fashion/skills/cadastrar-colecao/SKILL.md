@@ -4,11 +4,11 @@ description: Cadastra, atualiza e revisa uma coleção ou um drop, com conceito,
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - cadastrar-look
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - evoluir-habilidade
 ---
 
@@ -18,7 +18,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 "Banco de coleções": ""
 "Banco de drops": ""
 "Banco de produtos": ""

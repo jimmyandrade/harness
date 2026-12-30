@@ -1,7 +1,7 @@
 ---
 description: Traz as instruções gerais e os parâmetros das habilidades deste espaço de trabalho. Usada em qualquer tarefa, inclusive outra habilidade. Não serve para criar nem alterar estas instruções; a mudança vai no repositório.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   parameters:
     "Global":
       "Banco de modelos no Notion": "<link do banco de modelos de saída no Notion>"
@@ -13,6 +13,14 @@ metadata:
 # Instruções do projeto
 
 Este documento contém instruções que, dependendo da ferramenta utilizada, podem servir como instruções para <ferramentas>, seja para <tipos de tarefa> de <negócio>.
+
+## Antes de perguntar à pessoa
+
+- Procure o fato nas fontes conectadas, como o cadastro, a tarefa, a página do assunto e a mensagem. Pergunte só o que faltar nelas, dizendo onde procurou, ou a decisão que é da pessoa.
+- Confira o que uma leitura ao seu alcance responde, em vez de oferecer a conferência.
+- Busque a página pelo nome antes de pedir o link dela.
+- Siga a habilidade que cobre a tarefa em vez de fazê-la à mão.
+- Uma pergunta pede a resposta, e não a execução.
 
 ## No Notion
 

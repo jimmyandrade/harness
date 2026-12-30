@@ -3,14 +3,13 @@ name: conferir-mensagem-contra-a-conversa
 description: Confere cada pergunta e cada afirmação de uma mensagem contra a conversa de destino e as fontes antes de mostrá-la, tirando o que já foi dito e separando pedidos e ofertas. Usada por quem escreve ou envia uma mensagem a uma pessoa ou organização. NÃO serve para escrever o tom, ler a conversa nem enviar.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - acompanhar-veiculo
     - consultar-responsavel-pela-oportunidade
     - definir-tarefa
     - enviar-mensagem-no-whatsapp
     - ler-conversa-no-whatsapp
-    - procurar-antes-de-perguntar
     - redigir-mensagem-para-uma-pessoa
     - evoluir-habilidade
 ---
@@ -179,7 +178,7 @@ Listei o pedido: três fotos, texto curto de apresentação, assunto específico
 
 - "A mesma mensagem para cada uma" parece pedir um texto só. Quem já recusou não precisa ouvir nossa recusa: leia cada conversa e prepare antes o texto à parte.
 - Uma resposta curta parece incompleta quando não repete o detalhe que a conversa já traz. Ela responde a pergunta como foi escrita: confira o texto dela antes de achar que falta algo.
-- O dado que o contato pede, como a placa do carro, parece pedir resposta da pessoa. Ele costuma estar no cadastro: procure antes por `acompanhar-veiculo` e `procurar-antes-de-perguntar`.
+- O dado que o contato pede, como a placa do carro, parece pedir resposta da pessoa. Ele costuma estar no cadastro: procure antes nas fontes conectadas e, no caso do carro, por `acompanhar-veiculo`.
 
 - A leitura feita para rascunhar parece valer até o envio. Entre o rascunho e o sim, a conversa pode ter ganhado o mesmo pedido, mandado por nós, ou uma correção da outra parte: leia de novo.
 

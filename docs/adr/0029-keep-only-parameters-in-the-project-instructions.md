@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. It builds on ADR 0008, which keeps the parameter tree in the frontmatter of the `AGENTS.md`.
+Accepted. It builds on ADR 0008, which keeps the parameter tree in the frontmatter of the `AGENTS.md`. ADR 0059 brings one rule back to the `agents-md` model, for the tools that do not read an output style.
 
 ## Context
 

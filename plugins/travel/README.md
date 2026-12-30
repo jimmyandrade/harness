@@ -23,7 +23,6 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -33,6 +32,7 @@ flowchart LR
   subgraph data["data"]
     anexar_arquivo["anexar-arquivo"]
     identificar_duplicata["identificar-duplicata"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
   subgraph finance["finance"]
     definir_obrigacao_financeira["definir-obrigacao-financeira"]
@@ -108,5 +108,5 @@ flowchart LR
   registrar_preco_de_combustivel --> escrever_valor_monetario
   registrar_preco_de_combustivel --> identificar_duplicata
   registrar_preco_de_combustivel --> lancar_despesa_da_empresa
-  registrar_preco_de_combustivel --> procurar_antes_de_perguntar
+  registrar_preco_de_combustivel --> procurar_fonte_de_dados
 ```

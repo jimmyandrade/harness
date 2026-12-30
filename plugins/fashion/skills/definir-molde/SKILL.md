@@ -5,13 +5,13 @@ allowed-tools: notion:notion-search notion:notion-fetch notion:notion-query-data
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   aliases:
     - molde
   related:
     - definir-tecido
     - gerar-tabela-de-medidas
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - evoluir-habilidade
 ---
 
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 # `Método de modelagem` é a página com o método de modelagem do projeto: as referências anatômicas, a base de partida, as folgas e a modelagem agênero. O método é do projeto e fica nessa página, nunca nesta habilidade.
 "Método de modelagem": ""
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de moldes` guarda cada molde, o tipo de peça e a versão.
 "Banco de moldes": ""
 # `Banco de medidas` guarda as medidas por molde e por tamanho, e diz se cada uma é do corpo, do molde ou da peça pronta.

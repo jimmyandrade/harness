@@ -111,6 +111,22 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
   - [x] The skill is present at that path
   - [x] The description refuses avoiding a duplicate, registering the disambiguation relation, creating the record, locking spelling, and deleting without an order
 
+### procurar-fonte-de-dados
+- **Stability**: experimental
+- **Description**: Find in the connected workspace the database, list, or field that the project does not define, and look in the trash and the archive for an object that the first search does not find
+- **Properties**:
+  - Lives at `plugins/data/skills/procurar-fonte-de-dados/SKILL.md`
+  - Named `procurar-antes-de-perguntar` before 2.0, and keeps that name as an alias. Its rules about asking the person went to the `responder-a-pessoa` output style, as ADR 0059 decides
+  - Proposes a second search in the trash and the archive before saying an object does not exist, and restores nothing without the person
+  - Finds the database, list, or field another skill needs when neither the project parameter nor the data mapping defines it, searching only databases and comparing their properties, as `procurar-banco-de-dados` did before it merged here; the old name stays as an alias
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] A filled database parameter is used without a search
+  - [x] A similar database name without the properties is discarded
+  - [x] Two candidate databases make the skill ask and not choose
+  - [x] With no active database, the trash and the archived ones are searched, or the person is asked if the tool cannot reach them
+  - [x] No candidate database makes the skill ask or suggest creation and not create without a yes
+
 ### reconhecer-imagem
 - **Stability**: experimental
 - **Description**: Read what an image says and pass that text to another skill

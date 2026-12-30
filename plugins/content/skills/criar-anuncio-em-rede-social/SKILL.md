@@ -4,14 +4,13 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
     - definir-grafia
     - evoluir-habilidade
     - formalizar-decisao
-    - procurar-antes-de-perguntar
     - publicar-catalogo-nos-canais
 ---
 

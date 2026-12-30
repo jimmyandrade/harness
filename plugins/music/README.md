@@ -20,19 +20,19 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
   end
   subgraph data["data"]
     mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
   definir_artista --> definir_empresa
   definir_artista --> definir_perfil_social
   definir_artista --> definir_pessoa
-  definir_artista --> procurar_antes_de_perguntar
   definir_artista --> procurar_artista
+  definir_artista --> procurar_fonte_de_dados
   definir_fonograma --> definir_obra_musical
   definir_obra_musical --> definir_fonograma
-  definir_obra_musical --> procurar_antes_de_perguntar
+  definir_obra_musical --> procurar_fonte_de_dados
   procurar_artista --> definir_artista
   procurar_artista --> mesclar_registro
 ```

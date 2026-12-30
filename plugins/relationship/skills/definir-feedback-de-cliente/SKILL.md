@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.9.0"
   aliases:
     - feedback
   models:
@@ -22,7 +22,7 @@ metadata:
     - escrever-texto-de-produto
     - evoluir-habilidade
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - procurar-resposta-pronta
     - redigir-com-tom-de-voz
     - registrar-atendimento
@@ -41,7 +41,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-As habilidades dos plugins `data`, `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -50,7 +50,7 @@ Elogio, dúvida e mensagem curta, como um agradecimento por seguir, também são
 
 ### Passo 2
 
-Os nomes da lista de feedbacks, da lista de pessoas, da lista de peças e looks e da lista de fibras e filamentos vêm das instruções do projeto. Nome vazio: chame `procurar-antes-de-perguntar`, dizendo para que serve a lista, antes de perguntar. Lista fora do workspace conectado: pare e peça.
+Os nomes da lista de feedbacks, da lista de pessoas, da lista de peças e looks e da lista de fibras e filamentos vêm das instruções do projeto. Nome vazio: chame `procurar-fonte-de-dados`, dizendo para que serve a lista, antes de perguntar. Lista fora do workspace conectado: pare e peça.
 Leia a lista de feedbacks e a de pessoas antes de gravar. Procure a pessoa e o feedback por `identificar-duplicata`: o feedback que já existe é atualizado, não repetido.
 Pessoa ausente: cadastre-a por `definir-pessoa` na mesma execução, sem perguntar. O perfil social segue `definir-perfil-social`, e a pessoa que comprou na loja segue `definir-cliente-da-loja`.
 

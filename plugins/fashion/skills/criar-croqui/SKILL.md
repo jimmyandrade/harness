@@ -4,7 +4,7 @@ description: Desenha o croqui-base, o croqui de uma peça e o editorial de um lo
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   aliases:
     - croqui
   related:
@@ -12,7 +12,7 @@ metadata:
     - tratar-foto-de-moda
     - gerar-imagem-com-ia
     - definir-molde
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - evoluir-habilidade
   models:
     - croqui-base
@@ -28,7 +28,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de personas": ""
 # `Persona-base padrão` é a persona usada quando o pedido não indica nenhuma. Vazio, pergunte.
 "Persona-base padrão": ""
-# Nomes de banco: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 "Banco de produtos": ""
 "Banco de looks": ""
 "Banco de moldes": ""

@@ -5,13 +5,13 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - conciliar-venda
     - lancar-venda
     - definir-lancamento-financeiro
     - lancar-despesa-da-empresa
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
     - rotular-conversa
     - evoluir-habilidade
 ---
@@ -20,7 +20,7 @@ metadata:
 
 ## Parâmetros de configuração
 
-Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-antes-de-perguntar`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
+Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Banco vazio: use `procurar-fonte-de-dados`. Outro valor vazio: pergunte à pessoa uma vez e não escolha.
 
 ```yaml
 "Modo de aprendizado": "perguntar"

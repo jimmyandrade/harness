@@ -18,7 +18,9 @@ flowchart LR
   end
   subgraph core["Core"]
     escrever_link["escrever-link"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
+  end
+  subgraph data["data"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
   subgraph fashion["fashion"]
     cadastrar_midia_bruta["cadastrar-midia-bruta"]
@@ -26,7 +28,7 @@ flowchart LR
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   escolher_ferramentas_de_imagem --> gerar_imagem_com_ia
-  escolher_ferramentas_de_imagem --> procurar_antes_de_perguntar
+  escolher_ferramentas_de_imagem --> procurar_fonte_de_dados
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem
   gerar_imagem_com_ia --> escrever_link

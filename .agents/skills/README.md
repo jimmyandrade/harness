@@ -35,13 +35,11 @@ flowchart LR
     investigar_problema["investigar-problema"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
-    procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   conferir_termo_de_outro_idioma --> definir_referencia_cultural
-  conferir_termo_de_outro_idioma --> procurar_antes_de_perguntar
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
@@ -60,7 +58,6 @@ flowchart LR
   definir_localidade_geografica --> definir_grafia
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
-  definir_negociacao --> procurar_antes_de_perguntar
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
@@ -72,7 +69,6 @@ flowchart LR
   definir_referencia_cultural --> conferir_termo_de_outro_idioma
   definir_referencia_cultural --> definir_localidade_geografica
   definir_referencia_cultural --> escrever_link
-  definir_referencia_cultural --> procurar_antes_de_perguntar
   formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
   investigar_problema --> definir_artigo_da_base_de_conhecimento

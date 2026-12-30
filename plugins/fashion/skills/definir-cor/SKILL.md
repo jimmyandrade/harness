@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - definir-empresa
     - definir-estampa
@@ -14,7 +14,7 @@ metadata:
     - evoluir-habilidade
     - gerenciar-estoque
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir cor
@@ -25,7 +25,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Modo de aprendizado": "perguntar"
-# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de cores`: uma página por código de cor de uma empresa, com número, nome, família, sistema, hex, empresa e variações de nome.
 "Banco de cores": ""
 # `Banco de empresas`: o cadastro que a relação `Empresa` da cor aponta.
@@ -40,7 +40,7 @@ As habilidades do plugin `retail` citadas aqui só existem com ele instalado. Se
 
 ### Passo 1
 
-A cor do fornecedor ou do fabricante tem um registro canônico no `Banco de cores`. Tecido, aviamento, linha e item de estoque ligam a esse registro e não guardam a cor como texto solto. Os nomes dos bancos e dos campos vêm das instruções do projeto. Com um banco vazio, use `procurar-antes-de-perguntar`, dizendo que o de cores guarda código, nome, família, sistema, hex, empresa e variações de nome. Não mude a estrutura do banco. Este texto usa os conceitos: número da cor, nome da cor, família, sistema, hex, empresa e variações de nome.
+A cor do fornecedor ou do fabricante tem um registro canônico no `Banco de cores`. Tecido, aviamento, linha e item de estoque ligam a esse registro e não guardam a cor como texto solto. Os nomes dos bancos e dos campos vêm das instruções do projeto. Com um banco vazio, use `procurar-fonte-de-dados`, dizendo que o de cores guarda código, nome, família, sistema, hex, empresa e variações de nome. Não mude a estrutura do banco. Este texto usa os conceitos: número da cor, nome da cor, família, sistema, hex, empresa e variações de nome.
 
 ### Passo 2
 
@@ -133,7 +133,7 @@ Se você iniciar um teste ou uma assinatura para ver o hex, ou contornar a trava
 Se você usar um banco que o projeto não definiu, a escrita cai no banco errado.
 
 1. Leia `Banco de cores` e `Banco de empresas` nas instruções do projeto.
-2. Vazios, use `procurar-antes-de-perguntar`.
+2. Vazios, use `procurar-fonte-de-dados`.
 
 ## Exemplos de entrada e saída
 
@@ -166,7 +166,7 @@ Ouro é metal e fica sem hex. Não preenchi o campo.
 - A cor existe com outro nome na grafia do fornecedor: reaproveite a página e registre a grafia em variações de nome.
 - A família cadastrada diverge da que a página da cor mostra: avise na resposta e não corrija. Parecer estranha não basta.
 - A empresa não está cadastrada: cadastre por `definir-empresa` antes.
-- Um banco ou campo está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
+- Um banco ou campo está vazio nas instruções do projeto: use `procurar-fonte-de-dados`.
 
 ## Pegadinhas
 

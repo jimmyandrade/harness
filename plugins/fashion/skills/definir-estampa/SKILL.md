@@ -5,14 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
     - definir-tecido
     - evoluir-habilidade
     - identificar-duplicata
-    - procurar-antes-de-perguntar
+    - procurar-fonte-de-dados
 ---
 
 # Definir estampa
@@ -23,7 +23,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ```yaml
 "Modo de aprendizado": "perguntar"
-# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-antes-de-perguntar` antes de perguntar.
+# Nomes de banco e de campo: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Banco de estampas`: uma página por estampa, ligada ao tecido.
 "Banco de estampas": ""
 # `Campo da foto da estampa`: campo de arquivo que guarda a foto da estampa.
@@ -42,7 +42,7 @@ Toda estampa criada, revisada ou escolhida para uso tem um registro, um só por 
 
 A estampa é do tecido. Ela se liga ao tecido que a tem e nunca ao produto nem à variante: a variante chega à estampa pelo tecido dela. Um tecido que falta é cadastrado por `definir-tecido` antes da estampa.
 
-Os nomes vêm das instruções do projeto. Com `Banco de estampas` vazio, use `procurar-antes-de-perguntar`, dizendo que o banco guarda estampas e que precisa de nome, motivo e foto. Não mude a estrutura do banco.
+Os nomes vêm das instruções do projeto. Com `Banco de estampas` vazio, use `procurar-fonte-de-dados`, dizendo que o banco guarda estampas e que precisa de nome, motivo e foto. Não mude a estrutura do banco.
 
 ### Passo 2
 
@@ -54,7 +54,7 @@ Uma flor pode ser a estampa de um tecido ou uma aplicação numa variante, e a a
 
 ### Passo 3
 
-Cadastre a estampa com o nome, o motivo, a foto e o tecido. Sem um nome, dê um provisório no `Formato do nome provisório` e diga que ele é provisório. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da estampa`. Com o campo vazio, use `procurar-antes-de-perguntar` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
+Cadastre a estampa com o nome, o motivo, a foto e o tecido. Sem um nome, dê um provisório no `Formato do nome provisório` e diga que ele é provisório. Os nomes das propriedades vêm do mapeamento de dados do projeto. A foto vai em `Campo da foto da estampa`. Com o campo vazio, use `procurar-fonte-de-dados` para achar o campo de arquivo do banco. O arquivo local sobe como `anexar-arquivo-no-notion` manda.
 
 Outra estampa na variante é outro tecido: cadastre a estampa no outro tecido e deixe a do tecido antigo como está. Corrigir uma estampa ligada a mais de um tecido muda todos eles, então avise antes de gravar.
 
@@ -113,7 +113,7 @@ Se você gravar a estampa sem a foto como se estivesse completa, o cadastro pare
 Se você usar um nome de banco que o projeto não definiu, a escrita cai no banco errado.
 
 1. Leia `Banco de estampas` nas instruções do projeto.
-2. Vazio, use `procurar-antes-de-perguntar`.
+2. Vazio, use `procurar-fonte-de-dados`.
 3. Não invente um nome.
 
 ### Estampa na linha errada
@@ -149,7 +149,7 @@ Li o banco pelo nome e pelo motivo. A estampa existia: reaproveitei e liguei ao 
 - A estampa serve a mais de um tecido: corrija com aviso, porque a correção vale para todos.
 - A pessoa pede para criar ou repetir o desenho: isso não é cadastro.
 - O projeto não tem linhas de marca: não pergunte a linha.
-- Um parâmetro de banco ou de campo está vazio nas instruções do projeto: use `procurar-antes-de-perguntar`.
+- Um parâmetro de banco ou de campo está vazio nas instruções do projeto: use `procurar-fonte-de-dados`.
 
 ## Pegadinhas
 
