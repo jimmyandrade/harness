@@ -112,7 +112,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 
 ### definir-campanha-de-conteudo
 - **Stability**: experimental
-- **Description**: Create, review, follow, or close a content campaign, including promoting a topic to a campaign
+- **Description**: Create, review, follow, resume, or close a content campaign, and record where it stopped, including promoting a topic to a campaign
 - **Properties**:
   - Lives at `plugins/content/skills/definir-campanha-de-conteudo/SKILL.md`
   - Reads the list of content campaigns and its property names from the data mapping of the project, with the list of posts and the list of significant dates when the mapping has them
@@ -121,7 +121,9 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Keeps the status in line with the window, and records the origin when a post topic becomes a campaign without deleting that post
   - Starts the editorial goal from `Referências da estratégia de conteúdo`, and any reference the person gives
   - Leaves the posts of the campaign to planejar-calendario-de-conteudo
+  - Links each post to at most one campaign through a relation, and proposes creating the relation when the lists do not have it
   - Tells a campaign from a single post, and searches by theme, collection, opportunity and date before creating one
+  - Records where the campaign stopped on its page and on its posts, with the files attached, so another session, account, or person resumes it without the conversation or the local folder
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses creating the campaign posts, checking the calendar mix, writing the script or the caption, and registering the significant date

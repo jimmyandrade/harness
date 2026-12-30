@@ -1,9 +1,9 @@
 ---
 name: definir-campanha-de-conteudo
-description: Use essa habilidade sempre que for criar, revisar, acompanhar ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta a campanha, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
+description: Use essa habilidade sempre que for criar, revisar, acompanhar, retomar, registrar onde parou ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - escrever-copywriting
     - planejar-calendario-de-conteudo
@@ -34,6 +34,11 @@ A lista de campanhas de conteúdo e o nome de cada propriedade vêm do mapeament
 
 A campanha é a narrativa estratégica de uma janela. Ela se desdobra em vários posts. É campanha a iniciativa com conceito, período, objetivo, público, promessa ou vários desdobramentos, como data comercial, lançamento, coleção ou drop; é post a peça única que se publica. Pedido com os dois cria a campanha primeiro e o post como desdobramento. Na dúvida, pergunte, explicando a diferença.
 
+Uma campanha tem vários posts, e um post é de no máximo uma campanha. A ligação é uma relação entre as duas listas, visível dos dois lados. Um link no texto não a substitui. Sem a relação no mapeamento, procure-a no esquema das duas listas:
+
+- **Existe:** use-a e proponha completar o mapeamento. Não crie a segunda.
+- **Não existe:** proponha criá-la, com o limite de uma campanha por post. Com o sim da pessoa, crie-a, ponha-a no mapeamento e ligue os posts que já existem.
+
 Antes de criar, busque a campanha pelo nome, pela janela, pelo tema, pela coleção, pelo drop, pela oportunidade e pela data significativa. Se já existe, revise essa página.
 
 ```mermaid
@@ -46,6 +51,7 @@ flowchart LR
   P3 --> T[Habilidade de tom de voz]
   T --> P4
   P4 -->|quebrar em posts| C[planejar-calendario-de-conteudo]
+  P4 -->|algo saiu, mudou ou parou| P5[Passo 5]
 ```
 
 ### Passo 2
@@ -75,7 +81,22 @@ O status segue a janela. Sem janela, rascunho. Com a janela no futuro, planejada
 
 Para quebrar a campanha em posts, siga `planejar-calendario-de-conteudo`. Esta habilidade não cria posts.
 
+Ao retomar uma campanha, leia a seção "Onde paramos" e os posts dela antes de propor algo. O que a página diz estar sem aprovação continua sem aprovação.
+
 ### Passo 5
+
+Registre onde a campanha parou. Outra sessão, outra conta ou outra pessoa vai continuar o trabalho sem ver esta conversa nem a pasta deste computador. Registre na mesma rodada em que uma peça sai, fica em espera, muda ou é descartada, e sempre que a pessoa toma uma decisão sobre a campanha, sem esperar que ela peça.
+
+1. Junte o que foi feito. Se outra sessão trabalhou na campanha, leia o que ela fez. Confira na fonte cada pendência antes de repeti-la.
+2. Ponha o que é de uma peça no post dela: texto da arte, legenda, figurinha, produto, origem da imagem, data e hora, prova da publicação e decisão. A peça que ainda não está na lista de posts entra por `planejar-calendario-de-conteudo`. Ligue cada post à campanha pela relação do Passo 1. Se ele já é de outra campanha, mostre as duas e pergunte antes de trocar.
+3. Ponha o que é da campanha na seção "Onde paramos" do modelo `campanha-de-conteudo`, no topo da página: a situação de cada peça com o link, o que falta, os anúncios, os aprendizados, as regras combinadas e as conversas em aberto.
+4. Anexe os arquivos às páginas. Um caminho de pasta local não serve para quem retoma.
+5. Escreva como não conferido o que você não conferiu, e como não aprovado o que a pessoa não aprovou.
+6. Atualize a seção em vez de criar outra. Ela vale onde o resto da página divergir, e o texto antigo fica.
+
+Um registro só na conversa, na memória ou num arquivo local não conta como registrado.
+
+### Passo 6
 
 Valide antes de mostrar. Corrija e repita até passar.
 
@@ -86,6 +107,9 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] O status bate com a janela.
 - [ ] A parte de mídia paga, quando existe, passou pelo subagente `gestao-de-trafego-pago`.
 - [ ] A campanha de plataforma traz prazo de inscrição, preço-alvo, estoque, anúncios e LIVEs.
+- [ ] Numa campanha que já começou, a seção "Onde paramos" tem data e hora, e cada peça tem um post com o arquivo e a situação.
+- [ ] Todo post da campanha aparece nela pela relação.
+- [ ] Você releu as páginas gravadas, e nenhuma depende de um arquivo local ou desta conversa.
 
 Mostre o link da página, a janela no `Formato da data com dia da semana`, o status e o que ficou pendente.
 
@@ -106,6 +130,14 @@ Se você abrir a campanha durante outra narrativa, as duas competem pela mesma s
 
 1. Veja as campanhas e as datas significativas perto da janela.
 2. Comece depois da outra narrativa e diga o motivo.
+
+### Estado da campanha só no computador
+
+Se você guardar as artes, as decisões e as pendências só numa pasta ou na conversa, outra conta retoma do zero, repete perguntas e pode publicar o que estava em espera.
+
+1. Siga o Passo 5 com tudo o que já foi feito, e não só com a última decisão.
+2. Anexe os arquivos aos posts.
+3. Releia as páginas como quem não viu a conversa.
 
 ### Data de referência vencida
 
@@ -133,6 +165,7 @@ A pauta virou campanha, com a origem registrada no corpo. A data do ano corrente
 - A janela já começou e o status diz planejada: mude para em andamento e diga.
 - A pessoa pede os posts da campanha: siga `planejar-calendario-de-conteudo`.
 - A data significativa ainda não está na lista: peça para cadastrar antes de ancorar.
+- A pessoa decide não publicar uma peça pronta: registre a espera no post e na campanha, com a decisão, e diga até quando o texto da peça vale.
 - A campanha da plataforma já passou: registre como perdida no corpo da próxima edição, quando houver, e não abra tarefa.
 
 ## Pegadinhas
@@ -141,6 +174,7 @@ A pauta virou campanha, com a origem registrada no corpo. A data do ano corrente
 - A data de referência copiada de outro ano parece valer. Ela é da próxima ocorrência.
 - Uma data significativa sem campanha parece deixar a janela livre. Ela pode ter narrativa própria.
 - O status planejada parece permanente. Ele muda quando a janela começa e quando termina.
+- Um registro local completo parece bastar. Quem retoma em outra conta não o vê.
 - Uma pergunta curta sobre verba ou impulsionamento parece não precisar de consultoria. Ela passa pelo subagente `gestao-de-trafego-pago` do mesmo jeito.
 - Entrar na campanha de uma plataforma parece grátis. Algumas exigem anúncio ativo e cobram um anúncio automático de quem não configura a tempo.
 
