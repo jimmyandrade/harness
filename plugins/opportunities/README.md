@@ -39,7 +39,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -74,6 +73,7 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     organizar_emails["organizar-emails"]
     procurar_email["procurar-email"]
+    rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
@@ -184,7 +184,7 @@ flowchart LR
   definir_inscricao --> procurar_email
   definir_inscricao --> procurar_inscricao
   definir_inscricao --> procurar_oportunidade
-  definir_inscricao --> rotular_item
+  definir_inscricao --> rotular_conversa
   garantir_ingresso --> abrir_vendas_na_tiqueteira
   garantir_ingresso --> definir_agenda
   garantir_ingresso --> definir_empresa
@@ -265,7 +265,7 @@ flowchart LR
   prospectar_oportunidades --> definir_viagem
   prospectar_oportunidades --> inscrever_na_oportunidade
   prospectar_oportunidades --> procurar_oportunidade
-  prospectar_oportunidades --> rotular_item
+  prospectar_oportunidades --> rotular_conversa
   revisar_inscricoes --> criar_oportunidade
   revisar_inscricoes --> definir_grafia
   revisar_inscricoes --> definir_inscricao

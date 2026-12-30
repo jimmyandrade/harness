@@ -47,7 +47,6 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -70,6 +69,7 @@ flowchart LR
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     organizar_emails["organizar-emails"]
     procurar_email["procurar-email"]
+    rotular_conversa["rotular-conversa"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph opportunities["opportunities"]
@@ -104,7 +104,7 @@ flowchart LR
   conciliar_recebimento --> lancar_despesa_da_empresa
   conciliar_recebimento --> lancar_venda
   conciliar_recebimento --> procurar_antes_de_perguntar
-  conciliar_recebimento --> rotular_item
+  conciliar_recebimento --> rotular_conversa
   definir_ativo_imobilizado --> definir_empresa
   definir_ativo_imobilizado --> gerenciar_estoque
   definir_ativo_imobilizado --> identificar_duplicata
@@ -174,7 +174,7 @@ flowchart LR
   enviar_comprovante_de_pagamento --> anexar_arquivo_no_whatsapp
   enviar_comprovante_de_pagamento --> enviar_email
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
-  enviar_comprovante_de_pagamento --> rotular_item
+  enviar_comprovante_de_pagamento --> rotular_conversa
   fazer_fechamento --> consultar_responsavel_pela_oportunidade
   fazer_fechamento --> criar_ponto_de_contato
   fazer_fechamento --> definir_conta_bancaria

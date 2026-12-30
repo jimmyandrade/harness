@@ -3,7 +3,7 @@ name: criar-pull-request
 description: Use essa habilidade sempre que for abrir ou atualizar PR, subir uma correção ou mandar para a branch principal, mesmo sem dizer PR. NÃO use para mesclar (use mesclar-pull-request), responder comentário de revisão nem para só commitar (use criar-commit).
 metadata:
   author: jimmyandrade
-  version: "0.47.0"
+  version: "0.48.0"
   models:
     - descricao-do-pr
   related:
@@ -15,7 +15,6 @@ metadata:
     - mesclar-pull-request
     - registrar-evidencia-visual
     - registrar-resultados-da-validacao-na-tarefa
-    - rotular-item
     - sincronizar-status-da-tarefa
     - validar-acessibilidade-da-interface
 ---
@@ -109,7 +108,6 @@ Teste antes o acesso ao remoto com a credencial do `gh`. Faça o push com essa c
 ### Passo 6
 
 Antes de abrir, procure cada termo de `Termos que não podem aparecer` nos arquivos novos e alterados e no texto do PR fora dos endereços `https://`, sem diferenciar maiúsculas.
-A busca e a lista de rótulos estão em `Scripts disponíveis`.
 Um achado fora do endereço volta para correção e o PR não abre. Run, job, pull request e commit citados levam o endereço `https://`, mesmo com termo da lista no caminho.
 
 Antes de abrir, procure PR aberto com o mesmo título ou o mesmo commit, de qualquer branch, inclusive o de outro agente.
@@ -142,10 +140,11 @@ Nenhum PR leva link de conversa, de projeto ou de sessão do Claude, qualquer qu
 
 Com `Atribuir o PR a quem abre` em `sim`, o comando que abre o PR, em `Scripts disponíveis`, já leva a pessoa atribuída. Um PR que já estava aberto sem pessoa atribuída a recebe antes de qualquer outra edição.
 
-Com `Rotular o PR` em `sim`, siga `rotular-item` para o PR, com a escolha abaixo e `Criar rótulo se nenhum servir` no lugar de `Criar rótulo que falta`.
+Com `Rotular o PR` em `sim`, leia os rótulos do repositório e use o que já existe com o mesmo sentido, sem criar um parecido nem mexer no de uma ferramenta.
 O rótulo é o do tipo do commit: `fix` usa o de bug e `docs` o de documentação. A extensão do arquivo não escolhe o rótulo.
-Sem o rótulo do tipo, não abra o PR.
-Quando o merge depende de algo fora do PR, como uma credencial, outro PR ou um passo de uma pessoa, escolha também o `Rótulo de PR bloqueado`, e a descrição diz o que falta. Quando o bloqueio sai, siga `rotular-item` para tirá-lo e atualize a descrição.
+Sem o rótulo do tipo, não abra o PR, nem a pedido: com `Criar rótulo se nenhum servir` em `sim`, crie-o; com `não`, proponha criá-lo e ligá-lo ao script que rotula pelo título.
+Quando o merge depende de algo fora do PR, como uma credencial, outro PR ou um passo de uma pessoa, escolha também o `Rótulo de PR bloqueado`, criado se faltar, e a descrição diz o que falta. Quando o bloqueio sai, tire-o na mesma rodada e atualize a descrição.
+O rótulo entra no comando que abre o PR, e um PR aberto sem rótulo o recebe antes de outra edição. Leia o PR de volta e confira os rótulos.
 
 ### Passo 7
 
@@ -168,9 +167,7 @@ Com pedido de merge, siga `mesclar-pull-request` para o PR aberto. Sem pedido, e
 
 Na resposta final, abra com o link do PR, `[#123](url)`, e depois informe o nome da branch, se ela está no GitHub e o hash de cada commit, e diga o estado de cada etapa: commit, push, PR, quem foi atribuído, o rótulo e o resultado do CI.
 Cada PR citado, inclusive na pergunta sobre quem mescla, vai como link, como manda `escrever-link`.
-Com `Criar pull request ao terminar` em `rascunho`, o padrão, a branch está no GitHub, o pull request está aberto em rascunho e a resposta leva o link.
-Com `sim`, o pull request está aberto pronto e a resposta leva o link.
-Com `não` e sem pedido de publicação, o estado do pull request é que ele não está aberto.
+Diga se o PR está em rascunho ou pronto. Com `não` e sem pedido de publicação, diga que ele não está aberto.
 Diga se esta habilidade foi chamada.
 
 ### Passo 10
@@ -194,13 +191,6 @@ Se você atualizar só a descrição do PR depois de uma validação nova, ou s�
 1. Atualize a descrição e a tarefa na mesma rodada.
 2. Edite o comentário de validação que já existe na tarefa.
 3. Releia os dois antes de responder.
-
-### Conferência a cada commit
-
-Se você conferir o título e a descrição a cada commit, a conferência gasta token antes do push e se repete.
-
-1. Faça os commits sem essa conferência.
-2. Depois do push, confira uma vez e atualize o que deixou de contar o que a branch faz.
 
 ### PR bloqueado sem rótulo
 
@@ -272,7 +262,6 @@ O pedido autoriza push e merge. O push espera o hook de pre-push. Com o PR abert
 - O push por HTTPS pode travar para sempre no helper de credencial do macOS. A credencial do `gh` funciona.
 - Não existe `timeout` no macOS. Use o timeout da ferramenta ou rode em segundo plano.
 - Um hook de pre-push pode rodar também no push que só apaga uma branch remota.
-- Um Markdown parece documentação. Correção de erro em Markdown é `fix`, com o rótulo de bug.
 - As respostas, a issue e as instruções em português parecem pedir o título do PR em português. O título segue `Idioma do PR`, lido nos parâmetros.
 - "Sessão" parece o PR ou a issue. É a conversa com a IA no app, e só o nome dela muda. O título do PR e o da issue ficam como estão.
 
@@ -286,6 +275,7 @@ O pedido autoriza push e merge. O push espera o hook de pre-push. Com o PR abert
 - `GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin <branch>`: push do Passo 5. O hook de pre-push roda.
 - `LEFTHOOK=0 GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin <branch>`: só com `Pular o hook de pre-push` em `sim`.
 - `git grep -i -E "termo1|termo2"`: Passo 6.
+- `gh label list` e `gh label create <rótulo> --description "<estado>"`: rótulos do Passo 6. `gh pr edit <número> --add-label <rótulo> --remove-label <rótulo>` troca, e `gh pr view <número> --json labels` confere.
 - `gh pr create --repo <Repositório> --base <Branch base> --head <branch> --title "<assunto>" --body "<corpo>" --assignee <pessoa> --label <rótulo>`: Passo 6. Sem assignee ou rótulo, tire a flag.
 - `gh pr edit <número> --repo <Repositório> --title "<título>" --body "<corpo>"`: atualiza o título e a descrição no Passo 6.
 

@@ -3,7 +3,7 @@ name: ler-conversa-no-whatsapp
 description: Encontra a conversa no WhatsApp, por um MCP conectado ou pelo WhatsApp Web, e lê o pedido, quem pediu, a data, o que o contato afirmou e o que falta. Usada quando a pessoa quer achar uma demanda que chegou pelo WhatsApp ou conferir o que alguém pediu. Não serve para escrever ou enviar a mensagem, redigir no tom de voz, criar a tarefa nem cadastrar a pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.50.0"
+  version: "0.50.1"
   aliases:
     - conversar-no-whatsapp
     - redigir-mensagem-de-whatsapp
@@ -37,7 +37,7 @@ metadata:
     - transcrever-audio-e-video
     - reconhecer-imagem
     - redigir-com-tom-de-voz
-    - rotular-item
+    - rotular-conversa
     - triar-conversas
     - usar-whatsapp-web
     - escrever-data
@@ -76,7 +76,7 @@ No WhatsApp Web, todo acesso segue `usar-whatsapp-web`: o Chrome da pessoa, a ab
 
 Espere a lista de conversas carregar antes de ler. Com `Etiqueta das conversas` preenchida, filtre a lista por essa etiqueta antes de procurar. Ache a conversa pelo nome na lista ou pela busca. Um pedido costuma estar em mais de uma conversa: na de quem pediu, na da pessoa envolvida e num grupo. Abra cada conversa ligada ao assunto e leia o texto da conversa aberta, não só a prévia da lista.
 
-Logo depois de ler cada uma, rotule-a por `rotular-item`, antes do resumo ou de qualquer pergunta, mesmo com pressa. O contexto é o do assunto que a pessoa trata: quem só fica a par não recebe o de quem cuida dele.
+Logo depois de ler cada uma, rotule-a por `rotular-conversa`, antes do resumo ou de qualquer pergunta, mesmo com pressa. O contexto é o do assunto que a pessoa trata: quem só fica a par não recebe o de quem cuida dele.
 
 Um pedido que traz só um telefone, como o da cliente de uma venda, procura a conversa pelo número, nas duas formas, com e sem o 9. Sem conversa na lista, abra a conversa pelo número no WhatsApp Web só para ler: a conversa vazia é a resposta, e a leitura não envia nada.
 
@@ -206,7 +206,7 @@ Se você chamar de "não confirmado" o que a organização afirmou, só porque f
 
 Se você ler ou enviar sem rotular, a conversa some do filtro de estado.
 
-1. Rotule logo depois de ler e atualize depois de enviar, com `rotular-item`. No WhatsApp Web, siga `usar-whatsapp-web`.
+1. Rotule logo depois de ler e atualize depois de enviar, com `rotular-conversa`. No WhatsApp Web, siga `usar-whatsapp-web`.
 2. Rótulo que falta: crie, sem esperar o sim.
 3. No fim da rodada, rotule as que ficaram sem, inclusive as anteriores.
 

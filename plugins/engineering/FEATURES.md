@@ -171,7 +171,7 @@ Skills of the `engineering` plugin, to write software in a repository: branches,
   - `Fatiar por subtarefa` is `não` by default: commits of the same theme stay on the open pull request for that theme. `sim` opens one pull request per subtask. Stacking is for a theme that depends on a pull request still outside the base
   - When the branch already has a pull request or is behind the base branch, follows `atualizar-branch-do-pull-request` before the push
   - The label follows the commit type, not the file extension. `fix` uses the bug label. `docs` uses the documentation label. A Markdown file that corrects an error gets the bug label
-  - Hands the labels to `rotular-item`: the type label, plus `Rótulo de PR bloqueado` (`blocked` by default) when the merge waits on something outside the pull request, such as a secret, another pull request, or a step by a person. The description says what is missing, and the label comes off once the block clears
+  - Applies the labels itself, reusing the ones that exist: the type label, plus `Rótulo de PR bloqueado` (`blocked` by default) when the merge waits on something outside the pull request, such as a secret, another pull request, or a step by a person. The description says what is missing, and the label comes off once the block clears
   - Writes each step sentence on its own line, and keeps a command in Scripts disponíveis
   - At the end, follows `sincronizar-status-da-tarefa`
   - A merge request goes to mesclar-pull-request once the pull request is open

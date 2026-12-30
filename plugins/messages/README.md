@@ -38,6 +38,7 @@ flowchart LR
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
     retomar_rascunho_pendente["retomar-rascunho-pendente"]
     revisar_respostas_salvas["revisar-respostas-salvas"]
+    rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
   end
@@ -52,7 +53,6 @@ flowchart LR
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
     convidar_para_evento["convidar-para-evento"]
@@ -138,7 +138,7 @@ flowchart LR
   acompanhar_resposta_no_whatsapp --> escrever_data
   acompanhar_resposta_no_whatsapp --> identificar_duplicata
   acompanhar_resposta_no_whatsapp --> ler_conversa_no_whatsapp
-  acompanhar_resposta_no_whatsapp --> rotular_item
+  acompanhar_resposta_no_whatsapp --> rotular_conversa
   acompanhar_resposta_no_whatsapp --> usar_whatsapp_web
   acompanhar_retornos_pendentes --> acompanhar_resposta_no_whatsapp
   acompanhar_retornos_pendentes --> contornar_falha_de_ferramenta
@@ -149,7 +149,7 @@ flowchart LR
   acompanhar_retornos_pendentes --> definir_tarefa
   acompanhar_retornos_pendentes --> enviar_email
   acompanhar_retornos_pendentes --> organizar_emails
-  acompanhar_retornos_pendentes --> rotular_item
+  acompanhar_retornos_pendentes --> rotular_conversa
   acompanhar_retornos_pendentes --> usar_whatsapp_web
   anexar_arquivo_no_whatsapp --> anexar_arquivo
   anexar_arquivo_no_whatsapp --> enviar_mensagem_no_whatsapp
@@ -173,7 +173,7 @@ flowchart LR
   corrigir_mensagem_enviada --> enviar_mensagem_no_whatsapp
   corrigir_mensagem_enviada --> usar_whatsapp_web
   definir_filtro_de_email --> organizar_emails
-  definir_filtro_de_email --> rotular_item
+  definir_filtro_de_email --> rotular_conversa
   definir_idioma_da_conversa --> definir_pessoa
   definir_janela_de_contato --> definir_pessoa
   definir_janela_de_contato --> escrever_data
@@ -182,7 +182,7 @@ flowchart LR
   delegar_aviso_de_plataforma --> definir_tarefa
   delegar_aviso_de_plataforma --> organizar_emails
   delegar_aviso_de_plataforma --> procurar_tarefa
-  delegar_aviso_de_plataforma --> rotular_item
+  delegar_aviso_de_plataforma --> rotular_conversa
   dividir_mensagem --> comunicar_novidade_do_produto
   dividir_mensagem --> enviar_mensagem_no_whatsapp
   enviar_email --> acompanhar_retornos_pendentes
@@ -196,7 +196,7 @@ flowchart LR
   enviar_email --> organizar_emails
   enviar_email --> procurar_email
   enviar_email --> redigir_com_tom_de_voz
-  enviar_email --> rotular_item
+  enviar_email --> rotular_conversa
   enviar_mensagem_no_slack --> comparar_mensagem_enviada
   enviar_mensagem_no_slack --> definir_agenda
   enviar_mensagem_no_slack --> definir_pessoa
@@ -224,7 +224,7 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> rascunhar_pedido_de_suporte
   enviar_mensagem_no_whatsapp --> redigir_mensagem_para_uma_pessoa
   enviar_mensagem_no_whatsapp --> retomar_rascunho_pendente
-  enviar_mensagem_no_whatsapp --> rotular_item
+  enviar_mensagem_no_whatsapp --> rotular_conversa
   enviar_mensagem_no_whatsapp --> transcrever_audio_e_video
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
   escolher_canal_de_resposta --> definir_negociacao
@@ -266,7 +266,7 @@ flowchart LR
   ler_conversa_no_whatsapp --> prospectar_oportunidades
   ler_conversa_no_whatsapp --> reconhecer_imagem
   ler_conversa_no_whatsapp --> redigir_com_tom_de_voz
-  ler_conversa_no_whatsapp --> rotular_item
+  ler_conversa_no_whatsapp --> rotular_conversa
   ler_conversa_no_whatsapp --> transcrever_audio_e_video
   ler_conversa_no_whatsapp --> triar_conversas
   ler_conversa_no_whatsapp --> usar_whatsapp_web
@@ -278,7 +278,7 @@ flowchart LR
   manter_contato_no_whatsapp --> identificar_duplicata
   manter_contato_no_whatsapp --> ler_conversa_no_whatsapp
   manter_contato_no_whatsapp --> perfilar_tom_de_voz
-  manter_contato_no_whatsapp --> rotular_item
+  manter_contato_no_whatsapp --> rotular_conversa
   manter_contato_no_whatsapp --> triar_conversas
   manter_contato_no_whatsapp --> usar_whatsapp_web
   organizar_emails --> criar_oportunidade
@@ -294,13 +294,13 @@ flowchart LR
   organizar_emails --> procurar_email
   organizar_emails --> procurar_inscricao
   organizar_emails --> procurar_oportunidade
-  organizar_emails --> rotular_item
+  organizar_emails --> rotular_conversa
   procurar_email --> analisar_regulamento_da_oportunidade
   procurar_email --> definir_grafia
   procurar_email --> definir_inscricao
   procurar_email --> procurar_inscricao
   procurar_email --> redigir_com_tom_de_voz
-  procurar_email --> rotular_item
+  procurar_email --> rotular_conversa
   procurar_resposta_pronta --> enviar_mensagem_no_whatsapp
   procurar_resposta_pronta --> identificar_duplicata
   procurar_resposta_pronta --> ler_conversa_no_whatsapp
@@ -335,6 +335,12 @@ flowchart LR
   revisar_respostas_salvas --> procurar_resposta_pronta
   revisar_respostas_salvas --> redigir_com_tom_de_voz
   revisar_respostas_salvas --> usar_whatsapp_web
+  rotular_conversa --> definir_filtro_de_email
+  rotular_conversa --> enviar_mensagem_no_whatsapp
+  rotular_conversa --> ler_conversa_no_whatsapp
+  rotular_conversa --> organizar_emails
+  rotular_conversa --> triar_conversas
+  rotular_conversa --> usar_whatsapp_web
   triar_conversas --> criar_oportunidade
   triar_conversas --> definir_grupo_de_oportunidades
   triar_conversas --> definir_pessoa
@@ -353,7 +359,7 @@ flowchart LR
   triar_conversas --> procurar_pedido_de_revisao
   triar_conversas --> procurar_tarefa
   triar_conversas --> reconhecer_imagem
-  triar_conversas --> rotular_item
+  triar_conversas --> rotular_conversa
   triar_conversas --> transcrever_audio_e_video
   triar_conversas --> usar_whatsapp_web
   usar_whatsapp_web --> acompanhar_resposta_no_whatsapp
@@ -364,7 +370,7 @@ flowchart LR
   usar_whatsapp_web --> escrever_data
   usar_whatsapp_web --> ler_conversa_no_whatsapp
   usar_whatsapp_web --> manter_contato_no_whatsapp
-  usar_whatsapp_web --> rotular_item
+  usar_whatsapp_web --> rotular_conversa
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
 ```

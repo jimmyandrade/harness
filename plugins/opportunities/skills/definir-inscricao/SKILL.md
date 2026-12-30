@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet. A busca na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.23.1"
   aliases:
     - atualizar-inscricao
   related:
@@ -22,7 +22,7 @@ metadata:
     - procurar-email
     - procurar-inscricao
     - procurar-oportunidade
-    - rotular-item
+    - rotular-conversa
 ---
 
 # Definir inscrição
@@ -118,7 +118,7 @@ Identificadores e participante. O número do pedido e o código de inscrição, 
 
 Pedido pela tiqueteira. Quando a inscrição, o ingresso, o pagamento ou a confirmação vem de uma tiqueteira e a pessoa conta que comprou, vai comprar, recebeu a confirmação, cola os dados do pedido ou manda o print dele, procure no e-mail conectado a conversa da tiqueteira, por `procurar-email`, antes de concluir. Busque pelo nome do evento, o número do pedido, o código do ingresso, o remetente e a data aproximada.
 
-Achada, use a conversa inteira como evidência para a inscrição e, com pagamento, para a despesa, por `lancar-despesa-da-empresa`, e rotule-a com o marcador da oportunidade, por `rotular-item`. Sem a conversa, registre a limitação e peça a conferência depois.
+Achada, use a conversa inteira como evidência para a inscrição e, com pagamento, para a despesa, por `lancar-despesa-da-empresa`, e rotule-a com o marcador da oportunidade, por `rotular-conversa`. Sem a conversa, registre a limitação e peça a conferência depois.
 
 ### Passo 8
 

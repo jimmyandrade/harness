@@ -168,7 +168,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/messages`, `strict: false`, skills from `./skills/`, and the core as dependency
   - `opportunities` and `relationship` depend on it, as ADR 0048 decides, and the other plugins say what to do without it
-  - The skills that also serve outside of messages stay in the core, such as `rotular-item` and `mencionar-pessoa`
+  - The skills that also serve outside of messages stay in the core, such as `mencionar-pessoa`
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

@@ -3,14 +3,14 @@ name: delegar-aviso-de-plataforma
 description: Transforma cada aviso de plataforma onde o negócio vende ou divulga, como campanha de vendas, missão de LIVE, regra nova ou pendência da conta, em campanha, tarefa ou política com responsável e prazo. Usada quando a triagem acha um aviso de marketplace, rede social ou loja virtual. NÃO serve para oportunidade de evento, posts nem decidir a participação.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - organizar-emails
     - definir-campanha-de-conteudo
     - definir-tarefa
     - procurar-tarefa
     - definir-politica
-    - rotular-item
+    - rotular-conversa
     - evoluir-habilidade
 ---
 
@@ -63,7 +63,7 @@ Pendência da conta, como aprovação que pede o primeiro produto, documento ou 
 
 O aviso que repete uma campanha ou regra já delegada ganha o link da tarefa ou da página e não abre outra. Entre os lembretes da mesma campanha, o mais novo fica com ação pendente e os anteriores ficam concluídos.
 
-O estado da conversa segue `rotular-item`. A conversa delegada fica com ação pendente até a tarefa terminar, e a propaganda sem janela nem regra fica concluída.
+O estado da conversa segue `rotular-conversa`. A conversa delegada fica com ação pendente até a tarefa terminar, e a propaganda sem janela nem regra fica concluída.
 
 ### Passo 4
 

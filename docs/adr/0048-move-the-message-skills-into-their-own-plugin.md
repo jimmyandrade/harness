@@ -20,7 +20,7 @@ ADR 0036 kept them in the core because many skills hand a message over to them. 
 - Four output models that only these skills use move too: `arvore-de-decisao-da-triagem`, `passagem-de-turno-do-whatsapp`, `rascunho-de-mensagem`, and `relatorio-de-conversas`.
 - One plugin holds the three channels. Writing, checking, and splitting a message is the same work in all of them, and a plugin per channel would leave those skills without a place.
 - `opportunities` and `relationship` depend on `messages`, because their work goes through conversations.
-- `rotular-item` and `mencionar-pessoa` stay in the core, because they also serve outside of messages, such as in a pull request or a file.
+- `rotular-item` and `mencionar-pessoa` stay in the core, because they also serve outside of messages, such as in a pull request or a file. ADR 0058 moves `rotular-item` to `messages`, as `rotular-conversa`.
 
 ## Consequences
 

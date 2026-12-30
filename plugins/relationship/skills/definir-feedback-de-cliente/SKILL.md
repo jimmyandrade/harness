@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   aliases:
     - feedback
   models:
@@ -26,7 +26,7 @@ metadata:
     - procurar-resposta-pronta
     - redigir-com-tom-de-voz
     - registrar-atendimento
-    - rotular-item
+    - rotular-conversa
 ---
 
 # Definir feedback de cliente
@@ -101,7 +101,7 @@ Antes de redigir, procure a resposta pronta que atende à mensagem, por `procura
 
 Depois do envio, por esta sessão ou pela pessoa, grave no fechamento do loop o texto exato que saiu, lido na conversa. A sugestão continua com o texto proposto. Sem envio, o fechamento do loop fica vazio.
 
-O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempre por um canal que ela aceita: o canal que ela recusou não recebe a resposta sugerida nem a tarefa. Etiqueta de estado ou de contexto segue `rotular-item`.
+O retorno combinado com a pessoa cliente vira tarefa por `definir-tarefa`, sempre por um canal que ela aceita: o canal que ela recusou não recebe a resposta sugerida nem a tarefa. Etiqueta de estado ou de contexto segue `rotular-conversa`.
 
 ### Passo 9
 

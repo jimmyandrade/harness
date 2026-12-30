@@ -3,7 +3,7 @@ name: acompanhar-retornos-pendentes
 description: Mantém uma rotina por canal, como e-mail, WhatsApp e site ou aplicativo, que lê as conversas em espera, o aviso que uma tarefa espera e a condição que um painel deve mostrar, avisa quando chegam e entrega o resultado à sessão. Usada quando uma mensagem espera resposta, uma tarefa espera um aviso ou um status precisa mudar num painel. Não serve para escrever a resposta, entrar com senha nem criar uma rotina por mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   related:
     - acompanhar-resposta-no-whatsapp
     - definir-hospedagem
@@ -14,7 +14,7 @@ metadata:
     - enviar-email
     - evoluir-habilidade
     - organizar-emails
-    - rotular-item
+    - rotular-conversa
     - usar-whatsapp-web
     - contornar-falha-de-ferramenta
 ---
@@ -72,7 +72,7 @@ Um canal cuja plataforma avisa por e-mail, como o Airbnb, usa a rotina do e-mail
 ### Passo 2
 
 Uma sessão que envia uma mensagem que espera resposta não cria rotina por mensagem.
-Ela etiqueta a conversa com `Etiqueta de espera`, por `rotular-item`, e acrescenta uma linha ao `Registro das pendências`.
+Ela etiqueta a conversa com `Etiqueta de espera`, por `rotular-conversa`, e acrescenta uma linha ao `Registro das pendências`.
 
 A linha diz o canal, a conversa, o assunto, o que a pessoa espera, o código da sessão que espera e desde quando.
 Ela guarda também o prazo, se houver, e o histórico de tempos de resposta.
@@ -144,11 +144,11 @@ O fato entra com a data e a hora da mensagem, e o que ainda falta fica dito como
 
 O resumo diz quais páginas mudaram, com o link de cada uma.
 
-Quando o aviso de uma tarefa chega, a rotina etiqueta a conversa por `rotular-item`, como concluída se só confirma o que já se sabe e como ação pendente se pede um passo do negócio, depois de ler o corpo, e atualiza a tarefa no rastreador do projeto, com os nomes das propriedades do mapeamento de dados dele.
+Quando o aviso de uma tarefa chega, a rotina etiqueta a conversa por `rotular-conversa`, como concluída se só confirma o que já se sabe e como ação pendente se pede um passo do negócio, depois de ler o corpo, e atualiza a tarefa no rastreador do projeto, com os nomes das propriedades do mapeamento de dados dele.
 Ela marca na definição de concluído só os itens que a mensagem prova e escreve nas observações o que chegou e quando, no presente.
 Um item que depende de uma ação da pessoa, como guardar um comprovante, fica sem marca.
 
-O aviso que chega sozinho pelo WhatsApp, como a confirmação automática de um cadastro, abre uma conversa que a rotina leu, e ela sai com estado e contexto, como a do e-mail, por `rotular-item`, antes do resumo à sessão.
+O aviso que chega sozinho pelo WhatsApp, como a confirmação automática de um cadastro, abre uma conversa que a rotina leu, e ela sai com estado e contexto, como a do e-mail, por `rotular-conversa`, antes do resumo à sessão.
 Um aviso de recebimento que diz que o contato vai analisar e responder é ação esperada.
 O WhatsApp Web é acessado pela sessão dona, como `usar-whatsapp-web` manda: sem ela, o aviso diz que a conversa ficou sem rótulo e qual falta.
 
