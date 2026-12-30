@@ -38,25 +38,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses the visual proof of a pull request and uploading the image
 
-### configurar-harness-de-negocio
-- **Stability**: experimental
-- **Description**: Set up a new business harness by following the core runbooks in order, including the sync of the skills with Notion, and check each screen from the person's screenshot. The core is already set up and is not a target
-- **Properties**:
-  - Lives at `.agents/skills/configurar-harness-de-negocio/SKILL.md`
-  - Stops in the core repository and changes nothing there
-  - Checks the prerequisites first: `main` as the default branch, the core pin at the current release, and the Renovate app installed
-  - Follows the runbook of each tool in the `Ferramentas a configurar` parameter and copies none of its steps into the reply
-  - Lets the agent operate each screen when it controls the browser, as Claude and other agents can, and falls back to the person's screenshots only without one
-  - Leaves to the person the login, the yes before installing an app or granting access, and the token value, which the agent may copy with the button but never shows or reads
-  - For Notion, asks to turn off user information, which Notion selects with email addresses by default, keeps content access to the skills database only, and tests the token from the clipboard before storing it, without ever seeing it
-  - Gives the UTC time of the stored secret in the person's time zone
-  - Opens an issue and a pull request on the runbook when a screen differs, with screenshots cropped of personal, business, workspace, teamspace and connection names
-- **Test Criteria**:
-  - [ ] In the core repository, the skill says it is already set up and changes nothing
-  - [ ] An agent with browser control clicks and checks each screen without asking for a screenshot, and stops at a login or before a grant
-  - [ ] A work branch as the default, an old core pin, or a missing Renovate app is handled before any tool runbook
-  - [ ] A token test that answers `401` asks to copy again without generating a new token, and one that answers `200` stores the secret from the clipboard and clears it
-
 ### definir-artigo-da-base-de-conhecimento
 - **Stability**: experimental
 - **Description**: Create, review, and update the knowledge-base article that answers a practical usage question
@@ -73,23 +54,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing a skill, a playbook, a user story, and a task
-
-### definir-instrucoes-do-projeto
-- **Stability**: experimental
-- **Description**: Write and review a project's instructions file so that it holds only what every session needs, as ADR 0008 decides
-- **Properties**:
-  - Lives at `.agents/skills/definir-instrucoes-do-projeto/SKILL.md`, with the output model `agents-md` at `plugins/core/assets/templates/agents-md.md`, cited by name
-  - Measures the instructions with the skill checker before and after, against the skill body limits
-  - Classifies each passage by destination: stays, contributing guide, architecture map, design document, a new skill, product documentation, the data, or the parameters in the frontmatter
-  - Sends no list of files and folders to any document, since the command line lists them
-  - Writes in the language set by "Idioma das instruções do projeto", Brazilian Portuguese by default, which a project changes in its own `AGENTS.md`, one rule per line, with separate parts for Notion only and coding tools only, and no part for anywhere: every rule lives in a skill
-  - Builds `metadata.parameters` in the frontmatter as a tree, a `Global` entry and one entry per skill, copying each key from the skill and listing only values that differ from the defaults
-  - Creates each destination before removing the passage, then updates the references to the old location
-  - Keeps every YAML a skill or a project writes valid, with short one-line parameters, and reads it with a parser before saying it is done
-  - Keeps the defaults in the core frontmatter and only the changed values in a business harness, and lets a project that runs only in a coding tool keep a skill's parameters in a `config.yaml` instead, never both, as ADR 0020 decides
-- **Test Criteria**:
-  - [ ] Instructions over the body token limit end under it, with every moved passage reachable from its destination
-  - [ ] A parameter added for two skills lands in `Global` under the exact key the skills read
 
 ### definir-preco-de-produto
 - **Stability**: experimental

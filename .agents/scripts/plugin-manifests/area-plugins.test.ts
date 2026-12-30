@@ -354,7 +354,7 @@ test("the labels of a conversation sit in messages, and engineering labels its p
 test("the search for a data source sits in data, and looking before asking is a rule of every answer (#884)", () => {
   assert.ok(folders("plugins/data/skills").includes("procurar-fonte-de-dados"))
   assert.ok(!folders(".agents/skills").includes("procurar-antes-de-perguntar"))
-  for (const path of ["output-styles/responder-a-pessoa.md", "plugins/core/assets/templates/agents-md.md"]) {
+  for (const path of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     assert.match(readFileSync(join(ROOT, path), "utf8"), /^#{2,3} Antes de perguntar à pessoa$/m, path)
   }
   const texts = [".agents/skills", ...readdirSync(join(ROOT, "plugins")).map((plugin) => `plugins/${plugin}/skills`)]
@@ -398,7 +398,7 @@ test("the connections plugin has the skills of reaching a service and signing in
 })
 
 test("the output style and the project model keep the short rule for a tool that fails, without the connections plugin (#884)", () => {
-  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/core/assets/templates/agents-md.md"]) {
+  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     const text = readFileSync(join(ROOT, file), "utf8")
     assert.match(text, /Uma ferramenta (que falha ou falta|falhou ou falta)/, file)
     assert.match(text, /negativa de permissão/, file)
@@ -413,6 +413,25 @@ test("the contacts plugin has the skills of companies, people, and what was agre
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
   }
+})
+
+test("the skill-authoring plugin has the skills that start a harness, with the model of the project instructions (#884)", () => {
+  const moved: Record<string, string[]> = {
+    "skill-authoring": ["configurar-harness-de-negocio", "definir-instrucoes-do-projeto"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/skill-authoring/assets/templates/agents-md.md")), "agents-md")
+})
+
+test("the example of a business harness lists and enables skill-authoring, which its runbook uses (#884)", () => {
+  const read = (path: string) => JSON.parse(readFileSync(join(ROOT, "examples/business-harness", path), "utf8"))
+  const plugin = read(".claude-plugin/marketplace.json").plugins.find((item: { name: string }) => item.name === "skill-authoring")
+  assert.equal(plugin?.source.path, "plugins/skill-authoring")
+  assert.deepEqual(plugin.dependencies, ["core"])
+  assert.equal(read(".claude/settings.json").enabledPlugins["skill-authoring@example"], true)
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {
