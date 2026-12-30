@@ -59,7 +59,7 @@ runs:
         NOTION_SKILLS_DATA_SOURCE_ID: ${{ inputs.skills-data-source-id }}
         NOTION_TEMPLATES_DATA_SOURCE_ID: ${{ inputs.templates-data-source-id }}
       run: >-
-        node "$GITHUB_ACTION_PATH/../../../.agents/scripts/sync-notion-pages/sync-notion-pages.ts"
+        node "$GITHUB_ACTION_PATH/../../../.github/scripts/sync-notion-pages/sync-notion-pages.ts"
         --base "${{ inputs.base }}"
         --head "${{ inputs.head }}"
         --mapping "${{ inputs.mapping }}"

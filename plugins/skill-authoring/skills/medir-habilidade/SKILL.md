@@ -3,7 +3,7 @@ name: medir-habilidade
 description: Use essa habilidade sempre que for medir o tamanho de uma skill ou o profiling de uma execução no Claude, no Cursor ou em outro harness, mesmo sem dizer token, linha ou tempo. NÃO use numa sessão sem terminal com o harness no disco, nem abra o repositório a partir dela, nem para testar se a skill atendeu o caso, evoluir a skill, nem gravar o eval.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - testar-habilidade
 compatibility: Precisa de Python.
@@ -130,6 +130,6 @@ li o registro. Disse a duração e o passo que gastou o tempo. Sem duração no 
 - `measure.py` imprime o tamanho de uma skill. Lê os limites da configuração do projeto e, no que faltar, a do core. Não imprime profiling.
 
 1. Com o repositório: `<python da checagem> <pasta desta habilidade>/scripts/measure.py .agents/skills/<nome>/SKILL.md`. O Python da checagem é o `.venv/bin/python` do core.
-2. O ambiente é o mesmo da checagem. Python, com tiktoken. Sem rede. Se faltar, rode a checagem do harness, `.agents/scripts/check-skill/run-check.sh`, que cria o `.venv` e instala o `requirements.txt` dele, e meça de novo.
+2. O ambiente é o mesmo da checagem. Python, com tiktoken. Sem rede. Se faltar, rode a checagem do harness, `<pasta do plugin skill-authoring>/scripts/check-skill/run-check.sh`, que cria o `.venv` e instala o `requirements.txt` dele, e meça de novo.
 3. Use só essa saída para o tamanho. Os caracteres do corpo vêm nela. O profiling vem do registro da execução, no passo 4.
 4. Numa sessão sem terminal, esta lista não autoriza abrir o repositório nem rodar o script. Sem o script no harness: não invente os números.

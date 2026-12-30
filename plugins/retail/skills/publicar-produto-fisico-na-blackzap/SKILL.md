@@ -4,7 +4,7 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
@@ -126,7 +126,7 @@ Li o código da campanha na página do canal e procurei o produto no portal: ele
 
 ## Scripts disponíveis
 
-- `../publicar-produto-fisico/scripts/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, com as operações da porta e mais `list`, `findByName` e `activate`.
+- `<pasta do plugin retail>/scripts/sales-channels/blackzap.js`: o adaptador do portal de lojistas da BlackZAP, com as operações da porta e mais `list`, `findByName` e `activate`.
 
 1. Rode `node blackzap.js <operação>` com o token por `BLACKZAP_TOKEN`, ou, de dentro do portal, chame o adaptador com `configure({ program })`.
 2. Leia `unexpected` depois de cada `update`.

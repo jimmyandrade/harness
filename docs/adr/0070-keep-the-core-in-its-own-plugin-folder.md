@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Final layout of 2.0. Changes ADR 0046, whose core manifest listed `.agents/skills/`. Refs #884 and #1212.
+Accepted. ADR 0071 changes where the checker, the graph, the Notion sync, and its schemas and mappings live. Changes ADR 0046, whose core manifest listed `.agents/skills/`. Refs #884 and #1212.
 
 ## Context
 

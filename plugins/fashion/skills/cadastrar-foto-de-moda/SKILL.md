@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   aliases:
     - definir-foto-de-moda
   related:
@@ -245,8 +245,8 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 - `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.
 - `draft_alt_text.swift` é compilado por `draft_alt_text.py`. Não rode este arquivo direto.
 
-1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
-2. Para enviar um arquivo: `python3 -I scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: `python3 -I scripts/notion_upload.py create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
+1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I "<pasta do plugin fashion>/scripts/read-photo/read_photo.py" "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
+2. Para enviar um arquivo: `python3 -I "<pasta do plugin fashion>/scripts/notion-upload/notion_upload.py" upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
 3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
 5. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.

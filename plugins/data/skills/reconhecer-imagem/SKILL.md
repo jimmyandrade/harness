@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for ler texto de imagem, ou receber 
 compatibility: Precisa de Python.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.16.3"
   related:
     - contornar-falha-de-ferramenta
     - criar-oportunidade

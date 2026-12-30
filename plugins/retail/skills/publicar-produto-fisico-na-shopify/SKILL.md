@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.22.1"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -38,7 +38,7 @@ Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 Siga `publicar-produto-fisico` em tudo que vale para todo canal: o registro como fonte, a busca antes de criar, o SKU, o tamanho, o preço, o estoque, o limite de fotos e a conferência depois de gravar. A Shopify é o canal `shopify` dela, e esta habilidade traz só o que é da Shopify.
 
-O acesso é pelo MCP conectado da Shopify. O adaptador `scripts/shopify.js` da `publicar-produto-fisico` monta cada operação e lê a resposta, e o agente manda a operação pelo MCP: `node shopify.js plan <operação> <argumentos>` dá a consulta e as variáveis, e `node shopify.js parse <operação>` lê a resposta. Escrever a consulta à mão, quando o adaptador já tem a operação, repete erros que ele já resolve.
+O acesso é pelo MCP conectado da Shopify. O adaptador `<pasta do plugin retail>/scripts/sales-channels/shopify.js` monta cada operação e lê a resposta, e o agente manda a operação pelo MCP: `node shopify.js plan <operação> <argumentos>` dá a consulta e as variáveis, e `node shopify.js parse <operação>` lê a resposta. Escrever a consulta à mão, quando o adaptador já tem a operação, repete erros que ele já resolve.
 
 Antes de criar um produto, procure também pelo nome completo, por cada palavra marcante dele, pelo slug e pelo tipo, inclusive em rascunho e arquivado. Achado um candidato, mostre o link e pergunte antes de criar. Diga o que foi buscado e o que apareceu, mesmo quando nada apareceu.
 
@@ -274,7 +274,7 @@ Abri a imagem do campo: o título era de um short, e não salvei. Com o arquivo 
 
 ## Scripts disponíveis
 
-- `../publicar-produto-fisico/scripts/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `models`, `stageModel` e `attachModel`, do modelo 3D, `stageUpload`, `replacePicture` e `attachPicture`, que levam um arquivo local às fotos do produto, `changeHandle`, `redirectsTo` e `repointRedirect`.
+- `<pasta do plugin retail>/scripts/sales-channels/shopify.js`: o adaptador da Shopify, com as operações da porta e mais `pictures`, que lista as variantes sem foto, `models`, `stageModel` e `attachModel`, do modelo 3D, `stageUpload`, `replacePicture` e `attachPicture`, que levam um arquivo local às fotos do produto, `changeHandle`, `redirectsTo` e `repointRedirect`.
 
 1. Rode `node shopify.js plan <operação> <argumentos>` e mande a consulta e as variáveis pelo MCP conectado da Shopify.
 2. Passe a resposta a `node shopify.js parse <operação>`, ou a `node shopify.js verify '<campos do registro>'` depois de gravar, e leia as diferenças.

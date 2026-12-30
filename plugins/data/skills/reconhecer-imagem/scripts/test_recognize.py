@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "recognize.py"
-PARAMETERS = Path(".agents/scripts/project-parameters/project-parameters.py")
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
 
 
 def load(path: Path):

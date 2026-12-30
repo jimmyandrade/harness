@@ -3,7 +3,7 @@ name: criar-commit
 description: Use essa habilidade sempre que terminar um trabalho que mudou o repositório ou for commitar, separar commits ou escrever a mensagem, mesmo sem dizer commit. NÃO use para push, abrir PR, rebase nem merge (use criar-pull-request).
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.25.1"
 ---
 
 # Criar commit
@@ -67,7 +67,7 @@ O assunto do commit não abre pull request novo por si.
 ### Passo 4
 
 Antes de commitar, rode o `Comando de testes` e o `Comando de build` quando existirem. Rode o `Comando de lint dos arquivos tocados` só nos arquivos que você mudou. Erro que já existia na `Branch base` não entra no seu commit. Leia nas instruções do projeto as falhas que já são conhecidas.
-Se o repositório tem `lefthook.yml` com a checagem de skill no pre-commit, essa checagem faz parte do commit. Sem `.git/hooks/pre-commit`, o hook não rodou: rode `.agents/scripts/check-skill/run-check.sh` nos arquivos de skill do commit. Falha barra o commit. Não faça push e não diga que está pronto.
+Se o repositório tem `lefthook.yml` com a checagem de skill no pre-commit, essa checagem faz parte do commit. Sem `.git/hooks/pre-commit`, o hook não rodou: rode o comando `skill-check` do `lefthook.yml` nos arquivos de skill do commit. Falha barra o commit. Não faça push e não diga que está pronto.
 
 ### Passo 5
 
@@ -143,7 +143,7 @@ Se você rodar o formatador ou o lint com correção no repositório inteiro, o 
 
 Se você commitar uma skill e o commit terminar na hora, o lefthook não rodou e o corpo pode passar do limite.
 
-1. Rode `.agents/scripts/check-skill/run-check.sh` no arquivo.
+1. Rode o comando `skill-check` do `lefthook.yml` no arquivo.
 2. Falha barra o commit. Não faça push.
 3. Não diga que a mudança está pronta.
 

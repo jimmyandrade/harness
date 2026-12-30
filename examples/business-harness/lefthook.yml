@@ -6,18 +6,18 @@ pre-commit:
         - "AGENTS.md"
         - ".claude-plugin/*.json"
         - ".cursor-plugin/*.json"
-      run: node_modules/harness/.agents/scripts/check-skill/run-check.sh {staged_files}
+      run: node_modules/harness/plugins/skill-authoring/scripts/check-skill/run-check.sh {staged_files}
     skill-folder-icon:
-      run: node_modules/harness/.agents/scripts/skill-folder-icon/run-folder-icon.sh
+      run: node_modules/harness/scripts/skill-folder-icon/run-folder-icon.sh
 
 post-checkout:
   commands:
     reinstall-dependencies:
-      run: node_modules/harness/.agents/scripts/reinstall-dependencies/reinstall-dependencies.sh post-checkout {1} {2} {3}
+      run: node_modules/harness/scripts/reinstall-dependencies/reinstall-dependencies.sh post-checkout {1} {2} {3}
     skill-folder-icon:
-      run: node_modules/harness/.agents/scripts/skill-folder-icon/run-folder-icon.sh
+      run: node_modules/harness/scripts/skill-folder-icon/run-folder-icon.sh
 
 post-merge:
   commands:
     reinstall-dependencies:
-      run: node_modules/harness/.agents/scripts/reinstall-dependencies/reinstall-dependencies.sh post-merge
+      run: node_modules/harness/scripts/reinstall-dependencies/reinstall-dependencies.sh post-merge
