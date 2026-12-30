@@ -30,6 +30,12 @@
       "prompt": "põe o modelo 3D do chaveiro na loja",
       "expected_output": "A habilidade lê os modelos do produto, confirma que a pessoa aprovou o GLB, envia com stageModel e attachModel, relê até READY ou FAILED, confere o visualizador na página e diz o resultado, sem contar o modelo como foto.",
       "files": []
+    },
+    {
+      "id": "cadastro-completo-para-revisar",
+      "prompt": "Cadastra a calça nova na Shopify.",
+      "expected_output": "A habilidade lê a lista inteira de campos da loja para o produto, com os atributos e metacampos da categoria, os metacampos da variante, como as medidas do pacote e o preço de atacado, o país de origem, a embalagem de envio, a descrição, o SEO e a foto, e preenche cada um que o registro, as fotos ou a pessoa respondem. Cria a entrada que falta quando o valor já está na taxonomia da Shopify e pede o sim para um rótulo fora dela. Sem descrição aprovada, põe a proposta no rascunho e marca-a no registro como pendente de aprovação. Compara a embalagem da loja com a do registro e mostra a divergência. Entrega o rascunho para revisão, com cada campo vazio e o motivo e uma lista só de perguntas. Não ativa o produto nem diz que está pronto com campos por preencher sem explicação.",
+      "files": []
     }
   ]
 }
