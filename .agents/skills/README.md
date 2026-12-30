@@ -10,12 +10,4 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 
 ```mermaid
 flowchart LR
-  subgraph core["Core"]
-    capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    investigar_problema["investigar-problema"]
-  end
-  capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
-  definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
-  investigar_problema --> definir_artigo_da_base_de_conhecimento
 ```

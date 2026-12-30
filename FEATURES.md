@@ -15,8 +15,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Manifest at `.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json` with source `.`. Claude Code and Codex read both files
   - Cursor reads `.cursor-plugin/plugin.json`, which repeats the shared fields of `.claude-plugin/plugin.json`. Release Please bumps `version` in both
   - Skills come from `.agents/skills/`. Each one arrives after its audit
-  - Its own agents are in `plugins/core/agents/`, listed one by one in `plugin.json`, as ADR 0042 decides
-  - Loads only its own skills and agents, and starts no server, as ADR 0046 decides. A project enables each area plugin it uses, and `docs/runbooks/migrate-to-2.md` has the new names
+  - Has no agent. One that serves every project goes into `plugins/core/agents/`, listed in `plugin.json`, as ADR 0067 decides
+  - Loads only its own skills, and starts no server, as ADR 0046 decides. A project enables each area plugin it uses, and `docs/runbooks/migrate-to-2.md` has the new names
   - A skill, an agent, or a model that cites a skill of a plugin it does not depend on names that plugin and says what to do without it. A test checks the name
   - Output styles come from `output-styles/`, the default folder of a Claude Code plugin. `responder-a-pessoa` holds the rules for every answer to the person, so they apply to every response instead of waiting for a skill to trigger. One of them is to look in the sources before asking the person, which the `agents-md` model repeats in short for Cursor and Codex, as ADR 0059 decides. A project picks it with `"outputStyle": "core:responder-a-pessoa"` in its `.claude/settings.json`, since Claude Code prefixes a plugin's output style with the plugin name, and the Notion sync appends it to the project instructions page, as ADR 0033 decides
   - A business marketplace lists it with a `url` source, `https://github.com/jimmyandrade/harness.git` pinned to a tag, because Codex skips a `github` source. Cursor cannot list it from another repository, so a team imports this repository as its own Cursor marketplace, which follows the default branch. A personal entry under Your Marketplaces does not follow later commits. Grok Bot does not load the plugin. The steps are in `docs/runbooks/cursor.md`, and the stale install is in `TROUBLESHOOTING.md`
@@ -147,6 +147,18 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/data`, `strict: false`, skills from `./skills/`, and its dependencies
   - Depends only on the core, so any plugin can depend on it without a cycle
+  - Has the `estrategista-de-dados` agent, as ADR 0067 decides
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
+### support
+- **Stability**: experimental
+- **Description**: Area plugin with the skills that investigate a problem, write the article that answers it, and capture its screenshots (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/support`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Depends on `data` and `tasks`, because an investigation reads facts at the source and keeps what it finds in a task
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency
@@ -158,7 +170,8 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/tasks`, `strict: false`, skills from `./skills/`, and its dependencies
   - Depends on `calendar` too, because `definir-tarefa` writes each deadline with `escrever-data`
-  - `engineering`, `meetings`, `messages`, and `opportunities` depend on it
+  - `engineering`, `meetings`, `messages`, `opportunities`, and `support` depend on it
+  - Has the `gestao-de-projeto` agent, as ADR 0067 decides
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

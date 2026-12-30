@@ -18,9 +18,6 @@ flowchart LR
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
   end
-  subgraph core["Core"]
-    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-  end
   subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
@@ -59,6 +56,9 @@ flowchart LR
     escrever_texto_de_produto["escrever-texto-de-produto"]
     procurar_venda["procurar-venda"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
+  end
+  subgraph support["support"]
+    definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
   end
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]
