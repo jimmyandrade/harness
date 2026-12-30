@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for sugerir o que postar, planejar u
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -110,7 +110,7 @@ Perfil de UGC que publica é o perfil autor, e não collab.
 
 Diga que o que está só na conversa ainda não foi registrado. O perfil autor padrão é o perfil da `Empresa do negócio` no canal do formato. Com `Perfis por praça` em `sim`, ele vem da praça do post ou do evento. Não crie nada antes do sim da pessoa.
 
-Com o sim, cada Reel segue `definir-reel-do-instagram`, e cada carrossel, `criar-carrossel-do-instagram`. Outro formato entra na lista de posts como rascunho, com assunto, formato, eixo, perfil autor, data aprovada e observações editoriais. Não escreva a legenda desse post. Post de campanha leva a relação com ela e guarda só a execução da peça, não a estratégia.
+Com o sim, cada Reel segue `definir-reel-do-instagram`, e cada carrossel, `criar-carrossel-do-instagram`. Outro formato entra na lista de posts como rascunho, com assunto, formato, eixo, perfil autor, data aprovada e observações editoriais. Não escreva a legenda desse post. A peça que já está pronta entra como design existente, com o arquivo anexado e a legenda que ela já tem. Se a pessoa decidiu segurá-la, deixe a data vazia e escreva nas observações quem decidiu, quando, e que publicar pede um novo sim. Post de campanha leva a relação com ela e guarda só a execução da peça, não a estratégia.
 
 ### Passo 6
 
