@@ -23,7 +23,7 @@ A business harness calls the checker by its path. A new path is a breaking chang
 | `check-skill` and `skill-graph` | `plugins/skill-authoring/scripts/` |
 | `project-parameters`, which the checker, the graph, and skills of two plugins read | `scripts/` |
 | `check-file-tree`, `check-models`, `core-pins`, `plugin-manifests`, `reinstall-dependencies`, `skill-folder-icon` | `scripts/` |
-| `sync-notion-pages`, which only an action runs, and the tests of the scripts of the CI | `.github/scripts/` |
+| `sync-notion-pages` and `comment-report.py`, which only an action runs, and the tests of the scripts of the CI | `.github/scripts/` |
 | The schemas of a skill page and of a model page | `schemas/` |
 | The example mappings of the Notion sync | `examples/notion-mappings/` |
 | `read-photo` and `notion-upload` | `plugins/fashion/scripts/` |

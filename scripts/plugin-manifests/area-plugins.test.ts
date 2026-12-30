@@ -633,8 +633,9 @@ test("the core keeps no .agents folder, and each of its scripts sits with what r
   assert.deepEqual(inside("plugins/fashion/scripts"), ["notion-upload", "read-photo"])
   assert.deepEqual(inside("plugins/retail/scripts"), ["sales-channels"])
   assert.deepEqual(inside(".github/scripts"), ["sync-notion-pages"])
-  for (const script of readdirSync(join(ROOT, ".github/scripts")).filter((file) => file.endsWith(".sh"))) {
-    const tests = `.github/scripts/test_${script.replace(".sh", "").replaceAll("-", "_")}.py`
+  assert.ok(existsSync(join(ROOT, ".github/scripts/comment-report.py")), "only the check-skill action runs it")
+  for (const script of readdirSync(join(ROOT, ".github/scripts")).filter((file) => /^(?!test_).*\.(sh|py)$/.test(file))) {
+    const tests = `.github/scripts/test_${script.replace(/\.(sh|py)$/, "").replaceAll("-", "_")}.py`
     assert.ok(existsSync(join(ROOT, tests)), tests)
   }
 })

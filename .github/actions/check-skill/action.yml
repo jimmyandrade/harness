@@ -38,7 +38,7 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.github-token }}
       run: >-
-        python3 "$GITHUB_ACTION_PATH/../../../plugins/skill-authoring/scripts/check-skill/comment-report.py"
+        python3 "$GITHUB_ACTION_PATH/../../../.github/scripts/comment-report.py"
         "${{ github.repository }}"
         "${{ github.event.pull_request.number }}"
         "${{ runner.temp }}/check-skill-report.md"
