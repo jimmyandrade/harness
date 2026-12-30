@@ -4,7 +4,7 @@ description: Coleta e registra quem viu, curtiu, respondeu à caixinha ou votou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - capturar-perfil-social
     - contornar-falha-de-ferramenta
@@ -108,6 +108,8 @@ Leia o modelo de saída `registro-de-enquete` quando for gerar a saída de um vo
 ### Passo 7
 
 Releia o banco e confira, por story e por tipo, que o número de linhas bate com a coleta. Diga o que foi registrado, o que ficou sem data e o que não foi lido, com o link do banco.
+
+Quando a coleta traz votos ou respostas à caixinha, a contagem não encerra o pedido: na mesma resposta, siga o Passo 9 de `criar-enquete` e entregue o parecer do que as respostas ensinaram.
 
 A lista tem dados de pessoas. Não a publique, não a mande a outro serviço e apague o arquivo da coleta quando o registro terminar.
 
