@@ -2,7 +2,7 @@
 name: registro-de-enquete
 description: Formato do registro de uma enquete publicada, com o que vai no post, em cada opção e em cada voto, e onde fica o resultado.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -19,6 +19,7 @@ No post:
 Em cada opção, uma página:
 
 - Título: <o texto da opção, exatamente como foi publicado>
+- Texto combinado: <só quando a opção saiu com erro: o que ela queria dizer, com a nota do erro. Sem propriedade para isso, vai no corpo da página>
 - Conteúdos: <relação com cada post em que a opção apareceu>
 - Votos: <relação com cada voto, preenchida pelo outro lado>
 - Total de votos: <calculado a partir dos votos, sem preencher à mão>

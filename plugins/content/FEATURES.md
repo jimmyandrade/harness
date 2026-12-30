@@ -316,6 +316,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Stops when an option is not legible, and does not complete the poll with a guess
   - Keeps the results out of the post: each vote is an interaction, and the total is calculated in the option
   - Proposes the list of options when the business has none, never inside a page
+  - Keeps an option published with a typo as it went out, and records the agreed text in its own field
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses suggesting the poll and collecting the votes
