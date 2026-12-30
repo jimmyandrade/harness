@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/jimmyandrade/harness/compare/v2.1.0...v2.2.0) (2026-12-30)
+
+
+### Features
+
+* **definir-perfil-social:** keep one record when an account is renamed ([#2380](https://github.com/jimmyandrade/harness/issues/2380)) ([4a4f71a](https://github.com/jimmyandrade/harness/commit/4a4f71a9fcdb327d361952efbbf0aeef95403bb9))
+
 ## [2.1.0](https://github.com/jimmyandrade/harness/compare/v2.0.0...v2.1.0) (2026-12-30)
 
 
