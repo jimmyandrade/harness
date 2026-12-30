@@ -14,7 +14,7 @@
     "typescript": "7.1.2"
   },
   "name": "harness",
-  "version": "1.199.0",
+  "version": "2.0.0",
   "scripts": {
     "build": "tsc -p vocabulary/tsconfig.build.json",
     "prepare": "npm run build",
