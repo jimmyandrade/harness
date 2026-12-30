@@ -4,11 +4,12 @@ description: Coleta e registra quem viu, curtiu, respondeu à caixinha ou votou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - capturar-perfil-social
     - contornar-falha-de-ferramenta
     - criar-enquete
+    - definir-perfil-social
     - registrar-enquete
     - responder-comentario
     - usar-gerenciador-de-senhas
@@ -159,7 +160,7 @@ Saída: "A página não mostra os votos, então li no espelhamento do celular: 4
 ## Casos-limite
 
 - **A pessoa quer só os números**: não colete pessoas. Leia o total nas estatísticas da conta.
-- **Conta que mudou de endereço**: o perfil novo e o antigo podem ser a mesma pessoa. Não junte sozinho: mostre os dois e pergunte.
+- **Conta que trocou de nome de usuário**: antes de criar o perfil, compare o nome exibido com os perfis já cadastrados. Com indícios de que é a mesma conta, renomeie o cadastro antigo por `definir-perfil-social`, do plugin `contacts`, em vez de criar outro. Sem indícios, mostre os dois e pergunte.
 - **Resposta em foto, vídeo ou música**: registre que houve resposta e o formato, sem descrever o que não foi aberto.
 - **Voto trocado**: a rede mostra só o último. Quando difere do registro, a pessoa decide se corrige.
 - **Resposta que pede retorno**: a resposta pública e a mensagem direta são de `responder-comentario` ou de quem atende. Aqui só se registra.

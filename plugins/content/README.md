@@ -95,6 +95,7 @@ flowchart LR
   coletar_interacoes_do_instagram --> capturar_perfil_social
   coletar_interacoes_do_instagram --> contornar_falha_de_ferramenta
   coletar_interacoes_do_instagram --> criar_enquete
+  coletar_interacoes_do_instagram --> definir_perfil_social
   coletar_interacoes_do_instagram --> registrar_enquete
   coletar_interacoes_do_instagram --> responder_comentario
   coletar_interacoes_do_instagram --> usar_gerenciador_de_senhas
