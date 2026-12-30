@@ -5,9 +5,10 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.17.0"
   related:
     - analisar-perfil-social
+    - capturar-perfil-social
     - definir-empresa
     - definir-grafia
     - definir-pessoa
@@ -96,7 +97,31 @@ O motivo serve para a pessoa avaliar se segue de novo. Quando ela pedir essa ava
 
 Quando ela voltar a seguir, preencha a data em que passou a seguir e limpe a data em que parou. O motivo antigo continua na propriedade, e a volta entra abaixo dele, com a data e o porquê.
 
+### Passo 7
+
+Quem troca o nome de usuário continua sendo a mesma conta e fica no mesmo cadastro. Antes de criar um perfil ausente, veja se a pessoa ou o negócio já tem um perfil no mesmo canal cujo endereço não abre mais.
+
+Compare os dois por `capturar-perfil-social`, que confere a conta usada na leitura:
+
+- **Indício forte**: o mesmo link ou contato na bio, ou a mesma foto da captura guardada.
+- **Indício de apoio**: frases iguais na bio, números que cresceram a partir dos guardados, posts mais antigos que a troca e, no Instagram, "Sobre essa conta", que diz quantas vezes o nome mudou, mas não quais eram.
+- **Não basta**: só o nome da pessoa.
+
+O endereço antigo sem abrir e um indício forte bastam para renomear. Se os dois endereços abrem, são dois perfis. Sem indício forte, mostre os dois e pergunte.
+
+Para renomear, mantenha o cadastro mais antigo, que guarda o histórico, mesmo quando o link dele é o que deixou de abrir. Grave nele o título, a URL, o nome exibido, a bio e os números atuais. O nome anterior vai para Variações de nome. O comentário datado leva os indícios, os números antigos e quem pediu. A captura antiga fica: ela é a prova.
+
+Se o nome novo já tem cadastro, passe as interações e as relações dele para o antigo, confira a contagem e siga `mesclar-registro` para a duplicata. Apagar pede a ordem da pessoa.
+
 ## Problemas comuns
+
+### Troca de nome lida como perfil novo
+
+Se você cadastrar o nome novo sem olhar o antigo, a mesma conta vira dois cadastros: a compra fica em um, os votos no outro, e a cliente parece desconhecida.
+
+1. Procure os perfis que a pessoa já tem no canal.
+2. Compare os indícios do Passo 7.
+3. Renomeie o antigo em vez de criar outro.
 
 ### Título com arroba
 

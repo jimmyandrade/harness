@@ -23,6 +23,7 @@ flowchart LR
   end
   subgraph content["content"]
     analisar_perfil_social["analisar-perfil-social"]
+    capturar_perfil_social["capturar-perfil-social"]
   end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
@@ -93,6 +94,7 @@ flowchart LR
   definir_negociacao --> sincronizar_cronograma
   definir_negociacao --> usar_whatsapp_web
   definir_perfil_social --> analisar_perfil_social
+  definir_perfil_social --> capturar_perfil_social
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
