@@ -4,7 +4,7 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
@@ -96,6 +96,12 @@ Se o anúncio no ar é diferente do que foi montado, diga a diferença sem corri
 
 ### Passo 9
 
+Enquanto o anúncio roda, confira a entrega: umas horas depois do início e de novo antes da metade do período. "Ativo" diz que ele pode aparecer, e não que está aparecendo. Leia as impressões, as pessoas alcançadas, o gasto e a hora da leitura, com o dia de hoje no período do relatório.
+
+Com impressões e gasto perto de zero, avise na hora, com os números e o tempo que resta. Veja o que a plataforma aponta: análise pendente, saldo, limite de gastos, público pequeno, verba baixa e posicionamentos que o formato do post não aceita. A causa que a tela não confirma vai como possível. Mudar verba, público ou data é decisão da pessoa.
+
+### Passo 10
+
 Depois do fim, leia o gasto, as visualizações e o resultado do objetivo, compare com a estimativa e registre na campanha, quando `definir-campanha-de-conteudo` tem uma.
 
 ## Problemas comuns
@@ -141,6 +147,7 @@ Recomendei turbinar o post que pedia mensagem até a data da festa. Duas peças 
 
 ## Pegadinhas
 
+- O status "Ativo" parece dizer que o anúncio está rodando bem. Ele pode ter uma impressão só e nenhum gasto.
 - O valor da tela de adicionar saldo parece o que falta. Ele vem com uma sugestão bem maior que a verba.
 - O botão de aumentar o limite de gastos parece abrir o limite. Numa conta pré-paga, ele pode abrir a tela de adicionar saldo.
 - A tela diz que está tudo pronto para publicar. Isso só quer dizer que os campos têm valor, inclusive os padrões que ninguém escolheu.
