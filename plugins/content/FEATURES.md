@@ -331,7 +331,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The page script still finds the field of each slide after it has text, and writes nothing when the count differs
-  - [ ] A whole carousel is published with the skill, including the steps after the share button
+  - [ ] A whole carousel is published by running the skill. Its steps come from a carousel published before the skill existed
 
 ### registrar-enquete
 - **Stability**: experimental

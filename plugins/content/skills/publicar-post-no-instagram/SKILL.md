@@ -4,7 +4,7 @@ description: Monta no site do Instagram um carrossel ou uma imagem única já ap
 compatibility: Precisa de internet e de um navegador em que a pessoa já entrou no perfil da marca.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - contornar-falha-de-ferramenta
     - criar-carrossel-do-instagram
@@ -79,15 +79,15 @@ Antes de tocar em Compartilhar, confira de novo:
 - [ ] A legenda e os textos alternativos, lidos agora, são iguais aos aprovados.
 - [ ] Os colaboradores são os aprovados.
 
-Toque uma vez e espere a tela mudar. Se nada mudar, não toque de novo: procure o post no perfil antes.
+Toque uma vez e espere o aviso de que o post foi compartilhado. Com vídeos, ele pode levar perto de um minuto. Sem o aviso, não toque de novo: procure o post no perfil antes.
 
 ### Passo 7
 
-Abra o post no perfil e compare com o aprovado: a ordem, o corte, a legenda e os colaboradores. O colaborador só aparece depois que aceita o convite. Uma diferença vai à pessoa antes de qualquer correção.
+Feche o aviso, abra o post pela grade do perfil e compare com o aprovado: a ordem, o corte, a legenda e o texto alternativo de cada imagem, que a página do post traz. Uma diferença vai à pessoa antes de qualquer correção.
+
+O colaborador recebe um convite, e o post mostra que ele ainda não aceitou. Avise a pessoa, porque só com o aceite o post aparece também no perfil dele.
 
 Registre na lista de posts o link, a data, a hora e o status de publicado, como `planejar-calendario-de-conteudo` conta um post no ar. Diga o que fica para o aplicativo, como marcar os produtos.
-
-Os passos depois de Compartilhar ainda não foram executados com esta habilidade. Descreva o que a tela mostrou, sem supor.
 
 ## Problemas comuns
 
@@ -143,6 +143,7 @@ Li o registro do post, conferi o perfil da Loja Exemplo e montei o rascunho com 
 
 - O campo de texto alternativo parece ter um nome fixo. O nome some quando o campo recebe texto, e quem procura por ele acha menos campos do que mídias.
 - O vídeo parece não aceitar texto alternativo. No carrossel, ele tem o campo, como a imagem.
+- O texto alternativo do vídeo parece ter se perdido depois de publicar. A página do post não o mostra, só o das imagens. O do primeiro slide aparece na grade do perfil.
 - O corte parece respeitar a proporção do arquivo. O diálogo abre em quadrado e corta o texto da arte.
 - A ferramenta de envio parece ler qualquer pasta. Ela pode recusar arquivo fora da pasta em que a sessão começou: copie as mídias para lá.
 - A capa do vídeo parece escolhida. Ela é o primeiro quadro, então ele precisa ser igual à arte aprovada.
