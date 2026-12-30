@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.9.1"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -130,7 +130,12 @@ Anote no `Registro das fotos` cada avaliação que a pessoa fizer, com o motivo 
 
 Acrescente ao fim e mantenha o texto que já está lá. Releia depois de gravar. O registro fica fora desta máquina, para outra sessão ler.
 
-Quando a conta não pode editar a descrição da foto, como num álbum que outra conta compartilhou, anote num comentário da própria foto, sempre. Leia antes os comentários que já existem, para não repetir, e diga à pessoa que a anotação ficou lá. O comentário aparece para quem tem acesso ao álbum. Só quando nem o comentário é possível, entregue o texto pronto para a pessoa colar.
+Quando a conta não pode editar a descrição da foto, como num álbum que outra conta compartilhou, anote num comentário da própria foto, sempre. Vale para foto e vídeo. Só quando nem o comentário é possível, entregue o texto pronto para a pessoa colar.
+
+- No Google Fotos, abra a foto, toque em "Diga alguma coisa", escreva e envie. O painel fica aberto ao passar para a próxima.
+- Antes de cada envio, confira pelo endereço da página que a foto é a certa e leia os comentários que já existem, para não repetir.
+- Os participantes do álbum veem o comentário, com o nome da conta que está aberta. Escreva só o que pode ser lido por eles e diga à pessoa que a anotação ficou lá.
+- Um comentário por foto avaliada. Para marcar o álbum inteiro, como o produto que aparece em cada foto, pergunte antes: seriam muitos comentários para os participantes.
 
 ## Problemas comuns
 
