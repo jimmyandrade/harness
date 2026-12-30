@@ -27,6 +27,7 @@ flowchart LR
     procurar_inscricao["procurar-inscricao"]
     procurar_oportunidade["procurar-oportunidade"]
     projetar_layout_de_feira["projetar-layout-de-feira"]
+    prospectar_feira["prospectar-feira"]
     prospectar_oportunidades["prospectar-oportunidades"]
     revisar_inscricoes["revisar-inscricoes"]
     revisar_oportunidade["revisar-oportunidade"]
@@ -84,6 +85,9 @@ flowchart LR
   end
   subgraph production["production"]
     abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]
+  end
+  subgraph relationship["relationship"]
+    diagnosticar_funil["diagnosticar-funil"]
   end
   subgraph retail["retail"]
     definir_expografia["definir-expografia"]
@@ -256,6 +260,16 @@ flowchart LR
   projetar_layout_de_feira --> escolher_ferramentas_de_imagem
   projetar_layout_de_feira --> procurar_oportunidade
   projetar_layout_de_feira --> validar_layout_de_feira
+  prospectar_feira --> consultar_responsavel_pela_oportunidade
+  prospectar_feira --> criar_oportunidade
+  prospectar_feira --> definir_agenda
+  prospectar_feira --> definir_cronograma
+  prospectar_feira --> diagnosticar_funil
+  prospectar_feira --> enviar_mensagem_no_whatsapp
+  prospectar_feira --> lancar_despesa_da_empresa
+  prospectar_feira --> ler_conversa_no_whatsapp
+  prospectar_feira --> procurar_oportunidade
+  prospectar_feira --> prospectar_oportunidades
   prospectar_oportunidades --> consultar_responsavel_pela_oportunidade
   prospectar_oportunidades --> criar_ideia_de_conteudo
   prospectar_oportunidades --> criar_oportunidade
@@ -271,6 +285,7 @@ flowchart LR
   prospectar_oportunidades --> definir_viagem
   prospectar_oportunidades --> inscrever_na_oportunidade
   prospectar_oportunidades --> procurar_oportunidade
+  prospectar_oportunidades --> prospectar_feira
   prospectar_oportunidades --> rotular_conversa
   revisar_inscricoes --> criar_oportunidade
   revisar_inscricoes --> definir_grafia
