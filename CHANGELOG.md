@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/jimmyandrade/harness/compare/v2.4.0...v2.5.0) (2026-12-30)
+
+
+### Features
+
+* **definir-campanha-de-conteudo:** record where the campaign stopped and link its posts ([#2388](https://github.com/jimmyandrade/harness/issues/2388)) ([0891713](https://github.com/jimmyandrade/harness/commit/089171335db9038b638ecf3b118e027bf5898728))
+
 ## [2.4.0](https://github.com/jimmyandrade/harness/compare/v2.3.0...v2.4.0) (2026-12-30)
 
 
