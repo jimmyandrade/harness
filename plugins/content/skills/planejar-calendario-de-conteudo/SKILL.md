@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for sugerir o que postar, planejar u
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -30,6 +30,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Posts por semana no Instagram": 3
 # `Stories por sequência` é a quantidade fixa de uma sequência de stories.
 "Stories por sequência": 4
+# `Tolerância da virada do dia`: minutos em torno da meia-noite em que o post ainda conta como do dia planejado.
+"Tolerância da virada do dia": 15
 ```
 ## Instruções
 
@@ -114,6 +116,10 @@ Com o sim, cada Reel segue `definir-reel-do-instagram`, e cada carrossel, `criar
 
 Na retomada de um calendário atrasado, post planejado com data passada não fica na data antiga: reagende, reaproveite, transforme em ideia ou aprendizado, ou apague, com o sim da pessoa. Chamada de véspera e cobertura de evento que passou viram bastidor, checklist ou insumo para o próximo evento. A retomada parte de hoje, explica a nova direção e não tenta repor os dias perdidos.
 
+A data de um post é o dia em que ele sai, e não o planejado. Leia o relógio por comando antes de dizer de que dia ele é. Até a `Tolerância da virada do dia` depois da meia-noite, vale o dia planejado. Depois dela, vale o dia novo, mesmo de madrugada: avise antes da publicação.
+
+Quando a data muda, corrija-a em todo lugar em que ela aparece: o registro, o nome da pasta, a cartela e a descrição de cada foto e vídeo. Releia a arte e a legenda e troque "hoje", "amanhã" ou o dia da semana que ficou errado. Se o dia novo já tem posts, diga quantos posts o dia passa a ter e em que ordem saem.
+
 ### Passo 7
 
 Valide antes de mostrar. Corrija e repita até passar.
@@ -149,6 +155,13 @@ Se você encaixar uma campanha nova numa semana que já tem outra narrativa, as 
 
 1. Veja a narrativa de cada semana.
 2. Sugira a próxima janela livre e espere o sim.
+
+### Post da madrugada com a data de ontem
+
+Se você mantiver o dia planejado num post que sai às 2h, o registro diz um dia e a rede mostra outro.
+
+1. Compare o relógio com a `Tolerância da virada do dia`.
+2. Passe o post para o dia em que ele sai, em todos os lugares.
 
 ### Post criado sem aprovação
 
