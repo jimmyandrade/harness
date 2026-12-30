@@ -24,3 +24,14 @@ Funcionalidade: Entregar a legenda de cada story
   Cenário: A cartela acompanha a tabela
     Quando a habilidade monta a cartela da sequência
     Então cada story mostra a mesma legenda da tabela
+
+  Cenário: A legenda cabe na tela do story
+    Quando a habilidade escreve a legenda de um story
+    Então ela tem no máximo 35 caracteres, contados por comando
+    E o convite não é cortado pela rede
+
+  Cenário: A resposta cita só os stories que faltam
+    Dado que a pessoa já publicou parte da sequência
+    Quando a habilidade responde com os stories que faltam
+    Então cada um leva o link do arquivo, mesmo que o link já tenha saído antes
+    E a habilidade entrega os arquivos na mesma mensagem, prontos para o envio ao celular

@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -95,7 +95,11 @@ Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a 
 
 Uma sequência de stories sai numa tabela com as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda. Toda linha tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda da tabela.
 
-Quando mostrar a tabela de novo, depois de um ajuste, ela mantém todas as colunas e todas as linhas, mesmo que só uma tenha mudado.
+A legenda de um story tem no máximo 35 caracteres, contados por comando, com espaços e emojis. O Instagram corta a legenda longa com reticências, e o convite, que fica no fim, é o que some.
+
+Quando mostrar a tabela de novo, depois de um ajuste, ela mantém todas as colunas e todas as linhas, mesmo que só uma tenha mudado. Quando parte da sequência já saiu, a tabela pode trazer só os que faltam, sem perder coluna.
+
+Toda tabela, inclusive a de uma resposta curta, leva em cada linha o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
 
 Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
@@ -122,6 +126,13 @@ Se você juntar a legenda a outra coluna ou deixá-la de fora, a pessoa publica 
 
 1. Mantenha a coluna Legenda em toda tabela da sequência.
 2. Escreva a sugestão que falta antes de entregar.
+
+### Tabela sem o arquivo
+
+Se você mandar a legenda e a marcação sem o link do arquivo, a pessoa precisa procurar a imagem na conversa na hora de publicar.
+
+1. Ponha o link em cada linha.
+2. Entregue os arquivos junto.
 
 ### Palavra bonita que não se lê
 
