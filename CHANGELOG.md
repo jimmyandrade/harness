@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/jimmyandrade/harness/compare/v2.5.0...v2.5.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **test:** remove the temporary folders the tests create ([#2390](https://github.com/jimmyandrade/harness/issues/2390)) ([b744636](https://github.com/jimmyandrade/harness/commit/b7446362faacb910afdc83f6bce3c74399ec35bb))
+
 ## [2.5.0](https://github.com/jimmyandrade/harness/compare/v2.4.0...v2.5.0) (2026-12-30)
 
 
