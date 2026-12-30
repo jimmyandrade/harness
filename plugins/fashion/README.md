@@ -31,13 +31,15 @@ flowchart LR
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph core["Core"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
-    identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
   end
   subgraph finance["finance"]
     definir_lancamento_financeiro["definir-lancamento-financeiro"]

@@ -3,7 +3,7 @@ name: definir-medicao-de-metrica
 description: Registra os valores de uma métrica no histórico de medições, um por período, e revisa ou cria a métrica sem duplicar o conceito. Usada quando alguém traz um número para guardar ou atualizar, mesmo sem dizer métrica. Não serve para definir o key result nem gravar o número na página da entidade medida.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - definir-okr
     - evoluir-habilidade
@@ -28,6 +28,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+As habilidades do plugin `data` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 

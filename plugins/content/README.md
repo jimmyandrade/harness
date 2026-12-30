@@ -42,12 +42,14 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    reconhecer_imagem["reconhecer-imagem"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
     definir_data_significativa["definir-data-significativa"]
     procurar_data_significativa["procurar-data-significativa"]
+  end
+  subgraph data["data"]
+    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph meetings["meetings"]
     formalizar_decisao["formalizar-decisao"]

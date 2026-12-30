@@ -3,7 +3,7 @@ name: registrar-evidencia-visual
 description: Registra o que a pessoa passa a ver quando um trabalho termina, no pull request e no card. Usada quando a entrega muda a tela, no Storybook, no ambiente local, na pré-produção ou na produção, mesmo sem dizer print. NÃO serve para mudança sem percepção visual, para medir performance, para ler texto de imagem nem para mandar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.16.5"
+  version: "0.17.0"
   models:
     - evidencia-visual-do-pr
   related:
@@ -152,7 +152,7 @@ Depois do sim, suba as imagens pelo caminho que gasta menos, e só desça um deg
 1. O MCP conectado do destino.
 2. O MCP a conectar: o servidor MCP oficial do destino, achado na documentação dele, com a proposta de ligá-lo.
 3. A linha de comando ou a API do destino, tentando o envio em vez de presumir que não existe.
-4. O navegador logado, por `anexar-arquivo`. Ele gasta mais tokens, então é o último recurso.
+4. O navegador logado, por `anexar-arquivo`, do plugin `data`, ou direto na página sem ele. Gasta mais tokens: é o último recurso.
 Subir a imagem é trabalho seu em qualquer degrau, nunca pendência nem pergunta para a pessoa, e a resposta diz qual caminho funcionou.
 No navegador, veja qual está logado, o do aplicativo ou o da pessoa, antes de dizer que falta um.
 Só quando nenhum degrau funcionou o pull request fica em rascunho, e a mesma resposta diz que a imagem falta e o que impediu.
@@ -317,7 +317,7 @@ A página, com o bloco novo no meio do resto da tela e o relógio travado em 1 d
 - `figure` e `figcaption` parecem a forma certa de legendar. O GitHub remove as duas tags da descrição do pull request.
 - O clique sem erro parece o aviso fechado. Olhe a imagem: um clique que não achou o botão também não falha.
 - O aviso de cookies parece estar na tela desde a carga. Em muitos sites ele nasce depois da primeira rolagem.
-- O navegador parece o jeito de subir imagem para a descrição. É o último recurso, porque gasta mais tokens: tente antes o MCP conectado, o MCP a conectar, a linha de comando e a API, verificando em vez de presumir que não funcionam.
+- O navegador parece o jeito de subir imagem para a descrição. É o último recurso, porque gasta mais tokens: tente antes o MCP conectado, o MCP a conectar, a linha de comando e a API.
 - O efeito da correção aplicado à mão na produção parece o depois. É uma simulação, e o código da mudança pode se comportar diferente.
 
 ## Scripts disponíveis

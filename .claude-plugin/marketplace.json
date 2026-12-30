@@ -19,7 +19,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "data"
       ]
     },
     {
@@ -31,7 +32,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "data"
       ]
     },
     {
@@ -43,7 +45,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "data"
       ]
     },
     {
@@ -84,7 +87,8 @@
         "core",
         "messages",
         "calendar",
-        "tasks"
+        "tasks",
+        "data"
       ]
     },
     {
@@ -209,7 +213,8 @@
       "dependencies": [
         "core",
         "calendar",
-        "tasks"
+        "tasks",
+        "data"
       ]
     },
     {
@@ -221,7 +226,8 @@
         "./skills/"
       ],
       "dependencies": [
-        "core"
+        "core",
+        "data"
       ]
     },
     {
@@ -247,7 +253,8 @@
       "dependencies": [
         "core",
         "calendar",
-        "tasks"
+        "tasks",
+        "data"
       ]
     },
     {
@@ -273,6 +280,18 @@
       "dependencies": [
         "core",
         "calendar"
+      ]
+    },
+    {
+      "name": "data",
+      "source": "./plugins/data",
+      "description": "Skills for data: duplicates, merging records, facts at the source, data sources, attachments, and the text of images, audio, and video.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
       ]
     }
   ]

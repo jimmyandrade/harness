@@ -38,7 +38,6 @@ flowchart LR
     revisar_financas["revisar-financas"]
   end
   subgraph core["Core"]
-    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
     definir_grafia["definir-grafia"]
@@ -47,10 +46,7 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
-    identificar_duplicata["identificar-duplicata"]
-    mesclar_registro["mesclar-registro"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
   end
   subgraph calendar["calendar"]
@@ -60,6 +56,12 @@ flowchart LR
   subgraph content["content"]
     comentar_em_post["comentar-em-post"]
     criar_enquete["criar-enquete"]
+  end
+  subgraph data["data"]
+    anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph messages["messages"]
     anexar_arquivo_no_whatsapp["anexar-arquivo-no-whatsapp"]

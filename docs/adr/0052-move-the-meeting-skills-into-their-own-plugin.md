@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Ninth step of version 2.0 (#884), after ADR 0051. ADR 0054 moves `definir-agenda` to `calendar`.
+Accepted. Ninth step of version 2.0 (#884), after ADR 0051. ADR 0054 moves `definir-agenda` to `calendar`, and ADR 0057 moves `transcrever-audio-e-video` to `data`.
 
 ## Context
 

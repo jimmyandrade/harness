@@ -42,7 +42,6 @@ flowchart LR
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
@@ -51,12 +50,9 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
-    identificar_duplicata["identificar-duplicata"]
     mencionar_pessoa["mencionar-pessoa"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    reconhecer_imagem["reconhecer-imagem"]
     rotular_item["rotular-item"]
-    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph calendar["calendar"]
     convidar_para_evento["convidar-para-evento"]
@@ -67,6 +63,12 @@ flowchart LR
   end
   subgraph content["content"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
+    identificar_duplicata["identificar-duplicata"]
+    reconhecer_imagem["reconhecer-imagem"]
+    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph engineering["engineering"]
     pedir_revisao_de_pr_no_slack["pedir-revisao-de-pr-no-slack"]

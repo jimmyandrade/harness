@@ -93,6 +93,18 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - [x] The marketplace lists the plugin with the core as dependency
   - [x] A skill name lives in one folder only
 
+### data
+- **Stability**: experimental
+- **Description**: Area plugin with the skills of records, data sources, attachments, and the text of images, audio, and video (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/data`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Depends only on the core, so any plugin can depend on it without a cycle
+  - `fashion`, `finance`, `meetings`, `messages`, `opportunities`, `purchases`, and `retail` depend on it
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
 ### tasks
 - **Stability**: experimental
 - **Description**: Area plugin with the skills of the task, the goals it comes from, and what goes first (#884)
@@ -122,7 +134,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
 - **Description**: Area plugin with the skills of the record, the tasks, and the minutes of a meeting, and of decisions (#884)
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/meetings`, `strict: false`, skills from `./skills/`, and the core as dependency
-  - The event of the meeting stays with `definir-agenda`, of `calendar`, and the transcription with `transcrever-audio-e-video`, of the core
+  - The event of the meeting stays with `definir-agenda`, of `calendar`, and the transcription with `transcrever-audio-e-video`, of `data`
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

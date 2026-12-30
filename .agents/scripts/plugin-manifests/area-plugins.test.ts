@@ -8,25 +8,26 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`, and one that works through conversations depends on `messages`. */
 const AREAS: Record<string, string[]> = {
-  fashion: ["core"],
-  finance: ["core"],
-  retail: ["core"],
+  fashion: ["core", "data"],
+  finance: ["core", "data"],
+  retail: ["core", "data"],
   travel: ["core", "calendar"],
   content: ["core", "voice"],
-  opportunities: ["core", "messages", "calendar", "tasks"],
+  opportunities: ["core", "messages", "calendar", "tasks", "data"],
   photos: ["core"],
   relationship: ["core", "voice", "messages"],
   home: ["core"],
   voice: ["core"],
   music: ["core"],
+  data: ["core"],
   tasks: ["core", "calendar"],
   production: ["core"],
   engineering: ["core", "tasks"],
-  messages: ["core", "calendar", "tasks"],
+  messages: ["core", "calendar", "tasks", "data"],
   calendar: ["core"],
-  meetings: ["core", "calendar", "tasks"],
+  meetings: ["core", "calendar", "tasks", "data"],
   "skill-authoring": ["core"],
-  purchases: ["core"],
+  purchases: ["core", "data"],
 }
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
@@ -307,6 +308,16 @@ test("the record of a decision sits in meetings and the ticket of an event in op
   const moved: Record<string, string[]> = {
     meetings: ["formalizar-decisao"],
     opportunities: ["garantir-ingresso"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
+test("the data plugin has the skills of records, files, and facts (#884)", () => {
+  const moved: Record<string, string[]> = {
+    data: ["anexar-arquivo", "anexar-arquivo-no-notion", "definir-fonte-de-dados", "identificar-duplicata", "levantar-fatos-na-fonte", "mesclar-registro", "reconhecer-imagem", "transcrever-audio-e-video"],
   }
   for (const [plugin, names] of Object.entries(moved)) {
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []

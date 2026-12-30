@@ -21,14 +21,16 @@ flowchart LR
     definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
-    identificar_duplicata["identificar-duplicata"]
-    mesclar_registro["mesclar-registro"]
-    transcrever_audio_e_video["transcrever-audio-e-video"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     procurar_agenda["procurar-agenda"]
+  end
+  subgraph data["data"]
+    identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    transcrever_audio_e_video["transcrever-audio-e-video"]
   end
   subgraph engineering["engineering"]
     criar_pull_request["criar-pull-request"]

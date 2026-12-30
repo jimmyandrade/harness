@@ -19,6 +19,8 @@ flowchart LR
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
+  end
+  subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
   end
   subgraph finance["finance"]

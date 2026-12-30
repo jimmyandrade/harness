@@ -23,12 +23,14 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_grafia["definir-grafia"]
-    identificar_duplicata["identificar-duplicata"]
     procurar_antes_de_perguntar["procurar-antes-de-perguntar"]
-    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
+  end
+  subgraph data["data"]
+    identificar_duplicata["identificar-duplicata"]
+    reconhecer_imagem["reconhecer-imagem"]
   end
   subgraph engineering["engineering"]
     acompanhar_fila_de_revisao["acompanhar-fila-de-revisao"]

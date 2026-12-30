@@ -44,7 +44,6 @@ flowchart LR
     validar_acessibilidade_da_interface["validar-acessibilidade-da-interface"]
   end
   subgraph core["Core"]
-    anexar_arquivo["anexar-arquivo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     definir_pessoa["definir-pessoa"]
     escrever_link["escrever-link"]
@@ -52,6 +51,9 @@ flowchart LR
     mencionar_pessoa["mencionar-pessoa"]
     rotular_item["rotular-item"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
+  end
+  subgraph data["data"]
+    anexar_arquivo["anexar-arquivo"]
   end
   subgraph meetings["meetings"]
     definir_registro_de_reuniao["definir-registro-de-reuniao"]
