@@ -207,7 +207,7 @@ class CoreOnlyProjectTest(unittest.TestCase):
             project = Path(tmp)
             (project / ".git").mkdir()
             (project / ".agents").mkdir()
-            (project / ".agents" / "skills").symlink_to(HERE.parents[3] / "plugins" / "engineering" / "skills")
+            (project / ".agents" / "skills").symlink_to(graph.CORE_ROOT / "plugins" / "engineering" / "skills")
             result = subprocess.run(
                 [sys.executable, str(HERE / "skill-graph.py"), "--check"],
                 env={**os.environ, "HARNESS_ROOT": str(project)},

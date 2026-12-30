@@ -64,7 +64,8 @@ FLOW_STYLE = re.compile(r'^\s*(?:-\s*)?(?:"[^"]*"|[^:"]+)?\s*:?\s*[{\[]')
 
 
 def core_root() -> Path:
-    return Path(__file__).resolve().parents[2]
+    """The folder above this file that has the instructions of the core."""
+    return next(folder for folder in Path(__file__).resolve().parents if (folder / INSTRUCTIONS).is_file())
 
 
 def plugin_roots(root: Path) -> list[Path]:
@@ -72,9 +73,9 @@ def plugin_roots(root: Path) -> list[Path]:
     modules = root / "node_modules"
     if not modules.is_dir():
         return []
-    folders = [*modules.glob("*/.agents/skills"), *modules.glob("@*/*/.agents/skills")]
+    packages = [*modules.glob("*"), *modules.glob("@*/*")]
     core = core_root()
-    return sorted({folder.parents[1] for folder in folders if folder.is_dir() and folder.parents[1].resolve() != core})
+    return sorted(package for package in packages if (package / ".agents" / "skills").is_dir() and package.resolve() != core)
 
 
 def project_root(start: Path) -> Path:

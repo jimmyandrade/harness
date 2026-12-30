@@ -12,8 +12,10 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
+CORE_ROOT = next(folder for folder in HERE.parents if (folder / PARAMETERS).is_file())
 _spec = importlib.util.spec_from_file_location(
-    "project_parameters", HERE.parents[3] / "scripts" / "project-parameters" / "project-parameters.py"
+    "project_parameters", CORE_ROOT / PARAMETERS
 )
 project_parameters = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(project_parameters)
@@ -842,7 +844,7 @@ class OpportunityGroupTest(unittest.TestCase):
         self.project = Path(self.tmp.name)
         (self.project / ".agents" / "mappings").mkdir(parents=True)
         self.checker = load_checker(self.project)
-        self.roots = [self.project, self.checker.CORE]
+        self.roots = [self.project, self.checker.CORE_ROOT]
 
     def tearDown(self) -> None:
         self.tmp.cleanup()

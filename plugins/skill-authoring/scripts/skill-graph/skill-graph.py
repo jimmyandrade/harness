@@ -32,8 +32,12 @@ import yaml
 README = Path(".agents") / "skills" / "README.md"
 
 
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
+CORE_ROOT = next(folder for folder in Path(__file__).resolve().parents if (folder / PARAMETERS).is_file())
+
+
 def load_parameters():
-    path = Path(__file__).resolve().parents[4] / "scripts" / "project-parameters" / "project-parameters.py"
+    path = CORE_ROOT / PARAMETERS
     spec = importlib.util.spec_from_file_location("project_parameters", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

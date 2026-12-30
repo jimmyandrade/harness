@@ -18,7 +18,7 @@ pins = importlib.util.module_from_spec(spec)
 sys.modules["core_pins"] = pins
 spec.loader.exec_module(pins)
 
-CORE = Path(__file__).resolve().parents[2]
+CORE_ROOT = pins.load_parameters().core_root()
 
 PACKAGE = '{\n  "devDependencies": {\n    "harness": "github:jimmyandrade/harness#%s"\n  }\n}\n'
 LOCK = (
@@ -103,7 +103,7 @@ class CorePinsTest(unittest.TestCase):
         import json
         import re
 
-        preset = json.loads((CORE / "default.json").read_text(encoding="utf-8"))
+        preset = json.loads((CORE_ROOT / "default.json").read_text(encoding="utf-8"))
         manager = next(m for m in preset["customManagers"] if "marketplace" in m["managerFilePatterns"][0])
         found = []
         for pattern in manager["matchStrings"]:
@@ -158,8 +158,8 @@ class CorePinsTest(unittest.TestCase):
         self.assertEqual(out.getvalue(), "")
 
     def test_this_repository_and_the_example_pass(self) -> None:
-        self.assertEqual(pins.check(CORE), [])
-        self.assertEqual(pins.check(CORE / "examples" / "business-harness"), [])
+        self.assertEqual(pins.check(CORE_ROOT), [])
+        self.assertEqual(pins.check(CORE_ROOT / "examples" / "business-harness"), [])
 
 
 if __name__ == "__main__":

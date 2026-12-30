@@ -61,8 +61,12 @@ SEMVER = regex.compile(
 )
 
 
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
+CORE_ROOT = next(folder for folder in Path(__file__).resolve().parents if (folder / PARAMETERS).is_file())
+
+
 def load_parameters():
-    path = Path(__file__).resolve().parents[4] / "scripts" / "project-parameters" / "project-parameters.py"
+    path = CORE_ROOT / PARAMETERS
     spec = importlib.util.spec_from_file_location("project_parameters", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -71,7 +75,6 @@ def load_parameters():
 
 parameters = load_parameters()
 ROOT = parameters.project_root(Path(os.environ.get("HARNESS_ROOT") or Path.cwd()).resolve())
-CORE = parameters.core_root()
 # Skills of other installed plugins, such as a package under node_modules, can be
 # named in metadata.related and get parameters in the instructions.
 PLUGINS = parameters.plugin_roots(ROOT)
@@ -587,7 +590,7 @@ def metadata_list(block: str, wanted: str) -> tuple[list[str], int] | None:
 
 def known_skill_names() -> set[str]:
     names: set[str] = set()
-    for root in dict.fromkeys([ROOT, CORE, *PLUGINS]):
+    for root in dict.fromkeys([ROOT, CORE_ROOT, *PLUGINS]):
         names.update(path.parent.name for path in skill_files(root))
     return names
 
@@ -642,7 +645,7 @@ MODEL_PATH = regex.compile(r"(?:\.agents|plugins/[A-Za-z0-9_.<>-]+)/assets/templ
 def known_model_names() -> set[str]:
     """The models of the project and of this harness: each Markdown file in .agents/assets/templates or in a plugin."""
     names: set[str] = set()
-    for root in dict.fromkeys([ROOT, CORE]):
+    for root in dict.fromkeys([ROOT, CORE_ROOT]):
         for folder in [root / MODELS, *root.glob(PLUGIN_MODELS)]:
             names.update(path.stem for path in folder.glob("*.md") if path.is_file())
     return names
@@ -1249,7 +1252,7 @@ def instructions_version_errors(text: str) -> list[tuple[str, int | None]]:
         return []
     errors: list[tuple[str, int | None]] = []
     description = data.get("description")
-    if IS_HARNESS and ROOT != CORE and (not isinstance(description, str) or not description.strip()):
+    if IS_HARNESS and ROOT != CORE_ROOT and (not isinstance(description, str) or not description.strip()):
         errors.append(("description is required in the frontmatter of a business harness", end))
     version = parameters.instructions_version(text)
     if version is None:
@@ -1430,7 +1433,7 @@ def main() -> int:
         raise SystemExit(
             "tiktoken is required. Install plugins/skill-authoring/scripts/check-skill/requirements.txt"
         )
-    roots = [ROOT, CORE]
+    roots = [ROOT, CORE_ROOT]
     word_limit = int(parameters.setting(roots, "Palavras"))
     line_limit = int(parameters.setting(roots, "Linhas"))
     catalog_limit = int(parameters.setting(roots, "Tokens do catálogo"))
@@ -1458,7 +1461,7 @@ def main() -> int:
         text = instructions.read_text(encoding="utf-8")
         measures[INSTRUCTIONS] = body_measure(text, encoding)
         block_errors = parameters.validate(
-            text, parameters.skill_parameter_keys(roots + PLUGINS), required=IS_HARNESS or ROOT == CORE
+            text, parameters.skill_parameter_keys(roots + PLUGINS), required=IS_HARNESS or ROOT == CORE_ROOT
         )
         block_errors = block_errors + parameters.config_errors(ROOT, parameters.skill_parameter_keys(roots + PLUGINS))
         group_errors = opportunity_group_errors(text, roots) if not block_errors else []

@@ -58,7 +58,7 @@ class Finding:
 
 
 def load_parameters():
-    path = Path(__file__).resolve().parents[1] / "project-parameters" / "project-parameters.py"
+    path = Path(__file__).resolve().parent.with_name("project-parameters") / "project-parameters.py"
     spec = importlib.util.spec_from_file_location("project_parameters", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

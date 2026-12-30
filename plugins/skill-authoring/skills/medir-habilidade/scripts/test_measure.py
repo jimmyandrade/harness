@@ -11,10 +11,11 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "measure.py"
-ROOT = Path(__file__).resolve().parents[5]
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
+ROOT = next(folder for folder in SCRIPT.parents if (folder / PARAMETERS).is_file())
 _spec = importlib.util.spec_from_file_location(
     "project_parameters",
-    ROOT / "scripts" / "project-parameters" / "project-parameters.py",
+    ROOT / PARAMETERS,
 )
 project_parameters = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(project_parameters)

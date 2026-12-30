@@ -6,7 +6,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / ".github" / "scripts" / "pr-label.sh"
+SCRIPT = Path(__file__).resolve().parent / "pr-label.sh"
 
 
 def label(title: str) -> subprocess.CompletedProcess[str]:

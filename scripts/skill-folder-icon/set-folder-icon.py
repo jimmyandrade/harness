@@ -19,11 +19,8 @@ FINDER_ATTR = "com.apple.FinderInfo"
 CUSTOM_ICON = 0x04
 
 
-CORE = Path(__file__).resolve().parents[2]
-
-
 def load_parameters():
-    path = CORE / "scripts" / "project-parameters" / "project-parameters.py"
+    path = Path(__file__).resolve().parent.with_name("project-parameters") / "project-parameters.py"
     spec = importlib.util.spec_from_file_location("project_parameters", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -78,7 +75,7 @@ def main() -> int:
         return 0
     parameters = load_parameters()
     root = parameters.project_root(Path(os.environ.get("HARNESS_ROOT") or Path.cwd()).resolve())
-    payload = symbol_payload(str(parameters.setting([root, CORE], "Símbolo da pasta no macOS")))
+    payload = symbol_payload(str(parameters.setting([root, parameters.core_root()], "Símbolo da pasta no macOS")))
     for skills in parameters.skill_folders(root):
         for skill in sorted(skills.iterdir()):
             if skill.is_dir() and (skill / "SKILL.md").is_file():

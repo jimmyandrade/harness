@@ -5,23 +5,24 @@
 # and that no versioned Markdown document keeps a file tree.
 # The virtual environment lives in this harness, so a project does not need its own.
 set -eu
-CORE="$(CDPATH= cd -- "$(dirname "$0")/../../../.." && pwd)"
+# The root of the core repository. The project the script checks is in HARNESS_ROOT.
+CORE_ROOT="$(CDPATH= cd -- "$(dirname "$0")/../../../.." && pwd)"
 # In the plugin cache, the core sits beside this plugin, as core/<version>, and brings the same script.
-if [ ! -d "$CORE/scripts/project-parameters" ]; then
-  installed="$(ls -d "$CORE"/core/*/plugins/skill-authoring/scripts/check-skill/run-check.sh 2>/dev/null | sort -V | tail -n 1)"
+if [ ! -d "$CORE_ROOT/scripts/project-parameters" ]; then
+  installed="$(ls -d "$CORE_ROOT"/core/*/plugins/skill-authoring/scripts/check-skill/run-check.sh 2>/dev/null | sort -V | tail -n 1)"
   if [ -z "$installed" ]; then
     echo "core harness not found: install the core plugin next to this one" >&2
     exit 2
   fi
   exec "$installed" "$@"
 fi
-SCRIPT="$CORE/plugins/skill-authoring/scripts/check-skill"
-GRAPH="$CORE/plugins/skill-authoring/scripts/skill-graph/skill-graph.py"
-MANIFESTS="$CORE/scripts/plugin-manifests/plugin-manifests.py"
-PINS="$CORE/scripts/core-pins/core-pins.py"
-MODELS="$CORE/scripts/check-models/check-models.py"
-FILE_TREE="$CORE/scripts/check-file-tree/check-file-tree.py"
-VENV="${HARNESS_VENV:-$CORE/.venv}"
+SCRIPT="$CORE_ROOT/plugins/skill-authoring/scripts/check-skill"
+GRAPH="$CORE_ROOT/plugins/skill-authoring/scripts/skill-graph/skill-graph.py"
+MANIFESTS="$CORE_ROOT/scripts/plugin-manifests/plugin-manifests.py"
+PINS="$CORE_ROOT/scripts/core-pins/core-pins.py"
+MODELS="$CORE_ROOT/scripts/check-models/check-models.py"
+FILE_TREE="$CORE_ROOT/scripts/check-file-tree/check-file-tree.py"
+VENV="${HARNESS_VENV:-$CORE_ROOT/.venv}"
 if [ -n "${HARNESS_ROOT:-}" ]; then
   cd "$HARNESS_ROOT"
 fi

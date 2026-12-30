@@ -63,7 +63,7 @@ Skills of the `skill-authoring` plugin, to write skills: creating, changing, des
   - Lives at `plugins/skill-authoring/skills/definir-arquivos-da-habilidade/SKILL.md`, split from criar-habilidade, which points to it
   - Has a script find the project through `HARNESS_ROOT` or the working folder and the core through its own location, never reading a core file the project has its own of
   - Keeps a skill's data in a folder named after it, and creates the skill before moving the data there
-  - Keeps a script used by one skill in its `scripts/`, and a script used by several in `plugins/<plugin>/scripts/<nome>/`, or in `scripts/<nome>/` when it is of the core or the repository. A business harness uses `.agents/scripts/<nome>/`
+  - Keeps a script used by one skill in its `scripts/`, and a script used by several in `plugins/<plugin>/scripts/<nome>/`, or in `scripts/<nome>/` at the root when it is of the repository or of skills without a plugin
   - Names scripts and shared script folders in `Idioma do nome dos scripts`, English by default and overridable in the project instructions
   - Keeps input and output templates out of the body, with one sentence that says when to read them
   - Opens a cited output model from the project's or the core's models folder, or in Notion from `Banco de modelos no Notion` or by its exact title, and says it is missing instead of inventing the format

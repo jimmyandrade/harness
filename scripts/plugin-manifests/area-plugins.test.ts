@@ -673,3 +673,14 @@ test("the checker and the graph installed with their plugin run from the core be
     rmSync(cache, { recursive: true })
   }
 })
+
+test("no Python script finds a folder by a counted number of levels, which a move breaks", () => {
+  const counted = spawnSync("git", ["grep", "-nE", "parents\\[[0-9]+\\]", "--", "*.py"], { cwd: ROOT, encoding: "utf8" })
+  assert.equal(counted.stdout, "")
+})
+
+test("no skill or document sends a script to .agents/scripts, besides the history and the migration (ADR 0071)", () => {
+  const history = [":!CHANGELOG.md", ":!docs/adr", ":!docs/runbooks/migrate-to-2.md", ":!scripts/plugin-manifests/area-plugins.test.ts"]
+  const cited = spawnSync("git", ["grep", "-nF", ".agents/scripts", "--", ".", ...history], { cwd: ROOT, encoding: "utf8" })
+  assert.equal(cited.stdout, "")
+})

@@ -9,9 +9,9 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / ".github" / "scripts" / "branch-name.sh"
-ACTION_INPUTS = yaml.safe_load((ROOT / ".github" / "actions" / "check-branch-name" / "action.yml").read_text())["inputs"]
+HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / "branch-name.sh"
+ACTION_INPUTS = yaml.safe_load((HERE.with_name("actions") / "check-branch-name" / "action.yml").read_text())["inputs"]
 DEFAULTS = {
     "BRANCH_TYPES": ACTION_INPUTS["types"]["default"],
     "BLOCKED_BRANCH_PREFIXES": ACTION_INPUTS["blocked-prefixes"]["default"],

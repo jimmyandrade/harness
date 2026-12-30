@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / ".github" / "scripts" / "duplicate-pull-request.sh"
+SCRIPT = Path(__file__).resolve().parent / "duplicate-pull-request.sh"
 TITLE = "refactor(definir-x)!: rename to clarify entries"
 HEAD = "60644ff1fd44465c946ddd47ee9fea0d8cc6a473"
 

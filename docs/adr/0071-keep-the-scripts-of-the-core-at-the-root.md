@@ -35,7 +35,7 @@ A business harness calls the checker by its path. A new path is a breaking chang
 - The adapters move together, because each one loads `port.js` from its own folder.
 - The example mappings stay out of `examples/notion/`, which a business copies whole.
 - The addresses of the actions do not change.
-- A business harness keeps `.agents/`, with its skills, its glossary, its mappings, and its own scripts.
+- A business harness keeps `.agents/`, with its skills, its glossary, and its mappings. Its own scripts live in `scripts/<name>/` at the root, or in the plugin that uses them, as in the core.
 
 ## Consequences
 

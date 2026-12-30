@@ -21,13 +21,13 @@ manifests = importlib.util.module_from_spec(spec)
 sys.modules["plugin_manifests"] = manifests
 spec.loader.exec_module(manifests)
 
-CORE = Path(__file__).resolve().parents[2]
+CORE_ROOT = manifests.load_parameters().core_root()
 PLUGIN = {"name": "example", "description": "Skills of this business.", "skills": "./.agents/skills/"}
 
 
 def copy_business_example(root: Path) -> Path:
     """The business example as the business-repository runbook leaves it after the copy."""
-    shutil.copytree(CORE / "examples" / "business-harness", root, dirs_exist_ok=True)
+    shutil.copytree(CORE_ROOT / "examples" / "business-harness", root, dirs_exist_ok=True)
     (root / ".claude-plugin" / "plugin.example.json").rename(root / manifests.CLAUDE_PLUGIN)
     return root
 
@@ -99,9 +99,9 @@ class PluginManifestsTest(unittest.TestCase):
         self.assertEqual(manifests.check(self.root), [])
 
     def test_renovate_reads_every_harness_pin_of_the_business_marketplace(self) -> None:
-        manager = json.loads((CORE / "default.json").read_text(encoding="utf-8"))["customManagers"][0]
+        manager = json.loads((CORE_ROOT / "default.json").read_text(encoding="utf-8"))["customManagers"][0]
         patterns = [re.compile(text.replace("(?<", "(?P<")) for text in manager["matchStrings"]]
-        text = (CORE / "examples" / "business-harness" / manifests.CLAUDE_MARKETPLACE).read_text(encoding="utf-8")
+        text = (CORE_ROOT / "examples" / "business-harness" / manifests.CLAUDE_MARKETPLACE).read_text(encoding="utf-8")
         found = [match.groupdict() for pattern in patterns for match in pattern.finditer(text)]
         pinned = [plugin["name"] for plugin in json.loads(text)["plugins"] if plugin["source"] != "."]
         self.assertEqual(pinned, ["core", "skill-authoring"])
@@ -130,7 +130,7 @@ class PluginManifestsTest(unittest.TestCase):
                 self.assertIn(f"{directory / manifests.CLAUDE_PLUGIN}: {manifests.NESTED_PLUGIN}", manifests.check(self.root))
 
     def test_this_repository_and_the_business_example_pass(self) -> None:
-        self.assertEqual(manifests.check(CORE), [])
+        self.assertEqual(manifests.check(CORE_ROOT), [])
         self.assertEqual(manifests.check(copy_business_example(self.root)), [])
 
 

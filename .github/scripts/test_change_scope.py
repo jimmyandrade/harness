@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / ".github" / "scripts" / "change-scope.sh"
+SCRIPT = Path(__file__).resolve().parent / "change-scope.sh"
 
 
 def git(cwd: Path, *args: str) -> str:
