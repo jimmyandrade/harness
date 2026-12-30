@@ -77,9 +77,13 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Makes the slides in `Slides em vídeo` a video, and says which one still has none
   - Never tells the public that the brand is testing or validating a piece
   - Keeps the final media in the media property, in publishing order, and only text in the page body
+  - Asks in each carousel, through `Chamada para arrastar`, whether the first two slides call the person to swipe, as a video or with an arrow, and takes the word from the vocabulary of the brand
+  - Draws that call with a script that keeps the photo still and brings in only the edge of the next slide
+  - Writes an alternative text for every slide, videos included, that carries the idea of the post, shows all of them for approval, and keeps the approved ones in the record of the post
   - Does not cover a Reel or a Story, register only the idea, plan the calendar, or publish the post
 - **Test Criteria**:
   - [x] The skill is present at that path
+  - [x] The script moves nothing but the arrow and the edge of the next slide, and never replaces the source image
 
 ### criar-enquete
 - **Stability**: experimental

@@ -113,9 +113,11 @@ flowchart LR
   criar_anuncio_em_rede_social --> formalizar_decisao
   criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
+  criar_carrossel_do_instagram --> criar_imagem_para_rede_social
   criar_carrossel_do_instagram --> escrever_legenda_do_post
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
   criar_carrossel_do_instagram --> procurar_fonte_de_dados
+  criar_carrossel_do_instagram --> publicar_post_no_instagram
   criar_enquete --> capturar_perfil_social
   criar_enquete --> coletar_interacoes_do_instagram
   criar_enquete --> criar_ideia_de_conteudo
