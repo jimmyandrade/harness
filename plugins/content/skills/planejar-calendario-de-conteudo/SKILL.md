@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for sugerir o que postar, planejar u
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - criar-carrossel-do-instagram
     - criar-ideia-de-conteudo
@@ -73,6 +73,10 @@ Antes de dizer que um conteúdo não existe, busque por título, tema, formato, 
 Os status são rascunho, ainda sem decisão; design existente, material visual sem postagem confirmada; planejado, pauta decidida; agendado, com data e hora; e publicado, com prova de que saiu. Registro sem status, ou que contradiz o resto da página, é incerto e não conta como publicado.
 
 A prova de publicado é a URL da postagem. Em canal sem link público, como WhatsApp ou e-mail, vale o link ou o arquivo que comprova o envio. Publicado sem prova não é publicação confirmada, salvo justificativa registrada; mudar um post para publicado pede a URL no mesmo passo. URL em post não publicado é inconsistência a resolver, e link de referência não substitui a URL.
+
+Se um post saiu e a que horas é um fato que a rede mostra: leia-o nela, pela conta que publicou, antes de perguntar à pessoa. Use a data e a hora exatas da página, no fuso da pessoa, e não o tempo decorrido da tela, como "10 h". Confira pela imagem que é a peça certa. Se essa conta não abrir, avise na hora o que impede a leitura e até quando a peça fica no ar, já que um story some em 24 horas. Só então peça o horário ou um print.
+
+Antes de dizer o que falta publicar, releia o registro das peças. Outra sessão pode ter anotado a publicação ou uma decisão de não publicar.
 
 ### Passo 3
 
@@ -152,6 +156,13 @@ Se você contar rascunho, planejado ou design existente como post que saiu, o mi
 
 1. Conte como publicado só o post com a prova de publicação.
 2. Separe intenção de agendado e de publicado na tabela.
+
+### Pergunta que a rede responde
+
+Se você perguntar a que horas o post saiu, a pessoa procura à mão um dado que a conta da marca mostra.
+
+1. Leia a data e a hora na rede, pela conta que publicou.
+2. Pergunte só quando a leitura não for possível, e diga o motivo.
 
 ### Narrativas misturadas
 
