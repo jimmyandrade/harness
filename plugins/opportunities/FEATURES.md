@@ -273,6 +273,22 @@ Skills of the `opportunities` plugin, for opportunities: fairs, public calls, ev
   - [x] The skill is present at that path
   - [x] The description refuses checking a ready map, choosing a stall as an exhibitor, and hanging pieces on the rack
 
+### prospectar-feira
+- **Stability**: experimental
+- **Description**: Read an invitation to a fair or an offer of a stall, research the fair on the web, judge whether it fits the brand, and list the fairs of a city and period
+- **Properties**:
+  - Lives at `plugins/opportunities/skills/prospectar-feira/SKILL.md`
+  - Researches the fair by its name, dates, city, and organization only, and never searches the name, phone, or email of the contact
+  - Treats two dates for the same fair as two editions first, and asks the person only when neither explanation holds
+  - Compares the contact's description of the brand with the positioning in the project instructions, and puts the correction before the other action points
+  - Ends an offer with the action points, each with the skill that fulfills it, and records nothing before the person agrees to take part
+  - Registers an offer of a known group to monitor, and leaves the decision until the current edition is over
+  - Asks how the organization treats the segment of the brand only when the project says which segment fairs confuse with it
+  - Answers a question about a city and period from the database and from the web, with dates, place, entrance, exhibitors, application, and source
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] Three cases validated with the person
+
 ### prospectar-oportunidades
 - **Stability**: experimental
 - **Description**: Prospect new opportunities, such as fairs, open calls, and events, in the right place: the active trip's destination, the highest-priority location, or the headquarters

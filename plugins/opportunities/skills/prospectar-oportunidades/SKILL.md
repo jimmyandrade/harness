@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - consultar-responsavel-pela-oportunidade
     - criar-ideia-de-conteudo
@@ -22,6 +22,7 @@ metadata:
     - definir-viagem
     - inscrever-na-oportunidade
     - procurar-oportunidade
+    - prospectar-feira
     - rotular-conversa
 ---
 
@@ -72,7 +73,7 @@ As listas e as propriedades vêm do mapeamento de dados do projeto, no workspace
 
 A execução parte de uma busca ou de um candidato que a pessoa trouxe, como um print, um link ou uma edição já cadastrada. Com candidato trazido, não escolha localidade nem pesquise grupos: vá ao Passo 5 só com ele, e o teto de candidatos não vale. A edição já cadastrada que a pessoa cita, ou que a consulta mostra sem leitura de fit, também é candidato trazido. A data vem do candidato. Sem data ou sem ano em fonte confiável, pergunte.
 
-A busca de feiras por cidade e período, quando o projeto tem uma skill de prospecção de feira, segue essa skill.
+O convite ou a oferta de vaga numa feira, e a busca de feiras por cidade e período, seguem `prospectar-feira`.
 
 ### Passo 2
 
