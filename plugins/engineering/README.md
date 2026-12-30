@@ -48,6 +48,8 @@ flowchart LR
   subgraph core["Core"]
     definir_pessoa["definir-pessoa"]
     mencionar_pessoa["mencionar-pessoa"]
+  end
+  subgraph connections["connections"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph data["data"]

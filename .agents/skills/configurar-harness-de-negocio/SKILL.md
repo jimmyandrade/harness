@@ -4,7 +4,7 @@ description: Configura um harness de negócio novo seguindo os runbooks do core,
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - levantar-ambiente-do-repositorio
     - definir-issue-do-github
@@ -69,7 +69,7 @@ flowchart LR
 ```
 
 Com uma ferramenta que controla o navegador, como a do Claude, de outro agente ou de uma extensão, o agente abre cada tela, clica e confere o resultado nela, sem pedir print.
-Numa tela de login, siga `usar-gerenciador-de-senhas`. A pessoa entra na conta só nos casos que essa habilidade define, e o agente continua.
+Numa tela de login, siga `usar-gerenciador-de-senhas`, do plugin `connections`. A pessoa entra na conta só nos casos que essa habilidade define, e o agente continua. Sem o plugin, peça que ela entre na aba, e não digite a senha.
 Antes de clicar no botão que instala um app ou concede acesso, mostre o que será concedido e espere o sim da pessoa.
 Confira cada tela antes do próximo passo, contra a verificação do runbook.
 Uma opção que a tela traz marcada por padrão e o runbook não pede é desmarcada antes de seguir.

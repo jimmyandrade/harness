@@ -46,7 +46,8 @@
       ],
       "dependencies": [
         "core",
-        "data"
+        "data",
+        "connections"
       ]
     },
     {
@@ -73,7 +74,8 @@
       "dependencies": [
         "core",
         "voice",
-        "data"
+        "data",
+        "connections"
       ]
     },
     {
@@ -310,6 +312,18 @@
       "dependencies": [
         "core",
         "data"
+      ]
+    },
+    {
+      "name": "connections",
+      "source": "./plugins/connections",
+      "description": "Skills to reach a service and sign in to it: the MCP server, the command line, the API, or the browser when a tool fails, and the password manager.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "dependencies": [
+        "core"
       ]
     }
   ]
