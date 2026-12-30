@@ -269,6 +269,17 @@ test("the meetings plugin has the skills of the record, the tasks, and the minut
   }
 })
 
+test("the reframing of product photos sits in retail and the search for a company number in finance (#884)", () => {
+  const moved: Record<string, string[]> = {
+    retail: ["enquadrar-foto-de-produto"],
+    finance: ["procurar-cnpj"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
@@ -330,4 +341,23 @@ test("the retail plugin has the visual-merchandising agent, with the display ski
 test("the relationship plugin has the community and customer experience agents", () => {
   assert.ok(existsSync(join(ROOT, "plugins/relationship/agents/gestao-de-comunidade.md")))
   assert.ok(agentSkills("plugins/relationship/agents/analista-de-experiencia-do-cliente.md").includes("definir-feedback-de-cliente"))
+})
+
+test("a script that only area skills use sits in its plugin, and the test commands reach it (#884)", () => {
+  const scripts: Record<string, string> = {
+    "frame-product-photo": "plugins/retail/skills/enquadrar-foto-de-produto/scripts/test_frame_product_photo.py",
+    "cnpj-search": "plugins/finance/skills/procurar-cnpj/scripts/cnpj_search.test.js",
+    "mercado-pago-balance": "plugins/finance/skills/revisar-financas/scripts/mercado-pago.test.ts",
+    "nfe-summary": "plugins/finance/skills/completar-despesa-de-compra/scripts/test_nfe_summary.py",
+    "google-flow": "plugins/photos/skills/gerar-imagem-com-ia/scripts/google_flow.test.js",
+    "contact-sheet": "plugins/photos/scripts/contact-sheet/test_contact_sheet.py",
+    "receive-files": "plugins/photos/scripts/receive-files/test_receive_files.py",
+  }
+  for (const [name, path] of Object.entries(scripts)) {
+    assert.ok(existsSync(join(ROOT, path)), path)
+    assert.ok(!existsSync(join(ROOT, ".agents/scripts", name)), name)
+  }
+  const nodeTests = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).scripts.test
+  assert.match(nodeTests, /plugins\/\*\/skills\/\*\/scripts\/\*\.test\.ts/)
+  assert.match(readFileSync(join(ROOT, ".github/workflows/ci.yml"), "utf8"), /plugins\/\*\/scripts\/\*\/test_\*\.py/)
 })

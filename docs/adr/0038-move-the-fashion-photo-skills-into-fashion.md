@@ -18,7 +18,7 @@ Both skills move into `plugins/fashion/skills/`, with their scripts, references,
 
 Until 2.0 the core lists the folder of each of the two skills, not the folder of `fashion`. `core:cadastrar-foto-de-moda` and `core:tratar-foto-de-moda` keep working, and the other fashion skills stay out of the core.
 
-The scripts they use in `.agents/scripts/` stay in the core.
+The scripts they use in `.agents/scripts/` stay in the core. ADR 0053 changes this.
 
 ## Consequences
 

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -29,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `finance`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 
@@ -255,14 +257,14 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 
 - Ter recebido uma compra não torna o estabelecimento um relacionamento comercial continuado. O contato nominal não é requisito universal do cadastro.
 
-- O endereço que a busca mostra primeiro parece o canônico. Com `Praça prioritária do endereço`, vale o da praça, quando confirmado.
+- O primeiro endereço da busca parece o canônico. Com `Praça prioritária do endereço`, vale o da praça, quando confirmado.
 - Quem verifica parece o contato da fornecedora. É um usuário do workspace, não uma página da lista de pessoas.
 - As pessoas responsáveis parecem preencher as empresas relacionadas. São relações diferentes: confira a pessoa e relacione a empresa que faltar.
 
-- O CNAE parece detalhe de nota. Ele tem propriedade própria, lida da fonte oficial, e a contabilidade lê dali.
+- O CNAE tem propriedade própria, lida da fonte oficial, e a contabilidade lê dali.
 - A nota com a pista parece lugar da memória. A pista tem propriedade própria, e a nota qualifica o papel, o contexto, a pendência ou a certeza.
 - A inscrição estadual gravada parece confiável, e a recusa do formulário parece provar que está errada. Nenhuma das duas prova: só a consulta da UF do endereço decide.
-- O nome errado parece descartável depois da correção. Ele fica nas variações de grafia, porque a pessoa e as conversas antigas ainda o usam.
+- O nome errado, depois da correção, fica nas variações de grafia, porque a pessoa e as conversas antigas ainda o usam.
 
 ## Scripts disponíveis
 

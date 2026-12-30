@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.29.0"
+  version: "0.30.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -49,8 +49,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
-
-Sem o plugin `photos`, pule a parte dele e diga qual falta.
 
 ### Passo 1
 

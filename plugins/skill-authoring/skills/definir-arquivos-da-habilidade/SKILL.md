@@ -3,7 +3,7 @@ name: definir-arquivos-da-habilidade
 description: Define onde ficam os scripts, referências, modelos e testes de uma skill e escreve Scripts disponíveis. Usada quando a skill ganha, move ou renomeia um arquivo além do SKILL.md, ou quando se propõe um script. Não serve para escrever o texto da skill, a descrição nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -27,7 +27,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 A pasta da skill tem `SKILL.md`. `scripts/`, `references/`, `assets/` e `features/` são opcionais. `features/` é o teste Gherkin, em português. `scripts/` é código executável. `references/` é documentação lida sob demanda.
-Script de uma skill fica em `scripts/` dela. No Notion, é arquivo dessa página. Script usado por várias skills fica em `.agents/scripts/<nome>/`. No Notion, não entra na página de uma skill só.
+Script de uma skill fica em `scripts/` dela. No Notion, é arquivo dessa página. O que só as skills de um plugin usam fica em `plugins/<plugin>/scripts/<nome>/`, e o que o core usa ou serve ao repositório, em `.agents/scripts/<nome>/`. No Notion, não entra na página de uma skill só.
 O nome do script, e o da pasta dele em `.agents/scripts/`, fica no `Idioma do nome dos scripts`, sem acento e na convenção de nome da linguagem.
 O nome e o lugar seguem essa regra desde a proposta, inclusive numa lista na conversa, antes de o arquivo existir.
 Antes de propor um script, decida pelo [Passo 3](#passo-3) se ele é preciso: comando curto ou de ferramenta que já resolve fica listado em `Scripts disponíveis`, e só comando longo vira script.
@@ -99,7 +99,7 @@ Se você propuser um script com uma página HTML embutida, ou que serve uma pág
 
 Se você deixar em uma skill um script que outras também usam, ele fica preso na página dessa skill.
 
-1. Mova para `.agents/scripts/<nome>/`.
+1. Mova para `plugins/<plugin>/scripts/<nome>/` do plugin que o usa ou, se é do core ou do repositório, para `.agents/scripts/<nome>/`.
 2. Aponte as skills para esse caminho.
 3. Não anexe o arquivo à página de uma skill só.
 
