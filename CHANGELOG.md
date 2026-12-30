@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.0](https://github.com/jimmyandrade/harness/compare/v2.6.0...v2.7.0) (2026-12-30)
+
+
+### Features
+
+* **definir-campanha-de-conteudo:** list what is pending from the campaign page ([#2394](https://github.com/jimmyandrade/harness/issues/2394)) ([e91cb91](https://github.com/jimmyandrade/harness/commit/e91cb914fe0bb1dc85da4cc39c2cffefd2c180e1))
+
 ## [2.6.0](https://github.com/jimmyandrade/harness/compare/v2.5.1...v2.6.0) (2026-12-30)
 
 
