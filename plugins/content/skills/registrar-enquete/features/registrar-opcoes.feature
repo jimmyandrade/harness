@@ -24,3 +24,4 @@ Funcionalidade: Registrar as opções junto com o post
     Quando a enquete vai ser registrada
     Então a criação do banco é proposta
     E ele não nasce dentro de uma página
+    E a resposta traz o link do banco criado

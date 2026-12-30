@@ -4,12 +4,13 @@ description: Registra as opções de uma enquete junto com o post, uma página p
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   aliases:
     - registrar-opcoes-de-enquete
   related:
     - coletar-interacoes-do-instagram
     - criar-enquete
+    - definir-fonte-de-dados
   models:
     - registro-de-enquete
 ---
@@ -50,7 +51,7 @@ Copie cada opção como foi publicada. Se alguma estiver ilegível, cortada ou a
 
 ### Passo 2
 
-Ache o `Banco de opções de enquete`. Se ele não existir, diga isso e proponha criá-lo com os campos do modelo, ligado ao banco de posts e ao de interações. Crie-o com o sim da pessoa. Um banco não nasce dentro de uma página: quando a ferramenta não alcança o espaço certo, crie-o privado e peça que a pessoa o mova.
+Ache o `Banco de opções de enquete`. Se ele não existir, diga isso e proponha criá-lo com os campos do modelo, ligado ao banco de posts e ao de interações. Crie-o com o sim da pessoa. O lugar do banco e o link que a pessoa recebe seguem `definir-fonte-de-dados`, do plugin `data`. Sem o plugin, crie o banco fora de qualquer página e mande o link dele na mesma resposta.
 
 ### Passo 3
 
