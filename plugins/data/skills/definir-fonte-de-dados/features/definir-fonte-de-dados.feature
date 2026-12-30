@@ -24,3 +24,10 @@ Funcionalidade: Definir fonte de dados
       Quando uma skill grava um dado novo
       Então o dado vai para o campo de x-replaced-by
       E o campo legado só é apagado com o sim da pessoa
+
+  Regra: o banco criado chega com o link
+
+    Exemplo: A pessoa precisa mover o banco
+      Dado que o banco foi criado privado no workspace
+      Quando a resposta pede que a pessoa o mova
+      Então o nome do banco no texto é o link dele

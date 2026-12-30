@@ -593,6 +593,28 @@ test("the relationship plugin has the community and customer experience agents",
   assert.ok(agentSkills("plugins/relationship/agents/analista-de-experiencia-do-cliente.md").includes("definir-feedback-de-cliente"))
 })
 
+test("the community agent loads the skills of its responsibilities (#2373)", () => {
+  const skills = agentSkills("plugins/relationship/agents/gestao-de-comunidade.md")
+  assert.deepEqual(
+    ["criar-enquete", "coletar-interacoes-do-instagram", "definir-feedback-de-cliente", "responder-comentario"].filter((name) => !skills.includes(name)),
+    [],
+  )
+})
+
+test("a skill cites an agent by the plugin that has it (#2373)", () => {
+  const plugins = readdirSync(join(ROOT, "plugins"))
+  const agents = plugins.flatMap((plugin) => existsSync(join(ROOT, `plugins/${plugin}/agents`))
+    ? agentFiles(`plugins/${plugin}/agents`).map((name) => `${plugin}:${name.replace(".md", "")}`) : [])
+  const skills = plugins.flatMap((plugin) => existsSync(join(ROOT, `plugins/${plugin}/skills`))
+    ? folders(`plugins/${plugin}/skills`).map((name) => `${plugin}:${name}`) : [])
+  const cited = plugins.filter((plugin) => existsSync(join(ROOT, `plugins/${plugin}/skills`)))
+    .flatMap((plugin) => folders(`plugins/${plugin}/skills`).map((name) => `plugins/${plugin}/skills/${name}/SKILL.md`))
+    .flatMap((path) => [...readFileSync(join(ROOT, path), "utf8").matchAll(/`([a-z-]+):([a-z-]+)`/g)])
+    .filter((match) => plugins.includes(match[1] ?? ""))
+    .map((match) => `${match[1]}:${match[2]}`)
+  assert.deepEqual(cited.filter((name) => !agents.includes(name) && !skills.includes(name)), [])
+})
+
 test("a script that only area skills use sits in its plugin, and the test commands reach it (#884)", () => {
   const scripts: Record<string, string> = {
     "frame-product-photo": "plugins/retail/skills/enquadrar-foto-de-produto/scripts/test_frame_product_photo.py",

@@ -8,6 +8,22 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 
 ## Features
 
+### coletar-interacoes-do-instagram
+- **Stability**: experimental
+- **Description**: Collect and register who viewed, liked, answered or voted in an Instagram story of the brand itself, without changing anything on Instagram
+- **Properties**:
+  - Lives at `plugins/content/skills/coletar-interacoes-do-instagram/SKILL.md`
+  - Reads viewers, likes and question box answers with a script in the page, and compares them with the total of the platform
+  - Uses the mirroring of the phone only for what the page does not give, such as the votes of a poll, and the screenshots of the person when there is no mirroring
+  - Keeps the date of the interaction apart from the date of the reading, and leaves the first one empty when the day is not certain
+  - Registers one row per interaction in Notion with a script that shows the plan first, writes only with `--write`, and creates nothing on a second run
+  - Links each vote to its poll option and gives it the next position in that option, when the project has a list of options
+  - Leaves for the person a handle with two profiles, a vote without a registered option, a vote that differs from the registered one, and a story without a content page
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The page script reads every page, says when a reading is incomplete, and stops at the first refusal
+  - [x] The Notion script never uses the time of the reading as the time of the interaction
+
 ### comentar-em-post
 - **Stability**: experimental
 - **Description**: Comment on another account's post on behalf of the brand, such as a fair, a partner or a media outlet
@@ -70,7 +86,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Takes the options for a city from the list of localities, with "other city" as a valid option
   - Does not repeat a recent question without spacing or variation
   - Delegates the final wording to `redigir-com-tom-de-voz` and the sending to `enviar-mensagem-no-whatsapp`, only with the person's yes
-  - Registers only on request, and keeps the text of a published poll as it was published
+  - Registers only on request, through `registrar-enquete`, and keeps the text of a published poll as it was published
   - Does not write the final copy, publish, register the idea or the post, or define the campaign
 - **Test Criteria**:
   - [x] The skill is present at that path
@@ -277,6 +293,20 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
+
+### registrar-enquete
+- **Stability**: experimental
+- **Description**: Register the options of a poll together with its post, one page per option with the exact text
+- **Properties**:
+  - Lives at `plugins/content/skills/registrar-enquete/SKILL.md`
+  - Uses the output model `registro-de-enquete`, for the option and the vote
+  - Reuses an option with the same exact text across profiles and cities, and keeps the posts it already had
+  - Stops when an option is not legible, and does not complete the poll with a guess
+  - Keeps the results out of the post: each vote is an interaction, and the total is calculated in the option
+  - Proposes the list of options when the business has none, never inside a page
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses suggesting the poll and collecting the votes
 
 ### responder-comentario
 - **Stability**: experimental

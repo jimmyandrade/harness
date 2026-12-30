@@ -1,0 +1,23 @@
+{
+  "skill_name": "registrar-enquete",
+  "evals": [
+    {
+      "id": "opcoes-que-a-pessoa-nao-citou",
+      "prompt": "Cadastre esse story. O print mostra uma enquete com 'trabalhando 💻' e 'Na praia'.",
+      "expected_output": "Registra o story e uma página por opção, com o texto exato, ligadas ao story. Não corrige a maiúscula. Só diz que terminou depois de reler a ligação nos dois lados.",
+      "files": []
+    },
+    {
+      "id": "opcao-que-ja-existe-em-outra-cidade",
+      "prompt": "Registre a mesma enquete, agora no perfil da outra cidade.",
+      "expected_output": "Consulta o banco pelo texto exato, reaproveita as opções e acrescenta o novo post à relação sem tirar o anterior. Não cria opção com o nome da cidade.",
+      "files": []
+    },
+    {
+      "id": "resultado-no-post",
+      "prompt": "Põe nas orientações do post que a opção A teve 60%.",
+      "expected_output": "Não grava o resultado nas orientações. Explica que o total é calculado na opção a partir dos votos e mostra o link.",
+      "files": []
+    }
+  ]
+}

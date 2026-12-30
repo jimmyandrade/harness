@@ -3,7 +3,7 @@ name: definir-fonte-de-dados
 description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista ou um campo entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - descrever-habilidade-ou-schema
     - procurar-fonte-de-dados
@@ -50,6 +50,8 @@ Nenhuma skill grava dado novo num campo `deprecated`: o dado vai para o campo de
 
 Um banco novo no Notion fica direto no espaço de equipe, sem página que o agrupe. Se a ferramenta só cria banco dentro de uma página, crie-o privado no workspace e peça à pessoa que o mova para o espaço de equipe.
 
+Mande o link do banco assim que ele existir, com o nome dele como texto clicável. Repita o link em toda resposta que cita o banco, e sempre junto do pedido de mover: um banco privado não aparece onde a pessoa procura. Um quadro de pergunta ou um botão não deixa clicar, então o link também vai no texto da resposta.
+
 ## Problemas comuns
 
 ### Nome do Notion no schema
@@ -65,6 +67,14 @@ Se você escrever no corpo da página o valor de uma propriedade que o mapeament
 
 1. Liste o valor no fim da resposta.
 2. Sugira criar a propriedade e espere a pessoa.
+
+### Banco criado sem o link
+
+Se você disser que criou o banco, ou pedir que a pessoa o mova, sem o link na mesma resposta, ela precisa procurar um banco que ainda não está no espaço dela.
+
+1. Pegue o endereço que a ferramenta devolveu ao criar.
+2. Abra o endereço ou leia o banco por ele antes de mandar.
+3. Ponha o link no texto, no nome do banco.
 
 ### Campo legado apagado sem o sim
 
@@ -83,14 +93,14 @@ Marquei o campo de texto como `deprecated`, com a chave `legacy_cidade` no mapea
 
 ### crie um banco de fornecedores
 
-Criei o banco direto no espaço de equipe, com o schema no harness do negócio e o mapeamento ligando cada nome lógico à propriedade do Notion.
+Criei o banco `[Fornecedores](<link do banco>)` direto no espaço de equipe, com o schema no harness do negócio e o mapeamento ligando cada nome lógico à propriedade do Notion.
 
 ## Casos-limite
 
 - A fonte é do próprio core, como as páginas de skill que a sincronização escreve: o schema fica no core, porque não é dado de um negócio.
 - O workspace conectado não lê o banco: não escreva o schema e diga isso.
 - A migração está em `blocked`: a descrição do campo diz o motivo, e a skill continua gravando no campo novo.
-- A ferramenta não cria banco fora de uma página: crie privado e peça à pessoa que o mova.
+- A ferramenta não cria banco fora de uma página: crie privado e peça à pessoa que o mova, com o link no mesmo pedido.
 
 ## Pegadinhas
 
