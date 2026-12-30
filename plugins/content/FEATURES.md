@@ -49,6 +49,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Assumes that the person has never run an ad, and opens with what they need to do now, even when that is nothing
   - Names the campaign, the ad set, and the ad after the post, the objective, and the dates, and opens each name with the post ID from the content database in brackets
   - Explains the "Review and publish" button and its number, and which ad each pending edit belongs to
+  - Leaves no draft behind: compares each one with the live ad, says what it changes, and discards it only after a yes
   - Says which ad the spend belongs to, and that the amount is approximate while results are processed
 - **Test Criteria**:
   - [x] The skill is present at that path
