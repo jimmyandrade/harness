@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.1"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -128,7 +128,14 @@ Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDr
 
 Anote no `Registro das fotos` cada avaliação que a pessoa fizer, com o motivo dito, a data e a peça. Sem motivo, escreva que ela não disse. Confirmada a publicação, acrescente a data, a hora, o canal, o formato, a posição na sequência e o link. O que saiu pode diferir da cartela: confira a foto na rede antes de anotar.
 
-Acrescente ao fim e mantenha o texto que já está lá. Releia depois de gravar. O registro fica fora desta máquina, para outra sessão ler. Sem acesso a ele, entregue o texto pronto para a pessoa colar.
+Acrescente ao fim e mantenha o texto que já está lá. Releia depois de gravar. O registro fica fora desta máquina, para outra sessão ler.
+
+Quando a conta não pode editar a descrição da foto, como num álbum que outra conta compartilhou, anote num comentário da própria foto, sempre. Vale para foto e vídeo. Só quando nem o comentário é possível, entregue o texto pronto para a pessoa colar.
+
+- No Google Fotos, abra a foto, toque em "Diga alguma coisa", escreva e envie. O painel fica aberto ao passar para a próxima.
+- Antes de cada envio, confira pelo endereço da página que a foto é a certa e leia os comentários que já existem, para não repetir.
+- Os participantes do álbum veem o comentário, com o nome da conta que está aberta. Escreva só o que pode ser lido por eles e diga à pessoa que a anotação ficou lá.
+- Um comentário por foto avaliada. Para marcar o álbum inteiro, como o produto que aparece em cada foto, pergunte antes: seriam muitos comentários para os participantes.
 
 ## Problemas comuns
 
@@ -197,6 +204,7 @@ Procurei a foto nas publicações e disse em qual delas e em que posição saiu.
 
 - O preço da conversa antiga parece confirmado. Condição comercial pode ter mudado: confirme antes de escrever na arte.
 - A imagem ampliada na tela parece legível. A pessoa a vê pequena, no celular.
+- A falta do campo de descrição parece impedir a anotação. Quem só foi convidado para o álbum não edita a descrição, mas pode comentar na foto.
 - A foto que não saiu nos Stories parece inédita. Ela pode ter saído no carrossel da mesma semana.
 
 ## Scripts disponíveis

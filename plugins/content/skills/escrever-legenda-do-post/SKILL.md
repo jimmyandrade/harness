@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   aliases:
     - definir-legenda-do-post
   related:
@@ -102,12 +102,15 @@ Cada hashtag liga o tema ao nicho do perfil. Hashtag genérica, só pelo volume,
 
 Dê crédito a quem fez as fotos, os vídeos ou a arte, marcando cada pessoa ou perfil na legenda. Marcação e collab novas entram só com o sim da pessoa. Sem saber quem produziu o material, pergunte antes de finalizar.
 
+Quem aparece usando o produto também recebe crédito, com o nome, o perfil e o nome de cada produto. Produto que aparece e não está à venda, como o de acervo, fica só nesses créditos, no fim, para quem quer comprar não se confundir. Quando a legenda cita produto, uma linha avisa que ele depende do estoque.
+
 ### Passo 7
 
 Instagram:
 
 - Sem máximo de hashtags no formato, o limite é 5, o do Instagram para Reel, post único e carrossel. Sugira preencher o campo no registro do formato.
 - No carrossel, convide a salvar de modo explícito e elegante, como "salva para consultar depois", quando o conteúdo for consultável.
+- Quando todas as imagens do post têm texto alternativo, uma linha curta no fim avisa, como "Este carrossel tem texto alternativo em todas as telas". Sem ele em todas, não avise.
 - No Reel, a legenda não repete a fala e o CTA aponta para o perfil autor, como o link da bio dele.
 
 Outras redes seguem o registro do formato delas, nos limites, e as fontes da rede lidas no Passo 1, no jeito de escrever. Sem registro, pergunte e não aplique regra do Instagram.
@@ -144,6 +147,7 @@ Valide antes de mostrar. Corrija e repita até passar.
 - [ ] As hashtags estão no campo, na quantidade ideal e dentro do máximo, e a contagem foi dita.
 - [ ] Nenhuma marcação de tom, ação de cena ou direção de gravação está na legenda.
 - [ ] Num evento, a legenda tem data, horário e endereço, e não depende de comentário.
+- [ ] Quem veste e quem fotografou têm crédito, e produto fora de venda aparece só no fim.
 - [ ] O local marcado veio do registro da gravação, e a resposta traz a fonte dele.
 - [ ] A capa foi escolhida, segue o `Modelo de capa` e foi vista pela pessoa.
 - [ ] As palavras passaram pela `Habilidade de tom de voz`.
