@@ -101,9 +101,12 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/criar-ideia-de-conteudo/SKILL.md`
   - Reads the list of content ideas, its property names, and its status options from the data mapping of the project
+  - Reads the reference behind a link before creating the page, without interacting with it, and says when it could not be read
   - Writes the idea with the draft status, the scene in the description, and the reference link in the original content URL
+  - Keeps what belongs to the original content apart from the idea for the business
+  - Finds an idea already registered by the content code in the link, ignoring tracking parameters
   - Sets the capture date to the registration instant, including the time, so ideas captured on the same day stay distinct, and leaves the planned date empty unless the person gave a date
-  - Shows a similar idea that uses another URL, and still creates this one
+  - Shows a similar idea that points to other content, and still creates this one
   - Writes dates in the reply with `Formato da data com dia da semana`
   - Does not create a page in the list of posts, write a caption, schedule the post, register a profile, or create a task
 - **Test Criteria**:
