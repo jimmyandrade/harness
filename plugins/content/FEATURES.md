@@ -105,7 +105,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Reads the reference behind a link before creating the page, without interacting with it, and says when it could not be read
   - Writes the idea with the draft status, the scene in the description, and the reference link in the original content URL
   - Keeps what belongs to the original content apart from the idea for the business
-  - Finds an idea already registered by the content code in the link, ignoring tracking parameters
+  - Finds an idea already registered by the content code in the link, ignoring tracking parameters, and offers to complete it when it holds only the link
+  - Reads the list of posts, when there is one, and says how the idea differs from a post on the same subject
   - Sets the capture date to the registration instant, including the time, so ideas captured on the same day stay distinct, and leaves the planned date empty unless the person gave a date
   - Shows a similar idea that points to other content, and still creates this one
   - Writes dates in the reply with `Formato da data com dia da semana`

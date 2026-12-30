@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Criar ideia de conteúdo
@@ -32,10 +32,16 @@ Antes de criar, busque o pedaço do título e o link que a pessoa trouxe. O mesm
 
 Busque pelo código do conteúdo, que fica no caminho do link, e não pelo link inteiro. O parâmetro de rastreio, como `utm_source`, `igsh` ou `knvt`, muda a cada compartilhamento, e o mesmo post chega com links diferentes. O parâmetro que diz qual é o conteúdo, como o `v` de um vídeo do YouTube, conta.
 
+Procure o mesmo assunto também na lista de posts, quando o mapeamento tiver uma, só para ler. Um post já escrito sobre o assunto não impede a ideia: cite-o na descrição e diga em que a ideia é diferente.
+
+Se a ideia que já existe tem só o link, com o código no título ou a descrição vazia, ofereça completá-la. Com o sim, leia a referência e escreva o título e a descrição nessa página. O link, a data da captura e o status não mudam.
+
 ```mermaid
 flowchart LR
   A[Busca título e código do link] --> B{Mesmo conteúdo?}
-  B -->|sim| C[Mostra a página]
+  B -->|sim| F{Tem só o link?}
+  F -->|não| C[Mostra a página]
+  F -->|sim| G[Oferece completar]
   B -->|não| E[Lê a referência]
   E --> D[Cria em rascunho]
 ```
@@ -125,6 +131,8 @@ A ideia entrou na lista de ideias de conteúdo, com status em rascunho. O títul
 
 - A lista de ideias de conteúdo não está no workspace conectado: pare.
 - O mesmo conteúdo já está numa ideia, ainda que com outro parâmetro de rastreio no link: mostre essa página e não crie outra.
+- A ideia que existe tem só o link: ofereça completá-la, na mesma página.
+- Um post da lista de posts já trata do assunto: cite-o e diga a diferença.
 - Cena parecida com outro conteúdo: mostre a página e crie esta.
 - A pessoa mandou só o link: leia a referência e proponha o título a partir dela.
 - A referência não abriu: crie com o que a pessoa disse e diga que ela não foi lida.
