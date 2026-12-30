@@ -23,7 +23,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph data["data"]
@@ -48,6 +47,9 @@ flowchart LR
     rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+  end
+  subgraph opportunities["opportunities"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
   end
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]

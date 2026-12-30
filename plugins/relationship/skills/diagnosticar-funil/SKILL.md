@@ -4,7 +4,7 @@ description: Diz em que etapa do funil um caso está e qual evidência sustenta 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - abordar-contato
     - atender-cliente
@@ -52,7 +52,7 @@ Quando o caso cabe em dois funis, como a pessoa cliente que pergunta o preço de
 
 ### Passo 2
 
-As etapas vêm só da lista de recursos do funil escolhido, nos parâmetros. Leia cada recurso, por `definir-recurso-de-aprendizado`, e use só as etapas que ele descreve.
+As etapas vêm só da lista de recursos do funil escolhido, nos parâmetros. Leia cada recurso, por `definir-recurso-de-aprendizado`, do plugin `opportunities`, ou direto na página dele sem o plugin, e use só as etapas que ele descreve.
 
 Lista vazia, ou recurso fora do workspace conectado: peça os recursos e pare. Não use as etapas de memória, as de outro funil nem as de outro negócio.
 

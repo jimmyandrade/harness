@@ -28,6 +28,7 @@ flowchart LR
     enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     escolher_canal_de_resposta["escolher-canal-de-resposta"]
+    formatar_texto_no_navegador["formatar-texto-no-navegador"]
     ler_anexo_da_conversa["ler-anexo-da-conversa"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     manter_contato_no_whatsapp["manter-contato-no-whatsapp"]
@@ -41,6 +42,7 @@ flowchart LR
     rotular_conversa["rotular-conversa"]
     triar_conversas["triar-conversas"]
     usar_whatsapp_web["usar-whatsapp-web"]
+    verificar_origem_do_link["verificar-origem-do-link"]
   end
   subgraph core["Core"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
@@ -48,7 +50,6 @@ flowchart LR
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_pessoa["definir-pessoa"]
-    formatar_texto_no_navegador["formatar-texto-no-navegador"]
     mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph calendar["calendar"]
@@ -229,6 +230,10 @@ flowchart LR
   escolher_canal_de_resposta --> definir_negociacao
   escolher_canal_de_resposta --> escrever_link
   escolher_canal_de_resposta --> redigir_mensagem_para_uma_pessoa
+  formatar_texto_no_navegador --> enviar_mensagem_no_slack
+  formatar_texto_no_navegador --> escrever_link
+  formatar_texto_no_navegador --> mencionar_pessoa
+  formatar_texto_no_navegador --> usar_whatsapp_web
   ler_anexo_da_conversa --> definir_tecido
   ler_anexo_da_conversa --> identificar_pagamento
   ler_anexo_da_conversa --> lancar_despesa_da_empresa
@@ -372,4 +377,7 @@ flowchart LR
   usar_whatsapp_web --> rotular_conversa
   usar_whatsapp_web --> transcrever_audio_e_video
   usar_whatsapp_web --> triar_conversas
+  verificar_origem_do_link --> acompanhar_veiculo
+  verificar_origem_do_link --> organizar_emails
+  verificar_origem_do_link --> procurar_email
 ```

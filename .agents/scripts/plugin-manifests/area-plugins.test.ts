@@ -210,6 +210,7 @@ test("the messages plugin has the skills of WhatsApp, email, and Slack, with the
     "enviar-mensagem-no-slack",
     "enviar-mensagem-no-whatsapp",
     "escolher-canal-de-resposta",
+    "formatar-texto-no-navegador",
     "ler-anexo-da-conversa",
     "ler-conversa-no-whatsapp",
     "manter-contato-no-whatsapp",
@@ -223,6 +224,7 @@ test("the messages plugin has the skills of WhatsApp, email, and Slack, with the
     "rotular-conversa",
     "triar-conversas",
     "usar-whatsapp-web",
+    "verificar-origem-do-link",
   ])
   for (const model of ["arvore-de-decisao-da-triagem", "passagem-de-turno-do-whatsapp", "rascunho-de-mensagem", "relatorio-de-conversas"]) {
     assert.ok(existsSync(join(ROOT, `plugins/messages/assets/templates/${model}.md`)), model)
@@ -355,6 +357,18 @@ test("the search for a data source sits in data, and looking before asking is a 
     .flatMap((path) => folders(path).map((name) => `${path}/${name}/SKILL.md`))
   const citing = texts.filter((path) => (readFileSync(join(ROOT, path), "utf8").split(/^---$/m).slice(2).join("---")).includes("procurar-antes-de-perguntar"))
   assert.deepEqual(citing, [])
+})
+
+test("amounts of money sit in finance, links under suspicion and browser text in messages, and learning resources in opportunities (#884)", () => {
+  const moved: Record<string, string[]> = {
+    finance: ["escrever-valor-monetario"],
+    messages: ["formatar-texto-no-navegador", "verificar-origem-do-link"],
+    opportunities: ["definir-recurso-de-aprendizado"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {

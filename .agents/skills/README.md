@@ -24,15 +24,11 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     emitir_documento_oficial["emitir-documento-oficial"]
-    escrever_valor_monetario["escrever-valor-monetario"]
-    formatar_texto_no_navegador["formatar-texto-no-navegador"]
     investigar_problema["investigar-problema"]
     liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
-    verificar_origem_do_link["verificar-origem-do-link"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
@@ -53,7 +49,6 @@ flowchart LR
   definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> mencionar_pessoa
-  formatar_texto_no_navegador --> mencionar_pessoa
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa
   mencionar_pessoa --> definir_pessoa

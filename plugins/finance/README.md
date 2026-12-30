@@ -25,6 +25,7 @@ flowchart LR
     definir_planejamento_financeiro["definir-planejamento-financeiro"]
     definir_prestacao_de_contas["definir-prestacao-de-contas"]
     enviar_comprovante_de_pagamento["enviar-comprovante-de-pagamento"]
+    escrever_valor_monetario["escrever-valor-monetario"]
     fazer_fechamento["fazer-fechamento"]
     gerenciar_pedidos_de_delivery["gerenciar-pedidos-de-delivery"]
     identificar_pagamento["identificar-pagamento"]
@@ -44,7 +45,6 @@ flowchart LR
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
-    escrever_valor_monetario["escrever-valor-monetario"]
   end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
@@ -80,6 +80,7 @@ flowchart LR
   end
   subgraph retail["retail"]
     conciliar_venda["conciliar-venda"]
+    definir_formato_do_preco["definir-formato-do-preco"]
     gerenciar_estoque["gerenciar-estoque"]
     lancar_venda["lancar-venda"]
   end
@@ -175,6 +176,7 @@ flowchart LR
   enviar_comprovante_de_pagamento --> enviar_email
   enviar_comprovante_de_pagamento --> enviar_mensagem_no_whatsapp
   enviar_comprovante_de_pagamento --> rotular_conversa
+  escrever_valor_monetario --> definir_formato_do_preco
   fazer_fechamento --> consultar_responsavel_pela_oportunidade
   fazer_fechamento --> criar_ponto_de_contato
   fazer_fechamento --> definir_conta_bancaria

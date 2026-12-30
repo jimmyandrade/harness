@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-agenda
     - procurar-agenda
@@ -24,8 +24,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades do plugin `calendar` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
-
 ### Passo 1
 
 As listas e o nome de cada propriedade vêm do mapeamento de dados do projeto. Aula, formação, oficina, curso e recurso de aprendizado são esta habilidade. A página fica na lista de recursos de aprendizado, ligada à oportunidade. Nela ficam a transcrição e as anotações. A aula pode ser online ou presencial. A diferença entre as duas espera o que a pessoa ensinar. Não complete essa diferença.
@@ -41,7 +39,9 @@ Se a pessoa pergunta se a aula, o dia de módulo, o encontro, a oficina, o curso
 
 ### Passo 4
 
-Se achar o evento, use data, horário de início, horário de fim, título, localização, link de reunião e descrição como evidência para criar ou atualizar a página. Vincule à oportunidade ou ao grupo canônico quando a relação for clara. Não crie item solto. Preencha a data e hora com início e fim. Status segue o contexto atual: Em andamento quando o módulo ainda estiver acontecendo. Ordem lógica segue os itens que já existem. Não peça dado que a agenda já traz, salvo conflito, ambiguidade ou ausência de início ou fim. Só diga que não está cadastrado depois de checar o banco e a agenda, quando a intenção envolver evento ou aula já agendados.
+Se achar o evento, use data, horário de início, horário de fim, título, localização, link de reunião e descrição como evidência para criar ou atualizar a página. Vincule à oportunidade ou ao grupo canônico quando a relação for clara. Não crie item solto. Preencha a data e hora com início e fim. Status segue o contexto atual: Em andamento quando o módulo ainda estiver acontecendo. Ordem lógica segue os itens que já existem.
+
+Não peça dado que a agenda já traz, salvo conflito, ambiguidade ou ausência de início ou fim. Só diga que não está cadastrado depois de checar o banco e a agenda, quando a intenção envolver evento ou aula já agendados.
 
 ### Passo 5
 

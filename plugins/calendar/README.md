@@ -28,7 +28,6 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_pessoa["definir-pessoa"]
-    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
   end
   subgraph finance["finance"]
     lancar_despesa_da_empresa["lancar-despesa-da-empresa"]
@@ -47,6 +46,7 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_grupo_de_oportunidades["definir-grupo-de-oportunidades"]
     definir_inscricao["definir-inscricao"]
+    definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
     procurar_oportunidade["procurar-oportunidade"]
     revisar_oportunidade["revisar-oportunidade"]
