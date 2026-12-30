@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for criar, revisar, completar ou cad
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.20.1"
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
@@ -206,7 +206,7 @@ A legenda revisada pela IA ganhou um CTA para compartilhar e deixou de repetir a
 - A pessoa só quer guardar a ideia: siga `criar-ideia-de-conteudo`.
 - O vídeo já está gravado: o roteiro registra a fala gravada e a legenda conta o que ficou de fora. Não invente marcação de tom para a fala gravada.
 - A página do Reel e a da campanha ou do ponto de contato dizem vozes diferentes: vale a página do Reel. Diga o conflito.
-- O status é agendado, a data já passou e não há URL: pergunte se o post saiu. Não mude o status sozinho.
+- O status é agendado, a data já passou e não há URL: procure o post na rede, pela conta que publicou. Se ele saiu, traga a URL, a data e a hora, e mude o status com o sim da pessoa. Se a rede não abrir, pergunte.
 - Quem fala não é o dono do perfil autor: as observações editoriais dizem quem fala e em que pessoa. A legenda segue o perfil autor.
 - Na revisão, a voz do roteiro não bate com quem fala ou com o perfil autor: mostre como item, com o antes e o depois.
 - A pessoa dá a data sem hora: o status fica em planejado.

@@ -296,6 +296,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Investigates scheduled, past and reusable content before any new idea, and counts as published only a post with proof
   - Dates a late post by the day it goes out, past `Tolerância da virada do dia`, and fixes the date everywhere it appears
   - Cleans up overdue planned posts, keeps story sequences at `Stories por sequência` and shows format and channel on every row
+  - Reads on the network whether a post is out and at what time, and asks only when the account that published cannot be read
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
