@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted. Changes ADR 0036, which kept technical writing in the core. First step of version 2.0 (#884).
+Accepted. Changes ADR 0036, which kept technical writing in the core. First step of version 2.0 (#884). ADRs 0048, 0051, and 0052 move the skills about messages, writing skills, and meetings to plugins of their own, and ADR 0049 moves `sincronizar-status-da-tarefa` to `engineering`.
 
 ## Context
 

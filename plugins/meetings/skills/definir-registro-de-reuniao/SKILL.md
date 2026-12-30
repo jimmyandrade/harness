@@ -3,7 +3,7 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.18.1"
   related:
     - definir-agenda
     - definir-grafia
@@ -56,7 +56,9 @@ Nos arquivos locais, `Endereço dos registros` é a pasta. No Notion, o banco e 
 
 ### Passo 2
 
-Veja se a reunião já está registrada, pela data, pelo título e pelos participantes. Em arquivos locais, leia o índice, que tem o `Nome do índice`. No Notion, o próprio banco é o índice. No Confluence, são as páginas sob o endereço dos registros. No Google Drive, a pasta é o índice. Só quando há documentos de reunião fora da pasta, como os criados por outra conta, existe um documento de índice com o `Nome do índice`, que lista esses documentos por link. Se já está, corrija o registro que existe. Não crie outro. Num banco do Notion, a checagem segue `identificar-duplicata`, e dois registros da mesma reunião seguem `mesclar-registro`.
+Veja se a reunião já está registrada, pela data, pelo título e pelos participantes. Em arquivos locais, leia o índice, que tem o `Nome do índice`. No Notion, o próprio banco é o índice. No Confluence, são as páginas sob o endereço dos registros. No Google Drive, a pasta é o índice. Só quando há documentos de reunião fora da pasta, como os criados por outra conta, existe um documento de índice com o `Nome do índice`, que lista esses documentos por link.
+
+Se já está, corrija o registro que existe. Não crie outro. Num banco do Notion, a checagem segue `identificar-duplicata`, e dois registros da mesma reunião seguem `mesclar-registro`.
 
 Reunião sem transcrição à mão, sem registro achado, gravação que começa depois do fim do evento ou pedido de levantar as gravações segue `levantar-gravacoes-de-reunioes`, que acha o documento e a gravação antes de perguntar à pessoa.
 
@@ -83,7 +85,11 @@ flowchart LR
 
 ### Passo 4
 
-O nome do registro depende do tipo de armazenamento. Arquivo local tem nome de arquivo, que é a data da reunião, o horário de início e um título curto, no `Padrão do nome do arquivo`: ano, mês, dia, hora e minuto separados por hífen, depois o título em minúsculas, sem acento e com hífens, e a `Extensão dos registros em arquivo` no fim. Página do Notion ou do Confluence e documento do Google Drive têm título, e título é texto como uma pessoa o escreve: com acento, maiúscula de início de frase e nome próprio, seguindo o `Padrão do título da página`. Não use o nome de arquivo como título. No Notion, a data, o horário e os participantes também vão para as propriedades do mapeamento. A data é a da reunião, não a da criação do registro. O horário nunca falta, porque a mesma pessoa tem mais de uma reunião no mesmo dia.
+O nome do registro depende do tipo de armazenamento. Arquivo local tem nome de arquivo, que é a data da reunião, o horário de início e um título curto, no `Padrão do nome do arquivo`: ano, mês, dia, hora e minuto separados por hífen, depois o título em minúsculas, sem acento e com hífens, e a `Extensão dos registros em arquivo` no fim.
+
+Página do Notion ou do Confluence e documento do Google Drive têm título, e título é texto como uma pessoa o escreve: com acento, maiúscula de início de frase e nome próprio, seguindo o `Padrão do título da página`. Não use o nome de arquivo como título.
+
+No Notion, a data, o horário e os participantes também vão para as propriedades do mapeamento. A data é a da reunião, não a da criação do registro. O horário nunca falta, porque a mesma pessoa tem mais de uma reunião no mesmo dia.
 
 O registro começa com o título em heading de nível 1.
 Logo abaixo, um bloco curto com a data e o horário, os participantes e a fonte do texto.
@@ -155,7 +161,9 @@ Registro sem título em heading de nível 1, sem a extensão certa ou com nome o
 
 ### Passo 10
 
-Se a pessoa quer o resumo na descrição do evento da agenda, use o evento que o Passo 3 achou, e só ele. A descrição de um evento com convidados fica visível a outras pessoas. Com `Confirmar antes de escrever na descrição` em `sim`, mostre o texto exato e o evento de destino, e só grave depois que a pessoa confirmar aquela atualização, para aquele evento. Anexe o texto ao que já existe, numa seção separada com o `Título da seção de resumo`, com `definir-agenda`, e releia o evento para conferir que o texto antigo continua lá. Não sobrescreva, não resuma e não apague o que estava escrito. Use só o necessário para identificar o evento e não busque nem exponha dado de outros participantes além disso.
+Se a pessoa quer o resumo na descrição do evento da agenda, use o evento que o Passo 3 achou, e só ele. A descrição de um evento com convidados fica visível a outras pessoas. Com `Confirmar antes de escrever na descrição` em `sim`, mostre o texto exato e o evento de destino, e só grave depois que a pessoa confirmar aquela atualização, para aquele evento.
+
+Anexe o texto ao que já existe, numa seção separada com o `Título da seção de resumo`, com `definir-agenda`, e releia o evento para conferir que o texto antigo continua lá. Não sobrescreva, não resuma e não apague o que estava escrito. Use só o necessário para identificar o evento e não busque nem exponha outro dado dos participantes.
 
 ### Passo 11
 
