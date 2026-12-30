@@ -4,7 +4,7 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   aliases:
     - ler-perfil-social
   related:
@@ -53,8 +53,10 @@ Antes de abrir o perfil, veja qual conta está aberta na rede e compare com a `C
 
 1. Abra a troca de conta da própria rede. No Instagram, fica em "Mais", "Trocar de conta".
 2. Se a `Conta para ler` está na lista, troque para ela, confira o nome da conta que abriu e só então leia. Ao terminar, volte à conta de antes.
-3. Se ela não está na lista, feche a janela sem escolher outra. Veja se outro navegador da sessão já está nela. Se não, proponha entrar nela, pelo gerenciador de senhas ou pela própria pessoa, e espere a resposta.
-4. Se a pessoa preferir a conta que está aberta, siga com ela e diga isso nos limites da leitura.
+3. Se ela não está na lista, feche a janela sem escolher outra. Veja se outro navegador da sessão já está nela. Se não, proponha entrar nela, pelo gerenciador de senhas ou pela própria pessoa.
+4. Se o navegador que tem a `Conta para ler` não responde, avise na hora: diga que não conseguiu abrir essa conta, o motivo provável, como o navegador fechado, e peça que a pessoa o abra. Ela pode tê-lo fechado de propósito.
+5. Enquanto espera, não leia nenhum perfil por outra conta, nem os públicos. Adiante só o que não depende da rede. Avisar depois, no fim da análise, não vale como aviso.
+6. Só siga pela conta que está aberta se a pessoa disser que prefere assim, e diga isso nos limites da leitura.
 
 Nunca saia de uma conta para entrar em outra, e nunca entre numa conta da lista que não seja a `Conta para ler`: a lista pode ter contas de outras pessoas e de outros projetos. A troca não muda `Destaques com a conta logada`: quem aparece como quem viu passa a ser a marca.
 
@@ -64,7 +66,7 @@ Com a ferramenta de credencial do gerenciador de senhas na sessão, ofereça o l
 
 Sem o login, leia só o que está visível e liste nos limites da leitura o que ficou de fora.
 
-Perfil privado, bloqueado ou fora do ar: diga que não leu e por quê, e pergunte se a pessoa quer trazer capturas. Não deduza nada do nome. Capturas trazidas pela pessoa seguem `reconhecer-imagem`.
+Perfil privado pode abrir para uma conta que o segue: antes de dá-lo como não lido, confirme que tentou pela `Conta para ler`. Perfil privado para ela também, bloqueado ou fora do ar: diga que não leu e por quê, e pergunte se a pessoa quer trazer capturas. Não deduza nada do nome. Capturas trazidas pela pessoa seguem `reconhecer-imagem`.
 
 ### Passo 3
 
@@ -117,8 +119,15 @@ Se você ler o perfil que abriu com aviso de login sem pedir o login antes, a le
 Se você abrir a rede e ler sem olhar a conta, a leitura sai pela conta pessoal de quem pede, e é ela que aparece para a outra pessoa.
 
 1. Confira a conta antes do primeiro perfil.
-2. Troque para a `Conta para ler`, ou proponha entrar nela.
+2. Troque para a `Conta para ler`. Se não conseguir, avise e espere, sem ler por outra conta.
 3. Diga com qual conta leu.
+
+### Perfil privado dado como fechado
+
+Se você ler um perfil privado por uma conta que não o segue, a análise diz que não há o que ver, e a conta da marca via tudo.
+
+1. Confira se a leitura saiu pela `Conta para ler`.
+2. Só depois diga que o perfil é privado.
 
 ### Destaque lido pelo título
 

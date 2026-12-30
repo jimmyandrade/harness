@@ -3,10 +3,11 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, ou disser o que as respostas ensinaram, como validar uma hipótese ou descrever quem respondeu, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia, coletar os votos nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   aliases:
     - sugerir-enquete-de-publico
   related:
+    - capturar-perfil-social
     - coletar-interacoes-do-instagram
     - enviar-mensagem-no-whatsapp
     - criar-ideia-de-conteudo
@@ -107,12 +108,22 @@ A enquete termina no parecer, não na publicação nem na coleta. Quando os voto
 
 1. Retome o que se queria saber, pelo Passo 1. Se nada foi escrito antes, reconstrua a partir da campanha e das fontes do projeto e marque como reconstruído: hipótese escrita depois do resultado não conta como prevista.
 2. Tire da conta os votos da equipe e diga quantos saíram. Mostre o resultado em números absolutos, como "4 de 5", nunca só em porcentagem, e quantas pessoas viram e não responderam.
-3. Diga quem respondeu, um por um: se já comprou, se é parceria ou negociação, se é do mesmo setor, se é da praça. Perfil sem ligação no cadastro não quer dizer pessoa desconhecida: procure-a também pelo nome, pelo contato da bio e pelas vendas, negociações e reuniões, porque o endereço do perfil muda. Só o nome igual não basta para dizer que é a mesma pessoa. Leia a bio pública de quem respondeu, sem abrir destaque nem seguir ninguém. "Fora da equipe" também se confere. Não deduza orientação sexual, gênero, raça, renda nem idade pelo nome, pela foto ou pelo perfil.
+3. Diga quem respondeu, um por um, pela lista abaixo.
 4. Compare quem respondeu com o menor público viável e com o perfil de cliente ideal das fontes do projeto. Esse perfil, como o do canvas do negócio, é hipótese inicial, não régua: diga o que as respostas confirmam, o que contradizem e o que ele não previa.
 5. Cruze as respostas da mesma pessoa em perguntas diferentes, como quem repete a roupa e quem deixa para a última hora.
 6. Dê a cada certeza, hipótese e dúvida um veredito: `sinal a favor`, `sinal contra`, `sem resposta` ou `rebaixada a hipótese`, quando a certeza perdeu sustentação. Só diga que validou quando o público que respondeu é o que se queria conhecer e o resultado se repetiu.
 7. Avalie o formato: a participação de cada enquete e de cada caixinha, em pessoas, e o que mais mudou entre elas, como o horário e a ordem. Recomende repetir, trocar ou parar, com o número que encerra o teste. Poucas respostas pedem conversa direta com quem respondeu, não só outra enquete.
 8. Diga o que a própria pergunta atrapalhou, como opção que puxava a resposta, e o que muda agora: uma decisão e a próxima pergunta, que testa o ponto mais fraco.
+
+Para dizer quem respondeu:
+
+- **Relação com o negócio**: se já comprou, se é parceria ou negociação, colega de formação ou de feira, se é do mesmo setor e da praça. "Fora da equipe" também se confere.
+- **Perfil sem ligação não é pessoa desconhecida**: procure o endereço do perfil e o nome nas observações, nas variações de nome e no nome salvo na agenda dos cadastros, e nas vendas, negociações, reuniões, cursos e eventos. O endereço do perfil muda. Só o nome igual não basta para dizer que é a mesma pessoa.
+- **Relação entre elas**: perfis de um casal ou do mesmo negócio não são opiniões independentes.
+- **Bio**: leia por `capturar-perfil-social`, que confere a conta antes, sem abrir destaque nem seguir ninguém.
+- **O que não se deduz**: orientação sexual, gênero, raça, renda e idade, pelo nome, pela foto ou pelo perfil.
+
+Proponha registrar no cadastro a relação que faltar, antes de fechar o parecer.
 
 Pessoa só entra pelo nome na conversa com o negócio. Num texto público, use o total.
 

@@ -66,6 +66,22 @@ Funcionalidade: Ler o resultado contra o que se queria saber
       Então ela conta essa pessoa como cliente
       E propõe ligar o perfil ao cadastro dela
 
+    Exemplo: Os cadastros citam a relação, mas o perfil não está ligado
+      Dado que o cadastro de uma pessoa cita o perfil de quem votou nas observações
+      Quando a skill diz quem respondeu
+      Então ela usa a relação que o cadastro descreve
+      E propõe ligar o perfil a essa pessoa
+
+    Exemplo: Duas respostas da mesma casa ou do mesmo negócio
+      Dado que quem votou é casado ou sócio de quem cuida de outro perfil que votou
+      Quando a skill conta quantas pessoas responderam
+      Então ela diz que os dois perfis são ligados e que não são opiniões independentes
+
+    Exemplo: A pessoa corrige quem é quem
+      Dado que a pessoa contou uma relação que o cadastro não tinha
+      Quando a skill recebe a correção
+      Então ela propõe registrar a relação no cadastro antes de refazer o parecer
+
     Exemplo: Só o nome coincide
       Dado que quem votou tem o mesmo nome de uma pessoa cadastrada e nenhum outro dado em comum
       Quando a skill diz quem respondeu
