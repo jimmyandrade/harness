@@ -37,7 +37,7 @@ Check: `jq '.enabledPlugins' .claude/settings.json` shows `core@<marketplace>` a
 
 ## Install the plugin for the project
 
-Run this once per machine, from the root of each project that enables the plugin. Install it with `--scope project`: a user install enables the plugin in every project, including one that already gets the core skills through a link, where each skill then shows twice. In the desktop app, typing `/plugin` opens the plugin screen and does not take arguments, so use the terminal.
+Run this once per machine, from the root of each project that enables the plugin. Install it with `--scope project`: a user install enables the plugin in every project, including one that already gets its skills through a link, where each skill then shows twice. In the desktop app, typing `/plugin` opens the plugin screen and does not take arguments, so use the terminal.
 
 Find the `claude` command. When it is not on `PATH`, macOS has the copy bundled with the desktop app.
 
@@ -70,4 +70,4 @@ Check: typing `/engineering:`, or the name of another installed plugin, lists it
 
 ## Do not
 
-- Do not copy core skills into `.claude/skills`. The plugin already brings them, and a copy goes stale.
+- Do not copy the skills of a plugin into `.claude/skills`. The plugin already brings them, and a copy goes stale.

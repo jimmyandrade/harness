@@ -50,15 +50,6 @@ class ChangeScopeTest(unittest.TestCase):
     def test_documentation_needs_no_check(self):
         self.assertEqual(self.scope("docs/adr/0001-a.md", "NOTES.md"), {"code": "false", "node": "false"})
 
-    def test_skill_text_skips_node_but_runs_the_skill_check(self):
-        result = self.scope(
-            ".agents/skills/a/SKILL.md",
-            ".agents/skills/a/evals/evals.json",
-            ".agents/skills/a/features/x.feature",
-            ".agents/skills/README.md",
-        )
-        self.assertEqual(result, {"code": "true", "node": "false"})
-
     def test_a_plugin_skill_text_skips_node_but_runs_the_skill_check(self):
         result = self.scope(
             "plugins/mobilidade/skills/a/SKILL.md",
@@ -76,11 +67,8 @@ class ChangeScopeTest(unittest.TestCase):
     def test_a_plugin_skill_script_runs_node(self):
         self.assertEqual(self.scope("plugins/mobilidade/skills/a/scripts/read.py"), {"code": "true", "node": "true"})
 
-    def test_skill_script_runs_node(self):
-        self.assertEqual(self.scope(".agents/skills/a/scripts/read.py"), {"code": "true", "node": "true"})
-
     def test_a_skill_text_next_to_a_script_runs_node(self):
-        result = self.scope(".agents/skills/a/SKILL.md", ".agents/scripts/b/run.sh")
+        result = self.scope("plugins/mobilidade/skills/a/SKILL.md", ".agents/scripts/b/run.sh")
         self.assertEqual(result, {"code": "true", "node": "true"})
 
     def test_agents_md_runs_everything(self):
