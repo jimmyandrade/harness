@@ -4,7 +4,7 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-estampa
 ---
@@ -43,7 +43,9 @@ Distribua os elementos variando escala, rotação, espaçamento e direção o ba
 
 As bordas do motivo distribuído já se completam: o que sai pela direita entra pela esquerda, e o que sai por baixo entra por cima. A pessoa repete o módulo para ver a estampa, e um motivo cortado na borda parece erro.
 
-Com `Entrega com IA` em `motivo distribuído`, entregue o motivo distribuído com a imagem dele repetido em três por três e pare. Os filtros, a grade expandida e o arranjo da repetição esperam a pessoa pedir o raporte.
+A cartela mostra a estampa repetida em três por três e, ao lado, a mesma repetição com o contorno de cada módulo e o módulo inteiro do meio destacado. Sem o contorno, a pessoa não sabe onde a repetição começa e não consegue conferir a emenda. Os arquivos da estampa saem sem o contorno.
+
+Com `Entrega com IA` em `motivo distribuído`, entregue o motivo distribuído com a cartela e pare. Os filtros, a grade expandida e o arranjo da repetição esperam a pessoa pedir o raporte.
 
 ### Passo 3
 
@@ -54,6 +56,8 @@ Antes de aplicar um filtro, decida com a pessoa onde ele entra: no motivo, na di
 Expanda a grade antes de fechar o raporte: um módulo maior, com mais elementos, repete menos. Só depois ajuste o raporte, sem linha, coluna, bloco idêntico nem marca previsível.
 
 Escolha o arranjo da repetição. No reto, os módulos ficam lado a lado. No meio-salto, cada coluna desce meio módulo, o que esconde melhor a repetição. No tijolinho, cada fileira anda meio módulo para o lado. O módulo fechado num arranjo só repete nele: diga qual é ao entregar o arquivo.
+
+Com motivos espalhados, comece pelo meio-salto: no reto, as fileiras e os vazios se alinham e a repetição aparece. Com mais de um arranjo em dúvida, faça uma cartela para cada um.
 
 Para motivos recortados, desenhe cada um nas nove posições vizinhas do módulo, no arranjo escolhido. Não misture a imagem com uma cópia deslocada para esconder o corte: num desenho de formas definidas sobram fantasmas.
 
@@ -66,7 +70,7 @@ Para um desenho contínuo ou feito à mão, siga o método das quatro partes, qu
 
 A mesma troca serve de conferência em qualquer módulo reto: ela leva as emendas para o centro, onde um corte aparece. Trocar de novo devolve o módulo original.
 
-Confira o resultado no módulo repetido em três por três, e abra a imagem antes de entregar. Um motivo cortado ou uma linha na emenda reprova o módulo. Se aparecer um buraco, uma fileira ou uma marca, mude a semente, a quantidade ou o tamanho do módulo e gere de novo.
+Confira o resultado na cartela, dos dois lados, e abra a imagem antes de entregar: o contorno mostra onde olhar a emenda, e o lado sem contorno mostra se a repetição salta aos olhos. Um motivo cortado ou uma linha na emenda reprova o módulo. Se aparecer um buraco, uma fileira ou uma marca, mude a semente, a quantidade ou o tamanho do módulo e gere de novo.
 
 ### Passo 5
 
@@ -83,8 +87,8 @@ Na resposta, entregue os arquivos, a decisão de fundo, onde entrou cada filtro 
 Se você entregar um módulo com motivos cortados nas bordas e sem a outra metade do lado oposto, a pessoa o repete e a estampa não continua, nem na vertical nem na horizontal.
 
 1. Gere o módulo pelo script, que completa as bordas também no motivo distribuído.
-2. Repita em três por três e olhe as emendas.
-3. Mande a imagem repetida junto do módulo.
+2. Olhe as emendas na cartela, em cima de cada contorno.
+3. Mande a cartela junto do módulo.
 
 ### Raporte ajustado sem pedido
 
@@ -120,11 +124,11 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### monta uma estampa com essa flor
 
-Corrigi a cor da foto, recortei a flor, perguntei o fundo e entreguei o motivo distribuído com as bordas completas e a imagem dele repetido em três por três.
+Corrigi a cor da foto, recortei a flor, perguntei o fundo e entreguei o motivo distribuído com as bordas completas e a cartela dele.
 
 ### agora fecha o raporte
 
-Perguntei onde entrariam os filtros, expandi a grade, propus o meio-salto para esconder a repetição, conferi o módulo em três por três e guardei a base limpa.
+Perguntei onde entrariam os filtros, expandi a grade, propus o meio-salto para esconder a repetição, conferi a cartela e guardei a base limpa.
 
 ## Casos-limite
 
@@ -143,8 +147,8 @@ Perguntei onde entrariam os filtros, expandi a grade, propus o meio-salto para e
 
 ## Scripts disponíveis
 
-- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda. Devolve em JSON o arranjo, a semente, a maior sobreposição, o maior vazio e a posição, a escala e o ângulo de cada elemento. O teste é `scripts/make_repeat.test.js`.
+- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda. Devolve em JSON o arranjo, a semente, a maior sobreposição, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
 
-1. Motivo distribuído: `node scripts/make_repeat.js --width <px> --height <px> --count <n> --seed <n> --tries <n> --background <cor ou none> --out <módulo.png> --preview <três-por-três.png> <motivo.png...>`. `--tries` testa sementes seguidas e fica com a de menos sobreposição e menos vazio: comece com 2000.
+1. Motivo distribuído: `node scripts/make_repeat.js --width <px> --height <px> --count <n> --seed <n> --tries <n> --background <cor ou none> --out <módulo.png> --card <cartela.png> <motivo.png...>`. `--preview <três-por-três.png>` grava só a repetição, no tamanho original. `--tries` testa sementes seguidas e fica com a de menos sobreposição e menos vazio: comece com 2000.
 2. Raporte: o mesmo comando com `--layout <straight, half-drop ou brick>`, que é o reto, o meio-salto ou o tijolinho. `--scale <mín,máx>` e `--rotation <graus>` mudam a variação.
 3. Troca das quatro partes: `magick <módulo.png> -roll +<metade da largura>+<metade da altura> <trocado.png>`. O mesmo comando desfaz a troca.

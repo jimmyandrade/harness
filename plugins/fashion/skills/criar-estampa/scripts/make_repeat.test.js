@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed } from "./make_repeat.js";
+import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners } from "./make_repeat.js";
 
 const options = { width: 600, height: 400, count: 12, motifs: 2, seed: 7 };
 const hasMagick = spawnSync("magick", ["-version"]).status === 0;
@@ -99,3 +99,32 @@ for (const layout of ["straight", "half-drop", "brick"]) {
     assert.ok(whole.length >= 4, components);
   });
 }
+
+for (const { layout, whole } of [
+  { layout: "straight", whole: { x: 600, y: 400 } },
+  { layout: "half-drop", whole: { x: 600, y: 200 } },
+  { layout: "brick", whole: { x: 300, y: 400 } },
+]) {
+  test(`a ${layout} card outlines every tile, with a whole one in the middle`, () => {
+    const corners = tileCorners(600, 400, /** @type {any} */ (layout));
+    assert.ok(corners.some(({ x, y }) => x === whole.x && y === whole.y));
+    const visible = corners.map(({ x, y }) =>
+      Math.max(0, Math.min(x + 600, 1800) - Math.max(x, 0)) * Math.max(0, Math.min(y + 400, 1200) - Math.max(y, 0)));
+    assert.ok(visible.every((area) => area > 0));
+    assert.equal(visible.reduce((sum, area) => sum + area, 0), 1800 * 1200);
+  });
+}
+
+test("the card shows the repeat and, beside it, the same repeat with the outlines", { skip: !hasMagick }, () => {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [motif, tile, card] = ["motif.png", "tile.png", "card.png"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "80x80", "xc:red", motif]);
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  execFileSync("node", [script, "--width", "200", "--height", "200", "--count", "1", "--layout", "half-drop", "--out", tile, "--card", card, motif]);
+  const [width, height, page] = String(execFileSync("magick", ["identify", "-format", "%w %h %g", card])).split(" ");
+  assert.equal(page, `${width}x${height}+0+0`);
+  assert.ok(Number(width) > Number(height) * 2);
+  const half = (/** @type {string} */ gravity) => ["(", card, "-gravity", gravity, "-crop", `${height}x${height}+0+0`, "+repage", ")"];
+  const compared = spawnSync("magick", [...half("west"), ...half("east"), "-metric", "AE", "-compare", "-format", "%[distortion]", "info:"]);
+  assert.ok(Number(String(compared.stdout)) > 0, String(compared.stderr));
+});

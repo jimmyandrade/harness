@@ -26,7 +26,7 @@
 - Quando a habilidade distribui os elementos
 - Então ela varia escala, rotação, espaçamento e direção
 - E completa cada motivo cortado na borda no lado oposto
-- E entrega o motivo distribuído com a imagem dele repetido em três por três
+- E entrega o motivo distribuído com a cartela, que mostra a repetição sem e com o contorno de cada módulo
 - Mas não ajusta o raporte sem a pessoa pedir
 
 ## Regra: o raporte não tem repetição óbvia
@@ -39,7 +39,7 @@
 - E expande a grade antes de fechar o raporte
 - E diz em qual arranjo o módulo repete
 - E desenha os motivos nas nove posições vizinhas do módulo
-- E confere o módulo repetido em três por três
+- E confere na cartela o módulo repetido em três por três
 
 ### Exemplo: Desenho contínuo
 

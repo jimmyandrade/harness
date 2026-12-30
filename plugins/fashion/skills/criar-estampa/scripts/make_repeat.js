@@ -3,6 +3,9 @@
 // Spreads cut-out motifs on a tile and draws each one in the nine neighbor positions
 // of the layout, so that the tile always repeats without a seam. Needs ImageMagick 7.
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -15,6 +18,9 @@ import { parseArgs } from "node:util";
 
 const LAYOUTS = ["straight", "half-drop", "brick"];
 const GAP_SAMPLES_PER_SIDE = 25;
+const TILES_PER_SIDE = 3;
+const CARD_SIDE_PX = 1500;
+const CARD_GUTTER_PX = 60;
 
 /** @param {number} seed */
 function random(seed) {
@@ -157,7 +163,49 @@ function preview(tile, width, height, layout, out) {
   const join = brick ? "-append" : "+append";
   const straight = ["(", tile, tile, tile, strip, ")"];
   const shifted = ["(", "(", tile, "-roll", shift, ")", "-duplicate", "2", strip, ")"];
-  magick([...straight, ...shifted, ...straight, join, out]);
+  magick([...straight, ...shifted, ...straight, join, "+repage", out]);
+}
+
+/**
+ * The top left corner of every tile that appears in a three by three preview.
+ * @param {number} width @param {number} height @param {Layout} layout
+ */
+export function tileCorners(width, height, layout) {
+  const sides = [-1, ...Array.from({ length: TILES_PER_SIDE }, (_, index) => index)];
+  return sides
+    .flatMap((column) => sides.map((row) => ({
+      x: column * width + (layout === "brick" && row === 1 ? width / 2 : 0),
+      y: row * height + (layout === "half-drop" && column === 1 ? height / 2 : 0),
+    })))
+    .filter(({ x, y }) => x + width > 0 && y + height > 0 && x < width * TILES_PER_SIDE && y < height * TILES_PER_SIDE);
+}
+
+/**
+ * The repeat and, beside it, the same repeat with each tile outlined and the whole
+ * tile in the middle tinted. A transparent tile goes on white, to be readable.
+ * @param {string} tile @param {number} width @param {number} height
+ * @param {Layout} layout @param {string} out
+ */
+function card(tile, width, height, layout, out) {
+  const ratio = CARD_SIDE_PX / (Math.max(width, height) * TILES_PER_SIDE);
+  const [w, h] = [Math.round((width * ratio) / 2) * 2, Math.round((height * ratio) / 2) * 2];
+  const folder = mkdtempSync(join(tmpdir(), "print-card-"));
+  const [small, repeated] = [join(folder, "tile.png"), join(folder, "repeated.png")];
+  magick([tile, "-resize", `${w}x${h}!`, "-background", "white", "-flatten", small]);
+  preview(small, w, h, layout, repeated);
+  const rectangle = (/** @type {{ x: number, y: number }} */ { x, y }) => `rectangle ${x},${y} ${x + w},${y + h}`;
+  const outlines = tileCorners(w, h, layout).map(rectangle).join(" ");
+  const middle = rectangle({ x: layout === "brick" ? w / 2 : w, y: layout === "half-drop" ? h / 2 : h });
+  magick([
+    repeated,
+    "(", repeated,
+    "-fill", "rgba(255,210,0,0.25)", "-stroke", "none", "-draw", middle,
+    "-fill", "none", "-stroke", "white", "-strokewidth", "9", "-draw", outlines,
+    "-stroke", "black", "-strokewidth", "4", "-draw", outlines,
+    "-background", "white", "-gravity", "west", "-splice", `${CARD_GUTTER_PX}x0`, ")",
+    "+append", "+repage", "-depth", "8", out,
+  ]);
+  rmSync(folder, { recursive: true });
 }
 
 /** @param {string[]} argv */
@@ -176,6 +224,7 @@ function main(argv) {
       layout: { type: "string", default: "straight" },
       tries: { type: "string", default: "1" },
       preview: { type: "string" },
+      card: { type: "string" },
       out: { type: "string" },
     },
   });
@@ -219,6 +268,7 @@ function main(argv) {
     });
   magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...layers, values.out]);
   if (values.preview) preview(values.out, width, height, layout, values.preview);
+  if (values.card) card(values.out, width, height, layout, values.card);
   process.stdout.write(`${JSON.stringify({ out: values.out, layout, seed, overlap, gap, placements })}\n`);
 }
 
