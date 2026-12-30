@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 USAGE = "usage: one SKILL.md"
-PARAMETERS = Path(".agents/scripts/project-parameters/project-parameters.py")
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
 UNREADABLE = "unreadable skill"
 LIMIT_MISSING = "skill limits are missing"
 CORE_MISSING = "core harness not found: install the core plugin next to this one"

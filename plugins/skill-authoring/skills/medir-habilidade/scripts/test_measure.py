@@ -11,10 +11,11 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "measure.py"
-ROOT = Path(__file__).resolve().parents[5]
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
+ROOT = next(folder for folder in SCRIPT.parents if (folder / PARAMETERS).is_file())
 _spec = importlib.util.spec_from_file_location(
     "project_parameters",
-    ROOT / ".agents" / "scripts" / "project-parameters" / "project-parameters.py",
+    ROOT / PARAMETERS,
 )
 project_parameters = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(project_parameters)
@@ -62,9 +63,9 @@ class MeasureTest(unittest.TestCase):
         shutil.copy(SCRIPT, scripts)
         for version in versions:
             core = cache / "core" / version
-            target = core / ".agents" / "scripts" / "project-parameters"
+            target = core / "scripts" / "project-parameters"
             target.mkdir(parents=True)
-            shutil.copy(ROOT / ".agents/scripts/project-parameters/project-parameters.py", target)
+            shutil.copy(ROOT / "scripts/project-parameters/project-parameters.py", target)
             text = (ROOT / project_parameters.INSTRUCTIONS).read_text(encoding="utf-8")
             limit = 4000 if version == "2.10.0" else 3000
             (core / project_parameters.INSTRUCTIONS).write_text(text.replace('"Tokens do corpo": 5000', f'"Tokens do corpo": {limit}'), encoding="utf-8")

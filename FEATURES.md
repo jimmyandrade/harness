@@ -299,7 +299,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Stability**: experimental
 - **Description**: Keep every pin of the core harness in a repository on the same tag, so a manual bump cannot leave one behind
 - **Properties**:
-  - Script `.agents/scripts/core-pins/core-pins.py`, run by `run-check.sh` on commit and in the `check-skill` action
+  - Script `scripts/core-pins/core-pins.py`, run by `run-check.sh` on commit and in the `check-skill` action
   - Reads the pins the Renovate preset moves: the `harness` dependency in `package.json` and `package-lock.json`, each `jimmyandrade/harness/...@<tag>` in `.github/workflows/`, and a `github` or `url` source of the core with a `ref` in `.claude-plugin/marketplace.json` and `.claude/settings.json`
   - The pin in `package.json` is the reference. A pin on another tag fails at its line, and in GitHub Actions the pull request shows it inline
   - A repository without pins, such as this one, passes
@@ -313,7 +313,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Stability**: experimental
 - **Description**: Keep the plugin manifests of a repository in agreement, so Claude Code, Codex, and Cursor install the same plugin
 - **Properties**:
-  - Script `.agents/scripts/plugin-manifests/plugin-manifests.py`, run by `run-check.sh` on commit and in the `check-skill` action
+  - Script `scripts/plugin-manifests/plugin-manifests.py`, run by `run-check.sh` on commit and in the `check-skill` action
   - `.claude-plugin/` is the source of truth. The check fails when `.cursor-plugin/plugin.json` differs from `.claude-plugin/plugin.json` in `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, or `skills`, or exists without it
   - It fails when a plugin source in `.claude-plugin/marketplace.json` is one that Codex skips, such as `github`
   - It fails when a `.claude-plugin/plugin.json` sits below the root, outside `node_modules` and `.git`, because the plugin sync of a claude.ai organization rejects the plugin. The business example keeps its plugin as `.claude-plugin/plugin.example.json`, and the runbook renames it
@@ -344,7 +344,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Stability**: experimental
 - **Description**: Show how the skills of a repository relate, as a Mermaid graph
 - **Properties**:
-  - Script `.agents/scripts/skill-graph/run-graph.sh` writes `.agents/skills/README.md`, when the project has that folder, and `plugins/<plugin>/README.md`, which GitHub renders when the folder is opened
+  - Script `plugins/skill-authoring/scripts/skill-graph/run-graph.sh` writes `.agents/skills/README.md`, when the project has that folder, and `plugins/<plugin>/README.md`, which GitHub renders when the folder is opened
   - In a business harness, the project skills and the core skills are separate groups. The Core group shows a fixed node for the `core` plugin and only the core skills that project skills declare in `metadata.related`; body citations only link project skills, and arrows only leave project skills, so a core release that adds or relates core skills leaves the project graph unchanged
   - A solid arrow comes from `metadata.related`. A dotted arrow is a skill cited in the body of a skill that does not declare `metadata.related` yet. A citation is a skill name between backticks in prose, or a name in a Mermaid diagram
   - `run-check.sh` fails when the README is out of date, at the first line that differs, which a pull request shows inline in GitHub Actions
@@ -358,7 +358,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Stability**: experimental
 - **Description**: Check the skills of a repository against the harness rules
 - **Properties**:
-  - Composite action at `.github/actions/check-skill/` and script `.agents/scripts/check-skill/run-check.sh`
+  - Composite action at `.github/actions/check-skill/` and script `plugins/skill-authoring/scripts/check-skill/run-check.sh`
   - Reads the project from `HARNESS_ROOT` or the working directory, and its settings from `metadata.parameters` in the frontmatter of its `AGENTS.md`, with the core as fallback. It validates them: the frontmatter exists and parses, every key belongs to a skill or a script, and script settings have the right type. A project that links `.agents/skills` to the core gets only its `AGENTS.md` checked
   - `base` and `head` limit the check to the skills that changed
   - A new or changed paragraph or list item of a skill above `Caracteres por parágrafo` (600 by default) fails, so each theme stays in its own paragraph and a diff shows only the theme that changed. A line already in the base version passes, so an old skill is fixed when its paragraph changes
@@ -389,7 +389,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Stability**: experimental
 - **Description**: Publish each changed skill, the project instructions, and each changed model of a repository as pages in its Notion databases
 - **Properties**:
-  - Composite action at `.github/actions/sync-notion-pages/` and script `.agents/scripts/sync-notion-pages/sync-notion-pages.ts`, with one module per kind of page
+  - Composite action at `.github/actions/sync-notion-pages/` and script `.github/scripts/sync-notion-pages/sync-notion-pages.ts`, with one module per kind of page
   - The mapping lives in the calling repository, with property names and status option names; the data source id comes from the `NOTION_SKILLS_DATA_SOURCE_ID` secret; an id still in the mapping works with a warning to migrate, and both at once fail
   - `mapping` points at another mapping file. A change to that file republishes every skill
   - The page icon comes from the `Ícone das páginas no Notion` and `Cor do ícone das páginas no Notion` settings, with the core fallback

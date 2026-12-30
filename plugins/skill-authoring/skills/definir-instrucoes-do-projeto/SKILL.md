@@ -3,7 +3,7 @@ name: definir-instrucoes-do-projeto
 description: Use essa habilidade sempre que for criar, revisar, enxugar ou reorganizar as instruções do projeto, inclusive os parâmetros das habilidades, mesmo sem dizer AGENTS. NÃO use para escrever uma skill, o guia de contribuição, o mapa da arquitetura nem a documentação do produto.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.21.1"
   related:
     - criar-habilidade
     - evoluir-habilidade
@@ -162,8 +162,8 @@ Nenhuma chave entrou. A habilidade do carrossel lê esses valores do registro do
 
 ## Scripts disponíveis
 
-- `node_modules/harness/.agents/scripts/check-skill/run-check.sh AGENTS.md`: tamanho das instruções no Passo 1 e no Passo 6, num projeto que instala o core.
-- `.agents/scripts/check-skill/run-check.sh AGENTS.md`: o mesmo, no repositório do core.
+- `node_modules/harness/plugins/skill-authoring/scripts/check-skill/run-check.sh AGENTS.md`: tamanho das instruções no Passo 1 e no Passo 6, num projeto que instala o core.
+- `plugins/skill-authoring/scripts/check-skill/run-check.sh AGENTS.md`: o mesmo, no repositório do core.
 - `git grep -n AGENTS.md`: referências do Passo 5.
 
 1. Meça, classifique, escreva, monte os parâmetros, mova, troque as referências e meça de novo.

@@ -65,8 +65,8 @@ Check: `grep -rn 'vX\.Y\.Z\|example' .github .claude-plugin .cursor-plugin .clau
 ## Write the skill graph and run the checker
 
 ```bash
-node_modules/harness/.agents/scripts/skill-graph/run-graph.sh
-node_modules/harness/.agents/scripts/check-skill/run-check.sh
+node_modules/harness/plugins/skill-authoring/scripts/skill-graph/run-graph.sh
+node_modules/harness/plugins/skill-authoring/scripts/check-skill/run-check.sh
 npx lefthook install
 ```
 

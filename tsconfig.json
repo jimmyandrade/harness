@@ -13,7 +13,7 @@
     ]
   },
   "include": [
-    ".agents/scripts/sync-notion-pages/**/*.ts",
+    ".github/scripts/sync-notion-pages/**/*.ts",
     "plugins/*/skills/*/scripts/**/*.ts",
     "plugins/*/mcp/**/*.ts"
   ]

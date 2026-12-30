@@ -12,7 +12,7 @@ Each step ends with a check.
 
 ```bash
 mkdir -p .agents/mappings
-cp -n node_modules/harness/.agents/mappings/skill-page.notion.example.json .agents/mappings/skill-page.notion.json
+cp -n node_modules/harness/examples/notion-mappings/skill-page.notion.example.json .agents/mappings/skill-page.notion.json
 ```
 
 Rename a property or a status option when the database uses another name. The mapping has no data source id: the secret of [Store the data source id](#store-the-data-source-id) carries it, as [ADR 0023](../adr/0023-keep-the-notion-data-source-id-in-a-secret.md) decides. The status follows the version: below 0.1.0 is `draft`, from 0.1.0 with major 0 is `validation`, from 1 onward is `production`.
@@ -130,7 +130,7 @@ Check: after a release that changes one skill, the sync step log has one line, `
 Skip this step when the workspace keeps no models in Notion. A model is a file in `plugins/<plugin>/assets/templates/`, or in `.agents/assets/templates/` until 2.0, with `name`, `description`, and `metadata.version` in its frontmatter, as ADR 0012 decides. Without the model mapping, the sync publishes no model.
 
 ```bash
-cp -n node_modules/harness/.agents/mappings/template-page.notion.example.json .agents/mappings/template-page.notion.json
+cp -n node_modules/harness/examples/notion-mappings/template-page.notion.example.json .agents/mappings/template-page.notion.json
 ```
 
 Store the id of the models data source as the `NOTION_TEMPLATES_DATA_SOURCE_ID` secret, as in [Store the data source id](#store-the-data-source-id). `name` and `version` are required. The models database may lack some of the other properties: remove `description`, `aliases`, `tags`, `status`, or `plugin` from the mapping only when the database has no such property, because the sync writes every property the mapping names, and Notion rejects a write to a property that does not exist. A removed property is left out of the page, and a property the mapping does not bind, such as a reviewer, keeps what people set. `plugin` is a select property with the plugin that holds the model, so you can group the database by it, as ADR 0041 decides. In the access tab of the connection of [Create a connection for the sync](#create-a-connection-for-the-sync), add the models database. Set `Banco de modelos no Notion` in the `Global` entry of `metadata.parameters` of `AGENTS.md` to the link of that database, so the Notion agent finds a model a skill cites by name.

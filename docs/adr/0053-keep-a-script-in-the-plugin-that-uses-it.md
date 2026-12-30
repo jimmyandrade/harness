@@ -18,7 +18,7 @@ Seven scripts of `.agents/scripts/` served only skills of `finance`, `photos`, `
 - A script that several skills use lives in `plugins/<plugin>/scripts/<name>/` of the plugin with most of them. `contact-sheet` and `receive-files` go to `photos`. A skill of another plugin names `photos` and says what to do without it.
 - `enquadrar-foto-de-produto` moves from `photos` to `retail`, because it prepares the photo for a sales channel.
 - `procurar-cnpj` moves from the core to `finance`, next to the `contabilidade` agent. `definir-empresa` and `definir-perfil-social` stay in the core and name `finance`.
-- `.agents/scripts/` keeps the scripts of the core and the ones that maintain a repository.
+- `.agents/scripts/` keeps the scripts of the core and the ones that maintain a repository. ADR 0071 moves them.
 
 ## Consequences
 

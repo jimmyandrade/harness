@@ -4,7 +4,7 @@ description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo 
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.3.1"
   related:
     - procurar-fotos-do-produto
     - cadastrar-foto-de-moda
@@ -127,8 +127,8 @@ As duas imagens chegaram pela conversa, com 1500 × 2000 px e sem o nome da câm
 
 ## Scripts disponíveis
 
-- `read_photo.py` e `notion_upload.py` são os scripts de `cadastrar-foto-de-moda`, em `plugins/fashion/skills/cadastrar-foto-de-moda/scripts/`.
+- `read_photo.py` e `notion_upload.py` ficam em `<pasta do plugin fashion>/scripts/`, nas pastas `read-photo` e `notion-upload`. `cadastrar-foto-de-moda` também os usa.
 
-1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I plugins/fashion/skills/cadastrar-foto-de-moda/scripts/read_photo.py "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`.
-2. Para enviar um arquivo: `python3 -I plugins/fashion/skills/cadastrar-foto-de-moda/scripts/notion_upload.py upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
+1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I "<pasta do plugin fashion>/scripts/read-photo/read_photo.py" "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`.
+2. Para enviar um arquivo: `python3 -I "<pasta do plugin fashion>/scripts/notion-upload/notion_upload.py" upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
 3. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.

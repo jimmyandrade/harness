@@ -12,21 +12,23 @@ pre-commit:
         - "AGENTS.md"
         - ".agents/assets/templates/*.md"
         - "plugins/*/assets/templates/*.md"
-        - ".agents/scripts/**"
+        - "scripts/**"
+        - ".github/scripts/**"
+        - "plugins/*/scripts/**"
         - ".claude-plugin/*.json"
         - ".cursor-plugin/*.json"
-      run: .agents/scripts/check-skill/run-check.sh {staged_files}
+      run: plugins/skill-authoring/scripts/check-skill/run-check.sh {staged_files}
     skill-folder-icon:
-      run: .agents/scripts/skill-folder-icon/run-folder-icon.sh
+      run: scripts/skill-folder-icon/run-folder-icon.sh
 
 post-checkout:
   commands:
     reinstall-dependencies:
-      run: .agents/scripts/reinstall-dependencies/reinstall-dependencies.sh post-checkout {1} {2} {3}
+      run: scripts/reinstall-dependencies/reinstall-dependencies.sh post-checkout {1} {2} {3}
     skill-folder-icon:
-      run: .agents/scripts/skill-folder-icon/run-folder-icon.sh
+      run: scripts/skill-folder-icon/run-folder-icon.sh
 
 post-merge:
   commands:
     reinstall-dependencies:
-      run: .agents/scripts/reinstall-dependencies/reinstall-dependencies.sh post-merge
+      run: scripts/reinstall-dependencies/reinstall-dependencies.sh post-merge

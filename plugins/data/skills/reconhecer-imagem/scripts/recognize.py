@@ -23,7 +23,7 @@ SOURCE = ROOT / "read.swift"
 SKILL = "reconhecer-imagem"
 LANGUAGES_KEY = "Idiomas do reconhecimento"
 SKILL_FILE = ROOT.parent / "SKILL.md"
-PARAMETERS = Path(".agents/scripts/project-parameters/project-parameters.py")
+PARAMETERS = Path("scripts/project-parameters/project-parameters.py")
 
 
 def version_key(folder: Path) -> tuple[list[int], float]:
