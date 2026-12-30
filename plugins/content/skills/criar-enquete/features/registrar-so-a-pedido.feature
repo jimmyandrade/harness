@@ -13,7 +13,7 @@ Funcionalidade: Registrar só a pedido
 
     Exemplo: Registrar enquete publicada
       Dado que a pessoa pede para registrar uma enquete já publicada
-      Quando a skill registra o post e as opções
+      Quando o registro segue `registrar-enquete`
       Então o texto publicado fica como saiu
       E a melhoria vira aprendizado para a próxima enquete
 

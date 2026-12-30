@@ -4,13 +4,16 @@ description: Coleta e registra quem viu, curtiu, respondeu à caixinha ou votou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - capturar-perfil-social
     - contornar-falha-de-ferramenta
     - criar-enquete
+    - registrar-enquete
     - responder-comentario
     - usar-gerenciador-de-senhas
+  models:
+    - registro-de-enquete
 ---
 
 # Coletar interações do Instagram
@@ -23,6 +26,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de interações": ""
 # `Banco de perfis sociais` guarda quem interagiu. Vazio: procure-o pela relação que o banco de interações tem.
 "Banco de perfis sociais": ""
+# `Banco de opções de enquete` guarda cada opção de enquete. Vazio: o voto leva só o texto da opção.
+"Banco de opções de enquete": ""
 # `Perfil da marca` é o cadastro da conta dona do story, no banco de perfis.
 "Perfil da marca": ""
 # `Tolerância da virada do dia`: minutos antes da meia-noite em que uma leitura ainda vale como o fim do dia.
@@ -74,6 +79,8 @@ Fique longe dos botões de apagar, impulsionar, enviar e compartilhar resultados
 
 Sem espelhamento, peça os prints da lista de votantes. Em todos os casos, copie o texto da opção como foi publicado, com maiúsculas, acentos, pontuação e emoji. Opção ilegível, ou linha que não diz a opção, vai para a pessoa decidir: não deduza.
 
+Num print, confirme a opção por dois sinais antes de registrar: a aba com a linha branca embaixo, na barra do topo, e o texto "votou [opção]" de cada linha. Se um deles faltar, estiver ilegível ou contradisser o outro, pare e pergunte qual é a opção.
+
 ### Passo 5
 
 Separe duas datas, que respondem a perguntas diferentes:
@@ -92,8 +99,11 @@ Mostre a contagem por story e por tipo, com o que ficou incompleto, e simule o r
 - [ ] Um endereço de perfil com dois cadastros.
 - [ ] Um voto diferente do que já está registrado.
 - [ ] Um story sem página no banco de conteúdos.
+- [ ] Um voto cuja opção não está cadastrada e ligada ao story: cadastre-a por `registrar-enquete` e simule de novo.
 
 Uma interação é uma linha, ligada ao perfil de quem interagiu, ao perfil da marca, ao conteúdo e ao tipo. A mesma pessoa que viu, curtiu e votou tem três linhas. O texto bruto só recebe o que a pessoa escreveu ou a opção em que votou. Não invente texto para uma visualização.
+
+Leia o modelo de saída `registro-de-enquete` quando for gerar a saída de um voto. Com `Banco de opções de enquete`, o voto aponta para a opção e recebe a posição dele na lista dela. Cada opção tem a própria numeração, a partir de 1. Consulte a maior posição já registrada na opção, em qualquer story, e continue dela: com as posições 1 e 2 ocupadas, o próximo voto é o 3. Uma posição nunca se repete na mesma opção. O script faz essa conta e também liga à opção o voto que foi registrado antes de ela existir.
 
 ### Passo 7
 

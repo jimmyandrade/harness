@@ -16,3 +16,19 @@ Funcionalidade: Registrar as interações
     Dado que a lista lida tem menos pessoas do que o total da plataforma
     Quando a contagem é mostrada
     Então a resposta diz quantas pessoas faltaram
+
+  Exemplo: A opção já tem votos
+    Dado que a opção tem votos nas posições 1 e 2
+    Quando um voto novo nela é registrado
+    Então ele recebe a posição 3
+
+  Exemplo: A opção do voto não está cadastrada
+    Dado que o story tem uma opção sem cadastro
+    Quando um voto nela é simulado
+    Então o voto vai para a revisão
+    E a opção é cadastrada antes do registro
+
+  Exemplo: Os sinais do print se contradizem
+    Dado que a aba ativa mostra uma opção e as linhas dizem outra
+    Quando os votos do print são lidos
+    Então a pessoa é perguntada qual é a opção

@@ -4,6 +4,7 @@ description: Construir, engajar e moderar a comunidade de fãs, criando um ambie
 skills:
   - definir-feedback-de-cliente
   - criar-enquete
+  - registrar-enquete
   - coletar-interacoes-do-instagram
   - responder-comentario
   - comentar-em-post
@@ -27,7 +28,7 @@ metadata:
 
 ## Habilidades
 
-- Para conhecer o público com uma pergunta, siga `criar-enquete`;
+- Para conhecer o público com uma pergunta, siga `criar-enquete`. Para cadastrar a enquete e as opções dela, siga `registrar-enquete`;
 - Para saber quem viu, curtiu, respondeu ou votou num story, siga `coletar-interacoes-do-instagram`;
 - Para responder a quem comentou num post da marca, siga `responder-comentario`. Num post de outra conta, siga `comentar-em-post`;
 - Para registrar o que alguém da comunidade disse sobre a marca, siga `definir-feedback-de-cliente`.

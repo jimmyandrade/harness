@@ -112,6 +112,74 @@ describe("plan", () => {
   });
 });
 
+describe("plan with a list of poll options", () => {
+  const pollMap = {
+    ...map,
+    dataSources: { ...map.dataSources, options: "ds-o" },
+    properties: { ...map.properties, option: "Opção", position: "Posição" },
+    option: { title: "Texto", content: "Posts" },
+  };
+  /** @param {string} id @param {string} text @param {string} [content] */
+  const option = (id, text, content = CONTENT) => ({ id, properties: { Texto: { type: "title", title: [{ plain_text: text }] }, Posts: { type: "relation", relation: [{ id: content }] } } });
+  /** @param {string} author @param {string} text @param {string} [optionId] @param {number} [position] @param {string} [content] */
+  const vote = (author, text, optionId, position, content = CONTENT) => {
+    const page = row(author, "t-vote", { text });
+    return { ...page, properties: { ...page.properties, Post: { type: "relation", relation: [{ id: content }] }, Opção: { type: "relation", relation: optionId ? [{ id: optionId }] : [] }, Posição: { type: "number", number: position ?? null } } };
+  };
+  const people = [profile("p-ana", "ana"), profile("p-bia", "bia")];
+  /** @param {any[]} votes @param {any[]} rows @param {any[]} choices */
+  const run = (votes, rows, choices) => plan(data(votes), pollMap, people, rows, { ...options, choices });
+  const ana = { type: "vote", author: "ana", text: "trabalhando 💻" };
+  const bia = { type: "vote", author: "bia", text: "trabalhando 💻" };
+
+  it("links the vote to the option with the exact text", () => {
+    const [step] = run([ana], [], [option("o1", "trabalhando 💻")]);
+    assert.deepEqual([step.action, step.option], ["create", "o1"]);
+  });
+
+  it("does not take an option that differs only by case", () => {
+    const [step] = run([ana], [], [option("o1", "Trabalhando 💻")]);
+    assert.equal(step.action, "no-option");
+  });
+
+  it("does not take an option that is not linked to the content", () => {
+    const [step] = run([ana], [], [option("o1", "trabalhando 💻", "content-2")]);
+    assert.equal(step.action, "no-option");
+  });
+
+  it("numbers the votes of each option from 1", () => {
+    const steps = run([ana, { ...bia, text: "descansando" }], [], [option("o1", "trabalhando 💻"), option("o2", "descansando")]);
+    assert.deepEqual(steps.map((step) => step.position), [1, 1]);
+  });
+
+  it("continues after the last position of the option, also from another content", () => {
+    const rows = [vote("p-eva", "trabalhando 💻", "o1", 1), vote("p-lia", "trabalhando 💻", "o1", 2, "content-2")];
+    const steps = run([ana, bia], rows, [option("o1", "trabalhando 💻")]);
+    assert.deepEqual(steps.map((step) => step.position), [3, 4]);
+  });
+
+  it("links a registered vote that has no option yet", () => {
+    const [step] = run([ana], [vote("p-ana", "trabalhando 💻")], [option("o1", "trabalhando 💻")]);
+    assert.deepEqual([step.action, step.page, step.option, step.position], ["link", "row-p-ana-t-vote", "o1", 1]);
+  });
+
+  it("keeps a registered vote that has its option", () => {
+    const [step] = run([ana], [vote("p-ana", "trabalhando 💻", "o1", 1)], [option("o1", "trabalhando 💻")]);
+    assert.equal(step.action, "keep");
+  });
+
+  it("writes the option and the position in their properties", () => {
+    const [step] = run([ana], [], [option("o1", "trabalhando 💻")]);
+    const written = properties(step, pollMap);
+    assert.deepEqual([written.Opção, written.Posição], [{ relation: [{ id: "o1" }] }, { number: 1 }]);
+  });
+
+  it("changes only the option and the position when it links", () => {
+    const [step] = run([ana], [vote("p-ana", "trabalhando 💻")], [option("o1", "trabalhando 💻")]);
+    assert.deepEqual(Object.keys(properties(step, pollMap)), ["Opção", "Posição"]);
+  });
+});
+
 describe("profileFilters", () => {
   it("asks once for a person with two interactions", () => {
     assert.equal(profileFilters(data([{ type: "view", author: "ana" }, { type: "like", author: "ana" }]), map)[0].or.length, 1);
