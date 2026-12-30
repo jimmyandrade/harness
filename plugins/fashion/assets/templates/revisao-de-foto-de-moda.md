@@ -2,7 +2,7 @@
 name: revisao-de-foto-de-moda
 description: Conferência de fidelidade de uma foto de moda gerada ou tratada e o que registrar depois da avaliação humana.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -15,6 +15,8 @@ Use este modelo ao revisar e registrar uma foto de moda. A `gerar-foto-de-moda` 
 - [ ] Sem resíduo de manequim, sombra interna, massa preta, halo, recorte duro, parte fantasma ou preenchimento artificial, em gola, decote, cava, manga, barra e vazados.
 - [ ] Nenhum acabamento, bolso, botão, zíper, costura ou etiqueta inventado.
 - [ ] Zíper, puxador, botões e demais aviamentos intactos.
+- [ ] Cada ponto de reforço, como canto de bolso e passante, tem o que a peça tem: travete em linha ou rebite de metal, conferido no recorte ampliado.
+- [ ] Amarrotado da foto suavizado, com lavagem, desgaste e textura da peça mantidos.
 - [ ] O lado da assimetria é o da referência, sem espelhar nem inverter.
 - [ ] A contagem de botões, bolsos e aplicações é a da referência, e a posição e o tamanho relativo de cada aplicação, como um bordado no ombro, batem com ela, comparados em tamanho real.
 - [ ] Cós, fechamento, quadril, pernas, barras e eixo estão alinhados, sem aparência de recorte amador.

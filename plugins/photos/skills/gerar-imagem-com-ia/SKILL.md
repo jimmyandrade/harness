@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -48,7 +48,9 @@ Numa imagem de recorte, como um produto isolado, com fundo transparente, escreva
 
 ### Passo 3
 
-Entregue as versões lado a lado, com um número fixo por versão na ordem em que nasceu, o link de cada uma e o modelo que a fez. A pessoa escolhe. A geração descartada também conta.
+Com duas versões ou mais, entregue uma cartela, uma imagem só com a foto de referência e todas as versões lado a lado, sem esperar a pessoa pedir. Cada coluna leva o número fixo da versão, na ordem em que nasceu. A primeira linha mostra a imagem inteira, na mesma escala, e as seguintes, o recorte ampliado de cada detalhe em que elas diferem. Uma versão nova entra na cartela, e as anteriores ficam.
+
+Diga em palavras o que muda entre as versões e qual é fiel à referência, só depois de olhar o recorte ampliado: a miniatura esconde a diferença. Mande junto o link de cada versão e o modelo que a fez. A pessoa escolhe. A geração descartada também conta.
 
 Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido equilibrando o que corrigir com o que deve ficar intacto.
 
