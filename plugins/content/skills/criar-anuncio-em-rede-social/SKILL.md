@@ -4,7 +4,7 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.5.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
@@ -27,11 +27,23 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Quem responde às mensagens": ""
 # `Variações automáticas do criativo` é `não` ou `sim`. `não` desliga o recurso da plataforma que muda a imagem, o texto ou a música do post.
 "Variações automáticas do criativo": "não"
+# `Nome do anúncio` é o modelo do nome da campanha, do conjunto e do anúncio, para a pessoa saber de qual post é cada linha. Troque o que está entre chaves.
+"Nome do anúncio": "[{ID do post}] {Post} - {Objetivo} - {Início} a {Fim}"
+# `Prefixo do ID do post` é o começo do ID que o banco de conteúdos dá a cada post, como `POST` em `POST-12`. Vazio, use o ID como o banco mostra.
+"Prefixo do ID do post": ""
 ```
 
 As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o `meetings`, peça o sim na própria conversa.
 
 ## Instruções
+
+Parta do princípio de que a pessoa nunca fez um anúncio. Comece cada resposta pelo que ela precisa fazer agora, inclusive quando é nada, e explique cada nome da tela numa frase na primeira vez em que ele aparece.
+
+Na Meta, o [anúncio tem três níveis](https://www.facebook.com/business/help/621956575422138), como pastas:
+
+- **Campanha**: guarda o objetivo.
+- **Conjunto de anúncios**: guarda o público, os lugares onde aparece, a verba e as datas.
+- **Anúncio**: é o post que as pessoas veem.
 
 ### Passo 1
 
@@ -44,7 +56,7 @@ Trate o valor pedido como o total, e não por dia, e diga isso. O nome da marca 
 Antes de montar, confira o que já existe na conta, inclusive de outra pessoa com acesso:
 
 - [ ] Anúncio ativo ou programado para o mesmo post.
-- [ ] Rascunho pendente de publicação.
+- [ ] Rascunho pendente de publicação. Na Meta, o número no botão "Conferir e publicar" conta as edições não publicadas: abra a lista, leia de qual anúncio é cada uma e feche sem publicar.
 - [ ] Conta da marca certa, e não a de outro projeto da mesma pessoa.
 - [ ] Nome de quem aparece como anunciante e pagador. Se não é quem pede, a pessoa combina o gasto com ele antes.
 
@@ -75,6 +87,7 @@ Com objetivo de mensagem, confirme `Quem responde às mensagens` no período, in
 
 Preencha o formulário e troque o que vem ligado por padrão:
 
+- [ ] Nome da campanha, do conjunto e do anúncio, pelo `Nome do anúncio`. O ID vem da página do post no banco de conteúdos, com o `Prefixo do ID do post`, e não é o código interno da página. Troque o nome automático, como "Novo conjunto de anúncios de engajamento", nos três níveis.
 - [ ] Duração e data de término: a tela sugere mais dias que o pedido.
 - [ ] Início antes da validade da chamada do post, com folga para a análise da plataforma.
 - [ ] `Variações automáticas do criativo`.
@@ -88,17 +101,23 @@ Pare antes do botão que publica ou programa. Ele aceita os termos e autoriza a 
 
 Mostre o post com o link, o objetivo, o público, o início e o fim, a verba, o total com imposto, a estimativa que a tela mostra e o que falta para a pessoa. A estimativa é da plataforma, e não um resultado prometido.
 
+Diga qual botão a pessoa toca e em qual tela: o de publicar dentro do anúncio novo. O "Conferir e publicar" da lista [reúne todas as edições pendentes](https://en-gb.facebook.com/business/help/2198347886909401), e nele a pessoa desmarca o que não quer publicar.
+
 ### Passo 8
 
 Quando a pessoa disser que publicou, ou chegar o aviso de aprovação, leia o anúncio na plataforma antes de responder. O histórico de atividade mostra quem criou, quando, o objetivo, o público e o orçamento.
 
 Se o anúncio no ar é diferente do que foi montado, diga a diferença sem corrigir: outra pessoa da conta pode ter decidido. Avise do rascunho que sobrou, para ninguém publicar os dois.
 
+Diga se falta tocar em algo. O botão com número que continua na tela é de outra edição quando o anúncio novo já saiu do rascunho. Traduza o [status](https://www.facebook.com/business/help/650774041651557), lido nos três níveis: "Em processamento" leva minutos e pode levar até 8 horas, "Em análise" espera a aprovação e "Ativo" já pode aparecer.
+
 ### Passo 9
 
 Enquanto o anúncio roda, confira a entrega: umas horas depois do início e de novo antes da metade do período. "Ativo" diz que ele pode aparecer, e não que está aparecendo. Leia as impressões, as pessoas alcançadas, o gasto e a hora da leitura, com o dia de hoje no período do relatório.
 
-Com impressões e gasto perto de zero, avise na hora, com os números e o tempo que resta. Veja o que a plataforma aponta: análise pendente, saldo, limite de gastos, público pequeno, verba baixa e posicionamentos que o formato do post não aceita. A causa que a tela não confirma vai como possível. Mudar verba, público ou data é decisão da pessoa.
+Diga de qual anúncio é o gasto, pelo post e pelas datas, e compare com a verba total. O valor é [aproximado e pode levar até 48 horas para fechar](https://www.facebook.com/business/help/1406571646230212). Se a pessoa viu alguns centavos a mais ou a menos, atualize a tela, diga os dois números e a hora, e explique o atraso.
+
+Com impressões e gasto perto de zero, avise na hora, com os números e o tempo que resta. Veja o que a plataforma aponta: análise pendente, saldo, limite de gastos, público pequeno, verba baixa e posicionamentos sem veiculação. Abra a lista deles: parceria com outro perfil, vídeo no meio do carrossel, proporção da arte e botão de mensagem podem fechar lugares. A causa que a tela não confirma vai como possível. Mudar verba, público ou data é decisão da pessoa.
 
 ### Passo 10
 
@@ -128,6 +147,29 @@ Se você deixar um rascunho sem avisar, outra pessoa da conta publica o dela, e 
 1. Procure anúncio e rascunho antes de montar e depois de publicar.
 2. Diga que o rascunho sobrou. Descartá-lo é decisão da pessoa.
 
+### Nome automático no conjunto
+
+Se você der nome só à campanha, a lista mostra "Novo conjunto de anúncios" e a pessoa não sabe de qual post é o gasto.
+
+1. Dê o nome nos três níveis antes de entregar o rascunho, com o ID do post entre colchetes no começo.
+2. Num anúncio que já existe, proponha o nome novo e troque só com o sim da pessoa.
+3. Se ele está em processamento ou em análise, espere ficar ativo, porque não há confirmação de que trocar o nome não recomeça a análise.
+
+### Nome que não diz qual é o post
+
+Se você chamar o anúncio de "Engajamento com o carrossel", ele se confunde com o do próximo carrossel.
+
+1. Ponha o ID do post no começo, como em "[POST-12] Bastidores do ensaio".
+2. Confira se a página do post com esse ID é a do post anunciado.
+
+### Botão de publicar que continua na tela
+
+Se você mandar a pessoa tocar no "Conferir e publicar" porque ele tem um número, ela pode publicar uma edição antiga e esquecida.
+
+1. Abra a lista e diga de qual anúncio é cada edição.
+2. Diga que o anúncio novo já foi publicado e que ela não precisa tocar ali.
+3. Ofereça descartar a edição antiga e avise que o descarte não tem volta.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -136,13 +178,20 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Recomendei turbinar o post que pedia mensagem até a data da festa. Duas peças do carrossel não estavam marcadas, e a comparação com a loja mostrou outras peças novas fora do catálogo. A tela pedia mais de R$ 5 por dia, então montei um dia, com início no dia seguinte. Entreguei o total com imposto, o saldo que faltava e o botão de programar para a pessoa.
 
+### esse botão azul com o número 1, eu preciso clicar nele também?
+
+Respondi que não, porque o anúncio novo já estava publicado. Abri a lista: a edição pendente era do anúncio anterior, que já tinha acabado. Expliquei que o número conta mudanças guardadas e não publicadas, e ofereci descartar aquela.
+
 ## Casos-limite
 
 - A pessoa não tem acesso à conta de anúncios: escreva a configuração para quem tem, sem pedir senha.
 - A plataforma está desconectada no navegador: peça que a pessoa entre. Não faça o login.
-- O post tem collab: confirme com a outra conta quem paga e quem responde.
+- O post tem collab: confirme com a outra conta quem paga e quem responde. Confira também a parceria no rascunho: num caso visto na Meta, ela ligou sozinha, fechou posicionamentos, e desligá-la tirou o post escolhido.
+- O post não tem página no banco de conteúdos, ou o banco não tem ID: use a data de publicação no lugar do ID e diga o que falta. Não invente um número.
 - O post já está em anúncio e falta marcar uma peça: diga que não sabe se a plataforma deixa editar durante o anúncio, em vez de garantir.
 - Uma leitura no navegador falha: siga `contornar-falha-de-ferramenta`.
+- O post tem música: diga que música protegida pode impedir o anúncio, mesmo sem aviso no rascunho.
+- A pessoa quer pôr mais saldo porque o anúncio quase não gasta: diga que saldo não resolve falta de entrega, e sugira esperar a próxima leitura.
 - A verba ou o objetivo muda depois do sim: peça o sim de novo, por `formalizar-decisao`.
 
 ## Pegadinhas
@@ -151,6 +200,8 @@ Recomendei turbinar o post que pedia mensagem até a data da festa. Duas peças 
 - O valor da tela de adicionar saldo parece o que falta. Ele vem com uma sugestão bem maior que a verba.
 - O botão de aumentar o limite de gastos parece abrir o limite. Numa conta pré-paga, ele pode abrir a tela de adicionar saldo.
 - A tela diz que está tudo pronto para publicar. Isso só quer dizer que os campos têm valor, inclusive os padrões que ninguém escolheu.
+- O anúncio que já acabou pode continuar como "Ativo" por um tempo. Confira a data de término antes de dizer que ele ainda gasta.
+- O campo de hora parece aceitar o texto colado. Digite um dígito por vez e leia o valor que ficou.
 - O relatório parece zerado depois do começo do anúncio. O período padrão pode terminar ontem, e os números demoram a entrar.
 - O e-mail da plataforma chega a todos com acesso à conta. Recebê-lo não mostra quem publicou.
 
