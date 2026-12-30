@@ -56,3 +56,34 @@ Funcionalidade: Ler o resultado contra o que se queria saber
       Quando a skill dá o veredito
       Então ela diz que há um sinal a favor
       E propõe como testar de novo, sem dizer que validou
+
+  Regra: Perfil sem ligação não prova que a pessoa é desconhecida
+
+    Exemplo: Cliente que trocou o endereço do perfil
+      Dado que quem votou não está ligado a nenhuma pessoa cadastrada
+      E que o contato na bio é o mesmo de uma pessoa que já comprou
+      Quando a skill diz quem respondeu
+      Então ela conta essa pessoa como cliente
+      E propõe ligar o perfil ao cadastro dela
+
+    Exemplo: Só o nome coincide
+      Dado que quem votou tem o mesmo nome de uma pessoa cadastrada e nenhum outro dado em comum
+      Quando a skill diz quem respondeu
+      Então ela diz que pode ser a mesma pessoa e não junta os cadastros
+
+  Regra: O perfil do cliente ideal também é hipótese
+
+    Exemplo: O canvas descreve um público e outro responde
+      Dado que o canvas do negócio descreve um público
+      E que quem respondeu é diferente dele
+      Quando a skill compara os dois
+      Então ela trata o canvas como hipótese inicial
+      E diz o que confirma, o que contradiz e o que ele não previa
+
+  Regra: O formato também é avaliado
+
+    Exemplo: Pouca participação
+      Dado que poucas pessoas responderam
+      Quando a skill fecha o parecer
+      Então ela compara a participação de cada formato e o que mais mudou entre eles
+      E recomenda repetir, trocar ou parar, com o número que encerra o teste

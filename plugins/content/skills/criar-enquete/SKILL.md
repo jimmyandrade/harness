@@ -3,7 +3,7 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, ou disser o que as respostas ensinaram, como validar uma hipótese ou descrever quem respondeu, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia, coletar os votos nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - sugerir-enquete-de-publico
   related:
@@ -107,10 +107,12 @@ A enquete termina no parecer, não na publicação nem na coleta. Quando os voto
 
 1. Retome o que se queria saber, pelo Passo 1. Se nada foi escrito antes, reconstrua a partir da campanha e das fontes do projeto e marque como reconstruído: hipótese escrita depois do resultado não conta como prevista.
 2. Tire da conta os votos da equipe e diga quantos saíram. Mostre o resultado em números absolutos, como "4 de 5", nunca só em porcentagem, e quantas pessoas viram e não responderam.
-3. Diga quem respondeu, pelo cadastro de cada perfil: se já comprou, se é do mesmo setor, se é da praça. Compare com o menor público viável e com o perfil de cliente ideal que as fontes do projeto descrevem. Não deduza orientação sexual, gênero, raça, renda nem idade pelo nome, pela foto ou pelo perfil.
-4. Cruze as respostas da mesma pessoa em perguntas diferentes, como quem repete a roupa e quem deixa para a última hora.
-5. Dê a cada certeza, hipótese e dúvida um veredito: `sinal a favor`, `sinal contra`, `sem resposta` ou `rebaixada a hipótese`, quando a certeza perdeu sustentação. Só diga que validou quando o público que respondeu é o que se queria conhecer e o resultado se repetiu.
-6. Diga o que a própria pergunta atrapalhou, como opção que puxava a resposta, e o que muda agora: uma decisão e a próxima pergunta, que testa o ponto mais fraco.
+3. Diga quem respondeu, um por um: se já comprou, se é parceria ou negociação, se é do mesmo setor, se é da praça. Perfil sem ligação no cadastro não quer dizer pessoa desconhecida: procure-a também pelo nome, pelo contato da bio e pelas vendas, negociações e reuniões, porque o endereço do perfil muda. Só o nome igual não basta para dizer que é a mesma pessoa. Leia a bio pública de quem respondeu, sem abrir destaque nem seguir ninguém. "Fora da equipe" também se confere. Não deduza orientação sexual, gênero, raça, renda nem idade pelo nome, pela foto ou pelo perfil.
+4. Compare quem respondeu com o menor público viável e com o perfil de cliente ideal das fontes do projeto. Esse perfil, como o do canvas do negócio, é hipótese inicial, não régua: diga o que as respostas confirmam, o que contradizem e o que ele não previa.
+5. Cruze as respostas da mesma pessoa em perguntas diferentes, como quem repete a roupa e quem deixa para a última hora.
+6. Dê a cada certeza, hipótese e dúvida um veredito: `sinal a favor`, `sinal contra`, `sem resposta` ou `rebaixada a hipótese`, quando a certeza perdeu sustentação. Só diga que validou quando o público que respondeu é o que se queria conhecer e o resultado se repetiu.
+7. Avalie o formato: a participação de cada enquete e de cada caixinha, em pessoas, e o que mais mudou entre elas, como o horário e a ordem. Recomende repetir, trocar ou parar, com o número que encerra o teste. Poucas respostas pedem conversa direta com quem respondeu, não só outra enquete.
+8. Diga o que a própria pergunta atrapalhou, como opção que puxava a resposta, e o que muda agora: uma decisão e a próxima pergunta, que testa o ponto mais fraco.
 
 Pessoa só entra pelo nome na conversa com o negócio. Num texto público, use o total.
 
@@ -152,7 +154,7 @@ Se você registrar os votos e seguir para o próximo post, o negócio tem uma ta
 Se você somar quem é da equipe ou do mesmo setor e concluir sobre quem compra, a decisão segue a opinião de quem não compra.
 
 1. Tire a equipe da conta.
-2. Diga quantos dos que responderam já compraram.
+2. Diga quantos dos que responderam já compraram, depois de procurar cada pessoa pelo nome e pelo contato, e não só pela ligação do perfil.
 3. Sem cliente entre eles, limite a conclusão a quem respondeu.
 
 ## Exemplos de entrada e saída
