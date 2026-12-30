@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync, spawn, spawnSync } from "node:child_process"
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { setTimeout as delay } from "node:timers/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -36,8 +36,9 @@ test("the plugin lets the project and the user pick the glossary", () => {
  * Copies the tracked files, as a plugin install does, so there is no node_modules and no dist/.
  * The launcher installs the runtime dependencies on its first run, so this needs npm and the registry.
  */
-test("the launcher starts the server from a clean copy of the repository", { timeout: 300_000 }, async () => {
+test("the launcher starts the server from a clean copy of the repository", { timeout: 300_000 }, async (t) => {
   const copy = mkdtempSync(join(tmpdir(), "harness-plugin-"))
+  t.after(() => rmSync(copy, { recursive: true, force: true, maxRetries: 3 }))
   const files = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean)
   for (const file of files) if (existsSync(join(ROOT, file))) cpSync(join(ROOT, file), join(copy, file), { recursive: true })
   const child = spawn("sh", [join(copy, "plugins/voice/mcp/vocabulary/mcp/launch.sh")], { cwd: tmpdir(), stdio: ["pipe", "pipe", "pipe"] })

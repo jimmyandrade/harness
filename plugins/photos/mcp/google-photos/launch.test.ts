@@ -59,7 +59,8 @@ describe("the server code", () => {
 
 /** Copies only the plugin folder, as an install does. The first start needs npm and the registry. */
 describe("the launcher, from a clean copy of the plugin", () => {
-  const copy = join(mkdtempSync(join(tmpdir(), "photos-plugin-")), "photos")
+  const parent = mkdtempSync(join(tmpdir(), "photos-plugin-"))
+  const copy = join(parent, "photos")
   const project = mkdtempSync(join(tmpdir(), "photos-project-"))
   const answers = new Map<number, Answer>()
 
@@ -99,7 +100,10 @@ describe("the launcher, from a clean copy of the plugin", () => {
     child.kill()
   }, { timeout: 300_000 })
 
-  after(() => answers.clear())
+  after(() => {
+    answers.clear()
+    for (const folder of [parent, project]) rmSync(folder, { recursive: true, force: true, maxRetries: 3 })
+  })
 
   it("ends with the host while a login waits", async () => {
     const child = spawn(process.execPath, ["--input-type=module", "-e", `

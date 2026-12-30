@@ -1,10 +1,10 @@
 import assert from "node:assert/strict"
 import { execFileSync, spawn, spawnSync } from "node:child_process"
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs"
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import test, { describe, it } from "node:test"
+import test, { after, describe, it } from "node:test"
 
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm"
 const ROOT = fileURLToPath(new URL("../../../../..", import.meta.url))
@@ -12,6 +12,11 @@ const ROOT = fileURLToPath(new URL("../../../../..", import.meta.url))
 type Frame = { id?: unknown; result?: { tools?: { name: string }[] } }
 
 let installed: string | undefined
+let project: string | undefined
+
+after(() => {
+  if (project) rmSync(project, { recursive: true, force: true, maxRetries: 3 })
+})
 
 /**
  * Installs the committed HEAD from git, once, as a project does, so the prepare script builds dist/.
@@ -19,7 +24,7 @@ let installed: string | undefined
  */
 function installedProject(): string {
   if (installed) return installed
-  const project = mkdtempSync(join(tmpdir(), "harness-install-"))
+  project = mkdtempSync(join(tmpdir(), "harness-install-"))
   writeFileSync(join(project, ".npmrc"), "save-exact=true\nallow-git=root\n")
   writeFileSync(join(project, "package.json"), `${JSON.stringify({ name: "scratch", private: true })}\n`)
   const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim()
