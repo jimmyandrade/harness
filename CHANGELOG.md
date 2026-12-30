@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.8.0](https://github.com/jimmyandrade/harness/compare/v2.7.0...v2.8.0) (2026-12-30)
+
+
+### Features
+
+* always fill the schedule when registering an opportunity ([#2396](https://github.com/jimmyandrade/harness/issues/2396)) ([accd350](https://github.com/jimmyandrade/harness/commit/accd350142aee36a0fdbc3c9fb28e5e1dadadcbc))
+* read the reference before registering a content idea ([#2398](https://github.com/jimmyandrade/harness/issues/2398)) ([e5be00b](https://github.com/jimmyandrade/harness/commit/e5be00b00556d262f34a7b2a16796c00c4287d49))
+
 ## [2.7.0](https://github.com/jimmyandrade/harness/compare/v2.6.0...v2.7.0) (2026-12-30)
 
 
