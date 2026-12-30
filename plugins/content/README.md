@@ -49,6 +49,7 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
   end
   subgraph data["data"]
+    definir_fonte_de_dados["definir-fonte-de-dados"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
     reconhecer_imagem["reconhecer-imagem"]
   end
@@ -175,6 +176,7 @@ flowchart LR
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
   registrar_enquete --> coletar_interacoes_do_instagram
   registrar_enquete --> criar_enquete
+  registrar_enquete --> definir_fonte_de_dados
   responder_comentario --> comentar_em_post
   responder_comentario --> contornar_falha_de_ferramenta
   responder_comentario --> definir_pessoa
