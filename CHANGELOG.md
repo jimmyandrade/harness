@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.9.0](https://github.com/jimmyandrade/harness/compare/v2.8.0...v2.9.0) (2026-12-30)
+
+
+### Features
+
+* complete a content idea that holds only the link ([#2399](https://github.com/jimmyandrade/harness/issues/2399)) ([f577b7a](https://github.com/jimmyandrade/harness/commit/f577b7a3bd58fe7aa6511e7abfa2aba40a00beb6))
+* **criar-anuncio-em-rede-social:** read the delivery while the ad runs ([#2402](https://github.com/jimmyandrade/harness/issues/2402)) ([55e64d2](https://github.com/jimmyandrade/harness/commit/55e64d2769ad1a76b4ef659b54c65f178de7016b))
+* **criar-imagem-para-rede-social:** build a story around its sticker and keep the photo history ([#2400](https://github.com/jimmyandrade/harness/issues/2400)) ([2cf2ae8](https://github.com/jimmyandrade/harness/commit/2cf2ae87d7581ea266714844b65327fc154f0b95))
+* **registrar-enquete:** record what an option with a typo meant ([#2401](https://github.com/jimmyandrade/harness/issues/2401)) ([957e192](https://github.com/jimmyandrade/harness/commit/957e192225a5a9dcd1bb922c5d683e0c81b29bdf))
+* **responder-pesquisa-de-feedback:** answer feedback surveys with what the team already said ([#2403](https://github.com/jimmyandrade/harness/issues/2403)) ([a173870](https://github.com/jimmyandrade/harness/commit/a173870d086721682ba56d776eb666dc1f5add69))
+
 ## [2.8.0](https://github.com/jimmyandrade/harness/compare/v2.7.0...v2.8.0) (2026-12-30)
 
 
