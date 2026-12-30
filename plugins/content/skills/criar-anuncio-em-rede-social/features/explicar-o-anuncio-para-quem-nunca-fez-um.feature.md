@@ -7,7 +7,15 @@
 - Dado que a habilidade montou um rascunho
 - E que o conjunto ficou com o nome automático da plataforma
 - Quando ela confere o formulário
-- Então ela põe o post, o objetivo e as datas no nome da campanha, do conjunto e do anúncio
+- Então ela põe o ID do post entre colchetes no começo do nome da campanha, do conjunto e do anúncio
+- E completa com o post, o objetivo e as datas
+
+### Exemplo: Post sem ID
+
+- Dado que o post não tem página no banco de conteúdos
+- Quando a habilidade monta o nome
+- Então ela usa a data de publicação e diz que falta o ID
+- Mas não inventa um número
 
 ### Exemplo: Anúncio antigo com nome ruim
 

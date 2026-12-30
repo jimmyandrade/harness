@@ -4,7 +4,7 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
@@ -28,7 +28,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `Variações automáticas do criativo` é `não` ou `sim`. `não` desliga o recurso da plataforma que muda a imagem, o texto ou a música do post.
 "Variações automáticas do criativo": "não"
 # `Nome do anúncio` é o modelo do nome da campanha, do conjunto e do anúncio, para a pessoa saber de qual post é cada linha. Troque o que está entre chaves.
-"Nome do anúncio": "{Post} - {Objetivo} - {Início} a {Fim}"
+"Nome do anúncio": "[{ID do post}] {Post} - {Objetivo} - {Início} a {Fim}"
+# `Prefixo do ID do post` é o começo do ID que o banco de conteúdos dá a cada post, como `POST` em `POST-12`. Vazio, use o ID como o banco mostra.
+"Prefixo do ID do post": ""
 ```
 
 As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o `meetings`, peça o sim na própria conversa.
@@ -85,7 +87,7 @@ Com objetivo de mensagem, confirme `Quem responde às mensagens` no período, in
 
 Preencha o formulário e troque o que vem ligado por padrão:
 
-- [ ] Nome da campanha, do conjunto e do anúncio, pelo `Nome do anúncio`. Troque o nome automático, como "Novo conjunto de anúncios de engajamento", nos três níveis.
+- [ ] Nome da campanha, do conjunto e do anúncio, pelo `Nome do anúncio`. O ID vem da página do post no banco de conteúdos, com o `Prefixo do ID do post`, e não é o código interno da página. Troque o nome automático, como "Novo conjunto de anúncios de engajamento", nos três níveis.
 - [ ] Duração e data de término: a tela sugere mais dias que o pedido.
 - [ ] Início antes da validade da chamada do post, com folga para a análise da plataforma.
 - [ ] `Variações automáticas do criativo`.
@@ -149,8 +151,16 @@ Se você deixar um rascunho sem avisar, outra pessoa da conta publica o dela, e 
 
 Se você der nome só à campanha, a lista mostra "Novo conjunto de anúncios" e a pessoa não sabe de qual post é o gasto.
 
-1. Dê o nome nos três níveis antes de entregar o rascunho.
+1. Dê o nome nos três níveis antes de entregar o rascunho, com o ID do post entre colchetes no começo.
 2. Num anúncio que já existe, proponha o nome novo e troque só com o sim da pessoa.
+3. Se ele está em processamento ou em análise, espere ficar ativo, porque não há confirmação de que trocar o nome não recomeça a análise.
+
+### Nome que não diz qual é o post
+
+Se você chamar o anúncio de "Engajamento com o carrossel", ele se confunde com o do próximo carrossel.
+
+1. Ponha o ID do post no começo, como em "[POST-12] Bastidores do ensaio".
+2. Confira se a página do post com esse ID é a do post anunciado.
 
 ### Botão de publicar que continua na tela
 
@@ -177,6 +187,7 @@ Respondi que não, porque o anúncio novo já estava publicado. Abri a lista: a 
 - A pessoa não tem acesso à conta de anúncios: escreva a configuração para quem tem, sem pedir senha.
 - A plataforma está desconectada no navegador: peça que a pessoa entre. Não faça o login.
 - O post tem collab: confirme com a outra conta quem paga e quem responde. Confira também a parceria no rascunho: num caso visto na Meta, ela ligou sozinha, fechou posicionamentos, e desligá-la tirou o post escolhido.
+- O post não tem página no banco de conteúdos, ou o banco não tem ID: use a data de publicação no lugar do ID e diga o que falta. Não invente um número.
 - O post já está em anúncio e falta marcar uma peça: diga que não sabe se a plataforma deixa editar durante o anúncio, em vez de garantir.
 - Uma leitura no navegador falha: siga `contornar-falha-de-ferramenta`.
 - O post tem música: diga que música protegida pode impedir o anúncio, mesmo sem aviso no rascunho.

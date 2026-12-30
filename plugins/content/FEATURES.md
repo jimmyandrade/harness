@@ -47,7 +47,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Does not create the artwork, plan the content campaign, or publish the ad
   - Reads the delivery while the ad runs, and warns when an active ad is barely shown
   - Assumes that the person has never run an ad, and opens with what they need to do now, even when that is nothing
-  - Names the campaign, the ad set, and the ad after the post, the objective, and the dates
+  - Names the campaign, the ad set, and the ad after the post, the objective, and the dates, and opens each name with the post ID from the content database in brackets
   - Explains the "Review and publish" button and its number, and which ad each pending edit belongs to
   - Says which ad the spend belongs to, and that the amount is approximate while results are processed
 - **Test Criteria**:
