@@ -312,6 +312,21 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - [x] The skill is present at that path
   - [x] The description refuses writing the script, the caption, or the Reel post, registering only the idea, and publishing
 
+### publicar-post-no-instagram
+- **Stability**: experimental
+- **Description**: Set up an approved carousel or single image on the Instagram website and publish it after the person says yes
+- **Properties**:
+  - Lives at `plugins/content/skills/publicar-post-no-instagram/SKILL.md`, and starts at version 0.1.0
+  - Checks that the post is not out yet and that the open account is the one that publishes
+  - Fills the caption and the alternative texts with a script in the page and reads them back, without pressing any button
+  - Compares the thumbnails with the approved order before the alternative texts, because going back a step can repeat a slide and erases the texts
+  - Shows the whole set and publishes only after a yes to it, with a single press
+  - Does not create the artwork or the caption, publish a Reel or a Story, or boost the post
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The page script still finds the field of each slide after it has text, and writes nothing when the count differs
+  - [ ] A whole carousel is published with the skill, including the steps after the share button
+
 ### registrar-enquete
 - **Stability**: experimental
 - **Description**: Register the options of a poll together with its post, one page per option with the exact text

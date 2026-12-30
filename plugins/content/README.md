@@ -32,6 +32,7 @@ flowchart LR
     extrair_historia["extrair-historia"]
     medir_visibilidade_em_ia["medir-visibilidade-em-ia"]
     planejar_calendario_de_conteudo["planejar-calendario-de-conteudo"]
+    publicar_post_no_instagram["publicar-post-no-instagram"]
     registrar_enquete["registrar-enquete"]
     responder_comentario["responder-comentario"]
   end
@@ -178,6 +179,11 @@ flowchart LR
   planejar_calendario_de_conteudo --> definir_campanha_de_conteudo
   planejar_calendario_de_conteudo --> definir_data_significativa
   planejar_calendario_de_conteudo --> definir_reel_do_instagram
+  publicar_post_no_instagram --> contornar_falha_de_ferramenta
+  publicar_post_no_instagram --> criar_carrossel_do_instagram
+  publicar_post_no_instagram --> escrever_legenda_do_post
+  publicar_post_no_instagram --> planejar_calendario_de_conteudo
+  publicar_post_no_instagram --> usar_gerenciador_de_senhas
   registrar_enquete --> coletar_interacoes_do_instagram
   registrar_enquete --> criar_enquete
   registrar_enquete --> definir_fonte_de_dados
