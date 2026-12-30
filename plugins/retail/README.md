@@ -64,6 +64,7 @@ flowchart LR
     cadastrar_look["cadastrar-look"]
     definir_composicao_textil["definir-composicao-textil"]
     definir_molde["definir-molde"]
+    gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
   subgraph finance["finance"]
@@ -202,6 +203,7 @@ flowchart LR
   publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> evoluir_habilidade
+  publicar_produto_fisico --> gerar_foto_de_moda
   publicar_produto_fisico --> gerar_tabela_de_medidas
   publicar_produto_fisico --> identificar_duplicata
   publicar_produto_fisico --> lancar_venda
