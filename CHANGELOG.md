@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/jimmyandrade/harness/compare/v2.5.1...v2.6.0) (2026-12-30)
+
+
+### Features
+
+* **planejar-calendario-de-conteudo:** read on the network when a post went out ([#2392](https://github.com/jimmyandrade/harness/issues/2392)) ([b3b58be](https://github.com/jimmyandrade/harness/commit/b3b58be5dc2a74d3a37477f5cb9bd7a64bdb0eea))
+
 ## [2.5.1](https://github.com/jimmyandrade/harness/compare/v2.5.0...v2.5.1) (2026-12-30)
 
 
