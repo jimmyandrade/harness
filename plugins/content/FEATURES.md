@@ -96,6 +96,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Properties**:
   - Lives at `plugins/content/skills/criar-enquete/SKILL.md`
   - Reads the optional content model list of the project, when it has one, and uses a registered idea before creating a new one; without the list, it creates the idea from scratch without asking for a name, which it marks as not yet consolidated
+  - Sends a survey with several questions in a form to `criar-formulario-de-pesquisa`
   - Requires a learning goal about the audience, adjusts or swaps a question that only moves the community, and drops options that do not fit the business
   - Without a goal, draws an adherent idea and says it is an exploratory suggestion, or stops asking only for the missing data
   - Applies `Canal padrão` and `Localidade-alvo` when the request has none, and says the values it assumed
