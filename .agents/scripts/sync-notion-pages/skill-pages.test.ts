@@ -500,6 +500,82 @@ test("a rename updates the previous page and stops when both pages exist", async
   assert.equal(calls.some((call) => call.startsWith("update")), false)
 })
 
+/** A skills database with the given pages, by title, and the calls made to it. */
+function fakeNotion(pages: Record<string, string>): { notion: NotionApi; queries: string[]; writes: string[] } {
+  const queries: string[] = []
+  const writes: string[] = []
+  const notion: NotionApi = {
+    dataSources: {
+      async query(args) {
+        queries.push(args.filter.title.equals)
+        const id = pages[args.filter.title.equals]
+        return { results: id ? [{ id }] : [], has_more: false }
+      },
+    },
+    pages: {
+      async create() {
+        writes.push("create")
+        return { id: "page-new" }
+      },
+      async update(args) {
+        writes.push(`update:${args.page_id}`)
+        return { id: args.page_id }
+      },
+      async updateMarkdown(args) {
+        writes.push(`markdown:${args.page_id}`)
+        return { id: args.page_id }
+      },
+    },
+  }
+  return { notion, queries, writes }
+}
+
+function skillWithAliases(aliases: string[]): { root: string; name: string } {
+  const root = mkdtempSync(join(tmpdir(), "skill-pages-"))
+  const name = "definir-grupo-de-oportunidades"
+  const dir = join(root, "plugins", "opportunities", "skills", name)
+  mkdirSync(dir, { recursive: true })
+  const list = aliases.map((alias) => `    - ${alias}\n`).join("")
+  writeFileSync(join(dir, "SKILL.md"), renamedSkill.replace("    - definir-grupo\n", list))
+  return { root, name }
+}
+
+test("a skill renamed outside this push takes over the page of its former name", async () => {
+  const { root, name } = skillWithAliases(["grupo de oportunidades", "definir-grupo"])
+  const { notion, queries, writes } = fakeNotion({ "definir-grupo": "page-old", "grupo de oportunidades": "page-of-a-person" })
+  assert.deepEqual(await publish(root, [name], bindNotion(notion, icon), mapping), [
+    `rename definir-grupo to ${name}: page-old`,
+  ])
+  assert.deepEqual(writes, ["update:page-old", "markdown:page-old"])
+  assert.equal(queries.includes("grupo de oportunidades"), false)
+})
+
+test("the first former name with a page is renamed and the other old pages are named", async () => {
+  const { root, name } = skillWithAliases(["definir-grupo", "cadastrar-grupo"])
+  const { notion, writes } = fakeNotion({ "definir-grupo": "page-old", "cadastrar-grupo": "page-older" })
+  assert.deepEqual(await publish(root, [name], bindNotion(notion, icon), mapping), [
+    `rename definir-grupo to ${name}: page-old`,
+    `old page of ${name}: cadastrar-grupo: page-older`,
+  ])
+  assert.deepEqual(writes, ["update:page-old", "markdown:page-old"])
+})
+
+test("an alias that names another skill never takes over its page", async () => {
+  const { root, name } = skillWithAliases(["definir-grupo"])
+  const { notion, writes } = fakeNotion({ "definir-grupo": "page-of-another-skill" })
+  assert.deepEqual(await publish(root, [name], bindNotion(notion, icon), mapping, {}, ["definir-grupo"]), [
+    `create ${name}: page-new`,
+  ])
+  assert.deepEqual(writes, ["create"])
+})
+
+test("a skill that has its page looks for no former name", async () => {
+  const { root, name } = skillWithAliases(["definir-grupo"])
+  const { notion, queries } = fakeNotion({ [name]: "page-current", "definir-grupo": "page-old" })
+  assert.deepEqual(await publish(root, [name], bindNotion(notion, icon), mapping), [`update ${name}: page-current`])
+  assert.deepEqual(queries, [name])
+})
+
 test("git rename status names the previous skill directory", () => {
   const root = mkdtempSync(join(tmpdir(), "skill-pages-"))
   const env = {

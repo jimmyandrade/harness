@@ -160,11 +160,11 @@ export async function main(argv: string[]): Promise<number> {
   }
   const api = notionApi(token)
   const notion = bindNotion(api, icon)
-  for (const line of await publish(root, names, notion, mapping, previous)) {
+  for (const line of await publish(root, names, notion, mapping, previous, allSkillNames(core))) {
     console.log(line)
   }
   if (instructionsChanged) console.log(await publishInstructions(root, notion, mapping))
-  for (const line of await publish(core, coreNames, notion, mapping)) {
+  for (const line of await publish(core, coreNames, notion, mapping, {}, allSkillNames(root))) {
     console.log(`core ${line}`)
   }
   if (templateMapping) {

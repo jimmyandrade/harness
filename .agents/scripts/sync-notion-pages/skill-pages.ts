@@ -228,14 +228,43 @@ export function notionClient(token: string, icon: PageIcon): PageWriter {
   return bindNotion(notionApi(token), icon)
 }
 
+const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)+$/
+
+/**
+ * The pages still titled with a former name of a skill, in the order of its aliases.
+ * An alias in plain words may title a page of a person, and one that names a skill
+ * in use belongs to that skill, so neither is looked up.
+ */
+async function formerPages(
+  notion: PageWriter,
+  mapping: SkillMapping,
+  page: SkillPage,
+  namesInUse: Set<string>,
+): Promise<{ id: string; name: string }[]> {
+  const found: { id: string; name: string }[] = []
+  for (const name of page.aliases ?? []) {
+    if (!SKILL_NAME.test(name) || namesInUse.has(name)) continue
+    const id = await notion.findPage(mapping, name)
+    if (id) found.push({ id, name })
+  }
+  return found
+}
+
+/**
+ * `previous` has the renames of this push. A skill renamed elsewhere, such as in a new
+ * version of the core, is found by its aliases when no page has its name.
+ * `otherNames` are the skills of the other root, whose pages are never taken over.
+ */
 export async function publish(
   root: string,
   names: string[],
   notion: PageWriter,
   mapping: SkillMapping,
   previous: Record<string, string> = {},
+  otherNames: string[] = [],
 ): Promise<string[]> {
   const renamedFrom = new Set(Object.values(previous))
+  const namesInUse = new Set([...allSkillNames(root), ...otherNames])
   const lines: string[] = []
   for (const name of names) {
     const path = skillPath(root, name)
@@ -254,8 +283,15 @@ export async function publish(
     }
     const existing = current ?? earlier
     if (existing === null) {
-      const created = await notion.createPage(page, mapping)
-      lines.push(`create ${name}: ${created.url ?? created.id ?? ""}`)
+      const [former, ...older] = await formerPages(notion, mapping, page, namesInUse)
+      if (former) {
+        await notion.updatePage(former.id, page, mapping)
+        lines.push(`rename ${former.name} to ${name}: ${former.id}`)
+        lines.push(...older.map((old) => `old page of ${name}: ${old.name}: ${old.id}`))
+      } else {
+        const created = await notion.createPage(page, mapping)
+        lines.push(`create ${name}: ${created.url ?? created.id ?? ""}`)
+      }
     } else if (earlier && !current) {
       await notion.updatePage(existing, page, mapping)
       lines.push(`rename ${previousName} to ${name}: ${existing}`)
