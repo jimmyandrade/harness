@@ -4,7 +4,7 @@ description: Responde, em nome da empresa, uma pesquisa de opinião ou de perfil
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - consultar-vocabulario
     - definir-feedback-de-cliente
@@ -12,6 +12,7 @@ metadata:
     - ler-conversa-no-whatsapp
     - procurar-fonte-de-dados
     - redigir-com-tom-de-voz
+    - registrar-pesquisa
 ---
 
 # Responder pesquisa de feedback
@@ -23,6 +24,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```yaml
 # `Pessoa que responde pela empresa` é o nome da pessoa dona que responde pela marca. As perguntas sobre "você" se respondem do ponto de vista dela. Vazio, e com mais de uma dona, pergunta.
 "Pessoa que responde pela empresa": ""
+# `Banco de pesquisas` guarda as pesquisas que a empresa respondeu e as que ela criou. Vazio: ache-o com `procurar-fonte-de-dados`.
+"Banco de pesquisas": ""
 ```
 
 ## Instruções
@@ -52,7 +55,7 @@ Confirme que o registro é da mesma organização, porque eventos no mesmo lugar
 
 Na pesquisa de perfil ou de necessidades, sem uma experiência única para avaliar, levante o que a empresa já usou de quem pergunta e leia o cadastro dela, que dá o porte, o tempo e os canais de venda.
 
-Procure também se alguém da empresa já respondeu essa pesquisa. Sem sinal, diga onde procurou e que vale confirmar com a equipe: a resposta anônima não deixa rastro.
+Procure também no `Banco de pesquisas` se alguém da empresa já respondeu essa pesquisa, e o que respondeu nas anteriores da mesma organização. Sem sinal, diga onde procurou e que vale confirmar com a equipe: a resposta anônima não deixa rastro.
 
 ### Passo 3
 
@@ -101,11 +104,13 @@ Envie uma vez e leia a tela de confirmação. Sem a confirmação, não diga que
 
 ### Passo 7
 
-Registre num comentário da página do evento, da compra ou do parceiro: a data e a hora do envio, quem aprovou, a pesquisa e todas as respostas enviadas. Se a tela de confirmação dá um link para editar, guarde-o no mesmo comentário. Releia o comentário.
+Registre a pesquisa com `registrar-pesquisa`: a data e a hora do envio, quem aprovou, todas as respostas enviadas e o link para editar, se a tela de confirmação deu um. A página do evento, da compra ou do parceiro ganha um comentário com a menção a ela.
 
-O dado pessoal de quem respondeu, como o gênero, fica fora do comentário: diga só que foi enviado como a pessoa indicou.
+Sem `Banco de pesquisas`, ponha tudo no comentário e releia-o.
 
-Responda com a hora do envio, a confirmação lida e o link do comentário.
+O dado pessoal de quem respondeu, como o gênero, fica fora do registro: diga só que foi enviado como a pessoa indicou.
+
+Responda com a hora do envio, a confirmação lida e o link do registro.
 
 ## Problemas comuns
 
@@ -143,7 +148,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### preencha este formulário
 
-Li todas as perguntas sem enviar. O registro mostrou em quais edições a empresa expôs, e a conversa logo depois da última trouxe as críticas e os elogios. Mostrei cada resposta com a fonte e separei as notas, que eram sugestão minha. A pessoa corrigiu uma resposta e perguntou se um material da marca contava numa das opções. Corrigi, respondi, pedi o sim de novo e só então enviei. O comentário na página do evento guardou a hora e as respostas.
+Li todas as perguntas sem enviar. O registro mostrou em quais edições a empresa expôs, e a conversa logo depois da última trouxe as críticas e os elogios. Mostrei cada resposta com a fonte e separei as notas, que eram sugestão minha. A pessoa corrigiu uma resposta e perguntou se um material da marca contava numa das opções. Corrigi, respondi, pedi o sim de novo e só então enviei. O banco de pesquisas guardou a hora e as respostas, e a página do evento ganhou um comentário com a menção.
 
 ## Casos-limite
 
