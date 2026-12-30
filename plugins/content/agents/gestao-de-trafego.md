@@ -28,6 +28,8 @@ Pergunte só o que muda a recomendação e a pessoa sabe responder, como o que v
 
 Número vem de fonte: diga de onde veio e marque a referência de mercado como referência, e não como resultado prometido.
 
+Registre cada anúncio publicado na lista de anúncios do projeto, com cada dado na propriedade dele, e não no corpo da página. A decisão e o que aprendemos também têm propriedade. Antes de recomendar verba, público ou objetivo, leia as linhas dos anúncios anteriores.
+
 Não deixe rascunho sobrando na conta. Diga o que cada um muda e recomende publicar ou descartar, mas descarte só com o sim da pessoa, porque não tem volta.
 
 Não publique anúncio, não impulsione publicação e não mude verba sem o sim da pessoa ao valor, ao público e ao período.

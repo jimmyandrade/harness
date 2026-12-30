@@ -109,7 +109,9 @@ flowchart LR
   comentar_em_post --> usar_gerenciador_de_senhas
   criar_anuncio_em_rede_social --> contornar_falha_de_ferramenta
   criar_anuncio_em_rede_social --> definir_campanha_de_conteudo
+  criar_anuncio_em_rede_social --> definir_fonte_de_dados
   criar_anuncio_em_rede_social --> definir_grafia
+  criar_anuncio_em_rede_social --> definir_medicao_de_metrica
   criar_anuncio_em_rede_social --> formalizar_decisao
   criar_anuncio_em_rede_social --> publicar_catalogo_nos_canais
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
