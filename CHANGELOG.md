@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0](https://github.com/jimmyandrade/harness/compare/v2.0.0...v2.1.0) (2026-12-30)
+
+
+### Features
+
+* **criar-enquete:** read what a poll taught against what it asked ([#2377](https://github.com/jimmyandrade/harness/issues/2377)) ([6a1ab12](https://github.com/jimmyandrade/harness/commit/6a1ab12c52183365895f55aacada107502508cf2))
+* **prospectar-feira:** add the fair prospecting skill ([#2378](https://github.com/jimmyandrade/harness/issues/2378)) ([9429d42](https://github.com/jimmyandrade/harness/commit/9429d421cd51cc4fcf53882b458911cca7765565))
+
 ## [2.0.0](https://github.com/jimmyandrade/harness/compare/v1.199.0...v2.0.0) (2026-12-30)
 
 
