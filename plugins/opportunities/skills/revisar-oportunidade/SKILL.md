@@ -5,11 +5,12 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - criar-oportunidade
     - procurar-oportunidade
     - definir-grupo-de-oportunidades
+    - definir-cronograma
     - ler-conversa-no-whatsapp
     - definir-empresa
     - definir-inscricao
@@ -49,6 +50,8 @@ Uma nota que diz que um arquivo da edição ainda não foi lido, como o PDF do f
 
 Quando o mapeamento tem a sugestão de título e o título da edição difere do valor dela, copie o valor para o título.
 
+O cronograma da edição é preenchido sempre, também quando o negócio não vai participar. Edição sem etapa, ou com marco datado nas notas de curadoria, num comentário ou no bloco que o cronograma ainda não tem, é completada por `definir-cronograma` na mesma revisão.
+
 ### Passo 3
 
 Se a página tem um callout com orientações de preenchimento ou governança, preserve-o integralmente ao revisar, limpar ou migrar o corpo. Se ele não existe e a pessoa pede para organizar o corpo, avise antes de concluir.
@@ -83,6 +86,8 @@ Atualize antes as propriedades que já existem em cada destino. O contexto, a ju
 A regra de participação por dia que a fonte afirma vai na propriedade da edição, com quem afirmou e a data num comentário. O grupo só a recebe quando a organização diz que vale para todas as edições. Sem fonte, ela fica não informada e a pendência vai nas notas de curadoria.
 
 Prazo, data de envio, horário, mudança de programação e retorno recebido ficam no comentário, e as notas de curadoria só recebem a síntese estável. Na dúvida se a informação é estável ou do momento, trate como do momento.
+
+A data e o horário de um marco, como o prazo da inscrição, o resultado, a montagem ou a abertura, entram também no cronograma, por `definir-cronograma`. O comentário guarda de onde a informação veio, e a etapa guarda a data. Um não substitui o outro.
 
 Diferencie o feedback da resposta oficial. Só a mensagem que confirma vaga, aceite, credenciamento ou instrução conclusiva é seleção. A inscrição enviada que a organização diz que não foi selecionada, ou que ficou em lista de espera sem confirmar a participação, é não seleção. Organização que vai avaliar, pede material ou dados, mostra interesse sem confirmar vaga ou encaminha a conversa a outra pessoa é negociação em análise.
 
@@ -132,6 +137,13 @@ Se você responder com a nota de curadoria que diz que o PDF da edição ainda n
 2. Diga a edição exata, o formato, a taxa e se a seleção fechou.
 3. Se o arquivo não vem, peça o sim para baixá-lo e diga o que já está confirmado.
 
+### Data só no comentário
+
+Se você gravar o prazo ou o horário só no comentário, o cronograma da edição fica vazio ou velho, e ninguém vê o marco chegar.
+
+1. Registre a origem no comentário.
+2. Grave ou atualize a etapa por `definir-cronograma`, haja ou não participação.
+
 ### Feedback lido e não registrado
 
 Se você só comentar no chat a resposta da organização, o aprendizado some e a próxima edição repete a pergunta.
@@ -169,6 +181,7 @@ Gravei um comentário na edição, começando pela data e hora do fato. Não esc
 - Ação de conteúdo sem data segura: pergunte a data antes de criar a ideia ou a tarefa.
 - Intercorrência na edição: comentário datado na página. Não vai no corpo nem nas notas de curadoria.
 - A mensagem da organização serve a duas edições ou a dois grupos: pare e pergunte antes de registrar.
+- A mensagem traz datas de uma edição de que o negócio não vai participar: as etapas entram no cronograma do mesmo jeito.
 - A mensagem é ambígua entre feedback e seleção: registre a ambiguidade em comentário e não mude a decisão humana.
 
 ## Pegadinhas

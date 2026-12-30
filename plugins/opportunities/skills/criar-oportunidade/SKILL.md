@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.31.0"
+  version: "0.32.0"
   related:
     - procurar-oportunidade
     - procurar-inscricao
@@ -47,7 +47,9 @@ As habilidades do plugin `voice` citadas aqui só existem com ele instalado. Sem
 
 A lista de oportunidades e o nome de cada propriedade vêm do mapeamento de dados do projeto, no workspace conectado. Se a lista não estiver nessa conexão, pare. Não use a lista de outro workspace. Este texto usa os conceitos: o título da edição, a sugestão de título, a data da edição, o grupo da edição, as variações de nome, os perfis da edição, a etiqueta de e-mail da edição, os anexos da edição, as notas de curadoria e a decisão humana.
 
-Saber se já existe fica com `procurar-oportunidade`. Se a edição existe e o pedido é cadastrar, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, e pare. Não crie outra. Revisar, limpar, enriquecer, consolidar, reorganizar ou atualizar uma edição que já existe, o conteúdo, o corpo ou as anotações, segue `revisar-oportunidade`. O grupo fica com `definir-grupo-de-oportunidades`.
+Saber se já existe fica com `procurar-oportunidade`. Se a edição existe e o pedido é cadastrar, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, complete o cronograma dela por `definir-cronograma`, e pare. Não crie outra.
+
+Revisar, limpar, enriquecer, consolidar, reorganizar ou atualizar uma edição que já existe, o conteúdo, o corpo ou as anotações, segue `revisar-oportunidade`. O grupo fica com `definir-grupo-de-oportunidades`.
 
 ### Passo 2
 
@@ -91,7 +93,9 @@ A legenda de um post muitas vezes não traz o nome, a data, o local ou o prazo. 
 
 Legenda e imagem com datas diferentes: avise a organização na hora, sem esperar a pessoa pedir. Prefira o WhatsApp ou o e-mail que já temos dela e, sem canal, um comentário no post. O texto passa por `redigir-com-tom-de-voz`, o envio segue `enviar-mensagem-no-whatsapp` ou `enviar-email`, e a resposta conta o que foi avisado. A data a gravar segue o Passo 3, para fontes em conflito.
 
-As etapas do cronograma da edição, inclusive a programação publicada, seguem `definir-cronograma`. Esta habilidade não as grava.
+O cronograma da edição é preenchido sempre, no mesmo cadastro, também quando o negócio não vai participar, não se inscreveu ou ainda não tem ponto de contato. Gravada a edição, siga `definir-cronograma` na mesma resposta, com o texto, o cartaz e os links que trouxeram a edição. O cadastro só termina com as etapas gravadas.
+
+Esta habilidade não grava as etapas, nem as da programação publicada. A data de um marco escrita só num comentário, nas notas de curadoria ou na resposta não preenche o cronograma.
 
 ### Passo 6
 
@@ -105,7 +109,7 @@ Revisar o conteúdo, o corpo ou as anotações de uma edição que já existe se
 
 ### Passo 8
 
-Mostre o título, a data, o grupo, quando há, o nome da etiqueta de e-mail, a regra de participação por dia com a fonte, os arquivos anexados e o link. Liste os valores que ficaram sem propriedade. Mostre o link do Google Maps do local, que `definir-local-fisico` devolve, para a pessoa ver como é o lugar.
+Mostre o título, a data, o grupo, quando há, o nome da etiqueta de e-mail, a regra de participação por dia com a fonte, os arquivos anexados, as etapas gravadas no cronograma, os marcos que a fonte não datou e o link. Liste os valores que ficaram sem propriedade. Mostre o link do Google Maps do local, que `definir-local-fisico` devolve, para a pessoa ver como é o lugar.
 
 Procure por `procurar-inscricao` uma inscrição em outra oportunidade na mesma data da edição nova. Havendo, avise do conflito: diga as duas oportunidades, a data com o dia da semana e o status de cada inscrição, e que quem vai em cada uma é decisão da pessoa, caso a marca seja selecionada nas duas. Não decida isso e não crie tarefa.
 
@@ -148,7 +152,7 @@ Se você criar na lista de oportunidades uma página só de seleção, inscriç�
 Se você cadastrar sem passar por `procurar-oportunidade`, a lista ganha a edição duas vezes.
 
 1. Confirme que não existe.
-2. Se existe, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, e pare.
+2. Se existe, mostre essa página, anexe o cartaz que ainda não está nos anexos da edição, complete o cronograma por `definir-cronograma`, e pare.
 3. Não crie outra com o mesmo nome e a mesma data.
 
 ### Data só no título
@@ -158,6 +162,14 @@ Se você escrever a data só no título, a data da edição fica vazia.
 1. Grave o intervalo na propriedade, com as horas.
 2. O título também leva dia, mês e ano.
 3. Data anterior à `Data mínima da edição` não entra.
+
+### Cronograma vazio
+
+Se você cadastrar a edição e deixar as datas só num comentário ou na resposta, o prazo da inscrição e o horário do evento não aparecem para quem olha o cronograma.
+
+1. Siga `definir-cronograma` logo depois de gravar a edição, haja ou não participação.
+2. Mostre na resposta as etapas gravadas e os marcos sem data na fonte.
+3. Não diga que a edição está cadastrada com o cronograma vazio.
 
 ### Cartaz no corpo
 
@@ -189,7 +201,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### a oportunidade Festival Rota Sul não existe na lista de oportunidades. Datas 29 de setembro de 2026 a 30 de setembro de 2026, das 09h às 19h, no Centro de Eventos Aurora, Rua das Flores, 100, Cidade Exemplo. Entrada gratuita para compradores credenciados.
 
-a edição não existia. O grupo foi para `definir-grupo-de-oportunidades`. A edição entrou com a data, o endereço e o horário. No título e na resposta, terça-feira, 29/09/2026 e quarta-feira, 30/09/2026. A data da edição ficou o intervalo válido. Sem página de inscrição. O ingresso do visitante e a taxa do expositor ficaram vazios. O vínculo aponta para um grupo só.
+a edição não existia. O grupo foi para `definir-grupo-de-oportunidades`. A edição entrou com a data, o endereço e o horário. No título e na resposta, terça-feira, 29/09/2026 e quarta-feira, 30/09/2026. A data da edição ficou o intervalo válido. Sem página de inscrição. Por `definir-cronograma`, o cronograma recebeu a abertura às 09h e o fechamento às 19h de cada dia, e a resposta disse que a fonte não informa a montagem nem a desmontagem. O ingresso do visitante e a taxa do expositor ficaram vazios. O vínculo aponta para um grupo só.
 
 ### Considerar grupos de oportunidades é não. Cadastre o Festival Rota Sul de 29 de setembro de 2026.
 
@@ -205,7 +217,8 @@ gravei a edição com o resto. No fim, listei o comentário sem propriedade e pr
 
 ## Casos-limite
 
-- A edição já existe e o pedido é cadastrar: mostre a página, anexe o cartaz que ainda não está nos anexos da edição, e pare. Não crie outra.
+- A edição já existe e o pedido é cadastrar: mostre a página, anexe o cartaz que ainda não está nos anexos da edição, complete o cronograma por `definir-cronograma`, e pare. Não crie outra.
+- O negócio não vai participar, a agenda está ocupada ou a edição já passou: o cronograma é preenchido do mesmo jeito.
 - `Considerar grupos de oportunidades` é `sim` e não há grupo: pare e passe para `definir-grupo-de-oportunidades`. Não crie o grupo aqui.
 - `Considerar grupos de oportunidades` é `não`: grave sem grupo e não chame `definir-grupo-de-oportunidades`.
 - O mapeamento não tem o título, a data ou, com `sim`, o grupo: pare antes de criar e diga qual.
@@ -227,6 +240,7 @@ gravei a edição com o resto. No fim, listei o comentário sem propriedade e pr
 - O nome do grupo parece bastar como título da edição. Com a sugestão de título no mapeamento, o título é o valor dela, com a data e a cidade.
 - A data numérica parece bastar. O título e a resposta levam o dia da semana, calculado com a data, o horário e o fuso. A data da edição continua um intervalo válido.
 - Data anterior à `Data mínima da edição`, ou à fundação do negócio, parece válida. A propriedade não aceita.
+- A edição sem participação decidida parece dispensar o cronograma. Os prazos e os horários servem para decidir, e ficam para comparar com a próxima edição.
 - Uma propriedade ausente parece pedir para ser criada já. Esta habilidade propõe o nome, o tipo e a descrição, e cria só com o sim da pessoa.
 - Seleção, inscrição, edital e chamada parecem outra oportunidade. São conteúdo do grupo ou da edição.
 - Criar o grupo junto da edição parece um passo só. O grupo fica com `definir-grupo-de-oportunidades`.

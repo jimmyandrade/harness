@@ -296,6 +296,7 @@ flowchart LR
   revisar_inscricoes --> procurar_oportunidade
   revisar_oportunidade --> criar_ideia_de_conteudo
   revisar_oportunidade --> criar_oportunidade
+  revisar_oportunidade --> definir_cronograma
   revisar_oportunidade --> definir_empresa
   revisar_oportunidade --> definir_grupo_de_oportunidades
   revisar_oportunidade --> definir_inscricao
