@@ -3,11 +3,12 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
     - escrever-copywriting
+    - escrever-legenda-do-post
     - escrever-link
   models:
     - pedido-de-imagem-para-rede-social
@@ -92,6 +93,10 @@ Para trocar a foto de uma peça, envie uma imagem de antes e depois na mesma men
 
 Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
 
+Uma sequência de stories sai numa tabela com as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda. Toda linha tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda da tabela.
+
+Quando mostrar a tabela de novo, depois de um ajuste, ela mantém todas as colunas e todas as linhas, mesmo que só uma tenha mudado.
+
 Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
 ## Problemas comuns
@@ -110,6 +115,13 @@ Se você entregar o pedido escrito com a ferramenta de imagem disponível, a pes
 
 1. Gere por `gerar-imagem-com-ia`.
 2. Entregue a imagem revisada.
+
+### Story sem legenda na entrega
+
+Se você juntar a legenda a outra coluna ou deixá-la de fora, a pessoa publica o story sem o convite.
+
+1. Mantenha a coluna Legenda em toda tabela da sequência.
+2. Escreva a sugestão que falta antes de entregar.
 
 ### Palavra bonita que não se lê
 

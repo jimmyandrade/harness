@@ -57,6 +57,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Fills the `pedido-de-imagem-para-rede-social` template and generates through gerar-imagem-com-ia
   - Reviews contrast, spelling, format, and identity before delivering, and never invents a commercial condition
   - Shows a labeled before and after of the piece before asking to swap a photo, and checks where the photo was already published
+  - Delivers a story sequence as a table with the order, file, product tag, sticker, and a caption with an invitation for every story
   - Saves the final image as a lossless PNG at the exact size of the format, or as JPEG when the publishing API requires it, and checks it against `Aparelhos de publicação`
 - **Test Criteria**:
   - [x] The skill is present at that path

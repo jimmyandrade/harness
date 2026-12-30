@@ -127,6 +127,7 @@ flowchart LR
   criar_enquete --> usar_whatsapp_web
   criar_imagem_para_rede_social --> criar_carrossel_do_instagram
   criar_imagem_para_rede_social --> escrever_copywriting
+  criar_imagem_para_rede_social --> escrever_legenda_do_post
   criar_imagem_para_rede_social --> escrever_link
   criar_imagem_para_rede_social --> gerar_imagem_com_ia
   definir_campanha_de_conteudo --> delegar_aviso_de_plataforma
