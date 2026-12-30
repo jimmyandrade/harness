@@ -4,7 +4,7 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.6.0"
   aliases:
     - ler-perfil-social
   related:
@@ -37,6 +37,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Amostra de destaques": 3
 # `Destaques com a conta logada` é `perguntar`, `sempre`, `automático` ou `nunca`. Abrir um destaque com a conta logada pode mostrar essa conta como quem viu, para a pessoa dona do perfil. `perguntar` diz isso uma vez por leitura, com o nome da conta e o número de destaques, e espera o sim. Com o sim, segue como `automático`. `sempre` abre todos sem perguntar. `automático` abre sem perguntar a amostra e decide pelos demais. `nunca` não abre.
 "Destaques com a conta logada": "perguntar"
+# `Conta para ler` é o nome da conta que deve estar aberta na rede durante a leitura, como a da marca. Vazio: procure a conta da marca nas instruções do projeto e, sem ela, diga qual conta está aberta e pergunte uma vez.
+"Conta para ler": ""
 ```
 
 ## Instruções
@@ -47,13 +49,24 @@ Receba o canal, o perfil e o que quem chamou precisa sustentar com a leitura, co
 
 ### Passo 2
 
-Abra o perfil. Se o navegador da pessoa já abre o perfil logado, siga sem pedir login nem credencial e diga com qual conta leu. Se o canal abrir com um aviso de login, pare antes de ler e peça à pessoa que entre na conta. Diga o que o login libera, como os destaques, as legendas, os comentários e os posts além dos primeiros, e espere a resposta. Siga só depois que ela entrar ou disser que não quer entrar.
+Antes de abrir o perfil, veja qual conta está aberta na rede e compare com a `Conta para ler`. Se for outra, como a conta pessoal de quem pede:
+
+1. Abra a troca de conta da própria rede. No Instagram, fica em "Mais", "Trocar de conta".
+2. Se a `Conta para ler` está na lista, troque para ela, confira o nome da conta que abriu e só então leia. Ao terminar, volte à conta de antes.
+3. Se ela não está na lista, feche a janela sem escolher outra. Veja se outro navegador da sessão já está nela. Se não, proponha entrar nela, pelo gerenciador de senhas ou pela própria pessoa.
+4. Se o navegador que tem a `Conta para ler` não responde, avise na hora: diga que não conseguiu abrir essa conta, o motivo provável, como o navegador fechado, e peça que a pessoa o abra. Ela pode tê-lo fechado de propósito.
+5. Enquanto espera, não leia nenhum perfil por outra conta, nem os públicos. Adiante só o que não depende da rede. Avisar depois, no fim da análise, não vale como aviso.
+6. Só siga pela conta que está aberta se a pessoa disser que prefere assim, e diga isso nos limites da leitura.
+
+Nunca saia de uma conta para entrar em outra, e nunca entre numa conta da lista que não seja a `Conta para ler`: a lista pode ter contas de outras pessoas e de outros projetos. A troca não muda `Destaques com a conta logada`: quem aparece como quem viu passa a ser a marca.
+
+Abra o perfil. Se o navegador já abre o perfil logado na conta certa, siga sem pedir login nem credencial e diga com qual conta leu. Se o canal abrir com um aviso de login, pare antes de ler e peça à pessoa que entre na conta. Diga o que o login libera, como os destaques, as legendas, os comentários e os posts além dos primeiros, e espere a resposta. Siga só depois que ela entrar ou disser que não quer entrar.
 
 Com a ferramenta de credencial do gerenciador de senhas na sessão, ofereça o login por ela e espere o sim da pessoa. A pessoa aprova o item no próprio gerenciador, o valor entra direto na página e você nunca o vê, nem o código de verificação. Sem essa ferramenta, a pessoa entra pelo navegador. Nunca peça nem digite a senha da pessoa.
 
 Sem o login, leia só o que está visível e liste nos limites da leitura o que ficou de fora.
 
-Perfil privado, bloqueado ou fora do ar: diga que não leu e por quê, e pergunte se a pessoa quer trazer capturas. Não deduza nada do nome. Capturas trazidas pela pessoa seguem `reconhecer-imagem`.
+Perfil privado pode abrir para uma conta que o segue: antes de dá-lo como não lido, confirme que tentou pela `Conta para ler`. Perfil privado para ela também, bloqueado ou fora do ar: diga que não leu e por quê, e pergunte se a pessoa quer trazer capturas. Não deduza nada do nome. Capturas trazidas pela pessoa seguem `reconhecer-imagem`.
 
 ### Passo 3
 
@@ -101,6 +114,21 @@ Se você ler o perfil que abriu com aviso de login sem pedir o login antes, a le
 2. Diga o que o login libera.
 3. Sem o login, liste nos limites da leitura o que ficou de fora.
 
+### Leitura pela conta pessoal
+
+Se você abrir a rede e ler sem olhar a conta, a leitura sai pela conta pessoal de quem pede, e é ela que aparece para a outra pessoa.
+
+1. Confira a conta antes do primeiro perfil.
+2. Troque para a `Conta para ler`. Se não conseguir, avise e espere, sem ler por outra conta.
+3. Diga com qual conta leu.
+
+### Perfil privado dado como fechado
+
+Se você ler um perfil privado por uma conta que não o segue, a análise diz que não há o que ver, e a conta da marca via tudo.
+
+1. Confira se a leitura saiu pela `Conta para ler`.
+2. Só depois diga que o perfil é privado.
+
 ### Destaque lido pelo título
 
 Se você descrever o conteúdo de um destaque pelo nome dele ou pela edição que ele arquiva, a leitura afirma o que não viu.
@@ -147,6 +175,7 @@ O perfil abriu com aviso de login, e a pessoa entrou pelo gerenciador de senhas.
 
 - O aviso de login parece só uma janela a fechar. O grid inicial ainda carrega por baixo, mas os destaques, as legendas e os comentários não abrem sem a conta.
 - A ferramenta de credencial do gerenciador de senhas parece valer em qualquer navegador da sessão. Ela age só no navegador da própria pessoa, não no embutido no aplicativo, e pode estar sem conexão com o gerenciador. Sem ela, a pessoa entra pela aba.
+- O navegador da sessão parece ter as mesmas contas do navegador da pessoa. Cada um guarda as suas: a conta da marca pode estar em um e faltar no outro.
 - O destaque aberto parece lido. No navegador embutido no aplicativo os quadros podem abrir pretos, e o título do destaque não diz o que há nele.
 
 ## Scripts disponíveis

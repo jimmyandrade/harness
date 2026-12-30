@@ -4,7 +4,7 @@ description: Coleta e registra quem viu, curtiu, respondeu à caixinha ou votou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   related:
     - capturar-perfil-social
     - contornar-falha-de-ferramenta
@@ -62,7 +62,9 @@ O espelhamento do celular é o último recurso automático: cada tela é uma ima
 
 ### Passo 3
 
-Abra a rede no navegador em que a pessoa já entrou com a conta dona do story e leia pelo script de `Scripts disponíveis`. Não é preciso abrir o story. Uma tela de login segue `usar-gerenciador-de-senhas`.
+Abra a rede no navegador em que a pessoa já entrou com a conta dona do story. Confira o nome da conta aberta antes de ler: se for outra, como a pessoal, troque pela regra do Passo 2 de `capturar-perfil-social`, com a conta dona do story como `Conta para ler`. Sem ela, proponha o login e espere: outra conta não vê quem interagiu, e a lista vazia não quer dizer que ninguém viu.
+
+Com a conta certa, leia pelo script de `Scripts disponíveis`. Não é preciso abrir o story. Uma tela de login segue `usar-gerenciador-de-senhas`.
 
 O script compara o que leu com o total da plataforma. Leitura incompleta não é registrada como completa: leia de novo uma vez e, se continuar, diga quantas pessoas faltaram. Se a rede limitar ou pedir uma verificação, pare e avise. Não insista.
 
@@ -108,6 +110,8 @@ Leia o modelo de saída `registro-de-enquete` quando for gerar a saída de um vo
 ### Passo 7
 
 Releia o banco e confira, por story e por tipo, que o número de linhas bate com a coleta. Diga o que foi registrado, o que ficou sem data e o que não foi lido, com o link do banco.
+
+Quando a coleta traz votos ou respostas à caixinha, a contagem não encerra o pedido: na mesma resposta, siga o Passo 9 de `criar-enquete` e entregue o parecer do que as respostas ensinaram.
 
 A lista tem dados de pessoas. Não a publique, não a mande a outro serviço e apague o arquivo da coleta quando o registro terminar.
 
