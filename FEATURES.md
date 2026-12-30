@@ -32,7 +32,7 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with sources `./plugins/finance` and `./plugins/retail`, `strict: false`, skills from `./skills/`, and its dependencies. Neither has its own `plugin.json`, because the plugin sync of a claude.ai organization rejects a nested one
   - Agents load from the default `agents/` folder of each plugin
   - Each one keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
-  - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, and closing. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
+  - Finance holds entries, accounts, obligations, reconciliation, cash flow, statements, closing, and official certificates. Retail holds sales, customers, stock, prices, store publishing, store policies, and the displays and stand funnel of physical contact points. A skill that serves both, such as `pesquisar-compra`, stays in the core
   - ADR 0047 moved into them the skills of cards, fixed assets, tax codes, food delivery orders, prices, and stock in the channels
   - A Cursor project that links `node_modules/harness/.agents/skills` no longer sees the moved skills, since the link covers only that folder
 - **Test Criteria**:
@@ -113,6 +113,18 @@ Core skills are in `.agents/skills/FEATURES.md`, and how they relate is in `.age
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/contacts`, `strict: false`, skills from `./skills/`, and the core as dependency
   - Depends on `data` and `places`, and the plugins that record a company or a person in more than one skill depend on it
   - Does not depend on `voice`, so a project does not start the vocabulary server to keep a contact
+  - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
+- **Test Criteria**:
+  - [x] The marketplace lists the plugin with the core as dependency
+  - [x] A skill name lives in one folder only
+
+### legal
+- **Stability**: experimental
+- **Description**: Area plugin with the skill of contracts and the agents of legal opinions and trademarks (#884)
+- **Properties**:
+  - Listed in `.claude-plugin/marketplace.json` with source `./plugins/legal`, `strict: false`, skills from `./skills/`, and the core as dependency
+  - Has the agents `assessoria-juridica` and `propriedade-industrial`, as ADR 0066 decides
+  - Depends on `contacts`, because the parties of a contract come from the lists of companies and people
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
 - **Test Criteria**:
   - [x] The marketplace lists the plugin with the core as dependency

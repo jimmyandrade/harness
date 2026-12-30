@@ -19,6 +19,7 @@ const AREAS: Record<string, string[]> = {
   home: ["core"],
   voice: ["core"],
   music: ["core", "data"],
+  legal: ["core", "contacts"],
   contacts: ["core", "data", "places"],
   connections: ["core"],
   places: ["core", "data"],
@@ -434,6 +435,17 @@ test("the example of a business harness lists and enables skill-authoring, which
   assert.equal(read(".claude/settings.json").enabledPlugins["skill-authoring@example"], true)
 })
 
+test("the legal plugin has the skill and the agents of contracts and trademarks, and finance issues the official documents (#884)", () => {
+  const moved: Record<string, string[]> = {
+    legal: ["definir-contrato"],
+    finance: ["emitir-documento-oficial"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
 test("the engineering plugin keeps the models that only its skills use", () => {
   for (const model of ["descricao-do-pr", "evidencia-visual-do-pr", "issue-do-github"]) {
     assert.ok(existsSync(join(ROOT, `plugins/engineering/assets/templates/${model}.md`)), model)
@@ -495,6 +507,17 @@ test("the retail plugin has the visual-merchandising agent, with the display ski
 test("the voice plugin has the agent of cultural references, loaded from its own agents folder (#884)", () => {
   assert.ok(agentFiles("plugins/voice/agents").includes("curadoria-de-referencias-culturais.md"))
   assert.ok(agentSkills("plugins/voice/agents/curadoria-de-referencias-culturais.md").includes("escrever-link"))
+})
+
+test("the legal plugin has the agents of the law and of trademarks, and no skill looks for them in the core (#884)", () => {
+  assert.deepEqual(agentFiles("plugins/legal/agents").sort(), ["assessoria-juridica.md", "propriedade-industrial.md"])
+  assert.ok(agentSkills("plugins/legal/agents/assessoria-juridica.md").includes("definir-contrato"))
+  const core = agentFiles("plugins/core/agents").map((name) => `core:${name.replace(".md", "")}`)
+  const cited = readdirSync(join(ROOT, "plugins"))
+    .filter((plugin) => existsSync(join(ROOT, `plugins/${plugin}/skills`)))
+    .flatMap((plugin) => folders(`plugins/${plugin}/skills`).map((name) => `plugins/${plugin}/skills/${name}/SKILL.md`))
+    .flatMap((path) => [...readFileSync(join(ROOT, path), "utf8").matchAll(/^"Agente[^"]*": "(core:[a-z-]+)"$/gm)].map((match) => match[1] ?? ""))
+  assert.deepEqual(cited.filter((name) => !core.includes(name)), [])
 })
 
 test("the relationship plugin has the community and customer experience agents", () => {

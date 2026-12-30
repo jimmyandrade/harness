@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - definir-aplicacao-textil
     - definir-composicao-textil
@@ -27,8 +27,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Edição da NBR NM ISO 3758": "2026"
 # `Edição citada pelo regulamento técnico` é o ano da edição que o regulamento técnico de etiquetagem têxtil em vigor cita. Quando o regulamento passar a citar outra edição, mude este valor.
 "Edição citada pelo regulamento técnico": "2013"
-# `Agente de norma ou lei` confirma o sentido de um símbolo ou uma regra do regulamento, com o item e a fonte. Vazio, a dúvida volta à pessoa como ponto em aberto.
-"Agente de norma ou lei": "core:assessoria-juridica"
+# `Agente de norma ou lei` confirma o sentido de um símbolo ou uma regra do regulamento, com o item e a fonte. Vazio, ou sem o plugin dele instalado, a dúvida volta à pessoa como ponto em aberto.
+"Agente de norma ou lei": "legal:assessoria-juridica"
 # Nomes de banco e de propriedade: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
 # `Onde gravar os cuidados` é `variante` ou `tecido e aplicação`. Com `variante`, a variante tem uma propriedade por processo de cuidado. Com `tecido e aplicação`, o cuidado fica no tecido e na aplicação, e o da variante é calculado das partes, com o padrão do projeto no processo que nenhuma parte define.
 "Onde gravar os cuidados": "variante"

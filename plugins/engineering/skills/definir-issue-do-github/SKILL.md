@@ -4,7 +4,7 @@ description: Abre, revisa, edita e traduz issues do GitHub pelo modelo e no idio
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.4"
+  version: "0.11.5"
   aliases:
     - definir-issue
   related:
@@ -26,8 +26,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Idioma da issue": "português do Brasil"
 # `Material sem artifact` é `perguntar`, `descrição` ou `comentário`: onde vai o material de apoio quando não dá para criar artifact.
 "Material sem artifact": "perguntar"
-# `Agente de norma ou lei` é o agente que confirma uma regra de norma, lei ou regulamento, com o item e a fonte. Vazio, a regra entra na issue como ponto em aberto.
-"Agente de norma ou lei": "core:assessoria-juridica"
+# `Agente de norma ou lei` é o agente que confirma uma regra de norma, lei ou regulamento, com o item e a fonte. Vazio, ou sem o plugin dele instalado, a regra entra na issue como ponto em aberto.
+"Agente de norma ou lei": "legal:assessoria-juridica"
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
