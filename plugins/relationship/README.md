@@ -17,6 +17,7 @@ flowchart LR
     definir_feedback_de_cliente["definir-feedback-de-cliente"]
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
+    responder_pesquisa_de_feedback["responder-pesquisa-de-feedback"]
   end
   subgraph contacts["contacts"]
     definir_negociacao["definir-negociacao"]
@@ -49,6 +50,7 @@ flowchart LR
   end
   subgraph opportunities["opportunities"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
+    inscrever_na_oportunidade["inscrever-na-oportunidade"]
   end
   subgraph retail["retail"]
     definir_cliente_da_loja["definir-cliente-da-loja"]
@@ -117,4 +119,10 @@ flowchart LR
   registrar_atendimento --> procurar_fonte_de_dados
   registrar_atendimento --> procurar_venda
   registrar_atendimento --> transcrever_audio_e_video
+  responder_pesquisa_de_feedback --> consultar_vocabulario
+  responder_pesquisa_de_feedback --> definir_feedback_de_cliente
+  responder_pesquisa_de_feedback --> inscrever_na_oportunidade
+  responder_pesquisa_de_feedback --> ler_conversa_no_whatsapp
+  responder_pesquisa_de_feedback --> procurar_fonte_de_dados
+  responder_pesquisa_de_feedback --> redigir_com_tom_de_voz
 ```

@@ -63,3 +63,17 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
 - **Properties**:
   - Lives at `plugins/relationship/skills/registrar-atendimento/SKILL.md`
 - **Test Criteria**:
+
+### responder-pesquisa-de-feedback
+- **Stability**: experimental
+- **Description**: Answer, on behalf of the company, a feedback survey that an organization, a supplier, or a partner sent
+- **Properties**:
+  - Lives at `plugins/relationship/skills/responder-pesquisa-de-feedback/SKILL.md`
+  - Reads every question on every page before writing an answer, and submits nothing while reading
+  - Takes the opinions from what the team already said, and marks as a suggestion a score that nobody gave
+  - Shows every answer, says what could identify the company in an anonymous survey, and submits only after a yes to the submission
+  - Records the time and the answers in a comment on the page of the event, the purchase, or the partner
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses an application, the feedback of a customer, and creating a poll
+  - [ ] A second real survey is answered with the skill
