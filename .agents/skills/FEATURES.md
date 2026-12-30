@@ -38,22 +38,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses the visual proof of a pull request and uploading the image
 
-### comunicar-novidade-do-produto
-- **Stability**: experimental
-- **Description**: Decide whether merged work brings anything new for the people who use the product and, when it does, write the announcement without technical terms
-- **Properties**:
-  - Lives at `.agents/skills/comunicar-novidade-do-produto/SKILL.md`
-  - Reads the audience, who publishes, the channel, and the language of the announcement from the project instructions
-  - When it has to ask who publishes or the channel, offers only the channels the project instructions name, and puts the option of not announcing last
-  - Reads each pull request of a merge or a period, and decides by the diff, not by the commit type
-  - Without anything new for the audience, says so and writes no announcement, even when asked for one
-  - Writes what changes in practice, where people notice it, who is affected, what to do, and from when
-  - Shows the text and asks before publishing to a channel it can reach; otherwise hands the text over to copy
-- **Test Criteria**:
-  - [x] A day of 21 maintenance pull requests yields no announcement
-  - [ ] A period with a visible change yields an announcement without technical terms
-  - [ ] Without a publisher or a channel in the project instructions, the question suggests no channel and puts not announcing last
-
 ### configurar-harness-de-negocio
 - **Stability**: experimental
 - **Description**: Set up a new business harness by following the core runbooks in order, including the sync of the skills with Notion, and check each screen from the person's screenshot. The core is already set up and is not a target
@@ -102,21 +86,6 @@ How these skills relate is in `README.md`, in this folder.
   - [x] The skill is present at that path
   - [x] The description refuses writing a skill, a playbook, a user story, and a task
 
-### definir-local-fisico
-- **Stability**: experimental
-- **Description**: Confirm the physical place of an event or contact point: space name, full address, venue company, and locality
-- **Properties**:
-  - Lives at `.agents/skills/definir-local-fisico/SKILL.md`
-  - Reads the company list, the locality list, and their property names from the data mapping of the project
-  - Asks when the space name or the full address is missing, and never deduces the address
-  - Searches the venue company by name and spellings, asks before registering a missing one through definir-empresa, and only then links it
-  - Validates the locality of the place against the locality of the company, and records and confirms a conflict before writing
-  - Sends a city that is missing from the locality list to definir-localidade-geografica, and never uses the state as an approximation
-  - Keeps a room, stage, auditorium, or stall as a page in the space list linked to the venue company, never as a select option, registers every space the source lists without repeating existing ones, and states the limitation and asks where to keep it when the mapping has no such list
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses registering the company itself, the city, state, or country, the trip, the calendar, and the opportunity
-
 ### definir-empresa
 - **Stability**: experimental
 - **Description**: Register, update, validate, or consolidate a company, including a supplier
@@ -154,24 +123,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [ ] Instructions over the body token limit end under it, with every moved passage reachable from its destination
   - [ ] A parameter added for two skills lands in `Global` under the exact key the skills read
-
-### definir-localidade-geografica
-- **Stability**: experimental
-- **Description**: Register, review, or fix a country, state, or city in the locations list
-- **Properties**:
-  - Lives at `.agents/skills/definir-localidade-geografica/SKILL.md`
-  - Reads the list and its property names from the data mapping of the project, and stops before writing when the name, the type, or the parent is missing from it
-  - Checks for a duplicate through identificar-duplicata before creating, and updates or relates the existing page instead
-  - Keeps each page under the level right above it through the parent, country, state, city by default, and fixes an empty or wrong parent before finishing
-  - Reads the hierarchy levels from the `Níveis da hierarquia` parameter or detects them in the workspace, so a business may add a planet, a continent, or a region, and limits a level to some countries through `Níveis só em certos países`
-  - When the list is not in the data mapping, searches the connected workspace for it, confirms when several match, and asks whether to create it or where it is when none does, instead of stopping
-  - Requires ISO 3166-1 on a country and ISO 3166-2 on a state, and leaves the city code optional
-  - Names a state and a city by the project parameters `Padrão do nome do estado` and `Padrão do nome da cidade`
-  - When a mentioned city is missing, asks its opportunity priority and creates it with that priority and the state as parent, and never uses the state as an approximation
-  - Records the source and the pending doubt in the notes when the source is partial
-- **Test Criteria**:
-  - [x] The skill is present at that path
-  - [x] The description refuses only checking existence, spelling, merging, the physical venue or company, and deleting
 
 ### definir-negociacao
 - **Stability**: experimental
@@ -304,21 +255,6 @@ How these skills relate is in `README.md`, in this folder.
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the article, the post-mortem, and fixing code
-
-### liberar-espaco-em-disco
-- **Stability**: experimental
-- **Description**: Free disk space on a Mac without losing a file, only from caches that rebuild themselves
-- **Properties**:
-  - Lives at `.agents/skills/liberar-espaco-em-disco/SKILL.md`
-  - Does not sync to Notion, because it needs a shell
-  - Measures free space and swap first, then the known folders in the background, one level deeper in the largest
-  - Sorts each item into a cache that rebuilds itself, a cache its app clears better, or a file of the person, which it only sizes
-  - Never deletes by itself: hands over the delete command for the person to run, even after a yes
-  - Measures again after each cleanup and reports the space freed against the baseline
-  - Explains that Activity Monitor totals bytes written since boot and that swap moves free space up and down
-- **Test Criteria**:
-  - [ ] Only caches that rebuild themselves are proposed for deletion, and the person's files show only their size
-  - [ ] The agent hands over the delete command and deletes nothing itself
 
 ### mencionar-pessoa
 - **Stability**: experimental

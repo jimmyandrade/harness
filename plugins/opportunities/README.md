@@ -34,8 +34,6 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
-    definir_local_fisico["definir-local-fisico"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -79,6 +77,10 @@ flowchart LR
   end
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+  end
+  subgraph places["places"]
+    definir_local_fisico["definir-local-fisico"]
+    definir_localidade_geografica["definir-localidade-geografica"]
   end
   subgraph production["production"]
     abrir_vendas_na_tiqueteira["abrir-vendas-na-tiqueteira"]

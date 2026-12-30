@@ -12,21 +12,17 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph core["Core"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
-    comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
     definir_empresa["definir-empresa"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
-    definir_local_fisico["definir-local-fisico"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     emitir_documento_oficial["emitir-documento-oficial"]
     investigar_problema["investigar-problema"]
-    liberar_espaco_em_disco["liberar-espaco-em-disco"]
     mencionar_pessoa["mencionar-pessoa"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
@@ -36,17 +32,12 @@ flowchart LR
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
-  definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
-  definir_local_fisico --> definir_empresa
-  definir_local_fisico --> definir_localidade_geografica
-  definir_localidade_geografica --> definir_empresa
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_perfil_social --> definir_empresa
   definir_perfil_social --> definir_pessoa
   definir_pessoa --> definir_empresa
-  definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> mencionar_pessoa
   investigar_problema --> definir_artigo_da_base_de_conhecimento

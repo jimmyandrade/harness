@@ -13,12 +13,13 @@ const AREAS: Record<string, string[]> = {
   retail: ["core", "data"],
   travel: ["core", "calendar"],
   content: ["core", "voice", "data"],
-  opportunities: ["core", "messages", "calendar", "tasks", "data"],
+  opportunities: ["core", "messages", "calendar", "tasks", "data", "places"],
   photos: ["core"],
   relationship: ["core", "voice", "messages", "data"],
   home: ["core"],
   voice: ["core"],
   music: ["core", "data"],
+  places: ["core", "data"],
   data: ["core"],
   tasks: ["core", "calendar", "data"],
   production: ["core"],
@@ -136,6 +137,7 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
     "avaliar-atualizacoes-de-dependencia",
     "classificar-melhoria-tecnica",
     "comparar-interface-com-o-design",
+    "comunicar-novidade-do-produto",
     "criar-commit",
     "criar-copia-de-trabalho",
     "criar-pull-request",
@@ -149,6 +151,7 @@ test("the engineering plugin has the skills of code, pull requests, and reviews,
     "fechar-pull-request",
     "levantar-ambiente-do-repositorio",
     "levantar-contexto-do-pull-request",
+    "liberar-espaco-em-disco",
     "limpar-copias-de-trabalho",
     "mesclar-pull-request",
     "pedir-revisao-de-pr-no-slack",
@@ -364,6 +367,17 @@ test("amounts of money sit in finance, links under suspicion and browser text in
     finance: ["escrever-valor-monetario"],
     messages: ["formatar-texto-no-navegador", "verificar-origem-do-link"],
     opportunities: ["definir-recurso-de-aprendizado"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+})
+
+test("the places plugin has the skills of cities and venues, and engineering the product news and the disk space (#884)", () => {
+  const moved: Record<string, string[]> = {
+    places: ["definir-local-fisico", "definir-localidade-geografica"],
+    engineering: ["comunicar-novidade-do-produto", "liberar-espaco-em-disco"],
   }
   for (const [plugin, names] of Object.entries(moved)) {
     const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []

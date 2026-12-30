@@ -41,7 +41,6 @@ flowchart LR
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_empresa["definir-empresa"]
-    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
@@ -77,6 +76,9 @@ flowchart LR
     criar_ponto_de_contato["criar-ponto-de-contato"]
     definir_inscricao["definir-inscricao"]
     organizar_ponto_de_contato["organizar-ponto-de-contato"]
+  end
+  subgraph places["places"]
+    definir_localidade_geografica["definir-localidade-geografica"]
   end
   subgraph retail["retail"]
     conciliar_venda["conciliar-venda"]
