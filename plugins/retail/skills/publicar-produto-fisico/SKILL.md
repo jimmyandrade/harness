@@ -4,13 +4,14 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.31.2"
+  version: "0.32.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
     - anexar-arquivo-no-notion
     - enquadrar-foto-de-produto
     - escrever-texto-de-produto
+    - gerar-foto-de-moda
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
     - publicar-produto-fisico-na-blackzap
@@ -51,6 +52,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
+Cadastrar é ir até o fim, para a pessoa só revisar e dar o retorno. Rascunho com nome, preço, SKU, peso e estoque não é cadastro pronto.
+
 O registro de produtos do projeto manda: nome, descrição, preço, custo, tamanhos e SKU saem dele, e o canal é o destino. A quantidade em estoque segue `sincronizar-estoque-dos-canais`. Sem o registro do produto, pergunte uma vez. Não invente nome, tamanho, preço, custo nem SKU: o que falta no registro segue os três parágrafos abaixo. O custo que a pessoa não deu na hora entra vazio, e a resposta diz que falta.
 
 Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações de nome, com `identificar-duplicata`: produto renomeado guarda o nome antigo nelas.
@@ -63,7 +66,7 @@ O registro é a fonte da verdade e guarda toda informação possível do produto
 
 O nome comercial do material, o código do artigo, a fabricante e a fornecedora seguem `escrever-texto-de-produto`: antes de enviar, procure cada um em todo texto público e avise o que achar.
 
-Um campo que o canal pede, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes nem na fonte das fotos: não invente e não pule. Pergunte à pessoa, uma vez e com todos os campos que faltam, e grave a resposta no registro antes de publicar ou junto com a publicação.
+Um campo que o canal aceita, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes, na fonte das fotos nem no que a pessoa disse: não invente e não pule. Pergunte tudo o que falta numa lista só, no começo ou junto da entrega, nunca depois de dizer que está pronto, e grave a resposta no registro.
 
 Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 
@@ -87,7 +90,9 @@ Nunca leia nem copie o cookie ou o token da sessão para chamar de fora da pági
 
 A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo adaptador, sem baixar à mão: `setPicture` troca a de uma variante e confere, numa chamada. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
 
-Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal. Sem foto na fonte, cadastre sem foto e diga que falta.
+Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal.
+
+Sem foto aprovada, ou com foto que não é fiel à peça, gere outra na mesma passada por `gerar-foto-de-moda`, que pede o sim para o custo, e entregue-a para revisão. Até a aprovação ela fica só no rascunho, nunca num produto no ar. Sem o plugin `fashion`, diga que a foto falta.
 
 Se a foto aprovada não for o ícone e a capa do produto, das variantes e das unidades no registro, siga `anexar-arquivo-no-notion`, sem esperar o pedido.
 
@@ -99,7 +104,7 @@ A foto vai no formato que `enquadrar-foto-de-produto` dá.
 
 O canal guarda cópia da foto: foto trocada na fonte depois não chega sozinha. Diga isso e regrave quando a pessoa pedir.
 
-A descrição de cada canal sai do registro adaptada por `escrever-texto-de-produto`, que lê se o canal aceita texto rico.
+A descrição de cada canal sai do registro adaptada por `escrever-texto-de-produto`, que lê se o canal aceita texto rico. Sem descrição aprovada, escreva a proposta, ponha-a no rascunho e marque-a no registro como pendente de aprovação: ela só vai ao ar com o sim.
 
 ### Passo 4
 
@@ -121,7 +126,7 @@ Leia `unexpected` depois de cada `update`: um campo nele diz que o canal gravou 
 
 Depois de gravar, rode `verify` com os campos do registro e confira a foto de cada variante do produto pelo que a leitura devolve. Diga o que foi gravado, o que voltou diferente e por quê, e mande o link do produto no painel do canal.
 
-Diga ao fim o que o canal aceita e o registro não tem, como o GTIN, o alerta de estoque mínimo e a categoria. Siga o Passo 1: pergunte o valor, recomende a propriedade e peça o OK, sem criá-la.
+Antes de dizer que está pronto, leia a lista inteira de campos que o canal aceita e preencha cada um que o registro, as fotos ou a pessoa respondem. Liste cada campo que ficou vazio, como o GTIN e o alerta de estoque mínimo, com o motivo, mesmo o que não se aplica. O que falta segue o Passo 1.
 
 O estoque segue `sincronizar-estoque-dos-canais`: diga que ele pode divergir até a próxima sincronização. Venda cobrada no canal segue `lancar-venda`.
 
@@ -154,18 +159,6 @@ O que pede julgamento só num canal fica aqui ou na habilidade do canal. O Merca
 A BlackZAP e a Shopify têm cada uma a própria habilidade, `publicar-produto-fisico-na-blackzap` e `publicar-produto-fisico-na-shopify`, com o que é julgamento só dela, como o slug na Shopify.
 
 ## Problemas comuns
-
-### Foto baixada e subida à mão
-
-Se você baixar a foto e subir de novo pelo seletor, a pessoa tem trabalho que a fonte já resolvia.
-
-1. Copie da fonte com `setPicture`.
-
-### Foto só na variante nova
-
-Se você gravar a foto só na variante que está publicando, as outras do mesmo produto ficam sem imagem no canal.
-
-1. Siga o Passo 3 em todas as variantes do produto no canal.
 
 ### Produto achado só pelo título
 
@@ -209,13 +202,13 @@ Se você gravar um SKU que começa em hífen, tem acento ou repete o de outro pr
 1. Passe o SKU por `isValidSku` antes de gravar.
 2. Inválido: grave sem SKU e diga o que falta no registro.
 
-### Campo do canal vazio no registro
+### Cadastro entregue pela metade
 
-Se você publicar sem o peso ou sem as medidas que o canal exige, ou inventar o valor, o canal recusa o produto ou fica com um dado falso, e o registro continua incompleto para o próximo canal.
+Se você disser que está pronto com campo, foto ou descrição em branco, ou inventar o valor, a pessoa acha as faltas uma a uma, e o canal recusa o produto ou guarda um dado falso.
 
-1. Leia todas as propriedades do produto e das variantes antes de preencher o canal.
-2. Pergunte o que falta e grave a resposta no registro, ou num comentário datado se faltar a propriedade.
-3. Recomende a propriedade e peça o OK, sem criá-la.
+1. Leia a lista de campos do canal e todas as propriedades do registro antes de entregar.
+2. Gere a foto e escreva a descrição que faltam, para a pessoa revisar.
+3. Pergunte o resto numa lista só e grave a resposta no registro.
 
 ### Produto excluído para sair do ar
 
@@ -238,10 +231,6 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### lance o Colete Asa Curta 16-bit P no Mercado Pago, com a foto do Shopify
 
 Carreguei o `port.js` e o adaptador do Mercado Pago na página do painel. O `find` não achou o SKU. Li o limite de fotos do canal no banco dos canais de venda, que era 1, copiei a única foto da loja virtual com `uploadPicture` e criei, com variações, o "Colete Asa Curta 16-bit" com a variação P, a descrição, o preço, o custo e o SKU. O `verify` não achou diferença. A quantidade ficou para `sincronizar-estoque-dos-canais`. Disse que o registro não tem GTIN nem alerta de estoque mínimo.
-
-### cadastre os produtos da planilha no Mercado Pago
-
-Listei o catálogo e montei cada produto que faltava com o preço da coluna que a pessoa indicou. Subi a foto da loja virtual quando havia e gravei em lotes de uns 10. Gravei sem SKU o que o registro repetia em produtos diferentes. Reli a lista inteira, por página, e disse o que ficou sem foto, sem descrição e sem SKU.
 
 ## Casos-limite
 

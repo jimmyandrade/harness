@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -54,6 +54,10 @@ Quando o pedido é só mudar a proporção, o tamanho ou a posição de uma foto
 Antes de gerar, analise as imagens e leia a peça: modelagem, cores, estampa, caimento, categoria, ocasião de uso e detalhes de construção. Preserve cor, estampa, textura, escala e posição como estão. O nome e o material de cada peça vêm do registro do produto e do que a pessoa disse, nunca só da imagem, onde renda parece crochê. Sem o material no registro, procure o tecido da peça por `definir-tecido`, mostre o candidato e peça a confirmação antes de gerar; sem candidato, pergunte. Não invente característica que não aparece na imagem nem foi dita.
 
 Confirme o fechamento, se é botão, zíper, os dois ou outro aviamento, e não os confunda mesmo com a imagem pouco nítida. Na dúvida sobre fechamento, bolso, gola ou decote, pergunte se há bolso, quantos e onde, e se a gola é assimétrica. Enquanto não houver confirmação, não crie bolso nem simetria. O mesmo vale para etiqueta externa: confirme se a peça tem uma e onde, e o pedido só manda preservar a que foi confirmada.
+
+Em cada ponto de reforço, como canto de bolso, passante e base da braguilha, amplie a foto real e diga se há travete, que é costura densa em linha, ou rebite, que é metal. A geração põe rebite em jeans por conta própria. O pedido nomeia o que a peça tem, com a cor da linha ou do metal, e a revisão confere cada ponto. Foto que não deixa ver: pergunte antes de gerar.
+
+Separe o que é da peça do que é da foto. Amarrotado e dobra de quem guardou ou estendeu a peça não fazem parte do produto, e a geração os suaviza. Lavagem, desgaste, desbotado, plissado e textura do tecido são da peça e ficam. Na dúvida se uma marca é vinco de uso ou da foto, pergunte.
 
 Antes de gerar, leia as características de fotografia da peça registradas nos comentários da página do produto e nas observações de fidelidade das fotos já avaliadas, e leve-as no pedido. O pedido ao modelo de imagem leva o material de cada peça como o registro o dá.
 
@@ -109,6 +113,8 @@ No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma
 
 ### Passo 8
 
+Com duas versões ou mais, mostre a cartela que `gerar-imagem-com-ia` manda, sempre com a foto real da peça na primeira coluna. As linhas de detalhe trazem fechamento, bolsos, cantos de bolso, aviamentos, barra e etiqueta, e a resposta diz a diferença entre as versões e qual delas a peça real confirma.
+
 Leia o modelo de saída `revisao-de-foto-de-moda` quando for gerar a saída. Revise por ele antes de salvar como aprovada e registre por ele, com o sim da pessoa ao que ele pede.
 
 ## Problemas comuns
@@ -147,6 +153,14 @@ Se você esconder uma falha de geração com um acabamento, um bolso ou um botã
 
 1. Trate como falha de fidelidade.
 2. Peça referência ou confirmação.
+
+### Versões mostradas em separado
+
+Se você mandar uma versão só, ou cada uma num link, a pessoa aprova uma sem saber o que muda na outra, e um rebite que a peça não tem passa sem ninguém ver.
+
+1. Monte a cartela com a foto real e todas as versões.
+2. Compare cada detalhe ampliado com a foto real antes de escrever a diferença.
+3. Diferença já registrada que a cartela desmente: corrija as observações de fidelidade, com o motivo.
 
 ## Exemplos de entrada e saída
 

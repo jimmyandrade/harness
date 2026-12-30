@@ -179,6 +179,9 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
 - **Properties**:
   - Lives at `plugins/fashion/skills/gerar-foto-de-moda/SKILL.md`, and starts at version 0.1.0
   - Generates through gerar-imagem-com-ia and reviews with the `revisao-de-foto-de-moda` template
+  - Tells a thread bartack from a metal rivet at every reinforcement point, and asks when the photo does not show it
+  - Smooths the creases that come from how the piece was photographed, and keeps the wash, the wear, and the texture of the piece
+  - Shows two versions or more on one comparison sheet, next to the real photo, with enlarged details and the difference in words
   - Uses only real faces and bodies unless `Pessoa modelo gerada por IA` is `sim`
 - **Test Criteria**:
   - [x] The skill is present at that path
