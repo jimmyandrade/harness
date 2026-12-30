@@ -45,6 +45,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Stops before the button that publishes, because it accepts the terms and the charge
   - Reads the ad on the platform after an approval notice, and says what differs from the draft
   - Does not create the artwork, plan the content campaign, or publish the ad
+  - Reads the delivery while the ad runs, and warns when an active ad is barely shown
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A whole ad is set up with the skill
