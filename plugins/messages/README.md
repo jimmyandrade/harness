@@ -44,12 +44,6 @@ flowchart LR
     usar_whatsapp_web["usar-whatsapp-web"]
     verificar_origem_do_link["verificar-origem-do-link"]
   end
-  subgraph core["Core"]
-    definir_empresa["definir-empresa"]
-    definir_negociacao["definir-negociacao"]
-    definir_pessoa["definir-pessoa"]
-    mencionar_pessoa["mencionar-pessoa"]
-  end
   subgraph calendar["calendar"]
     convidar_para_evento["convidar-para-evento"]
     definir_agenda["definir-agenda"]
@@ -59,6 +53,12 @@ flowchart LR
   end
   subgraph connections["connections"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_pessoa["definir-pessoa"]
+    mencionar_pessoa["mencionar-pessoa"]
   end
   subgraph content["content"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]

@@ -24,7 +24,7 @@ flowchart LR
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
     validar_plano_de_vocabulario["validar-plano-de-vocabulario"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_empresa["definir-empresa"]
     definir_negociacao["definir-negociacao"]
     definir_perfil_social["definir-perfil-social"]

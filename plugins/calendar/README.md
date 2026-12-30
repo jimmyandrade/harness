@@ -26,7 +26,7 @@ flowchart LR
     revisar_uso_do_tempo["revisar-uso-do-tempo"]
     sincronizar_cronograma["sincronizar-cronograma"]
   end
-  subgraph core["Core"]
+  subgraph contacts["contacts"]
     definir_pessoa["definir-pessoa"]
   end
   subgraph finance["finance"]

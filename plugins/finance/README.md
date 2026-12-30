@@ -38,18 +38,18 @@ flowchart LR
     registrar_ciclo_do_ativo["registrar-ciclo-do-ativo"]
     revisar_financas["revisar-financas"]
   end
-  subgraph core["Core"]
-    definir_empresa["definir-empresa"]
-    definir_negociacao["definir-negociacao"]
-    definir_perfil_social["definir-perfil-social"]
-    definir_pessoa["definir-pessoa"]
-  end
   subgraph calendar["calendar"]
     definir_agenda["definir-agenda"]
     procurar_data_significativa["procurar-data-significativa"]
   end
   subgraph connections["connections"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+  end
+  subgraph contacts["contacts"]
+    definir_empresa["definir-empresa"]
+    definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
+    definir_pessoa["definir-pessoa"]
   end
   subgraph content["content"]
     comentar_em_post["comentar-em-post"]

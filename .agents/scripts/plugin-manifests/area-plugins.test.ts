@@ -8,28 +8,29 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 
 /** Every area plugin and what it depends on. Each one holds skills, agents, or both, and the core loads none of them, so a project carries only the catalog it enables (#884). A plugin that writes in the voice of the brand in most of its work also depends on `voice`, and one that works through conversations depends on `messages`. */
 const AREAS: Record<string, string[]> = {
-  fashion: ["core", "data"],
-  finance: ["core", "data"],
-  retail: ["core", "data", "connections"],
+  fashion: ["core", "data", "contacts"],
+  finance: ["core", "data", "contacts"],
+  retail: ["core", "data", "connections", "contacts"],
   travel: ["core", "calendar"],
-  content: ["core", "voice", "data", "connections"],
-  opportunities: ["core", "messages", "calendar", "tasks", "data", "places"],
+  content: ["core", "voice", "data", "connections", "contacts"],
+  opportunities: ["core", "messages", "calendar", "tasks", "data", "places", "contacts"],
   photos: ["core"],
-  relationship: ["core", "voice", "messages", "data"],
+  relationship: ["core", "voice", "messages", "data", "contacts"],
   home: ["core"],
   voice: ["core"],
   music: ["core", "data"],
+  contacts: ["core", "data", "places"],
   connections: ["core"],
   places: ["core", "data"],
   data: ["core"],
   tasks: ["core", "calendar", "data"],
   production: ["core"],
   engineering: ["core", "tasks"],
-  messages: ["core", "calendar", "tasks", "data"],
+  messages: ["core", "calendar", "tasks", "data", "contacts"],
   calendar: ["core"],
-  meetings: ["core", "calendar", "tasks", "data"],
+  meetings: ["core", "calendar", "tasks", "data", "contacts"],
   "skill-authoring": ["core"],
-  purchases: ["core", "data"],
+  purchases: ["core", "data", "contacts"],
 }
 
 type Manifest = { skills?: string | string[]; agents?: string | string[]; dependencies?: string[]; mcpServers?: object }
@@ -401,6 +402,16 @@ test("the output style and the project model keep the short rule for a tool that
     const text = readFileSync(join(ROOT, file), "utf8")
     assert.match(text, /Uma ferramenta (que falha ou falta|falhou ou falta)/, file)
     assert.match(text, /negativa de permissão/, file)
+  }
+})
+
+test("the contacts plugin has the skills of companies, people, and what was agreed with them (#884)", () => {
+  const moved: Record<string, string[]> = {
+    contacts: ["definir-empresa", "definir-negociacao", "definir-perfil-social", "definir-pessoa", "mencionar-pessoa"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
   }
 })
 

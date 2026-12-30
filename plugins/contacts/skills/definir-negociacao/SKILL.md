@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.18.1"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -43,7 +43,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `data`, `messages` ou `relationship`, pule a parte deles e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
+Sem os plugins `messages` ou `relationship`, pule a parte deles e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 

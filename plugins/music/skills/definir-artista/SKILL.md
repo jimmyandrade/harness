@@ -4,7 +4,7 @@ description: Cadastra ou revisa um artista ou banda na base de artistas a partir
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.5"
+  version: "0.9.0"
   related:
     - definir-empresa
     - definir-perfil-social
@@ -54,6 +54,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+As habilidades do plugin `contacts` citadas aqui só existem com ele instalado. Sem ele, pule essa parte e diga que o plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
