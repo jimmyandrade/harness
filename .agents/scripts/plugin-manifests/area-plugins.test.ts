@@ -110,11 +110,15 @@ test("a skill name lives in one folder only", () => {
   assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [])
 })
 
-test("the voice plugin has the skills of the vocabulary and the tone of voice, and the core folder has none of them", () => {
+test("the voice plugin has the skills of the vocabulary, the names, the links, and the tone of voice, and the core folder has none of them", () => {
   assert.deepEqual(folders("plugins/voice/skills").sort(), [
     "classificar-estado-do-termo",
+    "conferir-termo-de-outro-idioma",
     "consultar-vocabulario",
+    "definir-grafia",
+    "definir-referencia-cultural",
     "definir-vocabulario",
+    "escrever-link",
     "gravar-termos-no-vocabulario",
     "perfilar-tom-de-voz",
     "procurar-variacao-de-termo",
@@ -409,6 +413,11 @@ test("the retail plugin has the visual-merchandising agent, with the display ski
     ["definir-expografia", "registrar-funil-da-expografia", "analisar-expografia"].filter((name) => !skills.includes(name)),
     [],
   )
+})
+
+test("the voice plugin has the agent of cultural references, loaded from its own agents folder (#884)", () => {
+  assert.ok(agentFiles("plugins/voice/agents").includes("curadoria-de-referencias-culturais.md"))
+  assert.ok(agentSkills("plugins/voice/agents/curadoria-de-referencias-culturais.md").includes("escrever-link"))
 })
 
 test("the relationship plugin has the community and customer experience agents", () => {

@@ -18,9 +18,7 @@ flowchart LR
     publicar_ata_de_reuniao["publicar-ata-de-reuniao"]
   end
   subgraph core["Core"]
-    definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
-    escrever_link["escrever-link"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph calendar["calendar"]
@@ -45,6 +43,10 @@ flowchart LR
   subgraph tasks["tasks"]
     definir_tarefa["definir-tarefa"]
     procurar_tarefa["procurar-tarefa"]
+  end
+  subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
+    escrever_link["escrever-link"]
   end
   definir_registro_de_reuniao --> definir_agenda
   definir_registro_de_reuniao --> definir_grafia

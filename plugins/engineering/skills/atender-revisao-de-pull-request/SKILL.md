@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.31.0"
+  version: "0.31.1"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -57,6 +57,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Modo de aprendizado": "perguntar"
 ```
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 
@@ -275,7 +277,6 @@ Achei cinco comentários abertos. Dois eram estruturais, um nome e um texto, e a
 - Uma sugestão de bot e uma de pessoa se classificam pela mesma régua.
 - Aprovar o PR de outra pessoa não é papel desta habilidade.
 - Contar à pessoa na conversa o que mudou parece responder o comentário. A thread continua sem resposta.
-- Citar um PR só pelo número é erro. Escreva o link como manda `escrever-link`.
 
 ## Scripts disponíveis
 

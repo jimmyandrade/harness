@@ -12,8 +12,12 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph voice["voice"]
     classificar_estado_do_termo["classificar-estado-do-termo"]
+    conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     consultar_vocabulario["consultar-vocabulario"]
+    definir_grafia["definir-grafia"]
+    definir_referencia_cultural["definir-referencia-cultural"]
     definir_vocabulario["definir-vocabulario"]
+    escrever_link["escrever-link"]
     gravar_termos_no_vocabulario["gravar-termos-no-vocabulario"]
     perfilar_tom_de_voz["perfilar-tom-de-voz"]
     procurar_variacao_de_termo["procurar-variacao-de-termo"]
@@ -22,17 +26,24 @@ flowchart LR
   end
   subgraph core["Core"]
     definir_empresa["definir-empresa"]
+    definir_localidade_geografica["definir-localidade-geografica"]
     definir_negociacao["definir-negociacao"]
+    definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
   end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
+    mesclar_registro["mesclar-registro"]
+    procurar_fonte_de_dados["procurar-fonte-de-dados"]
   end
   subgraph engineering["engineering"]
     criar_commit["criar-commit"]
     criar_pull_request["criar-pull-request"]
+    publicar_resposta_de_revisao["publicar-resposta-de-revisao"]
+    publicar_revisao_de_codigo["publicar-revisao-de-codigo"]
   end
   subgraph messages["messages"]
+    enviar_mensagem_no_slack["enviar-mensagem-no-slack"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
@@ -44,9 +55,19 @@ flowchart LR
   classificar_estado_do_termo --> definir_vocabulario
   classificar_estado_do_termo --> gravar_termos_no_vocabulario
   classificar_estado_do_termo --> validar_plano_de_vocabulario
+  conferir_termo_de_outro_idioma --> definir_referencia_cultural
   consultar_vocabulario --> definir_vocabulario
   consultar_vocabulario --> procurar_variacao_de_termo
   consultar_vocabulario --> redigir_com_tom_de_voz
+  definir_grafia --> definir_perfil_social
+  definir_grafia --> definir_pessoa
+  definir_grafia --> identificar_duplicata
+  definir_grafia --> mesclar_registro
+  definir_referencia_cultural --> conferir_termo_de_outro_idioma
+  definir_referencia_cultural --> definir_localidade_geografica
+  definir_referencia_cultural --> escrever_link
+  definir_referencia_cultural --> identificar_duplicata
+  definir_referencia_cultural --> procurar_fonte_de_dados
   definir_vocabulario --> classificar_estado_do_termo
   definir_vocabulario --> definir_empresa
   definir_vocabulario --> definir_pessoa
@@ -55,6 +76,11 @@ flowchart LR
   definir_vocabulario --> procurar_variacao_de_termo
   definir_vocabulario --> redigir_com_tom_de_voz
   definir_vocabulario --> validar_plano_de_vocabulario
+  escrever_link --> criar_pull_request
+  escrever_link --> enviar_mensagem_no_slack
+  escrever_link --> ler_conversa_no_whatsapp
+  escrever_link --> publicar_resposta_de_revisao
+  escrever_link --> publicar_revisao_de_codigo
   gravar_termos_no_vocabulario --> criar_commit
   gravar_termos_no_vocabulario --> criar_pull_request
   gravar_termos_no_vocabulario --> definir_vocabulario

@@ -21,9 +21,6 @@ flowchart LR
     priorizar_itens["priorizar-itens"]
     procurar_tarefa["procurar-tarefa"]
   end
-  subgraph core["Core"]
-    definir_grafia["definir-grafia"]
-  end
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
   end
@@ -46,6 +43,7 @@ flowchart LR
     procurar_inscricao["procurar-inscricao"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   auditar_tarefas --> concluir_tarefa

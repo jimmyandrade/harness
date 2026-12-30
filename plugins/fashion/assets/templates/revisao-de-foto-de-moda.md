@@ -2,7 +2,7 @@
 name: revisao-de-foto-de-moda
 description: Conferência de fidelidade de uma foto de moda gerada ou tratada e o que registrar depois da avaliação humana.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
@@ -47,4 +47,4 @@ O que a avaliação ensina volta ao sistema. A falha que uma ferramenta repete e
 
 Fora o caso acima, nunca crie propriedade nova: se faltar no produto um campo de guia de fotografia, diga a limitação e recomende o campo. Aqui, uma imagem com falha de fidelidade fica `Precisa revisar`, e uma que a ferramenta só consegue recortar sem deformar a peça fica `Precisa gerar`.
 
-Todo registro de foto que a resposta citar leva o link da página, como `escrever-link` manda.
+Todo registro de foto que a resposta citar leva o link da página, como `escrever-link`, do plugin `voice`, manda.

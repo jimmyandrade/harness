@@ -27,7 +27,6 @@ flowchart LR
     sincronizar_cronograma["sincronizar-cronograma"]
   end
   subgraph core["Core"]
-    definir_grafia["definir-grafia"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
   end
@@ -59,6 +58,7 @@ flowchart LR
     definir_viagem["definir-viagem"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
   convidar_para_evento --> acompanhar_resposta_no_whatsapp

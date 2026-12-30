@@ -38,7 +38,6 @@ flowchart LR
   subgraph core["Core"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
-    definir_grafia["definir-grafia"]
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     escrever_valor_monetario["escrever-valor-monetario"]
@@ -101,6 +100,7 @@ flowchart LR
   end
   subgraph voice["voice"]
     consultar_vocabulario["consultar-vocabulario"]
+    definir_grafia["definir-grafia"]
     definir_vocabulario["definir-vocabulario"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end

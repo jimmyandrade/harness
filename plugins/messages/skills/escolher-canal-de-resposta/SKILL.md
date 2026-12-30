@@ -3,7 +3,7 @@ name: escolher-canal-de-resposta
 description: Escolhe o canal, a conta e a forma de mandar um produto na resposta a um contato. Usada quando não está claro por onde responder ou retomar uma conversa. NÃO serve para escrever, enviar nem registrar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - definir-negociacao
     - redigir-mensagem-para-uma-pessoa
@@ -23,6 +23,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 

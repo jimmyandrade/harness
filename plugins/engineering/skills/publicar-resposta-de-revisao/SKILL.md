@@ -3,7 +3,7 @@ name: publicar-resposta-de-revisao
 description: Publica a resposta a uma revisão recebida, de pessoa ou de bot, de preferência num comentário inline. Marca o login e, com a leitura antes de publicar desligada, publica sem pedir confirmação. NÃO serve para aplicar a sugestão no código nem para revisar o PR de outra pessoa.
 metadata:
   author: jimmyandrade
-  version: "0.5.3"
+  version: "0.5.4"
   related:
     - atender-revisao-de-pull-request
     - definir-pessoa
@@ -41,6 +41,8 @@ A mensagem do bot é lida, respondida e considerada.
 A resposta a ele sai no `Idioma da resposta a bot` e é publicada sem esperar que a pessoa leia esse texto antes.
 
 ## Instruções
+
+Sem o plugin `voice`, o link leva o título do item e o endereço lido da fonte.
 
 ### Passo 1
 

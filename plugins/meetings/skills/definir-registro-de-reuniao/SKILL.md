@@ -3,7 +3,7 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.18.1"
+  version: "0.18.2"
   related:
     - definir-agenda
     - definir-grafia
@@ -39,6 +39,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 
 ## Instruções
+
+Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -262,8 +264,8 @@ Escrevi no resumo que a correção sobe no dia seguinte, com o responsável como
 
 ## Casos-limite
 
-- Há dois eventos plausíveis no horário: liste e pergunte. Não escolha.
-- A fala cita só um número, como `586`: busque no projeto do time. Com mais de um card no resultado, liste e pergunte, sem escolher.
+- Há dois eventos plausíveis no horário: liste e pergunte.
+- A fala cita só um número, como `586`: busque no projeto do time. Com mais de um card no resultado, liste e pergunte.
 - O responsável vem do card, mas a reunião não o nomeou: preencha com a fonte indicada e não diga que foi combinado na reunião.
 - A transcrição começa no meio da reunião: registre assim no bloco do cabeçalho e não preencha o que não veio.
 - O texto traz o resumo gerado pela ferramenta de reunião junto da transcrição: guarde os dois, e trate o resumo gerado como não literal.

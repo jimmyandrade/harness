@@ -4,7 +4,7 @@ description: Confere o significado de uma palavra de outro idioma, como uma lín
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.4"
+  version: "0.2.5"
   aliases:
     - conferir-termo-de-lingua-indigena
   related:

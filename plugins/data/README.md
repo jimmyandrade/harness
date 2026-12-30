@@ -25,7 +25,6 @@ flowchart LR
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
     definir_perfil_social["definir-perfil-social"]
     investigar_problema["investigar-problema"]
   end
@@ -54,6 +53,9 @@ flowchart LR
   end
   subgraph skill-authoring["skill-authoring"]
     descrever_habilidade_ou_schema["descrever-habilidade-ou-schema"]
+  end
+  subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
   end
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo --> anexar_arquivo_no_whatsapp

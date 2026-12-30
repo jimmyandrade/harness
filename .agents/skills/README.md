@@ -13,13 +13,11 @@ flowchart LR
   subgraph core["Core"]
     capturar_tela_de_passo_a_passo["capturar-tela-de-passo-a-passo"]
     comunicar_novidade_do_produto["comunicar-novidade-do-produto"]
-    conferir_termo_de_outro_idioma["conferir-termo-de-outro-idioma"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
     definir_contrato["definir-contrato"]
     definir_empresa["definir-empresa"]
-    definir_grafia["definir-grafia"]
     definir_instrucoes_do_projeto["definir-instrucoes-do-projeto"]
     definir_local_fisico["definir-local-fisico"]
     definir_localidade_geografica["definir-localidade-geografica"]
@@ -27,9 +25,7 @@ flowchart LR
     definir_perfil_social["definir-perfil-social"]
     definir_pessoa["definir-pessoa"]
     definir_recurso_de_aprendizado["definir-recurso-de-aprendizado"]
-    definir_referencia_cultural["definir-referencia-cultural"]
     emitir_documento_oficial["emitir-documento-oficial"]
-    escrever_link["escrever-link"]
     escrever_valor_monetario["escrever-valor-monetario"]
     formatar_texto_no_navegador["formatar-texto-no-navegador"]
     investigar_problema["investigar-problema"]
@@ -39,37 +35,24 @@ flowchart LR
     verificar_origem_do_link["verificar-origem-do-link"]
   end
   capturar_tela_de_passo_a_passo --> definir_artigo_da_base_de_conhecimento
-  conferir_termo_de_outro_idioma --> definir_referencia_cultural
   configurar_harness_de_negocio --> usar_gerenciador_de_senhas
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
   definir_artigo_da_base_de_conhecimento --> capturar_tela_de_passo_a_passo
   definir_contrato --> definir_empresa
   definir_contrato --> definir_pessoa
-  definir_empresa --> definir_grafia
   definir_empresa --> definir_localidade_geografica
   definir_empresa --> definir_perfil_social
-  definir_grafia --> definir_perfil_social
-  definir_grafia --> definir_pessoa
-  definir_instrucoes_do_projeto --> escrever_link
   definir_local_fisico --> definir_empresa
-  definir_local_fisico --> definir_grafia
   definir_local_fisico --> definir_localidade_geografica
   definir_localidade_geografica --> definir_empresa
-  definir_localidade_geografica --> definir_grafia
   definir_negociacao --> definir_empresa
   definir_negociacao --> definir_pessoa
   definir_perfil_social --> definir_empresa
-  definir_perfil_social --> definir_grafia
   definir_perfil_social --> definir_pessoa
   definir_pessoa --> definir_empresa
-  definir_pessoa --> definir_grafia
   definir_pessoa --> definir_localidade_geografica
   definir_pessoa --> definir_perfil_social
   definir_pessoa --> mencionar_pessoa
-  definir_referencia_cultural --> conferir_termo_de_outro_idioma
-  definir_referencia_cultural --> definir_localidade_geografica
-  definir_referencia_cultural --> escrever_link
-  formatar_texto_no_navegador --> escrever_link
   formatar_texto_no_navegador --> mencionar_pessoa
   investigar_problema --> definir_artigo_da_base_de_conhecimento
   investigar_problema --> definir_pessoa

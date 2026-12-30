@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.18.0"
+  version: "0.18.1"
   related:
     - definir-grafia
     - definir-localidade-geografica
@@ -30,7 +30,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-Sem os plugins `data`, `finance`, `messages` ou `tasks`, pule a parte deles e diga qual falta.
+Sem os plugins `data`, `finance`, `messages` ou `tasks`, pule a parte deles e diga qual falta. Sem `voice`, confira a grafia no cadastro.
 
 ### Passo 1
 
@@ -248,14 +248,14 @@ Contei que achávamos "Design Print", fica perto da Avenida Pedro II e imprime e
 - A pessoa não lembra o nome da empresa e dá só pistas: guarde as pistas, procure por elas e só cadastre quando o nome vier. Não invente o nome.
 - A lista não tem a propriedade de pistas de memória: avise e proponha. Não ponha as pistas na nota nem na variação de grafia.
 - A empresa tem mais de um endereço e `Praça prioritária do endereço` está vazia: grave o que a fonte mais forte sustenta e diga que não há praça prioritária. Não invente uma.
-- A exigência de contato segue o flowchart do Passo 2. Não invente o nome nem confunda contato operacional com dono.
+- A exigência de contato segue o flowchart do Passo 2. Não invente o nome.
 - Cadastro mínimo de recebedora: registre como pendência o que faltar, salvo o contato numa compra pontual, e devolva a página para vincular o pagamento. Não dê a validação comercial por concluída.
-- A pessoa já existe: aponte o registro. Não crie outra.
+- A pessoa já existe: aponte o registro.
 - Donos preenchidos não autorizam presumir quem é o contato operacional. Preserve as relações existentes.
 
 ## Pegadinhas
 
-- Ter recebido uma compra não torna o estabelecimento um relacionamento comercial continuado. O contato nominal não é requisito universal do cadastro.
+- Uma compra não torna o estabelecimento um relacionamento comercial continuado. O contato nominal não é requisito universal do cadastro.
 
 - O primeiro endereço da busca parece o canônico. Com `Praça prioritária do endereço`, vale o da praça, quando confirmado.
 - Quem verifica é um usuário do workspace, não uma página da lista de pessoas.
