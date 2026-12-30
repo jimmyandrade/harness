@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.40.0"
+  version: "0.41.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -34,7 +34,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-Sem o plugin `voice`, escreva no tom das instruções do projeto.
+Sem o plugin `skill-authoring`, pule a parte dele e diga qual falta. Sem o plugin `voice`, escreva no tom das instruções do projeto.
 
 ### Passo 1
 
@@ -258,12 +258,12 @@ A skill mudou no repositório de origem e o pull request saiu no mesmo turno, em
 - O push que diz "new branch" para uma branch que já existia mostra que o merge apagou o remoto. Pare, confira o PR e mova a lição para uma branch nova.
 - Emendar a frase nova no fim do parágrafo parece o menor diff. Um tema novo num parágrafo que já existe vira bloco gigante, inteiro no diff.
 - A data ou a situação contada pela pessoa parece um parâmetro. É fato do negócio: fica no data source, e a skill guarda só a regra.
-- A skill parece pronta na primeira versão. Ela muda com o feedback.
-- Conferir a cada lição parece necessário. É uma vez, depois do push.
+- A primeira versão da skill muda com o feedback.
+- A conferência é uma vez, depois do push, e não a cada lição.
 - O corpo cheio parece pedir uma skill nova. Quando o trecho é forma, como a estrutura de um arquivo, um modelo de saída resolve sem pesar no catálogo.
-- Uma mudança pedida parece exigir execução antes. Ela entra direto e se valida depois, com um caso real.
+- Uma mudança pedida entra direto e se valida depois, com um caso real.
 - A mesma lógica reescrita em cada caso vira script salvo e listado na skill, no mesmo turno. Script de várias skills fica em `.agents/scripts/<nome>/`.
-- Consertar o script na sessão parece resolver. O conserto que não volta ao repositório se refaz na próxima execução.
+- O conserto de script que não volta ao repositório se refaz na próxima execução.
 - Pedido feito numa cópia, sincronizada ou instalada por dependência ou plugin, parece permissão para gravá-la. A cópia é só leitura. A edição vai no repositório de origem. Siga `criar-commit`.
 - Pedir o repositório parece o passo que falta. A skill fica em `Pasta das habilidades`, no repositório de origem. A cópia instalada não é esse repositório. Sem acesso, a mudança pronta é a entrega.
 

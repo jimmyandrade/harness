@@ -23,6 +23,7 @@ In 2.0 the core stops loading the area plugins, and a project enables the ones i
 | `purchases` | looks for, quotes, or buys products and services | All of them |
 | `relationship` | serves customers or a community, or follows sales by the stage of the funnel | All of them |
 | `retail` | sells products | All of them |
+| `skill-authoring` | writes or tests its own skills | All of them |
 | `travel` | plans trips | All of them |
 | `voice` | writes in the tone of a brand or a person, or uses the vocabulary server | All of them |
 

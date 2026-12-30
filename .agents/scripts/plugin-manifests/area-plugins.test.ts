@@ -22,6 +22,7 @@ const AREAS: Record<string, string[]> = {
   production: ["core"],
   engineering: ["core"],
   messages: ["core"],
+  "skill-authoring": ["core"],
   purchases: ["core"],
 }
 
@@ -244,6 +245,17 @@ test("the purchases plugin has the skills from the requirement to the order (#88
     assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
   }
   assert.ok(existsSync(join(ROOT, "plugins/purchases/assets/templates/briefing-de-especificacao-de-compra.md")), "briefing-de-especificacao-de-compra")
+})
+
+test("the skill-authoring plugin has the skills that write and test skills (#884)", () => {
+  const moved: Record<string, string[]> = {
+    "skill-authoring": ["criar-habilidade", "definir-arquivos-da-habilidade", "descrever-habilidade-ou-schema", "medir-habilidade", "migrar-habilidade-legada", "revisar-habilidade", "testar-habilidade"],
+  }
+  for (const [plugin, names] of Object.entries(moved)) {
+    const skills = existsSync(join(ROOT, `plugins/${plugin}/skills`)) ? folders(`plugins/${plugin}/skills`) : []
+    assert.deepEqual(names.filter((name) => !skills.includes(name)), [], plugin)
+  }
+  assert.ok(existsSync(join(ROOT, "plugins/skill-authoring/assets/templates/tabela-de-migracao.md")), "tabela-de-migracao")
 })
 
 test("the engineering plugin keeps the models that only its skills use", () => {
