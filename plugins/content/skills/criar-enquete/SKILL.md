@@ -3,7 +3,7 @@ name: criar-enquete
 description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, como a cidade, o repertório ou o interesse em participar, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia ou o post, nem definir a campanha.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   aliases:
     - sugerir-enquete-de-publico
   related:
@@ -63,7 +63,7 @@ Monte as opções. Quando a pergunta é de cidade ou de praça, as opções saem
 
 ### Passo 6
 
-Peça a pergunta final e as variações a `redigir-com-tom-de-voz`, com o `Banco de copy` quando houver. Esta habilidade só decide quando chamá-la: depois da ideia, do objetivo e das opções fechados. Ela não escreve a copy final. Para apoiar a decisão com a comunidade, cabe o subagente `core:gestao-de-comunidade`.
+Peça a pergunta final e as variações a `redigir-com-tom-de-voz`, com o `Banco de copy` quando houver. Esta habilidade só decide quando chamá-la: depois da ideia, do objetivo e das opções fechados. Ela não escreve a copy final. Para apoiar a decisão com a comunidade, cabe o subagente `relationship:gestao-de-comunidade`, do plugin `relationship`. Sem o plugin, siga sem ele e diga qual falta.
 
 ### Passo 7
 

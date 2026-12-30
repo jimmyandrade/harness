@@ -240,6 +240,7 @@ Each plugin under `plugins/` keeps its own `FEATURES.md`, with its skills, and i
 - **Properties**:
   - Listed in `.claude-plugin/marketplace.json` with source `./plugins/relationship`, `strict: false`, skills from `./skills/`, and its dependencies
   - Has the `gestao-de-comunidade` and `analista-de-experiencia-do-cliente` agents
+  - The `gestao-de-comunidade` agent loads the skills of its responsibilities, and says what to do without the `content` plugin
   - Keeps its skill entries in the `FEATURES.md` at its root and the graph of its skills in the `README.md` there
   - The skills that write and send messages are in `messages`, which it depends on, as ADR 0048 decides
 - **Test Criteria**:
