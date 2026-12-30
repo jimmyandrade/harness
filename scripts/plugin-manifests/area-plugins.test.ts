@@ -650,6 +650,7 @@ test("the core keeps no .agents folder, and each of its scripts sits with what r
     "project-parameters",
     "reinstall-dependencies",
     "skill-folder-icon",
+    "test-temp-folder",
   ])
   assert.deepEqual(inside("plugins/skill-authoring/scripts"), ["check-skill", "skill-graph"])
   assert.deepEqual(inside("plugins/fashion/scripts"), ["notion-upload", "read-photo"])
