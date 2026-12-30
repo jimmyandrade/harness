@@ -56,6 +56,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Lives at `plugins/content/skills/criar-imagem-para-rede-social/SKILL.md`, and starts at version 0.1.0
   - Fills the `pedido-de-imagem-para-rede-social` template and generates through gerar-imagem-com-ia
   - Reviews contrast, spelling, format, and identity before delivering, and never invents a commercial condition
+  - Shows a labeled before and after of the piece before asking to swap a photo, and checks where the photo was already published
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A real image is created with the skill

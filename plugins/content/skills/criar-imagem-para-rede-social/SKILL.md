@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -59,6 +59,12 @@ O texto embutido é curto, de leitura rápida, e ocupa no máximo a `Área máxi
 
 Gere a imagem final por `gerar-imagem-com-ia`, já com a composição e o texto. Entregar só o pedido escrito não conclui a tarefa, salvo sem ferramenta de imagem nenhuma.
 
+Peça com foto do acervo da pessoa não gera outra: escolha a foto e monte a composição sobre ela.
+
+Antes de sugerir uma foto, procure onde ela já saiu, em qualquer formato, como carrossel, feed ou Stories. O registro do projeto e as publicações da rede dizem isso. Foto que já saiu só entra se a pessoa souber: diga em que publicação e em que posição.
+
+Monte a peça com a foto antes de sugerir. Se o texto ou a figurinha cobre o rosto, descarte a foto e procure outra.
+
 ### Passo 6
 
 Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou gere de novo o que falhar:
@@ -74,7 +80,19 @@ Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou 
 
 Entregue uma imagem final por variação pedida, com uma nota curta: formato, finalidade, decisões essenciais e limitações. Todo registro citado leva o link, como `escrever-link` manda.
 
+Para trocar a foto de uma peça, envie uma imagem de antes e depois na mesma mensagem da pergunta: a peça com a foto que sai e a peça com a que entra, lado a lado. Cada lado tem escrito nele o identificador da foto, onde ela já saiu, se foi aprovada e o produto que mostra.
+
+Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
+
 ## Problemas comuns
+
+### Troca de foto só pelo número
+
+Se você perguntar se troca uma foto pela outra citando só os números, a pessoa não sabe o que está aprovando e precisa procurar as duas no acervo.
+
+1. Monte as duas versões da peça.
+2. Envie o antes e depois com o identificador escrito em cada lado.
+3. Só então pergunte.
 
 ### Prompt no lugar da imagem
 
@@ -98,6 +116,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Li o registro da feira para data e local, perguntei só a chamada para ação, gerei em 9:16 com a identidade da marca, revisei contraste e ortografia e entreguei a imagem com a nota do formato.
 
+### essa foto já não foi usada? será que é uma boa repetir?
+
+Procurei a foto nas publicações e disse em qual delas e em que posição saiu. Montei a peça com uma foto que ainda não tinha saído, vi que nada cobria o rosto e enviei o antes e depois, com o identificador e a situação escritos em cada lado, junto da pergunta.
+
 ## Casos-limite
 
 - O pedido é um carrossel: siga `criar-carrossel-do-instagram`, que registra o post e os slides.
@@ -108,6 +130,7 @@ Li o registro da feira para data e local, perguntei só a chamada para ação, g
 
 - O preço da conversa antiga parece confirmado. Condição comercial pode ter mudado: confirme antes de escrever na arte.
 - A imagem ampliada na tela parece legível. A pessoa a vê pequena, no celular.
+- A foto que não saiu nos Stories parece inédita. Ela pode ter saído no carrossel da mesma semana.
 
 ## Scripts disponíveis
 
