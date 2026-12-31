@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.33.3"
+  version: "0.34.0"
   related:
     - definir-empresa
     - definir-grafia
@@ -115,6 +115,8 @@ Todo perfil social que a pessoa informar, em link, print ou handle, como o Linke
 
 A pessoa só entra na lista com nome e sobrenome, porque sem o sobrenome não há como desambiguar. Quem aparece só com o primeiro nome, como um participante de grupo no WhatsApp, fica só com o perfil social, cadastrado por `definir-perfil-social` com o nome que o perfil exibe e sem relação com pessoa. A página da pessoa nasce quando o sobrenome aparecer, por `identificar-duplicata`.
 
+Quem conversou direto com o negócio entra sem sobrenome: o nome do perfil no título e o sobrenome pendente em comentário.
+
 Em contexto de negócio, parceria, fornecimento ou curadoria, veja se a pessoa já tem perfil de LinkedIn nos perfis sociais. Sem perfil, peça o link quando ajudar a rastrear, sem travar o cadastro.
 
 Não grave o print no corpo.
@@ -205,8 +207,8 @@ Se você ler o perfil colado, usar a informação na resposta e não gravar o re
 
 Se você criar a página de quem só mostrou o primeiro nome, ou puser o grupo no título, como "Ana (Grupo de Moda)", a lista ganha uma pessoa que ninguém consegue desambiguar e que parece trabalhar no grupo.
 
-1. Sem sobrenome, cadastre só o perfil social, com o nome exibido, por `definir-perfil-social`.
-2. Crie a página da pessoa quando o sobrenome aparecer.
+1. Sem sobrenome nem conversa direta, cadastre só o perfil social, com o nome exibido, por `definir-perfil-social`.
+2. Crie a página da pessoa quando o sobrenome ou a conversa direta aparecer.
 3. O grupo e a data em que a pessoa respondeu vão em comentário do perfil, não no título.
 
 ### Handle no nome
@@ -236,7 +238,7 @@ Criei a página só da Ana Exemplo e da Bia Moreira, com a cidade onde cada uma 
 ## Casos-limite
 
 - A lista de pessoas não está no workspace conectado: pare.
-- Só o primeiro nome, sem sobrenome: só o perfil social. Não crie a página da pessoa.
+- Só o primeiro nome, sem conversa direta: só o perfil social.
 - A empresa citada não está na lista de empresas: cadastre por `definir-empresa` na mesma rodada, sem perguntar.
 - Já existe uma pessoa: use essa página. Não crie outra.
 - Há mais de uma: liste. Não crie.
