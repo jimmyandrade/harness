@@ -115,7 +115,7 @@ Todo perfil social que a pessoa informar, em link, print ou handle, como o Linke
 
 A pessoa só entra na lista com nome e sobrenome, porque sem o sobrenome não há como desambiguar. Quem aparece só com o primeiro nome, como um participante de grupo no WhatsApp, fica só com o perfil social, cadastrado por `definir-perfil-social` com o nome que o perfil exibe e sem relação com pessoa. A página da pessoa nasce quando o sobrenome aparecer, por `identificar-duplicata`.
 
-Quem conversou direto com o negócio entra sem sobrenome: o nome do perfil no título e o sobrenome pendente em comentário.
+Quem conversou direto com o negócio entra sem sobrenome: título com o nome do perfil e pendência em comentário.
 
 Em contexto de negócio, parceria, fornecimento ou curadoria, veja se a pessoa já tem perfil de LinkedIn nos perfis sociais. Sem perfil, peça o link quando ajudar a rastrear, sem travar o cadastro.
 
