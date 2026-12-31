@@ -40,6 +40,7 @@
 - E diz em qual arranjo o módulo repete
 - E desenha os motivos nas nove posições vizinhas do módulo
 - E confere na cartela o módulo repetido em três por três
+- E confere de longe, para não entregar um leque nem uma fileira que ninguém desenhou
 
 ### Exemplo: Desenho contínuo
 
@@ -48,6 +49,23 @@
 - Então ela divide o módulo em quatro partes e troca as opostas na diagonal
 - E preenche o centro sem encostar nas bordas
 - Mas não mistura a imagem com uma cópia deslocada
+
+## Regra: camadas criam profundidade num único raporte
+
+### Exemplo: Fundo e frente
+
+- Dado que a pessoa pede uma camada de fundo e uma de frente
+- Quando a habilidade monta a estampa
+- Então os elementos do fundo ficam menores e mais apagados que os da frente
+- E cada camada segue o próprio arranjo
+- E as duas saem num único módulo, que repete no reto quando os arranjos são diferentes
+
+### Exemplo: Opacidade da camada
+
+- Dado que o design system tem tokens de opacidade
+- Quando a habilidade escolhe a opacidade de uma camada
+- Então ela usa um token e diz o nome dele
+- Mas usa o número que a pessoa disser, ou um número sugerido quando nenhum token serve
 
 ## Regra: a base limpa é preservada
 

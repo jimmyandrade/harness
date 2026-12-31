@@ -1,11 +1,11 @@
 // @ts-check
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners } from "./make_repeat.js";
+import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners, mergeLayers } from "./make_repeat.js";
 
 const options = { width: 600, height: 400, count: 12, motifs: 2, seed: 7 };
 const hasMagick = spawnSync("magick", ["-version"]).status === 0;
@@ -44,7 +44,7 @@ test("what leaves one edge enters on the opposite one", { skip: !hasMagick }, ()
   execFileSync("magick", ["-size", "200x200", "xc:red", motif]);
   const script = new URL("./make_repeat.js", import.meta.url).pathname;
   const output = execFileSync("node", [script, "--width", "300", "--height", "300", "--count", "1", "--seed", "3", "--rotation", "0", "--scale", "1,1", "--out", tile, motif]);
-  const [{ x, y }] = JSON.parse(String(output)).placements;
+  const [{ x, y }] = JSON.parse(String(output)).layers[0].placements;
   const alpha = (/** @type {number} */ px, /** @type {number} */ py) =>
     String(execFileSync("magick", [tile, "-format", `%[fx:p{${(px + 300) % 300},${(py + 300) % 300}}.a]`, "info:"]));
   for (const dx of [-95, 95]) {
@@ -79,12 +79,19 @@ test("the spread counts an overlap across the edge of the tile", () => {
   assert.equal(measureSpread(placements, { width: 600, height: 400, radii: [50] }).overlap, 80);
 });
 
+test("the spread tells how far apart the closest motifs are", () => {
+  const placement = { motif: 0, scale: 1, angle: 0, y: 200 };
+  const placements = [{ ...placement, x: 40 }, { ...placement, x: 490 }];
+  const { overlap, clearance } = measureSpread(placements, { width: 600, height: 400, radii: [50] });
+  assert.deepEqual({ overlap, clearance }, { overlap: 0, clearance: 50 });
+});
+
 test("more tries never give a worse spread", () => {
   const search = { radii: [40, 40], tries: 1 };
   const first = chooseSeed(options, search);
   const best = chooseSeed(options, { ...search, tries: 50 });
   assert.equal(first.seed, options.seed);
-  assert.ok(best.overlap + best.gap < first.overlap + first.gap);
+  assert.ok(best.gap - best.clearance < first.gap - first.clearance);
 });
 
 for (const layout of ["straight", "half-drop", "brick"]) {
@@ -128,3 +135,94 @@ test("the card shows the repeat and, beside it, the same repeat with the outline
   const compared = spawnSync("magick", [...half("west"), ...half("east"), "-metric", "AE", "-compare", "-format", "%[distortion]", "info:"]);
   assert.ok(Number(String(compared.stdout)) > 0, String(compared.stderr));
 });
+
+for (const { layouts, tile, modules } of [
+  { layouts: ["half-drop"], tile: "half-drop", modules: [[600, 400]] },
+  { layouts: ["half-drop", "half-drop"], tile: "half-drop", modules: [[600, 400], [600, 400]] },
+  { layouts: ["straight", "half-drop"], tile: "straight", modules: [[600, 400], [300, 400]] },
+  { layouts: ["straight", "brick"], tile: "straight", modules: [[600, 400], [600, 200]] },
+  { layouts: ["half-drop", "brick"], tile: "straight", modules: [[300, 400], [600, 200]] },
+]) {
+  test(`${layouts.join(" and ")} layers share one ${tile} tile`, () => {
+    const merged = mergeLayers(/** @type {any} */ (layouts), 600, 400);
+    assert.equal(merged.layout, tile);
+    assert.deepEqual(merged.modules.map(({ width, height }) => [width, height]), modules);
+  });
+}
+
+/** @param {object[]} layers @param {string[]} [flags] */
+function runLayers(layers, flags = []) {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [back, front, tile, spec] = ["back.png", "front.png", "tile.png", "layers.json"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "40x40", "xc:blue", back]);
+  execFileSync("magick", ["-size", "80x80", "xc:red", front]);
+  writeFileSync(spec, JSON.stringify(layers.map((layer, index) => ({ motifs: [index === 0 ? back : front], ...layer }))));
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  const run = spawnSync("node", [script, "--width", "400", "--height", "400", "--rotation", "0", "--scale", "1,1", "--layers", spec, "--out", tile, ...flags]);
+  const pixel = (/** @type {number} */ x, /** @type {number} */ y) =>
+    String(execFileSync("magick", [tile, "-format", `%[fx:p{${x % 400},${y % 400}}.r] %[fx:p{${x % 400},${y % 400}}.b] %[fx:p{${x % 400},${y % 400}}.a]`, "info:"])).split(" ").map(Number);
+  return { status: run.status, stderr: String(run.stderr), output: run.status === 0 ? JSON.parse(String(run.stdout)) : null, pixel };
+}
+
+test("the back layer fades and the front layer covers it", { skip: !hasMagick }, () => {
+  const { output, pixel, stderr } = runLayers([
+    { layout: "straight", count: 60, opacity: 0.4 },
+    { layout: "half-drop", count: 2 },
+  ]);
+  assert.ok(output, stderr);
+  assert.deepEqual(output.layers.map((/** @type {any} */ layer) => layer.opacity), [0.4, 1]);
+  for (const { x, y } of output.layers[1].placements) assert.deepEqual(pixel(x, y), [1, 0, 1]);
+  const inFront = (/** @type {any} */ point) => output.layers[1].placements.some((/** @type {any} */ other) =>
+    [-400, 0, 400].some((dx) => [-400, 0, 400].some((dy) =>
+      Math.abs(point.x - other.x - dx) < 45 && Math.abs(point.y - other.y - dy) < 45)));
+  const free = output.layers[0].placements.filter((/** @type {any} */ point) => !inFront(point));
+  assert.ok(free.length > 0);
+  for (const { x, y } of free) {
+    const [red, blue, alpha] = pixel(x, y);
+    assert.equal(red, 0);
+    assert.equal(blue, 1);
+    assert.ok(Math.abs(alpha - 0.4) < 0.01, String(alpha));
+  }
+});
+
+test("a half-drop layer in a merged tile has its twin half a tile away on both sides", { skip: !hasMagick }, () => {
+  const { output } = runLayers([{ layout: "straight", count: 4 }, { layout: "half-drop", count: 6 }]);
+  const { placements } = output.layers[1];
+  assert.equal(placements.length, 6);
+  for (const { x, y, angle, scale } of placements) {
+    assert.ok(placements.some((/** @type {any} */ twin) =>
+      twin.x === (x + 200) % 400 && twin.y === (y + 200) % 400 && twin.angle === angle && twin.scale === scale));
+  }
+});
+
+for (const { problem, layer, message } of [
+  { problem: "an opacity above 1", layer: { count: 2, opacity: 60 }, message: /opacity/ },
+  { problem: "an invisible layer", layer: { count: 2, opacity: 0 }, message: /opacity/ },
+  { problem: "an unknown layout", layer: { count: 2, layout: "mirror" }, message: /layout/ },
+  { problem: "a layer without a count", layer: {}, message: /count/ },
+  { problem: "an odd count in a layer that is drawn twice", layer: { count: 3, layout: "half-drop" }, message: /even/ },
+]) {
+  test(`${problem} is refused`, { skip: !hasMagick }, () => {
+    const { status, stderr } = runLayers([{ layout: "straight", count: 4 }, layer]);
+    assert.notEqual(status, 0);
+    assert.match(stderr, message);
+  });
+}
+
+test("motifs cross the lines of a grid, so that no row shows", () => {
+  const nearLine = Array.from({ length: 20 }, (_, seed) => planPlacements({ width: 800, height: 800, count: 16, motifs: 1, seed }))
+    .flat()
+    .filter(({ y }) => y % 200 < 20 || y % 200 > 180);
+  // One fifth of 320 motifs falls there when no row exists.
+  assert.ok(nearLine.length > 32, String(nearLine.length));
+});
+
+for (const layout of ["straight", "half-drop", "brick"]) {
+  test(`motifs of a ${layout} layout keep apart, also across the edges`, () => {
+    for (let seed = 0; seed < 10; seed += 1) {
+      const tile = { width: 800, height: 800, radii: [50], layout: /** @type {any} */ (layout) };
+      const placements = planPlacements({ ...tile, count: 16, motifs: 1, seed, scale: [1, 1] });
+      assert.equal(measureSpread(placements, tile).overlap, 0);
+    }
+  });
+}

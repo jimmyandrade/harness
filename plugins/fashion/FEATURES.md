@@ -65,12 +65,15 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Starts from a photo or an existing base, and redoes only the step that is missing
   - Corrects color first, then cuts out and treats the element, and records the background decision
   - Delivers the distributed motif as its own step, with edges that already meet and a card that shows the repeat with and without the outline of each tile, and adjusts the repeat only on request
-  - Spreads motifs with a seeded script that draws each one in the nine neighbor positions, and picks the seed with the least overlap and emptiness
+  - Spreads motifs with a seeded script that places each one at the emptiest point, draws it in the nine neighbor positions, and picks the seed with the most even space
   - Repeats in a straight, half-drop, or brick layout, and closes a continuous drawing by swapping its four quarters
+  - Merges two or more layers in one tile, from a small and faded back to a large and opaque front, each with its own layout, scale, and opacity, taken from a design system token or a number
+  - Checks the repeat from afar, so that no unplanned fan or row reaches the person
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] What leaves one edge of the tile enters on the opposite one, in the three layouts
+  - [x] Layers with different layouts share one tile, and only the faded layer loses opacity
   - [ ] A print made from a real photo is approved by the person
 
 ### definir-aviamento
