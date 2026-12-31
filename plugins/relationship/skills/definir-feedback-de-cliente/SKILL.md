@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   aliases:
     - feedback
   models:
@@ -13,6 +13,7 @@ metadata:
   related:
     - ler-conversa-no-whatsapp
     - enviar-mensagem-no-whatsapp
+    - criar-ideia-de-conteudo
     - definir-cliente-da-loja
     - definir-composicao-textil
     - definir-perfil-social
@@ -39,7 +40,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ```
 ## Instruções
 
-As habilidades dos plugins `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `content`, `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela.
 
 ### Passo 1
 
@@ -82,6 +83,10 @@ Releia o registro antes de dizer que gravou. Não responda só com orientação 
 
 Quando a pessoa pessoalmente mostrou interesse, como no stand ou na loja física, ou deu telefone ou e-mail, o registro não fica só na lista de feedbacks: siga `definir-cliente-da-loja` na mesma execução, para achar ou criar o cliente na loja, ligar o interesse ao produto e ao tamanho e gravar o que ela pediu, como receber a newsletter.
 O canal que a pessoa disse não querer fica registrado em comentário datado na página dela e vale para todo retorno.
+
+O que a pessoa conta da vida dela, como para onde viajou, também é registro, mesmo sem falar da marca: vai em comentário datado na página dela, com as palavras dela e a pergunta que ela respondeu. Serve para retomar a conversa. Saúde, dinheiro, orientação sexual e conflito de família não entram.
+
+Quando o que ela contou serve de pergunta para mais gente, siga `criar-ideia-de-conteudo` na mesma execução. A ideia parecida que já existe recebe o que falta. O nome e a mensagem da pessoa não aparecem no conteúdo.
 
 ### Passo 7
 

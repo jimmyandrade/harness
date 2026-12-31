@@ -118,6 +118,21 @@ Funcionalidade: Feedback de cliente
       Então ele passa pela habilidade de tom de voz antes de ser mostrado
       E nada é enviado sem o sim da pessoa para aquele texto
 
+  Regra: o que a pessoa conta da vida dela fica na página dela
+
+    Exemplo: Viagem contada na conversa
+      Dado que a pessoa respondeu a uma pergunta nossa dizendo para onde viajou
+      Quando a habilidade registra a interação
+      Então a página da pessoa recebe um comentário datado com as palavras dela e a pergunta que ela respondeu
+      E saúde, dinheiro, orientação sexual e conflito de família não entram
+
+    Exemplo: O que ela contou serve de pergunta para mais gente
+      Dado que a mesma pergunta interessa a outras pessoas
+      Quando a troca é registrada
+      Então a ideia segue a habilidade de ideia de conteúdo na mesma execução
+      E a ideia parecida que já existe recebe o que falta, sem página nova
+      Mas o nome e a mensagem da pessoa não aparecem no conteúdo
+
   Regra: o texto do core não traz nome de negócio
 
     Exemplo: Nomes de listas e de playbooks

@@ -28,6 +28,7 @@ Skills of the `meetings` plugin, for meetings: finding the recording, keeping th
   - Does not assign an action to a person from the pronoun or the position of a line when the transcript does not say who speaks, and asks for each assignment with the hypothesis ready
   - Lists each unknown name or term with the lines around it and asks, and records only what the person confirms, in the spelling variations for a name and in a source of corrections for any other term
   - Keeps the topics the project lists out of the summary, while the raw transcript keeps them
+  - Sums up a meeting held to get to know a person or a persona with the output model `perfil-de-pessoa`
   - Never sends a record outside the place the project names
   - When the person asks for comments on the tasks a meeting cites, follows preparar-tarefa-do-pull-request with only what the summary says and no transcript excerpt
   - Does not find the context of a past meeting or write the minutes
