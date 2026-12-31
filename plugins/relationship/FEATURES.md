@@ -72,8 +72,9 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Reads every question on every page before writing an answer, and submits nothing while reading
   - Takes the opinions from what the team already said, and marks as a suggestion a score that nobody gave
   - Shows every answer, says what could identify the company in an anonymous survey, and submits only after a yes to the submission
+  - Asks the person for their own data, such as gender and schooling, and keeps it out of the recorded comment
   - Records the time and the answers in a comment on the page of the event, the purchase, or the partner
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses an application, the feedback of a customer, and creating a poll
-  - [ ] A second real survey is answered with the skill
+  - [x] A second real survey, about the profile and the needs of the company, is answered with the skill
