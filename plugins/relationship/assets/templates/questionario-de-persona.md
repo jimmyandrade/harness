@@ -2,7 +2,7 @@
 name: questionario-de-persona
 description: Formato do questionário para conhecer uma buyer persona, com as configurações do formulário, as perguntas com tipo e opções, e o campo do Canvas de Persona ou do perfil que cada resposta preenche.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 ## Contexto
@@ -11,7 +11,7 @@ Use este modelo para montar um formulário que ajuda a conhecer uma persona. A h
 
 `Alimenta` diz o que a resposta preenche: o campo do Canvas de Persona e a seção do modelo `perfil-de-pessoa`. Essa linha é de quem monta e não aparece no formulário. A ligação é pelo texto da pergunta, porque o número muda quando uma pergunta entra ou sai.
 
-O que está entre `<` e `>` é do negócio e vem da pesquisa de persona mais recente do banco de pesquisas.
+O que está entre `<` e `>` é do negócio, e a habilidade diz de onde vem.
 
 ## Configurações (recomendado)
 

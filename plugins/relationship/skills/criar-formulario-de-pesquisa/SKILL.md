@@ -4,7 +4,7 @@ description: Monta um questionário em formulário para conhecer clientes ou pú
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   models:
     - perfil-de-pessoa
     - questionario-de-persona
@@ -29,6 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de pesquisas": ""
 # `Ferramenta de formulário` é onde o questionário é publicado. Vazio: pergunte uma vez e, sem resposta, entregue o texto pronto para copiar.
 "Ferramenta de formulário": ""
+# `Origem das opções do negócio` diz de onde vêm as opções que são do negócio, como a cidade, as regiões e as faixas de valor: `sempre perguntar` ou `sempre puxar da pesquisa mais recente`.
+"Origem das opções do negócio": "sempre perguntar"
 ```
 
 ## Instruções
@@ -57,7 +59,12 @@ Para comparar com uma pesquisa anterior, repita a pergunta com o mesmo texto, as
 
 Numa pesquisa de persona, o questionário parte de um modelo, e não do zero. Leia o modelo de saída `questionario-de-persona` quando for gerar a saída. Cada pergunta dele ainda passa pelas regras deste passo.
 
-As opções que são do negócio, como a cidade, as regiões e as faixas de valor, vêm da pesquisa de persona mais recente do `Banco de pesquisas`. Sem ela, pergunte à pessoa e grave a resposta na página da pesquisa, com `registrar-pesquisa`, para a próxima começar dali.
+As opções que são do negócio, como a cidade, as regiões e as faixas de valor, seguem `Origem das opções do negócio`:
+
+- `sempre perguntar`: pergunte à pessoa quais usar. Com uma pesquisa de persona no `Banco de pesquisas`, mostre as opções da mais recente junto da pergunta.
+- `sempre puxar da pesquisa mais recente`: use as opções dela sem perguntar e diga de qual pesquisa vieram. Sem pesquisa de persona no banco, pergunte.
+
+Grave as opções usadas na página da pesquisa, com `registrar-pesquisa`, e nunca num parâmetro.
 
 Escreva cada pergunta com o tipo, as opções, o limite, se é obrigatória e o que ela alimenta: um campo da persona ou uma decisão. A pergunta que não alimenta nada sai.
 
