@@ -72,6 +72,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Draws an edited list of placements as it is, so that one motif can move without a new draw of the whole print
   - Checks the repeat from afar, so that no unplanned fan or row reaches the person
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
+  - Keeps the placements and the motifs of each version, since a seed gives another print after the script changes
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] What leaves one edge of the tile enters on the opposite one, in the three layouts
@@ -238,6 +239,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Also compares the image, the file, and the variations when looking for a duplicate, and names a nameless print with a provisional name
   - Records the brand line, the doubt with its reason, the block for a line, the finish, and whether the print is ready for simulation
   - Creates a new version record for a change that alters the look a lot, and keeps the previous one
+  - Archives a study with one record per version, its recipe, and the files that draw it again, and removes the local folder only on request and after each file is compared
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The print is linked to the fabric and not to the product or the variant

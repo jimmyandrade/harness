@@ -46,3 +46,18 @@
 - Dado que a estampa pede um efeito, como glitter floculado
 - Quando a habilidade cadastra ou revisa
 - Então ela registra o acabamento
+
+## Regra: o estudo fica guardado por inteiro
+
+### Exemplo: Estudo com várias versões
+
+- Dado que a pessoa pede para guardar um estudo de estampa
+- Quando a habilidade cadastra
+- Então ela cria um registro por versão, em tratamento
+- E cada registro leva os arquivos que refazem a versão
+
+### Exemplo: Pasta do computador
+
+- Dado que a pessoa pediu para remover a pasta do estudo
+- Quando um arquivo dela ainda não foi baixado do registro e comparado
+- Então a habilidade não remove a pasta

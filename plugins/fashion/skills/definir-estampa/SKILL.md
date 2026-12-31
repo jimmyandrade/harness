@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
@@ -70,6 +70,12 @@ Os nomes desses campos e das linhas vêm do mapeamento de dados do projeto. Sem 
 
 Uma mudança que altera muito a aparência, como um filtro ou uma manipulação, cria uma versão nova, `V1`, `V2`, num registro próprio, e a anterior fica para comparar. Versão nova não é duplicata. Corrigir um dado do cadastro continua no mesmo registro.
 
+Um estudo, com várias versões feitas para testar a técnica, também entra: um registro por versão, em tratamento, com a palavra estudo no nome. O corpo leva a receita, como o arranjo, as camadas, a escala, a opacidade e a semente. O que se aprendeu, o que foi descartado e as fontes vão num comentário datado, com a menção às outras versões. O tecido, a linha e as medidas que faltam ficam escritos como pendentes, sem cobrar a pessoa.
+
+Cada versão leva os arquivos que a refazem sozinha: o desenho de origem, os motivos recortados, o módulo, a cartela e o JSON das posições. Um motivo usado em duas versões vai nas duas. Sem campo de arquivo no banco, os arquivos vão no corpo da página, como `anexar-arquivo-no-notion` manda, e a resposta recomenda o campo.
+
+A pasta do computador só sai a pedido e depois que cada arquivo dela foi baixado do registro e comparado. Mova-a para a Lixeira, em vez de apagar de vez.
+
 ### Passo 6
 
 Cobre da pessoa o que falta de cada estampa nova. Estampa nova é a criada depois de `Data de corte para cadastro completo`. Pergunte o nome, o motivo e o que mais o banco pede, e exija a foto. Não invente o que a foto não mostra.
@@ -119,6 +125,14 @@ Se você classificar a estampa sem perguntar se ela sustenta a linguagem da linh
 1. Pergunte se ela puxa para outra linha.
 2. Na dúvida, registre `Em dúvida` com o motivo.
 
+### Estudo apagado antes da conferência
+
+Se você remover a pasta porque o envio não deu erro, um arquivo esquecido ou danificado se perde.
+
+1. Compare a lista da pasta com a dos registros: nenhum arquivo fica de fora.
+2. Baixe cada arquivo do registro e compare com o local.
+3. Só então mova a pasta para a Lixeira.
+
 ### Versão que apaga a anterior
 
 Se você trocar a foto da estampa por uma muito diferente no mesmo registro, a comparação se perde e o tecido antigo passa a mostrar o desenho novo.
@@ -137,6 +151,10 @@ Busquei a estampa pelo nome e pelo motivo e não achei. Perguntei o nome e o que
 ### Essa estampa de flores já existe?
 
 Li o banco pelo nome e pelo motivo. A estampa existia: reaproveitei e liguei ao novo tecido, sem criar outra.
+
+### guarda no banco o estudo dessa estampa e apaga a pasta
+
+Criei um registro por versão, com a receita e os arquivos no corpo, porque o banco não tinha campo de arquivo. Comentei o que cada versão ensinou, baixei os arquivos para comparar e movi a pasta para a Lixeira.
 
 ## Casos-limite
 

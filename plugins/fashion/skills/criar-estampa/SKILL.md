@@ -4,7 +4,7 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - definir-estampa
 ---
@@ -108,9 +108,13 @@ Para mudar só alguns motivos de uma estampa já gerada, edite as posições no 
 
 Guarde uma base limpa do motivo distribuído e outra do raporte. Blocos e variações saem de uma cópia da base, e a base nunca é sobrescrita.
 
+Guarde com cada versão, na mesma pasta, os motivos que ela usa, a cartela e o JSON das posições que o script devolveu. A semente não basta: uma versão nova do script sorteia de outro jeito, e a mesma semente dá outra estampa. As posições redesenham a mesma, com `--placements`.
+
 ### Passo 7
 
-Na resposta, entregue os arquivos, a decisão de fundo, o arranjo, a escala e a opacidade de cada camada, onde entrou cada filtro e o que ainda está em tratamento. Para cadastrar, siga `definir-estampa`.
+Na resposta, entregue os arquivos, a decisão de fundo, o arranjo, a escala e a opacidade de cada camada, onde entrou cada filtro e o que ainda está em tratamento. Para cadastrar, ou guardar o estudo com as versões, siga `definir-estampa`.
+
+Uma estampa feita para testar a técnica é um estudo: diga isso e não cobre da pessoa a escolha de uma versão.
 
 ## Problemas comuns
 
@@ -143,6 +147,13 @@ Se você repetir o elemento com o mesmo tamanho e ângulo, a estampa parece cari
 
 1. Varie escala, rotação, espaçamento e direção.
 2. Olhe o módulo repetido em três por três antes de entregar.
+
+### Estampa que não se refaz
+
+Se você guardar só a imagem e a semente, a estampa não volta igual depois que o script muda.
+
+1. Guarde o JSON das posições e os motivos de cada versão.
+2. Sem as posições, rode o script na versão da época, compare a imagem com a guardada e só então grave o JSON.
 
 ### Base sobrescrita
 
