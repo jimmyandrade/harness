@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
@@ -26,7 +26,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de estampas": ""
 # `Campo da foto da estampa`: campo de arquivo que guarda a foto da estampa.
 "Campo da foto da estampa": ""
-# `Banco de motivos`: uma página por motivo, com o arquivo dele, usada por uma ou mais estampas. Vazio, o motivo é um campo da estampa.
+# `Banco de motivos`: uma página por motivo, com um arquivo só, o canônico, usada por uma ou mais estampas. Vazio, o motivo é um campo da estampa.
 "Banco de motivos": ""
 # `Banco de usos do motivo`: uma linha por motivo em cada camada de cada estampa, ligada aos dois. Vazio, a receita das camadas vai no corpo da estampa.
 "Banco de usos do motivo": ""
@@ -50,7 +50,11 @@ Os nomes vêm das instruções do projeto. Com `Banco de estampas` vazio, use `p
 
 Leia de novo o `Banco de estampas` agora, filtrado pelo nome e pelo motivo. Antes de criar, busque com `identificar-duplicata`, comparando também a imagem, o arquivo e as variações, porque nomes parecidos e arquivos repetidos escondem a mesma estampa. Se a estampa já existe, reaproveite-a e ligue ao tecido, sem criar outra.
 
-O motivo, como uma flor, é o desenho que se repete na estampa. Com `Banco de motivos`, ele tem um registro só, com o arquivo recortado, e serve a várias estampas: busque-o antes de criar outro. Sem o banco, o motivo é um campo da estampa.
+O motivo, como uma flor, é o desenho que se repete na estampa. Com `Banco de motivos`, ele tem um registro só e serve a várias estampas: busque-o antes de criar outro. Sem o banco, o motivo é um campo da estampa.
+
+O motivo tem um arquivo só, o canônico: o recorte tratado, no maior tamanho. Uma cópia reduzida para uma camada ou para uma mistura não é outro arquivo do motivo e não se guarda: a receita chama o canônico e diz a altura usada. O desenho de origem fica no campo dele. Um recorte com outra cor ou outro traço é outro motivo, com registro próprio.
+
+O canônico só é trocado quando a pessoa pede, porque a troca muda toda estampa que se refaz com ele. Diga antes quais são.
 
 Uma aplicação do mesmo motivo é outro registro, e a estampa não se relaciona com ela.
 
@@ -78,7 +82,7 @@ Uma mudança que altera muito a aparência, como um filtro ou uma manipulação,
 
 Um estudo, com várias versões feitas para testar a técnica, também entra: um registro por versão, em tratamento, com a palavra estudo no nome. A receita segue o Passo 6. O que se aprendeu, o que foi descartado e as fontes vão num comentário datado, com a menção às outras versões. O tecido, a linha e as medidas que faltam ficam escritos como pendentes, sem cobrar a pessoa.
 
-Cada versão leva os arquivos que a refazem sozinha: o desenho de origem, os motivos recortados, o módulo, a cartela e o JSON das posições. Um motivo usado em duas versões vai nas duas. A cartela, o módulo e o JSON vão cada um no seu campo de arquivo. Sem o campo no banco, avise, recomende criá-lo e pergunte se podem ir no corpo da página, como `anexar-arquivo-no-notion` manda.
+Cada versão leva o que a refaz: o módulo, a cartela e o JSON das posições, cada um no seu campo de arquivo, e a ligação com os motivos. Com `Banco de motivos`, o recorte e o desenho de origem ficam só no registro do motivo, e o JSON cita o canônico pelo nome do arquivo. Sem ele, os dois vão em cada versão. Sem o campo no banco, avise, recomende criá-lo e pergunte se podem ir no corpo da página, como `anexar-arquivo-no-notion` manda.
 
 Nunca apague a pasta do computador nem a mova para a Lixeira, nem quando a pessoa pede para removê-la: quem apaga é a pessoa. Baixe cada arquivo do registro, compare com o da pasta e diga que ela já pode ser apagada, com o caminho. No máximo, ofereça o comando para a pessoa executar.
 
@@ -87,12 +91,12 @@ Nunca apague a pasta do computador nem a mova para a Lixeira, nem quando a pesso
 Com a estampa feita por módulo, grave a receita em propriedades, para ela ser filtrada e comparada. O corpo só recebe o que não tem campo, e o mesmo dado não fica nos dois lugares.
 
 - **Na estampa:** o estado, a largura e a altura do módulo em pixels, como o módulo se repete (reto ou meio-salto), o fundo (transparente ou com cor), a cartela, o módulo e o JSON das posições. A largura e a altura do rapport em centímetros só entram quando a pessoa as define: não as converta dos pixels.
-- **No motivo:** o nome, o arquivo recortado e o desenho de origem.
+- **No motivo:** o nome, o arquivo canônico, um só, e o desenho de origem.
 - **No uso do motivo:** a estampa, o motivo, a camada, quantas vezes ele aparece, a técnica de repetição da camada, a escala mínima e a máxima, a opacidade em número, o nome do token de opacidade quando há um, e a semente.
 
 Cada linha de `Banco de usos do motivo` é um motivo numa camada de uma estampa. Dois motivos em duas camadas são quatro linhas. A técnica do módulo e a da camada podem ser diferentes, e cada uma fica no seu registro.
 
-Conte as aparições e leia a semente no JSON das posições, nunca no plano. A escala é a faixa pedida na receita, sobre o tamanho do arquivo do motivo.
+Conte as aparições e leia a semente no JSON das posições, nunca no plano. A escala é a faixa pedida na receita, sobre a altura do motivo que o JSON traz em `motifHeight`. Sem ela, é sobre o tamanho do arquivo canônico.
 
 A semente é o número que inicia o sorteio das posições. Ao falar dela com a pessoa, explique isso, e que ela sozinha não refaz a estampa se o script mudar: quem refaz é o JSON.
 
@@ -162,6 +166,15 @@ Se você escrever a receita só no corpo da página, ninguém filtra as estampas
 1. Grave cada dado na propriedade dele, como o Passo 6 manda.
 2. Sem a propriedade, proponha a lista do que criar e espere o sim.
 
+### Motivo com vários arquivos
+
+Se você guardar no motivo as cópias reduzidas de cada camada, ninguém sabe qual arquivo é o certo, e uma correção no desenho fica só num deles.
+
+1. Fique com o recorte de maior tamanho, que é o canônico.
+2. Refaça cada cópia a partir dele e compare. Uma cópia diferente no desenho é outro motivo: mostre-a à pessoa antes de tirá-la.
+3. Troque nas receitas o nome da cópia pelo do canônico, com a altura da cópia em `motifHeight`, desenhe de novo e compare com o módulo guardado.
+4. Só então tire as cópias do registro, e comente nele o que saiu e como refazer.
+
 ### Versão que apaga a anterior
 
 Se você trocar a foto da estampa por uma muito diferente no mesmo registro, a comparação se perde e o tecido antigo passa a mostrar o desenho novo.
@@ -203,6 +216,7 @@ Criei um registro por versão, com a receita nas propriedades, uma linha para ca
 - Uma correção parece valer para um tecido só. Vale para todos os que usam a estampa.
 - Uma relação simples entre estampa e motivo parece bastar. Ela não guarda quantas vezes nem em que camada o motivo aparece: isso pede a linha de uso.
 - Uma caixa de seleção para o fundo transparente parece simples. Desmarcada, ela não diz se o fundo tem cor ou se ninguém preencheu.
+- Uma cópia menor do recorte parece um arquivo a mais do motivo. Ela se refaz do canônico, e a receita só precisa da altura.
 - Duas versões da mesma estampa parecem duplicata. A mudança grande de aparência é versão, com registro próprio.
 - A foto do tecido não é a foto da estampa isolada. Muitas estampas antigas só têm a foto da peça.
 
