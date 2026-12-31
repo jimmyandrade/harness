@@ -4,7 +4,7 @@ description: Publica, atualiza e tira do ar um produto físico no portal de loji
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.4.1"
+  version: "0.4.2"
   related:
     - publicar-produto-fisico
     - cadastrar-foto-de-moda
@@ -93,6 +93,14 @@ Se você terminar dizendo que a pessoa precisa subir o PNG e avisar, a vitrine f
 2. Abra a página pública e confira cada produto.
 3. Sem sessão logada, peça só o login e continue depois dele.
 
+### Foto que falha sem aviso
+
+Se você repetir o envio no mesmo endereço do portal, a foto não entra: a tela salva sem mostrar erro, porque o armazenamento recusa a página daquele endereço, e pela API a resposta é só `Failed to fetch`.
+
+1. Depois de salvar, abra a página pública. O ícone de caixa diz que a foto não entrou.
+2. Abra o mesmo produto no outro endereço do portal, `https://portal.blackzapbh.com.br`, e envie por lá.
+3. Cada endereço tem a própria sessão. Se ele mostrar a tela de login, diga à pessoa o endereço exato em que falta entrar.
+
 ### Produto sem foto na vitrine
 
 Se você disser que o produto foi gravado sem abrir a página pública, ele pode aparecer com o ícone de caixa no lugar da foto.
@@ -121,6 +129,7 @@ Li o código da campanha na página do canal e procurei o produto no portal: ele
 - O produto de campanha passada parece inexistente. Ele existe, desligado, e entra pelo `activate`.
 - A foto principal do registro parece servir ao portal. Ele a mostra sobre o fundo da página, e só o PNG transparente se integra.
 - Subir a foto parece passo da pessoa, porque o portal exige login. O login é dela, e a edição do produto na aba que ela já abriu é do agente.
+- O endereço novo de uma campanha parece equivaler ao antigo, porque abre o mesmo portal. A sessão é outra, e o envio de foto pode funcionar só no antigo.
 - Gravar o produto parece terminar a publicação. A vitrine pública mostra se a foto entrou.
 - Desligar a oferta parece encerrá-la. O `deactivate` vale só na campanha configurada.
 
