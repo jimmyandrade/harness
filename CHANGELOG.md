@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.0](https://github.com/jimmyandrade/harness/compare/v2.15.0...v2.16.0) (2026-12-31)
+
+
+### Features
+
+* **registrar-preco-de-produto-fisico:** let each business choose if an archive product has a price ([#2445](https://github.com/jimmyandrade/harness/issues/2445)) ([0fdb1e7](https://github.com/jimmyandrade/harness/commit/0fdb1e7f8bd0f03ef172b412b709fb110afabebc))
+
 ## [2.15.0](https://github.com/jimmyandrade/harness/compare/v2.14.1...v2.15.0) (2026-12-31)
 
 

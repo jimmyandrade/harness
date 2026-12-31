@@ -48,7 +48,7 @@ Funcionalidade: Estampa
     Exemplo: Mesmo motivo em duas peças
       Dado que uma estampa e uma aplicação têm o mesmo motivo
       Quando a habilidade cadastra a estampa
-      Então o motivo é um campo da estampa
+      Então a estampa guarda o motivo no campo ou no registro dele
       Mas a estampa não se relaciona com a aplicação
 
   Regra: a estampa nova cobra a foto e as informações
