@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -46,6 +46,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Fontes da justificativa do preço": []
 # Onde estão as taxas de recebimento do meio de pagamento, por forma de pagamento e número de parcelas, com a taxa atual, a anterior, o máximo de parcelas e o valor mínimo da parcela. Vazio: pergunte onde estão e não use taxa que você não leu.
 "Fonte das taxas de recebimento": ""
+# `Preço de produto de acervo` é `Global`. `obrigatório`: vazio é pendência. `opcional`: vazio não é, e a pessoa pode pedir um. `proibido`: não sugira nem registre, e diga a regra.
+"Preço de produto de acervo": "opcional"
 ```
 
 ## Instruções
@@ -63,6 +65,8 @@ Produto que não aparece num canal, como a loja virtual, também não prova que 
 O look liga os produtos que o compõem e guarda o tamanho, mas não tem campo de preço: não cadastre um produto novo para o conjunto, informe a limitação e recomende o campo. O preço do conjunto parte da soma dos preços dos produtos, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
 
 Para cadastrar ou renomear um look, siga `cadastrar-look`.
+
+Produto de acervo segue `Preço de produto de acervo`.
 
 ```mermaid
 flowchart LR
@@ -102,7 +106,7 @@ Grave também a definição de preço e de custo num comentário datado na pági
 
 Antes de gravar o preço na página do produto, garanta o histórico completo: o produto e cada variante do pedido têm linha, e o que não tem recebe a carga inicial antes da gravação.
 
-Produto com preço e sem linha no histórico, até de acervo: ao vê-lo, mesmo sem mudança, acrescente a carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
+Produto com preço e sem linha no histórico: ao vê-lo, mesmo sem mudança, acrescente a carga inicial. Ela leva o preço de hoje como preço novo, o preço anterior vazio, motivo e origem de carga inicial, a vigência da data mais antiga que uma fonte prova e a fonte na justificativa.
 
 Sem fonte para o que veio antes, não invente preço nem data: a carga inicial leva o preço atual e a data da fonte, e a resposta diz que o histórico anterior não existe. Uma mudança mais antiga que uma fonte mostrar depois, como a publicação da ferramenta de sugestão, entra como linha própria, na ordem da vigência.
 
@@ -282,8 +286,6 @@ Não achei o conjunto no banco de produtos. Procurei o look em `Banco de looks` 
 - A lista do grupo fica vazia: diga isso e não mude nenhum preço.
 - A pessoa diz o preço de um produto só: confirme o produto e o preço antes de mudar.
 - O banco ou o workspace não está conectado: pare e peça.
-- O destino do preço do ponto de venda está vazio: pergunte onde registrar.
-- `Canais que repetem o preço` está vazio: pergunte uma vez em quais canais o preço aparece.
 - O produto falta num canal: procure antes pelo nome antigo e pelo SKU, e então cadastre como produto com variações, mesmo com uma variação só, e com a foto do produto isolado.
 
 ## Pegadinhas
