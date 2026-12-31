@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.0](https://github.com/jimmyandrade/harness/compare/v2.12.0...v2.13.0) (2026-12-31)
+
+
+### Features
+
+* **atender-cliente:** cover in-person sales, from the kit to the review after the fair ([#2434](https://github.com/jimmyandrade/harness/issues/2434)) ([a78884f](https://github.com/jimmyandrade/harness/commit/a78884f8af15dc2c77edd1d1d1a0d82a995c385c))
+* **definir-okr:** give each pop-up one main objective and measurable goals ([#2436](https://github.com/jimmyandrade/harness/issues/2436)) ([4664507](https://github.com/jimmyandrade/harness/commit/46645071831de69f197f7d8280da4e054c6ea0b5))
+
 ## [2.12.0](https://github.com/jimmyandrade/harness/compare/v2.11.0...v2.12.0) (2026-12-31)
 
 
