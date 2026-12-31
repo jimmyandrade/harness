@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.11.0](https://github.com/jimmyandrade/harness/compare/v2.10.0...v2.11.0) (2026-12-31)
+
+
+### Features
+
+* **atender-cliente:** keep the size a person tells and suggest a coupon ([#2427](https://github.com/jimmyandrade/harness/issues/2427)) ([337437b](https://github.com/jimmyandrade/harness/commit/337437b3491fb065b984d43662056f79c407ee2e))
+* **criar-estampa:** let each motif stay in one layer or go to all of them ([#2423](https://github.com/jimmyandrade/harness/issues/2423)) ([dec79d4](https://github.com/jimmyandrade/harness/commit/dec79d49caa8e65c69a52f40967bac3ea789cd73))
+* **lancar-despesa-da-empresa:** mark whether AI created or updated the expense ([#2424](https://github.com/jimmyandrade/harness/issues/2424)) ([c7e5152](https://github.com/jimmyandrade/harness/commit/c7e51527204418a47b22dbbe0d7e36934f54d6d8))
+
+
+### Bug Fixes
+
+* ask before switching or using an account open in the browser ([#2425](https://github.com/jimmyandrade/harness/issues/2425)) ([37eb96d](https://github.com/jimmyandrade/harness/commit/37eb96dc23c74b160f8de78b27ecf78a712f9d99))
+* **contornar-falha-de-ferramenta:** open the sign-in button of a failed connection ([#2429](https://github.com/jimmyandrade/harness/issues/2429)) ([c656d1c](https://github.com/jimmyandrade/harness/commit/c656d1cdc11737ff6388900c5799f74a4835472e))
+* **deps:** update transitive packages with security advisories ([#2428](https://github.com/jimmyandrade/harness/issues/2428)) ([f687ce4](https://github.com/jimmyandrade/harness/commit/f687ce43cc269bf8534d30a38f4e8def0153a271))
+
 ## [2.10.0](https://github.com/jimmyandrade/harness/compare/v2.9.0...v2.10.0) (2026-12-31)
 
 
