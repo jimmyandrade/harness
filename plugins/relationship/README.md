@@ -29,6 +29,7 @@ flowchart LR
   end
   subgraph content["content"]
     criar_enquete["criar-enquete"]
+    criar_ideia_de_conteudo["criar-ideia-de-conteudo"]
     definir_link_rastreavel["definir-link-rastreavel"]
     registrar_enquete["registrar-enquete"]
   end
@@ -114,6 +115,7 @@ flowchart LR
   criar_formulario_de_pesquisa --> redigir_com_tom_de_voz
   criar_formulario_de_pesquisa --> registrar_pesquisa
   criar_formulario_de_pesquisa --> responder_pesquisa_de_feedback
+  definir_feedback_de_cliente --> criar_ideia_de_conteudo
   definir_feedback_de_cliente --> definir_cliente_da_loja
   definir_feedback_de_cliente --> definir_composicao_textil
   definir_feedback_de_cliente --> definir_perfil_social

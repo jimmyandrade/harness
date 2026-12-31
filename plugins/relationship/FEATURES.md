@@ -54,6 +54,7 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Lives at `plugins/relationship/skills/definir-feedback-de-cliente/SKILL.md`
   - Follows the output model `registro-de-feedback`: every fact goes to its own property, with the product as a relation, and the page body keeps only the filling guidance
   - Records the reply that was really sent in the loop closure, apart from the suggested one
+  - Records what the person tells about their life, such as a trip, on the page of the person, and turns it into a content idea when it works as a question for more people
 - **Test Criteria**:
 
 ### diagnosticar-funil
