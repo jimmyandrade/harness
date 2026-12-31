@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.32.1"
+  version: "0.33.0"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -46,6 +46,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Propriedade do peso da variante": ""
 # `Propriedade da origem do peso` diz se ele foi medido, informado ou estimado. Vazia: a origem vai só no comentário.
 "Propriedade da origem do peso": ""
+# `Preço de produto de acervo` é `Global`: `obrigatório`, `opcional` ou `proibido`.
+"Preço de produto de acervo": "opcional"
 ```
 
 ## Instruções
@@ -60,7 +62,7 @@ Ache o produto do registro pelo SKU e, sem SKU, pelo título e pelas Variações
 
 Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome no título, na descrição e nos campos de SEO do registro e do canal. Achado, avise antes de enviar, mostre o trecho e proponha o texto com o nome atual, no registro e em cada canal. O canal que ainda mostra o nome antigo também entra no aviso, com o endereço antigo redirecionado onde o canal deixa.
 
-Peça de acervo, como a que ficou com alguém da equipe, pode ter preço, mas não precisa. Com preço, é publicada em todos os canais, como qualquer produto do registro. Sem preço, não o cobre nem o invente: diga que ela fica fora do canal que exige preço.
+Peça de acervo, como a que ficou com alguém da equipe, segue `Preço de produto de acervo`. Com preço, vai a todos os canais, como qualquer produto. Sem ele, em `obrigatório`, peça-o antes. Em `proibido`, nunca leva preço. A que fica sem preço não entra no canal que o exige: diga isso.
 
 O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
 
@@ -173,13 +175,6 @@ Se você copiar a descrição do registro sem conferir, o produto renomeado vai 
 
 1. Compare o texto com as Variações de nome.
 2. Avise e proponha a troca antes de enviar.
-
-### Produto duplicado
-
-Se você criar sem procurar o SKU, o canal mostra dois produtos iguais, com quantidades diferentes.
-
-1. Rode `find` antes de `create`.
-2. Achou: atualize e mostre a diferença.
 
 ### Mecânica escrita na hora
 
