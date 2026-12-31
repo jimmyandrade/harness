@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.8.2"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
@@ -47,7 +47,7 @@ flowchart LR
 
 ### Passo 1
 
-Abra o post por conta própria, pelo meio que `contornar-falha-de-ferramenta` indicar, e leia a legenda e todos os comentários, com as respostas que cada um já tem. Uma tela de login segue `usar-gerenciador-de-senhas`.
+Abra o post por conta própria, pelo meio que `contornar-falha-de-ferramenta` indicar, e leia a legenda e todos os comentários, com as respostas que cada um já tem. A conta aberta, a troca de conta e a tela de login seguem `usar-gerenciador-de-senhas`.
 
 Se a rede tem uma `Caixa de entrada profissional`, use-a: ela junta os comentários de vários posts e o histórico de cada pessoa. Não abra uma conversa não lida só para pesquisar: abrir marca como lida e esconde de quem atende que falta resposta.
 

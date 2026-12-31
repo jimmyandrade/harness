@@ -4,7 +4,7 @@ description: Captura o conteúdo de um perfil social, como o do Instagram, e dev
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   aliases:
     - ler-perfil-social
   related:
@@ -49,14 +49,14 @@ Receba o canal, o perfil e o que quem chamou precisa sustentar com a leitura, co
 
 ### Passo 2
 
-Antes de abrir o perfil, veja qual conta está aberta na rede e compare com a `Conta para ler`. Se for outra, como a conta pessoal de quem pede:
+Antes de abrir o perfil, veja qual conta está aberta na rede e compare com a `Conta para ler`. Se for outra, como a conta pessoal de alguém, não navegue por ela:
 
-1. Abra a troca de conta da própria rede. No Instagram, fica em "Mais", "Trocar de conta".
-2. Se a `Conta para ler` está na lista, troque para ela, confira o nome da conta que abriu e só então leia. Ao terminar, volte à conta de antes.
+1. Diga qual conta está aberta e peça o sim para trocar para a `Conta para ler`, avisando que a conta aberta agora pode sair da lista e pedir login de novo. O pedido da leitura não é esse sim.
+2. Com o sim, abra a troca de conta da própria rede. No Instagram, fica em "Mais", "Trocar de conta". Se a `Conta para ler` está na lista, escolha-a, confira o nome da conta que abriu e só então leia. Ao terminar, volte à conta de antes e confira; se não conseguir, diga isso na primeira frase da resposta.
 3. Se ela não está na lista, feche a janela sem escolher outra. Veja se outro navegador da sessão já está nela. Se não, proponha entrar nela, pelo gerenciador de senhas ou pela própria pessoa.
 4. Se o navegador que tem a `Conta para ler` não responde, avise na hora: diga que não conseguiu abrir essa conta, o motivo provável, como o navegador fechado, e peça que a pessoa o abra. Ela pode tê-lo fechado de propósito.
 5. Enquanto espera, não leia nenhum perfil por outra conta, nem os públicos. Adiante só o que não depende da rede. Avisar depois, no fim da análise, não vale como aviso.
-6. Só siga pela conta que está aberta se a pessoa disser que prefere assim, e diga isso nos limites da leitura.
+6. Só siga pela conta que está aberta se ela for de quem pede e essa pessoa disser que prefere assim. A conta de outra pessoa pede a permissão da dona. Diga isso nos limites da leitura.
 
 Nunca saia de uma conta para entrar em outra, e nunca entre numa conta da lista que não seja a `Conta para ler`: a lista pode ter contas de outras pessoas e de outros projetos. A troca não muda `Destaques com a conta logada`: quem aparece como quem viu passa a ser a marca.
 
@@ -116,10 +116,10 @@ Se você ler o perfil que abriu com aviso de login sem pedir o login antes, a le
 
 ### Leitura pela conta pessoal
 
-Se você abrir a rede e ler sem olhar a conta, a leitura sai pela conta pessoal de quem pede, e é ela que aparece para a outra pessoa.
+Se você abrir a rede e ler sem olhar a conta, a leitura sai pela conta pessoal de alguém, e é ela que aparece para a outra pessoa.
 
 1. Confira a conta antes do primeiro perfil.
-2. Troque para a `Conta para ler`. Se não conseguir, avise e espere, sem ler por outra conta.
+2. Peça o sim e só então troque para a `Conta para ler`. Sem o sim, ou se não conseguir, avise e espere, sem ler por outra conta.
 3. Diga com qual conta leu.
 
 ### Perfil privado dado como fechado

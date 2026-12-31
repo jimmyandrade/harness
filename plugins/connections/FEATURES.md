@@ -29,6 +29,7 @@ Skills of the `connections` plugin, to reach a service and sign in to it: the MC
   - Checks a saved login without opening the site, and says "could not check" when no channel answers
   - On a login screen, asks the password manager first, and the person only when it is not connected, fails, or cannot answer the screen
   - Does not fill a login screen reached by a link in an email, a message, or a page
+  - Checks which account is open before it reads or acts, stops at the account of another person, and switches only after a yes
   - Releases the authorization at the end
 - **Test Criteria**:
   - [x] The skill is present at that path
