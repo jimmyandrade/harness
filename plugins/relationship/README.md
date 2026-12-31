@@ -29,6 +29,7 @@ flowchart LR
   end
   subgraph content["content"]
     criar_enquete["criar-enquete"]
+    definir_link_rastreavel["definir-link-rastreavel"]
     registrar_enquete["registrar-enquete"]
   end
   subgraph data["data"]
@@ -82,7 +83,9 @@ flowchart LR
   analisar_atendimento --> procurar_fonte_de_dados
   analisar_atendimento --> redigir_com_tom_de_voz
   analisar_atendimento --> registrar_atendimento
+  atender_cliente --> definir_cliente_da_loja
   atender_cliente --> definir_feedback_de_cliente
+  atender_cliente --> definir_link_rastreavel
   atender_cliente --> definir_negociacao
   atender_cliente --> definir_perfil_social
   atender_cliente --> definir_pessoa

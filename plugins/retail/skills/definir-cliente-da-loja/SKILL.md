@@ -4,7 +4,7 @@ description: Use essa habilidade sempre que for achar, criar ou atualizar o clie
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - definir-pessoa
     - definir-perfil-social
@@ -26,6 +26,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Campo do cliente na loja": ""
 # `Metacampos de link do cliente na loja` liga cada link da pessoa ao metacampo de cliente da loja que o guarda, como `"Página no Notion": custom.notion_page` e `WhatsApp: custom.whatsapp`. Vazio, os links ficam na nota do cliente.
 "Metacampos de link do cliente na loja": {}
+# `Metacampos de tamanho e corpo do cliente na loja` liga o que a pessoa contou ao metacampo de cliente que o guarda: `Tamanhos que usa`, `Tamanho informado em` e `O que a pessoa disse sobre o corpo`. Vazio, esses dados ficam só na página da pessoa.
+"Metacampos de tamanho e corpo do cliente na loja": {}
 # `Banco de interesses em produtos` é o banco que liga a pessoa ao produto em que ela demonstrou interesse. Vazio: use `procurar-fonte-de-dados`.
 "Banco de interesses em produtos": ""
 # `Banco dos canais de venda` tem uma página por canal de venda do projeto, que diz se o canal tem cadastro de clientes. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
@@ -67,6 +69,8 @@ Grave o link do cliente da loja em `Campo do cliente na loja`, e o dos outros ca
 O histórico das conversas fica nos comentários da página da pessoa, nunca na nota do cliente.
 
 Grave no cliente da loja cada link de `Metacampos de link do cliente na loja` no metacampo que o parâmetro nomeia, como o link da página da pessoa e o da conversa, `https://wa.me/<número>`. Leia o metacampo antes, troque só ele, e releia depois de gravar. A nota do cliente é da loja e não recebe esses links. Metacampo que a loja não tem vira pendência na resposta, sem ser criado. Só com o parâmetro vazio os links vão à nota do cliente.
+Com `Metacampos de tamanho e corpo do cliente na loja` preenchido, grave neles o tamanho que a pessoa disse usar, a data em que ela o informou e o que ela contou do próprio corpo, com as palavras dela. O tamanho novo troca o valor e a data, e a troca entra em comentário datado na página da pessoa, com o valor anterior. Não grave tamanho deduzido de compra ou de foto.
+
 O interesse dela e o combinado, como quem chama quem e quando, entram em comentário datado na página da pessoa. O retorno combinado vira tarefa por `definir-tarefa`.
 
 Interesse num produto também vira uma linha em `Banco de interesses em produtos`, com a data da primeira manifestação, mesmo sem telefone nem e-mail. Antes, procure a linha da mesma pessoa no mesmo produto e atualize-a, sem criar outra.
@@ -158,7 +162,7 @@ Li o cliente: nome Caio Exemplo e um telefone, sem e-mail. Busquei na lista de p
 
 - O cliente existe e a pessoa não: cadastre a pessoa e grave o link. Não crie outro cliente.
 - A pessoa existe e o cliente não, e `Cadastro na loja` está em `sim`: crie o cliente e grave o link.
-- A pessoa não deixou telefone nem e-mail: não crie o cliente em nenhum canal. Registre o interesse no banco e em comentário, e diga o que falta.
+- A pessoa não deixou telefone nem e-mail: não crie o cliente em nenhum canal. O tamanho e o que ela contou do corpo ficam na página da pessoa, e a gravação na loja vira pendência em comentário até o contato chegar. Registre o interesse no banco e em comentário, e diga o que falta.
 - A pessoa quer um tamanho sem variante prevista: ligue o tamanho e deixe a variante vazia.
 - A pessoa só demonstrou interesse e não comprou: cadastre mesmo assim, com o interesse e o combinado em comentário.
 - A pessoa pediu a newsletter e recusou o WhatsApp: grave só o consentimento por e-mail e registre a recusa do WhatsApp em comentário.
