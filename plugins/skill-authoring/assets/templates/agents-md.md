@@ -1,7 +1,7 @@
 ---
 description: Traz as instruções gerais e os parâmetros das habilidades deste espaço de trabalho. Usada em qualquer tarefa, inclusive outra habilidade. Não serve para criar nem alterar estas instruções; a mudança vai no repositório.
 metadata:
-  version: "0.14.1"
+  version: "0.15.0"
   parameters:
     "Global":
       "Modo de aprendizado": "perguntar"
@@ -23,6 +23,13 @@ Este documento contém instruções que, dependendo da ferramenta utilizada, pod
 - Uma ferramenta falhou ou falta: tente os outros meios antes de pedir à pessoa. Uma negativa de permissão não se contorna.
 - Siga a habilidade que cobre a tarefa em vez de fazê-la à mão.
 - Uma pergunta pede a resposta, e não a execução.
+
+## Conta aberta no navegador
+
+- Antes de ler ou agir num serviço com login, veja qual conta está aberta.
+- Conta de outra pessoa ou inesperada: pare, não navegue nela e diga qual apareceu. Estar aberta não é permissão.
+- Trocar de conta ou entrar numa conta pede o sim antes, com o nome da conta. A de outra pessoa pede também a permissão da dona. Numa tela de login vazia, a aprovação da pessoa no gerenciador de senhas já é o sim, só para a conta dela.
+- Ao terminar, volte à conta de antes e confira. Se não conseguir, diga na primeira frase.
 
 ## Depois de uma habilidade
 

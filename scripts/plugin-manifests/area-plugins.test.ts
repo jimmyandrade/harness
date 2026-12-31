@@ -428,6 +428,18 @@ test("the output style and the project model keep the short rule for a tool that
   }
 })
 
+test("an account open in the browser is checked first, and is never switched or used without a yes", () => {
+  for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
+    const section = readFileSync(join(ROOT, file), "utf8").split(/^## Conta aberta no navegador$/m)[1]?.split(/^## /m)[0] ?? ""
+    for (const rule of [/qual conta está aberta/, /outra pessoa/, /pare/i, /sim/, /volte/i]) assert.match(section, rule, file)
+  }
+  const capture = readFileSync(join(ROOT, "plugins/content/skills/capturar-perfil-social/SKILL.md"), "utf8")
+  assert.doesNotMatch(capture, /está na lista, troque para ela/)
+  assert.match(capture, /peça o sim para trocar/)
+  const collect = readFileSync(join(ROOT, "plugins/content/skills/coletar-interacoes-do-instagram/SKILL.md"), "utf8")
+  assert.doesNotMatch(collect, /como a pessoal, troque pela regra/)
+})
+
 test("the output style and the project model say when to learn from a run, for every skill (#887)", () => {
   for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     const text = readFileSync(join(ROOT, file), "utf8")
