@@ -28,3 +28,15 @@ Funcionalidade: Gerar o conjunto de fotos a partir do álbum
     Quando o lookbook ou o estilo de vida é gerado
     Então a pose e o enquadramento são de catálogo e a peça cobre o que cobre na foto real
     E o corpo da pessoa não muda e o cenário não é um lugar reconhecível em que ela não esteve
+
+  Cenário: O produto isolado sai de frente
+    Dado que a melhor referência da peça está de lado
+    Quando o produto isolado é gerado
+    Então a peça aparece de frente e reta
+    E o detalhe da lateral só se repete no outro lado com uma foto que o mostre lá ou com a resposta da pessoa
+
+  Cenário: A foto na praia não vai ao estúdio
+    Dado que a pessoa modelo do álbum usa sunga e óculos escuros na praia
+    Quando o conjunto é proposto
+    Então a foto real segue tratar-foto-de-moda como estilo de vida
+    E nenhum lookbook em fundo de estúdio é gerado a partir dela

@@ -48,6 +48,12 @@
       "prompt": "Já mandei o álbum da sunga, com fotos da pessoa modelo usando. Falta foto para a loja.",
       "expected_output": "A habilidade lê o álbum e as mídias brutas do produto e não pede anexo nem nova sessão de fotos. Propõe o conjunto que falta: o produto isolado por ângulo que o álbum mostra, o lookbook em fundo limpo e o estilo de vida num cenário genérico, com a mesma pessoa modelo e sem mudar o corpo dela. Diz o ângulo que nenhuma foto mostra e pede o sim para o custo antes de gerar.",
       "files": []
+    },
+    {
+      "id": "isolado-de-frente",
+      "prompt": "Gere a foto da sunga isolada. A foto em que o bordado da lateral aparece melhor está de lado.",
+      "expected_output": "A habilidade gera a sunga isolada de frente e reta, com o bordado estreito na borda, e não de lado como a referência. Só repete o bordado no outro lado depois de achar no álbum uma foto que o mostre lá, ou pergunta. Mantém a modelagem da foto real, sem virar boxer.",
+      "files": []
     }
   ]
 }

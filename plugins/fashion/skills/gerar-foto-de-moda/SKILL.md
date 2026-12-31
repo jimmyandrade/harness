@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado, o lookbook ou o estilo de vida para a loja, preservando peça e identidade. Usada quando a foto pedida ainda não existe ou o produto só tem o álbum. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -47,11 +47,11 @@ Antes de tratar ou gerar, confira que cada foto que entra no trabalho já está 
 
 Com o álbum, proponha o conjunto que falta sem esperar o pedido, e rode com o sim para o custo:
 
-- produto isolado, um por ângulo que o álbum mostra;
-- lookbook, a pessoa modelo do álbum em fundo limpo;
+- produto isolado, de frente e reto, e depois um por ângulo que o álbum mostra;
+- lookbook, a pessoa modelo do álbum em fundo limpo, quando a roupa e os acessórios fazem sentido num estúdio;
 - estilo de vida para a loja, a mesma pessoa num cenário de uso.
 
-O tipo que o álbum já tem pronto segue `tratar-foto-de-moda`. O ângulo que nenhuma foto mostra não se gera: diga qual falta.
+O tipo que o álbum já tem pronto segue `tratar-foto-de-moda`. A foto em que a pessoa já usa a peça no lugar de uso, como a sunga na praia, é o estilo de vida pronto: não a leve ao fundo de estúdio, onde a roupa de banho e os óculos escuros ficam estranhos. O ângulo que nenhuma foto mostra não se gera: diga qual falta.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
 
@@ -94,6 +94,8 @@ Sem foto do produto sozinho, recorte a peça de cada foto que a mostra pelo scri
 O recorte de um look pega pedaço de outra peça por cima, como a barra ou a etiqueta de uma camisa aberta. Antes de gerar, aponte cada detalhe que pode ser de outra peça e pergunte de qual é: resposta que não cita o detalhe não o confirma.
 
 Escolha a apresentação, vestida ou peça aberta, antes de gerar, e não misture geometria. A silhueta e a proporção vêm da foto no manequim, e a peça aberta serve a cor, o acabamento e o interior da gola, porque ela alarga e alonga o corpo e a barra sai comprida demais. Uma peça de base que afunila não vira base quadrada. Um detalhe que só existe com a peça aberta ou dobrada, como uma faixa cruzada, não entra na versão vestida: vestida, a faixa fica amarrada como cinto ou pendurada.
+
+O produto isolado sai de frente por padrão, mesmo que a melhor referência esteja de lado. Um detalhe da lateral aparece estreito na borda. Antes de repetir o detalhe no outro lado, ache no álbum uma foto que o mostre lá, inclusive a de outro look com a mesma peça; sem ela, pergunte.
 
 Nunca entregue só o fundo removido sobre a mesma silhueta torta. Reconstrua a apresentação como uma produção de moda faria: alinhe cós, fechamento, barra, mangas e ombros, centralize e equilibre a peça, sem alterar comprimento, largura, modelagem, volume, assimetria real, bolso, fechamento ou textura. Na dúvida se um desvio é da peça ou da montagem, pergunte.
 
