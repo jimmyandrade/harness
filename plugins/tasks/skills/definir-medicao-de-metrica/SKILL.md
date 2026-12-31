@@ -3,7 +3,7 @@ name: definir-medicao-de-metrica
 description: Registra os valores de uma métrica no histórico de medições, um por período, e revisa ou cria a métrica sem duplicar o conceito. Usada quando alguém traz um número para guardar ou atualizar, mesmo sem dizer métrica. Não serve para definir o key result nem gravar o número na página da entidade medida.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - definir-okr
     - identificar-duplicata
@@ -64,7 +64,7 @@ Ao revisar uma métrica, mostre o que muda antes de gravar.
 
 Cada valor vira um registro no histórico de medições.
 O registro tem a quantidade, o período de referência, a data de registro e a ligação com a métrica.
-Ligue o registro à entidade medida, quando houver uma.
+Ligue o registro à entidade medida, quando houver uma, como o ponto de contato em que o número foi medido. Sem essa ligação, dois pontos nas mesmas datas se somam.
 Antes de criar, procure o registro da mesma métrica, entidade, recorte geográfico e período de referência.
 Se ele existe, atualize esse registro e mostre o valor antigo e o novo.
 Se o pedido não diz a que data ou período o número se refere, pergunte antes de gravar.

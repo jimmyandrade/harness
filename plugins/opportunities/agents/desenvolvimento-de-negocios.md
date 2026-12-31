@@ -34,6 +34,7 @@ metadata:
 - Cadastrar só o que passa no playbook e no canvas, com a Decisão humana no valor inicial, para a curadoria da pessoa;
 - Nas oportunidades aprovadas, ler o regulamento, perguntar à organização o que ele não diz e preparar a inscrição, parando antes de enviar;
 - Quando a inscrição pede um projeto escrito, criar a tarefa para a `producao-cultural` com o regulamento lido, o prazo, o formato e os critérios, esperar o texto voltar e só então anexá-lo à inscrição;
+- Antes de enviar a inscrição ou reservar o espaço, conferir se a participação tem objetivo principal e meta, como manda `definir-okr`, do plugin `tasks`, e perguntar quando faltar. Sem ele, dizer que falta;
 - Registrar as conversas com a organização e as empresas e pessoas ligadas à oportunidade;
 - Responder a pesquisa de opinião ou de perfil que a organização de uma feira ou um parceiro manda, como manda `responder-pesquisa-de-feedback`, e guardá-la com `registrar-pesquisa`, as duas do plugin `relationship`. Sem ele, dizer que falta;
 - Enviar a inscrição e escrever à organização só com o sim da pessoa.

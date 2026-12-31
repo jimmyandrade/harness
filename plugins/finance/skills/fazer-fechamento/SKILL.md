@@ -4,7 +4,7 @@ description: Faz o fechamento financeiro de um ponto de contato, como evento, sh
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-conta-bancaria
     - consultar-responsavel-pela-oportunidade
@@ -125,6 +125,7 @@ Valor que muda numa linha já paga: não grave. Mostre a diferença e pergunte.
 
 ### Passo 6
 
+Quando o ponto tem objetivo e metas, mostre o resultado de cada uma ao lado do mínimo, do esperado e do ótimo. O ponto que não tinha vender como objetivo principal não é julgado só pelo caixa.
 No intervalo, some o que ficou para pagar e para cobrar de todos os pontos.
 O gasto do intervalo sem ponto de contato aparece à parte. Ele não entra em nenhum ponto.
 O acerto com o parceiro que passa do prazo segue `definir-obrigacao-financeira`.

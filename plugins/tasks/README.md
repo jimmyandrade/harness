@@ -24,6 +24,9 @@ flowchart LR
   subgraph calendar["calendar"]
     escrever_data["escrever-data"]
   end
+  subgraph content["content"]
+    definir_link_rastreavel["definir-link-rastreavel"]
+  end
   subgraph data["data"]
     identificar_duplicata["identificar-duplicata"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
@@ -57,6 +60,7 @@ flowchart LR
   definir_medicao_de_metrica --> definir_okr
   definir_medicao_de_metrica --> identificar_duplicata
   definir_medicao_de_metrica --> reconhecer_imagem
+  definir_okr --> definir_link_rastreavel
   definir_okr --> definir_medicao_de_metrica
   definir_okr --> definir_tarefa
   definir_rotina --> acompanhar_fila_de_revisao
