@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -33,6 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Estrutura de exposição a perguntar": ""
 # `Pessoa que responde pela empresa` é o nome da pessoa dona que responde pela marca nas inscrições. Vazio, e com mais de uma dona, pergunta.
 "Pessoa que responde pela empresa": ""
+# `Banco de unidades` tem uma linha por unidade física do produto. Vazio, o projeto não controla unidades.
+"Banco de unidades": ""
 ```
 
 ## Instruções
@@ -93,6 +95,10 @@ Campo que pede fotos ou outro arquivo da marca: a pessoa escolhe e sobe na aba. 
 Leia a dica e a mensagem de erro de cada campo e escreva no formato que ele valida, como um telefone só com os dígitos e o DDD, sem o código do país nem pontuação.
 Confira cada campo depois de preencher e não avance com erro na tela.
 O campo que pede os produtos da marca recebe a lista dos produtos específicos ou, no mínimo, das famílias de produtos que a marca leva, lida do catálogo de produtos do negócio, nas peças ativas e só nas da própria marca. Descrever a marca ou a empresa não responde o campo. A organização pode pedir a retirada do que não está listado, então a lista cobre tudo o que vai à feira.
+
+Antes de escolher, listar ou perguntar se um produto pode ir, inclusive em foto, leia a situação de cada unidade física dele no `Banco de unidades`, pela variação. Ela vale mais que o status da produção no produto: se divergem, diga.
+Produto só com unidade de acervo entra marcado assim na lista que a pessoa aprova, e nunca como à venda.
+
 O campo ou o anexo do projeto leva o texto entregue pela produção cultural, no formato e no limite que o formulário pede, sem reescrevê-lo. Se o limite não cabe, devolva o texto à produção cultural com o limite.
 Quando a pessoa vai de carro, o veículo vem do cadastro de veículos da viagem.
 
@@ -149,14 +155,6 @@ Se você preencher o telefone que está na página do sócio, a organização pa
 2. Sem ele, pare e peça.
 3. Confira o campo antes do envio.
 
-### Formato recusado
-
-Se você escrever o telefone com código do país e pontuação, o campo pode recusar, e a mensagem só aparece depois de preenchido.
-
-1. Leia a dica de cada campo.
-2. Escreva no formato que ele valida.
-3. Confira a tela antes de avançar.
-
 ### Documento digitado pelo agente
 
 Se você digitar RG ou CPF, a regra de segurança é quebrada, mesmo com o dado no cadastro.
@@ -167,7 +165,7 @@ Se você digitar RG ou CPF, a regra de segurança é quebrada, mesmo com o dado 
 
 ### CNPJ pedido à pessoa
 
-Se você pedir à pessoa que digite o CNPJ, ela faz um trabalho que era seu, e o formulário fica parado por um dado da empresa que o cadastro já tem.
+Se você pedir à pessoa que digite o CNPJ, o formulário fica parado por um dado que o cadastro já tem.
 
 1. Leia o CNPJ no cadastro da empresa.
 2. Digite no campo, no formato que ele valida, e confira o campo antes de avançar.
@@ -208,7 +206,7 @@ Se você enviar o formulário e seguir para a mensagem ao organizador sem criar 
 
 Se você preencher o campo dos produtos com a descrição da marca ou da empresa, a organização não sabe o que a marca leva e pode pedir a retirada de peças.
 
-1. Leia o catálogo de produtos do negócio e ponha no campo as famílias de produtos, ou os produtos específicos, das peças ativas.
+1. Ponha no campo as famílias ou os produtos específicos das peças ativas do catálogo.
 2. Deixe de fora o produto de outra marca que divide o catálogo.
 3. Releia o campo antes do envio e confira que a lista cobre o que vai à feira.
 
@@ -294,8 +292,7 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 
 ## Pegadinhas
 
-- O campo de telefone pode validar só os dígitos com o DDD.
-- A aba arrastada não se perde quando o grupo some: fica o rascunho.
+- "A avaliar" no produto parece dizer que ele não existe. A unidade pode estar pronta e ser de acervo.
 - O bairro não diz se é periferia. Pode ter uma vila listada pela prefeitura, e vale o critério da organização.
 
 ## Scripts disponíveis
