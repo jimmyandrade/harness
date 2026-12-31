@@ -3,7 +3,7 @@ name: escrever-legenda-do-post
 description: Escreve e revisa a legenda de um post de qualquer rede, com limite de caracteres, hashtags, CTA principal, dados de evento e créditos. Usada quando se cria, revisa ou finaliza a legenda de um Reel, carrossel ou foto, mesmo sem dizer legenda. NÃO serve para escolher as palavras no tom de voz, escrever o roteiro nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.15.1"
   aliases:
     - definir-legenda-do-post
   related:
@@ -108,6 +108,7 @@ Quem aparece usando o produto também recebe crédito, com o nome, o perfil e o 
 
 Instagram:
 
+- O carrossel leva exatamente 5 hashtags.
 - Sem máximo de hashtags no formato, o limite é 5, o do Instagram para Reel, post único e carrossel. Sugira preencher o campo no registro do formato.
 - No carrossel, convide a salvar de modo explícito e elegante, como "salva para consultar depois", quando o conteúdo for consultável.
 - Quando todas as imagens do post têm texto alternativo, uma linha curta no fim avisa, como "Este carrossel tem texto alternativo em todas as telas". Sem ele em todas, não avise.
