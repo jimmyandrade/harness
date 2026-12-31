@@ -40,6 +40,7 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
   - Keeps logical names in the schema and the business names in the mapping, as ADR 0001 decides, in the business harness and never in the core
   - Has a core skill stop before writing when a required concept is missing from the mapping, and list a missing optional one at the end without writing it in the page body
   - Marks a legacy field with `deprecated`, a `legacy_` key, `x-replaced-by`, and `x-migration`, writes no new data to it, and deletes it only with the person's yes
+  - Gives a new property a name that says which value it holds, such as the date that the answer was sent and not only the date, with one meaning per property
   - Creates a new Notion database straight in the teamspace, or private for the person to move when the tool only creates it inside a page
   - Sends the link of the created database, also in the request to move it and in every answer that cites it
 - **Test Criteria**:
