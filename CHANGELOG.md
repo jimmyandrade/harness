@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.0](https://github.com/jimmyandrade/harness/compare/v2.20.0...v2.21.0) (2026-12-31)
+
+
+### Features
+
+* publish the profile analysis in the meeting block notes and deduce the birth date ([#2455](https://github.com/jimmyandrade/harness/issues/2455)) ([cb9836d](https://github.com/jimmyandrade/harness/commit/cb9836d89707f8ddc3eea6a000af8fd40f27059e))
+
 ## [2.20.0](https://github.com/jimmyandrade/harness/compare/v2.19.0...v2.20.0) (2026-12-31)
 
 
