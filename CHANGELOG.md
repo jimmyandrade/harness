@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.0](https://github.com/jimmyandrade/harness/compare/v2.13.0...v2.14.0) (2026-12-31)
+
+
+### Features
+
+* **criar-estampa:** draw a print again from its edited placements ([#2437](https://github.com/jimmyandrade/harness/issues/2437)) ([4cbc3d9](https://github.com/jimmyandrade/harness/commit/4cbc3d9d88d4256139e3109b3d10beced7d35894))
+
 ## [2.13.0](https://github.com/jimmyandrade/harness/compare/v2.12.0...v2.13.0) (2026-12-31)
 
 
