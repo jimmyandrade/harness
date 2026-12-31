@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.1](https://github.com/jimmyandrade/harness/compare/v2.14.0...v2.14.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **inscrever-na-oportunidade:** read the physical units before asking about a product ([#2439](https://github.com/jimmyandrade/harness/issues/2439)) ([9889c2d](https://github.com/jimmyandrade/harness/commit/9889c2d51ee602f36a3951f9c7c4839bc5d2c226))
+
 ## [2.14.0](https://github.com/jimmyandrade/harness/compare/v2.13.0...v2.14.0) (2026-12-31)
 
 
