@@ -4,7 +4,7 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.34.0"
+  version: "0.34.1"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
@@ -92,9 +92,9 @@ Nunca leia nem copie o cookie ou o token da sessão para chamar de fora da pági
 
 A foto vem de `Fonte da verdade das fotos`, copiada da fonte para o canal pelo adaptador, sem baixar à mão: `setPicture` troca a de uma variante e confere, numa chamada. Antes de enviar, leia o limite de fotos do canal: a `Propriedade do limite de fotos do canal` na página do canal em `Banco dos canais de venda`. Não presuma o número a partir desta habilidade, da memória nem de um envio anterior.
 
-Com mais fotos aprovadas que o limite, envie as primeiras até o limite, a principal antes, e diga quais usou e quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal.
+Com mais fotos aprovadas que o limite, envie a principal e as seguintes até o limite, e diga quais ficaram de fora. Sem limite registrado, ou sem a página do canal no banco, pergunte uma vez ou diga que o limite falta, e envie só a principal.
 
-O álbum ligado ao produto e a mídia bruta dele contam como foto recebida: não liste a foto como pendência da pessoa nem peça outra sessão de fotos. Sem foto aprovada, ou com foto que não é fiel à peça, gere outra na mesma passada por `gerar-foto-de-moda`, que pede o sim para o custo, e entregue-a para revisão. Até a aprovação ela fica só no rascunho, nunca num produto no ar. Sem o plugin `fashion`, diga que a foto falta.
+Álbum e mídia bruta do produto contam como foto recebida: não peça foto à pessoa. Sem foto aprovada e fiel à peça, gere outra na mesma passada por `gerar-foto-de-moda`, que pede o sim para o custo, e entregue-a para revisão. Até a aprovação, só no rascunho. Sem o plugin `fashion`, diga que a foto falta.
 
 Se a foto aprovada não for o ícone e a capa do produto, das variantes e das unidades no registro, siga `anexar-arquivo-no-notion`, sem esperar o pedido.
 
