@@ -75,6 +75,16 @@
 - Então ela usa um token e diz o nome dele
 - Mas usa o número que a pessoa disser, ou um número sugerido quando nenhum token serve
 
+## Regra: uma estampa pronta muda só onde a pessoa pede
+
+### Exemplo: Motivo movido
+
+- Dado que a pessoa quer mudar um motivo de uma estampa já gerada
+- Quando a habilidade desenha as posições editadas
+- Então só o motivo pedido e o gêmeo dele mudam
+- E o que sai por uma borda entra pela oposta
+- Mas nada é sorteado de novo
+
 ## Regra: a base limpa é preservada
 
 ### Exemplo: Variação

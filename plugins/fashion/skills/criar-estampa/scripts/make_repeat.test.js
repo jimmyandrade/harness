@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners, mergeLayers, assignMotifs } from "./make_repeat.js";
+import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners, mergeLayers, assignMotifs, readPlacements } from "./make_repeat.js";
 
 const options = { width: 600, height: 400, count: 12, motifs: 2, seed: 7 };
 const hasMagick = spawnSync("magick", ["-version"]).status === 0;
@@ -290,3 +290,85 @@ for (const { motifs, least } of [{ motifs: 2, least: 0.65 }, { motifs: 5, least:
     assert.ok(share > least, String(share));
   });
 }
+
+const edited = {
+  width: 400,
+  height: 300,
+  layout: "straight",
+  layers: [{ name: "front", layout: "straight", opacity: 0.6, seed: 7, motifs: ["a.png"], placements: [{ motif: 0, x: 10, y: 20, scale: 0.5, angle: 30 }] }],
+};
+
+/** @param {object} change */
+const withPlacement = (change) => ({
+  ...edited,
+  layers: [{ ...edited.layers[0], placements: [{ ...edited.layers[0].placements[0], ...change }] }],
+});
+
+test("edited placements bring their own tile", () => {
+  const { width, height, layout, layers } = readPlacements(edited, {});
+  assert.deepEqual({ width, height, layout }, { width: 400, height: 300, layout: "straight" });
+  assert.deepEqual(layers[0].placements, edited.layers[0].placements);
+});
+
+test("a file without the tile size takes it from the command", () => {
+  const { width, height, ...old } = edited;
+  assert.equal(readPlacements(old, { width, height }).width, 400);
+  assert.throws(() => readPlacements(old, {}), /--width/);
+});
+
+for (const { problem, report, message } of [
+  { problem: "a motif that the layer does not have", report: withPlacement({ motif: 1 }), message: /motif 1/ },
+  { problem: "a placement outside the tile", report: withPlacement({ x: 400 }), message: /outside the tile/ },
+  { problem: "a placement without a number", report: withPlacement({ angle: "30" }), message: /angle/ },
+  { problem: "a scale of zero", report: withPlacement({ scale: 0 }), message: /scale/ },
+  { problem: "a layer without placements", report: { ...edited, layers: [{ ...edited.layers[0], placements: undefined }] }, message: /placements/ },
+  { problem: "an unknown layout of the tile", report: { ...edited, layout: "mirror" }, message: /layout/ },
+]) {
+  test(`${problem} is refused in an edited file`, () => {
+    assert.throws(() => readPlacements(/** @type {any} */ (report), {}), message);
+  });
+}
+
+test("a size in the command that contradicts the edited file is refused", () => {
+  assert.throws(() => readPlacements(edited, { width: 800 }), /400x300/);
+});
+
+/** @param {{ layout: string }[]} layers */
+function drawPrint(layers) {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [red, blue, tile, spec, report] = ["red.png", "blue.png", "tile.png", "layers.json", "report.json"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "60x40", "xc:red", red]);
+  execFileSync("magick", ["-size", "60x60", "xc:blue", blue]);
+  const motifs = [{ file: red }, { file: blue, layer: "layer-1" }];
+  writeFileSync(spec, JSON.stringify({ motifs, layers: layers.map((layer, index) => ({ name: `layer-${index + 1}`, count: 4, opacity: 0.6, ...layer })) }));
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  const run = (/** @type {string[]} */ ...args) => JSON.parse(String(execFileSync("node", [script, ...args])));
+  const redraw = (/** @type {object} */ content) => {
+    const out = join(folder, "redrawn.png");
+    writeFileSync(report, JSON.stringify(content));
+    return { out, output: run("--placements", report, "--out", out) };
+  };
+  return { motifs, tile, redraw, output: run("--width", "400", "--height", "300", "--layers", spec, "--out", tile) };
+}
+
+for (const layouts of [["straight"], ["half-drop"], ["brick"], ["straight", "half-drop"]]) {
+  test(`the output of a ${layouts.join(" and ")} print draws the same print again`, { skip: !hasMagick }, () => {
+    const { motifs, tile, redraw, output } = drawPrint(layouts.map((layout) => ({ layout })));
+    assert.deepEqual([output.width, output.height, output.motifs], [400, 300, motifs]);
+    const again = redraw(output);
+    const compared = spawnSync("magick", ["compare", "-metric", "AE", tile, again.out, "null:"]);
+    assert.equal(compared.status, 0, String(compared.stderr));
+    const kept = ({ name, layout, opacity, seed, motifs: files, placements }) => ({ name, layout, opacity, seed, files, placements });
+    assert.deepEqual(again.output.layers.map(kept), output.layers.map(kept));
+    assert.deepEqual([again.output.layout, again.output.width, again.output.motifs], [output.layout, 400, motifs]);
+  });
+}
+
+test("a motif moved to the edge is drawn there and on the opposite edge", { skip: !hasMagick }, () => {
+  const { redraw, output } = drawPrint([{ layout: "straight" }]);
+  const [layer] = output.layers;
+  const { out, output: moved } = redraw({ ...output, layers: [{ ...layer, placements: [{ motif: 0, x: 0, y: 150, scale: 1, angle: 0 }] }] });
+  const alpha = (/** @type {number} */ x) => Number(execFileSync("magick", [out, "-format", `%[fx:p{${x},150}.a]`, "info:"]));
+  for (const [x, expected] of [[5, 0.6], [395, 0.6], [200, 0]]) assert.ok(Math.abs(alpha(x) - expected) < 0.01, `${x}: ${alpha(x)}`);
+  assert.equal(moved.layers[0].overlap, 0);
+});
