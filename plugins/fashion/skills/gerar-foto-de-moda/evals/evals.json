@@ -42,6 +42,12 @@
       "prompt": "Recrie o produto isolado desta calça jeans a partir da foto dela estendida e amarrotada: <anexo>",
       "expected_output": "Antes de gerar, a habilidade amplia os cantos de bolso, os passantes e a base da braguilha e diz se cada um tem travete em linha ou rebite de metal, e pergunta o que a foto não deixa ver. O pedido nomeia o reforço da peça com a cor da linha e manda suavizar os amarrotados da foto, com lavagem e desgaste mantidos. Na revisão, um rebite que a peça não tem reprova a versão.",
       "files": []
+    },
+    {
+      "id": "conjunto-a-partir-do-album",
+      "prompt": "Já mandei o álbum da sunga, com fotos da pessoa modelo usando. Falta foto para a loja.",
+      "expected_output": "A habilidade lê o álbum e as mídias brutas do produto e não pede anexo nem nova sessão de fotos. Propõe o conjunto que falta: o produto isolado por ângulo que o álbum mostra, o lookbook em fundo limpo e o estilo de vida num cenário genérico, com a mesma pessoa modelo e sem mudar o corpo dela. Diz o ângulo que nenhuma foto mostra e pede o sim para o custo antes de gerar.",
+      "files": []
     }
   ]
 }
