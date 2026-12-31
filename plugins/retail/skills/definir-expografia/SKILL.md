@@ -3,7 +3,7 @@ name: definir-expografia
 description: Cadastra, troca e replica a expografia de um ponto de contato físico como uma versão com janela de data e hora, hipótese e o motivo de cada peça no suporte. Usada quando a montagem do estande muda, como peças, araras ou manequim, mesmo sem dizer expografia. NÃO serve para listar os bens levados, projetar a planta da feira nem registrar o funil.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - acompanhar-itens-do-ponto-de-contato
     - anexar-arquivo
@@ -54,6 +54,9 @@ Valide o plano antes de gravar e marque cada item:
 - [ ] A janela anterior do mesmo ponto fecha no início da nova.
 - [ ] Nenhuma janela se sobrepõe a outra no mesmo ponto.
 - [ ] Cada peça tem unidade e motivo.
+- [ ] A montagem cabe na medida do espaço e foi testada antes do ponto, ou a resposta diz que não foi.
+- [ ] Vista de frente, como quem passa: dá para entender o que se vende, os produtos têm espaço entre si e a marca e o contato estão à vista.
+- [ ] A montagem respeita o que o regulamento proíbe, como pendurar material na parede.
 
 Rode o validador de `Scripts disponíveis` com as janelas do ponto, a expografia nova e as peças. Corrija com a pessoa o que ele acusar e rode de novo até `overlaps` e `incompletePieces` saírem vazios.
 

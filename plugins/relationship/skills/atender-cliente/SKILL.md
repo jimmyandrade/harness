@@ -1,9 +1,9 @@
 ---
 name: atender-cliente
-description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
+description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta, por mensagem ou num ponto físico, como uma feira. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -16,6 +16,7 @@ metadata:
     - diagnosticar-funil
     - mencionar-pessoa
     - redigir-mensagem-para-uma-pessoa
+    - registrar-atendimento
   models:
     - bilhete-de-compra
 ---
@@ -89,6 +90,13 @@ Numa objeção, responda sempre com uma proposta, como outro jeito de usar o pro
 A proposta convida a pessoa a imaginar o uso, como "imagina com um cinto", e traz um caso real de quem usou assim, quando a pessoa que opera a sessão ou o registro o confirmam. Vale também para os produtos parecidos, e a mensagem diz isso.
 
 Termine a mensagem de venda com uma pergunta inteira que leve a pessoa a uma ação possível agora, conforme a etapa: na comparação, escolher entre os produtos mostrados; na dúvida, receber a informação que falta; na decisão, reservar, pagar ou combinar a entrega. Faça uma pergunta só, sobre o produto ou o próximo passo, como "Qual das duas combina mais com você?". A pergunta solta, como "Quer?", não serve. No encerramento cuidadoso e no pós-venda sem pendência, não force a pergunta.
+
+No ponto de contato físico, como uma feira, prepare quem atende antes de abrir e siga as mesmas etapas:
+
+- Fique disponível para quem chega, com o celular guardado. Se uma pessoa só não dá conta, diga isso antes do ponto.
+- Convide sem insistir: apresente o produto por demonstração, prova ou amostra, respeite o tempo de quem visita e ouça o que a pessoa procura antes de sugerir.
+- Quem não compra na hora leva um contato fácil. Para cadastrá-la, diga o que será enviado e deixe que ela escolha. Sem o sim, não cadastre nem escreva depois.
+- A conversa que termina ali continua por `registrar-atendimento`, com o que ela procurava e o que perguntou.
 
 ### Passo 4
 

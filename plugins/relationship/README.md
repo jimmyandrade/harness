@@ -82,6 +82,7 @@ flowchart LR
     consultar_vocabulario["consultar-vocabulario"]
     redigir_com_tom_de_voz["redigir-com-tom-de-voz"]
   end
+  analisar_atendimento --> atender_cliente
   analisar_atendimento --> consultar_vocabulario
   analisar_atendimento --> priorizar_itens
   analisar_atendimento --> procurar_fonte_de_dados
@@ -98,6 +99,7 @@ flowchart LR
   atender_cliente --> evoluir_habilidade
   atender_cliente --> mencionar_pessoa
   atender_cliente --> redigir_mensagem_para_uma_pessoa
+  atender_cliente --> registrar_atendimento
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
   configurar_agente_de_ia_no_whatsapp --> definir_artigo_da_base_de_conhecimento
   configurar_agente_de_ia_no_whatsapp --> definir_politica

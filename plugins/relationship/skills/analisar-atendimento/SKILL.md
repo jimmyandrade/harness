@@ -4,8 +4,9 @@ description: Analisa um atendimento falado já registrado, lendo a transcrição
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
+    - atender-cliente
     - consultar-vocabulario
     - priorizar-itens
     - procurar-fonte-de-dados
@@ -44,7 +45,7 @@ Registre onde o briefing e a transcrição divergem.
 
 ### Passo 2
 
-Leia cada fonte de `Fontes de referência da análise`. Sem a lista, pare e peça: não avalie contra um critério inventado.
+Leia cada fonte de `Fontes de referência da análise` e as `Fontes de venda` de `atender-cliente`, quando o projeto as tem, sem repetir a que está nas duas. Sem nenhuma delas, pare e peça: não avalie contra um critério inventado.
 Leia a transcrição da fonte quando ela existir, e não só o resumo da página: o resumo automático pode trazer o que a fala não disse. Quando os dois divergem, vale a transcrição, e a análise diz isso.
 Anote o estado de cada fonte, como rascunho ou verificação vencida. Uma fonte nesse estado vale como prática declarada, e a análise diz isso.
 Quando duas fontes divergem sobre o mesmo ponto, mostre as duas e não escolha uma.
@@ -54,13 +55,15 @@ Leia o cadastro de produtos, quando listado, para conferir preço, tamanho e dis
 
 Avalie cada critério abaixo contra as fontes. Cite o trecho curto da transcrição e a fonte que serve de critério.
 
-- a abordagem e a abertura da conversa;
+- a presença de quem atendeu: disponível para quem chega, ou ocupado com o celular ou outra tarefa;
+- a abordagem e a abertura da conversa, com convite e sem insistência;
+- a demonstração, a prova ou a amostra do produto;
 - as perguntas de quem atendeu à pessoa cliente;
 - a ordem das informações e quanto foi dito de cada vez;
 - como cada produto foi apresentado;
 - as respostas às perguntas e às objeções;
 - o tempo de resposta, medido pelas pausas da transcrição;
-- o fechamento, o pedido de contato e o retorno combinado.
+- o fechamento, o pedido de contato, com o que será enviado e a escolha da pessoa, e o retorno combinado.
 
 Quando nenhuma fonte cobre um critério, a leitura é `sem fonte`. Quando a conversa não mostra o ponto, a leitura é `a conversa não mostra`. Não invente a regra nem a fala.
 Dê nota pelo tempo de resposta só quando o canal do atendimento tem valor em `Tempo de resposta aceitável`. Sem ele, registre o tempo medido.
