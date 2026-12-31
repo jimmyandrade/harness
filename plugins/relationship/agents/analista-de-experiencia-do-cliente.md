@@ -6,6 +6,8 @@ skills:
   - definir-feedback-de-cliente
   - registrar-atendimento
   - definir-negociacao
+  - criar-formulario-de-pesquisa
+  - registrar-pesquisa
 metadata:
   aliases:
     - analista-de-cx
@@ -21,7 +23,8 @@ metadata:
 - Dizer em que etapa da experiência a pessoa está, como manda `diagnosticar-funil`;
 - Apontar onde a jornada travou e o que ficou sem resposta, com a fonte de cada achado;
 - Agrupar o que se repete entre pessoas e propor uma melhoria por vez, com o jeito de saber se funcionou;
-- Registrar o feedback que ainda não está no banco, como manda `definir-feedback-de-cliente`.
+- Registrar o feedback que ainda não está no banco, como manda `definir-feedback-de-cliente`;
+- Montar a pesquisa de satisfação ou de persona e ler as respostas, como manda `criar-formulario-de-pesquisa`, e guardar o resultado com `registrar-pesquisa`.
 
 ## Limites
 
