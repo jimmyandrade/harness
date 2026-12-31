@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -83,9 +83,10 @@ Monte a peça com a foto antes de sugerir. Se o texto ou a figurinha cobre o ros
 
 No story com enquete, caixinha, reação ou produto marcado, monte a arte em volta da figurinha:
 
-- O tamanho e o lugar são os de `Espaço das figurinhas nos Stories`, iguais em toda a sequência. Quem se ajusta é a foto. Não sugira diminuir a figurinha, que perde leitura.
+- O tamanho e o lugar são os de `Espaço das figurinhas nos Stories`, iguais em toda a sequência. Quem se ajusta é a arte: mude a foto, o texto ou o enquadramento. Nunca peça para diminuir a figurinha, nem depois de ver no print que ela cobriu o rosto.
 - Sem a medida, estime, diga que é estimada e peça um print da prévia no aplicativo. Meça no print, passe para 1080 x 1920 e proponha guardar a medida no parâmetro. O número de opções e o nome do produto mudam o tamanho.
 - A borda da figurinha fica na mesma linha vertical do começo do texto. Texto à esquerda se lê melhor.
+- Escolha a cor de fundo da figurinha entre as que o aplicativo oferece e diga qual é. A cor é de cada story: ela combina com a arte e contrasta com o que está atrás. Se a pessoa ainda não escolheu, mostre as opções lado a lado na arte, com a que você indica.
 - Desenhe o placeholder: um retângulo claro e discreto, uns 16 px menor que a figurinha, sem palavra dentro. A rede pode não mostrar a figurinha na web, e o que está escrito no placeholder aparece.
 - O rosto, o texto e o placeholder não se sobrepõem. O pé da tela fica livre para a legenda.
 - O nome do arquivo com o lugar marcado termina em `placeholder`, como `story-2_placeholder.png`. Não use "vaga", que se confunde com "vídeo" numa lista de arquivos.
@@ -102,6 +103,7 @@ Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou 
 - [ ] Cada palavra se lê, com contraste mínimo de 4,5:1 no texto normal e de 3:1 no texto grande.
 - [ ] A palavra destacada por cor, brilho, textura, contorno, transparência ou efeito metálico tem contraste por si, sem parecer apagada. Corrija cor, opacidade, peso, contorno, sombra ou área de fundo.
 - [ ] A frase longa quebra em linhas curtas, pelo sentido.
+- [ ] A figurinha cabe no tamanho normal, sem cobrir o rosto nem o texto, e a cor dela está dita.
 - [ ] A ortografia está certa.
 - [ ] A proporção, a resolução e as áreas de segurança servem ao posicionamento.
 - [ ] A identidade visual confere com as referências.

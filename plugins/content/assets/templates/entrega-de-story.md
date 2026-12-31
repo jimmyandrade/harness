@@ -2,7 +2,7 @@
 name: entrega-de-story
 description: O bloco completo de um story para quem publica à mão, com o dia, a hora, o arquivo, a legenda, o produto e a figurinha.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -17,7 +17,7 @@ Use este modelo na `criar-imagem-para-rede-social`, em toda mensagem que fala de
 - Arquivo: <nome do arquivo que vai ao ar, com o link>
 - Legenda: <texto pronto para copiar, com até 35 caracteres>
 - Marcar: <nome de cada produto, com o link da página dele, ou "nenhum">
-- Figurinha: <tipo e o que digitar nela, ou "nenhuma">
+- Figurinha: <tipo, cor do fundo, lugar na arte e o que digitar nela, ou "nenhuma">
 ```
 
 ## Estilo
