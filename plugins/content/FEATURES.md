@@ -91,6 +91,8 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Asks in each carousel, through `Chamada para arrastar`, whether the first two slides call the person to swipe, as a video or with an arrow, and takes the word from the vocabulary of the brand
   - Draws that call with a script that keeps the photo still and brings in only the edge of the next slide
   - Writes an alternative text for every slide, videos included, that carries the idea of the post, shows all of them for approval, and keeps the approved ones in the record of the post
+  - Fills the page from the briefing `plugins/content/assets/templates/carrossel-do-instagram.md`, with one author profile, the hashtag count of the format record, a required date and time, and the human caption left intact
+  - Keeps the callouts with instructions for the AI in the page
   - Does not cover a Reel or a Story, register only the idea, plan the calendar, or publish the post
 - **Test Criteria**:
   - [x] The skill is present at that path
