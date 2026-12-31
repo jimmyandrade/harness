@@ -72,6 +72,9 @@ flowchart LR
   subgraph places["places"]
     definir_localidade_geografica["definir-localidade-geografica"]
   end
+  subgraph relationship["relationship"]
+    criar_formulario_de_pesquisa["criar-formulario-de-pesquisa"]
+  end
   subgraph retail["retail"]
     publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
   end
@@ -122,6 +125,7 @@ flowchart LR
   criar_carrossel_do_instagram --> publicar_post_no_instagram
   criar_enquete --> capturar_perfil_social
   criar_enquete --> coletar_interacoes_do_instagram
+  criar_enquete --> criar_formulario_de_pesquisa
   criar_enquete --> criar_ideia_de_conteudo
   criar_enquete --> definir_campanha_de_conteudo
   criar_enquete --> definir_grafia

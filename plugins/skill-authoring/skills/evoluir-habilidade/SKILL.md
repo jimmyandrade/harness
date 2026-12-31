@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.41.2"
+  version: "0.41.3"
   related:
     - criar-commit
     - criar-habilidade
@@ -68,7 +68,9 @@ Antes de cada commit e de cada push numa branch que já teve PR, inclusive a seg
 
 No mesmo turno, grave o commit e abra o pull request seguindo `criar-commit` e `criar-pull-request`. Sem o plugin `engineering`, use o git. Não pergunte se a pessoa quer o commit. `Criar pull request ao terminar` decide a abertura: `rascunho` abre em rascunho, `sim` abre pronto, `não` não publica, e a resposta diz a branch.
 
-Depois, proponha um caso real, de um pedido ou registro da pessoa, nunca de um título de sessão, ou peça um. Sem execução, a mudança não está validada.
+Depois, proponha um caso real, de um pedido ou registro da pessoa, nunca de um título de sessão, ou peça um. Cite-o pelo nome e diga que só serve para validar: "outra empresa" parece uma tarefa nova.
+
+Sem caso, diga que ela não precisa agir: o próximo pedido parecido valida. Sem execução, a mudança não está validada.
 
 Um feedback sobre o comportamento do agente também entra aqui. O alvo é a skill da tarefa em que o comportamento aconteceu, como a que redige a mensagem ou a que publica a resposta. As instruções do projeto não recebem regra nova, nem a de toda tarefa (ADR 0029): sem skill que a cubra, crie uma com `criar-habilidade`. Nelas muda só o valor de um parâmetro, seguindo `definir-instrucoes-do-projeto`, e `metadata.version` sobe.
 
@@ -260,7 +262,6 @@ A skill mudou no repositório de origem e o pull request saiu no mesmo turno, em
 - Emendar a frase nova no fim do parágrafo parece o menor diff. Um tema novo num parágrafo que já existe vira bloco gigante, inteiro no diff.
 - A data ou a situação contada pela pessoa parece um parâmetro. É fato do negócio: fica no data source, e a skill guarda só a regra.
 - A primeira versão da skill muda com o feedback.
-- A conferência é uma vez, depois do push, e não a cada lição.
 - O corpo cheio parece pedir uma skill nova. Quando o trecho é forma, como a estrutura de um arquivo, um modelo de saída resolve sem pesar no catálogo.
 - Uma mudança pedida entra direto e se valida depois, com um caso real.
 - A mesma lógica reescrita em cada caso vira script salvo e listado na skill, no mesmo turno.

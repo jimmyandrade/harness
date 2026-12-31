@@ -16,3 +16,12 @@
 - Quando a habilidade precisa mostrar o comportamento
 - Então ela diz que o caso é fictício
 - E não conta a execução como validação
+
+### Exemplo: Exemplo genérico no lugar do caso
+
+- Dado que a mudança nasceu do bloqueio de um remetente
+- E a habilidade não tem outro pedido da pessoa para citar
+- Quando a habilidade diz como a mudança se valida
+- Então ela não sugere bloquear "outra empresa"
+- E diz que a pessoa não precisa fazer nada agora
+- E diz que a mudança se valida no próximo pedido do mesmo tipo

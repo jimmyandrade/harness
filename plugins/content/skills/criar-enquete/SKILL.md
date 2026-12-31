@@ -1,15 +1,16 @@
 ---
 name: criar-enquete
-description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, ou disser o que as respostas ensinaram, como validar uma hipótese ou descrever quem respondeu, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia, coletar os votos nem definir a campanha.
+description: Use essa habilidade sempre que for criar ou sugerir uma enquete ou pergunta para conhecer o público de um negócio, ou disser o que as respostas ensinaram, como validar uma hipótese ou descrever quem respondeu, mesmo sem dizer enquete. NÃO use para escrever a copy final, publicar, cadastrar a ideia, coletar os votos, definir a campanha nem montar um formulário.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   aliases:
     - sugerir-enquete-de-publico
   related:
     - capturar-perfil-social
     - coletar-interacoes-do-instagram
     - enviar-mensagem-no-whatsapp
+    - criar-formulario-de-pesquisa
     - criar-ideia-de-conteudo
     - definir-campanha-de-conteudo
     - definir-grafia
@@ -47,6 +48,8 @@ As habilidades do plugin `messages` citadas aqui só existem com ele instalado. 
 ### Passo 1
 
 Entenda o que a pessoa quer descobrir sobre o público e a decisão que a enquete apoia: conteúdo, comunidade, demanda ou programação. O aprendizado pode ser o menor público viável, o perfil de cliente ideal, comportamento, desejo, preferência, repertório, relação com a cena ou intenção de participar. Aplique `Canal padrão` e `Localidade-alvo` quando o pedido não os traz, e diga na resposta os valores que assumiu. Canal ou praça ausente não bloqueia.
+
+Um questionário com várias perguntas num formulário segue `criar-formulario-de-pesquisa`, do plugin `relationship`. Sem ele, diga que falta.
 
 Antes da pergunta, separe o que o negócio já pensa sobre o assunto, com a fonte de cada item:
 
