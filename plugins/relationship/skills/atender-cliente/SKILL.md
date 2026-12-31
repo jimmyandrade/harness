@@ -3,11 +3,12 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.14.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
     - definir-link-rastreavel
+    - escolher-canal-de-resposta
     - definir-negociacao
     - definir-perfil-social
     - definir-pessoa
@@ -66,9 +67,11 @@ No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamen
 
 Escolha o produto a sugerir pelo que a conversa e o cadastro dizem: o que a pessoa pediu ou viu, o tamanho dela, a ocasião e o que não serviu antes. Leia todas as páginas do resultado do catálogo, e não só a primeira, e fique só com o que está disponível no tamanho dela.
 
+Cada produto sugerido vai com o link direto da página dele, na variante do tamanho da pessoa e com rastreio, e nunca como foto solta: a forma segue `escolher-canal-de-resposta`, do plugin `messages`.
+
 Com o tamanho conhecido e mais de um produto disponível nele, mande também um link só com esses produtos, como uma coleção da loja. Confira na própria loja que cada produto do link tem estoque naquele tamanho: a condição de tamanho e a de estoque podem ser lidas em variantes diferentes, e entra o produto que só tem estoque em outro tamanho. O link leva o rastreio por `definir-link-rastreavel`, do plugin `content`, com a campanha da loja, para medir as visitas e as compras.
 
-Característica do corpo que a pessoa contou, como ombros largos, entra na escolha: compare a medida da peça que ela afeta. Sem essa medida no cadastro do produto, diga isso a quem opera a sessão e não prometa que serve.
+Característica do corpo que a pessoa contou, como ombros largos, entra na escolha: compare a medida da peça que ela afeta. Sem essa medida no cadastro do produto, diga isso a quem opera a sessão e não prometa que serve. A característica orienta a escolha e não aparece na mensagem, nem como elogio nem com as palavras da própria pessoa: devolvida a ela, soa como julgamento do corpo. Fale do produto, como o caimento, e ofereça as medidas dele.
 
 Quando falta um dado que muda a escolha, como o tamanho, pergunte-o antes e não cite produto na mensagem.
 
@@ -98,7 +101,7 @@ No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem in
 
 ### Passo 6
 
-Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a.
+Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Com mais de uma mensagem a enviar, mande uma por vez e leia a conversa e o que quem opera a sessão disse antes da seguinte: uma correção no meio para o envio. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a.
 
 Registre a conversa inteira na mesma execução, sem esperar o pedido: tudo o que a pessoa mandou e tudo o que saiu de nós, também as mensagens antigas que o cadastro ainda não tem. Cada mensagem vai com o texto exato, a data, a hora, o canal e quem falou. Quando a conversa não mostra a hora, o registro diz isso.
 
@@ -149,6 +152,20 @@ Se você enviar a resposta e encerrar, o histórico fica só no canal: a próxim
 2. Registre o que chegou e o que saiu, com o texto exato, desde a primeira mensagem que falta.
 3. Diga o que gravou, com os links, e o que ficou pendente.
 
+### Corpo da pessoa citado na mensagem
+
+Se você justificar a sugestão com o corpo dela, como em "pra quem tem ombros largos como você", ela pode ler que há algo errado com o corpo, mesmo tendo sido ela a contar.
+
+1. Tire a frase sobre o corpo e deixe a sugestão com a qualidade do produto: "A nossa sugestão é este, que tem caimento amplo".
+2. Ofereça as medidas do produto para ela comparar com uma peça dela, sem apontar a parte do corpo.
+
+### Oferta que termina em cobrança
+
+Se você fechar a oferta com uma pergunta solta, como "Quer?", ela soa como súplica ou pressão pela resposta.
+
+1. Termine a oferta em afirmação: "A gente também pode te passar as medidas das duas".
+2. Precisa mesmo da resposta para seguir: faça a pergunta inteira, sobre o que falta saber, como o tamanho ou o dia.
+
 ### Tamanho dito na conversa e perdido
 
 Se você usar o tamanho só para escolher o produto e não o gravar, a próxima conversa pergunta de novo o que a pessoa já respondeu.
@@ -183,6 +200,7 @@ O tamanho, a data da mensagem e a frase dela foram gravados nos campos da pessoa
 
 ## Pegadinhas
 
+- Uma coleção automática por produto parece bastar para o tamanho em estoque. No Shopify, use a fonte por variante, com o tamanho e o estoque maior que zero juntos, e uma regra para cada formato do nome da variante, como `M`, `Azul / M` e `M / Azul`. "Contém M" traz `Multicolorido`. Um rascunho entra na contagem, mas quem visita a loja não o vê.
 - O tempo sem resposta parece contar da mensagem da pessoa. Ele conta da nossa última mensagem.
 - Um preço menor parece a melhor notícia para pôr no texto. Quando a meta é o clique, ele fica no link.
 - Um cupom com o nome da pessoa parece uma gentileza que se cria na hora. Ele muda o preço: é sugestão até quem opera a sessão aprovar o desconto, o alcance e a data limite.

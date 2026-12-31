@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.5.1"
+  version: "0.6.1"
   related:
     - usar-gerenciador-de-senhas
 ---
@@ -99,6 +99,14 @@ Se você disser "entre nas configurações e faça o login", a pessoa procura um
 1. Abra o cartão da conexão que falhou, com o identificador que vem no nome da ferramenta.
 2. Diga por que o login falta mesmo com o serviço marcado como conectado, e em que conta ou loja entrar.
 3. Repita uma leitura simples depois do aviso dela. Falhou de novo: ofereça o próximo meio da ordem, e não o mesmo pedido.
+
+### Login aberto em outro perfil do navegador
+
+Se você mandar abrir o login sem olhar o perfil, o link abre no último perfil usado do navegador, que pode ser de outra empresa, e a conexão continua recusando.
+
+1. Antes do comando ou do cartão, liste os perfis do navegador e diga em qual conta o login precisa abrir. Dois perfis com o mesmo nome se distinguem pelo e-mail.
+2. Entregue o comando que abre primeiro a janela do perfil certo.
+3. A pessoa disse que entrou e a chamada ainda recusa: confira o perfil antes de culpar a conexão.
 
 ### Navegador antes da API
 

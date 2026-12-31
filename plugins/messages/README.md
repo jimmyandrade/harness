@@ -62,6 +62,7 @@ flowchart LR
   end
   subgraph content["content"]
     definir_campanha_de_conteudo["definir-campanha-de-conteudo"]
+    definir_link_rastreavel["definir-link-rastreavel"]
   end
   subgraph data["data"]
     anexar_arquivo["anexar-arquivo"]
@@ -229,6 +230,7 @@ flowchart LR
   enviar_mensagem_no_whatsapp --> rotular_conversa
   enviar_mensagem_no_whatsapp --> transcrever_audio_e_video
   enviar_mensagem_no_whatsapp --> usar_whatsapp_web
+  escolher_canal_de_resposta --> definir_link_rastreavel
   escolher_canal_de_resposta --> definir_negociacao
   escolher_canal_de_resposta --> escrever_link
   escolher_canal_de_resposta --> redigir_mensagem_para_uma_pessoa
