@@ -16,7 +16,8 @@ import { parseArgs } from "node:util";
  * @typedef {{ motif: number, x: number, y: number, scale: number, angle: number }} Placement
  * @typedef {"straight" | "half-drop" | "brick"} Layout
  * @typedef {{ layout: Layout, count: number, scale: [number, number], rotation: number,
- *   opacity: number, motifs: string[], seed?: number, name?: string }} Layer
+ *   opacity: number, motifs: string[], motifHeight?: number, seed?: number, name?: string }} Layer
+ * @typedef {{ width: number, height: number, ratio: number }} MotifSize
  * @typedef {{ motifs: { file: string, layer?: string }[], layers: Partial<Layer>[] }} Composition
  * @typedef {Layer & { placements: Placement[] }} DrawnLayer
  * @typedef {{ width?: number, height?: number, layout?: Layout, motifs?: Composition["motifs"],
@@ -195,13 +196,14 @@ export function assignMotifs(composition) {
 }
 
 /** @param {Layer} layer @param {number} position */
-function assertLayer({ layout, count, scale, opacity, motifs }, position) {
+function assertLayer({ layout, count, scale, opacity, motifs, motifHeight }, position) {
   const where = `Layer ${position + 1}`;
   if (!LAYOUTS.includes(layout)) throw new Error(`${where}: use a layout of ${LAYOUTS.join(", ")}.`);
   if (!(count > 0)) throw new Error(`${where}: use a count of 1 or more.`);
   if (!(opacity > 0 && opacity <= 1)) throw new Error(`${where}: use an opacity above 0 and up to 1, such as 0.6.`);
   if (!(scale.length === 2 && scale[0] > 0 && scale[1] >= scale[0])) throw new Error(`${where}: use a scale of minimum,maximum.`);
   if (motifs.length === 0) throw new Error(`${where}: use at least one motif file.`);
+  if (motifHeight !== undefined && !(motifHeight > 0)) throw new Error(`${where}: use a motifHeight above 0, in pixels.`);
 }
 
 /** @param {Partial<DrawnLayer>} layer @param {number} position @param {{ width: number, height: number }} tile */
@@ -318,6 +320,19 @@ function sizeOf(file) {
   return { width, height };
 }
 
+/**
+ * The size each motif has at scale 1. With a motif height, a single file serves layers and
+ * motifs that need another size, with no smaller copy of it to keep.
+ * @param {Pick<Layer, "motifs" | "motifHeight">} layer
+ * @returns {MotifSize[]}
+ */
+function sizesOf({ motifs, motifHeight }) {
+  return motifs.map(sizeOf).map(({ width, height }) => {
+    const ratio = motifHeight === undefined ? 1 : motifHeight / height;
+    return { width: width * ratio, height: height * ratio, ratio };
+  });
+}
+
 /** @param {{ width: number, height: number }[]} sizes */
 function radiiOf(sizes) {
   return sizes.map((size) => (size.width + size.height) / 4);
@@ -330,7 +345,7 @@ function radiiOf(sizes) {
  * @param {{ width: number, height: number, module: { width: number, height: number }, seed: number, tries: number }} plan
  */
 function planLayer(layer, index, { width, height, module, seed: firstSeed, tries }) {
-  const sizes = layer.motifs.map(sizeOf);
+  const sizes = sizesOf(layer);
   for (const size of sizes) assertFits(size, layer.scale[1], module.width, module.height);
   const halved = module.width * module.height < width * height;
   if (halved && layer.count % 2 !== 0) {
@@ -361,13 +376,13 @@ function planLayer(layer, index, { width, height, module, seed: firstSeed, tries
  * @param {DrawnLayer} layer @param {{ width: number, height: number, layout: Layout }} tile
  */
 function measureLayer(layer, tile) {
-  const sizes = layer.motifs.map(sizeOf);
+  const sizes = sizesOf(layer);
   for (const { motif, scale } of layer.placements) assertFits(sizes[motif], scale, tile.width, tile.height);
   return { ...layer, sizes, spread: measureSpread(layer.placements, { ...tile, radii: radiiOf(sizes) }) };
 }
 
 /**
- * @param {Pick<DrawnLayer, "motifs" | "opacity" | "placements"> & { sizes: { width: number, height: number }[] }} layer
+ * @param {Pick<DrawnLayer, "motifs" | "opacity" | "placements"> & { sizes: MotifSize[] }} layer
  * @param {{ width: number, height: number, layout: Layout }} tile
  */
 function drawLayer({ motifs, opacity, placements, sizes }, { width, height, layout }) {
@@ -381,7 +396,7 @@ function drawLayer({ motifs, opacity, placements, sizes }, { width, height, layo
       const left = Math.round(x - width / 2);
       const top = Math.round(y - height / 2);
       return [
-        "(", motifs[motif], "-resize", `${size * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
+        "(", motifs[motif], "-resize", `${size * sizes[motif].ratio * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
         "-gravity", "center", "-geometry", `${left < 0 ? "" : "+"}${left}${top < 0 ? "" : "+"}${top}`, "-composite",
       ];
     });
@@ -402,6 +417,7 @@ function readCommand(argv) {
       seed: { type: "string", default: "1" },
       scale: { type: "string", default: "0.8,1.2" },
       rotation: { type: "string", default: "180" },
+      "motif-height": { type: "string" },
       background: { type: "string", default: "none" },
       layout: { type: "string", default: "straight" },
       tries: { type: "string", default: "1" },
@@ -436,6 +452,7 @@ function planPrint({ values, positionals: files }) {
     rotation: Number(values.rotation),
     opacity: 1,
     motifs: files,
+    motifHeight: values["motif-height"] === undefined ? undefined : Number(values["motif-height"]),
     ...layer,
   }));
   if (given.length === 0) throw new Error("Use at least one layer.");
@@ -460,8 +477,8 @@ function main(argv) {
   magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...layers.flatMap((layer) => drawLayer(layer, tile)), out]);
   if (values.preview) preview(out, width, height, layout, values.preview);
   if (values.card) card(out, width, height, layout, values.card);
-  const reports = layers.map(({ name, layout: own, motifs: used, opacity, seed, spread, placements }) => ({
-    name, layout: own, motifs: used, opacity, seed, ...spread, placements,
+  const reports = layers.map(({ name, layout: own, motifs: used, motifHeight, opacity, seed, spread, placements }) => ({
+    name, layout: own, motifs: used, motifHeight, opacity, seed, ...spread, placements,
   }));
   process.stdout.write(`${JSON.stringify({ out, width, height, layout, motifs, layers: reports })}\n`);
 }

@@ -68,6 +68,13 @@
 - E o motivo distribuído aparece em todas
 - E motivos iguais ficam longe um do outro
 
+### Exemplo: Mesmo motivo em dois tamanhos
+
+- Dado que o motivo entra menor numa camada, ou junto de outro com arquivo de tamanho diferente
+- Quando a habilidade monta a estampa
+- Então ela usa o arquivo canônico e diz a altura dele
+- Mas não cria uma cópia reduzida do motivo
+
 ### Exemplo: Versão que pode ser refeita
 
 - Dado que a habilidade terminou uma versão da estampa

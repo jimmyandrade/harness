@@ -372,3 +372,44 @@ test("a motif moved to the edge is drawn there and on the opposite edge", { skip
   for (const [x, expected] of [[5, 0.6], [395, 0.6], [200, 0]]) assert.ok(Math.abs(alpha(x) - expected) < 0.01, `${x}: ${alpha(x)}`);
   assert.equal(moved.layers[0].overlap, 0);
 });
+
+test("one motif file serves layers that need it in another size", { skip: !hasMagick }, () => {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [canonical, small, layers, tile, expected] = ["canonical.png", "small.png", "layers.json", "tile.png", "expected.png"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "120x200", "xc:red", canonical]);
+  execFileSync("magick", ["-size", "60x100", "xc:red", small]);
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  const base = { layout: "straight", count: 3, scale: [1, 1], rotation: 0, seed: 4 };
+  const draw = (/** @type {object} */ layer, /** @type {string} */ out) => {
+    writeFileSync(layers, JSON.stringify([{ ...base, ...layer }]));
+    return JSON.parse(String(execFileSync("node", [script, "--width", "500", "--height", "500", "--layers", layers, "--out", out])));
+  };
+  const report = draw({ motifs: [canonical], motifHeight: 100 }, tile);
+  const separate = draw({ motifs: [small] }, expected);
+  assert.equal(report.layers[0].motifHeight, 100);
+  assert.deepEqual(report.layers[0].placements, separate.layers[0].placements);
+  const distortion = (/** @type {string} */ other) => String(spawnSync("magick", [other, expected, "-metric", "AE", "-compare", "-format", "%[distortion]", "info:"]).stdout);
+  assert.equal(distortion(tile), "0");
+
+  const [placements, again] = [join(folder, "placements.json"), join(folder, "again.png")];
+  writeFileSync(placements, JSON.stringify(report));
+  execFileSync("node", [script, "--placements", placements, "--out", again]);
+  assert.equal(distortion(again), "0");
+});
+
+test("the command takes one height for motif files of different sizes", { skip: !hasMagick }, () => {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [large, small, tile] = ["large.png", "small.png", "tile.png"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "80x160", "xc:red", large]);
+  execFileSync("magick", ["-size", "40x80", "xc:red", small]);
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  execFileSync("node", [script, "--width", "600", "--height", "600", "--count", "2", "--seed", "2", "--tries", "20", "--rotation", "0", "--scale", "1,1", "--motif-height", "80", "--out", tile, large, small]);
+  const components = String(execFileSync("magick", [tile, "-alpha", "extract", "-threshold", "50%", "-define", "connected-components:verbose=true", "-connected-components", "4", "null:"]));
+  const area = components.split("\n").filter((line) => /gray\(255\)|white|srgb\(255/.test(line)).reduce((sum, line) => sum + Number(line.trim().split(/\s+/)[3]), 0);
+  assert.equal(area, 2 * 40 * 80);
+});
+
+test("a motif height of zero is refused", () => {
+  const layer = { layout: "straight", opacity: 1, motifs: ["a.png"], motifHeight: 0, placements: [{ motif: 0, x: 1, y: 1, scale: 1, angle: 0 }] };
+  assert.throws(() => readPlacements(/** @type {any} */ ({ width: 10, height: 10, layers: [layer] }), {}), /motifHeight/);
+});
