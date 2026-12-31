@@ -231,7 +231,9 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Lives at `plugins/fashion/skills/definir-estampa/SKILL.md`
   - Links the print to the fabric, never to the product or the variant, and registers a missing fabric with the fabric skill first
   - Reads the print database again and looks for a duplicate by name and motif before creating, and reuses a print that exists
-  - Keeps the motif as a field of the print, with no relation to an appliqué of the same motif
+  - Keeps the motif as a record that serves many prints when the project has a motif database, and as a field of the print when it does not, with no relation to an appliqué of the same motif
+  - Records the recipe in properties, with one row for each motif in each layer of a print, counts the uses in the placements file, and explains what the seed is
+  - Shows the exact list of missing properties and databases, and creates them only after the person agrees
   - Charges the person for the photo and the information of a new print, leaves it pending without the photo, and does not charge a print created before the project cutoff date
   - Warns that correcting a print linked to more than one fabric changes all of them
   - Calls the database lookup skill when the print database or the photo field is empty in the project instructions, and never asks for the name first

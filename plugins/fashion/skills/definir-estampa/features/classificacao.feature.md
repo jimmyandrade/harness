@@ -69,3 +69,32 @@
 - Quando a habilidade responde
 - Então ela pede que a pessoa apague a pasta e pode oferecer o comando
 - Mas não a apaga nem a move para a Lixeira
+
+## Regra: a receita fica em propriedades
+
+### Exemplo: Dois motivos em duas camadas
+
+- Dado que a estampa usa dois motivos em duas camadas
+- Quando a habilidade grava a receita
+- Então ela cria quatro linhas de uso do motivo
+- E cada linha leva a quantidade contada no JSON das posições
+
+### Exemplo: Motivo que já existe
+
+- Dado que o motivo já tem um registro
+- Quando outra estampa usa o mesmo motivo
+- Então a habilidade liga a estampa a esse registro
+- E não cria outro motivo
+
+### Exemplo: Propriedade que falta no banco
+
+- Dado que o banco não tem uma propriedade da receita
+- Quando a habilidade vai gravar
+- Então ela mostra a lista do que criar e espera o sim
+- Mas não muda a estrutura do banco antes dele
+
+### Exemplo: Medida em centímetros não definida
+
+- Dado que a pessoa não definiu o rapport em centímetros
+- Quando a habilidade grava o módulo em pixels
+- Então ela deixa a medida em centímetros vazia
