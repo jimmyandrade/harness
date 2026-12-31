@@ -3,7 +3,7 @@ name: definir-link-rastreavel
 description: Monta, revisa ou corrige os parâmetros UTM de um link, do jeito que o padrão define, sem dado interno nem pessoal. Usada quando alguém vai divulgar um link e quer medir de onde vêm os acessos, ou quando um link, um gerador ou um código monta UTM fora do padrão. Não serve para encurtar o link, criar o post nem ler o relatório do Analytics.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - definir-link-utm
     - definir-parametros-utm
@@ -160,6 +160,7 @@ O id interno do evento sai de `utm_term`. `utm_id` leva o id público da campanh
 - O Analytics não precisa da UTM para saber o evento quando o próprio site mede o clique.
 - O papel no nome da campanha parece identificar quem divulgou. Mais de uma pessoa pode ocupar o mesmo papel, e a pessoa muda: o @ vai no nome, e o papel em `utm_marketing_tactic`, que o GA4 lê junto com as outras UTMs.
 - Pedir "todas as UTMs possíveis" parece pedir os sete parâmetros. Os possíveis são os que têm valor legítimo: `utm_term` e `utm_marketing_tactic` ficam fora quando não se aplicam, e a resposta diz por quê.
+- A API do Shopify não cria campanha. Crie-a no painel, salve com um nome e só então copie o ID: ele aparece antes de salvar.
 - A tela de campanhas do Shopify não gera link nem UTM. Ela só liga o tráfego à campanha, pelo ID ou por regras que casam os parâmetros `utm_`. O relatório de sessões por UTM mostra `ID · origem · meio · termo · conteúdo`.
 - O exemplo da ajuda do Google usa hífen, e o gerador de URL do Google sugere sublinhado. O Analytics aceita os dois. O que quebra o relatório é misturar.
 

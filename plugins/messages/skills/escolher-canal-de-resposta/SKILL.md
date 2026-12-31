@@ -3,10 +3,11 @@ name: escolher-canal-de-resposta
 description: Escolhe o canal, a conta e a forma de mandar um produto na resposta a um contato. Usada quando não está claro por onde responder ou retomar uma conversa. NÃO serve para escrever, enviar nem registrar a mensagem.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - definir-negociacao
     - redigir-mensagem-para-uma-pessoa
+    - definir-link-rastreavel
     - escrever-link
 ---
 
@@ -40,6 +41,7 @@ Com `Modelo da decisão` preenchido e ferramenta de subagente com escolha de mod
 - Mensagem que chegou ao perfil ou número pessoal de alguém do time: chame a pessoa pela conta da empresa na mesma rede e diga que está retomando o contato. Sem conta da empresa nessa rede, pergunte.
 - Conversa parada: outro canal só como complemento, depois de dizer há quanto tempo se espera.
 - Produto: use o recurso nativo do canal que mostra o produto do catálogo na conversa, quando a conta e a tela em uso o oferecem. Sem ele, mande o link da página do produto na loja, como `escrever-link` manda.
+- Foto de produto nunca vai sozinha: por ela, a pessoa não chega ao produto. Cada produto citado leva o próprio link direto, já na variante do tamanho dela e com o rastreio de `definir-link-rastreavel`, do plugin `content`. A prévia do link já mostra a foto. O link da coleção é complemento e não substitui o do produto. Vale também quando a pessoa pediu fotos ou a gente as prometeu.
 
 ### Passo 4
 
@@ -61,6 +63,14 @@ Se você prometer mandar o produto pelo catálogo sem olhar a tela, o botão nã
 1. Procure o recurso na conta e na tela em uso.
 2. Sem ele, mande o link.
 
+### Foto de produto sem link
+
+Se você anexar a foto do produto, mesmo com o link da coleção na mensagem anterior, a pessoa gosta da peça e não tem onde clicar.
+
+1. Troque cada foto pelo link direto do produto, um por mensagem, com o nome dele.
+2. Confira na tela que a prévia do link mostra o produto certo.
+3. A foto já saiu: pare o envio, avise quem opera a sessão e combine a correção antes de mandar mais mensagens.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -78,6 +88,8 @@ Canal: Instagram, pela conta da empresa, dizendo que retomava o contato. A tela 
 
 - O número salvo na conta da empresa parece indicar uma conversa ali. Contato salvo não é conversa.
 - Enviar produto pela API de mensagens parece servir para retomar contato. Ela só responde quem escreveu primeiro, dentro de uma janela de tempo.
+
+- Digitar um link na caixa do Instagram parece igual a colar. Ao digitar, o texto entre dois sublinhados vira itálico e os sublinhados somem, o que quebra `utm_source` e os outros parâmetros. Cole o texto inteiro, compare a caixa com o aprovado e confira o endereço do link depois do envio.
 
 ## Scripts disponíveis
 
