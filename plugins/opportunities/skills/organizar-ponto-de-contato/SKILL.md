@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.25.0"
+  version: "0.25.1"
   aliases:
     - organizar-feira
   related:
@@ -76,11 +76,11 @@ Criar a página do ponto de contato, e corrigir o número, o ciclo, a ordem visu
 
 Se a pessoa perguntar o que falta organizar, não crie tarefa nessa passada. Abra o ponto de contato e a oportunidade do nome. Leia o status do ponto, a data e hora, as passagens compradas, as tarefas e ações e a lista de inscrições. Liste cada tarefa aberta com o que ainda está nela, e diga se os responsáveis ou Prazo está vazio.
 
-Sem objetivo principal ou sem meta, essa é a primeira pendência, porque decide os produtos e a montagem: siga `definir-okr`, do plugin `tasks`.
+Objetivo principal ou meta que falta é a primeira pendência: siga `definir-okr`, do plugin `tasks`.
 
 Separe o que a página já registra e ainda não tem tarefa vinculada. Não invente pendência. Use a data do evento para propor uma ordem. Não preencha responsável, prazo nem status. Não altere inscrição. Se a inscrição já está confirmada ou o ingresso já foi retirado, diga isso. Não diga que o evento inteiro está confirmado. A resposta não pede para nomear a habilidade nem fala de créditos.
 
-Leia também o retorno das edições anteriores do mesmo grupo, no bloco de notas de reunião da página de cada edição, e diga o que ele ensina para esta, com o link: quem passa por lá, o que procura, o que despertou interesse e o que muda na seleção de produtos. Sem retorno, diga isso e proponha visitar o ponto ou perguntar à organização quem é o público.
+Leia também o retorno das edições anteriores do mesmo grupo, no bloco de notas de reunião da página de cada edição, e diga o que ele ensina para esta, com o link, como o público e a seleção de produtos. Sem retorno, proponha visitar o ponto ou perguntar à organização quem é o público.
 
 ### Passo 6
 
@@ -145,7 +145,7 @@ O que a organização exige, com prazo, e o que o regulamento deixa de dizer seg
 
 ### Passo 12
 
-Depois do ponto, compare cada meta com o mínimo, o esperado e o ótimo, pelo valor registrado em `definir-medicao-de-metrica`. Pergunte à pessoa, enquanto ela lembra: que produtos despertaram interesse, que perguntas o público fez, o que funcionou na mesa e no atendimento e o que mudar na próxima edição. Registre o retorno na página da edição, e a lição que vale para as próximas, por `definir-grupo-de-oportunidades`, só com o sim dela. Separe o que ela viu do que ela supõe.
+Depois do ponto, compare cada meta com o valor registrado por `definir-medicao-de-metrica`. Pergunte que produtos despertaram interesse, que perguntas o público fez, o que funcionou e o que mudar. Registre o retorno na página da edição, separando o visto do suposto, e a lição por `definir-grupo-de-oportunidades`, só com o sim da pessoa.
 
 ## Problemas comuns
 

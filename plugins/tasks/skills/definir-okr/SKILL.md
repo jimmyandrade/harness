@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza os objetivos e os key results de uma área 
 compatibility: Precisa de Python quando a execução é local.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - definir-link-rastreavel
     - definir-medicao-de-metrica
@@ -209,9 +209,7 @@ Sem o porquê, pergunte antes de gravar a mudança.
 
 ### Passo 10
 
-O ponto de contato físico, como uma pop-up ou feira, tem objetivo próprio quando começa em `Objetivo do ponto de contato a partir de` ou depois.
-Defina-o antes de reservar o espaço ou enviar a inscrição.
-Ele tem um objetivo principal e no máximo `Máximo de objetivos secundários` secundários. Prefira só o principal, para a equipe saber o que priorizar.
+O ponto de contato físico que começa em `Objetivo do ponto de contato a partir de` ou depois tem objetivo próprio, definido antes de reservar o espaço ou enviar a inscrição: um principal e no máximo `Máximo de objetivos secundários` secundários. Prefira só o principal, para a equipe saber o que priorizar.
 Proponha um da lista de objetivos, com o porquê. A pessoa decide.
 
 | Objetivo | Como se mede |
@@ -221,12 +219,11 @@ Proponha um da lista de objetivos, com o porquê. A pessoa decide.
 | Fazer a marca ser falada | engajamento e menções nas redes |
 | Levar pessoas para o online | tráfego do site e vendas online na região, nas semanas seguintes |
 
-Cada objetivo tem pelo menos uma meta, ligada a ele, ao ponto e à métrica, com número, data e forma de medir.
-Escreva três números antes de abrir: o mínimo que justifica o investimento, o esperado, que é o valor-alvo, e o ótimo.
-Um prazo em duração, como "em 10 dias", vira a data-alvo: "Obter 1.500 contatos novos com consentimento, contados pelo formulário do QR Code, até 20/03/2027".
-Para propor os números, leia o resultado dos pontos anteriores e o custo deste. Compare com o custo do mesmo resultado em mídia paga, noutra feira ou em loja fixa. Sem histórico, peça os números.
-A meta medida depois do ponto, como a venda online na região, tem a data-alvo depois do fim dele. Registre antes a base, com o mesmo número de semanas.
-O que leva ao digital usa um link próprio do ponto, por `definir-link-rastreavel`, do plugin `content`. 
+Cada objetivo tem pelo menos uma meta, ligada a ele, ao ponto e à métrica, com data, forma de medir e três números escritos antes de abrir: o mínimo que justifica o investimento, o esperado, que é o valor-alvo, e o ótimo.
+Um prazo em duração, como "em 10 dias", vira a data-alvo: "Obter 1.500 contatos com consentimento, pelo formulário do QR Code, até 20/03/2027".
+Proponha os números pelos pontos anteriores e pelo custo deste, comparado ao do mesmo resultado em mídia paga, noutra feira ou em loja fixa. Sem histórico, peça.
+A venda online na região tem a data-alvo semanas depois do ponto e a base no mesmo número de semanas antes.
+O que leva ao digital usa um link próprio do ponto, por `definir-link-rastreavel`, do plugin `content`.
 Cada valor medido segue `definir-medicao-de-metrica`, ligado ao ponto.
 
 ## Problemas comuns
@@ -318,7 +315,7 @@ o alvo mudou de 3.600 para 5.000 e o key result ganhou um comentário: "12/11/20
 
 ## Pegadinhas
 
-- A meta do ponto de contato parece precisar do ciclo. Se a lista tira as datas do ciclo, ele troca o prazo do ponto pelo fim do ano: grave as datas próprias e deixe o ciclo vazio.
+- Se a lista tira as datas do ciclo, ele troca o prazo da meta do ponto pelo fim do ano: grave as datas próprias e deixe o ciclo vazio.
 - A porcentagem de conclusão, o valor atual e o atingimento são calculados pela lista. Editar à mão quebra a conta.
 - As fórmulas do Passo 4 parecem um valor para gravar. Elas são a referência. Na fonte de dados, o progresso e o atingido já devem ser fórmula.
 - Num key result de redução, gastar zero parece não bater a meta quando a lista divide o valor atual pelo valor-alvo. O sentido e a base mudam a conta.
