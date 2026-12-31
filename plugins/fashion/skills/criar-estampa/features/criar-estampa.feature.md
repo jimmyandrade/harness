@@ -68,6 +68,13 @@
 - E o motivo distribuído aparece em todas
 - E motivos iguais ficam longe um do outro
 
+### Exemplo: Versão que pode ser refeita
+
+- Dado que a habilidade terminou uma versão da estampa
+- Quando ela guarda os arquivos
+- Então guarda o JSON das posições e os motivos com a imagem
+- Mas não conta só com a semente
+
 ### Exemplo: Opacidade da camada
 
 - Dado que o design system tem tokens de opacidade

@@ -13,7 +13,7 @@ import sys
 def ntn(args, stdin=None):
     # `ntn api` hangs when stdin is left open.
     result = subprocess.run(["ntn", *args], stdin=stdin or subprocess.DEVNULL,
-                            capture_output=True, text=True, timeout=180)
+                            capture_output=True, text=True, timeout=600)
     if result.returncode:
         raise RuntimeError(f"ntn {' '.join(args[:3])}: {result.stderr.strip() or result.stdout.strip()}")
     return result.stdout

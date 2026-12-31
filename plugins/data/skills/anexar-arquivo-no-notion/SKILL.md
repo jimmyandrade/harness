@@ -4,7 +4,7 @@ description: Anexa arquivo local a uma página do Notion, sem apagar o anexo que
 compatibility: O envio de arquivo precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.7.0"
   related:
     - anexar-arquivo
 ---
@@ -38,6 +38,10 @@ Leia a propriedade antes. Para somar a um anexo que já existe, mande no `PATCH`
 Leia a página depois e confira que o anexo novo e os antigos estão lá.
 
 O script de `Scripts disponíveis` faz o envio, a soma e a conferência para um ou vários arquivos. Sem Python, siga o Passo 2 e este à mão.
+
+Num banco que parece não ter propriedade de arquivos e mídia, avise a pessoa, recomende criá-la e pergunte se os arquivos podem ir no corpo da página. Pergunte também antes de pôr no corpo muitos arquivos de um material, como um estudo. Diga quais são e em que página, e espere o sim.
+
+Com o sim, use o script do corpo. A legenda de cada bloco é o nome do arquivo. Ele baixa cada arquivo de volta e o compara com o local. Só com `missing` e `different` vazios diga que o arquivo do computador pode ser apagado. Quem apaga é a pessoa: não o apague nem o mova para a Lixeira.
 
 ### Passo 4
 
@@ -127,7 +131,7 @@ A foto aprovada da camisa já estava na loja virtual, com endereço público. Gr
 
 ## Casos-limite
 
-- O banco não tem propriedade de arquivos: é limitação do banco. Diga isso e recomende criar uma propriedade de arquivos.
+- O banco parece não ter propriedade de arquivos e mídia: avise, recomende criá-la e só ponha o arquivo no corpo da página com o sim da pessoa. Sem o sim, o anexo fica pendente.
 - A sessão é a IA do Notion e tem a ferramenta de upload: use a ferramenta, sem o `ntn`.
 - O `ntn` não está instalado: diga isso e peça o sim para instalar.
 - O arquivo é grande ou de um tipo que a propriedade recusa: diga o erro exato e investigue a causa antes de desistir.
@@ -146,9 +150,11 @@ A foto aprovada da camisa já estava na loja virtual, com endereço público. Gr
 ## Scripts disponíveis
 
 - `scripts/attach_files.py <id da página> <propriedade> <arquivos...>`: envia, soma aos anexos que já estão, pula o que tem o mesmo nome e confere. Devolve em JSON o que entrou e o que faltou.
+- `scripts/attach_to_body.py <id da página> <arquivos...>`: envia os arquivos para o fim do corpo da página, pula o que já está lá e compara cada um com o que o Notion devolve. A imagem aparece na página, e a de mais de 20 MB vai como arquivo. Devolve em JSON `added`, `different` e `missing`.
 - `scripts/set_icon_and_cover.py [--replace] <imagem ou endereço público> <ids das páginas...>`: envia a imagem uma vez, põe no ícone e na capa de cada página e confere. Mantém a imagem que já está lá, em `kept`, e só a troca com `--replace`. Recusa endereço que vence. Devolve em JSON o que entrou, o que ficou e o que falhou.
 - `ntn files create --filename <nome> --content-type <tipo> < <arquivo>` envia o arquivo e devolve o id do envio.
 - `ntn api -X PATCH v1/pages/<id> -d <json> < /dev/null` põe o envio na propriedade de arquivos da página.
 
 1. Para um anexo, rode `python3 scripts/attach_files.py` com a página, a propriedade e os arquivos.
-2. Para o ícone e a capa, rode `python3 scripts/set_icon_and_cover.py` com a imagem e as páginas do produto, das variantes e das unidades que usam a mesma foto. Com `kept`, mostre a imagem à pessoa antes de rodar com `--replace`.
+2. Para o corpo da página, depois do sim da pessoa, rode `python3 scripts/attach_to_body.py` com a página e os arquivos.
+3. Para o ícone e a capa, rode `python3 scripts/set_icon_and_cover.py` com a imagem e as páginas do produto, das variantes e das unidades que usam a mesma foto. Com `kept`, mostre a imagem à pessoa antes de rodar com `--replace`.
