@@ -4,10 +4,11 @@ description: Analisa o perfil social de uma pessoa, marca, feira ou evento pela 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - capturar-perfil-social
     - definir-perfil-social
+    - definir-pessoa
   models:
     - perfil-social
 ---
@@ -32,8 +33,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Destaques com a conta logada": "perguntar"
 # `Publicar a análise no perfil social` é `sim` ou `não`. `sim` grava a análise no `Destino da análise`. `não` só entrega a análise na resposta.
 "Publicar a análise no perfil social": "sim"
-# `Destino da análise` é onde a análise é gravada quando `Publicar a análise no perfil social` é `sim`. O padrão é o corpo da página do perfil, na lista de perfis sociais do mapeamento de dados do projeto. Um negócio que grava noutro lugar descreve o lugar aqui.
-"Destino da análise": "corpo da página do perfil social"
+# `Destino da análise` é onde a análise é gravada quando `Publicar a análise no perfil social` é `sim`. O padrão são as anotações do bloco de reunião da página do perfil, na lista de perfis sociais do mapeamento de dados do projeto: o resumo do bloco usa o modelo `perfil-social` como briefing e lê só o que está nas anotações. Um negócio que grava noutro lugar descreve o lugar aqui.
+"Destino da análise": "anotações do bloco de reunião da página do perfil social"
 # `Quando já existe análise publicada` é `perguntar`, `mesclar`, `substituir`, `nunca substituir` ou `automático`. `perguntar` mostra as duas análises e espera a escolha. `mesclar` grava uma análise só, com o que há de melhor nas duas. `substituir` põe a nova no lugar da anterior. `nunca substituir` deixa a anterior como está e acrescenta a nova abaixo. `automático` mescla quando as duas leem o mesmo perfil no mesmo período e acrescenta abaixo quando o perfil mudou e a comparação no tempo importa.
 "Quando já existe análise publicada": "perguntar"
 ```
@@ -84,6 +85,8 @@ Preencha cada seção só com o que o perfil mostra. Cada sinal cita o post ou o
 
 Conte na lista ou na tela antes de escrever um número, como as contas que um post marca. Escreva só a data que leu: sem ela, escreva o mês ou a idade que a plataforma mostra.
 
+A data de nascimento é a exceção: quando o perfil mostra o dia do aniversário e a idade completada, calcule o ano e escreva a data inteira, marcada como deduzida, com o post. Grave-a também no cadastro da pessoa, por `definir-pessoa`, do plugin `contacts`. Sem o plugin, diga que o cadastro ficou sem ela.
+
 Nome de perfil ou de pessoa que a captura não deixa ler não entra: escreva que não conseguiu ler. Conteúdo cujo sentido depende de contexto que o perfil não dá fica como hipótese: diga o que está visível, liste as leituras possíveis e não afirme a intenção da pessoa nem o valor que ela defende. A decisão é de quem lê a análise.
 
 O rótulo de conteúdo de IA entra como sinal, com o post e a data, e não como acusação: ele diz o que a plataforma marcou. Os contadores servem para medir o engajamento contra o tamanho do perfil.
@@ -100,21 +103,23 @@ Só depois do veredito, leia a decisão registrada da pessoa, se houver, e preen
 
 Entregue a análise no modelo. Com mais de uma análise na conversa, feche com os `Padrões` do modelo.
 
-Com `Publicar a análise no perfil social` em `sim`, a análise não termina na conversa: grave no `Destino da análise` e dê o link na resposta. Com o destino padrão, é o corpo da página do perfil analisado. Cada canal tem a própria página de perfil e a própria análise: não grave na página da pessoa nem da empresa, porque a leitura muda de um canal para outro.
+Com `Publicar a análise no perfil social` em `sim`, a análise não termina na conversa: grave no `Destino da análise` e dê o link na resposta. Com o destino padrão, são as anotações do bloco de reunião da página do perfil analisado. Cada canal tem a própria página de perfil e a própria análise: não grave na página da pessoa nem da empresa, porque a leitura muda de um canal para outro.
 
 Grave só no `Destino da análise`. Não deixe a análise num arquivo local, numa página solta, num comentário ou só na conversa.
 
-Depois de gravar, abra a página e confira que o texto está lá. A resposta abre com o link da página. Se não gravou, a primeira linha diz "Não publicada" e o motivo, e o texto vai na resposta para a pessoa guardar.
+No bloco de reunião, o texto entra dentro das anotações, e nunca acima ou abaixo do bloco. Página sem o bloco: crie-o já com a análise nas anotações e diga que o formato do resumo falta ser escolhido. Se a ferramenta não criar o bloco, grave no corpo e diga isso.
+
+Depois de gravar, abra a página e confira que o texto está lá, dentro do `Destino da análise`. A resposta abre com o link da página. Se não gravou, a primeira linha diz "Não publicada" e o motivo, e o texto vai na resposta para a pessoa guardar.
 
 A resposta traz também o link do que deu origem à análise: a oportunidade ou o grupo de oportunidades da página do canal, e o post ou o perfil de onde o perfil saiu, quando o gatilho foi um post. O link da oportunidade vem da página do perfil ou do grupo. Sem o link do post, diga qual era o post e onde o achou.
 
 Com `sim`, publique sempre, também quando a execução é um teste da skill ou da análise. Quem não quer a publicação define `não` ou diz antes de rodar. Não decida por conta própria deixar de publicar.
 
-Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de concluir a sua e de ler a análise anterior inteira.
+Perfil sem página na lista: cadastre-o com `definir-perfil-social` antes de publicar. Página que já tem uma análise: siga `Quando já existe análise publicada`, depois de concluir a sua e de ler a análise anterior inteira. A anterior pode estar fora do `Destino da análise`, como solta no corpo ou numa propriedade: procure nos dois.
 
 Na análise completa, cadastre também, com `definir-perfil-social`, cada perfil que o perfil credita como organização, realização, produção ou apoio, como órgão público e patrocinador. Os de organização, realização e produção levam a própria análise. Os de apoio ficam cadastrados, sem análise, e a resposta os lista como não lidos. Antes de dizer que a análise está completa, confira que todos têm página.
 
-Com `mesclar`, grave uma análise só, com a data nova no título. Cada sinal mantém o post ou o destaque e a data de onde veio, seja da análise anterior ou da nova. Um sinal da anterior só sai quando a evidência nova o contradiz, e a análise diz o que mudou.
+Com `mesclar`, grave uma análise só, com a data nova no título. Cada sinal mantém o post ou o destaque e a data de onde veio, seja da análise anterior ou da nova. Um sinal da anterior só sai quando a evidência nova o contradiz, e a análise diz o que mudou. A anterior que estava fora do destino sai do lugar antigo só depois de a mesclada ser conferida, e um comentário datado na página diz de onde ela saiu.
 
 Quando as notas divergem, a nota segue a leitura que cobriu mais do perfil. Em `Limites da análise`, diga o que cada leitura cobriu e por que as notas diferem, e registre as notas anteriores com a data.
 
@@ -174,9 +179,17 @@ Se você não publicar porque a execução parece um teste, a análise fica só 
 
 Se você publicar a análise na página da pessoa ou da empresa do perfil, ela mistura canais diferentes e a leitura de um canal passa pela de outro.
 
-1. Publique no corpo da página do perfil do canal analisado.
+1. Publique no `Destino da análise`, na página do perfil do canal analisado.
 2. Deixe a página da pessoa e a da empresa como estão.
 3. Dê o link da página do perfil na resposta.
+
+### Análise fora do bloco de reunião
+
+Se você gravar a análise no corpo, abaixo do bloco de reunião, ou numa propriedade, as anotações ficam vazias e o resumo com o modelo `perfil-social` não tem o que resumir.
+
+1. Abra a página e ache o bloco de reunião antes de gravar.
+2. Grave dentro das anotações dele e releia o bloco, não só a página.
+3. Tire do lugar errado o que já está nas anotações, depois de conferir.
 
 ### Realização creditada sem análise
 
@@ -245,6 +258,7 @@ Analisei o perfil `feiraexemplo` e também o `produtoraexemplo`, cada um com a p
 
 - A página da pessoa ou da empresa parece o lugar natural da análise. A estética e o público mudam de um canal para outro, então a análise fica na página do perfil de cada canal.
 - O grupo sem perfil parece pedir uma pergunta à pessoa. A busca do canal logado costuma achar o perfil em segundos, e a pergunta fica para quando ela não achar.
+- A recusa ao acrescentar blocos nas anotações parece falta de acesso. No Notion, o bloco de reunião de página inteira não aceita blocos novos pela API de blocos, e a edição da página em Markdown grava dentro das anotações.
 - A estética do feed parece a estética do evento. O perfil mostra a apresentação digital, não a presença no local.
 - O perfil da feira parece bastar para a análise completa. A organização, a realização e a produção creditadas nele também entram, cada uma com a própria análise.
 - Um número de seguidores alto parece bom sinal. A qualidade da conversa nos comentários pesa mais.

@@ -93,6 +93,7 @@ flowchart LR
   end
   analisar_perfil_social --> capturar_perfil_social
   analisar_perfil_social --> definir_perfil_social
+  analisar_perfil_social --> definir_pessoa
   capturar_perfil_social --> analisar_perfil_social
   capturar_perfil_social --> definir_perfil_social
   capturar_perfil_social --> reconhecer_imagem
