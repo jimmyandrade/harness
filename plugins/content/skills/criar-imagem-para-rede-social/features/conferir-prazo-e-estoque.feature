@@ -10,6 +10,6 @@ Funcionalidade: Conferir o prazo escrito e o produto a marcar
     Então ela põe a data, como "até quarta, 30/12", e não "hoje" nem "amanhã" sozinhos
 
   Cenário: A foto mostra uma peça sem estoque
-    Quando a habilidade preenche a coluna Marcar
+    Quando a habilidade preenche o campo Marcar
     Então ela consulta o estoque de cada peça que aparece
     E marca só a que está em estoque, dizendo qual ficou de fora
