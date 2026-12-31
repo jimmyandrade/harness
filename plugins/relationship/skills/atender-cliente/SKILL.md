@@ -3,9 +3,11 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
+    - definir-cliente-da-loja
     - definir-feedback-de-cliente
+    - definir-link-rastreavel
     - definir-negociacao
     - definir-perfil-social
     - definir-pessoa
@@ -28,6 +30,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Formas de prova e fechamento": []
 # `Fontes de venda` são os materiais do negócio sobre crescimento, vendas e funil de vendas e de marketing. Vazio: procure-os na fonte de dados do projeto; sem achar, siga só estas regras.
 "Fontes de venda": []
+# `Desconto do cupom sugerido (%)` é o desconto do cupom com o nome da pessoa que se sugere numa conversa direta. Vazio: a sugestão pergunta o desconto.
+"Desconto do cupom sugerido (%)": ""
+# `Validade do cupom sugerido (dias)` conta a partir do envio. Vazio: a sugestão pergunta a data limite.
+"Validade do cupom sugerido (dias)": ""
 ```
 
 ## Instruções
@@ -60,6 +66,10 @@ No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamen
 
 Escolha o produto a sugerir pelo que a conversa e o cadastro dizem: o que a pessoa pediu ou viu, o tamanho dela, a ocasião e o que não serviu antes. Leia todas as páginas do resultado do catálogo, e não só a primeira, e fique só com o que está disponível no tamanho dela.
 
+Com o tamanho conhecido e mais de um produto disponível nele, mande também um link só com esses produtos, como uma coleção da loja. Confira na própria loja que cada produto do link tem estoque naquele tamanho: a condição de tamanho e a de estoque podem ser lidas em variantes diferentes, e entra o produto que só tem estoque em outro tamanho. O link leva o rastreio por `definir-link-rastreavel`, do plugin `content`, com a campanha da loja, para medir as visitas e as compras.
+
+Característica do corpo que a pessoa contou, como ombros largos, entra na escolha: compare a medida da peça que ela afeta. Sem essa medida no cadastro do produto, diga isso a quem opera a sessão e não prometa que serve.
+
 Quando falta um dado que muda a escolha, como o tamanho, pergunte-o antes e não cite produto na mensagem.
 
 Pergunte o que a pessoa sabe responder hoje, como quais tamanhos funcionam para ela. Não peça que ela lembre um detalhe de uma conversa ou prova antiga, como se a peça ficou pequena ou grande.
@@ -78,6 +88,8 @@ Ao falar de preço, não cite ferramenta de precificação, remarcação nem o m
 
 Quando a meta é reativar o interesse ou gerar o clique, não escreva o preço novo: diga que há uma condição e mande o link. Quando a meta é fechar na conversa, diga preço, disponibilidade, formas de pagamento e próximo passo. A retomada fala do interesse daquela pessoa, e não é anúncio.
 
+Em conversa direta, sugira a quem opera a sessão um cupom com o nome da pessoa, com o `Desconto do cupom sugerido (%)`, um uso só e a data limite de `Validade do cupom sugerido (dias)`. Diga na sugestão o código, em que produtos ele vale, a data limite e se ele soma com outro desconto. Crie o cupom só depois do sim, e não o cite no rascunho como se já existisse. O código leva só o primeiro nome, porque o link e o relatório o mostram. Depois de criado, releia-o na loja antes de enviar.
+
 ### Passo 5
 
 Antes de pedir um dado, como endereço, nome completo ou documento, abra com calor e diga para que ele serve. Num dado sensível ou inesperado, diga também o limite do uso, para o pedido não parecer golpe.
@@ -91,6 +103,10 @@ Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabul
 Registre a conversa inteira na mesma execução, sem esperar o pedido: tudo o que a pessoa mandou e tudo o que saiu de nós, também as mensagens antigas que o cadastro ainda não tem. Cada mensagem vai com o texto exato, a data, a hora, o canal e quem falou. Quando a conversa não mostra a hora, o registro diz isso.
 
 A troca vai em comentário datado por `definir-negociacao`, e o que a pessoa comunicou, com a resposta enviada, por `definir-feedback-de-cliente`. O que saiu é lido na conversa depois do envio, e não copiado do rascunho. Rascunho não enviado não entra como mensagem enviada. A promessa feita e não cumprida e o que falta responder ficam como pendência. Releia os registros e dê o link de cada um na resposta.
+
+O que a pessoa conta do próprio corpo ou do tamanho que usa é gravado na mesma execução, sem esperar o pedido, nos campos que o mapeamento de dados do projeto tem para isso: o tamanho, a data em que ela o informou e as palavras dela. Tamanho muda: um tamanho novo troca o valor e a data, e o anterior fica no comentário. Grave o mesmo no cliente da loja, por `definir-cliente-da-loja`, do plugin `retail`. Grave só o que ela disse, sem deduzir pela foto, pela compra nem pelo pronome.
+
+Cada propriedade alterada deixa um comentário de auditoria datado na página, com o valor de antes, o de depois, a origem da informação e quem pediu. Sem campo para o dado, ele fica no comentário, e a resposta sugere criar o campo.
 
 A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
 
@@ -133,6 +149,14 @@ Se você enviar a resposta e encerrar, o histórico fica só no canal: a próxim
 2. Registre o que chegou e o que saiu, com o texto exato, desde a primeira mensagem que falta.
 3. Diga o que gravou, com os links, e o que ficou pendente.
 
+### Tamanho dito na conversa e perdido
+
+Se você usar o tamanho só para escolher o produto e não o gravar, a próxima conversa pergunta de novo o que a pessoa já respondeu.
+
+1. Grave o tamanho, a data em que ela o informou e o que ela disse do corpo.
+2. Grave o mesmo no cliente da loja, ou diga por que ele ainda não existe.
+3. Deixe o comentário de auditoria.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -147,6 +171,10 @@ O pedido tinha meses, e a resposta prometida não saiu. O primeiro rascunho cito
 
 O perfil social existia sem pessoa ligada, e nenhuma mensagem estava registrada: a página da pessoa foi criada e ligada ao perfil, e as mensagens dos dois lados, desde a primeira, entraram com o texto exato.
 
+### ela respondeu que usa M e tem ombros largos
+
+O tamanho, a data da mensagem e a frase dela foram gravados nos campos da pessoa, com comentário de auditoria. Os produtos vieram do catálogo inteiro, só com M em estoque, e as camisas sem medida de ombro foram ditas a quem operava a sessão. O link só com os produtos em M saiu com a campanha da loja, e o cupom com o nome dela foi sugerido com desconto e data limite, e criado só depois do sim.
+
 ## Casos-limite
 
 - A venda é para uma empresa: não rode. Siga `definir-negociacao`.
@@ -157,6 +185,7 @@ O perfil social existia sem pessoa ligada, e nenhuma mensagem estava registrada:
 
 - O tempo sem resposta parece contar da mensagem da pessoa. Ele conta da nossa última mensagem.
 - Um preço menor parece a melhor notícia para pôr no texto. Quando a meta é o clique, ele fica no link.
+- Um cupom com o nome da pessoa parece uma gentileza que se cria na hora. Ele muda o preço: é sugestão até quem opera a sessão aprovar o desconto, o alcance e a data limite.
 - Citar produtos com a lista de tamanhos parece resolver a falta do tamanho dela. Quem já ouviu que não serviu pode gostar justamente do que não existe no tamanho dela.
 
 ## Scripts disponíveis
