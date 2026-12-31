@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.20.0](https://github.com/jimmyandrade/harness/compare/v2.19.0...v2.20.0) (2026-12-31)
+
+
+### Features
+
+* **messages:** list the products of an e-mail one per line ([#2450](https://github.com/jimmyandrade/harness/issues/2450)) ([2cd7da7](https://github.com/jimmyandrade/harness/commit/2cd7da7eb0826016a27df7f5a26dde569e19b030))
+
 ## [2.19.0](https://github.com/jimmyandrade/harness/compare/v2.18.0...v2.19.0) (2026-12-31)
 
 

@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Rules of every answer and checks shared by every project.",
-  "version": "2.19.0",
+  "version": "2.20.0",
   "author": {
     "name": "Jimmy Andrade",
     "url": "https://github.com/jimmyandrade"
