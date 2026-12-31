@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.18.0](https://github.com/jimmyandrade/harness/compare/v2.17.0...v2.18.0) (2026-12-31)
+
+
+### Features
+
+* keep a single canonical file for each motif ([#2448](https://github.com/jimmyandrade/harness/issues/2448)) ([07ec899](https://github.com/jimmyandrade/harness/commit/07ec8999672605079470d203cd1a7d511394e506))
+
 ## [2.17.0](https://github.com/jimmyandrade/harness/compare/v2.16.0...v2.17.0) (2026-12-31)
 
 
