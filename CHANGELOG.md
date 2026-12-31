@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.15.0](https://github.com/jimmyandrade/harness/compare/v2.14.1...v2.15.0) (2026-12-31)
+
+
+### Features
+
+* **relationship:** person profile, persona survey and personal context ([#2441](https://github.com/jimmyandrade/harness/issues/2441)) ([c1d5d62](https://github.com/jimmyandrade/harness/commit/c1d5d62617cce32f8d7bfd89ec150ddf33133d02))
+
 ## [2.14.1](https://github.com/jimmyandrade/harness/compare/v2.14.0...v2.14.1) (2026-12-31)
 
 
