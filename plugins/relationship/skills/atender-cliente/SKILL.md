@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
@@ -53,6 +53,12 @@ Vá para o fechamento quando a pessoa já sabe o que precisa para decidir, como 
 
 No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamento`, pela etapa, urgência, valor, logística e agenda da equipe. Ir até a pessoa é uma conveniência oferecida, sem insistência. Ajude a responder onde, quando e como pagar, com pergunta fechada ou semiaberta.
 
+Escolha o produto a sugerir pelo que a conversa e o cadastro dizem: o que a pessoa pediu ou viu, o tamanho dela, a ocasião e o que não serviu antes. Leia todas as páginas do resultado do catálogo, e não só a primeira, e fique só com o que está disponível no tamanho dela.
+
+Quando falta um dado que muda a escolha, como o tamanho, pergunte-o antes e não cite produto na mensagem.
+
+Ao mostrar o rascunho a quem opera a sessão, diga por que cada produto entrou, quantos itens do catálogo foram vistos e o motivo real de cada um que ficou de fora.
+
 Antes de oferecer um produto, leia as objeções que a pessoa já fez e as que o produto já recebeu, e ofereça já com a resposta a elas, também a quem nunca as fez.
 
 Numa objeção, responda sempre com uma proposta, como outro jeito de usar o produto, e registre-a por `definir-feedback-de-cliente`, que guarda o histórico e leva a resposta ao texto do produto.
@@ -91,6 +97,14 @@ Se você contar que o preço foi remarcado por uma ferramenta, a pessoa lê liqu
 1. Tire a ferramenta e o motivo.
 2. Diga só o que ela ganha.
 
+### Produto escolhido pela ordem da busca
+
+Se você sugerir os primeiros resultados da busca na loja, a pessoa recebe um produto que pode não existir no tamanho dela, e quem opera a sessão não sabe por que ele foi escolhido.
+
+1. Leia todas as páginas do resultado e filtre pelo pedido, pelo tamanho e pela disponibilidade.
+2. Sem o tamanho, pergunte-o e deixe os produtos para a mensagem seguinte.
+3. Diga o critério junto do rascunho.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -98,6 +112,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 ### a cliente pediu o preço do casaco há dois dias e sumiu, retoma com ela
 
 Li o cadastro e o histórico: a etapa era comparação e a conversa estava parada. A retomada falou do casaco que ela olhou, fez uma pergunta sobre o uso e não repetiu o preço.
+
+### responde quem pediu para ver outras estampas porque a camisa não serviu
+
+O histórico não dizia o tamanho da camisa nem se ela ficou pequena ou grande. O primeiro rascunho citou três camisas da primeira página da busca, e a pessoa que operava a sessão perguntou por que aquelas. O rascunho corrigido reconheceu a demora e perguntou só o tamanho e o caimento, sem citar produto.
 
 ## Casos-limite
 
@@ -108,6 +126,7 @@ Li o cadastro e o histórico: a etapa era comparação e a conversa estava parad
 
 - O tempo sem resposta parece contar da mensagem da pessoa. Ele conta da nossa última mensagem.
 - Um preço menor parece a melhor notícia para pôr no texto. Quando a meta é o clique, ele fica no link.
+- Citar produtos com a lista de tamanhos parece resolver a falta do tamanho dela. Quem já ouviu que não serviu pode gostar justamente do que não existe no tamanho dela.
 
 ## Scripts disponíveis
 
