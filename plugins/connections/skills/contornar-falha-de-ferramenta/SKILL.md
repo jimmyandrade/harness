@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - usar-gerenciador-de-senhas
 ---
@@ -45,11 +45,13 @@ stateDiagram-v2
   direction LR
   [*] --> Meio
   Meio --> Meio: não existe ou falhou, o próximo
-  Meio --> Ligar: serviço sem meio na sessão, peça a conexão e diga onde
+  Meio --> Ligar: serviço sem meio na sessão ou sem login, abra o botão de conexão
   Ligar --> Meio: ligou, recusou ou ninguém respondeu
   Meio --> [*]: funcionou
   Meio --> Pedir: todos falharam
 ```
+
+MCP conectado que lista as ferramentas e recusa a chamada por falta de autenticação está ligado sem o login no serviço. O login é da pessoa, e o botão é seu: no mesmo turno do erro, abra o cartão de conexão do aplicativo com o identificador da conexão que falhou, que vem no nome da ferramenta. O cartão do catálogo mostra o serviço como já conectado e não traz o login. Sem cartão na sessão, dê o caminho exato na tela, conferido na sessão ou na documentação. Depois do aviso da pessoa, repita uma leitura simples antes de seguir.
 
 Arquivo ou anexo que não baixa, como o comprovante anexado a um registro da fonte de dados, tem meios próprios, nesta ordem: as ferramentas de download do MCP conectado, que geram um link novo; o arquivo que a pessoa já mandou na conversa; a cópia no computador da pessoa; o navegador. O link assinado de um anexo expira em minutos, e o comando de rede da sessão só alcança os domínios permitidos. Um 403 no link, vindo desse comando, aponta para isso, não para arquivo ausente.
 
@@ -90,6 +92,14 @@ Se você disser que não conferiu um serviço porque não há conexão e parar a
 2. Peça a conexão na mesma resposta, com o nome do serviço, o que será lido e onde se conecta.
 3. Marque o serviço como não conferido.
 
+### Login pedido sem o botão
+
+Se você disser "entre nas configurações e faça o login", a pessoa procura uma tela que pode não existir com esse nome e não acha o login.
+
+1. Abra o cartão da conexão que falhou, com o identificador que vem no nome da ferramenta.
+2. Diga por que o login falta mesmo com o serviço marcado como conectado, e em que conta ou loja entrar.
+3. Repita uma leitura simples depois do aviso dela. Falhou de novo: ofereça o próximo meio da ordem, e não o mesmo pedido.
+
 ### Navegador antes da API
 
 Se você operar a página pelo navegador quando a API dela responde, cada passo gasta mais token e quebra quando a página muda.
@@ -121,6 +131,10 @@ Pedi à pessoa que ligasse o MCP a conectar do Slack e disse onde. Ela recusou, 
 
 Conferi a loja virtual pelo MCP conectado. Não há meio na sessão para o Mercado Pago nem para o marketplace X: entreguei a loja virtual, marquei os outros dois como não conferidos e pedi à pessoa que os conectasse, dizendo o que eu leria em cada um e onde se conecta.
 
+### a loja virtual aparece conectada, mas toda chamada pede autenticação
+
+Abri na conversa o cartão da conexão que falhou, disse que faltava só o login e em qual loja entrar. A pessoa não precisou procurar a tela. Depois do aviso dela, li o nome da loja antes de gravar qualquer coisa.
+
 ## Casos-limite
 
 - Um serviço da pergunta não tem meio na sessão e os outros têm: entregue os outros, marque esse como não conferido e peça a conexão na mesma resposta.
@@ -136,6 +150,7 @@ Conferi a loja virtual pelo MCP conectado. Não há meio na sessão para o Merca
 - Não ter conexão parece fim da tarefa. A conexão é uma coisa que a pessoa liga: peça, com o nome do serviço, na mesma resposta em que entrega o resto.
 - O link de um anexo parece durar. Ele expira em minutos, e o 403 de um download pelo comando de rede não prova que o arquivo sumiu: peça o link novo ao MCP conectado.
 - Um clique na busca parece abrir a busca. Se não abriu, o foco fica na caixa da conversa e o Enter envia.
+- Um serviço marcado como conectado parece pronto. A lista de ferramentas chega antes do login, e só uma leitura que responde prova o acesso.
 
 ## Scripts disponíveis
 
