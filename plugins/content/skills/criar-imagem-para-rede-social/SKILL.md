@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -11,6 +11,7 @@ metadata:
     - escrever-legenda-do-post
     - escrever-link
   models:
+    - entrega-de-story
     - pedido-de-imagem-para-rede-social
 ---
 
@@ -118,19 +119,23 @@ Todo pedido de aprovação leva a cartela na mesma mensagem da pergunta: as peç
 
 Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
 
-A coluna Marcar traz o nome de cada produto que a pessoa põe na figurinha, como está no catálogo, com o link da página dele. Toda entrega de story diz isso, mesmo a de um só story ou uma resposta curta, porque é a pessoa quem marca no aplicativo. Sem produto, escreva "nenhum".
+Leia o modelo de saída `entrega-de-story` quando for gerar a saída de um story, e mande um bloco por story, na ordem. O bloco traz o dia e a hora, o arquivo, a legenda, o produto a marcar e a figurinha.
 
-A coluna Marcar traz só peça em estoque. Consulte o estoque de cada peça que aparece na foto e diga qual ficou de fora e por quê.
+O bloco vai inteiro em toda mensagem que cita um story ainda não publicado, mesmo que só um campo tenha mudado ou que a pergunta seja sobre um campo só. A pessoa publica com a última mensagem aberta e não volta na conversa para procurar a legenda. Antes de enviar, confira story por story se os cinco campos estão lá.
 
-Uma sequência de stories sai numa tabela com as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda. Toda linha tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda da tabela.
+Em Marcar vai o nome de cada produto da figurinha, como está no catálogo, com o link da página dele. Sem produto, escreva "nenhum".
+
+Marcar traz só peça em estoque. Consulte o estoque de cada peça que aparece na foto e diga qual ficou de fora e por quê.
+
+Todo story tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda do bloco.
 
 A legenda de um story tem no máximo 35 caracteres, contados por comando, com espaços e emojis. O Instagram corta a legenda longa com reticências, e o convite, que fica no fim, é o que some.
 
-Quando mostrar a tabela de novo, depois de um ajuste, ela mantém todas as colunas e todas as linhas, mesmo que só uma tenha mudado. Quando parte da sequência já saiu, a tabela pode trazer só os que faltam, sem perder coluna.
+Depois de um ajuste, mande de novo os blocos de todos os stories da sequência, mesmo que só um tenha mudado. Quando parte dela já saiu, mande só os que faltam, sem perder campo.
 
 Cada story tem um arquivo só para publicar. No registro do post, a propriedade de mídias guarda apenas o que vai ao ar. A versão sem placeholder, a antiga e a prévia vão na propriedade de mídias de referência do mapeamento. Se ela não existe, diga que falta e não junte as versões. Quando a arte muda, troque o arquivo e confira a propriedade no mesmo turno.
 
-Toda tabela, inclusive a de uma resposta curta, leva em cada linha o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
+Todo bloco, inclusive o de uma resposta curta, leva o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
 
 Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
@@ -188,16 +193,16 @@ Se você entregar o pedido escrito com a ferramenta de imagem disponível, a pes
 
 ### Story sem legenda na entrega
 
-Se você juntar a legenda a outra coluna ou deixá-la de fora, a pessoa publica o story sem o convite.
+Se você responder só com o arquivo ou o produto, a pessoa rola a conversa para achar a legenda ou publica o story sem o convite.
 
-1. Mantenha a coluna Legenda em toda tabela da sequência.
+1. Mande o bloco inteiro de `entrega-de-story`, com a legenda.
 2. Escreva a sugestão que falta antes de entregar.
 
-### Tabela sem o arquivo
+### Story sem o arquivo
 
 Se você mandar a legenda e a marcação sem o link do arquivo, a pessoa precisa procurar a imagem na conversa na hora de publicar.
 
-1. Ponha o link em cada linha.
+1. Ponha o link em cada bloco.
 2. Entregue os arquivos junto.
 
 ### Palavra bonita que não se lê
@@ -221,7 +226,7 @@ Procurei a foto nas publicações e disse em qual delas e em que posição saiu.
 
 ### o que eu marco nesses stories, e qual arquivo eu uso?
 
-Enviei a cartela com os três stories na ordem. Cada linha tinha o dia, a hora, o nome do produto da figurinha com o link do catálogo e um arquivo só. As versões sem placeholder ficaram nas mídias de referência.
+Enviei a cartela com os três stories na ordem. Embaixo, mandei um bloco completo por story: dia e hora, um arquivo só, a legenda, o produto da figurinha com o link do catálogo e o que digitar na figurinha. As versões sem placeholder ficaram nas mídias de referência.
 
 ## Casos-limite
 
