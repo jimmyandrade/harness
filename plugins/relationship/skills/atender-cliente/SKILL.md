@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -71,7 +71,7 @@ Cada produto sugerido vai com o link direto da página dele, na variante do tama
 
 Com o tamanho conhecido e mais de um produto disponível nele, mande também um link só com esses produtos, como uma coleção da loja. Confira na própria loja que cada produto do link tem estoque naquele tamanho: a condição de tamanho e a de estoque podem ser lidas em variantes diferentes, e entra o produto que só tem estoque em outro tamanho. O link leva o rastreio por `definir-link-rastreavel`, do plugin `content`, com a campanha da loja, para medir as visitas e as compras.
 
-Característica do corpo que a pessoa contou, como ombros largos, entra na escolha: compare a medida da peça que ela afeta. Sem essa medida no cadastro do produto, diga isso a quem opera a sessão e não prometa que serve.
+Característica do corpo que a pessoa contou, como ombros largos, entra na escolha: compare a medida da peça que ela afeta. Sem essa medida no cadastro do produto, diga isso a quem opera a sessão e não prometa que serve. A característica orienta a escolha e não aparece na mensagem, nem como elogio nem com as palavras da própria pessoa: devolvida a ela, soa como julgamento do corpo. Fale do produto, como o caimento, e ofereça as medidas dele.
 
 Quando falta um dado que muda a escolha, como o tamanho, pergunte-o antes e não cite produto na mensagem.
 
@@ -151,6 +151,13 @@ Se você enviar a resposta e encerrar, o histórico fica só no canal: a próxim
 1. Cadastre a pessoa e o perfil social que faltam e ligue os dois.
 2. Registre o que chegou e o que saiu, com o texto exato, desde a primeira mensagem que falta.
 3. Diga o que gravou, com os links, e o que ficou pendente.
+
+### Corpo da pessoa citado na mensagem
+
+Se você justificar a sugestão com o corpo dela, como em "pra quem tem ombros largos como você", ela pode ler que há algo errado com o corpo, mesmo tendo sido ela a contar.
+
+1. Tire a frase sobre o corpo e deixe a sugestão com a qualidade do produto: "A nossa sugestão é este, que tem caimento amplo".
+2. Ofereça as medidas do produto para ela comparar com uma peça dela, sem apontar a parte do corpo.
 
 ### Tamanho dito na conversa e perdido
 
