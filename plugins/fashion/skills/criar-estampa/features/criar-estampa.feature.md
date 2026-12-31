@@ -60,6 +60,14 @@
 - E cada camada segue o próprio arranjo
 - E as duas saem num único módulo, que repete no reto quando os arranjos são diferentes
 
+### Exemplo: Vários motivos
+
+- Dado que a pessoa envia mais de um motivo
+- Quando a habilidade monta as camadas
+- Então o motivo fixado numa camada só aparece nela
+- E o motivo distribuído aparece em todas
+- E motivos iguais ficam longe um do outro
+
 ### Exemplo: Opacidade da camada
 
 - Dado que o design system tem tokens de opacidade
