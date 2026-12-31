@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
@@ -45,6 +45,8 @@ Nos dois casos, considere o que o cadastro diz do potencial dela: compras anteri
 
 A conversa sem resposta há mais de `Horas até a conversa parada` está parada. Reconheça a pausa e retome conforme a etapa antes de dar a pessoa por perdida. Sem a data e a hora da nossa última mensagem, peça-as ou diga a incerteza.
 
+Quando a demora foi nossa, como uma resposta prometida que não saiu, a mensagem pede desculpas por ela antes de qualquer pergunta. O motivo da demora e o compromisso daqui para a frente entram só quando quem opera a sessão os confirma.
+
 ### Passo 3
 
 Escolha um próximo passo: pergunta, retomada, prova, reserva, pagamento, entrega, pós-venda ou encerramento cuidadoso.
@@ -56,6 +58,8 @@ No fechamento, proponha uma ação concreta entre as `Formas de prova e fechamen
 Escolha o produto a sugerir pelo que a conversa e o cadastro dizem: o que a pessoa pediu ou viu, o tamanho dela, a ocasião e o que não serviu antes. Leia todas as páginas do resultado do catálogo, e não só a primeira, e fique só com o que está disponível no tamanho dela.
 
 Quando falta um dado que muda a escolha, como o tamanho, pergunte-o antes e não cite produto na mensagem.
+
+Pergunte o que a pessoa sabe responder hoje, como quais tamanhos funcionam para ela. Não peça que ela lembre um detalhe de uma conversa ou prova antiga, como se a peça ficou pequena ou grande.
 
 Ao mostrar o rascunho a quem opera a sessão, diga por que cada produto entrou, quantos itens do catálogo foram vistos e o motivo real de cada um que ficou de fora.
 
@@ -102,8 +106,15 @@ Se você contar que o preço foi remarcado por uma ferramenta, a pessoa lê liqu
 Se você sugerir os primeiros resultados da busca na loja, a pessoa recebe um produto que pode não existir no tamanho dela, e quem opera a sessão não sabe por que ele foi escolhido.
 
 1. Leia todas as páginas do resultado e filtre pelo pedido, pelo tamanho e pela disponibilidade.
-2. Sem o tamanho, pergunte-o e deixe os produtos para a mensagem seguinte.
+2. Sem o tamanho, pergunte quais funcionam para ela e deixe os produtos para a mensagem seguinte.
 3. Diga o critério junto do rascunho.
+
+### Pergunta que depende da memória da pessoa
+
+Se você perguntar, meses depois, qual era o tamanho da peça e como ela ficou, a pessoa pode não lembrar, e a conversa que já demorou para de novo.
+
+1. Troque a pergunta sobre o passado por uma sobre o que vale hoje: quais tamanhos funcionam para ela.
+2. Faça uma pergunta só.
 
 ## Exemplos de entrada e saída
 
@@ -115,7 +126,7 @@ Li o cadastro e o histórico: a etapa era comparação e a conversa estava parad
 
 ### responde quem pediu para ver outras estampas porque a camisa não serviu
 
-O histórico não dizia o tamanho da camisa nem se ela ficou pequena ou grande. O primeiro rascunho citou três camisas da primeira página da busca, e a pessoa que operava a sessão perguntou por que aquelas. O rascunho corrigido reconheceu a demora e perguntou só o tamanho e o caimento, sem citar produto.
+O pedido tinha meses, e a resposta prometida não saiu. O primeiro rascunho citou três camisas da primeira página da busca, e o segundo perguntou o tamanho daquela camisa e se ela ficou pequena ou grande. A pessoa que operava a sessão corrigiu os dois. O texto final pediu desculpas pela demora, com o motivo que ela deu, e perguntou quais tamanhos funcionam para a pessoa cliente, sem citar produto.
 
 ## Casos-limite
 
