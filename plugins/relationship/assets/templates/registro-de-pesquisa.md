@@ -2,12 +2,12 @@
 name: registro-de-pesquisa
 description: Formato do registro de uma pesquisa em formulário, respondida ou criada pela empresa, com os dados dela, as perguntas e as respostas ou o resultado.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
 
-Use este modelo para gravar ou revisar uma pesquisa no banco de pesquisas. A habilidade `registrar-pesquisa` lê este modelo quando grava a página. O que o banco já tem como propriedade vai na propriedade, e o resto vai no corpo.
+Use este modelo para gravar ou revisar uma pesquisa no banco de pesquisas. A habilidade `registrar-pesquisa` lê este modelo quando grava a página. O dado que o banco tem como propriedade vai só na propriedade, sem repetir no corpo.
 
 ## Formato
 
