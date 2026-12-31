@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.10.0](https://github.com/jimmyandrade/harness/compare/v2.9.0...v2.10.0) (2026-12-31)
+
+
+### Features
+
+* ask for a swipe call, require alternative text and publish carousels from the website ([#2408](https://github.com/jimmyandrade/harness/issues/2408)) ([b3e6c5e](https://github.com/jimmyandrade/harness/commit/b3e6c5e09076581af6ebba24123780679d4ac7e2))
+* **atender-cliente:** ask what fits today, not what a person remembers ([#2420](https://github.com/jimmyandrade/harness/issues/2420)) ([69e12c3](https://github.com/jimmyandrade/harness/commit/69e12c31e869ba803d7acbc14068a092b7a20a3c))
+* **atender-cliente:** register the person and the whole conversation ([#2421](https://github.com/jimmyandrade/harness/issues/2421)) ([7684f90](https://github.com/jimmyandrade/harness/commit/7684f90167e25b1587d1f6c707a6c8b6b902856c))
+* **atender-cliente:** suggest products by fit, not by search order ([#2419](https://github.com/jimmyandrade/harness/issues/2419)) ([bbffd92](https://github.com/jimmyandrade/harness/commit/bbffd9255eeec93f64689892ee4a3e200378f353))
+* **criar-anuncio-em-rede-social:** guide a person who has never run an ad ([#2411](https://github.com/jimmyandrade/harness/issues/2411)) ([b0c5323](https://github.com/jimmyandrade/harness/commit/b0c53233b5a4ed2ca62b59e0455211717e5430b4))
+* **criar-anuncio-em-rede-social:** leave no ad draft behind ([#2413](https://github.com/jimmyandrade/harness/issues/2413)) ([0b75e45](https://github.com/jimmyandrade/harness/commit/0b75e45cbaf197d5d1e28e75b1fbc3e22f63eab2))
+* **criar-anuncio-em-rede-social:** record each ad in properties ([#2414](https://github.com/jimmyandrade/harness/issues/2414)) ([344b82a](https://github.com/jimmyandrade/harness/commit/344b82a2d03cb2d8f6882c22571ca2232a2b1084))
+* **criar-carrossel-do-instagram:** add the briefing of the carousel ([#2417](https://github.com/jimmyandrade/harness/issues/2417)) ([ddfedff](https://github.com/jimmyandrade/harness/commit/ddfedff5509b8f674c8d0cf27a5fd9ebc33a7ab6))
+* **criar-estampa:** merge faded back and large front layers in one tile ([#2416](https://github.com/jimmyandrade/harness/issues/2416)) ([5b677c4](https://github.com/jimmyandrade/harness/commit/5b677c4e00bec7b8ed799a5a5a83c203f26f10d5))
+* **criar-imagem-para-rede-social:** leave no doubt when handing over a story ([#2415](https://github.com/jimmyandrade/harness/issues/2415)) ([cccedca](https://github.com/jimmyandrade/harness/commit/cccedca17a8da49eaceb5ee88a6bbbe09a8c2539))
+* **definir-fonte-de-dados:** name a property after the value it holds ([#2422](https://github.com/jimmyandrade/harness/issues/2422)) ([d180358](https://github.com/jimmyandrade/harness/commit/d180358315dac4f9ad5999d36669d06ede30eb6e))
+* **registrar-pesquisa:** record every survey and build the form of a new one ([#2412](https://github.com/jimmyandrade/harness/issues/2412)) ([16f001f](https://github.com/jimmyandrade/harness/commit/16f001f849c6eb5e9bd0baa0bb1cf412a607ffbd))
+* **responder-pesquisa-de-feedback:** cover profile surveys and the respondent's own data ([#2410](https://github.com/jimmyandrade/harness/issues/2410)) ([2deb975](https://github.com/jimmyandrade/harness/commit/2deb9758664d9c137df43ddfefa1db01f14653b3))
+* take the product registration to the end and compare photo versions on one sheet ([#2407](https://github.com/jimmyandrade/harness/issues/2407)) ([50ff193](https://github.com/jimmyandrade/harness/commit/50ff19399d12eab0ee91a833ebe6de49f2703030))
+
+
+### Bug Fixes
+
+* **criar-estampa:** close the tile edges so that the print repeats ([#2406](https://github.com/jimmyandrade/harness/issues/2406)) ([2f461d5](https://github.com/jimmyandrade/harness/commit/2f461d5c35543fc5707379f10d0a579c52355a65))
+* **evoluir-habilidade:** stop suggesting a made-up case to validate a change ([#2405](https://github.com/jimmyandrade/harness/issues/2405)) ([c1d724c](https://github.com/jimmyandrade/harness/commit/c1d724cb60b18d59f3454f05e984d1f12a23dade))
+
 ## [2.9.0](https://github.com/jimmyandrade/harness/compare/v2.8.0...v2.9.0) (2026-12-30)
 
 
