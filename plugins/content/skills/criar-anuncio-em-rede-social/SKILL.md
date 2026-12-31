@@ -4,7 +4,7 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
@@ -56,7 +56,7 @@ Trate o valor pedido como o total, e não por dia, e diga isso. O nome da marca 
 Antes de montar, confira o que já existe na conta, inclusive de outra pessoa com acesso:
 
 - [ ] Anúncio ativo ou programado para o mesmo post.
-- [ ] Rascunho pendente de publicação. Na Meta, o número no botão "Conferir e publicar" conta as edições não publicadas: abra a lista, leia de qual anúncio é cada uma e feche sem publicar.
+- [ ] Rascunho pendente de publicação. Na Meta, o número no botão "Conferir e publicar" conta as edições não publicadas: abra a lista, leia de qual anúncio é cada uma e feche sem publicar. Resolva cada rascunho antigo antes de montar o novo, como diz o passo 8.
 - [ ] Conta da marca certa, e não a de outro projeto da mesma pessoa.
 - [ ] Nome de quem aparece como anunciante e pagador. Se não é quem pede, a pessoa combina o gasto com ele antes.
 
@@ -109,6 +109,8 @@ Quando a pessoa disser que publicou, ou chegar o aviso de aprovação, leia o an
 
 Se o anúncio no ar é diferente do que foi montado, diga a diferença sem corrigir: outra pessoa da conta pode ter decidido. Avise do rascunho que sobrou, para ninguém publicar os dois.
 
+Não termine com rascunho sobrando. Abra cada um, compare com a versão no ar, diga o que muda e pergunte se a pessoa quer publicar ou descartar. O descarte não tem volta: faça só com o sim dela àquele rascunho, e confira depois que o número sumiu do botão. Sem resposta, deixe o rascunho registrado como pendência.
+
 Diga se falta tocar em algo. O botão com número que continua na tela é de outra edição quando o anúncio novo já saiu do rascunho. Traduza o [status](https://www.facebook.com/business/help/650774041651557), lido nos três níveis: "Em processamento" leva minutos e pode levar até 8 horas, "Em análise" espera a aprovação e "Ativo" já pode aparecer.
 
 ### Passo 9
@@ -145,7 +147,7 @@ Se você concluir pelo e-mail de aprovação que a pessoa publicou o que você m
 Se você deixar um rascunho sem avisar, outra pessoa da conta publica o dela, e o rascunho continua a um clique de gastar de novo.
 
 1. Procure anúncio e rascunho antes de montar e depois de publicar.
-2. Diga que o rascunho sobrou. Descartá-lo é decisão da pessoa.
+2. Diga que o rascunho sobrou e recomende descartá-lo. A decisão é da pessoa.
 
 ### Nome automático no conjunto
 
@@ -168,7 +170,22 @@ Se você mandar a pessoa tocar no "Conferir e publicar" porque ele tem um númer
 
 1. Abra a lista e diga de qual anúncio é cada edição.
 2. Diga que o anúncio novo já foi publicado e que ela não precisa tocar ali.
-3. Ofereça descartar a edição antiga e avise que o descarte não tem volta.
+3. Recomende descartar a edição antiga e avise que o descarte não tem volta.
+
+### Rascunho criado ao conferir o anúncio
+
+Se você mexer num campo de um anúncio no ar e fechar o editor, a Meta [guarda a mudança como rascunho](https://en-gb.facebook.com/business/help/2198347886909401), e ela sobra para a próxima pessoa.
+
+1. Leia os números na lista, sem abrir o editor, quando a lista basta.
+2. Se abriu o editor, compare o número do botão antes e depois.
+3. Se o número subiu, diga à pessoa e peça o sim para descartar o rascunho que você criou.
+
+### Mudança do rascunho dita pelo rótulo
+
+Se você disser que a arte mudou porque a tela mostra "Criativo", pode errar. O rótulo cobre a imagem, o texto e a página que assina o anúncio.
+
+1. Abra o rascunho e compare campo por campo com a versão no ar.
+2. Diga só a diferença que você viu. Quem fez a mudança vai como desconhecido, se a tela não mostra.
 
 ## Exemplos de entrada e saída
 
@@ -189,6 +206,7 @@ Respondi que não, porque o anúncio novo já estava publicado. Abri a lista: a 
 - O post tem collab: confirme com a outra conta quem paga e quem responde. Confira também a parceria no rascunho: num caso visto na Meta, ela ligou sozinha, fechou posicionamentos, e desligá-la tirou o post escolhido.
 - O post não tem página no banco de conteúdos, ou o banco não tem ID: use a data de publicação no lugar do ID e diga o que falta. Não invente um número.
 - O post já está em anúncio e falta marcar uma peça: diga que não sabe se a plataforma deixa editar durante o anúncio, em vez de garantir.
+- O rascunho é de outra pessoa da conta, ou ainda não foi publicado nenhuma vez: pode ser trabalho em andamento. Pergunte de quem é antes de propor o descarte.
 - Uma leitura no navegador falha: siga `contornar-falha-de-ferramenta`.
 - O post tem música: diga que música protegida pode impedir o anúncio, mesmo sem aviso no rascunho.
 - A pessoa quer pôr mais saldo porque o anúncio quase não gasta: diga que saldo não resolve falta de entrega, e sugira esperar a próxima leitura.

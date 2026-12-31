@@ -7,23 +7,29 @@ Funcionalidade: Entregar a legenda de cada story
   Cenário: A habilidade entrega uma sequência de stories
     Dado que a sequência tem mais de um story
     Quando a habilidade entrega os arquivos
-    Então a tabela tem as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda
-    E toda linha tem a legenda, com um convite
+    Então cada story sai num bloco com Quando, Arquivo, Legenda, Marcar e Figurinha
+    E todo bloco tem a legenda, com um convite
 
-  Cenário: A tabela é mostrada de novo depois de um ajuste
+  Cenário: Os blocos são mostrados de novo depois de um ajuste
     Dado que só um story mudou
-    Quando a habilidade mostra a tabela outra vez
-    Então ela mantém todas as colunas e todas as legendas
+    Quando a habilidade mostra a sequência outra vez
+    Então ela manda todos os blocos, com todos os campos e todas as legendas
+
+  Cenário: A pergunta é sobre um campo só
+    Dado que a pessoa pergunta só qual produto marcar
+    Quando a habilidade responde
+    Então ela manda o bloco inteiro de cada story, com a legenda e o arquivo
+    E não diz para procurar na mensagem anterior
 
   Cenário: O story ainda não tem legenda
     Dado que ninguém escreveu a legenda de um story
-    Quando a habilidade monta a tabela
+    Quando a habilidade monta o bloco
     Então ela escreve uma sugestão e diz que é sugestão
-    E não deixa a célula vazia
+    E não deixa o campo vazio
 
-  Cenário: A cartela acompanha a tabela
+  Cenário: A cartela acompanha os blocos
     Quando a habilidade monta a cartela da sequência
-    Então cada story mostra a mesma legenda da tabela
+    Então cada story mostra a mesma legenda do bloco
 
   Cenário: A legenda cabe na tela do story
     Quando a habilidade escreve a legenda de um story

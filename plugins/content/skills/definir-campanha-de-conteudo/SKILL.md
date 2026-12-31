@@ -3,7 +3,7 @@ name: definir-campanha-de-conteudo
 description: Use essa habilidade sempre que for criar, revisar, acompanhar, retomar, registrar onde parou ou encerrar uma campanha de conteúdo, inclusive a ancorada numa campanha de vendas ou de LIVE de uma plataforma, a janela, as etapas por semana, as métricas e promover uma pauta, mesmo sem dizer campanha. NÃO use para criar os posts da campanha, conferir o mix do calendário, escrever roteiro ou legenda, nem cadastrar a data significativa.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - escrever-copywriting
     - planejar-calendario-de-conteudo
@@ -90,7 +90,7 @@ Registre onde a campanha parou. Outra sessão, outra conta ou outra pessoa vai c
 1. Junte o que foi feito. Se outra sessão trabalhou na campanha, leia o que ela fez. Confira na fonte cada pendência antes de repeti-la.
 2. Ponha o que é de uma peça no post dela: texto da arte, legenda, figurinha, produto, origem da imagem, data e hora, prova da publicação e decisão. A peça que ainda não está na lista de posts entra por `planejar-calendario-de-conteudo`. Ligue cada post à campanha pela relação do Passo 1. Se ele já é de outra campanha, mostre as duas e pergunte antes de trocar.
 3. Ponha o que é da campanha na seção "Onde paramos" do modelo `campanha-de-conteudo`, no topo da página: a situação de cada peça com o link, o que falta, os anúncios, os aprendizados, as regras combinadas e as conversas em aberto.
-4. Anexe os arquivos às páginas. Um caminho de pasta local não serve para quem retoma.
+4. Anexe os arquivos às páginas. No post, só o que vai ao ar fica na propriedade de mídias, e as outras versões, na de mídias de referência. Um caminho de pasta local não serve para quem retoma.
 5. Escreva como não conferido o que você não conferiu, e como não aprovado o que a pessoa não aprovou.
 6. Atualize a seção em vez de criar outra. Ela vale onde o resto da página divergir, e o texto antigo fica.
 
