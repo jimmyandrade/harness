@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.15.0"
+  version: "0.16.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -112,8 +112,16 @@ Valide o rascunho contra as `Fontes de venda` antes de mostrá-lo e corrija o qu
 
 - o funil, a etapa e a evidência, com o que falta para a etapa seguinte;
 - a meta da mensagem e a ação que a pergunta final pede;
-- cada técnica usada, o trecho em que ela aparece e o link da fonte que a sustenta, ou `sem fonte`;
-- o que a fonte recomenda e a mensagem não faz, com o motivo.
+- o semáforo das técnicas, numa tabela com uma linha por técnica usada ou recomendada pela fonte para aquela etapa.
+
+| Técnica | Leitura | Na mensagem | Fonte |
+|---|---|---|---|
+| <técnica> | 🟢 Atendeu | <trecho em que ela aparece> | <link> |
+| <técnica> | 🟡 Em parte | <o que há e o que falta> | <link> |
+| <técnica> | 🔴 Não atendeu | <o que falta e o motivo de ficar assim> | <link> |
+| <técnica> | Sem fonte | <trecho> | nenhuma |
+
+A cor nunca vai sozinha: a palavra ao lado diz o mesmo a quem não distingue as cores ou usa leitor de tela. O que não tem fonte, ou a conversa não mostra, fica sem cor. O vermelho e o amarelo que dá para resolver são corrigidos antes de mostrar o rascunho; o que sobra traz o motivo. A mesma tabela serve para rever uma conversa já enviada, e ela não vai à pessoa cliente.
 
 Recuse a técnica que engana ou pressiona, como escassez, prazo ou prova social que não existe, mesmo quando a fonte a ensina.
 
@@ -189,7 +197,7 @@ Se você fechar com uma pergunta solta, como "Quer?", ela soa como súplica ou p
 Se você escrever a mensagem sem abrir as `Fontes de venda`, ela sai sem etapa nem técnica, e quem opera a sessão precisa pedir a explicação.
 
 1. Abra as fontes antes do rascunho e na validação.
-2. Diga a etapa, a evidência, a técnica e a fonte junto dele.
+2. Diga a etapa e a evidência e mostre o semáforo das técnicas junto dele.
 3. Com o parâmetro vazio, procure os materiais e proponha gravá-los.
 
 ### Tamanho dito na conversa e perdido
