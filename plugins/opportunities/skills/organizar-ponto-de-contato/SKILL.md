@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-update-
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.24.0"
   aliases:
     - organizar-feira
   related:
@@ -76,7 +76,7 @@ Se a pessoa perguntar o que falta organizar, não crie tarefa nessa passada. Abr
 
 Separe o que a página já registra e ainda não tem tarefa vinculada. Não invente pendência. Use a data do evento para propor uma ordem. Não preencha responsável, prazo nem status. Não altere inscrição. Se a inscrição já está confirmada ou o ingresso já foi retirado, diga isso. Não diga que o evento inteiro está confirmado. A resposta não pede para nomear a habilidade nem fala de créditos.
 
-Leia também o retorno das edições anteriores do mesmo grupo, no bloco de notas de reunião da página de cada edição, e diga o que ele ensina para esta, com o link. Sem retorno registrado, diga isso.
+Leia também o retorno das edições anteriores do mesmo grupo, no bloco de notas de reunião da página de cada edição, e diga o que ele ensina para esta, com o link: quem passa por lá, o que procura, o que despertou interesse e o que muda na seleção de produtos. Sem retorno registrado, diga isso e proponha visitar o ponto antes ou perguntar à organização quem é o público.
 
 ### Passo 6
 
@@ -138,6 +138,10 @@ flowchart LR
 ### Passo 11
 
 O que a organização exige, com prazo, e o que o regulamento deixa de dizer seguem `analisar-regulamento-da-oportunidade`. A pergunta ao responsável pela oportunidade segue `consultar-responsavel-pela-oportunidade`. O que o ponto leva, da ida à volta, segue `acompanhar-itens-do-ponto-de-contato`.
+
+### Passo 12
+
+Depois do ponto, pergunte à pessoa, enquanto ela lembra: que produtos despertaram interesse, que perguntas o público fez, o que funcionou na mesa e no atendimento e o que mudar na próxima edição. Registre o retorno na página da edição, e a lição que vale para as próximas, por `definir-grupo-de-oportunidades`, só com o sim dela. Separe o que ela viu do que ela supõe.
 
 ## Problemas comuns
 
