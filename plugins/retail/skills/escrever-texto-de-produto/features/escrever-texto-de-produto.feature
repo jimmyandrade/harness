@@ -43,3 +43,21 @@ Funcionalidade: Escrever texto de produto
       Dado que o canal aceita só texto simples na descrição
       Quando a descrição é adaptada ao canal
       Então ela vai sem negrito e com a lista em hífens
+
+  Regra: a descrição pendente aparece inteira e editável
+
+    Exemplo: Pedido de aprovação de várias descrições
+      Dado que três produtos têm a descrição pendente de aprovação
+      Quando a habilidade pede a aprovação
+      Então cada descrição aparece inteira num bloco markdown próprio
+      E o nome do produto aparece antes do bloco
+
+    Exemplo: Sessão com ferramenta de widget
+      Dado que a sessão tem uma ferramenta de widget
+      Quando a habilidade mostra as descrições pendentes
+      Então cada descrição aparece também num campo editável
+
+    Exemplo: Resposta que só lista pendências
+      Dado que uma descrição ainda está pendente
+      Quando a resposta lista o que falta para publicar
+      Então ela mostra de novo o texto atual da descrição
