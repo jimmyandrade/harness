@@ -4,12 +4,17 @@ A lista de despesas pode ter uma propriedade que diz se a IA criou ou atualizou 
 
 ## Regra: a marca diz o que a IA fez no lançamento
 
-### Exemplo: Despesa criada pela IA
+### Exemplo: Despesa criada pela IA numa gravação só
 
 - Dado que o mapeamento da lista tem a propriedade de participação de IA
-- Quando a habilidade cria uma despesa e anexa o comprovante na mesma execução
-- Então a despesa fica com a opção de criação
-- Mas não recebe a opção de atualização
+- Quando a habilidade cria uma despesa e não a muda depois
+- Então a despesa fica só com a opção de criação
+
+### Exemplo: Despesa criada e completada na mesma execução
+
+- Dado que o mapeamento da lista tem a propriedade de participação de IA
+- Quando a habilidade cria uma despesa e depois anexa o comprovante nela, na mesma execução
+- Então a despesa fica com a opção de criação e a de atualização
 
 ### Exemplo: Despesa criada pela IA e atualizada depois
 

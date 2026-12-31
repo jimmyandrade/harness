@@ -302,7 +302,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - Searches the cost category by product and purpose before leaving it empty, links the one that fits, proposes the most specific when several fit, and suggests creating a category with a name and group when none fits, creating it only after the person agrees
   - Leaves the recipient company and the source account to identificar-pagamento, which links both to the same expense without blocking the entry while the account is unknown
   - Uses a vehicle plate only to find the existing vehicle, links the expense to it through the mapped relation, checking the vehicle side too, keeps the trip relation apart, keeps the plate out of the expense title, description, and notes, and reports the limitation instead of writing the plate as free text when no relation is mapped
-  - Marks in the mapped AI participation property whether it created or updated the entry, keeps the option already there, and leaves the property alone when it only reads the entry or when no property is mapped
+  - Marks in the mapped AI participation property whether it created or updated the entry, marks both when it completes an entry it has just created, keeps the option already there, and leaves the property alone when it only reads the entry or when no property is mapped
   - Verifies the saved entry before reporting that it was recorded
   - Traces the financial entry that originated the purchase or acquisition of a durable asset
   - Leaves the asset page, the split between fixed assets and stock, and a controllable-item purchase to definir-ativo-imobilizado

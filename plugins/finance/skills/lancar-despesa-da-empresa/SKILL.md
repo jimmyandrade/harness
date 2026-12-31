@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.21.1"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -195,8 +195,8 @@ Erro de arquivo não encontrado exige conferir a referência original e usar o f
 Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`, do plugin `connections`: diga o motivo e o que liberar, e a despesa não segue como comprovada.
 Ao complementar, mantenha as evidências e os dados confirmados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
 
-Com a propriedade de participação de IA no mapeamento, marque nela o que você fez: a opção de criação ao criar o lançamento, a de atualização ao mudar um que já existia.
-Mantenha a opção já marcada. O que você completa na execução que criou o lançamento não é atualização, e a leitura não marca nada. Sem a propriedade, siga sem criá-la.
+Com a propriedade de participação de IA no mapeamento, marque nela o que você fez: a opção de criação ao criar o lançamento, a de atualização ao mudar um já criado, mesmo nesta execução.
+Mantenha a opção já marcada. Criar e depois completar marca as duas, e a leitura não marca nada. Sem a propriedade, siga sem criá-la.
 
 Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: grave, depois envie, e o anexo sai do arquivo da despesa.
 
