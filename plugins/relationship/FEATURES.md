@@ -88,6 +88,7 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Copies the answers that were sent, or the form as it was published, and not the draft
   - Keeps one page per edition of a survey, linked from the page of the event, the purchase, or the partner
   - Leaves out the personal data of who answered
+  - Keeps in properties what filters the list, and proposes the missing ones with a specific name
   - Creates no list and no property without a yes
 - **Test Criteria**:
   - [x] The skill is present at that path

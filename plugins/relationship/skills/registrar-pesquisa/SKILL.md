@@ -4,10 +4,11 @@ description: Registra no banco de pesquisas uma pesquisa em formulário que a em
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
   related:
     - criar-formulario-de-pesquisa
     - definir-feedback-de-cliente
+    - definir-fonte-de-dados
     - procurar-fonte-de-dados
     - registrar-enquete
     - responder-pesquisa-de-feedback
@@ -57,7 +58,9 @@ Sem a fonte de um campo, deixe-o como "não consta" e diga isso na resposta.
 
 ### Passo 4
 
-Leia o modelo de saída `registro-de-pesquisa` quando for gerar a saída. Preencha as propriedades que existem e ponha o resto no corpo. Cite evento, organização e pessoa com menção à página de cada um.
+Leia o modelo de saída `registro-de-pesquisa` quando for gerar a saída. O que serve para filtrar ou ordenar vai em propriedade: o tipo, quem perguntou, a data de envio da resposta e o link do formulário. As perguntas e as respostas vão no corpo. Cite evento, organização e pessoa com menção à página de cada um.
+
+Se falta uma dessas propriedades, proponha criá-la, com o nome escolhido como o Passo 5 de `definir-fonte-de-dados` manda. Até o sim da pessoa, o dado fica no corpo. Depois, preencha a propriedade em todas as páginas do banco e tire do corpo a linha repetida.
 
 Deixe fora o dado pessoal de quem respondeu, como o gênero, a escolaridade e a renda. Numa pesquisa criada, deixe fora também o nome e o contato de quem respondeu.
 
@@ -89,7 +92,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### guarda essas duas pesquisas no nosso banco
 
-O banco só tinha a propriedade do nome e uma pesquisa criada pela empresa. Criei uma página para cada pesquisa respondida, com os dados e as respostas copiadas do registro do envio. Três respostas eram dado pessoal e ficaram fora. Comentei nas páginas do evento e do parceiro, reli tudo e mandei os links. Não mexi nas propriedades do banco: sugeri uma para separar respondida de criada.
+O banco só tinha a propriedade do nome e uma pesquisa criada pela empresa. Criei uma página para cada pesquisa respondida, com os dados e as respostas copiadas do registro do envio. Três respostas eram dado pessoal e ficaram fora. Comentei nas páginas do evento e do parceiro, reli tudo e mandei os links. Propus quatro propriedades e, com o sim, criei e preenchi todas. A pessoa não aceitou o nome "Data", que não dizia de quê, e ele virou "Data de envio da resposta".
 
 ## Casos-limite
 
