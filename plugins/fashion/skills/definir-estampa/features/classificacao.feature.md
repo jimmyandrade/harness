@@ -86,6 +86,14 @@
 - Então a habilidade liga a estampa a esse registro
 - E não cria outro motivo
 
+### Exemplo: Motivo em dois tamanhos
+
+- Dado que uma estampa usa o mesmo motivo menor no fundo e maior na frente
+- Quando a habilidade grava os arquivos
+- Então o motivo fica com um arquivo só, o canônico
+- E a receita diz a altura do motivo em cada camada
+- Mas a cópia reduzida não entra no registro do motivo
+
 ### Exemplo: Propriedade que falta no banco
 
 - Dado que o banco não tem uma propriedade da receita

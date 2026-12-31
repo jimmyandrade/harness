@@ -4,7 +4,7 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
     - definir-estampa
 ---
@@ -47,7 +47,9 @@ As bordas do motivo distribuído já se completam: o que sai pela direita entra 
 
 A cartela mostra a estampa repetida em três por três e, ao lado, a mesma repetição com o contorno de cada módulo e o módulo inteiro do meio destacado. Sem o contorno, a pessoa não sabe onde a repetição começa e não consegue conferir a emenda. Os arquivos da estampa saem sem o contorno.
 
-A estampa aceita um motivo ou vários, como as variações de um mesmo desenho. Recorte cada um à parte e deixe todos com a mesma altura, porque a escala multiplica o tamanho do arquivo. Eles entram em partes iguais, e os iguais ficam longe um do outro.
+A estampa aceita um motivo ou vários, como as variações de um mesmo desenho. Recorte cada um à parte. Eles entram em partes iguais, e os iguais ficam longe um do outro.
+
+Cada motivo tem um arquivo só, o canônico, que é o recorte tratado no maior tamanho. Não faça cópias reduzidas dele. A escala multiplica o tamanho do arquivo, então, com arquivos de tamanhos diferentes, dê a mesma altura a todos com `--motif-height`, ou a cada camada com `motifHeight`.
 
 Quando a pessoa pede camadas, profundidade ou elementos ao fundo, monte cada camada como o Passo 3 manda.
 
@@ -108,7 +110,7 @@ Para mudar só alguns motivos de uma estampa já gerada, edite as posições no 
 
 Guarde uma base limpa do motivo distribuído e outra do raporte. Blocos e variações saem de uma cópia da base, e a base nunca é sobrescrita.
 
-Guarde com cada versão, na mesma pasta, os motivos que ela usa, a cartela e o JSON das posições que o script devolveu. A semente não basta: uma versão nova do script sorteia de outro jeito, e a mesma semente dá outra estampa. As posições redesenham a mesma, com `--placements`.
+Guarde com cada versão, na mesma pasta, o arquivo canônico de cada motivo que ela usa, a cartela e o JSON das posições que o script devolveu. A semente não basta: uma versão nova do script sorteia de outro jeito, e a mesma semente dá outra estampa. As posições redesenham a mesma, com `--placements`.
 
 ### Passo 7
 
@@ -152,7 +154,7 @@ Se você repetir o elemento com o mesmo tamanho e ângulo, a estampa parece cari
 
 Se você guardar só a imagem e a semente, a estampa não volta igual depois que o script muda.
 
-1. Guarde o JSON das posições e os motivos de cada versão.
+1. Guarde o JSON das posições e o arquivo canônico de cada motivo.
 2. Sem as posições, rode o script na versão da época, compare a imagem com a guardada e só então grave o JSON.
 
 ### Base sobrescrita
@@ -187,7 +189,7 @@ Fiz o fundo no reto, com flores pequenas na opacidade do token do design system,
 
 ### mistura estas duas flores, a azul só no fundo
 
-Recortei as duas na mesma altura, fixei a azul na camada do fundo e distribuí a outra nas duas camadas.
+Recortei as duas, usei a mesma altura com `--motif-height`, sem criar cópias, fixei a azul na camada do fundo e distribuí a outra nas duas camadas.
 
 ### sobe só esta flor da borda
 
@@ -215,11 +217,11 @@ Mudei a flor e a gêmea dela no JSON das posições, desenhei de novo com `--pla
 
 ## Scripts disponíveis
 
-- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o tamanho e o arranjo do módulo, os motivos do arquivo de camadas e, por camada, o nome, os arquivos dos motivos, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
+- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o tamanho e o arranjo do módulo, os motivos do arquivo de camadas e, por camada, o nome, os arquivos dos motivos, a altura deles quando foi dada, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
 
 1. Motivo distribuído: `node scripts/make_repeat.js --width <px> --height <px> --count <n> --seed <n> --tries <n> --background <cor ou none> --out <módulo.png> --card <cartela.png> <motivo.png...>`. `--preview <três-por-três.png>` grava só a repetição, no tamanho original. `--tries` testa sementes seguidas e fica com a de espaço mais regular: comece com 100.
-2. Raporte: o mesmo comando com `--layout <straight, half-drop ou brick>`, que é o reto, o meio-salto ou o tijolinho. `--scale <mín,máx>` e `--rotation <graus>` mudam a variação.
-3. Camadas: o mesmo comando com `--layers <camadas.json>`, uma lista do fundo para a frente: `[{"layout":"straight","count":90,"scale":[0.3,0.4],"opacity":0.6,"motifs":["motivo.png"]},{"layout":"half-drop","count":22,"scale":[0.6,0.8],"motifs":["motivo.png"]}]`. `count` é a quantidade no módulo inteiro, par no meio-salto e no tijolinho de uma mistura. `seed` fixa a semente de uma camada já aprovada. O que faltar vem das opções do comando.
+2. Raporte: o mesmo comando com `--layout <straight, half-drop ou brick>`, que é o reto, o meio-salto ou o tijolinho. `--scale <mín,máx>` e `--rotation <graus>` mudam a variação. `--motif-height <px>` é a altura de todo motivo na escala 1, qualquer que seja o tamanho do arquivo.
+3. Camadas: o mesmo comando com `--layers <camadas.json>`, uma lista do fundo para a frente: `[{"layout":"straight","count":90,"scale":[0.3,0.4],"opacity":0.6,"motifs":["motivo.png"]},{"layout":"half-drop","count":22,"scale":[0.6,0.8],"motifs":["motivo.png"]}]`. `count` é a quantidade no módulo inteiro, par no meio-salto e no tijolinho de uma mistura. `seed` fixa a semente de uma camada já aprovada, e `motifHeight` dá a altura dos motivos só naquela camada. O que faltar vem das opções do comando.
 4. Motivo por camada: no lugar da lista, `{"motifs":[{"file":"a.png"},{"file":"b.png","layer":"frente"}],"layers":[{"name":"fundo",...},{"name":"frente",...}]}`. O motivo com `layer` fica só naquela camada, e o sem `layer` é distribuído em todas.
 5. Posições editadas: `node scripts/make_repeat.js --placements <posições.json> --out <módulo.png> --card <cartela.png>`. O arquivo é o JSON que o script devolveu, com `motif`, `x`, `y`, `scale` ou `angle` mudados. Rode na pasta em que os caminhos dos motivos valem. Nada é sorteado, e as medidas de espaço são refeitas.
 6. Vista de longe: `magick <módulo.png> -background white -flatten -resize 300x300 +repage <pequeno.png>` e `magick -size 1500x1500 tile:<pequeno.png> <longe.png>`. Num módulo que repete no meio-salto ou no tijolinho, reduza a `--preview` em vez de usar `tile:`, que só repete no reto.
