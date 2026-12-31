@@ -18,6 +18,9 @@ import { parseArgs } from "node:util";
  * @typedef {{ layout: Layout, count: number, scale: [number, number], rotation: number,
  *   opacity: number, motifs: string[], seed?: number, name?: string }} Layer
  * @typedef {{ motifs: { file: string, layer?: string }[], layers: Partial<Layer>[] }} Composition
+ * @typedef {Layer & { placements: Placement[] }} DrawnLayer
+ * @typedef {{ width?: number, height?: number, layout?: Layout, motifs?: Composition["motifs"],
+ *   layers: Partial<DrawnLayer>[] }} Report
  */
 
 const LAYOUTS = ["straight", "half-drop", "brick"];
@@ -201,6 +204,51 @@ function assertLayer({ layout, count, scale, opacity, motifs }, position) {
   if (motifs.length === 0) throw new Error(`${where}: use at least one motif file.`);
 }
 
+/** @param {Partial<DrawnLayer>} layer @param {number} position @param {{ width: number, height: number }} tile */
+function assertPlacements({ motifs = [], placements }, position, { width, height }) {
+  const where = `Layer ${position + 1}`;
+  if (!Array.isArray(placements) || placements.length === 0) throw new Error(`${where}: use a list of placements, with one or more.`);
+  placements.forEach((placement, index) => {
+    const which = `${where}, placement ${index + 1}`;
+    for (const field of /** @type {const} */ (["motif", "x", "y", "scale", "angle"])) {
+      if (!Number.isFinite(placement[field])) throw new Error(`${which}: use a number in ${field}.`);
+    }
+    const { motif, x, y, scale } = placement;
+    if (motifs[motif] === undefined) throw new Error(`${which}: the layer has no motif ${motif}.`);
+    if (!(scale > 0)) throw new Error(`${which}: use a scale above 0.`);
+    if (!(x >= 0 && x < width && y >= 0 && y < height)) throw new Error(`${which}: ${x},${y} is outside the tile of ${width}x${height}.`);
+  });
+}
+
+/**
+ * Reads the output of an earlier run, which a person or another tool may have edited, so that
+ * it is drawn as it is. A file without the size of the tile takes it from the command.
+ * @param {Report} report
+ * @param {{ width?: number, height?: number }} size
+ */
+export function readPlacements(report, size) {
+  const width = report.width ?? size.width;
+  const height = report.height ?? size.height;
+  if (!(width !== undefined && height !== undefined && width > 0 && height > 0)) {
+    throw new Error("The file has no tile size. Use --width and --height.");
+  }
+  if ((size.width ?? width) !== width || (size.height ?? height) !== height) {
+    throw new Error(`The placements are for a tile of ${width}x${height}. Leave out --width and --height.`);
+  }
+  const layers = report.layers.map((layer, index) => {
+    assertPlacements(layer, index, { width, height });
+    const drawn = /** @type {DrawnLayer} */ ({ layout: "straight", opacity: 1, ...layer });
+    const scales = drawn.placements.map(({ scale }) => scale);
+    const planned = { ...drawn, count: scales.length, scale: /** @type {[number, number]} */ ([Math.min(...scales), Math.max(...scales)]) };
+    assertLayer(planned, index);
+    return planned;
+  });
+  if (layers.length === 0) throw new Error("Use at least one layer.");
+  const layout = report.layout ?? mergeLayers(layers.map((layer) => layer.layout), width, height).layout;
+  if (!LAYOUTS.includes(layout)) throw new Error(`Use a layout of ${LAYOUTS.join(", ")} for the tile.`);
+  return { width, height, layout, layers };
+}
+
 /** @param {string[]} args */
 function magick(args) {
   return String(execFileSync("magick", args));
@@ -264,9 +312,87 @@ function card(tile, width, height, layout, out) {
   rmSync(folder, { recursive: true });
 }
 
+/** @param {string} file */
+function sizeOf(file) {
+  const [width, height] = magick(["identify", "-format", "%w %h\n", file]).split(/\s+/).map(Number);
+  return { width, height };
+}
+
+/** @param {{ width: number, height: number }[]} sizes */
+function radiiOf(sizes) {
+  return sizes.map((size) => (size.width + size.height) / 4);
+}
+
+/**
+ * Picks the place of every motif of a layer. A half-drop or a brick in a straight tile
+ * is planned on half of it, and each motif gets a twin half a tile away on both sides.
+ * @param {Layer} layer @param {number} index
+ * @param {{ width: number, height: number, module: { width: number, height: number }, seed: number, tries: number }} plan
+ */
+function planLayer(layer, index, { width, height, module, seed: firstSeed, tries }) {
+  const sizes = layer.motifs.map(sizeOf);
+  for (const size of sizes) assertFits(size, layer.scale[1], module.width, module.height);
+  const halved = module.width * module.height < width * height;
+  if (halved && layer.count % 2 !== 0) {
+    throw new Error(`Layer ${index + 1}: use an even count, because its half of the tile is drawn twice.`);
+  }
+  const options = {
+    ...module,
+    count: halved ? layer.count / 2 : layer.count,
+    motifs: layer.motifs.length,
+    // Layers start from distant seeds, so that they do not follow each other.
+    seed: layer.seed ?? firstSeed + index * tries,
+    scale: layer.scale,
+    rotation: layer.rotation,
+  };
+  const radii = radiiOf(sizes);
+  const { seed, ...spread } = chooseSeed(options, { radii, layout: layer.layout, tries: layer.seed === undefined ? tries : 1 });
+  const half = planPlacements({ ...options, seed, radii, layout: layer.layout });
+  const twins = half.map((placement) => ({
+    ...placement,
+    x: (placement.x + width / 2) % width,
+    y: (placement.y + height / 2) % height,
+  }));
+  return { ...layer, seed, spread, sizes, placements: halved ? [...half, ...twins] : half };
+}
+
+/**
+ * Keeps the edited placements and measures them again.
+ * @param {DrawnLayer} layer @param {{ width: number, height: number, layout: Layout }} tile
+ */
+function measureLayer(layer, tile) {
+  const sizes = layer.motifs.map(sizeOf);
+  for (const { motif, scale } of layer.placements) assertFits(sizes[motif], scale, tile.width, tile.height);
+  return { ...layer, sizes, spread: measureSpread(layer.placements, { ...tile, radii: radiiOf(sizes) }) };
+}
+
+/**
+ * @param {Pick<DrawnLayer, "motifs" | "opacity" | "placements"> & { sizes: { width: number, height: number }[] }} layer
+ * @param {{ width: number, height: number, layout: Layout }} tile
+ */
+function drawLayer({ motifs, opacity, placements, sizes }, { width, height, layout }) {
+  const images = placements
+    .flatMap((placement) => wrapCopies(placement, width, height, layout))
+    .filter(({ motif, x, y, scale: size }) => {
+      const reach = (Math.hypot(sizes[motif].width, sizes[motif].height) * size) / 2 + 1;
+      return x > -reach && x < width + reach && y > -reach && y < height + reach;
+    })
+    .flatMap(({ motif, x, y, scale: size, angle }) => {
+      const left = Math.round(x - width / 2);
+      const top = Math.round(y - height / 2);
+      return [
+        "(", motifs[motif], "-resize", `${size * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
+        "-gravity", "center", "-geometry", `${left < 0 ? "" : "+"}${left}${top < 0 ? "" : "+"}${top}`, "-composite",
+      ];
+    });
+  // The whole layer fades at once, so that motifs that touch do not add up.
+  const fade = opacity < 1 ? ["-channel", "A", "-evaluate", "multiply", String(opacity), "+channel"] : [];
+  return ["(", "-size", `${width}x${height}`, "xc:none", ...images, ...fade, ")", "-gravity", "center", "-geometry", "+0+0", "-composite"];
+}
+
 /** @param {string[]} argv */
-function main(argv) {
-  const { values, positionals: files } = parseArgs({
+function readCommand(argv) {
+  return parseArgs({
     args: argv,
     allowPositionals: true,
     options: {
@@ -282,17 +408,28 @@ function main(argv) {
       preview: { type: "string" },
       card: { type: "string" },
       layers: { type: "string" },
+      placements: { type: "string" },
       out: { type: "string" },
     },
   });
-  const width = Number(values.width);
-  const height = Number(values.height);
+}
+
+/** @param {ReturnType<typeof readCommand>} command @param {string} file */
+function openPrint({ values, positionals: files }, file) {
+  if (values.layers || files.length > 0) throw new Error("--placements already has its layers and motifs. Leave the others out.");
+  const report = /** @type {Report} */ (JSON.parse(readFileSync(file, "utf8")));
+  const size = { width: values.width ? Number(values.width) : undefined, height: values.height ? Number(values.height) : undefined };
+  const { layers: read, ...area } = readPlacements(report, size);
+  return { ...area, motifs: report.motifs, layers: read.map((layer) => measureLayer(layer, area)) };
+}
+
+/** @param {ReturnType<typeof readCommand>} command */
+function planPrint({ values, positionals: files }) {
+  const area = { width: Number(values.width), height: Number(values.height) };
   const tries = Number(values.tries);
-  if (!(width > 0 && height > 0 && tries >= 1) || !values.out) {
-    throw new Error("Use --width, --height, --out, and --tries with 1 or more.");
-  }
-  const given = values.layers ? assignMotifs(JSON.parse(readFileSync(values.layers, "utf8"))) : [{}];
-  const layers = given.map((layer) => /** @type {Layer} */ ({
+  if (!(area.width > 0 && area.height > 0 && tries >= 1)) throw new Error("Use --width, --height, and --tries with 1 or more.");
+  const composition = values.layers ? JSON.parse(readFileSync(values.layers, "utf8")) : [{}];
+  const given = assignMotifs(composition).map((layer) => /** @type {Layer} */ ({
     layout: values.layout,
     count: Number(values.count),
     scale: values.scale.split(",").map(Number),
@@ -301,63 +438,32 @@ function main(argv) {
     motifs: files,
     ...layer,
   }));
-  if (layers.length === 0) throw new Error("Use at least one layer.");
-  layers.forEach(assertLayer);
+  if (given.length === 0) throw new Error("Use at least one layer.");
+  given.forEach(assertLayer);
+  const { layout: shared, modules } = mergeLayers(given.map((layer) => layer.layout), area.width, area.height);
+  return {
+    ...area,
+    layout: shared,
+    motifs: /** @type {Composition["motifs"] | undefined} */ (composition.motifs),
+    layers: given.map((layer, index) => planLayer(layer, index, { ...area, module: modules[index], seed: Number(values.seed), tries })),
+  };
+}
 
-  const { layout, modules } = mergeLayers(layers.map((layer) => layer.layout), width, height);
-  const drawn = layers.map((layer, index) => {
-    const sizes = layer.motifs.map((file) => {
-      const [w, h] = magick(["identify", "-format", "%w %h\n", file]).split(/\s+/).map(Number);
-      assertFits({ width: w, height: h }, layer.scale[1], modules[index].width, modules[index].height);
-      return { width: w, height: h };
-    });
-    const halved = modules[index].width * modules[index].height < width * height;
-    if (halved && layer.count % 2 !== 0) {
-      throw new Error(`Layer ${index + 1}: use an even count, because its half of the tile is drawn twice.`);
-    }
-    const options = {
-      ...modules[index],
-      count: halved ? layer.count / 2 : layer.count,
-      motifs: layer.motifs.length,
-      // Layers start from distant seeds, so that they do not follow each other.
-      seed: layer.seed ?? Number(values.seed) + index * tries,
-      scale: layer.scale,
-      rotation: layer.rotation,
-    };
-    const radii = sizes.map((size) => (size.width + size.height) / 4);
-    const { seed, overlap, clearance, gap } = chooseSeed(options, { radii, layout: layer.layout, tries: layer.seed === undefined ? tries : 1 });
-    const half = planPlacements({ ...options, seed, radii, layout: layer.layout });
-    const twins = half.map((placement) => ({
-      ...placement,
-      x: (placement.x + width / 2) % width,
-      y: (placement.y + height / 2) % height,
-    }));
-    const placements = halved ? [...half, ...twins] : half;
-    const images = placements
-      .flatMap((placement) => wrapCopies(placement, width, height, layout))
-      .filter(({ motif, x, y, scale: size }) => {
-        const reach = (Math.hypot(sizes[motif].width, sizes[motif].height) * size) / 2 + 1;
-        return x > -reach && x < width + reach && y > -reach && y < height + reach;
-      })
-      .flatMap(({ motif, x, y, scale: size, angle }) => {
-        const left = Math.round(x - width / 2);
-        const top = Math.round(y - height / 2);
-        return [
-          "(", layer.motifs[motif], "-resize", `${size * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
-          "-gravity", "center", "-geometry", `${left < 0 ? "" : "+"}${left}${top < 0 ? "" : "+"}${top}`, "-composite",
-        ];
-      });
-    // The whole layer fades at once, so that motifs that touch do not add up.
-    const fade = layer.opacity < 1 ? ["-channel", "A", "-evaluate", "multiply", String(layer.opacity), "+channel"] : [];
-    return {
-      image: ["(", "-size", `${width}x${height}`, "xc:none", ...images, ...fade, ")", "-gravity", "center", "-geometry", "+0+0", "-composite"],
-      report: { name: layer.name, layout: layer.layout, motifs: layer.motifs, opacity: layer.opacity, seed, overlap, clearance, gap, placements },
-    };
-  });
-  magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...drawn.flatMap(({ image }) => image), values.out]);
-  if (values.preview) preview(values.out, width, height, layout, values.preview);
-  if (values.card) card(values.out, width, height, layout, values.card);
-  process.stdout.write(`${JSON.stringify({ out: values.out, layout, layers: drawn.map(({ report }) => report) })}\n`);
+/** @param {string[]} argv */
+function main(argv) {
+  const command = readCommand(argv);
+  const { values } = command;
+  const { out } = values;
+  if (!out) throw new Error("Use --out.");
+  const { motifs, layers, ...tile } = values.placements ? openPrint(command, values.placements) : planPrint(command);
+  const { width, height, layout } = tile;
+  magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...layers.flatMap((layer) => drawLayer(layer, tile)), out]);
+  if (values.preview) preview(out, width, height, layout, values.preview);
+  if (values.card) card(out, width, height, layout, values.card);
+  const reports = layers.map(({ name, layout: own, motifs: used, opacity, seed, spread, placements }) => ({
+    name, layout: own, motifs: used, opacity, seed, ...spread, placements,
+  }));
+  process.stdout.write(`${JSON.stringify({ out, width, height, layout, motifs, layers: reports })}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

@@ -4,7 +4,7 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   related:
     - definir-estampa
 ---
@@ -102,6 +102,8 @@ Olhe também de longe: repita o módulo pequeno, umas cinco vezes para cada lado
 
 Se aparecer um buraco, uma fileira, um leque ou uma marca, mude a semente, a quantidade ou o tamanho do módulo e gere de novo.
 
+Para mudar só alguns motivos de uma estampa já gerada, edite as posições no JSON que o script devolveu e desenhe de novo com `--placements`. A semente nova sorteia tudo outra vez e perde o que a pessoa já aprovou. Numa mistura de arranjos, mude junto o gêmeo do motivo, que fica a meio módulo na largura e na altura.
+
 ### Passo 6
 
 Guarde uma base limpa do motivo distribuído e outra do raporte. Blocos e variações saem de uma cópia da base, e a base nunca é sobrescrita.
@@ -176,6 +178,10 @@ Fiz o fundo no reto, com flores pequenas na opacidade do token do design system,
 
 Recortei as duas na mesma altura, fixei a azul na camada do fundo e distribuí a outra nas duas camadas.
 
+### sobe só esta flor da borda
+
+Mudei a flor e a gêmea dela no JSON das posições, desenhei de novo com `--placements` e conferi a emenda na cartela. As outras flores ficaram no lugar.
+
 ## Casos-limite
 
 - A pessoa já tem o elemento recortado com a cor certa: comece no fundo.
@@ -183,6 +189,7 @@ Recortei as duas na mesma altura, fixei a azul na camada do fundo e distribuí a
 - O desenho é uma textura contínua, sem formas: o script não serve. Siga o método das quatro partes do Passo 5 e não entregue mistura com fantasma como pronta.
 - O motivo é maior que o módulo: aumente o módulo ou reduza a escala. Numa mistura de arranjos, o meio-salto e o tijolinho usam só metade do módulo.
 - A camada do fundo some atrás da frente: aumente a quantidade do fundo ou diminua a da frente.
+- O JSON das posições não tem `width` e `height`, porque é de uma versão antiga: passe o tamanho do módulo no comando.
 - O design system tem token de opacidade, mas nenhum tão apagado quanto a pessoa quer: use o número e diga que ele não é token.
 
 ## Pegadinhas
@@ -197,11 +204,12 @@ Recortei as duas na mesma altura, fixei a azul na camada do fundo e distribuí a
 
 ## Scripts disponíveis
 
-- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o arranjo do módulo e, por camada, o nome, os arquivos dos motivos, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
+- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o tamanho e o arranjo do módulo, os motivos do arquivo de camadas e, por camada, o nome, os arquivos dos motivos, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
 
 1. Motivo distribuído: `node scripts/make_repeat.js --width <px> --height <px> --count <n> --seed <n> --tries <n> --background <cor ou none> --out <módulo.png> --card <cartela.png> <motivo.png...>`. `--preview <três-por-três.png>` grava só a repetição, no tamanho original. `--tries` testa sementes seguidas e fica com a de espaço mais regular: comece com 100.
 2. Raporte: o mesmo comando com `--layout <straight, half-drop ou brick>`, que é o reto, o meio-salto ou o tijolinho. `--scale <mín,máx>` e `--rotation <graus>` mudam a variação.
 3. Camadas: o mesmo comando com `--layers <camadas.json>`, uma lista do fundo para a frente: `[{"layout":"straight","count":90,"scale":[0.3,0.4],"opacity":0.6,"motifs":["motivo.png"]},{"layout":"half-drop","count":22,"scale":[0.6,0.8],"motifs":["motivo.png"]}]`. `count` é a quantidade no módulo inteiro, par no meio-salto e no tijolinho de uma mistura. `seed` fixa a semente de uma camada já aprovada. O que faltar vem das opções do comando.
 4. Motivo por camada: no lugar da lista, `{"motifs":[{"file":"a.png"},{"file":"b.png","layer":"frente"}],"layers":[{"name":"fundo",...},{"name":"frente",...}]}`. O motivo com `layer` fica só naquela camada, e o sem `layer` é distribuído em todas.
-5. Vista de longe: `magick <módulo.png> -background white -flatten -resize 300x300 +repage <pequeno.png>` e `magick -size 1500x1500 tile:<pequeno.png> <longe.png>`. Num módulo que repete no meio-salto ou no tijolinho, reduza a `--preview` em vez de usar `tile:`, que só repete no reto.
-6. Troca das quatro partes: `magick <módulo.png> -roll +<metade da largura>+<metade da altura> <trocado.png>`. O mesmo comando desfaz a troca.
+5. Posições editadas: `node scripts/make_repeat.js --placements <posições.json> --out <módulo.png> --card <cartela.png>`. O arquivo é o JSON que o script devolveu, com `motif`, `x`, `y`, `scale` ou `angle` mudados. Rode na pasta em que os caminhos dos motivos valem. Nada é sorteado, e as medidas de espaço são refeitas.
+6. Vista de longe: `magick <módulo.png> -background white -flatten -resize 300x300 +repage <pequeno.png>` e `magick -size 1500x1500 tile:<pequeno.png> <longe.png>`. Num módulo que repete no meio-salto ou no tijolinho, reduza a `--preview` em vez de usar `tile:`, que só repete no reto.
+7. Troca das quatro partes: `magick <módulo.png> -roll +<metade da largura>+<metade da altura> <trocado.png>`. O mesmo comando desfaz a troca.

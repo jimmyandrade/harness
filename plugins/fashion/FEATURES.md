@@ -69,12 +69,14 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Repeats in a straight, half-drop, or brick layout, and closes a continuous drawing by swapping its four quarters
   - Merges two or more layers in one tile, from a small and faded back to a large and opaque front, each with its own layout, scale, and opacity, taken from a design system token or a number
   - Mixes any number of motifs in equal parts, keeps equal ones apart, and lets each one stay in a single layer or go to all of them
+  - Draws an edited list of placements as it is, so that one motif can move without a new draw of the whole print
   - Checks the repeat from afar, so that no unplanned fan or row reaches the person
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] What leaves one edge of the tile enters on the opposite one, in the three layouts
   - [x] Layers with different layouts share one tile, and only the faded layer loses opacity
+  - [x] The output of a print draws the same print again, and an edited placement still closes at the edges
   - [ ] A print made from a real photo is approved by the person
 
 ### definir-aviamento
