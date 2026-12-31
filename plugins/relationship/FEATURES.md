@@ -42,6 +42,7 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Asks for personal data only when the decision depends on it, with a way not to answer
   - Checks the published form in a window with no login before the link goes out, and publishes only after a yes
   - Follows `criar-enquete` for the hypotheses and for the verdict on the answers
+  - Starts a persona survey from the output model `questionario-de-persona`, with the city, the regions and the price ranges from the project parameters, and sums up the answers with the output model `perfil-de-pessoa`
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses a social media poll, an application, and answering the survey of another organization

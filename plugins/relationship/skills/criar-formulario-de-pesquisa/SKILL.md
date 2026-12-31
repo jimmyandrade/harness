@@ -4,7 +4,10 @@ description: Monta um questionário em formulário para conhecer clientes ou pú
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.2.0"
+  models:
+    - perfil-de-pessoa
+    - questionario-de-persona
   related:
     - consultar-vocabulario
     - criar-enquete
@@ -26,6 +29,16 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de pesquisas": ""
 # `Ferramenta de formulário` é onde o questionário é publicado. Vazio: pergunte uma vez e, sem resposta, entregue o texto pronto para copiar.
 "Ferramenta de formulário": ""
+# As cinco chaves abaixo completam o modelo `questionario-de-persona`. Vazias: pergunte antes de montar a pergunta que as usa.
+# `Cidade principal da pesquisa` é a cidade em que o público mora, na maioria.
+"Cidade principal da pesquisa": ""
+# `Regiões da cidade principal` lista as opções de região, na ordem do formulário.
+"Regiões da cidade principal": []
+# `Cidades vizinhas da pesquisa` lista as opções de quem mora perto, fora da cidade principal.
+"Cidades vizinhas da pesquisa": []
+# `Faixas de investimento num look` e `Faixas de investimento numa peça` listam as faixas de valor, na moeda do projeto.
+"Faixas de investimento num look": []
+"Faixas de investimento numa peça": []
 ```
 
 ## Instruções
@@ -51,6 +64,8 @@ Leia no `Banco de pesquisas` as pesquisas já feitas e, no cadastro de personas 
 Para comparar com uma pesquisa anterior, repita a pergunta com o mesmo texto, as mesmas opções e a mesma escala. Qualquer mudança acaba com a comparação.
 
 ### Passo 3
+
+Numa pesquisa de persona, o questionário parte de um modelo, e não do zero. Leia o modelo de saída `questionario-de-persona` quando for gerar a saída. Cada pergunta dele ainda passa pelas regras deste passo.
 
 Escreva cada pergunta com o tipo, as opções, o limite, se é obrigatória e o que ela alimenta: um campo da persona ou uma decisão. A pergunta que não alimenta nada sai.
 
@@ -89,6 +104,8 @@ Registre a pesquisa com `registrar-pesquisa`, copiando o que foi publicado.
 ### Passo 7
 
 Quando as respostas chegarem, leia-as e entregue o parecer como o Passo 9 de `criar-enquete` manda: em números absolutos, sem as respostas da equipe e com um veredito para cada certeza, hipótese e dúvida.
+
+O que se aprendeu sobre a persona ou sobre uma pessoa sai num resumo de formato fixo. Leia o modelo de saída `perfil-de-pessoa` quando for gerar a saída.
 
 A persona que nasce de poucas respostas é hipótese: diga de quantas ela veio. A resposta que é uma crítica ou um elogio à marca vai também para `definir-feedback-de-cliente`.
 

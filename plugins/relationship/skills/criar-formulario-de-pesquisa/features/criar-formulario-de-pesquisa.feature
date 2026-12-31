@@ -15,6 +15,20 @@ Funcionalidade: Criar formulário de pesquisa
       Quando a pessoa não quer comparar as duas
       Então a habilidade usa a resposta que existe e não pergunta de novo
 
+  Regra: a pesquisa de persona parte do modelo
+
+    Exemplo: Questionário de persona
+      Dado que a pessoa quer conhecer quem compra dela
+      Quando a habilidade escreve as perguntas
+      Então ela parte do modelo de questionário de persona
+      E a cidade, as regiões e as faixas de valor vêm dos parâmetros do projeto
+
+    Exemplo: Resumo de quem respondeu
+      Dado que as respostas chegaram
+      Quando a habilidade resume a persona
+      Então o resumo segue os títulos do modelo de perfil de pessoa
+      Mas orientação sexual, raça e finanças só entram quando a própria pessoa contou
+
   Regra: quem responde consegue chegar ao fim
 
     Exemplo: Pergunta que só vale para alguns

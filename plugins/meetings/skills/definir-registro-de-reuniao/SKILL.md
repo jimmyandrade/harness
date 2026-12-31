@@ -3,7 +3,9 @@ name: definir-registro-de-reuniao
 description: Cadastra e corrige o registro de uma reunião, com título, data, participantes, resumo e índice, onde o projeto guarda os registros. Usada quando a pessoa cola uma transcrição ou pergunta se uma reunião já está registrada. Não serve para achar o contexto de uma reunião nem escrever a ata.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
+  models:
+    - perfil-de-pessoa
   related:
     - definir-agenda
     - definir-grafia
@@ -110,6 +112,8 @@ Não conte a diferença entre a fala e o que foi feito.
 - Texto que não é fala, como o nome de um arquivo de áudio ou o resto de uma cópia de outra tela, vira uma nota de resto de cópia.
 - Deixe fora do resumo, e de toda pauta, descrição de evento, mensagem ou página derivada do registro, os `Assuntos fora do resumo`. Com o valor vazio, nenhum assunto fica de fora. A transcrição bruta mantém tudo.
 - Diga no fim do resumo o que ficou de fora e por quê.
+
+Reunião para conhecer uma pessoa ou persona: Leia o modelo de saída `perfil-de-pessoa` quando for gerar a saída.
 
 ### Passo 6
 
