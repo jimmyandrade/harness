@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // @ts-check
 // Spreads cut-out motifs on a tile and draws each one in the nine neighbor positions
-// of the layout, so that the tile always repeats without a seam. Needs ImageMagick 7.
+// of the layout, so that the tile always repeats without a seam. Layers, from the back
+// to the front, can mix layouts in one tile. Needs ImageMagick 7.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,12 +12,15 @@ import { parseArgs } from "node:util";
 
 /**
  * @typedef {{ width: number, height: number, count: number, motifs: number, seed: number,
- *   scale?: [number, number], rotation?: number }} Options
+ *   scale?: [number, number], rotation?: number, radii?: number[], layout?: Layout }} Options
  * @typedef {{ motif: number, x: number, y: number, scale: number, angle: number }} Placement
  * @typedef {"straight" | "half-drop" | "brick"} Layout
+ * @typedef {{ layout: Layout, count: number, scale: [number, number], rotation: number,
+ *   opacity: number, motifs: string[], seed?: number }} Layer
  */
 
 const LAYOUTS = ["straight", "half-drop", "brick"];
+const CANDIDATE_POINTS = 60;
 const GAP_SAMPLES_PER_SIDE = 25;
 const TILES_PER_SIDE = 3;
 const CARD_SIDE_PX = 1500;
@@ -34,34 +38,31 @@ function random(seed) {
 }
 
 /**
- * A jittered grid with shifted rows: random enough to hide the grid, and even
- * enough to leave no hole. The same seed gives the same result.
+ * Places the largest motifs first, each one at the emptiest of a few random points,
+ * measured across the edges. A grid would show as rows when the tile repeats. The same
+ * seed gives the same result.
  * @param {Options} options
  * @returns {Placement[]}
  */
-export function planPlacements({ width, height, count, motifs, seed, scale = [0.8, 1.2], rotation = 180 }) {
+export function planPlacements({
+  width, height, count, motifs, seed, scale = [0.8, 1.2], rotation = 180, radii = [], layout = "straight",
+}) {
   const next = random(seed);
-  const rows = Math.max(1, Math.round(Math.sqrt((count * height) / width)));
-  // Shuffled so that a motif never follows the rows of the grid.
-  const order = Array.from({ length: count }, (_, index) => index % motifs);
-  for (let last = order.length - 1; last > 0; last -= 1) {
-    const other = Math.floor(next() * (last + 1));
-    [order[last], order[other]] = [order[other], order[last]];
-  }
-  return Array.from({ length: count }, (_, index) => {
-    const row = index % rows;
-    const inRow = Math.ceil((count - row) / rows);
-    const column = Math.floor(index / rows);
-    const shift = next() * 0.3 + (row % 2) * 0.5;
-    const x = ((column + shift + next() * 0.4) * width) / inRow;
-    const y = ((row + 0.2 + next() * 0.6) * height) / rows;
-    return {
-      motif: order[index],
-      x: Math.round(x) % width,
-      y: Math.round(y) % height,
-      scale: Number((scale[0] + next() * (scale[1] - scale[0])).toFixed(3)),
-      angle: Math.round((next() * 2 - 1) * rotation),
-    };
+  const elements = Array.from({ length: count }, (_, index) => {
+    const motif = index % motifs;
+    const size = Number((scale[0] + next() * (scale[1] - scale[0])).toFixed(3));
+    return { motif, scale: size, angle: Math.round((next() * 2 - 1) * rotation), radius: (radii[motif] ?? 0) * size };
+  }).sort((one, other) => other.radius - one.radius);
+  /** @type {{ x: number, y: number, radius: number }[]} */
+  const taken = [];
+  return elements.map(({ radius, ...element }) => {
+    const candidates = Array.from({ length: CANDIDATE_POINTS }, () => {
+      const point = { x: Math.floor(next() * width), y: Math.floor(next() * height) };
+      return { ...point, room: Math.min(...taken.map((copy) => Math.hypot(copy.x - point.x, copy.y - point.y) - copy.radius)) };
+    });
+    const { x, y } = candidates.reduce((best, candidate) => (candidate.room > best.room ? candidate : best));
+    taken.push(...wrapCopies({ x, y, radius }, width, height, layout));
+    return { ...element, x, y };
   });
 }
 
@@ -86,8 +87,8 @@ export function wrapCopies(placement, width, height, layout = "straight") {
 }
 
 /**
- * How much two motifs overlap and how wide the largest empty area is, both in
- * pixels and across the edges of the tile. Each motif counts as a circle.
+ * How far apart the two closest motifs are, how much they overlap, and how wide the
+ * largest empty area is, in pixels and across the edges of the tile. Each motif counts as a circle.
  * @param {Placement[]} placements
  * @param {{ width: number, height: number, radii: number[], layout?: Layout }} tile
  */
@@ -100,10 +101,10 @@ export function measureSpread(placements, { width, height, radii, layout }) {
   }));
   /** @param {{ x: number, y: number }} point @param {{ x: number, y: number }[]} copies */
   const nearest = (point, copies) => Math.min(...copies.map((copy) => Math.hypot(copy.x - point.x, copy.y - point.y)));
-  let overlap = 0;
+  let clearance = Math.min(width, height);
   circles.forEach((circle, index) => {
     for (const other of circles.slice(0, index)) {
-      overlap = Math.max(overlap, circle.radius + other.radius - nearest(circle, other.copies));
+      clearance = Math.min(clearance, nearest(circle, other.copies) - circle.radius - other.radius);
     }
   });
   let gap = 0;
@@ -113,11 +114,12 @@ export function measureSpread(placements, { width, height, radii, layout }) {
       gap = Math.max(gap, Math.min(...circles.map(({ copies, radius }) => nearest(point, copies) - radius)));
     }
   }
-  return { overlap: Math.round(overlap), gap: Math.round(gap) };
+  return { overlap: Math.round(Math.max(0, -clearance)), clearance: Math.round(clearance), gap: Math.round(gap) };
 }
 
 /**
- * Tries consecutive seeds and keeps the one with the least overlap and emptiness.
+ * Tries consecutive seeds and keeps the one with the most even space: the closest motifs
+ * far apart, and the largest empty area small. Motifs that almost touch show as a chain.
  * @param {Options} options
  * @param {{ radii: number[], layout?: Layout, tries: number }} search
  */
@@ -125,10 +127,10 @@ export function chooseSeed(options, { radii, layout, tries }) {
   const { width, height } = options;
   const candidates = Array.from({ length: tries }, (_, index) => {
     const seed = options.seed + index;
-    const spread = measureSpread(planPlacements({ ...options, seed }), { width, height, radii, layout });
+    const spread = measureSpread(planPlacements({ ...options, seed, radii, layout }), { width, height, radii, layout });
     return { seed, ...spread };
   });
-  return candidates.reduce((best, next) => (next.overlap + next.gap < best.overlap + best.gap ? next : best));
+  return candidates.reduce((best, next) => (next.gap - next.clearance < best.gap - best.clearance ? next : best));
 }
 
 /**
@@ -143,6 +145,32 @@ export function assertFits(motif, scale, width, height) {
   if (diagonal > Math.min(width, height)) {
     throw new Error(`A motif of ${motif.width}x${motif.height} at scale ${scale} is larger than the tile.`);
   }
+}
+
+/**
+ * One tile only repeats in one layout. Layers with the same layout keep it. Mixed ones
+ * share a straight tile, where a half-drop or a brick repeats on half of the tile.
+ * @param {Layout[]} layouts @param {number} width @param {number} height
+ */
+export function mergeLayers(layouts, width, height) {
+  const mixed = new Set(layouts).size > 1;
+  return {
+    layout: mixed ? /** @type {Layout} */ ("straight") : layouts[0],
+    modules: layouts.map((layout) => ({
+      width: mixed && layout === "half-drop" ? width / 2 : width,
+      height: mixed && layout === "brick" ? height / 2 : height,
+    })),
+  };
+}
+
+/** @param {Layer} layer @param {number} position */
+function assertLayer({ layout, count, scale, opacity, motifs }, position) {
+  const where = `Layer ${position + 1}`;
+  if (!LAYOUTS.includes(layout)) throw new Error(`${where}: use a layout of ${LAYOUTS.join(", ")}.`);
+  if (!(count > 0)) throw new Error(`${where}: use a count of 1 or more.`);
+  if (!(opacity > 0 && opacity <= 1)) throw new Error(`${where}: use an opacity above 0 and up to 1, such as 0.6.`);
+  if (!(scale.length === 2 && scale[0] > 0 && scale[1] >= scale[0])) throw new Error(`${where}: use a scale of minimum,maximum.`);
+  if (motifs.length === 0) throw new Error(`${where}: use at least one motif file.`);
 }
 
 /** @param {string[]} args */
@@ -225,51 +253,84 @@ function main(argv) {
       tries: { type: "string", default: "1" },
       preview: { type: "string" },
       card: { type: "string" },
+      layers: { type: "string" },
       out: { type: "string" },
     },
   });
   const width = Number(values.width);
   const height = Number(values.height);
-  const count = Number(values.count);
-  const scale = /** @type {[number, number]} */ (values.scale.split(",").map(Number));
-  if (!(width > 0 && height > 0 && count > 0) || !values.out || files.length === 0) {
-    throw new Error("Use --width, --height, --count, --out and at least one motif file.");
-  }
   const tries = Number(values.tries);
-  if (!LAYOUTS.includes(values.layout) || !(tries >= 1)) {
-    throw new Error(`Use --layout with ${LAYOUTS.join(", ")}, and --tries with 1 or more.`);
+  if (!(width > 0 && height > 0 && tries >= 1) || !values.out) {
+    throw new Error("Use --width, --height, --out, and --tries with 1 or more.");
   }
-  const layout = /** @type {Layout} */ (values.layout);
-  const sizes = files.map((file) => {
-    const [w, h] = magick(["identify", "-format", "%w %h\n", file]).split(/\s+/).map(Number);
-    assertFits({ width: w, height: h }, scale[1], width, height);
-    return { width: w, height: h };
-  });
+  /** @type {Partial<Layer>[]} */
+  const given = values.layers ? JSON.parse(readFileSync(values.layers, "utf8")) : [{}];
+  const layers = given.map((layer) => /** @type {Layer} */ ({
+    layout: values.layout,
+    count: Number(values.count),
+    scale: values.scale.split(",").map(Number),
+    rotation: Number(values.rotation),
+    opacity: 1,
+    motifs: files,
+    ...layer,
+  }));
+  if (layers.length === 0) throw new Error("Use at least one layer.");
+  layers.forEach(assertLayer);
 
-  const options = {
-    width, height, count, motifs: files.length, seed: Number(values.seed), scale, rotation: Number(values.rotation),
-  };
-  const radii = sizes.map((size) => (size.width + size.height) / 4);
-  const { seed, overlap, gap } = chooseSeed(options, { radii, layout, tries });
-  const placements = planPlacements({ ...options, seed });
-  const layers = placements
-    .flatMap((placement) => wrapCopies(placement, width, height, layout))
-    .filter(({ motif, x, y, scale: size }) => {
-      const reach = (Math.hypot(sizes[motif].width, sizes[motif].height) * size) / 2 + 1;
-      return x > -reach && x < width + reach && y > -reach && y < height + reach;
-    })
-    .flatMap(({ motif, x, y, scale: size, angle }) => {
-      const left = Math.round(x - width / 2);
-      const top = Math.round(y - height / 2);
-      return [
-        "(", files[motif], "-resize", `${size * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
-        "-gravity", "center", "-geometry", `${left < 0 ? "" : "+"}${left}${top < 0 ? "" : "+"}${top}`, "-composite",
-      ];
+  const { layout, modules } = mergeLayers(layers.map((layer) => layer.layout), width, height);
+  const drawn = layers.map((layer, index) => {
+    const sizes = layer.motifs.map((file) => {
+      const [w, h] = magick(["identify", "-format", "%w %h\n", file]).split(/\s+/).map(Number);
+      assertFits({ width: w, height: h }, layer.scale[1], modules[index].width, modules[index].height);
+      return { width: w, height: h };
     });
-  magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...layers, values.out]);
+    const halved = modules[index].width * modules[index].height < width * height;
+    if (halved && layer.count % 2 !== 0) {
+      throw new Error(`Layer ${index + 1}: use an even count, because its half of the tile is drawn twice.`);
+    }
+    const options = {
+      ...modules[index],
+      count: halved ? layer.count / 2 : layer.count,
+      motifs: layer.motifs.length,
+      // Layers start from distant seeds, so that they do not follow each other.
+      seed: layer.seed ?? Number(values.seed) + index * tries,
+      scale: layer.scale,
+      rotation: layer.rotation,
+    };
+    const radii = sizes.map((size) => (size.width + size.height) / 4);
+    const { seed, overlap, clearance, gap } = chooseSeed(options, { radii, layout: layer.layout, tries: layer.seed === undefined ? tries : 1 });
+    const half = planPlacements({ ...options, seed, radii, layout: layer.layout });
+    const twins = half.map((placement) => ({
+      ...placement,
+      x: (placement.x + width / 2) % width,
+      y: (placement.y + height / 2) % height,
+    }));
+    const placements = halved ? [...half, ...twins] : half;
+    const images = placements
+      .flatMap((placement) => wrapCopies(placement, width, height, layout))
+      .filter(({ motif, x, y, scale: size }) => {
+        const reach = (Math.hypot(sizes[motif].width, sizes[motif].height) * size) / 2 + 1;
+        return x > -reach && x < width + reach && y > -reach && y < height + reach;
+      })
+      .flatMap(({ motif, x, y, scale: size, angle }) => {
+        const left = Math.round(x - width / 2);
+        const top = Math.round(y - height / 2);
+        return [
+          "(", layer.motifs[motif], "-resize", `${size * 100}%`, "-background", "none", "-rotate", String(angle), "+repage", ")",
+          "-gravity", "center", "-geometry", `${left < 0 ? "" : "+"}${left}${top < 0 ? "" : "+"}${top}`, "-composite",
+        ];
+      });
+    // The whole layer fades at once, so that motifs that touch do not add up.
+    const fade = layer.opacity < 1 ? ["-channel", "A", "-evaluate", "multiply", String(layer.opacity), "+channel"] : [];
+    return {
+      image: ["(", "-size", `${width}x${height}`, "xc:none", ...images, ...fade, ")", "-gravity", "center", "-geometry", "+0+0", "-composite"],
+      report: { layout: layer.layout, opacity: layer.opacity, seed, overlap, clearance, gap, placements },
+    };
+  });
+  magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...drawn.flatMap(({ image }) => image), values.out]);
   if (values.preview) preview(values.out, width, height, layout, values.preview);
   if (values.card) card(values.out, width, height, layout, values.card);
-  process.stdout.write(`${JSON.stringify({ out: values.out, layout, seed, overlap, gap, placements })}\n`);
+  process.stdout.write(`${JSON.stringify({ out: values.out, layout, layers: drawn.map(({ report }) => report) })}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
