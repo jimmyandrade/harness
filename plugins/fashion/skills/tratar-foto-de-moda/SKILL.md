@@ -3,7 +3,7 @@ name: tratar-foto-de-moda
 description: Melhora uma foto de moda que já existe, com recorte, fundo, luz, alinhamento e limpeza, sem criar outra imagem. Usada ao tratar, corrigir ou revisar uma foto de peça ou look. NÃO serve para gerar imagem nova, registrar ou classificar a foto nem publicá-la.
 metadata:
   author: jimmyandrade
-  version: "0.22.0"
+  version: "0.23.0"
   related:
     - gerar-foto-de-moda
     - gerar-imagem-com-ia
@@ -71,7 +71,8 @@ A foto real no lugar de uso, como a praia, vira estilo de vida só pelo enquadra
 
 - parta do original em resolução cheia, não da cópia reduzida;
 - corte para a pessoa preencher o quadro, com a peça inteira e longe da borda, e o corte da perna no meio da coxa ou abaixo do joelho, nunca na articulação;
-- nivele o horizonte e clareie de leve a sombra, sem luz de campanha nem retoque no corpo ou no rosto;
+- meça a inclinação do horizonte e gire a foto até nivelá-lo, mesmo que sejam 2°: a foto torta faz o corpo parecer jogado para trás e o ombro, distorcido, e isso se resolve sem IA;
+- clareie de leve a sombra, sem luz de campanha nem retoque no corpo ou no rosto;
 - leia antes o que a `Fonte dos tipos de fotografia de moda` diz do tipo.
 
 ### Passo 4
