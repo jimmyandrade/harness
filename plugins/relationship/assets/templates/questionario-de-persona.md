@@ -2,7 +2,7 @@
 name: questionario-de-persona
 description: Formato do questionário para conhecer uma buyer persona, com as configurações do formulário, as perguntas com tipo e opções, e o campo do Canvas de Persona ou do perfil que cada resposta preenche.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 ## Contexto
@@ -11,7 +11,7 @@ Use este modelo para montar um formulário que ajuda a conhecer uma persona. A h
 
 `Alimenta` diz o que a resposta preenche: o campo do Canvas de Persona e a seção do modelo `perfil-de-pessoa`. Essa linha é de quem monta e não aparece no formulário. A ligação é pelo texto da pergunta, porque o número muda quando uma pergunta entra ou sai.
 
-O que está entre `<` e `>` vem dos parâmetros de `criar-formulario-de-pesquisa`.
+O que está entre `<` e `>` é do negócio e vem da pesquisa de persona mais recente do banco de pesquisas.
 
 ## Configurações (recomendado)
 
@@ -44,13 +44,13 @@ O que está entre `<` e `>` vem dos parâmetros de `criar-formulario-de-pesquisa
     - Em transição / procurando trabalho
     - Outro: _
     - Alimenta: Profissão, no Canvas; Dedo 3, no perfil
-4. **Se você mora em `<Cidade principal da pesquisa>`: em qual regional você mora?** (múltipla escolha)
-    - `<cada item de Regiões da cidade principal>`
-    - Não moro em `<Cidade principal da pesquisa>`, moro numa cidade vizinha
+4. **Se você mora em `<cidade principal>`: em qual regional você mora?** (múltipla escolha)
+    - `<cada região da cidade principal>`
+    - Não moro em `<cidade principal>`, moro numa cidade vizinha
     - Moro em outra cidade: _
     - Alimenta: Cidade, no Canvas; Dedo 2, no perfil
-5. **Se você marcou "Não moro em `<Cidade principal da pesquisa>`": onde você mora na região?** (múltipla escolha, numa seção que só essas pessoas veem)
-    - `<cada item de Cidades vizinhas da pesquisa>`
+5. **Se você marcou "Não moro em `<cidade principal>`": onde você mora na região?** (múltipla escolha, numa seção que só essas pessoas veem)
+    - `<cada cidade vizinha>`
     - Outra: _
     - Alimenta: Cidade, no Canvas; Dedo 2, no perfil
 6. **Gênero / expressão (como você se reconhece?)** (múltipla escolha)
@@ -246,11 +246,11 @@ As quatro alimentam Personalidade, no Canvas, e Identidade e autopercepção, no
     - Garantia/cuidados claros
     - Alimenta: Motivações, no Canvas; Como consome moda, no perfil
 3. **Em média, quanto você costuma investir num look completo?** (múltipla escolha)
-    - `<cada item de Faixas de investimento num look>`
+    - `<cada faixa de valor de um look>`
     - Prefiro não responder
     - Alimenta: sem campo no Canvas; Como consome moda, no perfil
 4. **Em média, quanto você costuma investir numa peça?** (múltipla escolha)
-    - `<cada item de Faixas de investimento numa peça>`
+    - `<cada faixa de valor de uma peça>`
     - Prefiro não responder
     - Alimenta: sem campo no Canvas; Como consome moda, no perfil
 
