@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   aliases:
     - definir-preco-de-produto
     - definir-preco-da-peca
@@ -63,6 +63,8 @@ Produto que não aparece num canal, como a loja virtual, também não prova que 
 O look liga os produtos que o compõem e guarda o tamanho, mas não tem campo de preço: não cadastre um produto novo para o conjunto, informe a limitação e recomende o campo. O preço do conjunto parte da soma dos preços dos produtos, e a pessoa confirma antes de gravar. O preço a prazo e o à vista seguem `definir-formato-do-preco`.
 
 Para cadastrar ou renomear um look, siga `cadastrar-look`.
+
+Produto de acervo pode ter preço, mas não precisa. Vazio, não é pendência. Se a pessoa pedir, registre como o de qualquer produto.
 
 ```mermaid
 flowchart LR

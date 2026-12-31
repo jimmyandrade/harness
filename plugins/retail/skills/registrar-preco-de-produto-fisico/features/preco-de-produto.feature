@@ -160,6 +160,19 @@ Funcionalidade: Preço de produto
       Então ela pergunta à pessoa de onde ler o estoque
       Mas não inventa nome de banco nem de propriedade
 
+  Regra: o preço de um produto de acervo é opcional
+
+    Exemplo: Produto de acervo sem preço
+      Dado que o produto só tem unidades de acervo e está sem preço
+      Quando a habilidade confere o cadastro dele
+      Então ela não trata o preço vazio como pendência
+
+    Exemplo: A pessoa quer definir o preço
+      Dado que o produto só tem unidades de acervo
+      Quando a pessoa pede um preço para ele
+      Então a habilidade registra o preço como o de qualquer produto
+      Mas a unidade de acervo continua fora do estoque de venda
+
   Regra: todo preço leva justificativa
 
     Exemplo: Preço sugerido
