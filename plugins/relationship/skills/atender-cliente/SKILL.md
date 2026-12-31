@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -183,6 +183,7 @@ O tamanho, a data da mensagem e a frase dela foram gravados nos campos da pessoa
 
 ## Pegadinhas
 
+- Uma coleção automática por produto parece bastar para o tamanho em estoque. No Shopify, use a fonte por variante, com o tamanho e o estoque maior que zero juntos, e uma regra para cada formato do nome da variante, como `M`, `Azul / M` e `M / Azul`. "Contém M" traz `Multicolorido`. Um rascunho entra na contagem, mas quem visita a loja não o vê.
 - O tempo sem resposta parece contar da mensagem da pessoa. Ele conta da nossa última mensagem.
 - Um preço menor parece a melhor notícia para pôr no texto. Quando a meta é o clique, ele fica no link.
 - Um cupom com o nome da pessoa parece uma gentileza que se cria na hora. Ele muda o preço: é sugestão até quem opera a sessão aprovar o desconto, o alcance e a data limite.
