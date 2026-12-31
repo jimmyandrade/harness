@@ -3,7 +3,7 @@ name: gerar-foto-de-moda
 description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado, o lookbook ou o estilo de vida para a loja, preservando peça e identidade. Usada quando a foto pedida ainda não existe ou o produto só tem o álbum. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -123,7 +123,7 @@ No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma
 
 ### Passo 8
 
-Com duas versões ou mais, mostre a cartela que `gerar-imagem-com-ia` manda, sempre com a foto real da peça na primeira coluna. As linhas de detalhe trazem fechamento, bolsos, cantos de bolso, aviamentos, barra e etiqueta, e a resposta diz a diferença entre as versões e qual delas a peça real confirma.
+Com duas versões ou mais, mostre a cartela que `gerar-imagem-com-ia` manda, com o identificador em cada imagem e sempre com a foto real da peça na primeira coluna. As linhas de detalhe trazem fechamento, bolsos, cantos de bolso, aviamentos, barra e etiqueta, e a resposta diz a diferença entre as versões e qual delas a peça real confirma.
 
 Leia o modelo de saída `revisao-de-foto-de-moda` quando for gerar a saída. Revise por ele antes de salvar como aprovada e registre por ele, com o sim da pessoa ao que ele pede.
 

@@ -4,9 +4,10 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - definir-estampa
+    - gerar-imagem-com-ia
 ---
 
 # Criar estampa
@@ -46,6 +47,8 @@ Distribua os elementos variando escala, rotação, espaçamento e direção o ba
 As bordas do motivo distribuído já se completam: o que sai pela direita entra pela esquerda, e o que sai por baixo entra por cima. A pessoa repete o módulo para ver a estampa, e um motivo cortado na borda parece erro.
 
 A cartela mostra a estampa repetida em três por três e, ao lado, a mesma repetição com o contorno de cada módulo e o módulo inteiro do meio destacado. Sem o contorno, a pessoa não sabe onde a repetição começa e não consegue conferir a emenda. Os arquivos da estampa saem sem o contorno.
+
+Toda cartela traz escrito o identificador da versão, como `gerar-imagem-com-ia` manda, para a pessoa dar o feedback por ele. Passe a cartela pronta, ou todas as opções juntas, por `<pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py`. Sem o plugin `photos`, escreva o identificador na própria imagem.
 
 A estampa aceita um motivo ou vários, como as variações de um mesmo desenho. Recorte cada um à parte. Eles entram em partes iguais, e os iguais ficam longe um do outro.
 
