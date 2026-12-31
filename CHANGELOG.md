@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.12.0](https://github.com/jimmyandrade/harness/compare/v2.11.0...v2.12.0) (2026-12-31)
+
+
+### Features
+
+* **atender-cliente:** select in-stock sizes by variant and check the browser profile ([#2430](https://github.com/jimmyandrade/harness/issues/2430)) ([ae05231](https://github.com/jimmyandrade/harness/commit/ae052314835d62b07d98ff7b677c4ac804565400))
+* **atender-cliente:** validate every sale against the sales sources and explain it ([#2433](https://github.com/jimmyandrade/harness/issues/2433)) ([13dcf75](https://github.com/jimmyandrade/harness/commit/13dcf7575322dc0f00573c4730e3b59bf60bcd40))
+
 ## [2.11.0](https://github.com/jimmyandrade/harness/compare/v2.10.0...v2.11.0) (2026-12-31)
 
 
