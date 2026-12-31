@@ -38,7 +38,7 @@ Funcionalidade: Responder pesquisa de feedback
       Dado que a pesquisa pergunta o gênero e a escolaridade de quem responde
       Quando o registro não diz isso
       Então a habilidade pergunta à pessoa, sem deduzir do nome nem do pronome
-      E deixa o dado fora do comentário que registra o envio
+      E deixa o dado fora do registro do envio
 
   Regra: o envio espera o sim da pessoa a todas as respostas
 
@@ -63,4 +63,4 @@ Funcionalidade: Responder pesquisa de feedback
     Exemplo: Envio aprovado
       Dado que a pessoa aprovou o envio
       Quando o formulário confirma o recebimento
-      Então a habilidade registra a hora e todas as respostas na página do evento e responde com o link
+      Então a habilidade registra a hora e todas as respostas no banco de pesquisas, comenta na página do evento e responde com o link
