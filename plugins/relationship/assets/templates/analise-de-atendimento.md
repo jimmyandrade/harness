@@ -2,7 +2,7 @@
 name: analise-de-atendimento
 description: Formato da análise de um atendimento falado, com a nota por critério, a evidência da transcrição, a fonte de cada critério, as divergências e as orientações para o próximo atendimento.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -23,13 +23,19 @@ A análise diz o que a conversa mostra e o que as fontes pedem. O que a conversa
 
 <duas ou três frases: o que funcionou, o que mais pesa e o resultado do atendimento>
 
+## Semáforo
+
+| Critério | Leitura | Em uma frase |
+|---|---|---|
+| <critério> | <leitura, com a cor> | <o que a conversa mostra> |
+
 ## Critérios
 
 ### <critério>
 
 - **O que a conversa mostra:** <trecho curto da transcrição bruta, com a hora ou a posição>
 - **O que a fonte pede:** <prática, com o link da fonte>
-- **Leitura:** <atendeu | atendeu em parte | não atendeu | sem fonte | a conversa não mostra>
+- **Leitura:** <🟢 Atendeu | 🟡 Em parte | 🔴 Não atendeu | Sem fonte | A conversa não mostra>
 
 ## Tempo de resposta
 
@@ -63,6 +69,8 @@ A análise diz o que a conversa mostra e o que as fontes pedem. O que a conversa
 
 ## Estilo
 
-Escreva no idioma das respostas do projeto, com a marca e os produtos como o cadastro os grafa. Cite a transcrição em trechos curtos, nunca a conversa inteira. Não dê nota numérica nem compare quem atendeu com outra pessoa.
+Escreva no idioma das respostas do projeto, com a marca e os produtos como o cadastro os grafa. Cite a transcrição em trechos curtos, nunca a conversa inteira. A cor nunca vai sozinha: a palavra ao lado diz o mesmo a quem não distingue as cores ou usa leitor de tela. `Sem fonte` e `A conversa não mostra` ficam sem cor, porque não há o que avaliar. O semáforo traz todos os critérios, na mesma leitura da seção de cada um.
+
+Não dê nota numérica nem compare quem atendeu com outra pessoa.
 
 Cada orientação é uma ação que quem atendeu pode fazer no próximo atendimento, sem repreensão. Entregue todas, sem cortar nenhuma, agrupadas pela prioridade que `priorizar-itens`, do plugin `tasks`, dá pelo impacto no resultado da venda, ou pelo mesmo impacto sem ele, com uma frase de motivo em cada uma. Uma categoria sem orientação sai do texto. Escreva-as no tom de voz da marca.
