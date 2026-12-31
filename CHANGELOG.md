@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.17.0](https://github.com/jimmyandrade/harness/compare/v2.16.0...v2.17.0) (2026-12-31)
+
+
+### Features
+
+* **criar-formulario-de-pesquisa:** choose where the survey options come from ([#2444](https://github.com/jimmyandrade/harness/issues/2444)) ([87e335c](https://github.com/jimmyandrade/harness/commit/87e335c520cec6a4c2873a0fc277f3774af8f633))
+* **definir-estampa:** archive a print study so that each version can be drawn again ([#2442](https://github.com/jimmyandrade/harness/issues/2442)) ([54d3751](https://github.com/jimmyandrade/harness/commit/54d37518e1fe95ddbacbdcade37f419e3f84ac73))
+
 ## [2.16.0](https://github.com/jimmyandrade/harness/compare/v2.15.0...v2.16.0) (2026-12-31)
 
 
