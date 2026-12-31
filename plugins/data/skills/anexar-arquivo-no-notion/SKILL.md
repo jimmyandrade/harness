@@ -4,7 +4,7 @@ description: Anexa arquivo local a uma página do Notion, sem apagar o anexo que
 compatibility: O envio de arquivo precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
     - anexar-arquivo
 ---
@@ -39,7 +39,9 @@ Leia a página depois e confira que o anexo novo e os antigos estão lá.
 
 O script de `Scripts disponíveis` faz o envio, a soma e a conferência para um ou vários arquivos. Sem Python, siga o Passo 2 e este à mão.
 
-Num banco sem propriedade de arquivos, ou quando são muitos arquivos de um material, como um estudo, ponha-os no corpo da página com o script do corpo. A legenda de cada bloco é o nome do arquivo. Ele baixa cada arquivo de volta e o compara com o local. Só com `missing` e `different` vazios diga que o arquivo do computador pode ser apagado. Quem apaga é a pessoa: não o apague nem o mova para a Lixeira.
+Num banco que parece não ter propriedade de arquivos e mídia, avise a pessoa, recomende criá-la e pergunte se os arquivos podem ir no corpo da página. Pergunte também antes de pôr no corpo muitos arquivos de um material, como um estudo. Diga quais são e em que página, e espere o sim.
+
+Com o sim, use o script do corpo. A legenda de cada bloco é o nome do arquivo. Ele baixa cada arquivo de volta e o compara com o local. Só com `missing` e `different` vazios diga que o arquivo do computador pode ser apagado. Quem apaga é a pessoa: não o apague nem o mova para a Lixeira.
 
 ### Passo 4
 
@@ -129,7 +131,7 @@ A foto aprovada da camisa já estava na loja virtual, com endereço público. Gr
 
 ## Casos-limite
 
-- O banco não tem propriedade de arquivos: ponha o arquivo no corpo da página, diga isso e recomende criar a propriedade.
+- O banco parece não ter propriedade de arquivos e mídia: avise, recomende criá-la e só ponha o arquivo no corpo da página com o sim da pessoa. Sem o sim, o anexo fica pendente.
 - A sessão é a IA do Notion e tem a ferramenta de upload: use a ferramenta, sem o `ntn`.
 - O `ntn` não está instalado: diga isso e peça o sim para instalar.
 - O arquivo é grande ou de um tipo que a propriedade recusa: diga o erro exato e investigue a causa antes de desistir.
@@ -154,5 +156,5 @@ A foto aprovada da camisa já estava na loja virtual, com endereço público. Gr
 - `ntn api -X PATCH v1/pages/<id> -d <json> < /dev/null` põe o envio na propriedade de arquivos da página.
 
 1. Para um anexo, rode `python3 scripts/attach_files.py` com a página, a propriedade e os arquivos.
-2. Para o corpo da página, rode `python3 scripts/attach_to_body.py` com a página e os arquivos.
+2. Para o corpo da página, depois do sim da pessoa, rode `python3 scripts/attach_to_body.py` com a página e os arquivos.
 3. Para o ícone e a capa, rode `python3 scripts/set_icon_and_cover.py` com a imagem e as páginas do produto, das variantes e das unidades que usam a mesma foto. Com `kept`, mostre a imagem à pessoa antes de rodar com `--replace`.

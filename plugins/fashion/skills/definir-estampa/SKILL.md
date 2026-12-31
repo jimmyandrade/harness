@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
@@ -78,7 +78,7 @@ Uma mudança que altera muito a aparência, como um filtro ou uma manipulação,
 
 Um estudo, com várias versões feitas para testar a técnica, também entra: um registro por versão, em tratamento, com a palavra estudo no nome. A receita segue o Passo 6. O que se aprendeu, o que foi descartado e as fontes vão num comentário datado, com a menção às outras versões. O tecido, a linha e as medidas que faltam ficam escritos como pendentes, sem cobrar a pessoa.
 
-Cada versão leva os arquivos que a refazem sozinha: o desenho de origem, os motivos recortados, o módulo, a cartela e o JSON das posições. Um motivo usado em duas versões vai nas duas. A cartela, o módulo e o JSON vão cada um no seu campo de arquivo. Sem o campo no banco, vão no corpo da página, como `anexar-arquivo-no-notion` manda, e a resposta recomenda o campo.
+Cada versão leva os arquivos que a refazem sozinha: o desenho de origem, os motivos recortados, o módulo, a cartela e o JSON das posições. Um motivo usado em duas versões vai nas duas. A cartela, o módulo e o JSON vão cada um no seu campo de arquivo. Sem o campo no banco, avise, recomende criá-lo e pergunte se podem ir no corpo da página, como `anexar-arquivo-no-notion` manda.
 
 Nunca apague a pasta do computador nem a mova para a Lixeira, nem quando a pessoa pede para removê-la: quem apaga é a pessoa. Baixe cada arquivo do registro, compare com o da pasta e diga que ela já pode ser apagada, com o caminho. No máximo, ofereça o comando para a pessoa executar.
 

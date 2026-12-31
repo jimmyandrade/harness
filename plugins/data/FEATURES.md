@@ -26,7 +26,7 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
 - **Properties**:
   - Lives at `plugins/data/skills/anexar-arquivo-no-notion/SKILL.md`
   - Has the scripts `attach_files.py`, `attach_to_body.py`, and `set_icon_and_cover.py`
-  - Puts files in the page body when the database has no files property, and compares each one with what Notion gives back
+  - Asks before it puts files in the page body, when the database seems to have no files property, and compares each one with what Notion gives back
   - Reads the page afterwards to check that the old and the new attachments are there
   - Used by the skills that record expenses, clothes, products, and opportunities
 - **Test Criteria**:
