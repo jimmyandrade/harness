@@ -160,6 +160,32 @@ Funcionalidade: Preço de produto
       Então ela pergunta à pessoa de onde ler o estoque
       Mas não inventa nome de banco nem de propriedade
 
+  Regra: o preço de um produto de acervo segue a escolha do negócio
+
+    Exemplo: Preço obrigatório
+      Dado que o negócio definiu o preço de produto de acervo como obrigatório
+      E que um produto só tem unidades de acervo e está sem preço
+      Quando a habilidade confere o cadastro dele
+      Então ela trata o preço vazio como pendência
+
+    Exemplo: Preço opcional
+      Dado que o negócio definiu o preço de produto de acervo como opcional
+      E que um produto só tem unidades de acervo e está sem preço
+      Quando a habilidade confere o cadastro dele
+      Então ela não trata o preço vazio como pendência
+      Mas registra um preço se a pessoa pedir
+
+    Exemplo: Preço proibido
+      Dado que o negócio definiu o preço de produto de acervo como proibido
+      Quando a pessoa pede um preço para um produto que só tem unidades de acervo
+      Então a habilidade não sugere nem registra o preço
+      E diz qual é a regra do negócio
+
+    Exemplo: Negócio sem escolha
+      Dado que as instruções do projeto não definem o preço de produto de acervo
+      Quando a habilidade confere um produto de acervo sem preço
+      Então ela trata o preço como opcional
+
   Regra: todo preço leva justificativa
 
     Exemplo: Preço sugerido
