@@ -3,7 +3,7 @@ name: evoluir-habilidade
 description: Muda uma skill ou as instruções do projeto a pedido ou pelo feedback de uma execução, como falha ou correção da pessoa, e abre o pull request no repositório de origem. Usada ao pedir uma regra nova, mesmo sem dizer evoluir, e ao fim de cada skill. Não serve para testar a skill, criar a primeira versão, ver se a descrição dispara, só revisar nem gravar no Notion.
 metadata:
   author: jimmyandrade
-  version: "0.41.3"
+  version: "0.42.0"
   related:
     - criar-commit
     - criar-habilidade
@@ -84,7 +84,7 @@ A frase nova não contradiz nenhuma: quando a regra muda, reescreva a frase que 
 
 Valor que muda de um projeto para outro, como pasta ou caminho, vira parâmetro; o passo cita a chave. O nome de uma lista ou de uma propriedade não é padrão do core: a skill fala de conceitos e lê os nomes no mapeamento de dados do projeto. Onde o agente não lê o mapeamento, como o que não tem acesso ao repositório, o harness de negócio define o parâmetro nas próprias instruções, e a skill do core não escreve um nome padrão. Sem o nome no mapeamento nem no parâmetro, a skill para e pede. A explicação do parâmetro fica nos comentários YAML acima da chave, nunca no texto do passo.
 
-Fato do negócio, como uma data, a situação de uma conta ou o que aconteceu num caso, não vira regra nem parâmetro: fica no data source, e o passo manda consultá-lo. O fato entra no máximo como exemplo, como `criar-habilidade` manda. A regra que o caso ensina é o que entra no passo, como alerta ou pergunta à pessoa.
+Fato do negócio, como uma data, as opções de um formulário, a situação de uma conta ou o que aconteceu num caso, não vira regra nem parâmetro: fica no data source, e o passo manda consultá-lo. O fato entra no máximo como exemplo, como `criar-habilidade` manda. A regra que o caso ensina é o que entra no passo, como alerta ou pergunta à pessoa.
 
 Decisão sobre palavra, como usar um termo ou outro, ou como escrever uma frase, não entra na skill nem num parâmetro: vai para o vocabulário, por `definir-vocabulario`.
 
