@@ -49,6 +49,7 @@ flowchart LR
   subgraph messages["messages"]
     abordar_contato["abordar-contato"]
     enviar_mensagem_no_whatsapp["enviar-mensagem-no-whatsapp"]
+    escolher_canal_de_resposta["escolher-canal-de-resposta"]
     ler_conversa_no_whatsapp["ler-conversa-no-whatsapp"]
     procurar_resposta_pronta["procurar-resposta-pronta"]
     redigir_mensagem_para_uma_pessoa["redigir-mensagem-para-uma-pessoa"]
@@ -90,6 +91,7 @@ flowchart LR
   atender_cliente --> definir_perfil_social
   atender_cliente --> definir_pessoa
   atender_cliente --> diagnosticar_funil
+  atender_cliente --> escolher_canal_de_resposta
   atender_cliente --> mencionar_pessoa
   atender_cliente --> redigir_mensagem_para_uma_pessoa
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario
