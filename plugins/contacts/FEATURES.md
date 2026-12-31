@@ -82,6 +82,7 @@ Skills of the `contacts` plugin, for contacts: companies, people, their social p
   - Uses an existing person instead of creating another, and lists several matches without creating
   - Searches the list of people restricted to it, by name and phone, and leaves the store customer to definir-cliente-da-loja
   - Does not invent email, phone, pronouns, audience, or a company
+  - Calculates the birth date when a source shows the birthday and the age completed on it, and records in a comment that it is deduced, with the source
   - Leaves citing a person with a real mention to mencionar-pessoa
   - Does not only check existence, lock the spelling of someone already listed, register the profile, register the company, or delete without an order
 - **Test Criteria**:
