@@ -16,11 +16,14 @@ import { parseArgs } from "node:util";
  * @typedef {{ motif: number, x: number, y: number, scale: number, angle: number }} Placement
  * @typedef {"straight" | "half-drop" | "brick"} Layout
  * @typedef {{ layout: Layout, count: number, scale: [number, number], rotation: number,
- *   opacity: number, motifs: string[], seed?: number }} Layer
+ *   opacity: number, motifs: string[], seed?: number, name?: string }} Layer
+ * @typedef {{ motifs: { file: string, layer?: string }[], layers: Partial<Layer>[] }} Composition
  */
 
 const LAYOUTS = ["straight", "half-drop", "brick"];
 const CANDIDATE_POINTS = 60;
+// The room next to an equal motif counts as half, so that equal motifs keep farther apart.
+const EQUAL_MOTIF_ROOM = 0.5;
 const GAP_SAMPLES_PER_SIDE = 25;
 const TILES_PER_SIDE = 3;
 const CARD_SIDE_PX = 1500;
@@ -39,7 +42,7 @@ function random(seed) {
 
 /**
  * Places the largest motifs first, each one at the emptiest of a few random points,
- * measured across the edges. A grid would show as rows when the tile repeats. The same
+ * measured across the edges, and equal motifs keep farther apart. A grid would show as rows when the tile repeats. The same
  * seed gives the same result.
  * @param {Options} options
  * @returns {Placement[]}
@@ -53,15 +56,19 @@ export function planPlacements({
     const size = Number((scale[0] + next() * (scale[1] - scale[0])).toFixed(3));
     return { motif, scale: size, angle: Math.round((next() * 2 - 1) * rotation), radius: (radii[motif] ?? 0) * size };
   }).sort((one, other) => other.radius - one.radius);
-  /** @type {{ x: number, y: number, radius: number }[]} */
+  /** @type {{ x: number, y: number, radius: number, motif: number }[]} */
   const taken = [];
   return elements.map(({ radius, ...element }) => {
     const candidates = Array.from({ length: CANDIDATE_POINTS }, () => {
       const point = { x: Math.floor(next() * width), y: Math.floor(next() * height) };
-      return { ...point, room: Math.min(...taken.map((copy) => Math.hypot(copy.x - point.x, copy.y - point.y) - copy.radius)) };
+      const room = Math.min(...taken.map((copy) => {
+        const free = Math.hypot(copy.x - point.x, copy.y - point.y) - copy.radius - radius;
+        return motifs > 1 && copy.motif === element.motif && free > 0 ? free * EQUAL_MOTIF_ROOM : free;
+      }));
+      return { ...point, room };
     });
     const { x, y } = candidates.reduce((best, candidate) => (candidate.room > best.room ? candidate : best));
-    taken.push(...wrapCopies({ x, y, radius }, width, height, layout));
+    taken.push(...wrapCopies({ x, y, radius, motif: element.motif }, width, height, layout));
     return { ...element, x, y };
   });
 }
@@ -161,6 +168,27 @@ export function mergeLayers(layouts, width, height) {
       height: mixed && layout === "brick" ? height / 2 : height,
     })),
   };
+}
+
+/**
+ * Gives each layer its motifs. A motif with a layer stays only there, and one without
+ * a layer goes to all of them. A plain list of layers already has its own motifs.
+ * @param {Partial<Layer>[] | Composition} composition
+ * @returns {Partial<Layer>[]}
+ */
+export function assignMotifs(composition) {
+  if (Array.isArray(composition)) return composition;
+  const { motifs, layers } = composition;
+  const names = layers.map(({ name }) => name);
+  const repeated = names.find((name, index) => name !== undefined && names.indexOf(name) !== index);
+  if (repeated !== undefined) throw new Error(`Two layers are named "${repeated}".`);
+  const lost = motifs.find(({ layer }) => layer !== undefined && !names.includes(layer));
+  if (lost) throw new Error(`${lost.file} is in the layer "${lost.layer}", which does not exist.`);
+  return layers.map((layer, index) => {
+    const files = motifs.filter((motif) => motif.layer === undefined || motif.layer === layer.name).map(({ file }) => file);
+    if (files.length === 0) throw new Error(`No motif reaches the layer "${layer.name ?? index + 1}".`);
+    return { ...layer, motifs: files };
+  });
 }
 
 /** @param {Layer} layer @param {number} position */
@@ -263,8 +291,7 @@ function main(argv) {
   if (!(width > 0 && height > 0 && tries >= 1) || !values.out) {
     throw new Error("Use --width, --height, --out, and --tries with 1 or more.");
   }
-  /** @type {Partial<Layer>[]} */
-  const given = values.layers ? JSON.parse(readFileSync(values.layers, "utf8")) : [{}];
+  const given = values.layers ? assignMotifs(JSON.parse(readFileSync(values.layers, "utf8"))) : [{}];
   const layers = given.map((layer) => /** @type {Layer} */ ({
     layout: values.layout,
     count: Number(values.count),
@@ -324,7 +351,7 @@ function main(argv) {
     const fade = layer.opacity < 1 ? ["-channel", "A", "-evaluate", "multiply", String(layer.opacity), "+channel"] : [];
     return {
       image: ["(", "-size", `${width}x${height}`, "xc:none", ...images, ...fade, ")", "-gravity", "center", "-geometry", "+0+0", "-composite"],
-      report: { layout: layer.layout, opacity: layer.opacity, seed, overlap, clearance, gap, placements },
+      report: { name: layer.name, layout: layer.layout, motifs: layer.motifs, opacity: layer.opacity, seed, overlap, clearance, gap, placements },
     };
   });
   magick(["-size", `${width}x${height}`, `xc:${values.background}`, ...drawn.flatMap(({ image }) => image), values.out]);
