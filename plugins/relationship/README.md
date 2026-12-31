@@ -84,6 +84,7 @@ flowchart LR
   analisar_atendimento --> registrar_atendimento
   atender_cliente --> definir_feedback_de_cliente
   atender_cliente --> definir_negociacao
+  atender_cliente --> definir_perfil_social
   atender_cliente --> definir_pessoa
   atender_cliente --> diagnosticar_funil
   atender_cliente --> mencionar_pessoa

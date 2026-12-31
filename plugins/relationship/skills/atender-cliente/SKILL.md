@@ -3,10 +3,11 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   related:
     - definir-feedback-de-cliente
     - definir-negociacao
+    - definir-perfil-social
     - definir-pessoa
     - diagnosticar-funil
     - mencionar-pessoa
@@ -34,6 +35,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 ### Passo 1
 
 Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato. Consulte sempre as `Fontes de venda` do negócio antes de escolher a etapa, o próximo passo e a abordagem. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
+
+Garanta que a pessoa e o perfil social por onde ela fala estão cadastrados e ligados um ao outro, por `definir-pessoa` e `definir-perfil-social`. O que falta é criado na mesma execução, sem perguntar, e o perfil que existe sem a pessoa ligada é completado. Isso vale mesmo quando ela só mandou uma mensagem e nunca comprou.
 
 ### Passo 2
 
@@ -83,7 +86,13 @@ No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem in
 
 ### Passo 6
 
-Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a. Registre a troca por `definir-negociacao`. A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
+Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a.
+
+Registre a conversa inteira na mesma execução, sem esperar o pedido: tudo o que a pessoa mandou e tudo o que saiu de nós, também as mensagens antigas que o cadastro ainda não tem. Cada mensagem vai com o texto exato, a data, a hora, o canal e quem falou. Quando a conversa não mostra a hora, o registro diz isso.
+
+A troca vai em comentário datado por `definir-negociacao`, e o que a pessoa comunicou, com a resposta enviada, por `definir-feedback-de-cliente`. O que saiu é lido na conversa depois do envio, e não copiado do rascunho. Rascunho não enviado não entra como mensagem enviada. A promessa feita e não cumprida e o que falta responder ficam como pendência. Releia os registros e dê o link de cada um na resposta.
+
+A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
 
 ## Problemas comuns
 
@@ -116,6 +125,14 @@ Se você perguntar, meses depois, qual era o tamanho da peça e como ela ficou, 
 1. Troque a pergunta sobre o passado por uma sobre o que vale hoje: quais tamanhos funcionam para ela.
 2. Faça uma pergunta só.
 
+### Mensagem enviada sem registro
+
+Se você enviar a resposta e encerrar, o histórico fica só no canal: a próxima sessão não sabe o que foi prometido, e quem opera a sessão tem de pedir o cadastro e o registro.
+
+1. Cadastre a pessoa e o perfil social que faltam e ligue os dois.
+2. Registre o que chegou e o que saiu, com o texto exato, desde a primeira mensagem que falta.
+3. Diga o que gravou, com os links, e o que ficou pendente.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -128,9 +145,12 @@ Li o cadastro e o histórico: a etapa era comparação e a conversa estava parad
 
 O pedido tinha meses, e a resposta prometida não saiu. O primeiro rascunho citou três camisas da primeira página da busca, e o segundo perguntou o tamanho daquela camisa e se ela ficou pequena ou grande. A pessoa que operava a sessão corrigiu os dois. O texto final pediu desculpas pela demora, com o motivo que ela deu, e perguntou quais tamanhos funcionam para a pessoa cliente, sem citar produto.
 
+O perfil social existia sem pessoa ligada, e nenhuma mensagem estava registrada: a página da pessoa foi criada e ligada ao perfil, e as mensagens dos dois lados, desde a primeira, entraram com o texto exato.
+
 ## Casos-limite
 
 - A venda é para uma empresa: não rode. Siga `definir-negociacao`.
+- O perfil mostra só o primeiro nome: cadastre a pessoa mesmo assim, com o sobrenome pendente, como `definir-pessoa` manda para quem conversou direto com o negócio.
 - A pessoa recusou: encerre com cuidado e registre, sem novo convite.
 
 ## Pegadinhas

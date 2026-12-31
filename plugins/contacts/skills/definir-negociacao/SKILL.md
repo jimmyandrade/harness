@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -77,6 +77,8 @@ Especificação passada ou combinada numa negociação, como grade, cores, model
 Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma DM do Instagram, sem colar o texto, não peça o texto. Leia a conversa você mesmo, pela `Ordem dos canais de execução`, e passe ao canal seguinte só quando o anterior não existir ou falhar. Sem MCP conectado, o navegador do app e a extensão leem a conversa na conta já logada. Peça a colagem só quando nenhum canal ler, dizendo o que falhou em cada um.
 
 Grave cada troca como um comentário na discussão da página da negociação, ou da pessoa quando não há negócio, uma por data ou bloco de mensagens. Comece com `Data da mensagem:` e a data, ou `Data do registro:` quando for uma ação do negócio sem mensagem, e diga o canal e quem falou. Resuma os fatos: datas, horários, valores, decisões e pendências. Cite entre aspas só a frase cuja grafia importa, como um horário dito de outro jeito. Antes de gravar, leia os comentários e não repita a mensagem.
+
+Na conversa com uma pessoa cliente, o comentário leva o texto exato de cada mensagem recebida e enviada, em vez do resumo.
 
 Depois de gravar, ou quando outra sessão disser que gravou, leia o texto do comentário com a busca de comentários: a página só mostra quantas discussões existem. Diga que o registro está feito só depois de comparar o comentário com a troca (data, canal, quem falou, texto e pendência).
 
