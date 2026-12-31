@@ -4,7 +4,7 @@ description: Diz em que etapa do funil um caso está e qual evidência sustenta 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - abordar-contato
     - atender-cliente
@@ -21,7 +21,7 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 
 ```yaml
-# Cada funil tem a sua lista de páginas de recurso de aprendizado, que descrevem as etapas dele. Vazia, peça os recursos daquele funil e pare. Não invente as etapas.
+# Cada funil tem a sua lista de páginas de recurso de aprendizado, que descrevem as etapas dele. Vazia, procure os recursos daquele funil na lista de recursos de aprendizado, proponha gravá-los aqui e, sem achar, peça-os e pare. Não invente as etapas.
 # `Recursos de aprendizado do funil` é a lista da venda para empresas.
 "Recursos de aprendizado do funil": []
 "Recursos do funil de venda ao cliente final": []
@@ -52,7 +52,9 @@ Quando o caso cabe em dois funis, como a pessoa cliente que pergunta o preço de
 
 As etapas vêm só da lista de recursos do funil escolhido, nos parâmetros. Leia cada recurso, por `definir-recurso-de-aprendizado`, do plugin `opportunities`, ou direto na página dele sem o plugin, e use só as etapas que ele descreve.
 
-Lista vazia, ou recurso fora do workspace conectado: peça os recursos e pare. Não use as etapas de memória, as de outro funil nem as de outro negócio.
+Lista vazia: procure na lista de recursos de aprendizado do projeto os que descrevem aquele funil, diga quais usou e proponha gravá-los no parâmetro. Sem achar, ou com o recurso fora do workspace conectado, peça os recursos e pare. Abra os recursos a cada diagnóstico, mesmo que outra conversa já os tenha lido.
+
+Quando dois recursos do mesmo funil dividem as etapas de modo diferente, diga a etapa em cada um, com o link, sem misturar as duas divisões. Não use as etapas de memória, as de outro funil nem as de outro negócio.
 
 ### Passo 3
 
@@ -94,7 +96,7 @@ Se você entregar a mensagem pronta sem dizer a etapa, a pessoa não sabe por qu
 Se você usar as etapas de um funil que não está nos recursos do negócio, o diagnóstico fala de um processo que ele não tem.
 
 1. Leia os recursos do funil do caso.
-2. Sem eles, peça e pare.
+2. Sem eles nos parâmetros, procure na lista de recursos de aprendizado. Sem achar, peça e pare.
 
 ### Etapa do funil errado
 
@@ -121,7 +123,7 @@ O funil é o de experiência do cliente, e li os recursos dele. A evidência é 
 
 ## Casos-limite
 
-- Os recursos do funil do caso estão vazios ou fora do workspace conectado: peça-os e pare.
+- Os recursos do funil do caso não estão nos parâmetros nem na lista de recursos de aprendizado, ou estão fora do workspace conectado: peça-os e pare.
 - Duas etapas cabem na mesma evidência: diga as duas, com o que falta para escolher.
 - O pedido é só uma mensagem pronta: entregue a mensagem e, junto dela, a etapa e a evidência.
 
