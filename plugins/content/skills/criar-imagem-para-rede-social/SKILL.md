@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.12.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -11,6 +11,7 @@ metadata:
     - escrever-legenda-do-post
     - escrever-link
   models:
+    - entrega-de-story
     - pedido-de-imagem-para-rede-social
 ---
 
@@ -64,6 +65,8 @@ A peça orgânica segue a `Linha editorial das peças`. Quando ela pede estilo d
 
 Prazo escrito na arte leva a data, como "até quarta, 30/12", e não "hoje" nem "amanhã" sozinhos. O story fica 24 horas no ar, e quem o vê no dia seguinte entende o dia errado.
 
+Prazo que acaba numa hora certa pode levar a figurinha de contagem regressiva. Entregue o nome, o dia e a hora que a pessoa digita nela, iguais aos da arte.
+
 Escolha uma única mensagem principal, a hierarquia, o foco, uma ação e os elementos de apoio. Sem excesso de chamadas, selos ou elementos que concorrem.
 
 O texto embutido é curto, de leitura rápida, e ocupa no máximo a `Área máxima do texto (%)`. Gancho e chamada que vendem seguem `escrever-copywriting`, e as palavras, a `Habilidade de tom de voz`.
@@ -80,12 +83,14 @@ Monte a peça com a foto antes de sugerir. Se o texto ou a figurinha cobre o ros
 
 No story com enquete, caixinha, reação ou produto marcado, monte a arte em volta da figurinha:
 
-- O tamanho e o lugar são os de `Espaço das figurinhas nos Stories`, iguais em toda a sequência. Quem se ajusta é a foto. Não sugira diminuir a figurinha, que perde leitura.
+- O tamanho e o lugar são os de `Espaço das figurinhas nos Stories`, iguais em toda a sequência. Quem se ajusta é a arte: mude a foto, o texto ou o enquadramento. Nunca peça para diminuir a figurinha, nem depois de ver no print que ela cobriu o rosto.
 - Sem a medida, estime, diga que é estimada e peça um print da prévia no aplicativo. Meça no print, passe para 1080 x 1920 e proponha guardar a medida no parâmetro. O número de opções e o nome do produto mudam o tamanho.
 - A borda da figurinha fica na mesma linha vertical do começo do texto. Texto à esquerda se lê melhor.
-- Desenhe a vaga: um retângulo claro e discreto, uns 16 px menor que a figurinha, sem palavra dentro. A rede pode não mostrar a figurinha na web, e o que está escrito na vaga aparece.
-- O rosto, o texto e a vaga não se sobrepõem. O pé da tela fica livre para a legenda.
-- Entregue também a versão sem vaga, para publicar sem a figurinha.
+- Escolha a cor de fundo da figurinha entre as que o aplicativo oferece e diga qual é. A cor é de cada story: ela combina com a arte e contrasta com o que está atrás. Se a pessoa ainda não escolheu, mostre as opções lado a lado na arte, com a que você indica.
+- Desenhe o placeholder: um retângulo claro e discreto, uns 16 px menor que a figurinha, sem palavra dentro. A rede pode não mostrar a figurinha na web, e o que está escrito no placeholder aparece.
+- O rosto, o texto e o placeholder não se sobrepõem. O pé da tela fica livre para a legenda.
+- O nome do arquivo com o lugar marcado termina em `placeholder`, como `story-2_placeholder.png`. Não use "vaga", que se confunde com "vídeo" numa lista de arquivos.
+- Guarde a versão sem placeholder como referência. Ela só vai à pessoa se o story sair sem a figurinha.
 
 Grave a peça final sem perda: PNG de 8 bits, em sRGB, sem transparência, no tamanho exato do formato, que nos Stories é 1080 x 1920. A rede comprime de novo ao publicar, e o PNG evita que haja outra perda antes dela. Um arquivo maior não melhora: a rede reduz e comprime mais. Quando a publicação é por uma API que só aceita JPEG, como a do Instagram, grave o JPEG na qualidade mais alta que cabe no limite dela e diga por quê.
 
@@ -97,6 +102,8 @@ Revise a peça no fundo final e no tamanho em que a rede a mostra, e corrija ou 
 
 - [ ] Cada palavra se lê, com contraste mínimo de 4,5:1 no texto normal e de 3:1 no texto grande.
 - [ ] A palavra destacada por cor, brilho, textura, contorno, transparência ou efeito metálico tem contraste por si, sem parecer apagada. Corrija cor, opacidade, peso, contorno, sombra ou área de fundo.
+- [ ] A frase longa quebra em linhas curtas, pelo sentido.
+- [ ] A figurinha cabe no tamanho normal, sem cobrir o rosto nem o texto, e a cor dela está dita.
 - [ ] A ortografia está certa.
 - [ ] A proporção, a resolução e as áreas de segurança servem ao posicionamento.
 - [ ] A identidade visual confere com as referências.
@@ -110,17 +117,27 @@ Entregue uma imagem final por variação pedida, com uma nota curta: formato, fi
 
 Para trocar a foto de uma peça, envie uma imagem de antes e depois na mesma mensagem da pergunta: a peça com a foto que sai e a peça com a que entra, lado a lado. Cada lado tem escrito nele o identificador da foto, onde ela já saiu, se foi aprovada e o produto que mostra.
 
+Todo pedido de aprovação leva a cartela na mesma mensagem da pergunta: as peças na ordem, cada uma com o identificador, a frase da arte, o dia, a hora e o produto que será marcado. Isso vale para fechar a ordem, a data ou o texto, mesmo que a pessoa já tenha visto a arte antes.
+
 Numa cartela de opções, cada foto tem o identificador escrito junto dela, e a pergunta usa os mesmos identificadores. O número sozinho no texto não vale: a pessoa não sabe qual foto é.
 
-A coluna Marcar traz só peça em estoque. Consulte o estoque de cada peça que aparece na foto e diga qual ficou de fora e por quê.
+Leia o modelo de saída `entrega-de-story` quando for gerar a saída de um story, e mande um bloco por story, na ordem. O bloco traz o dia e a hora, o arquivo, a legenda, o produto a marcar e a figurinha.
 
-Uma sequência de stories sai numa tabela com as colunas Ordem, Arquivo, Marcar, Figurinha e Legenda. Toda linha tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda da tabela.
+O bloco vai inteiro em toda mensagem que cita um story ainda não publicado, mesmo que só um campo tenha mudado ou que a pergunta seja sobre um campo só. A pessoa publica com a última mensagem aberta e não volta na conversa para procurar a legenda. Antes de enviar, confira story por story se os cinco campos estão lá.
+
+Em Marcar vai o nome de cada produto da figurinha, como está no catálogo, com o link da página dele. Sem produto, escreva "nenhum".
+
+Marcar traz só peça em estoque. Consulte o estoque de cada peça que aparece na foto e diga qual ficou de fora e por quê.
+
+Todo story tem a legenda pronta para copiar, com um convite que diz a ação e onde fazer, no tom da marca. O convite segue as regras de CTA de `escrever-legenda-do-post` e não repete o texto da arte. Legenda que a pessoa ainda não viu é marcada como sugestão. A cartela mostra a mesma legenda do bloco.
 
 A legenda de um story tem no máximo 35 caracteres, contados por comando, com espaços e emojis. O Instagram corta a legenda longa com reticências, e o convite, que fica no fim, é o que some.
 
-Quando mostrar a tabela de novo, depois de um ajuste, ela mantém todas as colunas e todas as linhas, mesmo que só uma tenha mudado. Quando parte da sequência já saiu, a tabela pode trazer só os que faltam, sem perder coluna.
+Depois de um ajuste, mande de novo os blocos de todos os stories da sequência, mesmo que só um tenha mudado. Quando parte dela já saiu, mande só os que faltam, sem perder campo.
 
-Toda tabela, inclusive a de uma resposta curta, leva em cada linha o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
+Cada story tem um arquivo só para publicar. No registro do post, a propriedade de mídias guarda apenas o que vai ao ar. A versão sem placeholder, a antiga e a prévia vão na propriedade de mídias de referência do mapeamento. Se ela não existe, diga que falta e não junte as versões. Quando a arte muda, troque o arquivo e confira a propriedade no mesmo turno.
+
+Todo bloco, inclusive o de uma resposta curta, leva o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
 
 Diga como levar o arquivo ao celular por um meio que não recomprime, como AirDrop, Quick Share ou uma pasta na nuvem. Num aplicativo de mensagem, ele vai como documento, e não como foto.
 
@@ -139,12 +156,27 @@ Quando a conta não pode editar a descrição da foto, como num álbum que outra
 
 ## Problemas comuns
 
-### Vaga com palavra dentro
+### Placeholder com palavra dentro
 
-Se você escrever "etiqueta" ou "enquete" na vaga, quem vê pela web lê essa palavra no meio da arte.
+Se você escrever "etiqueta" ou "enquete" no placeholder, quem vê pela web lê essa palavra no meio da arte.
 
-1. Deixe a vaga vazia e discreta.
+1. Deixe o placeholder vazio e discreto.
 2. Olhe a arte sem a figurinha: ela não pode parecer defeito.
+
+### Várias versões na propriedade de mídias
+
+Se você deixar a versão com placeholder, a sem ele e as antigas juntas, as imagens parecem iguais e a pessoa pode publicar a errada.
+
+1. Deixe só o arquivo que vai ao ar.
+2. Leve as outras para as mídias de referência, sem apagar nenhuma.
+3. Diga o nome do arquivo certo e onde ele está.
+
+### Pergunta de aprovação sem a cartela
+
+Se você perguntar se pode fechar os stories só com os identificadores e os horários, a pessoa não lembra qual é cada um e não consegue responder.
+
+1. Monte a cartela com as peças na ordem.
+2. Envie-a junto da pergunta.
 
 ### Troca de foto só pelo número
 
@@ -163,16 +195,16 @@ Se você entregar o pedido escrito com a ferramenta de imagem disponível, a pes
 
 ### Story sem legenda na entrega
 
-Se você juntar a legenda a outra coluna ou deixá-la de fora, a pessoa publica o story sem o convite.
+Se você responder só com o arquivo ou o produto, a pessoa rola a conversa para achar a legenda ou publica o story sem o convite.
 
-1. Mantenha a coluna Legenda em toda tabela da sequência.
+1. Mande o bloco inteiro de `entrega-de-story`, com a legenda.
 2. Escreva a sugestão que falta antes de entregar.
 
-### Tabela sem o arquivo
+### Story sem o arquivo
 
 Se você mandar a legenda e a marcação sem o link do arquivo, a pessoa precisa procurar a imagem na conversa na hora de publicar.
 
-1. Ponha o link em cada linha.
+1. Ponha o link em cada bloco.
 2. Entregue os arquivos junto.
 
 ### Palavra bonita que não se lê
@@ -193,6 +225,10 @@ Li o registro da feira para data e local, perguntei só a chamada para ação, g
 ### essa foto já não foi usada? será que é uma boa repetir?
 
 Procurei a foto nas publicações e disse em qual delas e em que posição saiu. Montei a peça com uma foto que ainda não tinha saído, vi que nada cobria o rosto e enviei o antes e depois, com o identificador e a situação escritos em cada lado, junto da pergunta.
+
+### o que eu marco nesses stories, e qual arquivo eu uso?
+
+Enviei a cartela com os três stories na ordem. Embaixo, mandei um bloco completo por story: dia e hora, um arquivo só, a legenda, o produto da figurinha com o link do catálogo e o que digitar na figurinha. As versões sem placeholder ficaram nas mídias de referência.
 
 ## Casos-limite
 

@@ -32,6 +32,21 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Lives at `plugins/relationship/skills/configurar-agente-de-ia-no-whatsapp/SKILL.md`
 - **Test Criteria**:
 
+### criar-formulario-de-pesquisa
+- **Stability**: experimental
+- **Description**: Build a form survey to learn about customers or the audience, with each question tied to a decision, and read the answers
+- **Properties**:
+  - Lives at `plugins/relationship/skills/criar-formulario-de-pesquisa/SKILL.md`
+  - Drops a question that feeds no persona field and no decision, and does not ask again what an earlier survey answered
+  - Keeps a question that applies only to some people in a section that only they see, and sets the limit of options in the form too
+  - Asks for personal data only when the decision depends on it, with a way not to answer
+  - Checks the published form in a window with no login before the link goes out, and publishes only after a yes
+  - Follows `criar-enquete` for the hypotheses and for the verdict on the answers
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses a social media poll, an application, and answering the survey of another organization
+  - [ ] A real survey is built with the skill
+
 ### definir-feedback-de-cliente
 - **Stability**: experimental
 - **Description**: Record the feedback of a customer
@@ -64,6 +79,22 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Lives at `plugins/relationship/skills/registrar-atendimento/SKILL.md`
 - **Test Criteria**:
 
+### registrar-pesquisa
+- **Stability**: experimental
+- **Description**: Record in the survey list a form survey that the company answered or created
+- **Properties**:
+  - Lives at `plugins/relationship/skills/registrar-pesquisa/SKILL.md`
+  - Writes the page with the output model `registro-de-pesquisa`
+  - Copies the answers that were sent, or the form as it was published, and not the draft
+  - Keeps one page per edition of a survey, linked from the page of the event, the purchase, or the partner
+  - Leaves out the personal data of who answered
+  - Keeps in properties what filters the list, and proposes the missing ones with a specific name
+  - Creates no list and no property without a yes
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The description refuses a social media poll and the feedback of a customer
+  - [ ] A real survey is recorded with the skill
+
 ### responder-pesquisa-de-feedback
 - **Stability**: experimental
 - **Description**: Answer, on behalf of the company, a feedback survey that an organization, a supplier, or a partner sent
@@ -72,8 +103,9 @@ Skills and agents of the `relationship` plugin, for the relationship with custom
   - Reads every question on every page before writing an answer, and submits nothing while reading
   - Takes the opinions from what the team already said, and marks as a suggestion a score that nobody gave
   - Shows every answer, says what could identify the company in an anonymous survey, and submits only after a yes to the submission
-  - Records the time and the answers in a comment on the page of the event, the purchase, or the partner
+  - Asks the person for their own data, such as gender and schooling, and keeps it out of the record
+  - Records the time and the answers with `registrar-pesquisa`, or in a comment on the page of the event, the purchase, or the partner when the project has no survey list
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses an application, the feedback of a customer, and creating a poll
-  - [ ] A second real survey is answered with the skill
+  - [x] A second real survey, about the profile and the needs of the company, is answered with the skill

@@ -28,6 +28,8 @@ Pergunte só o que muda a recomendação e a pessoa sabe responder, como o que v
 
 Número vem de fonte: diga de onde veio e marque a referência de mercado como referência, e não como resultado prometido.
 
+Não deixe rascunho sobrando na conta. Diga o que cada um muda e recomende publicar ou descartar, mas descarte só com o sim da pessoa, porque não tem volta.
+
 Não publique anúncio, não impulsione publicação e não mude verba sem o sim da pessoa ao valor, ao público e ao período.
 
 Para montar um anúncio ou turbinar um post, siga `criar-anuncio-em-rede-social`, que confere a conta, os produtos do post, o saldo e o mínimo por dia antes do rascunho. Ela também traz os três níveis do anúncio, os nomes, o botão "Conferir e publicar", os status e a leitura do gasto.

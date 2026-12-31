@@ -5,6 +5,8 @@ skills:
   - definir-feedback-de-cliente
   - criar-enquete
   - registrar-enquete
+  - criar-formulario-de-pesquisa
+  - registrar-pesquisa
   - coletar-interacoes-do-instagram
   - responder-comentario
   - comentar-em-post
@@ -29,6 +31,7 @@ metadata:
 ## Habilidades
 
 - Para conhecer o público com uma pergunta, siga `criar-enquete`. Para cadastrar a enquete e as opções dela, siga `registrar-enquete`;
+- Para ouvir o público com várias perguntas num formulário, siga `criar-formulario-de-pesquisa`. Para guardar a pesquisa e o resultado, siga `registrar-pesquisa`;
 - Para saber quem viu, curtiu, respondeu ou votou num story, siga `coletar-interacoes-do-instagram`;
 - Para responder a quem comentou num post da marca, siga `responder-comentario`. Num post de outra conta, siga `comentar-em-post`;
 - Para registrar o que alguém da comunidade disse sobre a marca, siga `definir-feedback-de-cliente`.

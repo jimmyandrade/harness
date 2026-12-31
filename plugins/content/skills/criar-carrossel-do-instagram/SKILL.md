@@ -3,7 +3,9 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.9.1"
+  models:
+    - carrossel-do-instagram
   related:
     - procurar-fonte-de-dados
     - criar-ideia-de-conteudo
@@ -165,7 +167,7 @@ Com `Habilidade de tom de voz` preenchida, os textos dos slides e a legenda segu
 Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue os arquétipos da marca, e diga quais usou. Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-fonte-de-dados` para achar o banco. Sem banco, infira do perfil autor e anote como inferida.
 Sem segurança, pergunte antes de escrever, com as opções numa escolha única.
 
-A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e as hashtags do formato do carrossel.
+A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e a quantidade ideal de hashtags do registro do formato.
 Perfil institucional ou coletivo escreve em terceira pessoa e fala como marca, não como perfil pessoal.
 Perfil pessoal segue o tom da pessoa.
 
@@ -192,12 +194,14 @@ Marcação e collab novas entram só com o sim da pessoa.
 
 ### Passo 10
 
-Registre o post na lista de posts, com as propriedades do mapeamento: assunto, legenda, formato, ao menos um eixo narrativo, perfil autor, créditos, collabs, hashtags e local quando houver, o texto alternativo aprovado de cada slide, e o status.
+Leia o modelo de saída `carrossel-do-instagram` quando for gerar a saída.
 
-O corpo da página guarda só texto: o roteiro, o texto e a orientação visual de cada slide, as decisões criativas e o contexto. Ele não repete a legenda.
+Registre o post na lista de posts com as propriedades desse modelo, mais o formato, o status e o local, quando houver. Sem data e hora, pergunte antes de gravar. A legenda redigida por humanos fica intacta, mesmo vazia.
+
+O corpo da página guarda só texto: o roteiro, o texto e a orientação visual de cada slide, as decisões criativas e o contexto. Ele não repete a legenda, e os callouts de instruções para a IA continuam lá.
 
 As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo.
-A cartela com todos os slides e as anotações sobre as fotos vão cada uma na sua propriedade, quando o mapeamento as tem, e não na de mídias.
+A cartela com todos os slides, as outras versões e as anotações sobre as fotos vão cada uma na sua propriedade, quando o mapeamento as tem, e não na de mídias.
 Mídia que já está no corpo vai para essa propriedade e sai do corpo depois de conferida lá.
 Se a lista não tem a propriedade de mídias ou a do texto alternativo, não grave esse dado em outro lugar: diga que ela falta e espere a pessoa.
 

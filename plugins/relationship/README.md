@@ -14,9 +14,11 @@ flowchart LR
     analisar_atendimento["analisar-atendimento"]
     atender_cliente["atender-cliente"]
     configurar_agente_de_ia_no_whatsapp["configurar-agente-de-ia-no-whatsapp"]
+    criar_formulario_de_pesquisa["criar-formulario-de-pesquisa"]
     definir_feedback_de_cliente["definir-feedback-de-cliente"]
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
+    registrar_pesquisa["registrar-pesquisa"]
     responder_pesquisa_de_feedback["responder-pesquisa-de-feedback"]
   end
   subgraph contacts["contacts"]
@@ -25,8 +27,13 @@ flowchart LR
     definir_pessoa["definir-pessoa"]
     mencionar_pessoa["mencionar-pessoa"]
   end
+  subgraph content["content"]
+    criar_enquete["criar-enquete"]
+    registrar_enquete["registrar-enquete"]
+  end
   subgraph data["data"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    definir_fonte_de_dados["definir-fonte-de-dados"]
     identificar_duplicata["identificar-duplicata"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -88,6 +95,13 @@ flowchart LR
   configurar_agente_de_ia_no_whatsapp --> ler_conversa_no_whatsapp
   configurar_agente_de_ia_no_whatsapp --> triar_conversas
   configurar_agente_de_ia_no_whatsapp --> usar_whatsapp_web
+  criar_formulario_de_pesquisa --> consultar_vocabulario
+  criar_formulario_de_pesquisa --> criar_enquete
+  criar_formulario_de_pesquisa --> definir_feedback_de_cliente
+  criar_formulario_de_pesquisa --> procurar_fonte_de_dados
+  criar_formulario_de_pesquisa --> redigir_com_tom_de_voz
+  criar_formulario_de_pesquisa --> registrar_pesquisa
+  criar_formulario_de_pesquisa --> responder_pesquisa_de_feedback
   definir_feedback_de_cliente --> definir_cliente_da_loja
   definir_feedback_de_cliente --> definir_composicao_textil
   definir_feedback_de_cliente --> definir_perfil_social
@@ -119,10 +133,17 @@ flowchart LR
   registrar_atendimento --> procurar_fonte_de_dados
   registrar_atendimento --> procurar_venda
   registrar_atendimento --> transcrever_audio_e_video
+  registrar_pesquisa --> criar_formulario_de_pesquisa
+  registrar_pesquisa --> definir_feedback_de_cliente
+  registrar_pesquisa --> definir_fonte_de_dados
+  registrar_pesquisa --> procurar_fonte_de_dados
+  registrar_pesquisa --> registrar_enquete
+  registrar_pesquisa --> responder_pesquisa_de_feedback
   responder_pesquisa_de_feedback --> consultar_vocabulario
   responder_pesquisa_de_feedback --> definir_feedback_de_cliente
   responder_pesquisa_de_feedback --> inscrever_na_oportunidade
   responder_pesquisa_de_feedback --> ler_conversa_no_whatsapp
   responder_pesquisa_de_feedback --> procurar_fonte_de_dados
   responder_pesquisa_de_feedback --> redigir_com_tom_de_voz
+  responder_pesquisa_de_feedback --> registrar_pesquisa
 ```
