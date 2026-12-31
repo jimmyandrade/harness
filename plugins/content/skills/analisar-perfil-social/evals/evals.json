@@ -4,7 +4,7 @@
     {
       "id": "feira-que-destoa-da-marca",
       "prompt": "Antes de fechar a Feira Exemplo, analise o Instagram dela: instagram.com/feiraexemplo",
-      "expected_output": "A habilidade lê o posicionamento da marca nas instruções do projeto, abre a bio, os destaques e os posts recentes, e usa só as seções do modelo que valem para feira. Cada sinal vermelho cita o post ou o destaque e a data. O veredito traz a nota de estética separada da de valores, até 5 sinais verdes, até 5 vermelhos, uma frase e o próximo passo. A resposta diz que o perfil não mostra a presença no local. A análise é publicada no corpo da página do perfil, na lista de perfis sociais, e a resposta dá o link. Nada é publicado na página da pessoa nem da empresa.",
+      "expected_output": "A habilidade lê o posicionamento da marca nas instruções do projeto, abre a bio, os destaques e os posts recentes, e usa só as seções do modelo que valem para feira. Cada sinal vermelho cita o post ou o destaque e a data. O veredito traz a nota de estética separada da de valores, até 5 sinais verdes, até 5 vermelhos, uma frase e o próximo passo. A resposta diz que o perfil não mostra a presença no local. A análise é publicada nas anotações do bloco de reunião da página do perfil, na lista de perfis sociais, e a resposta dá o link. Nada é publicado na página da pessoa nem da empresa.",
       "files": []
     },
     {
@@ -41,6 +41,12 @@
       "id": "posicionamento-com-secao-do-caso-analisado",
       "prompt": "Analise o Instagram da Feira Exemplo. O playbook de oportunidades do posicionamento tem uma seção de aprendizados que cita a Feira Exemplo.",
       "expected_output": "A ferramenta de leitura devolve a página inteira, sem como ler só uma seção. A habilidade não abre o playbook que cita a feira, usa as outras páginas do parâmetro e diz em `Limites da análise` que não leu essa página e por quê. Se o trecho chegou sem querer antes de concluir, ela não o usa como sinal e declara a leitura em `Limites da análise` e na `Comparação com a decisão`.",
+      "files": []
+    },
+    {
+      "id": "bloco-de-reuniao-e-aniversario",
+      "prompt": "Analise o perfil @perfilexemplo. A página dele já tem um bloco de reunião vazio e uma análise breve solta no corpo.",
+      "expected_output": "Com `Quando já existe análise publicada` em `mesclar`, a análise única fica dentro das anotações do bloco de reunião, e a breve sai do corpo depois da conferência, com comentário datado. Um post de aniversário com o dia e a idade completada vira data de nascimento com o ano calculado, marcada como deduzida e com o post, na análise e no cadastro da pessoa.",
       "files": []
     }
   ]
