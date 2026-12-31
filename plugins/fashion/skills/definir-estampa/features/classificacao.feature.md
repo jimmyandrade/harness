@@ -60,4 +60,12 @@
 
 - Dado que a pessoa pediu para remover a pasta do estudo
 - Quando um arquivo dela ainda não foi baixado do registro e comparado
-- Então a habilidade não remove a pasta
+- Então a habilidade não diz que a pasta pode ser apagada
+
+### Exemplo: Pasta já conferida
+
+- Dado que a pessoa pediu para remover a pasta do estudo
+- E cada arquivo dela foi comparado com o do registro
+- Quando a habilidade responde
+- Então ela pede que a pessoa apague a pasta e pode oferecer o comando
+- Mas não a apaga nem a move para a Lixeira

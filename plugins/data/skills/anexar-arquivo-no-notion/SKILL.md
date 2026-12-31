@@ -4,7 +4,7 @@ description: Anexa arquivo local a uma página do Notion, sem apagar o anexo que
 compatibility: O envio de arquivo precisa de terminal, Python 3 e da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - anexar-arquivo
 ---
@@ -39,7 +39,7 @@ Leia a página depois e confira que o anexo novo e os antigos estão lá.
 
 O script de `Scripts disponíveis` faz o envio, a soma e a conferência para um ou vários arquivos. Sem Python, siga o Passo 2 e este à mão.
 
-Num banco sem propriedade de arquivos, ou quando são muitos arquivos de um material, como um estudo, ponha-os no corpo da página com o script do corpo. A legenda de cada bloco é o nome do arquivo. Ele baixa cada arquivo de volta e o compara com o local. Só com `missing` e `different` vazios o arquivo do computador pode sair, e só a pedido da pessoa.
+Num banco sem propriedade de arquivos, ou quando são muitos arquivos de um material, como um estudo, ponha-os no corpo da página com o script do corpo. A legenda de cada bloco é o nome do arquivo. Ele baixa cada arquivo de volta e o compara com o local. Só com `missing` e `different` vazios diga que o arquivo do computador pode ser apagado. Quem apaga é a pessoa: não o apague nem o mova para a Lixeira.
 
 ### Passo 4
 

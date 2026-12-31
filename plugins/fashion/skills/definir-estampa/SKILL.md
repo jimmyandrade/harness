@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.5.1"
   related:
     - anexar-arquivo-no-notion
     - definir-composicao-textil
@@ -74,7 +74,7 @@ Um estudo, com várias versões feitas para testar a técnica, também entra: um
 
 Cada versão leva os arquivos que a refazem sozinha: o desenho de origem, os motivos recortados, o módulo, a cartela e o JSON das posições. Um motivo usado em duas versões vai nas duas. Sem campo de arquivo no banco, os arquivos vão no corpo da página, como `anexar-arquivo-no-notion` manda, e a resposta recomenda o campo.
 
-A pasta do computador só sai a pedido e depois que cada arquivo dela foi baixado do registro e comparado. Mova-a para a Lixeira, em vez de apagar de vez.
+Nunca apague a pasta do computador nem a mova para a Lixeira, nem quando a pessoa pede para removê-la: quem apaga é a pessoa. Baixe cada arquivo do registro, compare com o da pasta e diga que ela já pode ser apagada, com o caminho. No máximo, ofereça o comando para a pessoa executar.
 
 ### Passo 6
 
@@ -125,13 +125,13 @@ Se você classificar a estampa sem perguntar se ela sustenta a linguagem da linh
 1. Pergunte se ela puxa para outra linha.
 2. Na dúvida, registre `Em dúvida` com o motivo.
 
-### Estudo apagado antes da conferência
+### Pasta liberada antes da conferência
 
-Se você remover a pasta porque o envio não deu erro, um arquivo esquecido ou danificado se perde.
+Se você disser que a pasta pode ser apagada só porque o envio não deu erro, um arquivo esquecido ou danificado se perde.
 
 1. Compare a lista da pasta com a dos registros: nenhum arquivo fica de fora.
 2. Baixe cada arquivo do registro e compare com o local.
-3. Só então mova a pasta para a Lixeira.
+3. Só então diga que a pasta pode ser apagada. Não a apague nem a mova.
 
 ### Versão que apaga a anterior
 
@@ -154,7 +154,7 @@ Li o banco pelo nome e pelo motivo. A estampa existia: reaproveitei e liguei ao 
 
 ### guarda no banco o estudo dessa estampa e apaga a pasta
 
-Criei um registro por versão, com a receita e os arquivos no corpo, porque o banco não tinha campo de arquivo. Comentei o que cada versão ensinou, baixei os arquivos para comparar e movi a pasta para a Lixeira.
+Criei um registro por versão, com a receita e os arquivos no corpo, porque o banco não tinha campo de arquivo. Comentei o que cada versão ensinou, baixei os arquivos para comparar e disse que a pasta já podia ser apagada, com o comando para a pessoa executar.
 
 ## Casos-limite
 
