@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.34.0"
+  version: "0.35.0"
   related:
     - definir-empresa
     - definir-grafia
@@ -104,6 +104,8 @@ flowchart LR
 ### Passo 3
 
 O nome completo é o nome da pessoa. O handle não entra nesse nome, e o grupo, a empresa ou a comunidade em que a pessoa foi vista também não, nem entre parênteses: isso sugere um vínculo que ninguém confirmou. Não invente e-mail, telefone, pronome, tipo de público nem empresa.
+
+A data de nascimento se deduz quando uma fonte mostra o dia do aniversário e a idade completada nele: calcule o ano, grave a data inteira e diga no comentário que é deduzida, com a fonte. Com só um dos dois, diga o que falta.
 
 Telefone vai no formato internacional. Celular do Brasil tem 9 dígitos depois do DDD: o contato antigo do WhatsApp mostra o número sem o 9. Número de 8 dígitos começado por 6, 7, 8 ou 9 pode ser celular sem o 9, ou pode ser o número que o WhatsApp realmente mostra.
 
@@ -237,13 +239,8 @@ Criei a página só da Ana Exemplo e da Bia Moreira, com a cidade onde cada uma 
 
 ## Casos-limite
 
-- A lista de pessoas não está no workspace conectado: pare.
 - Só o primeiro nome, sem conversa direta: só o perfil social.
-- A empresa citada não está na lista de empresas: cadastre por `definir-empresa` na mesma rodada, sem perguntar.
-- Já existe uma pessoa: use essa página. Não crie outra.
-- Há mais de uma: liste. Não crie.
 - O print traz handle e nome: o nome fica aqui. O perfil segue `definir-perfil-social`.
-- O pedido é só a grafia de quem já está na lista: siga `definir-grafia`. Não crie outra página.
 - O perfil colado tem poucos campos: grave os que vieram e deixe o resto vazio. Não espere o perfil completo.
 - A pessoa saiu da empresa: atualize ou crie o registro com a nota. Não apague.
 - Dois registros têm nomes parecidos, como Ana Souza e Ana Souza Lima: não marque pelo primeiro resultado. Confira pelo assunto da fala e pelo perfil nas fontes. Na dúvida, liste os candidatos com o que os diferencia, como cargo e e-mail, e pergunte.
