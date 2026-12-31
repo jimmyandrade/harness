@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.19.0](https://github.com/jimmyandrade/harness/compare/v2.18.0...v2.19.0) (2026-12-31)
+
+
+### Features
+
+* **escrever-texto-de-produto:** show pending descriptions in markdown blocks ([#2451](https://github.com/jimmyandrade/harness/issues/2451)) ([1a67c11](https://github.com/jimmyandrade/harness/commit/1a67c1149b054dfebbf85d2907208a019223fbb6))
+
 ## [2.18.0](https://github.com/jimmyandrade/harness/compare/v2.17.0...v2.18.0) (2026-12-31)
 
 
