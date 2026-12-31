@@ -4,7 +4,7 @@ description: Monta um questionário em formulário para conhecer clientes ou pú
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.4.0"
   models:
     - perfil-de-pessoa
     - questionario-de-persona
@@ -29,16 +29,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de pesquisas": ""
 # `Ferramenta de formulário` é onde o questionário é publicado. Vazio: pergunte uma vez e, sem resposta, entregue o texto pronto para copiar.
 "Ferramenta de formulário": ""
-# As cinco chaves abaixo completam o modelo `questionario-de-persona`. Vazias: pergunte antes de montar a pergunta que as usa.
-# `Cidade principal da pesquisa` é a cidade em que o público mora, na maioria.
-"Cidade principal da pesquisa": ""
-# `Regiões da cidade principal` lista as opções de região, na ordem do formulário.
-"Regiões da cidade principal": []
-# `Cidades vizinhas da pesquisa` lista as opções de quem mora perto, fora da cidade principal.
-"Cidades vizinhas da pesquisa": []
-# `Faixas de investimento num look` e `Faixas de investimento numa peça` listam as faixas de valor, na moeda do projeto.
-"Faixas de investimento num look": []
-"Faixas de investimento numa peça": []
+# `Origem das opções do negócio` diz de onde vêm as opções que são do negócio, como a cidade, as regiões e as faixas de valor: `sempre perguntar` ou `sempre puxar da pesquisa mais recente`.
+"Origem das opções do negócio": "sempre perguntar"
 ```
 
 ## Instruções
@@ -66,6 +58,13 @@ Para comparar com uma pesquisa anterior, repita a pergunta com o mesmo texto, as
 ### Passo 3
 
 Numa pesquisa de persona, o questionário parte de um modelo, e não do zero. Leia o modelo de saída `questionario-de-persona` quando for gerar a saída. Cada pergunta dele ainda passa pelas regras deste passo.
+
+As opções que são do negócio, como a cidade, as regiões e as faixas de valor, seguem `Origem das opções do negócio`:
+
+- `sempre perguntar`: pergunte à pessoa quais usar. Com uma pesquisa de persona no `Banco de pesquisas`, mostre as opções da mais recente junto da pergunta.
+- `sempre puxar da pesquisa mais recente`: use as opções dela sem perguntar e diga de qual pesquisa vieram. Sem pesquisa de persona no banco, pergunte.
+
+Grave as opções usadas na página da pesquisa, com `registrar-pesquisa`, e nunca num parâmetro.
 
 Escreva cada pergunta com o tipo, as opções, o limite, se é obrigatória e o que ela alimenta: um campo da persona ou uma decisão. A pergunta que não alimenta nada sai.
 

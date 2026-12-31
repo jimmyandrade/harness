@@ -9,6 +9,13 @@ Funcionalidade: Resposta ao self review
       Quando a habilidade trata o comentário
       Então a thread recebe a resposta com o commit
 
+    Exemplo: A resposta sai com o login da pessoa
+      Dado que a pessoa mandou só o link do comentário que fez no próprio pull request
+      E a resposta seria publicada com o login dela
+      Quando a habilidade envia o commit que atende o comentário
+      Então ela responde e resolve a thread no mesmo turno
+      E não deixa a resposta para a pessoa nem pede licença
+
   Regra: a resposta sai no idioma do comentário quando o projeto pede
 
     Exemplo: O self review está em português

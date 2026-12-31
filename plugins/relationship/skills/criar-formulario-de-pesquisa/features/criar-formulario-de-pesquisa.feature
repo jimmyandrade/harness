@@ -21,7 +21,25 @@ Funcionalidade: Criar formulário de pesquisa
       Dado que a pessoa quer conhecer quem compra dela
       Quando a habilidade escreve as perguntas
       Então ela parte do modelo de questionário de persona
-      E a cidade, as regiões e as faixas de valor vêm dos parâmetros do projeto
+      E a origem da cidade, das regiões e das faixas de valor segue o parâmetro do projeto
+
+    Exemplo: Projeto que sempre pergunta
+      Dado que o projeto escolheu sempre perguntar
+      E o banco de pesquisas tem uma pesquisa de persona
+      Quando a habilidade chega às perguntas de cidade e de valor
+      Então ela mostra as opções dessa pesquisa e pergunta quais usar
+
+    Exemplo: Projeto que sempre puxa da pesquisa mais recente
+      Dado que o projeto escolheu sempre puxar da pesquisa mais recente
+      Quando a habilidade chega às perguntas de cidade e de valor
+      Então ela usa as opções da pesquisa de persona mais recente sem perguntar
+      E diz de qual pesquisa elas vieram
+
+    Exemplo: Nenhuma pesquisa de persona no banco
+      Dado que o banco de pesquisas não tem uma pesquisa de persona
+      Quando a habilidade chega às perguntas de cidade e de valor
+      Então ela pergunta as opções à pessoa
+      E as grava na página da pesquisa, sem criar parâmetro
 
     Exemplo: Resumo de quem respondeu
       Dado que as respostas chegaram

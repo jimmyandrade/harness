@@ -3,7 +3,7 @@ name: atender-revisao-de-pull-request
 description: Atende a revisão recebida num pull request, de pessoa ou de bot. Lê os comentários abertos, classifica cada sugestão, aplica o que é seguro e pede a resposta a `publicar-resposta-de-revisao`. Vale também para o link solto de uma revisão. Sem PR informado, lista os seus que precisam de atenção. Não serve para revisar o PR de outra pessoa nem para abrir o PR.
 metadata:
   author: jimmyandrade
-  version: "0.32.0"
+  version: "0.32.1"
   aliases:
     - resolver-comentarios-de-revisao
     - apply-pr-review
@@ -134,7 +134,7 @@ Entregue um placar curto: aceitos, recusados, desatualizados e abertos, por auto
 Se você corrigir o código e só contar na conversa, as threads ficam abertas e a branch base que exige conversas resolvidas recusa o merge.
 
 1. Depois do push, responda cada thread e resolva as atendidas, no mesmo turno.
-2. No self review, não peça licença: a resposta sai na hora.
+2. No self review, não peça licença: a resposta sai na hora, mesmo publicada com o login da pessoa.
 3. Leia as threads de novo antes de dizer que terminou.
 
 ### Promessa do autor sem entrega
