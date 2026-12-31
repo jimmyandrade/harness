@@ -3,12 +3,13 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
     - definir-link-rastreavel
     - escolher-canal-de-resposta
+    - evoluir-habilidade
     - definir-negociacao
     - definir-perfil-social
     - definir-pessoa
@@ -29,7 +30,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Horas até a conversa parada": 24
 # `Formas de prova e fechamento` são os caminhos que o negócio oferece, como visita ao espaço dele ou atendimento na casa da pessoa. Vazio: pergunte.
 "Formas de prova e fechamento": []
-# `Fontes de venda` são os materiais do negócio sobre crescimento, vendas e funil de vendas e de marketing. Vazio: procure-os na fonte de dados do projeto; sem achar, siga só estas regras.
+# `Fontes de venda` são os materiais do negócio sobre crescimento, vendas e funil de vendas e de marketing. Vazio: procure-os na fonte de dados do projeto, consulte os que achar e proponha gravá-los aqui; sem achar, diga isso junto do rascunho.
 "Fontes de venda": []
 # `Desconto do cupom sugerido (%)` é o desconto do cupom com o nome da pessoa que se sugere numa conversa direta. Vazio: a sugestão pergunta o desconto.
 "Desconto do cupom sugerido (%)": ""
@@ -41,9 +42,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ### Passo 1
 
-Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato. Consulte sempre as `Fontes de venda` do negócio antes de escolher a etapa, o próximo passo e a abordagem. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
+Leia o cadastro por `definir-pessoa` e o histórico por `definir-negociacao` antes de responder ou agir, inclusive os comentários resolvidos, mesmo quando ninguém pergunta um fato. Comentário e propriedade que divergem vão os dois à pessoa, sem escolher, e comentário que não deu para ler é dito na resposta. Sem contexto da relação, da intenção, do canal ou da etapa, peça-o antes de escrever.
 
 Garanta que a pessoa e o perfil social por onde ela fala estão cadastrados e ligados um ao outro, por `definir-pessoa` e `definir-perfil-social`. O que falta é criado na mesma execução, sem perguntar, e o perfil que existe sem a pessoa ligada é completado. Isso vale mesmo quando ela só mandou uma mensagem e nunca comprou.
+
+Abra as `Fontes de venda` em toda venda, antes de escolher a etapa, o próximo passo e a abordagem, e de novo para validar o rascunho no Passo 6. Leia o resumo de cada uma e a parte que trata da etapa e do canal da conversa. O conteúdo fica na fonte: não o copie para cá nem o cite de memória. Fonte que não abriu é dita pelo nome.
 
 ### Passo 2
 
@@ -83,7 +86,9 @@ Antes de oferecer um produto, leia as objeções que a pessoa já fez e as que o
 
 Numa objeção, responda sempre com uma proposta, como outro jeito de usar o produto, e registre-a por `definir-feedback-de-cliente`, que guarda o histórico e leva a resposta ao texto do produto.
 
-A proposta convida a pessoa a imaginar o uso, como "imagina com um cinto", e traz um caso real de quem usou assim, quando a pessoa que opera a sessão ou o registro o confirmam. Vale também para os produtos parecidos, e a mensagem diz isso. Ela não precisa terminar em pergunta.
+A proposta convida a pessoa a imaginar o uso, como "imagina com um cinto", e traz um caso real de quem usou assim, quando a pessoa que opera a sessão ou o registro o confirmam. Vale também para os produtos parecidos, e a mensagem diz isso.
+
+Termine a mensagem de venda com uma pergunta inteira que leve a pessoa a uma ação possível agora, conforme a etapa: na comparação, escolher entre os produtos mostrados; na dúvida, receber a informação que falta; na decisão, reservar, pagar ou combinar a entrega. Faça uma pergunta só, sobre o produto ou o próximo passo, como "Qual das duas combina mais com você?". A pergunta solta, como "Quer?", não serve. No encerramento cuidadoso e no pós-venda sem pendência, não force a pergunta.
 
 ### Passo 4
 
@@ -101,7 +106,18 @@ No pós-venda, use ao menos um fato verificável da compra ou da entrega, sem in
 
 ### Passo 6
 
-Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito. Com mais de uma mensagem a enviar, mande uma por vez e leia a conversa e o que quem opera a sessão disse antes da seguinte: uma correção no meio para o envio. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a.
+Escreva a mensagem por `redigir-mensagem-para-uma-pessoa`, que confere o vocabulário e o que já foi dito.
+
+Valide o rascunho contra as `Fontes de venda` antes de mostrá-lo e corrija o que elas contradizem. Junto dele, diga sempre a quem opera a sessão:
+
+- o funil, a etapa e a evidência, com o que falta para a etapa seguinte;
+- a meta da mensagem e a ação que a pergunta final pede;
+- cada técnica usada, o trecho em que ela aparece e o link da fonte que a sustenta, ou `sem fonte`;
+- o que a fonte recomenda e a mensagem não faz, com o motivo.
+
+Recuse a técnica que engana ou pressiona, como escassez, prazo ou prova social que não existe, mesmo quando a fonte a ensina.
+
+Com mais de uma mensagem a enviar, mande uma por vez e leia a conversa e o que quem opera a sessão disse antes da seguinte: uma correção no meio para o envio. Quando a pessoa mandou mais de uma mensagem, responda cada uma citando-a.
 
 Registre a conversa inteira na mesma execução, sem esperar o pedido: tudo o que a pessoa mandou e tudo o que saiu de nós, também as mensagens antigas que o cadastro ainda não tem. Cada mensagem vai com o texto exato, a data, a hora, o canal e quem falou. Quando a conversa não mostra a hora, o registro diz isso.
 
@@ -110,6 +126,8 @@ A troca vai em comentário datado por `definir-negociacao`, e o que a pessoa com
 O que a pessoa conta do próprio corpo ou do tamanho que usa é gravado na mesma execução, sem esperar o pedido, nos campos que o mapeamento de dados do projeto tem para isso: o tamanho, a data em que ela o informou e as palavras dela. Tamanho muda: um tamanho novo troca o valor e a data, e o anterior fica no comentário. Grave o mesmo no cliente da loja, por `definir-cliente-da-loja`, do plugin `retail`. Grave só o que ela disse, sem deduzir pela foto, pela compra nem pelo pronome.
 
 Cada propriedade alterada deixa um comentário de auditoria datado na página, com o valor de antes, o de depois, a origem da informação e quem pediu. Sem campo para o dado, ele fica no comentário, e a resposta sugere criar o campo.
+
+Quando a pessoa responde, compare a resposta com a ação pedida e registre no comentário a técnica usada e o que aconteceu. O que a validação ou a resposta ensinou, e que vale para outras vendas, vai para a habilidade ou o subagente responsável por `evoluir-habilidade`, do plugin `skill-authoring`. Um caso só é indício: diga isso, e não o escreva como regra de resultado.
 
 A mesma mensagem que muda antes de outra interação, como o rascunho que foi enviado ou o texto corrigido, edita o comentário dela, sem criar outro. Na dúvida se é outro momento, pergunte.
 
@@ -159,12 +177,20 @@ Se você justificar a sugestão com o corpo dela, como em "pra quem tem ombros l
 1. Tire a frase sobre o corpo e deixe a sugestão com a qualidade do produto: "A nossa sugestão é este, que tem caimento amplo".
 2. Ofereça as medidas do produto para ela comparar com uma peça dela, sem apontar a parte do corpo.
 
-### Oferta que termina em cobrança
+### Final que não leva a uma ação
 
-Se você fechar a oferta com uma pergunta solta, como "Quer?", ela soa como súplica ou pressão pela resposta.
+Se você fechar com uma pergunta solta, como "Quer?", ela soa como súplica ou pressão. Se fechar só em afirmação, a pessoa não sabe o que fazer em seguida, e a venda para.
 
-1. Termine a oferta em afirmação: "A gente também pode te passar as medidas das duas".
-2. Precisa mesmo da resposta para seguir: faça a pergunta inteira, sobre o que falta saber, como o tamanho ou o dia.
+1. Diga a ação que a etapa pede.
+2. Faça dela uma pergunta inteira: "Qual das duas você quer comparar com uma camisa sua? A gente te passa as medidas dela".
+
+### Venda sem consultar as fontes
+
+Se você escrever a mensagem sem abrir as `Fontes de venda`, ela sai sem etapa nem técnica, e quem opera a sessão precisa pedir a explicação.
+
+1. Abra as fontes antes do rascunho e na validação.
+2. Diga a etapa, a evidência, a técnica e a fonte junto dele.
+3. Com o parâmetro vazio, procure os materiais e proponha gravá-los.
 
 ### Tamanho dito na conversa e perdido
 
@@ -191,6 +217,8 @@ O perfil social existia sem pessoa ligada, e nenhuma mensagem estava registrada:
 ### ela respondeu que usa M e tem ombros largos
 
 O tamanho, a data da mensagem e a frase dela foram gravados nos campos da pessoa, com comentário de auditoria. Os produtos vieram do catálogo inteiro, só com M em estoque, e as camisas sem medida de ombro foram ditas a quem operava a sessão. O link só com os produtos em M saiu com a campanha da loja, e o cupom com o nome dela foi sugerido com desconto e data limite, e criado só depois do sim.
+
+A validação contra as fontes veio tarde, depois do envio. A etapa era comparação, com a dúvida se a camisa serve: a evidência era a troca que não serviu e o tamanho informado. A fonte sobre a jornada diz que a compra acontece quando o risco da escolha diminui, e outra manda só avançar com o passo anterior bem feito: a mensagem ofereceu o cupom antes das medidas. Faltou também a pergunta final que levasse a escolher uma das duas.
 
 ## Casos-limite
 

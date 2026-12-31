@@ -68,6 +68,9 @@ flowchart LR
     procurar_venda["procurar-venda"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
   end
+  subgraph skill-authoring["skill-authoring"]
+    evoluir_habilidade["evoluir-habilidade"]
+  end
   subgraph support["support"]
     definir_artigo_da_base_de_conhecimento["definir-artigo-da-base-de-conhecimento"]
   end
@@ -92,6 +95,7 @@ flowchart LR
   atender_cliente --> definir_pessoa
   atender_cliente --> diagnosticar_funil
   atender_cliente --> escolher_canal_de_resposta
+  atender_cliente --> evoluir_habilidade
   atender_cliente --> mencionar_pessoa
   atender_cliente --> redigir_mensagem_para_uma_pessoa
   configurar_agente_de_ia_no_whatsapp --> consultar_vocabulario

@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.19.1"
+  version: "0.20.0"
   related:
     - definir-data-significativa
     - definir-grafia
@@ -44,7 +44,7 @@ O termo principal é o título da lista. Busque o nome como a pessoa escreveu. B
 
 Pessoa de outra empresa com o primeiro nome, o apelido ou a forma curta igual aos de alguém do próprio negócio é outra pessoa, até uma fonte dizer o contrário. Não herde o cadastro, o telefone, o perfil nem a empresa de quem é de dentro. Ligue as duas em Não confundir com na hora, com a empresa de cada uma no contexto da desambiguação, e use o registro da pessoa certa ao escrever ou enviar.
 
-Ao buscar por telefone de celular do Brasil, busque as duas formas, com e sem o 9 depois do DDD: o contato antigo do WhatsApp guarda o número sem ele. Dois registros da mesma pessoa, um com o número de cada forma, são duplicata.
+Ao buscar por telefone de celular do Brasil, busque as duas formas, com e sem o 9 depois do DDD: o contato antigo do WhatsApp guarda o número sem ele. Dois registros da mesma pessoa, um com o número de cada forma, são duplicata. Busque também com e sem o código do país, com e sem o DDD, só os dígitos e só os últimos deles. Um resultado achado por parte do número só vale depois de conferido com o contexto. A variação serve à busca: ela não altera o telefone gravado.
 
 Nome parcial, sem sobrenome: só cadastre com um identificador que desambigue, como telefone, e-mail, perfil social, cargo específico ou relação verificável com a empresa. Sem nenhum, não crie a pessoa: registre-a como contato citado em comentário datado e diga o que falta. Com o identificador, o título provisório é "Nome (Empresa)", com `Não confundir com` se houver homônimo, e as observações dizem que o cadastro é parcial, sem inventar sobrenome nem e-mail. Com a empresa e a negociação já ligadas, o título volta a ser o nome limpo.
 
