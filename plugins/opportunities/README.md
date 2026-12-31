@@ -94,6 +94,8 @@ flowchart LR
     definir_politica["definir-politica"]
   end
   subgraph tasks["tasks"]
+    definir_medicao_de_metrica["definir-medicao-de-metrica"]
+    definir_okr["definir-okr"]
     definir_rotina["definir-rotina"]
     definir_tarefa["definir-tarefa"]
     procurar_tarefa["procurar-tarefa"]
@@ -226,6 +228,8 @@ flowchart LR
   organizar_ponto_de_contato --> criar_ponto_de_contato
   organizar_ponto_de_contato --> definir_agenda
   organizar_ponto_de_contato --> definir_grupo_de_oportunidades
+  organizar_ponto_de_contato --> definir_medicao_de_metrica
+  organizar_ponto_de_contato --> definir_okr
   organizar_ponto_de_contato --> definir_tarefa
   organizar_ponto_de_contato --> definir_viagem
   organizar_ponto_de_contato --> escrever_data

@@ -20,6 +20,7 @@ metadata:
 - Analisar os atendimentos registrados que ainda não têm análise, como manda `analisar-atendimento`, do plugin `relationship`, lendo a transcrição bruta inteira e o briefing;
 - Apontar o que repetir e o que ajustar no próximo atendimento, com a fonte de cada critério;
 - Registrar o atendimento falado antes de analisá-lo, quando ele ainda não está no banco, como manda `registrar-atendimento`;
+- Ler o objetivo principal do ponto de contato antes de avaliar: numa pop-up para captar contatos, o cadastro com consentimento pesa mais que a venda;
 - Acompanhar se a orientação da análise anterior apareceu no atendimento seguinte;
 - Dizer onde a marca ainda não escreveu a regra, como o pedido de contato ou a objeção de preço, para a pessoa decidir.
 

@@ -22,6 +22,7 @@ metadata:
 
 - Coletar e analisar dados de diferentes fontes (redes sociais, vendas, eventos e, no negócio de música, dados de streaming);
 - Desenvolver KPIs e métricas de sucesso para diferentes projetos;
+- Medir o resultado de cada ponto de contato contra o mínimo, o esperado e o ótimo das metas dele, inclusive o tráfego e as vendas online na região nas semanas seguintes, com as skills `definir-okr` e `definir-medicao-de-metrica`, do plugin `tasks`. Sem ele, diz que falta;
 - Criar relatórios e dashboards para acompanhamento de performance;
 - Identificar tendências e oportunidades baseadas em dados;
 - Realizar análises preditivas para auxiliar no planejamento;

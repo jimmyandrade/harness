@@ -1,11 +1,12 @@
 ---
 name: definir-okr
-description: Cria, revisa e atualiza os objetivos e os key results de uma área num ciclo, com título, métrica, valor-alvo, prazo e as ações que empurram cada key result. Usada quando uma área define, revisa ou fecha os OKRs, prioriza quando tudo parece importante, ou começa e revisa a Sprint a partir deles. Não serve para cadastrar a tarefa nem priorizar itens sem OKR.
+description: Cria, revisa e atualiza os objetivos e os key results de uma área num ciclo, com métrica, valor-alvo, prazo e as ações de cada um. Usada quando uma área define, revisa ou fecha os OKRs, dá objetivo e meta a uma pop-up, prioriza quando tudo parece importante, ou começa e revisa a Sprint a partir deles. Não serve para cadastrar a tarefa nem priorizar itens sem OKR.
 compatibility: Precisa de Python quando a execução é local.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.2"
   related:
+    - definir-link-rastreavel
     - definir-medicao-de-metrica
     - definir-tarefa
 ---
@@ -30,6 +31,10 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "Diminuir"
 # `Fontes da estratégia` lista as páginas com a estratégia, a tática, a cultura e o planejamento que cada objetivo segue; vazia quer dizer que a pessoa indica na execução.
 "Fontes da estratégia": []
+# `Objetivo do ponto de contato a partir de` é a data de início a partir da qual todo ponto de contato físico precisa de objetivo. Vazio: só quando a pessoa pede.
+"Objetivo do ponto de contato a partir de": ""
+# `Máximo de objetivos secundários` vale para cada ponto de contato, além do principal, que é um só.
+"Máximo de objetivos secundários": 2
 ```
 ## Instruções
 
@@ -46,6 +51,7 @@ flowchart LR
   P -->|key result| K[Passo 4 e Passo 5]
   P -->|fechar ou revisar os OKRs| F[Passo 6 e Passo 7]
   P -->|começar ou revisar a Sprint| S[Passo 8]
+  P -->|objetivo de um ponto de contato| C[Passo 10]
   P -->|ação ou tarefa| T[Siga definir-tarefa]
 ```
 
@@ -201,6 +207,25 @@ O histórico fica nos comentários da página do key result quando a fonte de da
 Cada entrada é um comentário novo, com a data, o valor anterior, o valor novo e o porquê, nas palavras da pessoa, sem editar nem apagar os comentários antigos.
 Sem o porquê, pergunte antes de gravar a mudança.
 
+### Passo 10
+
+O ponto de contato físico que começa em `Objetivo do ponto de contato a partir de` ou depois tem objetivo próprio, definido antes de reservar o espaço ou enviar a inscrição: um principal e no máximo `Máximo de objetivos secundários` secundários. Prefira só o principal, para a equipe saber o que priorizar.
+Quem responde pelo negócio decide. A tabela só dá exemplos: não os grave na lista nem no ponto antes da decisão.
+
+| Exemplo | Como se mede |
+| --- | --- |
+| Vender | total de vendas e ticket médio |
+| Captar contatos | novos cadastros de e-mail, de SMS e a soma dos dois, só de quem consentiu |
+| Fazer a marca ser falada | engajamento e menções nas redes |
+| Levar pessoas para o online | tráfego do site e vendas online na região, nas semanas seguintes |
+
+Cada objetivo tem pelo menos uma meta, ligada a ele, ao ponto e à métrica, com data, forma de medir e três números escritos antes de abrir: o mínimo que justifica o investimento, o esperado, que é o valor-alvo, e o ótimo.
+Um prazo em duração, como "em 10 dias", vira a data-alvo: "Obter 1.500 contatos com consentimento, pelo formulário do QR Code, até 20/03/2027".
+Proponha os números pelos pontos anteriores e pelo custo deste, comparado ao do mesmo resultado em mídia paga, noutra feira ou em loja fixa. Sem histórico, peça.
+A venda online na região tem a data-alvo semanas depois do ponto e a base no mesmo número de semanas antes.
+O que leva ao digital usa um link próprio do ponto, por `definir-link-rastreavel`, do plugin `content`.
+Cada valor medido segue `definir-medicao-de-metrica`, ligado ao ponto.
+
 ## Problemas comuns
 
 ### Key result em porcentagem com absoluto disponível
@@ -290,6 +315,7 @@ o alvo mudou de 3.600 para 5.000 e o key result ganhou um comentário: "12/11/20
 
 ## Pegadinhas
 
+- Se a lista tira as datas do ciclo, ele troca o prazo da meta do ponto pelo fim do ano: grave as datas próprias e deixe o ciclo vazio.
 - A porcentagem de conclusão, o valor atual e o atingimento são calculados pela lista. Editar à mão quebra a conta.
 - As fórmulas do Passo 4 parecem um valor para gravar. Elas são a referência. Na fonte de dados, o progresso e o atingido já devem ser fórmula.
 - Num key result de redução, gastar zero parece não bater a meta quando a lista divide o valor atual pelo valor-alvo. O sentido e a base mudam a conta.
