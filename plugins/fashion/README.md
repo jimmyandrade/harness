@@ -95,6 +95,7 @@ flowchart LR
   criar_croqui --> procurar_fonte_de_dados
   criar_croqui --> tratar_foto_de_moda
   criar_estampa --> definir_estampa
+  criar_estampa --> gerar_imagem_com_ia
   definir_aplicacao_textil --> anexar_arquivo_no_notion
   definir_aplicacao_textil --> definir_composicao_textil
   definir_aplicacao_textil --> definir_estampa

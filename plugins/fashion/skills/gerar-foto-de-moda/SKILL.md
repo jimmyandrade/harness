@@ -1,9 +1,9 @@
 ---
 name: gerar-foto-de-moda
-description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado sem manequim ou a foto com pessoa modelo, preservando peça e identidade. Usada quando a foto pedida ainda não existe. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
+description: Cria uma imagem nova de uma peça ou look a partir de fotos reais, como o produto isolado, o lookbook ou o estilo de vida para a loja, preservando peça e identidade. Usada quando a foto pedida ainda não existe ou o produto só tem o álbum. NÃO serve para ajustar foto pronta nem para registrar ou publicar.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.10.0"
   related:
     - gerar-imagem-com-ia
     - definir-tecido
@@ -41,9 +41,17 @@ As habilidades do plugin `photos` citadas aqui só existem com ele instalado. Se
 
 ### Passo 1
 
-Exija a foto da peça enviada pela pessoa, como anexo, do produto isolado ou de alguém usando. Sem ela, siga `procurar-fotos-do-produto` e peça os anexos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
+Exija a foto real da peça, do produto isolado ou de alguém usando. O anexo, a mídia bruta do produto e o álbum que a pessoa mandou ou que está ligado ao produto valem igual: leia os três antes de dizer que falta foto. Sem nenhum, siga `procurar-fotos-do-produto` e peça as fotos antes de devolver uma imagem. A foto amadora é matéria-prima, não a imagem final: não a reprove por fundo, luz, parede, enquadramento, simetria ou caimento no manequim, e não assuma que há estúdio, manequim ideal ou fotógrafo.
 
 Antes de tratar ou gerar, confira que cada foto que entra no trabalho já está cadastrada como mídia bruta, ligada ao produto: a de origem e cada referência, inclusive a que vem do álbum de outro produto, como o detalhe de uma etiqueta. A que falta é cadastrada primeiro, por `cadastrar-midia-bruta`, e o tratamento só começa depois. A foto tratada aponta, na relação de origem, cada mídia bruta usada.
+
+Com o álbum, proponha o conjunto que falta sem esperar o pedido, e rode com o sim para o custo:
+
+- produto isolado, de frente e reto, e depois um por ângulo que o álbum mostra;
+- lookbook, a pessoa modelo do álbum em fundo limpo, quando a roupa e os acessórios fazem sentido num estúdio;
+- estilo de vida para a loja, a mesma pessoa num cenário de uso.
+
+O tipo que o álbum já tem pronto segue `tratar-foto-de-moda`. A foto em que a pessoa já usa a peça no lugar de uso, como a sunga na praia, é o estilo de vida pronto: não a leve ao fundo de estúdio, onde a roupa de banho e os óculos escuros ficam estranhos. O ângulo que nenhuma foto mostra não se gera: diga qual falta.
 
 Diga se a foto serve de referência e o que será corrigido. Peça uma foto complementar só do trecho que impede a leitura fiel da peça, com uma orientação simples e viável.
 
@@ -87,6 +95,8 @@ O recorte de um look pega pedaço de outra peça por cima, como a barra ou a eti
 
 Escolha a apresentação, vestida ou peça aberta, antes de gerar, e não misture geometria. A silhueta e a proporção vêm da foto no manequim, e a peça aberta serve a cor, o acabamento e o interior da gola, porque ela alarga e alonga o corpo e a barra sai comprida demais. Uma peça de base que afunila não vira base quadrada. Um detalhe que só existe com a peça aberta ou dobrada, como uma faixa cruzada, não entra na versão vestida: vestida, a faixa fica amarrada como cinto ou pendurada.
 
+O produto isolado sai de frente por padrão, mesmo que a melhor referência esteja de lado. Um detalhe da lateral aparece estreito na borda. Antes de repetir o detalhe no outro lado, ache no álbum uma foto que o mostre lá, inclusive a de outro look com a mesma peça; sem ela, pergunte.
+
 Nunca entregue só o fundo removido sobre a mesma silhueta torta. Reconstrua a apresentação como uma produção de moda faria: alinhe cós, fechamento, barra, mangas e ombros, centralize e equilibre a peça, sem alterar comprimento, largura, modelagem, volume, assimetria real, bolso, fechamento ou textura. Na dúvida se um desvio é da peça ou da montagem, pergunte.
 
 O pedido diz qual foto governa cada detalhe em que as duas diferem, como uma faixa amarrada no manequim e solta na peça aberta: “como na imagem 1” não basta.
@@ -103,6 +113,8 @@ Com pessoa modelo, a identidade é a restrição primária, acima da estética d
 
 Descreva no pedido e nas observações de fidelidade as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis. Sem fonte, pergunte, e não invente. A foto de rosto serve à identidade, a de corpo à pose e ao caimento, a de produto à fidelidade da peça e a de ambiente ao contexto, sem criar uma pessoa híbrida.
 
+O cenário novo é genérico: nunca um lugar reconhecível ou um evento em que a pessoa não esteve. Em roupa de banho ou íntima, a pessoa modelo é adulta, a pose e o enquadramento são de catálogo, sem erotizar, e a peça cobre o que cobre na foto real.
+
 Se a ferramenta não preservar o rosto, reduza a ambição: ambiente original, enquadramento de torso, rosto parcial ou nova foto de frente. Ajuste de cabelo só com o aviso e o sim da pessoa, sutil, com fios da mesma cor, densidade e textura, sem peruca nem mudar o rosto.
 
 ### Passo 7
@@ -113,7 +125,7 @@ No conjunto de peças, todas as peças vendidas ficam claras na imagem, cada uma
 
 ### Passo 8
 
-Com duas versões ou mais, mostre a cartela que `gerar-imagem-com-ia` manda, sempre com a foto real da peça na primeira coluna. As linhas de detalhe trazem fechamento, bolsos, cantos de bolso, aviamentos, barra e etiqueta, e a resposta diz a diferença entre as versões e qual delas a peça real confirma.
+Com duas versões ou mais, mostre a cartela que `gerar-imagem-com-ia` manda, com o identificador em cada imagem e sempre com a foto real da peça na primeira coluna. As linhas de detalhe trazem fechamento, bolsos, cantos de bolso, aviamentos, barra e etiqueta, e a resposta diz a diferença entre as versões e qual delas a peça real confirma.
 
 Leia o modelo de saída `revisao-de-foto-de-moda` quando for gerar a saída. Revise por ele antes de salvar como aprovada e registre por ele, com o sim da pessoa ao que ele pede.
 
@@ -172,7 +184,8 @@ Usei as duas fotos como referência, disse no pedido qual governa a faixa, gerei
 
 ## Casos-limite
 
-- A foto vem sem anexo, só descrita: peça o anexo antes de gerar.
+- A foto vem só descrita, sem anexo, mídia bruta nem álbum: peça-a antes de gerar.
+- O álbum só tem cópia reduzida no cadastro: use o original do álbum na geração e diga quando ele não abriu.
 - A peça é transparente e a pessoa quer fundo preto: gere como teste e mantenha o padrão.
 - A ferramenta não preserva o rosto: enquadramento sem rosto ou nova referência, nunca identidade alterada.
 - Faltam as características de fotografia da peça no produto: diga a limitação, recomende o campo e não crie propriedade.

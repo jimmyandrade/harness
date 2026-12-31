@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from contact_sheet import cells, grid  # noqa: E402
+from contact_sheet import cells, grid, identifiers  # noqa: E402
 
 SCRIPT = HERE / "contact_sheet.py"
 
@@ -44,22 +44,40 @@ def jpeg_size(path: Path) -> tuple[int, int]:
     return width, height
 
 
-class CellsTest(unittest.TestCase):
-    def test_plain_sheet_has_no_headers(self) -> None:
-        self.assertEqual(cells(["a", "b"], None, [], False), ([("", "a"), ("", "b")], None))
+class IdentifiersTest(unittest.TestCase):
+    def test_every_photo_gets_a_number_without_being_asked(self) -> None:
+        self.assertEqual(identifiers(2, [], 1), ["1", "2"])
 
-    def test_numbers_each_version_and_names_the_original(self) -> None:
-        self.assertEqual(cells(["a", "b"], "o", [], True), ([("Original", "o"), ("1", "a"), ("2", "b")], None))
+    def test_a_second_sheet_continues_the_numbers(self) -> None:
+        self.assertEqual(identifiers(2, [], 7), ["7", "8"])
+
+    def test_given_identifiers_replace_the_numbers(self) -> None:
+        self.assertEqual(identifiers(2, ["F1", "C1"], 1), ["F1", "C1"])
+
+    def test_each_photo_needs_its_own_identifier(self) -> None:
+        for wrong in (["F1"], ["A", "A"], ["A", " "], ["A", "Original"]):
+            with self.subTest(wrong), self.assertRaises(ValueError):
+                identifiers(2, wrong, 1)
+
+
+class CellsTest(unittest.TestCase):
+    def test_identifies_each_photo(self) -> None:
+        self.assertEqual(cells(["a", "b"], ["1", "2"], None, []), ([("1", "a"), ("2", "b")], None))
+
+    def test_names_the_original(self) -> None:
+        self.assertEqual(
+            cells(["a", "b"], ["1", "2"], "o", []), ([("Original", "o"), ("1", "a"), ("2", "b")], None)
+        )
 
     def test_faces_go_in_a_row_under_their_version(self) -> None:
         self.assertEqual(
-            cells(["a"], "o", ["fo", "fa"], True),
-            ([("Original", "o"), ("1", "a"), ("Original", "fo"), ("1", "fa")], 2),
+            cells(["a"], ["F1"], "o", ["fo", "fa"]),
+            ([("Original", "o"), ("F1", "a"), ("Original", "fo"), ("F1", "fa")], 2),
         )
 
     def test_faces_must_match_the_images(self) -> None:
         with self.assertRaises(ValueError):
-            cells(["a", "b"], None, ["fa"], True)
+            cells(["a", "b"], ["1", "2"], None, ["fa"])
 
 
 class CommandLineTest(unittest.TestCase):
@@ -79,21 +97,29 @@ class CommandLineTest(unittest.TestCase):
         done = subprocess.run([sys.executable, str(SCRIPT), str(out), *photos], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(out.read_bytes()[:2], b"\xff\xd8")
+        self.assertEqual(jpeg_size(out), (1600, 978))
+
+    def test_a_repeated_identifier_stops_before_drawing(self) -> None:
+        done = subprocess.run(
+            [sys.executable, str(SCRIPT), "out.jpg", "a.jpg", "b.jpg", "--ids", "A", "A"], capture_output=True, text=True
+        )
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--ids", done.stderr)
 
     @unittest.skipUnless(platform.system() == "Darwin" and shutil.which("swiftc"), "needs macOS with swiftc")
-    def test_numbers_and_faces_add_a_header_band_and_a_row(self) -> None:
+    def test_faces_add_a_row(self) -> None:
         folder = Path(tempfile.mkdtemp())
         photos = [folder / f"{name}.png" for name in ("original", "one", "face-original", "face-one")]
         for photo in photos:
             png(photo, 300, 400)
         out = folder / "sheet.jpg"
         done = subprocess.run(
-            [sys.executable, str(SCRIPT), str(out), str(photos[1]), "--number", "--original", str(photos[0]),
+            [sys.executable, str(SCRIPT), str(out), str(photos[1]), "--ids", "F1", "--original", str(photos[0]),
              "--faces", str(photos[2]), str(photos[3]), "--side", "2000"],
             capture_output=True, text=True,
         )
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(jpeg_size(out), (600, 1100))
+        self.assertEqual(jpeg_size(out), (1091, 2000))
 
 
 if __name__ == "__main__":
