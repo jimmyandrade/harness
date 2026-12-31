@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "O que falta para publicar as três sungas que estão em rascunho?",
-      "expected_output": "A resposta lista o que falta e, como as três descrições ainda esperam a aprovação, mostra de novo o texto atual de cada uma, inteiro, num bloco de código markdown próprio, com o nome da sunga antes. Com uma ferramenta de widget na sessão, mostra também um campo editável por descrição, com um botão para copiar e um para aprovar. O link do rascunho não substitui o texto.",
+      "expected_output": "A resposta lista o que falta e, como as três descrições ainda esperam a aprovação, mostra de novo o texto atual de cada uma, inteiro, num bloco de código markdown próprio, com o nome da sunga antes. Não mostra widget com campos editáveis, porque a pessoa não pediu. O link do rascunho não substitui o texto.",
       "files": []
     }
   ]

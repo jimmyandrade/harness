@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - definir-vocabulario
     - procurar-fonte-de-dados
@@ -80,7 +80,7 @@ O título de SEO cabe em `Limite do título de SEO` e leva o nome do produto, o 
 
 Cada versão passa pelo vocabulário com `redigir-com-tom-de-voz`, inclusive o título, a meta descrição e o título da lista. Mostre o texto inteiro a cada pedido de aprovação, cada descrição num bloco de código `markdown` próprio, com o nome do produto antes do bloco e o número de caracteres do título de SEO e da meta descrição.
 
-Com a ferramenta de widget na sessão, mostre também um campo editável por descrição, com o texto atual, um botão para copiar e um para aprovar, para a pessoa fazer pequenas edições ali. O widget não substitui os blocos.
+Só quando a pessoa pedir para editar na tela, e com a ferramenta de widget na sessão, mostre também um campo editável por descrição, com o texto atual, um botão para copiar e um para aprovar. O widget não substitui os blocos, e o pedido vale só para aquela vez: o código dele é escrito de novo a cada exibição e gasta bem mais tokens que os blocos.
 
 Enquanto houver descrição pendente, toda resposta que a cita, inclusive a que só lista o que falta, mostra de novo o texto atual de cada uma. O link do rascunho ou do registro não substitui o texto.
 
@@ -129,7 +129,7 @@ Se você copiar do registro o nome comercial do tecido, um concorrente acha a fo
 Se você pedir a aprovação ou listar a pendência só com o link do rascunho, a pessoa precisa abrir cada produto ou procurar o texto na conversa, e não consegue fazer uma pequena edição.
 
 1. Mostre de novo cada descrição pendente no bloco dela, com o texto atual.
-2. Com a ferramenta de widget, mostre também os campos editáveis.
+2. Mostre os campos editáveis só se a pessoa pedir.
 
 ## Exemplos de entrada e saída
 
@@ -141,14 +141,14 @@ Li o produto, a coleção tsuRu, a foto aprovada e os arquétipos Jester 60%, Ma
 
 ### o que falta para publicar as três sungas?
 
-As três descrições ainda esperavam o sim. Listei o que faltava e mostrei de novo cada descrição num bloco `markdown`, com o nome da sunga antes. Mostrei também um widget com um campo editável para cada uma. A pessoa trocou uma palavra em uma delas: gravei o texto dela e mostrei esse bloco de novo.
+As três descrições ainda esperavam o sim. Listei o que faltava e mostrei de novo cada descrição num bloco `markdown`, com o nome da sunga antes, sem widget, porque a pessoa não pediu para editar na tela. Ela trocou uma palavra em uma delas: gravei o texto dela e mostrei esse bloco de novo.
 
 ## Casos-limite
 
 - O produto não tem foto aprovada: escreva só com o registro e diga que nenhum detalhe visual foi conferido.
 - O canal não diz se aceita texto rico: abra o campo, diga o que viu e proponha gravar o valor.
 - A pessoa aprova a descrição e muda depois uma palavra: troque só a palavra e mostre o texto inteiro de novo, no bloco dele.
-- A sessão não tem ferramenta de widget: mostre só os blocos e diga que a pessoa pode colar o texto editado.
+- A pessoa pede para editar na tela e a sessão não tem ferramenta de widget: mostre só os blocos e diga que a pessoa pode colar o texto editado.
 
 ## Pegadinhas
 
