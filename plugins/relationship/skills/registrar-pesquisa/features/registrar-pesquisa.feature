@@ -33,4 +33,4 @@ Funcionalidade: Registrar pesquisa
     Exemplo: Falta uma propriedade
       Dado que o banco só tem a propriedade do nome
       Quando a habilidade grava a pesquisa
-      Então ela põe os dados no corpo da página e sugere a propriedade que faria falta
+      Então ela põe os dados no corpo da página e propõe as propriedades que faltam, com nomes específicos

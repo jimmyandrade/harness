@@ -3,7 +3,7 @@ name: definir-fonte-de-dados
 description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista ou um campo entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - descrever-habilidade-ou-schema
     - procurar-fonte-de-dados
@@ -52,7 +52,20 @@ Um banco novo no Notion fica direto no espaço de equipe, sem página que o agru
 
 Mande o link do banco assim que ele existir, com o nome dele como texto clicável. Repita o link em toda resposta que cita o banco, e sempre junto do pedido de mover: um banco privado não aparece onde a pessoa procura. Um quadro de pergunta ou um botão não deixa clicar, então o link também vai no texto da resposta.
 
+### Passo 5
+
+O nome de uma propriedade nova diz de que valor se trata, sem depender da descrição: "Data de envio da resposta", e não "Data". Cada propriedade guarda um significado só. Se o valor muda de sentido conforme o tipo do registro, são duas propriedades.
+
+Mostre os nomes propostos à pessoa antes de criar. Renomear mantém os valores, e o mapeamento muda junto.
+
 ## Problemas comuns
+
+### Propriedade com nome genérico
+
+Se você criar uma propriedade chamada "Data", "Status" ou "Link", a pessoa pergunta de quê, e a descrição não aparece na tabela.
+
+1. Diga no nome o acontecimento ou a coisa a que o valor se refere.
+2. Leia o nome sozinho, sem a descrição. Se ainda cabe a pergunta "de quê?", troque-o.
 
 ### Nome do Notion no schema
 

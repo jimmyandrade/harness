@@ -33,6 +33,7 @@ flowchart LR
   end
   subgraph data["data"]
     anexar_arquivo_no_notion["anexar-arquivo-no-notion"]
+    definir_fonte_de_dados["definir-fonte-de-dados"]
     identificar_duplicata["identificar-duplicata"]
     procurar_fonte_de_dados["procurar-fonte-de-dados"]
     transcrever_audio_e_video["transcrever-audio-e-video"]
@@ -134,6 +135,7 @@ flowchart LR
   registrar_atendimento --> transcrever_audio_e_video
   registrar_pesquisa --> criar_formulario_de_pesquisa
   registrar_pesquisa --> definir_feedback_de_cliente
+  registrar_pesquisa --> definir_fonte_de_dados
   registrar_pesquisa --> procurar_fonte_de_dados
   registrar_pesquisa --> registrar_enquete
   registrar_pesquisa --> responder_pesquisa_de_feedback

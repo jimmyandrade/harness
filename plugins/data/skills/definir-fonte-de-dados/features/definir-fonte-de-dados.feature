@@ -25,6 +25,14 @@ Funcionalidade: Definir fonte de dados
       Então o dado vai para o campo de x-replaced-by
       E o campo legado só é apagado com o sim da pessoa
 
+  Regra: o nome da propriedade diz de que valor se trata
+
+    Exemplo: Propriedade de data
+      Dado que o banco precisa guardar quando a resposta de uma pesquisa foi enviada
+      Quando a habilidade propõe a propriedade
+      Então o nome é "Data de envio da resposta"
+      Mas não "Data"
+
   Regra: o banco criado chega com o link
 
     Exemplo: A pessoa precisa mover o banco
