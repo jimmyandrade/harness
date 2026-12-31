@@ -3,7 +3,7 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - usar-gerenciador-de-senhas
 ---
@@ -61,7 +61,7 @@ No navegador, procure nas requisições de rede a API que a página chama. Achad
 
 Antes de digitar no navegador, confira pela leitura da página ou por uma captura que o foco está no campo pretendido, como a busca já aberta. Num aplicativo de mensagens, o clique que não abriu a busca deixa o foco na caixa da conversa, e o Enter envia o texto em nome da pessoa. Prefira a URL de busca ou a leitura da página a digitar, e nunca aperte Enter sem essa conferência.
 
-Um texto enviado por engano é dito à pessoa na hora, com o lugar e o horário, e só é apagado com o sim dela, conferindo depois que sumiu. Uma tela de login segue `usar-gerenciador-de-senhas`.
+Um texto enviado por engano é dito à pessoa na hora, com o lugar e o horário, e só é apagado com o sim dela, conferindo depois que sumiu. A conta aberta no site, a troca de conta e a tela de login seguem `usar-gerenciador-de-senhas`, antes do primeiro clique.
 
 ### Passo 4
 

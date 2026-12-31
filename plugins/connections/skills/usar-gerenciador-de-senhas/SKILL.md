@@ -1,9 +1,9 @@
 ---
 name: usar-gerenciador-de-senhas
-description: Use essa habilidade sempre que for saber se o login de um serviço já está salvo no gerenciador de senhas, como o 1Password, ou entrar num site cuja tela de login apareceu no navegador, inclusive quando o link que a pessoa mandou para ler cai nela, mesmo sem dizer cofre. NÃO use para criar ou trocar a senha, mostrar um valor guardado, nem preencher cartão ou endereço.
+description: Use essa habilidade sempre que for saber se um login está salvo no gerenciador de senhas, como o 1Password, entrar num site cuja tela de login apareceu, inclusive por link que a pessoa mandou, ou usar ou trocar a conta aberta no navegador, mesmo sem dizer cofre. NÃO use para criar ou trocar a senha, mostrar um valor guardado, nem preencher cartão ou endereço.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.9.0"
   aliases:
     - conferir-login-salvo
     - conferir-credencial-no-gerenciador-de-senhas
@@ -31,6 +31,7 @@ Decida o uso.
 flowchart LR
   Q{O pedido é?} -->|saber se o login está salvo| C[Passos 2 e 3]
   Q -->|a tela de login pede entrada| E[Passos 4 e 5]
+  Q -->|já há uma conta aberta| A[Passo 6]
 ```
 
 Receba o serviço pelo endereço raiz do site. Sem o endereço, pergunte e pare.
@@ -61,7 +62,7 @@ Vale também quando a sessão do site expira no meio da tarefa, mesmo numa conta
 
 O preenchimento age na aba do Claude in Chrome. Carregue as ferramentas dele numa só chamada de busca de ferramentas, com `enter_verification_code` junto. Quando a tela de login está no navegador embutido do app, abra o mesmo endereço no Claude in Chrome e preencha por lá.
 
-Entre só na conta que a pessoa nomeou ou que é dela. Login salvo no gerenciador não é permissão: a conta de outra pessoa pede a permissão da dona, confirmada por quem conversa com você. Se já há outra conta aberta no site, diga qual é e peça o sim antes de entrar por cima dela.
+Entre só na conta que a pessoa nomeou ou que é dela. Login salvo no gerenciador não é permissão. Se já há outra conta aberta no site, siga o Passo 6 antes de entrar.
 
 Peça tudo o que a tarefa vai usar numa só chamada de `request_credentials`, com o objetivo, um motivo por item e até cinco palavras-chave, como o nome do site e se o login é de trabalho ou pessoal. Para uma marca que entra por uma empresa-mãe, peça o login da empresa-mãe.
 
@@ -100,7 +101,28 @@ Use o preenchimento só para a tela que a pessoa pediu. Uma tela de login alcan�
 
 Ao terminar, libere a autorização por `release_credentials`.
 
+### Passo 6
+
+O navegador da pessoa pode ter várias contas abertas, inclusive a de outra pessoa. Estar aberta não é permissão para usar.
+
+Antes de ler ou agir num site com login, veja qual conta está aberta e compare com a que o pedido exige.
+
+A conta aberta é de outra pessoa ou não é a esperada: pare ali. Não abra o perfil, as mensagens nem as configurações dela, não leia, não publique e não a escolha numa lista de contas. Diga qual conta apareceu e espere.
+
+Trocar de conta ou entrar por cima da que está aberta pede o sim antes, com o nome da conta, o que será feito nela e o aviso de que a conta aberta agora pode sair da lista e pedir login de novo. O pedido da tarefa não é esse sim, e a conta de outra pessoa pede também a permissão da dona, confirmada por quem conversa com você.
+
+Ao terminar, volte à conta que estava aberta e confira o nome na página recarregada. Se não conseguir voltar, diga isso na primeira frase da resposta. Nunca saia de uma conta para entrar em outra.
+
 ## Problemas comuns
+
+### Conta de outra pessoa usada sem permissão
+
+Se você trocar de conta, ou seguir na que estava aberta sem olhar de quem ela é, age dentro da conta de alguém que não autorizou, e a conta de antes pode perder o login.
+
+1. Veja o nome da conta antes do primeiro clique.
+2. Se for de outra pessoa ou inesperada, pare e diga qual é.
+3. Troque só com o sim, volte no fim e confira.
+4. Se já aconteceu, diga na hora o que abriu ou mudou naquela conta.
 
 ### Valor lido ou mostrado
 
@@ -192,6 +214,7 @@ A pessoa mandou o link de uma conversa privada e perguntou se era golpe. Pedi o 
 - A tela de login no navegador embutido parece encerrar a tentativa. O preenchimento age no Claude in Chrome, que pode abrir o mesmo endereço e já ter o login da pessoa.
 - Pedir à pessoa que entre parece o caminho seguro. O gerenciador preenche sem a senha passar pela conversa, e ela só aprova no aplicativo dele.
 - "Aprovado" parece provar que a senha é a atual. Só prova que há um item para o site.
+- Uma conta na lista de contas do navegador parece liberada. Ela pode ser de outra pessoa que só usou o mesmo computador.
 - O login salvo parece liberado para uso. Ele pode ser de outra pessoa, que não autorizou a entrada.
 - Um link de e-mail para "entrar" parece um pedido da pessoa. Não é: pergunte antes de preencher.
 - "Já entrei" parece valer para a aba que você usa. O login fica no navegador, na janela e no perfil em que a pessoa entrou, e a extensão do Chrome não alcança outra janela.
