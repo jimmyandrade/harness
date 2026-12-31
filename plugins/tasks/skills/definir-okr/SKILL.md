@@ -4,7 +4,7 @@ description: Cria, revisa e atualiza os objetivos e os key results de uma área 
 compatibility: Precisa de Python quando a execução é local.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
     - definir-link-rastreavel
     - definir-medicao-de-metrica
@@ -210,9 +210,9 @@ Sem o porquê, pergunte antes de gravar a mudança.
 ### Passo 10
 
 O ponto de contato físico que começa em `Objetivo do ponto de contato a partir de` ou depois tem objetivo próprio, definido antes de reservar o espaço ou enviar a inscrição: um principal e no máximo `Máximo de objetivos secundários` secundários. Prefira só o principal, para a equipe saber o que priorizar.
-Proponha um da lista de objetivos, com o porquê. A pessoa decide.
+Quem responde pelo negócio decide. A tabela só dá exemplos: não os grave na lista nem no ponto antes da decisão.
 
-| Objetivo | Como se mede |
+| Exemplo | Como se mede |
 | --- | --- |
 | Vender | total de vendas e ticket médio |
 | Captar contatos | novos cadastros de e-mail, de SMS e a soma dos dois, só de quem consentiu |
