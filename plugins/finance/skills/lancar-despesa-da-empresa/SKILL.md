@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.1"
+  version: "0.21.0"
   aliases:
     - definir-despesa
     - lancar-despesa
@@ -195,6 +195,9 @@ Erro de arquivo não encontrado exige conferir a referência original e usar o f
 Anexo que não aparece no registro salvo, ou envio que a rede bloqueou, segue `contornar-falha-de-ferramenta`, do plugin `connections`: diga o motivo e o que liberar, e a despesa não segue como comprovada.
 Ao complementar, mantenha as evidências e os dados confirmados, e pergunte sobre conflito antes de sobrescrevê-los. Uma transação ainda em processamento não equivale a conciliação concluída; uma cobrança sem confirmação não equivale a pagamento.
 
+Com a propriedade de participação de IA no mapeamento, marque nela o que você fez: a opção de criação ao criar o lançamento, a de atualização ao mudar um que já existia.
+Mantenha a opção já marcada. O que você completa na execução que criou o lançamento não é atualização, e a leitura não marca nada. Sem a propriedade, siga sem criá-la.
+
 Todo comprovante fica na fonte de dados antes de ir por e-mail ou mensagem: grave, depois envie, e o anexo sai do arquivo da despesa.
 
 Pagamento numa moeda de `Moedas estrangeiras`: grave o valor na moeda estrangeira, o câmbio, a data e a fonte do câmbio, e o valor convertido na `Moeda`. Sem o câmbio na evidência, pergunte. Não invente o câmbio. A moeda de um valor lido com cifrão e sem sigla vem da ordem de `escrever-valor-monetario`.
@@ -275,8 +278,6 @@ Avisei que as duas chaves diferem por uma letra e que isso pode ser tentativa de
 
 - Compra de item controlável: `definir-ativo-imobilizado`, na mesma execução.
 - Falta conta de origem opcional, mas a identificação, a classificação e os dados financeiros estão sustentados: registre e entregue a pendência, sem adivinhar.
-- Valor, data e natureza da empresa estão confirmados, mas falta o que foi pago ou sua finalidade: procure no e-mail e nos registros relacionados. Só pergunte e aguarde, antes de gravar, o que a busca não responder.
-- A pessoa informa um valor diferente do que a evidência mostra: grave o da evidência e aponte a diferença. Não troque pelo valor informado.
 
 ## Pegadinhas
 
