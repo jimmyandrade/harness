@@ -428,6 +428,17 @@ test("the output style and the project model keep the short rule for a tool that
   }
 })
 
+test("a skill that uses an account open in the browser never switches it without a yes", () => {
+  const capture = readFileSync(join(ROOT, "plugins/content/skills/capturar-perfil-social/SKILL.md"), "utf8")
+  assert.doesNotMatch(capture, /está na lista, troque para ela/)
+  assert.match(capture, /peça o sim para trocar/)
+  const collect = readFileSync(join(ROOT, "plugins/content/skills/coletar-interacoes-do-instagram/SKILL.md"), "utf8")
+  assert.doesNotMatch(collect, /como a pessoal, troque pela regra/)
+  const passwords = readFileSync(join(ROOT, "plugins/connections/skills/usar-gerenciador-de-senhas/SKILL.md"), "utf8")
+  const rule = passwords.split(/^### Passo 6$/m)[1]?.split(/^## /m)[0] ?? ""
+  for (const part of [/qual conta está aberta/, /pare ali/, /pede o sim antes/, /permissão da dona/, /volte à conta/]) assert.match(rule, part)
+})
+
 test("the output style and the project model say when to learn from a run, for every skill (#887)", () => {
   for (const file of ["output-styles/responder-a-pessoa.md", "plugins/skill-authoring/assets/templates/agents-md.md"]) {
     const text = readFileSync(join(ROOT, file), "utf8")

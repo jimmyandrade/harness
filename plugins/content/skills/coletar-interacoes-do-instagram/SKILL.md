@@ -4,7 +4,7 @@ description: Coleta e registra quem viu, curtiu, respondeu à caixinha ou votou 
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - capturar-perfil-social
     - contornar-falha-de-ferramenta
@@ -63,7 +63,7 @@ O espelhamento do celular é o último recurso automático: cada tela é uma ima
 
 ### Passo 3
 
-Abra a rede no navegador em que a pessoa já entrou com a conta dona do story. Confira o nome da conta aberta antes de ler: se for outra, como a pessoal, troque pela regra do Passo 2 de `capturar-perfil-social`, com a conta dona do story como `Conta para ler`. Sem ela, proponha o login e espere: outra conta não vê quem interagiu, e a lista vazia não quer dizer que ninguém viu.
+Abra a rede no navegador em que a pessoa já entrou com a conta dona do story. Confira o nome da conta aberta antes de ler: se for outra, como a pessoal de alguém, não navegue por ela e siga o Passo 2 de `capturar-perfil-social`, que pede o sim antes de trocar, com a conta dona do story como `Conta para ler`. Sem ela, proponha o login e espere: outra conta não vê quem interagiu, e a lista vazia não quer dizer que ninguém viu.
 
 Com a conta certa, leia pelo script de `Scripts disponíveis`. Não é preciso abrir o story. Uma tela de login segue `usar-gerenciador-de-senhas`.
 
