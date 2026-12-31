@@ -4,11 +4,13 @@ description: Monta, confere e acompanha um anúncio pago em rede social, como tu
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - contornar-falha-de-ferramenta
     - definir-campanha-de-conteudo
+    - definir-fonte-de-dados
     - definir-grafia
+    - definir-medicao-de-metrica
     - formalizar-decisao
     - publicar-catalogo-nos-canais
 ---
@@ -33,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Prefixo do ID do post": ""
 ```
 
-As habilidades dos plugins `meetings` e `retail` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o `meetings`, peça o sim na própria conversa.
+As habilidades dos plugins `data`, `meetings`, `retail` e `tasks` citadas aqui só existem com eles instalados. Sem um deles, pule essa parte e diga qual plugin falta. Não invente a regra dela. Sem o `meetings`, peça o sim na própria conversa.
 
 ## Instruções
 
@@ -115,15 +117,28 @@ Diga se falta tocar em algo. O botão com número que continua na tela é de out
 
 ### Passo 9
 
+Registre o anúncio publicado na lista de anúncios do mapeamento de dados do projeto, com uma linha por anúncio. Rascunho não entra. Leia as propriedades e a descrição de cada uma antes de gravar, porque a pessoa pode ter mudado a lista, e siga `definir-fonte-de-dados`. Cada dado vai na propriedade dele:
+
+- [ ] **Relações**: o post e a campanha de conteúdo.
+- [ ] **Decisão**: o objetivo, a verba total e por que fizemos, com a data.
+- [ ] **Cronologia**: o início, a primeira exibição e o fim, com a hora e o fuso.
+- [ ] **Público**: o local, o raio em km e os outros detalhes, separados.
+- [ ] **Conciliação**: o link e o nome exato da campanha, do conjunto e do anúncio na plataforma.
+- [ ] **Status**: o que a plataforma mostra.
+
+O gasto, as impressões e os outros resultados são medições, por `definir-medicao-de-metrica`, ligadas ao anúncio. Não os repita na linha nem no texto do que aprendemos. O corpo da página não recebe dado que tem propriedade. Dado sem propriedade vai na resposta, com a sugestão de criar uma. Sem a lista de anúncios, registre na campanha de `definir-campanha-de-conteudo` e diga que ela falta.
+
+### Passo 10
+
 Enquanto o anúncio roda, confira a entrega: umas horas depois do início e de novo antes da metade do período. "Ativo" diz que ele pode aparecer, e não que está aparecendo. Leia as impressões, as pessoas alcançadas, o gasto e a hora da leitura, com o dia de hoje no período do relatório.
 
 Diga de qual anúncio é o gasto, pelo post e pelas datas, e compare com a verba total. O valor é [aproximado e pode levar até 48 horas para fechar](https://www.facebook.com/business/help/1406571646230212). Se a pessoa viu alguns centavos a mais ou a menos, atualize a tela, diga os dois números e a hora, e explique o atraso.
 
 Com impressões e gasto perto de zero, avise na hora, com os números e o tempo que resta. Veja o que a plataforma aponta: análise pendente, saldo, limite de gastos, público pequeno, verba baixa e posicionamentos sem veiculação. Abra a lista deles: parceria com outro perfil, vídeo no meio do carrossel, proporção da arte e botão de mensagem podem fechar lugares. A causa que a tela não confirma vai como possível. Mudar verba, público ou data é decisão da pessoa.
 
-### Passo 10
+### Passo 11
 
-Depois do fim, leia o gasto, as visualizações e o resultado do objetivo, compare com a estimativa e registre na campanha, quando `definir-campanha-de-conteudo` tem uma.
+Depois do fim, leia o gasto, as visualizações e o resultado do objetivo e compare com a estimativa. Grave as medições e atualize a linha do anúncio: o status, a primeira exibição e o que aprendemos, com o que repetir ou mudar no próximo.
 
 ## Problemas comuns
 
@@ -187,6 +202,14 @@ Se você disser que a arte mudou porque a tela mostra "Criativo", pode errar. O 
 1. Abra o rascunho e compare campo por campo com a versão no ar.
 2. Diga só a diferença que você viu. Quem fez a mudança vai como desconhecido, se a tela não mostra.
 
+### Dado do anúncio no corpo da página
+
+Se você escrever no corpo da página os nomes da plataforma, o raio ou a hora da primeira exibição, ninguém filtra, ordena nem compara um anúncio com outro.
+
+1. Ponha cada dado na propriedade dele e deixe vazia a que você não sabe.
+2. Se a propriedade surgiu depois, leve o dado do corpo para ela e confira a gravação antes de tirar o texto.
+3. Não junte dois dados numa propriedade, como "a cidade e mais 40 km" no público.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -207,6 +230,7 @@ Respondi que não, porque o anúncio novo já estava publicado. Abri a lista: a 
 - O post não tem página no banco de conteúdos, ou o banco não tem ID: use a data de publicação no lugar do ID e diga o que falta. Não invente um número.
 - O post já está em anúncio e falta marcar uma peça: diga que não sabe se a plataforma deixa editar durante o anúncio, em vez de garantir.
 - O rascunho é de outra pessoa da conta, ou ainda não foi publicado nenhuma vez: pode ser trabalho em andamento. Pergunte de quem é antes de propor o descarte.
+- A primeira exibição não aparece na plataforma: deixe a propriedade vazia e diga a janela que você viu, como "entre 16h e 17h". Não grave a hora da sua leitura.
 - Uma leitura no navegador falha: siga `contornar-falha-de-ferramenta`.
 - O post tem música: diga que música protegida pode impedir o anúncio, mesmo sem aviso no rascunho.
 - A pessoa quer pôr mais saldo porque o anúncio quase não gasta: diga que saldo não resolve falta de entrega, e sugira esperar a próxima leitura.
