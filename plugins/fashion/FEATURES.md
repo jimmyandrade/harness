@@ -68,6 +68,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Spreads motifs with a seeded script that places each one at the emptiest point, draws it in the nine neighbor positions, and picks the seed with the most even space
   - Repeats in a straight, half-drop, or brick layout, and closes a continuous drawing by swapping its four quarters
   - Merges two or more layers in one tile, from a small and faded back to a large and opaque front, each with its own layout, scale, and opacity, taken from a design system token or a number
+  - Mixes any number of motifs in equal parts, keeps equal ones apart, and lets each one stay in a single layer or go to all of them
   - Checks the repeat from afar, so that no unplanned fan or row reaches the person
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
 - **Test Criteria**:

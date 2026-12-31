@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners, mergeLayers } from "./make_repeat.js";
+import { planPlacements, wrapCopies, assertFits, measureSpread, chooseSeed, tileCorners, mergeLayers, assignMotifs } from "./make_repeat.js";
 
 const options = { width: 600, height: 400, count: 12, motifs: 2, seed: 7 };
 const hasMagick = spawnSync("magick", ["-version"]).status === 0;
@@ -224,5 +224,69 @@ for (const layout of ["straight", "half-drop", "brick"]) {
       const placements = planPlacements({ ...tile, count: 16, motifs: 1, seed, scale: [1, 1] });
       assert.equal(measureSpread(placements, tile).overlap, 0);
     }
+  });
+}
+
+test("a motif stays in its layer, and one without a layer goes to all of them", () => {
+  const layers = assignMotifs({
+    motifs: [{ file: "a.png" }, { file: "b.png", layer: "front" }, { file: "c.png", layer: "back" }],
+    layers: [{ name: "back", count: 4 }, { name: "front", count: 2 }],
+  });
+  assert.deepEqual(layers.map((layer) => layer.motifs), [["a.png", "c.png"], ["a.png", "b.png"]]);
+});
+
+test("a list of layers keeps its own motifs", () => {
+  const layers = [{ count: 4, motifs: ["a.png"] }, { count: 2 }];
+  assert.deepEqual(assignMotifs(layers), layers);
+});
+
+test("a motif in an unknown layer is refused", () => {
+  assert.throws(() => assignMotifs({ motifs: [{ file: "a.png", layer: "middle" }], layers: [{ name: "back" }] }), /middle/);
+});
+
+test("two layers with the same name are refused", () => {
+  assert.throws(() => assignMotifs({ motifs: [{ file: "a.png" }], layers: [{ name: "back" }, { name: "back" }] }), /back/);
+});
+
+test("a layer that no motif reaches is refused", () => {
+  assert.throws(
+    () => assignMotifs({ motifs: [{ file: "a.png", layer: "back" }], layers: [{ name: "back" }, { name: "front" }] }),
+    /front/,
+  );
+});
+
+test("motifs share a layer in equal parts", () => {
+  const placements = planPlacements({ width: 800, height: 800, count: 15, motifs: 5, seed: 3, radii: [40, 50, 60, 50, 40] });
+  for (let motif = 0; motif < 5; motif += 1) assert.equal(placements.filter((placement) => placement.motif === motif).length, 3);
+});
+
+test("the report says which file each placement uses", { skip: !hasMagick }, () => {
+  const folder = mkdtempSync(join(tmpdir(), "repeat-"));
+  const [red, blue, tile, spec] = ["red.png", "blue.png", "tile.png", "layers.json"].map((name) => join(folder, name));
+  execFileSync("magick", ["-size", "40x40", "xc:red", red]);
+  execFileSync("magick", ["-size", "40x40", "xc:blue", blue]);
+  writeFileSync(spec, JSON.stringify({
+    motifs: [{ file: red }, { file: blue, layer: "front" }],
+    layers: [{ name: "back", count: 4 }, { name: "front", count: 4 }],
+  }));
+  const script = new URL("./make_repeat.js", import.meta.url).pathname;
+  const { layers } = JSON.parse(String(execFileSync("node", [script, "--width", "400", "--height", "400", "--layers", spec, "--out", tile])));
+  assert.deepEqual(layers.map((/** @type {any} */ layer) => [layer.name, layer.motifs]), [["back", [red]], ["front", [red, blue]]]);
+});
+
+for (const { motifs, least } of [{ motifs: 2, least: 0.65 }, { motifs: 5, least: 0.92 }]) {
+  test(`the closest neighbor among ${motifs} motifs is seldom the same one`, () => {
+    const mixed = Array.from({ length: 20 }, (_, seed) => {
+      const placements = planPlacements({ width: 800, height: 800, count: 20, motifs, seed, radii: Array(motifs).fill(50) });
+      return placements.map((placement) => {
+        const others = placements.filter((other) => other !== placement).map((other) => ({
+          motif: other.motif,
+          distance: Math.min(...wrapCopies(other, 800, 800).map((copy) => Math.hypot(copy.x - placement.x, copy.y - placement.y))),
+        }));
+        return others.reduce((closest, other) => (other.distance < closest.distance ? other : closest)).motif !== placement.motif;
+      });
+    }).flat();
+    const share = mixed.filter(Boolean).length / mixed.length;
+    assert.ok(share > least, String(share));
   });
 }

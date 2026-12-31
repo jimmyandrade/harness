@@ -4,7 +4,7 @@ description: Cria o desenho de uma estampa a partir de uma foto ou de uma base e
 compatibility: Precisa de Node.js e ImageMagick.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - definir-estampa
 ---
@@ -47,6 +47,8 @@ As bordas do motivo distribuído já se completam: o que sai pela direita entra 
 
 A cartela mostra a estampa repetida em três por três e, ao lado, a mesma repetição com o contorno de cada módulo e o módulo inteiro do meio destacado. Sem o contorno, a pessoa não sabe onde a repetição começa e não consegue conferir a emenda. Os arquivos da estampa saem sem o contorno.
 
+A estampa aceita um motivo ou vários, como as variações de um mesmo desenho. Recorte cada um à parte e deixe todos com a mesma altura, porque a escala multiplica o tamanho do arquivo. Eles entram em partes iguais, e os iguais ficam longe um do outro.
+
 Quando a pessoa pede camadas, profundidade ou elementos ao fundo, monte cada camada como o Passo 3 manda.
 
 Com `Entrega com IA` em `motivo distribuído`, entregue o motivo distribuído com a cartela e pare. Os filtros, a grade expandida e o arranjo da repetição esperam a pessoa pedir o raporte. O arranjo que ela já disse, como o de cada camada, entra agora.
@@ -63,6 +65,8 @@ flowchart LR
 ```
 
 Defina para cada camada o arranjo, a quantidade, a escala e a opacidade, do fundo para a frente. Sem escolha da pessoa, use duas: o fundo no reto e a frente no meio-salto. As faixas de escala não se cruzam, porque um elemento do fundo do tamanho de um da frente desfaz a distância.
+
+Com mais de um motivo, pergunte onde cada um entra: só numa camada, ou distribuído em todas. Sem resposta, distribua todos.
 
 A opacidade vem dos `Tokens de opacidade`: leia o valor na fonte e diga o nome do token na resposta. Sem token que sirva, ou quando a pessoa disser um valor, use o número, entre 0 e 1. O número que você escolheu vai marcado como sugestão. A camada da frente fica em 1.
 
@@ -168,6 +172,10 @@ Perguntei onde entrariam os filtros, expandi a grade, propus o meio-salto para e
 
 Fiz o fundo no reto, com flores pequenas na opacidade do token do design system, e a frente no meio-salto, com flores grandes e opacas. Entreguei um módulo só, que repete no reto, com a cartela.
 
+### mistura estas duas flores, a azul só no fundo
+
+Recortei as duas na mesma altura, fixei a azul na camada do fundo e distribuí a outra nas duas camadas.
+
 ## Casos-limite
 
 - A pessoa já tem o elemento recortado com a cor certa: comece no fundo.
@@ -189,10 +197,11 @@ Fiz o fundo no reto, com flores pequenas na opacidade do token do design system,
 
 ## Scripts disponíveis
 
-- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o arranjo do módulo e, por camada, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
+- `scripts/make_repeat.js`: distribui os motivos num módulo que sempre repete sem emenda, em uma camada ou mais. Devolve em JSON o arranjo do módulo e, por camada, o nome, os arquivos dos motivos, o arranjo, a opacidade, a semente, a maior sobreposição, a menor distância, o maior vazio e a posição, a escala e o ângulo de cada elemento. Com `--card`, faz a cartela. O teste é `scripts/make_repeat.test.js`.
 
 1. Motivo distribuído: `node scripts/make_repeat.js --width <px> --height <px> --count <n> --seed <n> --tries <n> --background <cor ou none> --out <módulo.png> --card <cartela.png> <motivo.png...>`. `--preview <três-por-três.png>` grava só a repetição, no tamanho original. `--tries` testa sementes seguidas e fica com a de espaço mais regular: comece com 100.
 2. Raporte: o mesmo comando com `--layout <straight, half-drop ou brick>`, que é o reto, o meio-salto ou o tijolinho. `--scale <mín,máx>` e `--rotation <graus>` mudam a variação.
 3. Camadas: o mesmo comando com `--layers <camadas.json>`, uma lista do fundo para a frente: `[{"layout":"straight","count":90,"scale":[0.3,0.4],"opacity":0.6,"motifs":["motivo.png"]},{"layout":"half-drop","count":22,"scale":[0.6,0.8],"motifs":["motivo.png"]}]`. `count` é a quantidade no módulo inteiro, par no meio-salto e no tijolinho de uma mistura. `seed` fixa a semente de uma camada já aprovada. O que faltar vem das opções do comando.
-4. Vista de longe: `magick <módulo.png> -background white -flatten -resize 300x300 +repage <pequeno.png>` e `magick -size 1500x1500 tile:<pequeno.png> <longe.png>`. Num módulo que repete no meio-salto ou no tijolinho, reduza a `--preview` em vez de usar `tile:`, que só repete no reto.
-5. Troca das quatro partes: `magick <módulo.png> -roll +<metade da largura>+<metade da altura> <trocado.png>`. O mesmo comando desfaz a troca.
+4. Motivo por camada: no lugar da lista, `{"motifs":[{"file":"a.png"},{"file":"b.png","layer":"frente"}],"layers":[{"name":"fundo",...},{"name":"frente",...}]}`. O motivo com `layer` fica só naquela camada, e o sem `layer` é distribuído em todas.
+5. Vista de longe: `magick <módulo.png> -background white -flatten -resize 300x300 +repage <pequeno.png>` e `magick -size 1500x1500 tile:<pequeno.png> <longe.png>`. Num módulo que repete no meio-salto ou no tijolinho, reduza a `--preview` em vez de usar `tile:`, que só repete no reto.
+6. Troca das quatro partes: `magick <módulo.png> -roll +<metade da largura>+<metade da altura> <trocado.png>`. O mesmo comando desfaz a troca.
