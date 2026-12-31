@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -48,7 +48,11 @@ Numa imagem de recorte, como um produto isolado, com fundo transparente, escreva
 
 ### Passo 3
 
-Com duas versões ou mais, entregue uma cartela, uma imagem só com a foto de referência e todas as versões lado a lado, sem esperar a pessoa pedir. Cada coluna leva o número fixo da versão, na ordem em que nasceu. A primeira linha mostra a imagem inteira, na mesma escala, e as seguintes, o recorte ampliado de cada detalhe em que elas diferem. Uma versão nova entra na cartela, e as anteriores ficam.
+Com duas versões ou mais, entregue uma cartela, uma imagem só com a foto de referência e todas as versões lado a lado, sem esperar a pessoa pedir. A primeira linha mostra a imagem inteira, na mesma escala, e as seguintes, o recorte ampliado de cada detalhe em que elas diferem. Uma versão nova entra na cartela, e as anteriores ficam.
+
+Toda cartela traz um identificador escrito junto de cada imagem, para a pessoa dar o feedback por ele, inclusive a cartela de uma imagem só e a que reúne as recomendadas. O identificador é o número da versão, na ordem em que nasceu. Com mais de um produto, uma ou duas letras do produto vêm antes, sem repetir entre produtos, como `F1` e `C1`, e a contagem segue de um tipo de foto para o outro.
+
+O identificador não se repete entre cartelas, e a mesma imagem mantém o dela em todas. A resposta e a pergunta usam os mesmos identificadores.
 
 Diga em palavras o que muda entre as versões e qual é fiel à referência, só depois de olhar o recorte ampliado: a miniatura esconde a diferença. Mande junto o link de cada versão e o modelo que a fez. A pessoa escolhe. A geração descartada também conta.
 
@@ -202,5 +206,5 @@ Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões
 - `google_flow.js`: roda na página do Google Flow.
 - Em `<pasta do plugin photos>/scripts/`: `receive-files` (receptor local) e `contact-sheet` (folha de comparação).
 
-1. `python3 <pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos>`.
+1. `python3 <pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py "<folha.jpg>" <fotos> --original "<foto real>" --ids <F1 F2 C1>`. Sem `--ids`, numera a partir de `--start`.
 2. `python3 -I scripts/alpha_from_pair.py --out "<imagem.png>" --crop <crop> <tile> "<sobre-branco.png>" "<sobre-preto.png>"`, com um `<tile>` e duas capturas por pedaço.
