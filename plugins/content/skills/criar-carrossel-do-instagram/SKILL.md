@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.9.1"
   models:
     - carrossel-do-instagram
   related:
@@ -167,7 +167,7 @@ Com `Habilidade de tom de voz` preenchida, os textos dos slides e a legenda segu
 Infira do pedido, do tema, do objetivo e do público o perfil autor e a persona, que segue os arquétipos da marca, e diga quais usou. Os arquétipos da marca vêm de `Arquétipos da marca`: os de peso acima de zero no banco que ele nomeia, ou a lista escrita nele. Vazio, ou banco fora do workspace conectado, siga `procurar-fonte-de-dados` para achar o banco. Sem banco, infira do perfil autor e anote como inferida.
 Sem segurança, pergunte antes de escrever, com as opções numa escolha única.
 
-A legenda segue `escrever-legenda-do-post`, com o limite de caracteres do formato. O carrossel leva exatamente 5 hashtags.
+A legenda segue `escrever-legenda-do-post`, com o limite de caracteres e a quantidade ideal de hashtags do registro do formato.
 Perfil institucional ou coletivo escreve em terceira pessoa e fala como marca, não como perfil pessoal.
 Perfil pessoal segue o tom da pessoa.
 

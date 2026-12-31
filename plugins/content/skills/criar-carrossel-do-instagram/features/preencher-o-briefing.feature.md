@@ -4,11 +4,19 @@
 
 ### Exemplo: Hashtags e eixo narrativo
 
-- Dado que a legenda está pronta
+- Dado que o registro do formato pede 5 hashtags
+- E a legenda está pronta
 - Quando a habilidade preenche a página do carrossel
-- Então a propriedade de hashtags tem exatamente 5
+- Então a propriedade de hashtags tem as 5 que o registro pede
 - E o eixo narrativo fica na propriedade dele
 - Mas nenhum dos dois aparece na legenda nem no conteúdo
+
+### Exemplo: A quantidade de hashtags muda no registro
+
+- Dado que alguém mudou a quantidade ideal no registro do formato
+- Quando a habilidade preenche a página do carrossel
+- Então ela usa a quantidade nova
+- Mas ninguém precisa mudar a habilidade
 
 ### Exemplo: Carrossel em collab
 

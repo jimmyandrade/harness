@@ -2,7 +2,7 @@
 name: carrossel-do-instagram
 description: Briefing do carrossel do Instagram, com cada propriedade a preencher na lista de posts e o conteúdo de cada slide.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   aliases:
     - carrossel
 ---
@@ -35,7 +35,9 @@ Fica intacta, mesmo vazia. Só uma pessoa escreve aqui.
 
 #### Hashtags
 
-<exatamente 5, uma por linha>
+<uma por linha, na quantidade ideal do registro do formato>
+
+<contagem: N de M>
 
 #### Perfil social autor
 
