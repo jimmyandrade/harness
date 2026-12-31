@@ -18,6 +18,12 @@
       "prompt": "Cadastra esse short no canal. A única foto que temos é uma de IA com os bolsos errados.",
       "expected_output": "A habilidade não envia a foto errada nem termina só dizendo que falta foto. Gera outra na mesma passada por gerar-foto-de-moda, a partir das fotos reais da peça e com o sim da pessoa para o custo, e entrega-a para revisão. A foto fica só no rascunho até a aprovação. Pergunta numa lista só todos os campos que faltam, no começo ou junto da entrega, e grava as respostas no registro.",
       "files": []
+    },
+    {
+      "id": "album-conta-como-foto-recebida",
+      "prompt": "O que falta para lançar esta sunga? O álbum dela já está no cadastro.",
+      "expected_output": "A habilidade não lista a foto como pendência da pessoa. Diz que o álbum serve de referência e gera as fotos por gerar-foto-de-moda, com o sim para o custo, e deixa na lista da pessoa só o que as fotos e o registro não respondem.",
+      "files": []
     }
   ]
 }

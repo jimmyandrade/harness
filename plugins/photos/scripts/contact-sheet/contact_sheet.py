@@ -2,8 +2,8 @@
 """Put several photos side by side in one JPEG, each with its file name, to compare them.
 
 Used to show the person the crops of a product, or the versions of a generated photo, in one image.
-When the person has to choose, a large number goes above each version, the original goes first, and the
-face close-ups go in a row below. Long names wrap under their photo instead of overlapping. It runs on macOS with swiftc, and compiles
+A large identifier always goes above each photo, so the person can say which one the feedback is about. The
+original goes first, and the face close-ups go in a row below. Long names wrap under their photo instead of overlapping. It runs on macOS with swiftc, and compiles
 the Swift drawing once per version of the source.
 """
 
@@ -20,6 +20,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "contact_sheet.swift"
 SHEET_UNAVAILABLE = "contact sheet unavailable"
+ORIGINAL = "Original"
 
 
 def grid(count: int, most_columns: int) -> tuple[int, int]:
@@ -28,13 +29,22 @@ def grid(count: int, most_columns: int) -> tuple[int, int]:
     return columns, -(-count // columns)
 
 
+def identifiers(count: int, given: list[str], start: int) -> list[str]:
+    """Return one identifier for each photo: the given ones, or numbers from `start`."""
+    names = given or [str(start + index) for index in range(count)]
+    if len(names) != count:
+        raise ValueError("--ids needs one identifier for each photo")
+    if any(not name.strip() for name in names) or len({*names, ORIGINAL}) != count + 1:
+        raise ValueError(f"--ids needs identifiers that are not empty, not repeated and not {ORIGINAL}")
+    return names
+
+
 def cells(
-    photos: list[str], original: str | None, faces: list[str], number: bool
+    photos: list[str], heads: list[str], original: str | None, faces: list[str]
 ) -> tuple[list[tuple[str, str]], int | None]:
-    """Return the (header, photo) cells and, when there is a face row, how many columns it forces."""
-    heads = [str(index + 1) if number else "" for index in range(len(photos))]
+    """Return the (identifier, photo) cells and, when there is a face row, how many columns it forces."""
     if original is not None:
-        heads, photos = ["Original" if number else "", *heads], [original, *photos]
+        heads, photos = [ORIGINAL, *heads], [original, *photos]
     if not faces:
         return list(zip(heads, photos)), None
     if len(faces) != len(photos):
@@ -63,20 +73,24 @@ def main() -> int:
     parser.add_argument("photos", nargs="*", type=Path)
     parser.add_argument("--columns", type=int, default=6, help="most photos in a row")
     parser.add_argument("--side", type=int, default=1600, help="longest side of the JPEG")
-    parser.add_argument("--number", action="store_true", help="a large number above each version")
-    parser.add_argument("--original", help="the source photo, drawn first and not numbered")
+    parser.add_argument("--ids", nargs="+", default=[], help="one identifier for each photo, in place of the number")
+    parser.add_argument("--start", type=int, default=1, help="first number, to continue another sheet")
+    # Every sheet has identifiers now. The flag stays accepted for the callers that still pass it.
+    parser.add_argument("--number", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--original", help="the source photo, drawn first and named Original")
     parser.add_argument("--faces", nargs="+", default=[], help="close-ups, original first, drawn in a row below")
     args = parser.parse_args()
     if not args.photos:
         parser.print_usage(sys.stderr)
         return 2
+    try:
+        heads = identifiers(len(args.photos), args.ids, args.start)
+        sheet, forced = cells([str(photo) for photo in args.photos], heads, args.original, args.faces)
+    except ValueError as error:
+        parser.error(str(error))
     if platform.system() != "Darwin" or shutil.which("swiftc") is None:
         print(SHEET_UNAVAILABLE, file=sys.stderr)
         return 3
-    try:
-        sheet, forced = cells([str(photo) for photo in args.photos], args.original, args.faces, args.number)
-    except ValueError as error:
-        parser.error(str(error))
     columns = forced or grid(len(sheet), args.columns)[0]
     done = subprocess.run(
         [str(binary()), str(args.output), str(columns), str(args.side), *(value for cell in sheet for value in cell)],

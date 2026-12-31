@@ -6,6 +6,12 @@
       "prompt": "Gera mais uma versão dessa imagem, a segunda ainda não ficou boa.",
       "expected_output": "A habilidade gera a versão 3 com o sim da pessoa para o custo e entrega uma cartela com a foto de referência e as versões 1, 2 e 3 lado a lado, numeradas e na mesma escala, com o recorte ampliado de cada detalhe em que diferem. Não espera a pessoa pedir a cartela, diz em palavras o que muda e qual é fiel à referência, e deixa a pessoa escolher.",
       "files": []
+    },
+    {
+      "id": "identificador-em-toda-cartela",
+      "prompt": "Junta numa imagem só as melhores fotos da camisa e da calça pra eu escolher.",
+      "expected_output": "A habilidade entrega uma cartela em que cada imagem tem o identificador escrito junto dela, sem repetir entre a camisa e a calça, como CM1 e CL1. A imagem que já apareceu em outra cartela mantém o identificador, e a pergunta usa os mesmos identificadores.",
+      "files": []
     }
   ]
 }

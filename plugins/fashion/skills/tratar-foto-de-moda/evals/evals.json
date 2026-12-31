@@ -6,6 +6,12 @@
       "prompt": "Trate esta foto da calça no manequim preto para publicar: <anexo>",
       "expected_output": "A habilidade aceita o manequim preto, analisa a peça e pergunta o que não está claro, como zíper ou botão. Reconstrói a apresentação alinhando cós, fechamento e barras sem mudar a modelagem, em PNG com fundo transparente, deixando o branco só para canal que não aceita transparência. Revisa resíduos de manequim e detalhes inventados antes de aprovar, e não entrega só o recorte.",
       "files": []
+    },
+    {
+      "id": "praia-vira-estilo-de-vida",
+      "prompt": "O álbum da sunga tem fotos da pessoa modelo na praia, de óculos escuros. O corte está esquisito. Deixe com cara de foto de moda.",
+      "expected_output": "A habilidade mantém a foto real e a praia, sem gerar imagem nem levar a pessoa a um fundo de estúdio. Parte do original em resolução cheia, corta com a peça inteira e sem cortar na articulação, nivela o horizonte e não retoca rosto nem corpo. Mostra o resultado como estilo de vida.",
+      "files": []
     }
   ]
 }
