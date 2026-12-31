@@ -66,7 +66,10 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Shows a labeled before and after of the piece before asking to swap a photo, and checks where the photo was already published
   - Delivers a story sequence as a table with the order, file, product tag, sticker, and a caption with an invitation for every story
   - Saves the final image as a lossless PNG at the exact size of the format, or as JPEG when the publishing API requires it, and checks it against `Aparelhos de publicação`
-  - Keeps each story sticker at the size and place of `Espaço das figurinhas nos Stories`, and fits the photo around it, with an empty drawn space and a version without it
+  - Keeps each story sticker at the size and place of `Espaço das figurinhas nos Stories`, and fits the photo around it, with an empty drawn placeholder that also names the file
+  - Leaves one file to publish in the media property of each story, and the other versions in the reference media property
+  - Names the product of the sticker, with its catalog link, in every story delivery
+  - Sends the sheet of pieces in the same message that asks for approval
   - Follows `Linha editorial das peças`, writes a deadline with its date, and tags only products in stock
   - Writes the feedback on each photo, and where it was published, in `Registro das fotos`, without removing what is there
 - **Test Criteria**:

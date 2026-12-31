@@ -9,11 +9,12 @@ Funcionalidade: Reservar na arte o lugar da figurinha do story
     Então a figurinha fica no tamanho e no lugar de "Espaço das figurinhas nos Stories"
     E é a foto que se recompõe em volta dela
 
-  Cenário: A vaga aparece para quem não vê a figurinha
+  Cenário: O placeholder aparece para quem não vê a figurinha
     Dado que a rede pode não mostrar a figurinha na web
-    Quando a habilidade desenha a vaga
-    Então a vaga é discreta, um pouco menor que a figurinha e sem palavra dentro
-    E a entrega traz também a versão sem vaga
+    Quando a habilidade desenha o placeholder
+    Então o placeholder é discreto, um pouco menor que a figurinha e sem palavra dentro
+    E o nome do arquivo termina em "placeholder"
+    E a versão sem placeholder fica como referência
 
   Cenário: Ainda não há medida da figurinha
     Dado que "Espaço das figurinhas nos Stories" não tem a medida dela
