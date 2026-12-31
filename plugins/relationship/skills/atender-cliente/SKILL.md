@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -158,6 +158,13 @@ Se você justificar a sugestão com o corpo dela, como em "pra quem tem ombros l
 
 1. Tire a frase sobre o corpo e deixe a sugestão com a qualidade do produto: "A nossa sugestão é este, que tem caimento amplo".
 2. Ofereça as medidas do produto para ela comparar com uma peça dela, sem apontar a parte do corpo.
+
+### Oferta que termina em cobrança
+
+Se você fechar a oferta com uma pergunta solta, como "Quer?", ela soa como súplica ou pressão pela resposta.
+
+1. Termine a oferta em afirmação: "A gente também pode te passar as medidas das duas".
+2. Precisa mesmo da resposta para seguir: faça a pergunta inteira, sobre o que falta saber, como o tamanho ou o dia.
 
 ### Tamanho dito na conversa e perdido
 
