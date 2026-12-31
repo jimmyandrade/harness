@@ -69,6 +69,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Repeats in a straight, half-drop, or brick layout, and closes a continuous drawing by swapping its four quarters
   - Merges two or more layers in one tile, from a small and faded back to a large and opaque front, each with its own layout, scale, and opacity, taken from a design system token or a number
   - Mixes any number of motifs in equal parts, keeps equal ones apart, and lets each one stay in a single layer or go to all of them
+  - Uses the single canonical file of each motif at any height, for the whole print or for one layer, with no resized copy to keep
   - Draws an edited list of placements as it is, so that one motif can move without a new draw of the whole print
   - Checks the repeat from afar, so that no unplanned fan or row reaches the person
   - Keeps a clean base of the motif and of the repeat, and derives blocks and variations from copies
@@ -78,6 +79,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - [x] What leaves one edge of the tile enters on the opposite one, in the three layouts
   - [x] Layers with different layouts share one tile, and only the faded layer loses opacity
   - [x] The output of a print draws the same print again, and an edited placement still closes at the edges
+  - [x] A motif file drawn at a given height matches a resized copy of it, and the output draws the same print again
   - [ ] A print made from a real photo is approved by the person
 
 ### definir-aviamento
@@ -232,6 +234,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Links the print to the fabric, never to the product or the variant, and registers a missing fabric with the fabric skill first
   - Reads the print database again and looks for a duplicate by name and motif before creating, and reuses a print that exists
   - Keeps the motif as a record that serves many prints when the project has a motif database, and as a field of the print when it does not, with no relation to an appliqué of the same motif
+  - Keeps a single canonical file for each motif, and records the height a layer used in the recipe instead of a resized copy
   - Records the recipe in properties, with one row for each motif in each layer of a print, counts the uses in the placements file, and explains what the seed is
   - Shows the exact list of missing properties and databases, and creates them only after the person agrees
   - Charges the person for the photo and the information of a new print, leaves it pending without the photo, and does not charge a print created before the project cutoff date
