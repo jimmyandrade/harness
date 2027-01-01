@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.21.0"
+  version: "0.21.1"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
@@ -172,7 +172,7 @@ Se você deixar a grade, as cores ou a modelagem só na memória ou na conversa,
 Se você gravar o histórico no corpo da página ou num comentário de propriedade, ele some do topo da página e quebra a linha do tempo.
 
 1. Grave na discussão da página.
-2. Deixe o corpo como está.
+2. Conversa antiga no corpo: copie-a para comentário e só a limpe com a ordem da pessoa.
 3. Se o fato tiver propriedade própria, como status ou valor, atualize a propriedade.
 
 ### Recusa só contada à pessoa
