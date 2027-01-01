@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.6.1"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -55,6 +55,8 @@ Toda cartela traz um identificador escrito junto de cada imagem, para a pessoa d
 O identificador não se repete entre cartelas, e a mesma imagem mantém o dela em todas. A resposta e a pergunta usam os mesmos identificadores.
 
 Diga em palavras o que muda entre as versões e qual é fiel à referência, só depois de olhar o recorte ampliado: a miniatura esconde a diferença. Mande junto o link de cada versão e o modelo que a fez. A pessoa escolhe. A geração descartada também conta.
+
+Mande também cada versão como arquivo de imagem na conversa, com o número dela no nome. O link do projeto, como o do Google Flow, só abre na conta que o criou: diga qual conta é.
 
 Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido equilibrando o que corrigir com o que deve ficar intacto.
 
@@ -185,7 +187,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### gere o produto isolado desta bermuda com fundo transparente
 
-Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões numeradas com o link de cada uma e, depois da escolha, baixei em 2K e conferi o canal alfa.
+Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões numeradas, cada uma como arquivo e com o link dela, e, depois da escolha, baixei em 2K e conferi o canal alfa.
 
 ## Casos-limite
 
@@ -196,6 +198,7 @@ Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões
 ## Pegadinhas
 
 - Até 14 imagens de referência por pedido. O script `google-flow` recusa mais que isso (`checkReferences`).
+- O link da versão abre para você e parece abrir para a pessoa. Em outra conta do Google, o Flow responde que o projeto não foi encontrado.
 - A ordem das imagens na lista da ferramenta parece fixa. Ela muda ao navegar: confira o link de cada versão.
 - Um fundo quadriculado na tela parece transparência. Pode ter sido desenhado, ou ser da página, como no editor do Flow: troque o fundo para saber.
 - A etiqueta bordada parece certa na miniatura. As letras saem mais regulares que as do bordado: diga isso à pessoa, em vez de repetir a edição.
