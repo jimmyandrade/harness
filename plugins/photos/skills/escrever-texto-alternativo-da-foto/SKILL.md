@@ -4,7 +4,7 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - escrever-texto-de-produto
     - escrever-link
@@ -38,6 +38,8 @@ Com pessoa modelo, o texto descreve as características do rosto e do corpo que 
 Peça que o registro não identifica, material que falta ou característica sem fonte: pergunte antes de gravar, com a imagem junto, em vez de chutar. Vale também num lote.
 
 O termo de ofício vem depois das palavras comuns, como “a faixa da cintura (cós)”.
+
+O lado da peça que aparece vai como substantivo, como "frente da camisa" ou "costas da camisa". A posição da câmera vai à parte, como "vista de cima". "De frente" e "de costas" não dizem o lado num texto que também diz a posição da câmera: "fotografada de cima, de frente" soa como duas posições de câmera.
 
 ### Passo 3
 
@@ -73,6 +75,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada peça visível tem o nome, o material e a cor do registro, sem nome comercial.
 - [ ] Com pessoa, só entram as características autorizadas.
 - [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
+- [ ] O lado da peça é um substantivo, e a posição da câmera vem à parte.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
 - [ ] Cada texto apareceu inteiro na resposta, com o link do registro, e nenhum foi gravado antes do sim.
 
@@ -125,6 +128,7 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
 - O rascunho local parece separar a peça do que aparece por dentro dela. Ele dá à peça a estampa do forro ou do acabamento que se vê pelo decote.
+- "De frente" parece dizer o lado da peça. Ao lado de "de cima", quem ouve entende a posição da câmera duas vezes.
 - A marca numa etiqueta parece pedir a cópia do que se lê. Em maiúsculas na peça, ela segue na grafia do cadastro, e o texto diz que aparece em maiúsculas.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.

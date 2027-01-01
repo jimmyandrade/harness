@@ -40,3 +40,10 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
     Quando o agente escreve o texto alternativo
     Então o texto traz a marca com a grafia do cadastro
     E diz que ela aparece em letras maiúsculas
+
+  Cenário: Lado da peça e posição da câmera no mesmo texto
+    Dado que a foto mostra a frente de uma peça aberta, vista de cima
+    Quando o agente escreve o texto alternativo
+    Então o lado da peça aparece como substantivo, como "frente da"
+    E a posição da câmera aparece à parte
+    E o texto não diz "de cima, de frente"
