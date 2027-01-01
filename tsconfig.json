@@ -14,6 +14,7 @@
   },
   "include": [
     ".github/scripts/sync-notion-pages/**/*.ts",
+    ".github/scripts/test-annotations*.ts",
     "plugins/*/skills/*/scripts/**/*.ts",
     "plugins/*/mcp/**/*.ts"
   ]

@@ -29,7 +29,7 @@ jobs:
           base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       - name: Run script tests
-        run: shopt -s nullglob; for test in scripts/*/test_*.py .github/scripts/test_*.py plugins/*/skills/*/scripts/test_*.py plugins/*/scripts/*/test_*.py; do .venv/bin/python "$test" || exit 1; done
+        run: shopt -s nullglob; for test in scripts/*/test_*.py .github/scripts/test_*.py plugins/*/skills/*/scripts/test_*.py plugins/*/scripts/*/test_*.py; do .venv/bin/python .github/scripts/annotate-unittest.py "$test" || exit 1; done
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:

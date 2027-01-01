@@ -18,7 +18,7 @@
   "scripts": {
     "build": "tsc -p vocabulary/tsconfig.build.json",
     "prepare": "npm run build",
-    "test": "node --import ./scripts/test-temp-folder/use-run-folder.ts --test \"scripts/**/*.test.ts\" \".github/scripts/**/*.test.ts\" \"plugins/*/scripts/*/*.test.js\" \"plugins/*/skills/*/scripts/*.test.js\" \"plugins/*/skills/*/scripts/*.test.ts\" \"plugins/*/mcp/**/*.test.ts\""
+    "test": "node --import ./scripts/test-temp-folder/use-run-folder.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./.github/scripts/test-annotations.ts --test-reporter-destination=stdout \"scripts/**/*.test.ts\" \".github/scripts/**/*.test.ts\" \"plugins/*/scripts/*/*.test.js\" \"plugins/*/skills/*/scripts/*.test.js\" \"plugins/*/skills/*/scripts/*.test.ts\" \"plugins/*/mcp/**/*.test.ts\""
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "exports": {
