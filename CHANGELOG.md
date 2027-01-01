@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.23.0](https://github.com/jimmyandrade/harness/compare/v2.22.0...v2.23.0) (2027-01-01)
+
+
+### Features
+
+* **definir-feedback-de-cliente:** stop comments from repeating the record ([#2462](https://github.com/jimmyandrade/harness/issues/2462)) ([c62d0ca](https://github.com/jimmyandrade/harness/commit/c62d0ca3bd7e77cb4c08ada1eb7c35c0f0ef6436))
+* **gerar-imagem-com-ia:** follow the object's proportion and judge small text in the downloaded file ([#2467](https://github.com/jimmyandrade/harness/issues/2467)) ([fb59f2d](https://github.com/jimmyandrade/harness/commit/fb59f2d6ce27d4e56e09d54aa43f023a42fabb5f))
+
+
+### Bug Fixes
+
+* **atualizar-branch-do-pull-request:** check the remote head before replacing a branch ([#2472](https://github.com/jimmyandrade/harness/issues/2472)) ([56af3f7](https://github.com/jimmyandrade/harness/commit/56af3f7026d912d0a4fafcd5ca68f2dd147725af))
+* **cadastrar-foto-de-moda:** keep the material trade name out of the alt text ([#2468](https://github.com/jimmyandrade/harness/issues/2468)) ([c94950d](https://github.com/jimmyandrade/harness/commit/c94950dc6cc8018cecbd7ea4c5ce131ad6ec339f))
+* **cadastrar-foto-de-moda:** name the retail plugin in the alt text rule ([#2469](https://github.com/jimmyandrade/harness/issues/2469)) ([ff82537](https://github.com/jimmyandrade/harness/commit/ff82537a8faa1719379f49af8157408bffd18862))
+* **definir-negociacao:** copy an old conversation before clearing the page body ([#2466](https://github.com/jimmyandrade/harness/issues/2466)) ([3ec2300](https://github.com/jimmyandrade/harness/commit/3ec230013a8df6e228e5ae312de3b41ccb775b51))
+* **gerar-imagem-com-ia:** never generate on a flat color, so the photo serves any layout ([#2463](https://github.com/jimmyandrade/harness/issues/2463)) ([d9c73c2](https://github.com/jimmyandrade/harness/commit/d9c73c2282eb2daa858700be5dfd2a16c10ef2f0))
+
 ## [2.22.0](https://github.com/jimmyandrade/harness/compare/v2.21.0...v2.22.0) (2027-01-01)
 
 
