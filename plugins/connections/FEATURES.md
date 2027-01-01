@@ -4,7 +4,7 @@ locale: en
 
 # connections
 
-Skills of the `connections` plugin, to reach a service and sign in to it: the MCP server, the command line, the API, or the browser when a tool fails, and the password manager. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
+Skills of the `connections` plugin, to reach a service and sign in to it: the MCP server, the command line, the API, the browser, or an iPhone app on the mirrored screen when a tool fails, and the password manager. How they relate is in `README.md`, in this folder. The output models that only its skills use live in `assets/templates/`, as ADR 0041 decides.
 
 ## Features
 
@@ -19,6 +19,19 @@ Skills of the `connections` plugin, to reach a service and sign in to it: the MC
   - Calls the API a page uses instead of driving the browser, checks the focus before typing, and proposes the missing CLI, API, MCP, or skill once per service
 - **Test Criteria**:
   - [x] The skill is present at that path
+
+### usar-espelhamento-do-iphone
+- **Stability**: experimental
+- **Description**: Find an item, read a screen, or copy a link in an iPhone app through iPhone Mirroring on the Mac, when no other means has the data
+- **Properties**:
+  - Lives at `plugins/connections/skills/usar-espelhamento-do-iphone/SKILL.md`
+  - Starts in the background and asks for the full screen only when typing or scrolling has no effect
+  - Reads the term the app searched before it accepts an empty result
+  - Compares the open item with the record, and never saves the link of a similar item
+  - Stops when the person picks up the iPhone, and at a password, a code, or a login screen
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A share link is copied from a real app and saved in its record
 
 ### usar-gerenciador-de-senhas
 - **Stability**: experimental
