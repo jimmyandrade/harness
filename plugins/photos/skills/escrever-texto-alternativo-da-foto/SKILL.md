@@ -4,7 +4,7 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.1.4"
   related:
     - escrever-texto-de-produto
     - escrever-link
@@ -63,6 +63,8 @@ Mostre cada texto alternativo inteiro no corpo da resposta, em texto corrido, se
 
 Diga o que no texto veio só da imagem, e não do registro, para a pessoa conferir antes do sim.
 
+Quando a resposta aponta um problema entre o texto e a imagem, ou algo visto de passagem numa imagem, ela leva a imagem junto, sem esperar o pedido. Uma imagem vai como arquivo. Mais de uma vai numa cartela numerada, com o nome de cada registro na ordem dos números, pela ferramenta de envio de arquivo da sessão.
+
 Grave só o texto mostrado, depois do sim, no campo de texto alternativo do registro da imagem. O que mudar depois volta à pessoa. Num lote, mostre todos na mesma resposta e peça um sim só.
 
 Quando a peça é renomeada ou o material dela muda no registro, revise o texto alternativo de todas as imagens dela.
@@ -77,6 +79,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
 - [ ] O lado da peça é um substantivo, e a posição da câmera vem à parte.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
+- [ ] Cada problema apontado numa imagem foi com a imagem ou a cartela numerada.
 - [ ] Cada texto apareceu inteiro na resposta, com o link do registro, e nenhum foi gravado antes do sim.
 
 ## Problemas comuns
@@ -133,6 +136,7 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
+- O problema descrito em palavras parece bastar. Sem a imagem ao lado, a pessoa não consegue julgar e pede a cartela.
 - O sim a um conjunto de textos parece confirmar cada detalhe. O trecho que veio só da imagem continua sem fonte: diga qual é.
 
 ## Scripts disponíveis

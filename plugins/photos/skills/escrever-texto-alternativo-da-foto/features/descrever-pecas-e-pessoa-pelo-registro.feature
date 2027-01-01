@@ -47,3 +47,9 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
     Então o lado da peça aparece como substantivo, como "frente da"
     E a posição da câmera aparece à parte
     E o texto não diz "de cima, de frente"
+
+  Cenário: Problema apontado em várias imagens
+    Dado que o agente achou diferença entre o texto e a imagem em mais de um registro
+    Quando ele conta os problemas à pessoa
+    Então a resposta leva uma cartela numerada das imagens
+    E o nome de cada registro aparece na ordem dos números
