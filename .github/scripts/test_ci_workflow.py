@@ -6,7 +6,7 @@ import re
 import unittest
 from pathlib import Path
 
-WORKFLOW = (Path(__file__).resolve().parents[1] / "workflows" / "ci.yml").read_text(encoding="utf-8")
+WORKFLOW = (Path(__file__).resolve().parent.parent / "workflows" / "ci.yml").read_text(encoding="utf-8")
 
 CHECKS = (
     "Check skills",
