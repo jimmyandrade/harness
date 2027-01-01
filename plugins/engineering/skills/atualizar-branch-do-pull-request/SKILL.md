@@ -3,7 +3,7 @@ name: atualizar-branch-do-pull-request
 description: Use essa habilidade sempre que for enviar um commit novo a uma branch que já tem pull request, ou ela estiver atrás da base, tiver conflito ou precisar de rebase, mesmo sem dizer rebase. NÃO use para abrir o PR, fazer o primeiro push nem mesclar (use criar-pull-request).
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.11.1"
   related:
     - criar-pull-request
     - atender-revisao-de-pull-request
@@ -56,6 +56,8 @@ O que não segue é ajustado no mesmo PR, antes do envio.
 ### Passo 3
 
 Se a branch já foi publicada, o push comum é recusado, porque a história local e a do GitHub divergiram.
+Antes do rebase e de novo antes do envio, leia no GitHub o commit da branch e compare com o que a sua história já tem. Commit a mais, como o do botão que atualiza a branch, é de outra pessoa até prova em contrário: pare, traga-o e peça a autorização de novo.
+O envio leva esse commit no `--force-with-lease`. Sem ele, um `git fetch` anterior atualiza a referência local e o envio substitui o commit que você não viu.
 Substitua a branch no GitHub pela história reescrita só depois que a pessoa autorizar, e só nessa branch.
 A habilidade que chamou esta pode já trazer a autorização, como `atender-revisao-de-pull-request`.
 Na resposta, diga que a branch publicada ganha os commits novos, a `Branch base` não muda, e a substituição só segue se ninguém enviou commit novo nessa branch desde a última leitura.
@@ -97,6 +99,14 @@ Se você receber do CI o erro `metadata.aliases must include <skill>` numa skill
 2. Atualize com rebase, pelo Passo 2, e rode a checagem de skills com a base e o cabeça do rebase.
 3. Não acrescente o alias.
 
+### Commit de outra pessoa substituído
+
+Se você buscar o remoto e enviar com `--force-with-lease` sem o commit, a conferência passa, e o commit que outra pessoa enviou some da branch.
+
+1. Leia o commit da branch no GitHub e compare com o que você enviou ou rebaseou.
+2. Diferente, pare e mostre o commit à pessoa.
+3. Envie com o commit lido no `--force-with-lease`.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -121,7 +131,7 @@ A branch tinha PR aberto e a base avançou com um PR vizinho. Atualizei com reba
 - `gh pr list --repo <Repositório> --head <branch> --state all --json number,state`: estado do PR no Passo 1.
 - `gh api -X POST repos/<Repositório>/branches/<branch>/rename -f new_name=<tipo>/<descrição>`: renomeia a branch no Passo 1 e fecha o PR.
 - `git fetch origin && git rebase origin/<Branch base>`: Passo 2.
-- `git push --force-with-lease origin <branch>`: Passo 3, só com autorização. Não substitui a `Branch base`.
+- `git push --force-with-lease=<branch>:<commit lido no GitHub> origin <branch>`: Passo 3, só com autorização. Não substitui a `Branch base`.
 - `[ "$(gh pr view <branch> --repo <Repositório> --json state -q .state)" = OPEN ] && <push>`: push numa branch com PR, no Passo 1, que só envia com o PR aberto.
 
 1. Confira o estado do PR, atualize com rebase, resolva os conflitos, atenda a revisão do PR e substitua a branch publicada com autorização.
