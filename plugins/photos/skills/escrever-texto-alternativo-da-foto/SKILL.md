@@ -4,7 +4,7 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.5"
+  version: "0.1.6"
   related:
     - escrever-texto-de-produto
     - escrever-link
@@ -63,9 +63,11 @@ Mostre cada texto alternativo inteiro no corpo da resposta, em texto corrido, se
 
 Diga o que no texto veio só da imagem, e não do registro, para a pessoa conferir antes do sim.
 
-Quando a resposta aponta um problema entre o texto e a imagem, ou algo visto de passagem numa imagem, ela leva a imagem junto, sem esperar o pedido. A imagem sozinha não mostra o que ajustar: ao lado de cada imagem vão o que precisa de ajuste, o texto de hoje inteiro e a sugestão inteira.
+Quando a resposta aponta um problema entre o texto e a imagem, ou algo visto de passagem numa imagem, ela leva a imagem junto, sem esperar o pedido. A imagem sozinha não mostra o que ajustar: ao lado de cada imagem vão o status dela no registro, como aprovada, reprovada ou por revisar, o que precisa de ajuste, o texto de hoje inteiro e a sugestão inteira.
 
 Monte isso numa cartela numerada, com o nome de cada registro, pelo script da cartela, e envie-a pela ferramenta de envio de arquivo da sessão. Sem sugestão pronta, como quando falta uma decisão da pessoa, a cartela diz isso no lugar dela. A sugestão da cartela ainda não foi gravada: o sim vem depois.
+
+Numa imagem gerada que ainda não foi aprovada, compare a forma de cada peça, como a gola, com a mídia original antes de sugerir o texto. A diferença é erro da imagem: mostre a imagem ao lado da original, diga isso à pessoa e não escreva a forma errada no texto.
 
 Grave só o texto mostrado, depois do sim, no campo de texto alternativo do registro da imagem. O que mudar depois volta à pessoa. Num lote, mostre todos na mesma resposta e peça um sim só.
 
@@ -81,7 +83,8 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
 - [ ] O lado da peça é um substantivo, e a posição da câmera vem à parte.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
-- [ ] Cada problema apontado numa imagem foi numa cartela com a imagem, o texto de hoje e a sugestão.
+- [ ] Cada problema apontado numa imagem foi numa cartela com a imagem, o status dela, o texto de hoje e a sugestão.
+- [ ] A forma das peças de uma imagem gerada sem aprovação foi comparada com a mídia original.
 - [ ] Cada texto apareceu inteiro na resposta, com o link do registro, e nenhum foi gravado antes do sim.
 
 ## Problemas comuns
@@ -138,7 +141,8 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
-- O problema descrito em palavras parece bastar, e a cartela só de imagens também. Sem a imagem, o texto de hoje e a sugestão lado a lado, a pessoa não vê o que muda.
+- O problema descrito em palavras parece bastar, e a cartela só de imagens também. Sem a imagem, o status, o texto de hoje e a sugestão lado a lado, a pessoa não vê o que muda nem se a imagem ainda vale.
+- A imagem gerada parece mostrar a peça como ela é. A gola, a manga ou o fecho podem ter saído diferentes da peça, e só a mídia original mostra.
 - O sim a um conjunto de textos parece confirmar cada detalhe. O trecho que veio só da imagem continua sem fonte: diga qual é.
 
 ## Scripts disponíveis
@@ -150,4 +154,4 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 1. Para o rascunho, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
 2. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
 3. Quando o script responde `local draft unavailable`, e em qualquer ambiente sem terminal, não há rascunho local: o passo segue pela imagem aberta.
-4. Para a cartela: `python3 -I scripts/comparison_sheet.py "<itens.json>" "<cartela.html>"`. O JSON é uma lista, e cada item tem `image`, `title`, `current`, `suggestion` e `problem`. Converta antes para JPEG ou PNG a imagem que o navegador não abre, como HEIC.
+4. Para a cartela: `python3 -I scripts/comparison_sheet.py "<itens.json>" "<cartela.html>"`. O JSON é uma lista, e cada item tem `image`, `title`, `current`, `suggestion` e `problem`, e pode ter `status`. Converta antes para JPEG ou PNG a imagem que o navegador não abre, como HEIC.

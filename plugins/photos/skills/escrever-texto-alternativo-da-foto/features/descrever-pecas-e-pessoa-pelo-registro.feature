@@ -52,5 +52,12 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
     Dado que o agente achou diferença entre o texto e a imagem em mais de um registro
     Quando ele conta os problemas à pessoa
     Então a resposta leva uma cartela numerada das imagens
-    E ao lado de cada imagem aparecem o nome do registro, o que precisa de ajuste, o texto de hoje e a sugestão
+    E ao lado de cada imagem aparecem o nome do registro, o status da imagem, o que precisa de ajuste, o texto de hoje e a sugestão
     E nenhuma sugestão foi gravada antes do sim
+
+  Cenário: Imagem gerada com a forma da peça diferente da original
+    Dado que uma imagem gerada ainda não foi aprovada
+    E a gola da peça na imagem é diferente da gola na mídia original
+    Quando o agente sugere o texto alternativo
+    Então ele mostra a imagem ao lado da original e diz que a imagem está errada
+    E o texto não descreve a gola errada

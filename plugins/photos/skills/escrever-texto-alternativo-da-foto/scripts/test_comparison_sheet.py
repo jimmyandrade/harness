@@ -65,6 +65,15 @@ class BuildPageTest(unittest.TestCase):
         page = build_page([item(self.image, suggestion="")])
         self.assertIn("Sem sugestão", page)
 
+    def test_the_status_of_the_image_is_shown(self) -> None:
+        page = build_page([item(self.image, status="Precisa revisar")])
+        self.assertIn("Status da imagem", page)
+        self.assertIn("Precisa revisar", page)
+
+    def test_an_item_without_a_status_says_so(self) -> None:
+        page = build_page([item(self.image)])
+        self.assertIn("Sem status no registro", page)
+
     def test_a_missing_field_is_refused(self) -> None:
         broken = item(self.image)
         del broken["current"]
