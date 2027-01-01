@@ -18,6 +18,18 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
 
   Cenário: Características da pessoa modelo
     Dado que o cadastro da pessoa mostra cabelo, barba e acessórios autorizados
-    Quando o agente propõe o texto alternativo e as observações de fidelidade
-    Então os dois descrevem essas características
+    Quando o agente propõe o texto alternativo
+    Então o texto descreve essas características
     E uma característica sem fonte vira pergunta
+
+  Cenário: Foto de post com ponto de vista
+    Dado que a foto de um post mostra a pessoa encarando o objeto da piada
+    Quando o agente escreve o texto alternativo
+    Então o texto põe quem lê no lugar do objeto
+    E cita o produto com o nome e a cor do cadastro
+
+  Cenário: Texto mostrado inteiro antes do sim
+    Dado que há fotos sem texto alternativo
+    Quando o agente propõe os textos
+    Então cada texto aparece inteiro na resposta, com o link do registro
+    E nenhum é gravado antes do sim

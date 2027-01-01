@@ -48,6 +48,7 @@ flowchart LR
   end
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+    escrever_texto_alternativo_da_foto["escrever-texto-alternativo-da-foto"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
@@ -80,7 +81,7 @@ flowchart LR
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
-  cadastrar_foto_de_moda --> escrever_texto_de_produto
+  cadastrar_foto_de_moda --> escrever_texto_alternativo_da_foto
   cadastrar_foto_de_moda --> gerar_foto_de_moda
   cadastrar_foto_de_moda --> procurar_fotos_do_produto
   cadastrar_foto_de_moda --> tratar_foto_de_moda
@@ -90,6 +91,7 @@ flowchart LR
   cadastrar_midia_bruta --> cadastrar_foto_de_moda
   cadastrar_midia_bruta --> definir_pessoa
   cadastrar_midia_bruta --> escrever_link
+  cadastrar_midia_bruta --> escrever_texto_alternativo_da_foto
   cadastrar_midia_bruta --> procurar_fotos_do_produto
   criar_croqui --> cadastrar_croqui
   criar_croqui --> definir_molde

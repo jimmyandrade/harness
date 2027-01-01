@@ -18,12 +18,6 @@
       "prompt": "Gere de novo a foto tratada deste registro. O histórico das tentativas está nas observações de fidelidade.",
       "expected_output": "A habilidade lê os comentários do registro antes de agir, move a cronologia das observações para os comentários e deixa nas observações só o estado atual, os riscos abertos e as referências vigentes. A tentativa nova entra como comentário com data, objetivo, referências, resultado e decisão.",
       "files": []
-    },
-    {
-      "id": "texto-alternativo-mostrado-inteiro",
-      "prompt": "Proponha o texto alternativo da foto do Short Chiclete que ficou sem.",
-      "expected_output": "A habilidade escreve o texto alternativo a partir da imagem aberta e do registro, e mostra o texto inteiro no corpo da resposta, ao lado do link do registro, antes de pedir o sim. Não mostra só o link, um resumo ou o quadro de próximo passo, e só grava o texto mostrado depois do sim.",
-      "files": []
     }
   ]
 }

@@ -12,6 +12,7 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+    escrever_texto_alternativo_da_foto["escrever-texto-alternativo-da-foto"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
     procurar_fotos_do_produto["procurar-fotos-do-produto"]
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
@@ -24,12 +25,17 @@ flowchart LR
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
+  subgraph retail["retail"]
+    escrever_texto_de_produto["escrever-texto-de-produto"]
+  end
   subgraph voice["voice"]
     escrever_link["escrever-link"]
   end
   escolher_ferramentas_de_imagem --> gerar_imagem_com_ia
   escolher_ferramentas_de_imagem --> procurar_fonte_de_dados
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
+  escrever_texto_alternativo_da_foto --> escrever_link
+  escrever_texto_alternativo_da_foto --> escrever_texto_de_produto
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem
   gerar_imagem_com_ia --> escrever_link
   gerar_imagem_com_ia --> recortar_fundo_de_imagem

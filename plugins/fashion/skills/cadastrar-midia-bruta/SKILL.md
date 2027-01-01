@@ -4,10 +4,11 @@ description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo 
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.3.1"
+  version: "0.3.2"
   related:
     - procurar-fotos-do-produto
     - cadastrar-foto-de-moda
+    - escrever-texto-alternativo-da-foto
     - definir-pessoa
     - escrever-link
 ---
@@ -54,7 +55,7 @@ A autoria vem da pessoa, e o registro dela, da lista de pessoas, por `definir-pe
 
 ### Passo 5
 
-Na mesma execução do cadastro, preencha o tipo e o ângulo de cada mídia, pela leitura visual do arquivo, e escreva o texto alternativo. A classificação e o texto alternativo seguem `cadastrar-foto-de-moda`, com o material e a pessoa lidos no registro.
+Na mesma execução do cadastro, preencha o tipo e o ângulo de cada mídia, pela leitura visual do arquivo, e escreva o texto alternativo. A classificação segue `cadastrar-foto-de-moda`, e o texto alternativo, `escrever-texto-alternativo-da-foto`.
 
 Grave o tipo e o ângulo com o cadastro. Mostre os textos alternativos inteiros, com o link de cada registro, e grave-os depois de um sim só. Só o que não tem fonte, como uma peça sem registro, volta como pergunta, com a foto anexada.
 
@@ -114,7 +115,6 @@ As duas imagens chegaram pela conversa, com 1500 × 2000 px e sem o nome da câm
 - A pessoa não tem o original: cadastre a cópia e diga nas observações que é reduzida.
 - O registro já existe com a cópia reduzida: troque o arquivo e o título nele, sem criar outro.
 - A lista não tem campo para a origem, o aparelho ou a autoria: não crie o campo, e diga à pessoa o que ficou sem lugar.
-- Falta no registro uma peça visível ou o material dela: pergunte antes de gravar o texto alternativo.
 - Sem MCP conectado nem navegador para o álbum: peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
 ## Pegadinhas

@@ -1,0 +1,134 @@
+---
+name: escrever-texto-alternativo-da-foto
+description: Escreve, confere e grava o texto alternativo de uma foto, de um slide ou de um vídeo, com o que o registro confirma, e mostra cada texto inteiro antes do sim. Usada quando uma imagem está sem texto alternativo ou ele precisa de revisão, mesmo sem dizer acessibilidade. NÃO serve para classificar a foto, escrever a legenda nem preencher o campo na rede social.
+compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
+metadata:
+  author: jimmyandrade
+  version: "0.1.0"
+  related:
+    - escrever-texto-de-produto
+    - escrever-link
+---
+
+# Escrever texto alternativo da foto
+
+## Parâmetros de configuração
+
+Esta habilidade não tem parâmetros.
+
+## Instruções
+
+As habilidades dos plugins `retail` e `voice` citadas aqui só existem com eles instalados. Sem o `retail`, o material entra sem o nome comercial. Sem o `voice`, o link leva o título do item e o endereço lido da fonte.
+
+### Passo 1
+
+Toda imagem que o público vê tem texto alternativo: a foto, cada slide de um post, o vídeo e a imagem única. Uma imagem sem ele recebe uma proposta, sem esperar o pedido.
+
+Abra a imagem antes de escrever. O texto descreve só aquela imagem e os elementos visíveis nela. Nome de arquivo, título e texto alternativo legado não bastam.
+
+### Passo 2
+
+Cada peça ou produto visível é nomeado com o nome, o material e a cor do registro, inclusive o de outro produto da marca por baixo ou por cima. O material e a cor nunca vêm só da imagem: renda não vira crochê, e a luz da foto engana a cor.
+
+É texto público: o material entra sem o nome comercial, como `escrever-texto-de-produto` manda.
+
+Com pessoa modelo, o texto descreve as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis.
+
+Peça que o registro não identifica, material que falta ou característica sem fonte: pergunte antes de gravar, com a imagem junto, em vez de chutar. Vale também num lote.
+
+O termo de ofício vem depois das palavras comuns, como “a faixa da cintura (cós)”.
+
+### Passo 3
+
+Na imagem de um post, conte a ideia do post, não só a cena. Se a foto brinca com um ponto de vista, como o do objeto para onde a pessoa olha, o texto põe quem lê nesse lugar, e a piada continua fazendo sentido para quem não vê.
+
+Traga o texto escrito na arte. Num vídeo, diga que é vídeo, se tem som e o que se move.
+
+### Passo 4
+
+Numa sessão local num macOS 27 ou superior, gere o rascunho com o script de rascunho local, que usa a leitura do Vision e o modelo do Foundation Models com a imagem anexada. Dê como contexto a peça com o material do registro, o tipo, o ângulo e, com pessoa, as características dela.
+
+Fora disso, ou quando o script diz que o rascunho local não está disponível, escreva a proposta a partir da imagem aberta e diga isso.
+
+O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e contra o registro, e corrija antes de mostrar, em especial o material das peças e as características da pessoa.
+
+### Passo 5
+
+Mostre cada texto alternativo inteiro no corpo da resposta, em texto corrido, sem negrito nem link dentro dele, para a pessoa poder ouvi-lo. O link do registro vem ao lado, como `escrever-link` manda. Link, arquivo, resumo ou quadro não deixam a pessoa ler o que vai confirmar.
+
+Diga o que no texto veio só da imagem, e não do registro, para a pessoa conferir antes do sim.
+
+Grave só o texto mostrado, depois do sim, no campo de texto alternativo do registro da imagem. O que mudar depois volta à pessoa. Num lote, mostre todos na mesma resposta e peça um sim só.
+
+Quando a peça é renomeada ou o material dela muda no registro, revise o texto alternativo de todas as imagens dela.
+
+### Passo 6
+
+Valide antes de responder. Corrija e repita até passar.
+
+- [ ] A imagem foi aberta, ou a limitação foi dita.
+- [ ] Cada peça visível tem o nome, o material e a cor do registro, sem nome comercial.
+- [ ] Com pessoa, só entram as características autorizadas.
+- [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
+- [ ] Cada texto apareceu inteiro na resposta, com o link do registro, e nenhum foi gravado antes do sim.
+
+## Problemas comuns
+
+### Rascunho local gravado sem conferir
+
+Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor ou material que a imagem não mostra.
+
+1. Abra a imagem e confira cada afirmação do rascunho.
+2. Corrija o que a imagem contradiz, troque "peça" pelo nome da peça e o material que o modelo deduziu pelo do registro.
+3. Mostre a proposta inteira na resposta e grave só com o sim da pessoa.
+
+### Material ou característica chutados
+
+Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda vira crochê e o cabelo sai inventado.
+
+1. Leia nome e material no registro e as características no cadastro da pessoa.
+2. Sem fonte, pergunte antes de gravar.
+
+### Texto alternativo que só descreve
+
+Se você escrever só "pessoa de casaco laranja olha para a câmera", quem usa leitor de tela perde a piada do slide.
+
+1. Escreva o que a cena quer dizer dentro da ideia do post.
+2. Leia o texto sem a imagem: a brincadeira precisa fazer sentido sozinha.
+
+## Exemplos de entrada e saída
+
+Estes exemplos ilustram fatos. Eles podem não estar no data source.
+
+### proponha o texto alternativo das fotos que ficaram sem
+
+Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia "manga curta", e a imagem mostrava só o boné e a camiseta: corrigi. Mostrei cada texto inteiro na resposta, com o link do registro, e não gravei nenhum antes do sim.
+
+### escreve os textos sem o nome do tecido do acabamento
+
+O registro não tinha o tecido do acabamento interno. Escrevi os textos com "acabamento interno de estampa geométrica", disse quais trechos vinham só da imagem e, quando a pessoa informou o tecido, mostrei de novo os textos que mudaram antes de gravar.
+
+## Casos-limite
+
+- A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
+- Falta no registro uma peça visível, o material ou a cor dela, ou no cadastro uma característica da pessoa: pergunte antes de gravar, também num lote.
+- A pessoa pede o texto sem um dado que falta: escreva sem ele, diga o que ficou de fora e acrescente quando o dado chegar, mostrando de novo.
+- O registro não tem campo de texto alternativo: não grave em outro lugar, diga que o campo falta e espere a pessoa.
+- O texto aprovado muda depois do sim: mostre o texto novo inteiro e peça o sim de novo.
+
+## Pegadinhas
+
+- O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
+- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
+- O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
+- O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
+- O sim a um conjunto de textos parece confirmar cada detalhe. O trecho que veio só da imagem continua sem fonte: diga qual é.
+
+## Scripts disponíveis
+
+- `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.
+- `draft_alt_text.swift` é compilado por `draft_alt_text.py`. Não rode este arquivo direto.
+
+1. Para o rascunho, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
+2. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
+3. Quando o script responde `local draft unavailable`, e em qualquer ambiente sem terminal, não há rascunho local: o passo segue pela imagem aberta.
