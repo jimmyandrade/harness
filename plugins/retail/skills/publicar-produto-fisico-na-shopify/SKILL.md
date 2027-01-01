@@ -3,7 +3,7 @@ name: publicar-produto-fisico-na-shopify
 description: Publica e corrige um produto físico na Shopify, com título, slug com redirecionamento, atributos, descrição, modelo 3D, prontidão para venda e post, e a sincronização com o TikTok Shop, com a tabela de medidas. Usada quando o produto vai à loja virtual ou precisa de correção lá. NÃO serve para cadastrar o produto, registrar o preço, sincronizar o estoque nem escrever o post.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.24.0"
   aliases:
     - publicar-produto-fisico-na-loja-virtual
     - definir-produto-na-loja
@@ -61,6 +61,8 @@ Cada endereço anterior continua valendo. Depois da troca, liste com `redirectsT
 Cada eixo de variação, como o tamanho, é uma opção do produto. Tamanho que o registro tem e a opção ainda não tem entra como valor novo da opção, com o nome do registro. Renomear um valor da opção vale para todas as variantes que o usam: mostre quais são e espere o sim.
 
 Toda variante leva SKU, em cada lançamento e em cada correção. Variante sem SKU na loja é pendência: grave o do registro na hora, se ele passar na checagem da base, e diga o que gravou. O SKU de uma variante já publicada não muda por mudança de nome, de coleção ou de composição.
+
+O conjunto que tira o estoque de cada produto dele é um bundle do aplicativo Shopify Bundles, nunca um produto comum. O MCP conectado não o cria: entregue o link de criação do aplicativo, com os produtos, e confirme lendo os componentes na loja.
 
 ### Passo 5
 
