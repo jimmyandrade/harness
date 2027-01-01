@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -78,7 +78,9 @@ Monte a composição da etiqueta de um produto a partir das linhas dele:
 
 Depois dos tecidos, liste as aplicações da variante que o cadastro marcou para a etiqueta. Com override no cadastro da aplicação, mostre o texto dele. Sem override, diga que vale o texto padrão do projeto, pré-gerado fora desta habilidade, e não o escreva. As não marcadas ficam fora.
 
-A etiqueta é texto público: a composição e o nome da etiqueta de referência entram sem o nome comercial do material, como `escrever-texto-de-produto`, do `retail`, manda. O nome comercial continua no cadastro do tecido, e a linha segue ligada a esse tecido.
+A composição que o público lê na etiqueta é texto público e sai sem o nome comercial do material, como `escrever-texto-de-produto`, do `retail`, manda.
+
+O nome da etiqueta de referência é interno e pode levar o nome comercial, que ajuda a identificar o tecido. Não o renomeie para tirar esse nome.
 
 `Partes de acabamento` vazias: pergunte quais partes saem e não presuma uma lista. Mostre a etiqueta montada e as linhas que ficaram de fora, com o motivo.
 
@@ -128,13 +130,12 @@ Se você escolher um banco ou uma parte que o projeto não definiu, a linha cai 
 3. Parte vazia: pergunte uma vez.
 4. Não escolha.
 
-### Nome comercial no nome da etiqueta
+### Referência renomeada para tirar o nome comercial
 
-Se você copiar o nome do tecido para a etiqueta de referência, o nome comercial sai impresso e leva à fornecedora.
+Se você tratar o nome da etiqueta de referência como texto público, duas referências de tecidos diferentes ficam com o mesmo nome e a pessoa não sabe qual é qual.
 
-1. Nomeie a etiqueta por parte e composição, como "frente em 100% CV".
-2. Não renomeie o tecido.
-3. Já existe outra etiqueta com o mesmo nome: confira o tecido dela antes de mover uma variante, e mostre as duas à pessoa.
+1. Mantenha o nome do tecido na referência.
+2. Tire o nome comercial só da composição que o público lê.
 
 ## Exemplos de entrada e saída
 
