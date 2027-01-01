@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.6.2"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -44,7 +44,9 @@ A proporção da peça se perde na geração: um short mais largo que alto saiu 
 
 Quando duas referências diferem num detalhe, o pedido diz qual foto governa esse detalhe. Escreva lado esquerdo e direito sempre com os dois pontos de vista, como “lado direito de quem veste, esquerdo da imagem”.
 
-Numa imagem de recorte, como um produto isolado, com fundo transparente, escreva no pedido que a imagem sai em PNG com fundo transparente, em qualquer ferramenta. Fundo branco no pedido e recorte depois deixam borda dura ou halo, e uma etapa que a ferramenta dispensaria.
+Numa imagem de recorte, como um produto isolado, com fundo transparente, escreva no pedido que a imagem sai em PNG com fundo transparente, em qualquer ferramenta. Nunca peça fundo de cor lisa, branco ou colorido, nem quando a arte final já tem a cor definida: a foto fica presa àquela arte, e o recorte depois deixa borda dura ou halo.
+
+A cor entra depois, na montagem da arte, sobre uma cópia, e o PNG transparente fica guardado para os outros usos. Só a cena com ambiente, como uma foto de estilo de vida, sai com fundo.
 
 ### Passo 3
 
@@ -150,7 +152,7 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 - Download validado num projeto de teste: `1K Tamanho original (1K)` salvou um PNG RGBA de 864 × 1152 (proporção 3:4), e `2K Aprimorada`, depois de um aviso "Aumentando a resolução da imagem" de cerca de 20 s, um PNG RGBA de 1728 × 2304 (o lado maior passa de 2000, a largura não). Em ambos cerca de 53% dos pixels são transparentes, então a transparência sobrevive à edição e à ampliação. O arquivo vai para a pasta de downloads do navegador como `<título>_<id>.png` e `<título>_<id>_2K.png`.
 - Na página de edição as imagens do DOM são prévias de 384×512 em webp, então `largestImage` e `download` do script não leem a foto cheia ali: use o menu de download com um clique real e leia o arquivo baixado.
 - O script `google-flow` foi rodado aí: `selectModel` e a leitura do menu de download funcionaram.
-- O limite de uso é por modelo e a tela não mostra quanto falta. No Nano Banana 3, a geração seguinte a uma que deu certo falhou com "Você atingiu o limite de uso" e "Não houve cobrança por esta geração", e `Tentar de novo` falhou igual minutos depois. O Nano Banana 2.1 gerou em seguida. Diga à pessoa que o modelo barrou e pergunte se ela espera ou troca de modelo, com o que muda no fundo.
+- O limite de uso é por modelo e a tela não mostra quanto falta. No Nano Banana 3, a geração seguinte a uma que deu certo falhou com "Você atingiu o limite de uso" e "Não houve cobrança por esta geração", e `Tentar de novo` falhou igual minutos depois. O Nano Banana 2.1 gerou em seguida. Diga à pessoa que o modelo barrou e pergunte se ela espera ou usa outra ferramenta que entregue transparência. Não contorne o limite pedindo uma cor lisa a um modelo que não a entrega.
 - `Reutilizar comando` devolve o pedido e as referências à caixa, com as menções, e também o modelo daquela geração: confira o chip de configurações e troque o modelo antes de enviar.
 - Texto digitado depois de `Reutilizar comando` pode entrar no meio do pedido antigo, e o atalho de selecionar tudo pode não pegar o pedido inteiro. Para acrescentar, leve o cursor ao início ou ao fim pelo teclado antes de digitar. Para um pedido novo, apague o antigo, leia a caixa e só então envie.
 - `Baixar lote` salva as candidatas num `download.zip`, que escreve por cima do `download.zip` do lote anterior: extraia cada lote antes de baixar o seguinte. O nome de arquivo dentro dele pode ter um caractere que o `unzip` recusa ("Illegal byte sequence"): extraia com o `zipfile` do Python e dê um nome novo.
@@ -167,12 +169,14 @@ A tela segue o idioma da conta: use os rótulos que ela mostra, não os do Help 
 
 ## Problemas comuns
 
-### Fundo branco pedido para recortar depois
+### Fundo de cor lisa pedido na geração
 
-Se você pedir fundo branco numa imagem que precisa de transparência, o recorte posterior cria borda dura ou halo.
+Se você pedir fundo branco, ou a cor da arte onde a foto vai entrar, a foto não serve a outro fundo, e o recorte posterior cria borda dura ou halo com resto da cor.
 
 1. Peça o PNG com fundo transparente no próprio pedido.
 2. Confira o canal alfa do arquivo baixado.
+3. Aplique a cor depois, na arte, sobre uma cópia.
+4. Versão que já saiu com cor lisa: gere de novo com transparência, em vez de guardar o recorte dela como foto final.
 
 ### Correção que apaga outro detalhe
 
@@ -200,6 +204,7 @@ Gerei no Nano Banana 3 com a foto real como referência, entreguei duas versões
 - Até 14 imagens de referência por pedido. O script `google-flow` recusa mais que isso (`checkReferences`).
 - O link da versão abre para você e parece abrir para a pessoa. Em outra conta do Google, o Flow responde que o projeto não foi encontrado.
 - A ordem das imagens na lista da ferramenta parece fixa. Ela muda ao navegar: confira o link de cada versão.
+- Pedir o fundo na cor exata da arte parece esconder a borda do recorte. A foto só serve àquela arte, e a próxima pede outra geração.
 - Um fundo quadriculado na tela parece transparência. Pode ter sido desenhado, ou ser da página, como no editor do Flow: troque o fundo para saber.
 - A etiqueta bordada parece certa na miniatura. As letras saem mais regulares que as do bordado: diga isso à pessoa, em vez de repetir a edição.
 
