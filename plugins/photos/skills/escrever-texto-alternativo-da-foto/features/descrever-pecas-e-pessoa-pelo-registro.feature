@@ -52,4 +52,5 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
     Dado que o agente achou diferença entre o texto e a imagem em mais de um registro
     Quando ele conta os problemas à pessoa
     Então a resposta leva uma cartela numerada das imagens
-    E o nome de cada registro aparece na ordem dos números
+    E ao lado de cada imagem aparecem o nome do registro, o que precisa de ajuste, o texto de hoje e a sugestão
+    E nenhuma sugestão foi gravada antes do sim
