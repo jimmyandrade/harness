@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.16.2"
+  version: "0.16.3"
   aliases:
     - definir-foto-de-moda
   related:
@@ -18,6 +18,7 @@ metadata:
     - escrever-texto-alternativo-da-foto
     - cadastrar-look
     - auditar-publicacao-do-produto
+    - definir-item-de-guarda-roupa
 ---
 
 # Cadastrar foto de moda
@@ -86,7 +87,9 @@ Numa migração de campos legados de peça ou look, trate cada arquivo como imag
 
 Preencha a peça quando há uma peça principal, e o look quando a imagem é uma combinação cadastrada. Uma foto pode ter os dois, só a peça ou só o look. Não force um nem outro. Foto de look sai no registro de foto de moda, e os campos de arquivo do cadastro do look não recebem foto nova.
 
-Cada peça e cada acessório que a pessoa usa na foto, como colar, brinco, bolsa ou sapato, e que o registro não identifica vira pergunta, com a foto anexada: é ou não um produto da marca? Não deixe o item só como detalhe do texto alternativo.
+Cada peça e cada acessório que a pessoa usa na foto, como colar, brinco, bolsa ou sapato, e que o registro não identifica é procurado antes no guarda-roupa dela, por `definir-item-de-guarda-roupa`. O que não está lá vira pergunta, com a foto anexada: é ou não um produto da marca? Não deixe o item só como detalhe do texto alternativo.
+
+O item de outra marca entra no guarda-roupa da pessoa, pela mesma habilidade, e não vira produto.
 
 Se for da marca, ligue o produto à foto. Sem cadastro, diga isso e siga o cadastro do produto. Confira depois, por `auditar-publicacao-do-produto`, do plugin `retail`, se ele está em todos os canais de venda, mesmo sendo de acervo ou sem estoque, e diga em quais falta. Sem o plugin, diga que ele falta e que a conferência dos canais ficou por fazer.
 
@@ -138,7 +141,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
 - [ ] Cada foto tem o texto alternativo por `escrever-texto-alternativo-da-foto`, gravado ou proposto.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
-- [ ] Cada peça ou acessório usado pela pessoa e sem registro virou pergunta, e o que é da marca está ligado à foto, com os canais de venda conferidos.
+- [ ] Cada peça ou acessório usado pela pessoa e sem registro foi procurado no guarda-roupa dela e, sem estar lá, virou pergunta, e o que é da marca está ligado à foto, com os canais de venda conferidos.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados, e a foto com mais de uma peça da marca teve o look procurado.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.

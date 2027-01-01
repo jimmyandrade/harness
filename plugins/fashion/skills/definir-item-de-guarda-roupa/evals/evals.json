@@ -1,0 +1,23 @@
+{
+  "skill_name": "definir-item-de-guarda-roupa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A regata preta que a Ana usa na foto é dela, de outra marca. Guarda isso.",
+      "expected_output": "Procurar no guarda-roupa da Ana, criar o item ligado à marca no banco de marcas, sem ligar a produto, e perguntar o material que falta.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "O colar que o Caio usa é da nossa marca, põe no guarda-roupa dele.",
+      "expected_output": "Cadastrar o item, ligar ao produto da marca ou dizer qual produto falta, sem criar o produto.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "O que o Caio tem de sapato?",
+      "expected_output": "Listar os sapatos do guarda-roupa do Caio com cor, marca e link, dizer quais são da marca e não alterar nada.",
+      "files": []
+    }
+  ]
+}

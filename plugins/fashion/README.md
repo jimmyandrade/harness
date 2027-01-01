@@ -25,6 +25,7 @@ flowchart LR
     definir_cor["definir-cor"]
     definir_cuidados_de_conservacao["definir-cuidados-de-conservacao"]
     definir_estampa["definir-estampa"]
+    definir_item_de_guarda_roupa["definir-item-de-guarda-roupa"]
     definir_molde["definir-molde"]
     definir_tecido["definir-tecido"]
     gerar_foto_de_moda["gerar-foto-de-moda"]
@@ -82,6 +83,7 @@ flowchart LR
   cadastrar_foto_de_moda --> auditar_publicacao_do_produto
   cadastrar_foto_de_moda --> cadastrar_look
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
+  cadastrar_foto_de_moda --> definir_item_de_guarda_roupa
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
   cadastrar_foto_de_moda --> escrever_texto_alternativo_da_foto
@@ -142,6 +144,11 @@ flowchart LR
   definir_estampa --> definir_tecido
   definir_estampa --> identificar_duplicata
   definir_estampa --> procurar_fonte_de_dados
+  definir_item_de_guarda_roupa --> cadastrar_foto_de_moda
+  definir_item_de_guarda_roupa --> cadastrar_look
+  definir_item_de_guarda_roupa --> definir_pessoa
+  definir_item_de_guarda_roupa --> identificar_duplicata
+  definir_item_de_guarda_roupa --> procurar_fonte_de_dados
   definir_molde --> definir_tecido
   definir_molde --> gerar_tabela_de_medidas
   definir_molde --> procurar_fonte_de_dados

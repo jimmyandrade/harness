@@ -1,0 +1,48 @@
+# Funcionalidade: Definir item de guarda-roupa
+
+O guarda-roupa guarda o que cada pessoa tem para vestir, da marca ou de outra.
+
+## Regra: o item de outra marca não é produto
+
+### Exemplo: Regata de outra marca usada numa foto
+
+- Dado que a pessoa diz que a regata da foto é dela e de outra marca
+- Quando a habilidade cadastra o item
+- Então ele entra no guarda-roupa da pessoa, ligado à marca dela no banco de marcas
+- E não fica ligado a nenhum produto
+
+## Regra: o item da marca aponta o produto
+
+### Exemplo: Colar da marca sem produto cadastrado
+
+- Dado que o colar é da marca do projeto e não existe no banco de produtos
+- Quando a habilidade cadastra o item
+- Então ela diz qual produto falta
+- E não cria o produto
+
+## Regra: a imagem não confirma a marca
+
+### Exemplo: Marca que só aparece na foto
+
+- Dado que só a imagem sugere a marca de um sapato
+- Quando a habilidade cadastra o item
+- Então a marca fica vazia
+- E a resposta pergunta qual é
+
+## Regra: a consulta não altera
+
+### Exemplo: Lista do que uma pessoa tem
+
+- Dado um pedido da lista de sapatos de uma pessoa
+- Quando a habilidade consulta o guarda-roupa
+- Então ela lista cada item com o link e diz quais são da marca
+- E não altera nenhum registro
+
+## Regra: o banco não é criado pela habilidade
+
+### Exemplo: Projeto sem o banco de itens
+
+- Dado que o projeto não tem o banco de itens de guarda-roupa
+- Quando a pessoa pede o cadastro de um item
+- Então a habilidade diz que o banco falta e mostra os campos
+- E não grava o item em outro banco

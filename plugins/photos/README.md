@@ -22,6 +22,7 @@ flowchart LR
   end
   subgraph fashion["fashion"]
     cadastrar_midia_bruta["cadastrar-midia-bruta"]
+    definir_item_de_guarda_roupa["definir-item-de-guarda-roupa"]
     gerar_foto_de_moda["gerar-foto-de-moda"]
     tratar_foto_de_moda["tratar-foto-de-moda"]
   end
@@ -36,6 +37,7 @@ flowchart LR
   escolher_ferramentas_de_imagem --> procurar_fonte_de_dados
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
   escrever_texto_alternativo_da_foto --> definir_grafia
+  escrever_texto_alternativo_da_foto --> definir_item_de_guarda_roupa
   escrever_texto_alternativo_da_foto --> escrever_link
   escrever_texto_alternativo_da_foto --> escrever_texto_de_produto
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem

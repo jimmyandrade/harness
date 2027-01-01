@@ -4,11 +4,12 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.6"
+  version: "0.1.7"
   related:
     - escrever-texto-de-produto
     - escrever-link
     - definir-grafia
+    - definir-item-de-guarda-roupa
 ---
 
 # Escrever texto alternativo da foto
@@ -35,9 +36,13 @@ Cada peça ou produto visível é nomeado com o nome, o material e a cor do regi
 
 Com pessoa modelo, o texto descreve as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis.
 
+A roupa ou o acessório de outra marca que a pessoa usa é descrito pelo tipo, pela cor e pela forma que o guarda-roupa dela guarda, lido por `definir-item-de-guarda-roupa`, do plugin `fashion`, sem o nome da outra marca. Sem o plugin ou sem o item no guarda-roupa, pergunte.
+
 Peça que o registro não identifica, material que falta ou característica sem fonte: pergunte antes de gravar, com a imagem junto, em vez de chutar. Vale também num lote.
 
 O termo de ofício vem depois das palavras comuns, como “a faixa da cintura (cós)”.
+
+A forma de uma peça, como o decote, não se deduz de um ângulo só: de lado, um decote redondo parece em V. Sem o registro ou outra imagem que a confirme, pergunte.
 
 O lado da peça que aparece vai como substantivo, como "frente da camisa" ou "costas da camisa". A posição da câmera vai à parte, como "vista de cima". "De frente" e "de costas" não dizem o lado num texto que também diz a posição da câmera: "fotografada de cima, de frente" soa como duas posições de câmera.
 
@@ -79,7 +84,7 @@ Valide antes de responder. Corrija e repita até passar.
 
 - [ ] A imagem foi aberta, ou a limitação foi dita.
 - [ ] Cada peça visível tem o nome, o material e a cor do registro, sem nome comercial.
-- [ ] Com pessoa, só entram as características autorizadas.
+- [ ] Com pessoa, só entram as características autorizadas, e o item de outra marca vai sem o nome da marca.
 - [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
 - [ ] O lado da peça é um substantivo, e a posição da câmera vem à parte.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
