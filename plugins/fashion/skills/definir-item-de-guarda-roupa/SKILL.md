@@ -1,10 +1,10 @@
 ---
 name: definir-item-de-guarda-roupa
-description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pessoa, da marca ou de outra, como roupa, sapato e acessório, e liga ao produto o item que é da marca. Usada quando a pessoa quer registrar ou saber o que alguém tem para vestir numa foto ou num editorial, mesmo sem dizer guarda-roupa. NÃO serve para cadastrar produto, look ou foto, nem para controlar estoque.
+description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pessoa, da marca ou de outra, como roupa, sapato e acessório, e liga à unidade o item que é da marca. Usada quando a pessoa quer registrar ou saber o que alguém tem para vestir numa foto ou num editorial, mesmo sem dizer guarda-roupa. NÃO serve para cadastrar produto, look ou foto, nem para controlar estoque.
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - cadastrar-foto-de-moda
     - cadastrar-look
@@ -20,11 +20,15 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # Nomes de banco: o projeto define. Vazios, use `procurar-fonte-de-dados` antes de perguntar.
-# `Banco de itens de guarda-roupa` guarda um registro por item que uma pessoa tem para vestir. `Banco de produtos` é a fonte dos produtos da marca.
+# `Banco de itens de guarda-roupa` guarda um registro por item que uma pessoa tem para vestir. `Banco de unidades` tem um registro por unidade produzida da marca, com a situação dela, como acervo.
 # `Banco de marcas` tem um registro por marca, a do projeto e as outras.
 "Banco de itens de guarda-roupa": ""
-"Banco de produtos": ""
+"Banco de unidades": ""
 "Banco de marcas": ""
+# `Banco de tipos de produto`, `Banco de cores` e `Banco de mídias brutas` são os que os produtos e as fotos do projeto já usam.
+"Banco de tipos de produto": ""
+"Banco de cores": ""
+"Banco de mídias brutas": ""
 ```
 
 ## Instruções
@@ -41,21 +45,25 @@ Sem o `Banco de itens de guarda-roupa` no projeto, não o crie nem grave o item 
 
 Antes de criar, procure o item no guarda-roupa da mesma dona pelo tipo, pela cor, pela marca e pelo nome, com `identificar-duplicata`. Dois itens iguais da mesma dona, como duas camisetas brancas, ficam separados só quando ela diz que são dois.
 
-Preencha o que se aplica e o banco tem: nome, pessoa dona, marca, tipo, cor, material, detalhe de forma, como o decote ou o comprimento, e foto. O valor vai na propriedade, não no corpo.
+Preencha o que se aplica e o banco tem: nome, pessoa dona, marca, tipo, cor, composição, forma, como o decote ou o comprimento, e foto. O valor vai na propriedade, não no corpo.
+
+O tipo, a cor e a foto reaproveitam os bancos que o projeto já tem, por relação, e não ganham lista própria: o tipo aponta o `Banco de tipos de produto`, a cor, o `Banco de cores`, e a foto, uma ou mais mídias do `Banco de mídias brutas`. Valor que falta num desses bancos: diga qual e pergunte antes de criá-lo.
 
 O nome descreve o item em palavras comuns, com o tipo, a cor e o detalhe que o distingue, como "regata preta de decote redondo". A marca não entra no nome.
 
 A marca é uma relação com o registro dela no `Banco de marcas`, e não um texto: assim a lista de uma marca mostra todos os itens dela. Marca que não está no banco: diga qual falta e pergunte antes de criá-la.
 
-A marca, o material e a dona vêm da pessoa, da etiqueta ou de um registro, nunca só da imagem. O que a imagem sugere é hipótese: diga o que falta confirmar e deixe a propriedade vazia.
+A composição é o que a etiqueta do item diz das fibras, como "100% algodão", e não uma palavra solta como "malha".
+
+A marca, a composição e a dona vêm da pessoa, da etiqueta ou de um registro, nunca só da imagem. O que a imagem sugere é hipótese: diga o que falta confirmar e deixe a propriedade vazia.
 
 A forma, como o decote, também não se grava por uma foto só: o ângulo faz um decote redondo parecer em V. Confirme com a pessoa ou com outra foto.
 
 ### Passo 3
 
-Quando o item é da marca do projeto, ligue-o ao produto no `Banco de produtos` e não repita no item o que o produto já guarda, como o material e a coleção. A ligação fica dos dois lados, quando o banco tem a relação espelhada.
+Quando o item é da marca do projeto, ligue-o à unidade exata que a pessoa tem, no `Banco de unidades`, e não ao produto: a situação da unidade, como acervo, comprova de onde o item veio. O produto se lê da unidade, num campo calculado, e o item não repete o que o produto já guarda, como o material e a coleção.
 
-Produto que ainda não existe: diga qual falta, não o crie aqui e deixe o item sem a ligação até o cadastro do produto.
+Unidade ou produto que ainda não existe: diga qual falta, não o crie aqui e deixe o item sem a ligação até o cadastro.
 
 O item de outra marca não vira produto nem fica ligado a um produto parecido.
 
@@ -72,8 +80,9 @@ Ao atualizar, leia o registro antes e troque só o pedido. Item que a pessoa nã
 Valide antes de responder.
 
 - [ ] A dona está na lista de pessoas e ligada ao item.
-- [ ] A marca e o material vieram da pessoa, da etiqueta ou de um registro, e a marca é uma relação com o banco de marcas.
-- [ ] O item da marca está ligado ao produto, e o de outra marca, a nenhum.
+- [ ] A marca e a composição vieram da pessoa, da etiqueta ou de um registro, e a marca é uma relação com o banco de marcas.
+- [ ] O item da marca está ligado à unidade, e o de outra marca, a nenhuma.
+- [ ] O tipo, a cor e a foto apontam os bancos que o projeto já tem.
 - [ ] Nenhum item repetido foi criado.
 - [ ] Cada registro citado leva o link da página.
 
@@ -86,11 +95,11 @@ Entregue o link do registro e o que ficou sem preencher ou confirmar.
 Se você cadastrar como produto a roupa de outra marca que a pessoa usa, o catálogo passa a oferecer o que a marca não vende.
 
 1. Cadastre-a como item de guarda-roupa, ligada à marca dela no banco de marcas.
-2. Não a ligue a nenhum produto.
+2. Não a ligue a nenhuma unidade nem a um produto.
 
 ### Marca deduzida pela imagem
 
-Se você gravar a marca ou o material pelo aspecto da foto, o guarda-roupa afirma o que ninguém confirmou.
+Se você gravar a marca ou a composição pelo aspecto da foto, o guarda-roupa afirma o que ninguém confirmou.
 
 1. Pergunte à pessoa, com a foto junto.
 2. Deixe a propriedade vazia até a resposta.
@@ -108,15 +117,15 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### a regata preta que a Ana usa na foto é dela, de outra marca
 
-Procurei no guarda-roupa da Ana e não achei regata preta. Criei o item "regata preta de decote redondo", com a Ana como dona, ligado à marca que a pessoa disse, sem ligação com produto. O material ficou vazio, e perguntei qual é.
+Procurei no guarda-roupa da Ana e não achei regata preta. Criei o item "regata preta de decote redondo", com a Ana como dona, ligado à marca que a pessoa disse, sem ligação com unidade nem produto. A composição ficou vazia, e perguntei o que a etiqueta diz.
 
 ### o que o Caio tem de sapato?
 
-Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de cada um. Um deles é da marca do projeto e está ligado ao produto. Não alterei nada.
+Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de cada um. Um deles é da marca do projeto e está ligado à unidade de acervo. Não alterei nada.
 
 ## Casos-limite
 
-- O item é da marca e o produto não existe: diga qual produto falta e deixe o item sem a ligação.
+- O item é da marca e a unidade ou o produto não existe: diga qual falta e deixe o item sem a ligação.
 - O item é emprestado ou de acervo da marca, e não da pessoa: a dona é quem o guarda, e a resposta diz que é empréstimo, quando o banco tem o campo.
 - A pessoa não sabe a marca: grave o item sem a marca e diga que ela falta.
 - A marca não está no banco de marcas: não a escreva como texto, diga que falta e pergunte antes de criá-la.
@@ -125,7 +134,8 @@ Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de 
 
 ## Pegadinhas
 
-- O item da marca parece pedir os campos do produto. Ele só aponta o produto, que já os guarda.
+- O item da marca parece pedir os campos do produto, ou a ligação direta com ele. Ele aponta a unidade, que leva ao produto e diz se é de acervo.
+- A cor e o tipo parecem um texto livre. Eles apontam os bancos que os produtos já usam, para a mesma lista servir aos dois.
 - A roupa que aparece numa foto parece ser de quem a veste. Ela pode ser emprestada ou do acervo: a dona vem da pessoa.
 - O decote parece em V numa foto tirada de lado. Um ângulo só não confirma a forma.
 - O guarda-roupa parece um estoque. Ele diz o que uma pessoa tem para vestir, e não quantas unidades a marca tem para vender.

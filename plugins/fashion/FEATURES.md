@@ -141,7 +141,8 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
 - **Properties**:
   - Lives at `plugins/fashion/skills/definir-item-de-guarda-roupa/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
   - Keeps an item apart from a product: no price, production, label, or sales channel
-  - Links the brand as a relation to the brand database and the brand's own item to its product
+  - Links the brand as a relation to the brand database and the brand's own item to its unit, which proves it is from the archive
+  - Reuses the project databases for the type, the color, and the photo
   - Takes the brand, the material, and the shape from the person or a record, never from one image
   - Does not create the database: it lists the fields and waits for the person
 - **Test Criteria**:

@@ -9,16 +9,32 @@ O guarda-roupa guarda o que cada pessoa tem para vestir, da marca ou de outra.
 - Dado que a pessoa diz que a regata da foto é dela e de outra marca
 - Quando a habilidade cadastra o item
 - Então ele entra no guarda-roupa da pessoa, ligado à marca dela no banco de marcas
-- E não fica ligado a nenhum produto
+- E não fica ligado a nenhuma unidade nem a um produto
 
-## Regra: o item da marca aponta o produto
+## Regra: o item da marca aponta a unidade
 
-### Exemplo: Colar da marca sem produto cadastrado
+### Exemplo: Colar da marca sem unidade cadastrada
 
-- Dado que o colar é da marca do projeto e não existe no banco de produtos
+- Dado que o colar é da marca do projeto e não tem unidade no banco de unidades
 - Quando a habilidade cadastra o item
-- Então ela diz qual produto falta
-- E não cria o produto
+- Então ela diz qual unidade ou produto falta
+- E não cria nenhum dos dois
+
+### Exemplo: Jaqueta de acervo
+
+- Dado que a jaqueta é uma unidade da marca com a situação de acervo
+- Quando a habilidade cadastra o item
+- Então o item fica ligado à unidade
+- E o produto se lê da unidade
+
+## Regra: tipo, cor e foto reaproveitam os bancos do projeto
+
+### Exemplo: Regata preta
+
+- Dado que o projeto tem banco de tipos de produto e banco de cores
+- Quando a habilidade cadastra uma regata preta
+- Então o tipo e a cor apontam esses bancos
+- E a foto aponta uma mídia bruta
 
 ## Regra: a imagem não confirma a marca
 
