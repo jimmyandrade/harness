@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-create-
 compatibility: Precisa de internet. A busca na lista de inscrições usa notion-ai-search no servidor notion.
 metadata:
   author: jimmyandrade
-  version: "0.24.0"
+  version: "0.25.0"
   aliases:
     - atualizar-inscricao
   related:
@@ -92,7 +92,7 @@ Desfecho. O status é o de perdida quando não conseguimos concluir a inscriçã
 
 ### Passo 5
 
-Prazos e pagamento. O prazo máximo para responder e para pagar, o pedido à organização antes do pagamento e a conferência do titular da chave Pix seguem `definir-pagamento-da-inscricao`. O pagamento feito vai por `lancar-despesa-da-empresa`. Toda pendência acionável vira tarefa por `definir-tarefa`.
+Prazos e pagamento. O prazo máximo para responder e para pagar, o pedido à organização antes do pagamento e a conferência do titular da chave Pix seguem `definir-pagamento-da-inscricao`. O pagamento feito vai por `lancar-despesa-da-empresa`. Pendência acionável de outro trabalho, como pagar a taxa, vira tarefa por `definir-tarefa`.
 
 Com a taxa paga, mande o comprovante à organização e peça a confirmação do recebimento e da vaga, sem esperar a pessoa lembrar. O comprovante já está na fonte de dados antes de sair. As outras perguntas pendentes da participação só vão depois dessa confirmação.
 
@@ -100,7 +100,11 @@ Com a taxa paga, mande o comprovante à organização e peça a confirmação do
 
 Formulário colado. Quando a pessoa cola o texto de um formulário de inscrição, ache a oportunidade por `procurar-oportunidade` e confira se já existe inscrição ligada a ela. Se não existir, crie a inscrição como espelho operacional, com o status de em andamento, mesmo sem envio.
 
-Inscrição por e-mail ou mensagem. A apresentação que ainda vai ser enviada a uma curadoria ou a uma seleção também é inscrição: crie a linha em andamento quando o material começar a ser preparado, sem a data do envio. Se já há uma tarefa para o envio, ponha o link de uma na outra.
+Inscrição por e-mail ou mensagem. A apresentação ainda não enviada a uma curadoria ou seleção também é inscrição: crie a linha em andamento ao começar o material, sem a data do envio.
+
+A inscrição é o registro único: o texto, os arquivos, o que falta, quem faz e o prazo do envio ficam nela, e não numa tarefa. Sem propriedade, vão nas observações.
+
+Tarefa que já existe só para isso: leve o conteúdo dela para a inscrição e releia. Ela só sai com o sim da pessoa.
 
 O formulário vai no corpo da inscrição, nunca no da oportunidade. Quando você preenche e envia o formulário, o corpo guarda cada pergunta com a resposta enviada, sem esperar pedido. Não use abas, toggles nem blocos colapsáveis: use títulos, negrito, listas e separadores. Cada pergunta vira um título com um parágrafo livre abaixo. A pergunta de escolha vira caixas de seleção `- [ ]`. O item de documentos ou de confirmações vira lista de marcação. O campo com asterisco ganha "(obrigatório)".
 

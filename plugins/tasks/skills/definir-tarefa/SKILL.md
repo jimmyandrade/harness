@@ -3,7 +3,7 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.23.0"
+  version: "0.24.0"
   aliases:
     - criar-tarefa
     - revisar-tarefa
@@ -69,7 +69,7 @@ Orientação do tipo "faça sempre", "não faça" ou "siga esta regra", sem entr
 
 Tarefa é para a ação humana que a IA não faz, como ir, ligar, pagar ou decidir, ou para o que a pessoa quer deixar para depois. O que a IA faz agora, como pesquisar, ler, conferir ou registrar, ela faz e entrega o resultado, sem tarefa nem oferta de tarefa.
 
-Enviar material a uma curadoria, uma seleção, um edital ou uma feira é inscrição, mesmo por e-mail: siga antes `definir-inscricao`, do plugin `opportunities`, ou diga que ele falta. A tarefa só guarda o envio que ficou para depois, com o link da inscrição.
+Enviar material a uma curadoria, uma seleção, um edital ou uma feira é inscrição, mesmo por e-mail e mesmo para depois: siga `definir-inscricao`, do plugin `opportunities`, ou diga que ele falta. Não crie a tarefa: a inscrição é o registro único.
 
 A definição de concluído é um checklist objetivo e curto. Cada item é evidência verificável: o que existe, foi enviado ou foi registrado. Não é intenção. Cada item está feito ou não está. "Comprovante enviado", "data informada" e "vaga confirmada" são itens. Se o texto vier embolado, separe entrega e boa prática. A entrega vira item da definição de concluído. A boa prática vai para as observações. Numa troca, a definição de concluído tem o novo no lugar e o destino do antigo; sem esse destino dito, pergunte.
 
