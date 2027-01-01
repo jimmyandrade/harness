@@ -66,7 +66,7 @@ Para levar o link, use o botão de compartilhar do próprio item e a opção de 
 
 Pare e avise a pessoa quando aparecer senha, código, biometria ou tela de login, sem tocar em nada.
 
-Com o aviso de que o iPhone está em uso, a pessoa pegou o aparelho: pare as ações, devolva a tela do Mac e toque em conectar uma vez só. O aplicativo passa a esperar e conecta sozinho quando o iPhone for bloqueado. Diga à pessoa que ela precisa bloquear o iPhone e deixá-lo perto do Mac, adiante o que não depende dele e confira de novo depois.
+Com o aviso de que o iPhone está em uso, a pessoa pegou o aparelho: pare as ações, devolva a tela do Mac e toque em conectar uma vez só. O aplicativo espera o bloqueio do iPhone por pouco tempo e depois mostra que o tempo se esgotou: a partir daí, só um novo toque em conectar retoma. Diga à pessoa que ela precisa bloquear o iPhone e deixá-lo perto do Mac, adiante o que não depende dele e toque em conectar de novo só depois que ela avisar que bloqueou.
 
 ### Passo 6
 
@@ -119,7 +119,7 @@ A busca pela marca só trouxe uma bolsa. A busca por "regata" trouxe uma regata 
 
 ### o iPhone foi desbloqueado no meio da busca
 
-Parei, devolvi a tela e toquei em conectar uma vez. O aviso passou a dizer que a conexão volta quando o iPhone não estiver mais em uso. Adiantei a outra parte do pedido e pedi à pessoa que bloqueasse o aparelho.
+Parei, devolvi a tela e toquei em conectar uma vez. A espera expirou com o aparelho ainda em uso. Adiantei a outra parte do pedido e pedi à pessoa que bloqueasse o iPhone e me avisasse.
 
 ## Casos-limite
 
@@ -133,6 +133,7 @@ Parei, devolvi a tela e toquei em conectar uma vez. O aviso passou a dizer que a
 - A resposta "ok" de digitar ou rolar parece prova. No iPhone espelhado ela só diz que o comando saiu do Mac, e a captura mostra se ele chegou.
 - A janela do espelhamento parece responder pela lista de elementos, como outro aplicativo do Mac. Só os avisos do próprio espelhamento, como o botão de conectar, aparecem nela.
 - O aviso de iPhone em uso parece falha de conexão. É a pessoa com o aparelho na mão.
+- O aviso de que o espelhamento começa quando o iPhone for liberado parece valer a qualquer hora. A espera expira em poucos minutos.
 - O simulador de iOS parece servir. Ele não tem os aplicativos nem a conta da pessoa.
 
 ## Scripts disponíveis
