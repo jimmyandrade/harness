@@ -4,13 +4,14 @@ description: Cadastra, atualiza e tira do ar um produto físico num canal de ven
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.34.1"
+  version: "0.34.2"
   aliases:
     - publicar-produto-fisico-no-mercado-pago
   related:
     - anexar-arquivo-no-notion
     - enquadrar-foto-de-produto
     - escrever-texto-de-produto
+    - definir-composicao-textil
     - gerar-foto-de-moda
     - registrar-preco-de-produto-fisico
     - publicar-produto-fisico-na-shopify
@@ -30,7 +31,7 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, na de um nome de `metadata.aliases` ou na da habilidade de canal que a chamou, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar. Valor vazio: pergunte uma vez e não escolha.
 ```yaml
-# `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual. O canal não guarda a foto original: ela é copiada de lá, nunca baixada e subida à mão.
+# `Fonte da verdade das fotos` é o lugar de onde a foto do produto sai, como a loja virtual.
 "Fonte da verdade das fotos": ""
 # `Banco dos canais de venda` tem uma página por canal de venda do projeto, com o limite de fotos de produto que o canal aceita. Vazio: use `procurar-fonte-de-dados`, dizendo que o banco lista os canais de venda.
 "Banco dos canais de venda": ""
@@ -64,11 +65,11 @@ Antes de publicar ou atualizar, procure cada nome antigo das Variações de nome
 
 Peça de acervo, como a que ficou com alguém da equipe, segue `Preço de produto de acervo`. Com preço, vai a todos os canais, como qualquer produto. Sem ele, em `obrigatório`, peça-o antes. Em `proibido`, nunca leva preço. A que fica sem preço não entra no canal que o exige: diga isso.
 
-O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
+O registro é a fonte da verdade e guarda toda informação possível do produto, para que qualquer canal futuro saia dele. Antes de publicar, leia cada propriedade da página do produto e de cada variante e leve ao canal toda informação útil que achar, mesmo a que o canal não exige, como a composição, a elasticidade, a modelagem, o comprimento, como acima do joelho, e o fechamento, como a amarração na cintura. Quando o canal não tem onde receber uma informação, a resposta diz qual ficou de fora.
 
 O nome comercial do material, o código do artigo, a fabricante e a fornecedora seguem `escrever-texto-de-produto`: antes de enviar, procure cada um em todo texto público e avise o que achar.
 
-Um campo que o canal aceita, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes, na fonte das fotos nem no que a pessoa disse: não invente e não pule. Pergunte tudo o que falta numa lista só, no começo ou junto da entrega, nunca depois de dizer que está pronto, e grave a resposta no registro.
+Um campo que o canal aceita, ou um fato genérico do produto, vazio no registro e sem resposta na página, nas variantes, na fonte das fotos nem no que a pessoa disse: não invente e não pule. Pergunte tudo o que falta numa lista só, no começo ou junto da entrega, nunca depois de dizer que está pronto, e grave a resposta no registro. A elasticidade segue `definir-composicao-textil`.
 
 Propriedade do registro nunca se cria, renomeia nem reconfigura sem o OK da pessoa. Quando o registro não tem propriedade para o dado, como as medidas da embalagem que o formulário de um canal exige por produto, diga que ela falta, recomende a propriedade e peça o OK. Enquanto isso, grave a resposta num comentário datado na página do produto, e leia esse comentário na próxima publicação, em qualquer canal.
 

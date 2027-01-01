@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.0"
+  version: "0.8.1"
   related:
     - identificar-duplicata
 ---
@@ -158,6 +158,7 @@ Achei a variação, li a composição e procurei o código pelas característica
 ## Pegadinhas
 
 - No vestuário, a construção decide o capítulo antes da fibra: malha é o capítulo 61, e tecido plano é o 62.
+- No vestuário, não ter elasticidade não quer dizer tecido plano: há malha que não estica. Leia a construção no cadastro do tecido, e não a deduza da elasticidade.
 - No vestuário, o nome do tecido não diz a fibra nem a construção. Organza e veludo podem ser de seda, de algodão ou de poliéster, e o veludo pode ser de malha ou plano.
 - No vestuário, a fibra separa códigos vizinhos. No outro vestuário de uso feminino, algodão é 6211.42 e fibras sintéticas ou artificiais são 6211.43.
 - No vestuário, o lado do fechamento decide o uso: o que se fecha à frente da direita para a esquerda é feminino, e da esquerda para a direita é masculino, salvo quando o corte indica claramente um dos dois. Só o que não se reconhece como um nem outro vai para o feminino.

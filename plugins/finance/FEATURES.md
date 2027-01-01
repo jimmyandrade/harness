@@ -100,6 +100,7 @@ Skills of the `finance` plugin, for the money of a business: entries, accounts, 
   - Records every confirmation, decision, or status change as a dated comment on the code page
   - Reads the predominant material from the composition list and never copies the composition to the code
   - For clothing, asks for the construction (knit or woven) together with the fiber, because the construction decides the chapter first
+  - Reads the construction from the fabric record and never deduces it from the stretch, since a knit may not stretch
   - Moves a code to the AI-validated status after checking the official source, the composition, and the characteristics, and to the person-validated status, the stronger one, only with a person's yes
   - Asks all the classification traits at once when a variant is registered or launched: kind of good, how it is used, closing side, construction, and each material with its percentage
   - Publishes the code to the online store in the country harmonized code of the variant, keeping the code list as the source

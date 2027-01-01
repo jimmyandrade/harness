@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet. A leitura de fotos em lote precisa de macOS com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.19.0"
+  version: "0.20.0"
   related:
     - acompanhar-producao-de-produto-fisico
     - anexar-arquivo-no-notion
@@ -154,6 +154,7 @@ Antes de encerrar, cobre da pessoa o que falta de cada tecido novo, depois de re
 
 - [ ] A composição, quando nem a ficha nem a etiqueta a trazem.
 - [ ] Os dados técnicos que a ficha não traz: largura, gramatura, rendimento, encolhimento e cuidados.
+- [ ] A construção e a elasticidade, como `definir-composicao-textil` manda.
 - [ ] A foto do tecido, em `Campo da foto do tecido`, para cadastrar a estampa dele.
 
 Antes de orçamento, compra ou produção, liste o que falta de composição, largura, metragem, preço, unidade de venda, fornecedora e disponibilidade. Quando a falta compromete custo, rendimento, conforto ou prazo, diga isso e não dê o orçamento nem a recomendação como fechados.

@@ -155,6 +155,12 @@ Funcionalidade: Tecido
       Então ela cobra a composição, quando nem a etiqueta a traz
       E cobra os dados técnicos: largura, gramatura, rendimento, encolhimento e cuidados
 
+    Exemplo: Tecido novo, plano e sem elastano
+      Dado que o tecido é novo, plano e sem elastano
+      Quando a habilidade termina de gravar
+      Então ela grava que ele não estica, com a origem deduzida
+      Mas não pergunta a elasticidade à pessoa
+
     Exemplo: Tecido novo sem foto
       Dado que o tecido é novo e não tem foto
       Quando a habilidade termina de gravar

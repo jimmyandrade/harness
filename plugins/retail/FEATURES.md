@@ -138,6 +138,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
   - Keeps the SEO title and meta description on the product, within their limits, and checks every version against the vocabulary
   - Reads whether each channel takes rich text: names of products and collections in bold, foreign words in italics; plain text gets hyphen lists
   - Keeps the commercial name of a material, its article code, its manufacturer, and its supplier out of every text the public reads, and states the composition and the look instead, unless `Nome comercial do material no texto público` is `sim`
+  - Says that a garment stretches or is a knit only when the record says so, and fixes a text that contradicts it
   - Follows `extrair-historia` for the story of a person the text tells
   - Hands the writing to the `copywriter` agent when the project has it
   - Does not publish to a channel or set the price

@@ -3,7 +3,7 @@ name: escrever-texto-de-produto
 description: Escreve o título, a descrição, o título de SEO e a meta descrição de um produto físico no tom e nos arquétipos da marca, com storytelling, copywriting, SEO e GEO, e adapta a descrição a cada canal. Usada quando um produto precisa de texto para a loja, mesmo sem dizer SEO. NÃO serve para dar nome ao produto, publicar no canal nem escrever post.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.12.0"
   related:
     - definir-vocabulario
     - procurar-fonte-de-dados
@@ -47,6 +47,8 @@ Leia o produto inteiro no registro antes de escrever: a página, as variantes, a
 Leia também as objeções registradas para o produto na lista de feedbacks. O título de SEO, a descrição e a meta descrição respondem a cada uma com o fato confirmado, como o jeito de usar que muda o caimento, ou o que o produto não faz, sem citar a pessoa nem repetir a queixa. O nome do produto não muda.
 
 Fato que o texto precisa e o registro não tem, como a composição do tecido, é procurado nas fontes conectadas e só depois perguntado à pessoa, uma vez, com todos os que faltam. Não deduza tecido, cor ou função pela aparência.
+
+O texto de uma roupa só diz que o tecido estica, ou que é malha, quando o registro diz. Sem a elasticidade no registro, siga `definir-composicao-textil`, do plugin `fashion`, que só a pergunta de malha ou de tecido com elastano. Sem o plugin, deixe-a fora do texto e diga isso. Texto pronto que contradiz o registro, como "malha" num tecido plano, é corrigido na mesma passada e mostrado à pessoa.
 
 Com `Nome comercial do material no texto público` em `não`, nenhum texto que o público lê diz o nome comercial do tecido ou do material, o código do artigo, a fabricante nem a fornecedora, porque o nome leva um concorrente até a fornecedora. Vale para o título, a descrição, a sugestão da IA, os campos de SEO, o texto alternativo e as etiquetas de busca.
 
