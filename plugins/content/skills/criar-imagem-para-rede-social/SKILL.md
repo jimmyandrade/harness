@@ -3,7 +3,7 @@ name: criar-imagem-para-rede-social
 description: Cria a peça pronta para publicar no feed, nos Stories ou em anúncio, com composição, texto embutido e identidade visual. Usada quando pedem arte ou imagem de divulgação, mesmo sem dizer peça. NÃO serve para foto de produto sem texto, carrossel de vários slides nem vídeo.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.13.0"
   related:
     - gerar-imagem-com-ia
     - criar-carrossel-do-instagram
@@ -35,6 +35,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Espaço das figurinhas nos Stories": {}
 # `Registro das fotos` é onde fica o histórico de cada foto do acervo: a avaliação, o motivo e onde ela saiu.
 "Registro das fotos": "descrição da foto no acervo"
+# `Stories das peças de rede social` é `Global`: o mesmo nome e um valor só, para todas as habilidades. Diz onde o design system guarda as peças de rede social: o repositório, o caminho do arquivo, a pasta da mídia leve, a seção e o endereço, como "repositório dono/design-system, src/stories/post-<nome>.stories.tsx, seção Publicações". Vazio, o projeto não tem um design system com stories.
+"Stories das peças de rede social": ""
 # `Habilidade de tom de voz` vazia quer dizer que o texto da peça segue só esta habilidade.
 "Habilidade de tom de voz": ""
 ```
@@ -73,7 +75,15 @@ O texto embutido é curto, de leitura rápida, e ocupa no máximo a `Área máxi
 
 ### Passo 5
 
-Gere a imagem final por `gerar-imagem-com-ia`, já com a composição e o texto. Entregar só o pedido escrito não conclui a tarefa, salvo sem ferramenta de imagem nenhuma.
+Com `Stories das peças de rede social` preenchido, monte a peça como uma story do design system, e não em HTML avulso nem só num editor:
+
+- Procure antes uma peça parecida e parta dela. Use os componentes, as formas e os tokens que já existem.
+- O texto, a cor e a mídia são controles da story, para a pessoa editar sem mexer no código.
+- O que falta e outra peça pode usar vira componente do design system, pelas regras do repositório dele.
+- A imagem final é a exportada da story. No vídeo, exporte a arte com a janela transparente e ponha-a por cima das cenas.
+- Peça que já saiu sem story ganha a equivalente. Diga no que ela difere da publicada.
+
+Sem o parâmetro, gere a imagem final por `gerar-imagem-com-ia`, já com a composição e o texto. Com ele, essa habilidade gera só a foto ou a ilustração que entra na story. Entregar só o pedido escrito não conclui a tarefa, salvo sem ferramenta de imagem nenhuma.
 
 Peça com foto do acervo da pessoa não gera outra: escolha a foto e monte a composição sobre ela.
 
@@ -135,7 +145,9 @@ A legenda de um story tem no máximo 35 caracteres, contados por comando, com es
 
 Depois de um ajuste, mande de novo os blocos de todos os stories da sequência, mesmo que só um tenha mudado. Quando parte dela já saiu, mande só os que faltam, sem perder campo.
 
-Cada story tem um arquivo só para publicar. No registro do post, a propriedade de mídias guarda apenas o que vai ao ar. A versão sem placeholder, a antiga e a prévia vão na propriedade de mídias de referência do mapeamento. Se ela não existe, diga que falta e não junte as versões. Quando a arte muda, troque o arquivo e confira a propriedade no mesmo turno.
+A arte e o vídeo nunca ficam só numa pasta do computador. No mesmo turno em que a peça fica pronta, suba os arquivos ao registro do post, com as cenas sem texto e as outras versões que permitem remontá-la. Sem registro, crie-o na lista de posts. Leia a propriedade de volta antes de dizer que subiu. A pasta local é cópia temporária. Com a story da peça, o link dela vai no registro e na entrega.
+
+Cada story do Instagram tem um arquivo só para publicar. No registro do post, a propriedade de mídias guarda apenas o que vai ao ar. A versão sem placeholder, a antiga e a prévia vão na propriedade de mídias de referência do mapeamento. Se ela não existe, diga que falta e não junte as versões. Quando a arte muda, troque o arquivo e confira a propriedade no mesmo turno.
 
 Todo bloco, inclusive o de uma resposta curta, leva o link do arquivo que vai ao celular, mesmo que ele já tenha saído antes. Entregue também os arquivos na mesma mensagem e, com uma ferramenta para isso, mostre-os na pasta do computador.
 
@@ -170,6 +182,14 @@ Se você deixar a versão com placeholder, a sem ele e as antigas juntas, as ima
 1. Deixe só o arquivo que vai ao ar.
 2. Leve as outras para as mídias de referência, sem apagar nenhuma.
 3. Diga o nome do arquivo certo e onde ele está.
+
+### Peça que só existe no computador
+
+Se você entregar a peça numa pasta local, outra pessoa não a acha, e mudar uma palavra pede refazer tudo.
+
+1. Suba os arquivos finais e os de apoio ao registro do post.
+2. Com `Stories das peças de rede social`, crie a story equivalente.
+3. Ponha o link dos dois na resposta.
 
 ### Pergunta de aprovação sem a cartela
 

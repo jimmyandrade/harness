@@ -4,7 +4,7 @@ description: Monta no site do Instagram um carrossel ou uma imagem única já ap
 compatibility: Precisa de internet e de um navegador em que a pessoa já entrou no perfil da marca.
 metadata:
   author: jimmyandrade
-  version: "0.3.0"
+  version: "0.4.0"
   related:
     - contornar-falha-de-ferramenta
     - criar-carrossel-do-instagram
@@ -30,7 +30,7 @@ As habilidades do plugin `connections` citadas aqui só existem com ele instalad
 
 ### Passo 1
 
-Leia o post na lista de posts do projeto e confira o que já está aprovado: as mídias, na ordem de publicação, a legenda com as hashtags, os colaboradores e o texto alternativo de cada mídia. O que falta volta para `criar-carrossel-do-instagram` ou `escrever-legenda-do-post`. Não escreva nem corrija aqui.
+Leia o post na lista de posts do projeto e confira o que já está aprovado: as mídias, na ordem de publicação, a legenda com as hashtags, os colaboradores e o texto alternativo de cada mídia. Mídia que só existe numa pasta do computador sobe antes ao registro. O que falta volta para `criar-carrossel-do-instagram` ou `escrever-legenda-do-post`. Não escreva nem corrija aqui.
 
 Confira também se o post já saiu, na lista de posts e no perfil. Já no ar, não publique outro: mostre o link.
 
