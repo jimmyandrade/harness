@@ -23,34 +23,22 @@ jobs:
       - name: Check for a duplicate pull request
         if: github.event_name == 'pull_request'
         uses: ./.github/actions/check-duplicate-pull-request
-      - name: Decide how much of the change needs checking
-        id: scope
-        run: .github/scripts/change-scope.sh "$BASE" "$HEAD" | tee -a "$GITHUB_OUTPUT"
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       - name: Check skills
-        if: steps.scope.outputs.code == 'true'
         uses: ./.github/actions/check-skill
         with:
           base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       - name: Run script tests
-        if: steps.scope.outputs.code == 'true'
         run: shopt -s nullglob; for test in scripts/*/test_*.py .github/scripts/test_*.py plugins/*/skills/*/scripts/test_*.py plugins/*/scripts/*/test_*.py; do .venv/bin/python "$test" || exit 1; done
       - name: Set up Node.js
-        if: steps.scope.outputs.node == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 24
           check-latest: true
           cache: npm
       - name: Install dependencies
-        if: steps.scope.outputs.node == 'true'
         run: npm ci
       - name: Check types
-        if: steps.scope.outputs.node == 'true'
         run: npx tsc --noEmit
       - name: Run unit tests
-        if: steps.scope.outputs.node == 'true'
         run: npm test
