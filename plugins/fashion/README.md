@@ -117,6 +117,7 @@ flowchart LR
   definir_composicao_textil --> definir_estampa
   definir_composicao_textil --> definir_tarefa
   definir_composicao_textil --> definir_tecido
+  definir_composicao_textil --> escrever_texto_de_produto
   definir_composicao_textil --> identificar_duplicata
   definir_composicao_textil --> procurar_fonte_de_dados
   definir_cor --> definir_empresa

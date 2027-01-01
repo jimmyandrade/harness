@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.1"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -14,6 +14,7 @@ metadata:
     - definir-tarefa
     - definir-estampa
     - definir-tecido
+    - escrever-texto-de-produto
     - identificar-duplicata
     - procurar-fonte-de-dados
 ---
@@ -77,6 +78,10 @@ Monte a composição da etiqueta de um produto a partir das linhas dele:
 
 Depois dos tecidos, liste as aplicações da variante que o cadastro marcou para a etiqueta. Com override no cadastro da aplicação, mostre o texto dele. Sem override, diga que vale o texto padrão do projeto, pré-gerado fora desta habilidade, e não o escreva. As não marcadas ficam fora.
 
+A composição que o público lê na etiqueta é texto público e sai sem o nome comercial do material, como `escrever-texto-de-produto`, do `retail`, manda.
+
+O nome da etiqueta de referência é interno e pode levar o nome comercial, que ajuda a identificar o tecido. Não o renomeie para tirar esse nome.
+
 `Partes de acabamento` vazias: pergunte quais partes saem e não presuma uma lista. Mostre a etiqueta montada e as linhas que ficaram de fora, com o motivo.
 
 ### Passo 4
@@ -124,6 +129,13 @@ Se você escolher um banco ou uma parte que o projeto não definiu, a linha cai 
 2. Banco vazio: use `procurar-fonte-de-dados`.
 3. Parte vazia: pergunte uma vez.
 4. Não escolha.
+
+### Referência renomeada para tirar o nome comercial
+
+Se você tratar o nome da etiqueta de referência como texto público, duas referências de tecidos diferentes ficam com o mesmo nome e a pessoa não sabe qual é qual.
+
+1. Mantenha o nome do tecido na referência.
+2. Tire o nome comercial só da composição que o público lê.
 
 ## Exemplos de entrada e saída
 
