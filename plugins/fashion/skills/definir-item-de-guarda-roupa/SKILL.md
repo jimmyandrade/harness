@@ -4,7 +4,7 @@ description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pesso
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.1.3"
   related:
     - cadastrar-foto-de-moda
     - cadastrar-look
@@ -59,6 +59,8 @@ A marca, a composição e a dona vêm da pessoa, da etiqueta ou de um registro, 
 
 A forma, como o decote, também não se grava por uma foto só: o ângulo faz um decote redondo parecer em V. Confirme com a pessoa ou com outra foto.
 
+O endereço do item num aplicativo de guarda-roupa, quando o banco tem esse campo, só entra depois de abrir o item lá e comparar o nome, a marca e o material com o registro. Um item da mesma cor e do mesmo tipo, com outra marca, não serve: deixe o campo vazio, mostre a diferença e pergunte se o aplicativo está com a marca errada ou se falta cadastrar a peça nele.
+
 ### Passo 3
 
 Quando o item é da marca do projeto, ligue-o à unidade exata que a pessoa tem, no `Banco de unidades`, e não ao produto: a situação da unidade, como acervo, comprova de onde o item veio. O produto se lê da unidade, num campo calculado, e o item não repete o que o produto já guarda, como o material e a coleção.
@@ -83,6 +85,7 @@ Valide antes de responder.
 - [ ] A marca e a composição vieram da pessoa, da etiqueta ou de um registro, e a marca é uma relação com o banco de marcas.
 - [ ] O item da marca está ligado à unidade, e o de outra marca, a nenhuma.
 - [ ] O tipo, a cor e a foto apontam os bancos que o projeto já tem.
+- [ ] O endereço no aplicativo de guarda-roupa abre o mesmo item, com a mesma marca, ou o campo ficou vazio.
 - [ ] Nenhum item repetido foi criado.
 - [ ] Cada registro citado leva o link da página.
 
@@ -138,6 +141,7 @@ Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de 
 - A cor e o tipo parecem um texto livre. Eles apontam os bancos que os produtos já usam, para a mesma lista servir aos dois.
 - A roupa que aparece numa foto parece ser de quem a veste. Ela pode ser emprestada ou do acervo: a dona vem da pessoa.
 - O decote parece em V numa foto tirada de lado. Um ângulo só não confirma a forma.
+- A única regata preta do aplicativo parece ser a do registro. A da marca do projeto pode estar lá e a de outra marca não.
 - O guarda-roupa parece um estoque. Ele diz o que uma pessoa tem para vestir, e não quantas unidades a marca tem para vender.
 
 - A marca no nome parece repetir o campo da marca. Ela ajuda a achar o item numa lista, e o campo é que liga o item ao banco de marcas.
