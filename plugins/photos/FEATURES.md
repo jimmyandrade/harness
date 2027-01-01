@@ -57,3 +57,16 @@ Skills and servers of the `photos` plugin, to find, bring, and prepare photos an
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [ ] A real generation uses the ranking
+
+### escrever-texto-alternativo-da-foto
+- **Stability**: experimental
+- **Description**: Write, check, show and save the alt text of a photo, a slide or a video, with what the registry confirms
+- **Properties**:
+  - Lives at `plugins/photos/skills/escrever-texto-alternativo-da-foto/SKILL.md`, and starts at version 0.1.0
+  - Names each visible garment with the name, the material and the colour of the registry, and asks when a source is missing
+  - `draft_alt_text.py` drafts the text on the computer, on macOS 27 or later, and the draft is checked against the open image
+  - Shows each text in full before the yes, and saves only the text that was shown
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [x] The script is tested for where it can run
+  - [ ] A real photo gets its alt text through the skill
