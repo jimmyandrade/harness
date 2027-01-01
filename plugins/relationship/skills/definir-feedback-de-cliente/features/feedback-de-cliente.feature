@@ -118,6 +118,20 @@ Funcionalidade: Feedback de cliente
       Então ele passa pela habilidade de tom de voz antes de ser mostrado
       E nada é enviado sem o sim da pessoa para aquele texto
 
+  Regra: o comentário do registro não repete o que o registro já mostra
+
+    Exemplo: Resposta enviada sem nada novo
+      Dado que a mensagem recebida e a resposta enviada já estão nas propriedades
+      E que não há decisão, pendência nem correção
+      Quando a habilidade registra a interação
+      Então nenhum comentário é gravado no registro
+
+    Exemplo: Resposta que deixa uma pendência
+      Dado que a mensagem recebida já está nas propriedades
+      E que falta responder à pessoa
+      Quando a habilidade registra a interação
+      Então o comentário datado traz só a pendência
+
   Regra: o que a pessoa conta da vida dela fica na página dela
 
     Exemplo: Viagem contada na conversa

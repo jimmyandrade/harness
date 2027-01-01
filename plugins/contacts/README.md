@@ -53,6 +53,7 @@ flowchart LR
     definir_localidade_geografica["definir-localidade-geografica"]
   end
   subgraph relationship["relationship"]
+    definir_feedback_de_cliente["definir-feedback-de-cliente"]
     diagnosticar_funil["diagnosticar-funil"]
     registrar_atendimento["registrar-atendimento"]
   end
@@ -80,6 +81,7 @@ flowchart LR
   definir_negociacao --> criar_ponto_de_contato
   definir_negociacao --> definir_agenda
   definir_negociacao --> definir_empresa
+  definir_negociacao --> definir_feedback_de_cliente
   definir_negociacao --> definir_pessoa
   definir_negociacao --> diagnosticar_funil
   definir_negociacao --> inscrever_na_oportunidade
