@@ -4,7 +4,7 @@ description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pesso
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - cadastrar-foto-de-moda
     - cadastrar-look
@@ -49,7 +49,7 @@ Preencha o que se aplica e o banco tem: nome, pessoa dona, marca, tipo, cor, com
 
 O tipo, a cor e a foto reaproveitam os bancos que o projeto já tem, por relação, e não ganham lista própria: o tipo aponta o `Banco de tipos de produto`, a cor, o `Banco de cores`, e a foto, uma ou mais mídias do `Banco de mídias brutas`. Valor que falta num desses bancos: diga qual e pergunte antes de criá-lo.
 
-O nome descreve o item em palavras comuns, com o tipo, a cor e o detalhe que o distingue, como "regata preta de decote redondo". A marca não entra no nome.
+O nome descreve o item em palavras comuns, com o tipo, a cor e o detalhe que o distingue, como "regata preta de decote redondo". A marca pode entrar no nome quando ajuda a reconhecer o item, como "regata preta de decote redondo da Marca X", e continua ligada no campo da marca: o nome não substitui a relação.
 
 A marca é uma relação com o registro dela no `Banco de marcas`, e não um texto: assim a lista de uma marca mostra todos os itens dela. Marca que não está no banco: diga qual falta e pergunte antes de criá-la.
 
@@ -139,6 +139,8 @@ Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de 
 - A roupa que aparece numa foto parece ser de quem a veste. Ela pode ser emprestada ou do acervo: a dona vem da pessoa.
 - O decote parece em V numa foto tirada de lado. Um ângulo só não confirma a forma.
 - O guarda-roupa parece um estoque. Ele diz o que uma pessoa tem para vestir, e não quantas unidades a marca tem para vender.
+
+- A marca no nome parece repetir o campo da marca. Ela ajuda a achar o item numa lista, e o campo é que liga o item ao banco de marcas.
 
 ## Scripts disponíveis
 
