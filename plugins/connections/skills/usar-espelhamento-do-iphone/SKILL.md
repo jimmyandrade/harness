@@ -3,7 +3,7 @@ name: usar-espelhamento-do-iphone
 description: Opera um aplicativo do iPhone pelo Espelhamento do iPhone no Mac, para achar um item, ler uma tela ou copiar um link que só o aplicativo tem. Usada quando o dado só existe no aplicativo do celular, mesmo sem dizer espelhamento. NÃO serve para testar um app no simulador, abrir um serviço que tem site ou API, nem digitar senha ou código.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - contornar-falha-de-ferramenta
 ---
@@ -46,11 +46,15 @@ stateDiagram-v2
 
 ### Passo 3
 
-Procure pela busca do aplicativo, e não rolando a lista. Uma lista que já estava aberta pode estar rolada até o fim: poucas peças na tela não provam que o resto não existe.
+Comece pela busca do aplicativo, na visão que mostra todos os itens: uma visão por marca ou por categoria esconde o que não tem esse dado. Uma lista que já estava aberta pode estar rolada até o fim: poucas peças na tela não provam que o resto não existe.
 
 Para trocar o termo, limpe o campo pelo botão de limpar, toque nele de novo, espere um segundo e só então digite. Leia na tela o termo que o aplicativo buscou antes de aceitar o resultado: um "nenhum resultado" para um termo cortado não vale.
 
 Sem resultado pela marca, busque pelo tipo e pela cor: o item pode estar no aplicativo sem marca ou com outra.
+
+A busca acha, mas não prova ausência: ela pode deixar de fora itens que têm o termo no nome. Antes de dizer que o item não existe, percorra a lista completa, do começo ao fim, com uma captura por tela. A última fileira de uma captura tem de aparecer na seguinte; se não aparecer, volte e veja as que pulou.
+
+Para percorrer, role em vez de arrastar e meça quanto cada passo anda antes de montar a sequência: no espelhamento, o passo de rolagem é curto, e arrastar pode não mover a lista.
 
 Numa sequência de ações, faça uma captura depois de cada mudança de tela e antes de arrastar. Se o espelhamento cair no meio, as ações seguintes caem na janela do Mac e a movem.
 
@@ -77,7 +81,7 @@ Antes de responder, confira.
 - [ ] O registro foi lido de volta depois de gravado.
 - [ ] A tela do Mac foi devolvida.
 
-Diga o que achou, o que gravou e onde, com o link do registro. Sem o item, diga em qual conta do aplicativo procurou, quais termos buscou e o que apareceu de parecido.
+Diga o que achou, o que gravou e onde, com o link do registro. Sem o item, diga em qual conta do aplicativo procurou, quais termos buscou, se percorreu a lista completa e o que apareceu de parecido.
 
 ## Problemas comuns
 
@@ -100,7 +104,7 @@ Se você selecionar o texto antigo e digitar por cima, as primeiras letras se pe
 Se você disser que o item não existe porque a primeira captura não o mostra, pode estar vendo o fim de uma lista rolada.
 
 1. Use a busca do aplicativo.
-2. Só diga que não achou depois de buscar pela marca, pelo tipo e pela cor.
+2. Só diga que não achou depois de buscar pela marca, pelo tipo e pela cor e de percorrer a lista completa.
 
 ### Disputa pelo iPhone
 
@@ -115,7 +119,7 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 ### ache a regata preta da Marca X no aplicativo de guarda-roupa e grave o link no registro
 
-A busca pela marca só trouxe uma bolsa. A busca por "regata" trouxe uma regata preta, mas de couro sintético e de outra marca. Não copiei o link: mostrei a diferença, deixei o campo vazio e perguntei se a peça estava cadastrada com a marca errada ou se faltava cadastrá-la.
+A busca pela marca só trouxe uma bolsa. A busca por "regata" trouxe uma regata preta, mas de couro sintético e de outra marca. Percorri a lista completa, e a peça não estava lá. Não copiei o link: mostrei a diferença, deixei o campo vazio e perguntei se a peça estava cadastrada com a marca errada ou se faltava cadastrá-la.
 
 ### o iPhone foi desbloqueado no meio da busca
 
@@ -132,6 +136,7 @@ Parei, devolvi a tela e toquei em conectar uma vez. A espera expirou com o apare
 
 - A resposta "ok" de digitar ou rolar parece prova. No iPhone espelhado ela só diz que o comando saiu do Mac, e a captura mostra se ele chegou.
 - A janela do espelhamento parece responder pela lista de elementos, como outro aplicativo do Mac. Só os avisos do próprio espelhamento, como o botão de conectar, aparecem nela.
+- A busca do aplicativo parece completa. Uma busca por "regata" pode trazer duas peças e a busca por "top" trazer outras regatas.
 - O aviso de iPhone em uso parece falha de conexão. É a pessoa com o aparelho na mão.
 - O aviso de que o espelhamento começa quando o iPhone for liberado parece valer a qualquer hora. A espera expira em poucos minutos.
 - O simulador de iOS parece servir. Ele não tem os aplicativos nem a conta da pessoa.
