@@ -113,12 +113,14 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 - A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
 - Falta no registro uma peça visível, o material ou a cor dela, ou no cadastro uma característica da pessoa: pergunte antes de gravar, também num lote.
 - A pessoa pede o texto sem um dado que falta: escreva sem ele, diga o que ficou de fora e acrescente quando o dado chegar, mostrando de novo.
+- A imagem mostra uma forma que o registro diz de outro jeito, como o decote: escreva a do registro, diga a diferença à pessoa e pergunte qual vale.
 - O registro não tem campo de texto alternativo: não grave em outro lugar, diga que o campo falta e espere a pessoa.
 - O texto aprovado muda depois do sim: mostre o texto novo inteiro e peça o sim de novo.
 
 ## Pegadinhas
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
+- O rascunho local parece separar a peça do que aparece por dentro dela. Ele dá à peça a estampa do forro ou do acabamento que se vê pelo decote.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
