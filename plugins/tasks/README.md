@@ -43,6 +43,7 @@ flowchart LR
     usar_whatsapp_web["usar-whatsapp-web"]
   end
   subgraph opportunities["opportunities"]
+    definir_inscricao["definir-inscricao"]
     procurar_inscricao["procurar-inscricao"]
   end
   subgraph voice["voice"]
@@ -69,6 +70,7 @@ flowchart LR
   definir_rotina --> usar_whatsapp_web
   definir_tarefa --> auditar_tarefas
   definir_tarefa --> definir_grafia
+  definir_tarefa --> definir_inscricao
   definir_tarefa --> escrever_data
   definir_tarefa --> procurar_fonte_de_dados
   definir_tarefa --> procurar_tarefa

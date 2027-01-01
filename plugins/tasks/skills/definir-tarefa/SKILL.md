@@ -3,13 +3,14 @@ name: definir-tarefa
 description: Use essa habilidade sempre que for cadastrar, revisar, validar, editar ou mesclar tarefas a pedido, mesmo sem dizer definir. NÃO use para só saber se ela já existe, revisar tarefas por gatilho em um cronograma ou na base de dados, varrer a lista, marcar tarefa como concluída, nem transformar uma regra sem entrega em tarefa.
 metadata:
   author: jimmyandrade
-  version: "0.22.3"
+  version: "0.23.0"
   aliases:
     - criar-tarefa
     - revisar-tarefa
   related:
     - auditar-tarefas
     - definir-grafia
+    - definir-inscricao
     - procurar-fonte-de-dados
     - procurar-tarefa
     - escrever-data
@@ -26,7 +27,6 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Habilidade do ponto de contato": ""
 # `Considerar pessoas consultadas` e `Considerar pessoas informadas` são `sim` ou `não`.
 "Considerar pessoas consultadas": "não"
-# `Considerar pessoas consultadas` e `Considerar pessoas informadas` são `sim` ou `não`.
 "Considerar pessoas informadas": "não"
 ```
 ## Instruções
@@ -68,6 +68,8 @@ Não ponha no título comentário de bloqueio, como "sem travar produção". Se 
 Orientação do tipo "faça sempre", "não faça" ou "siga esta regra", sem entrega clara, não é tarefa. Crie só a entrega concreta, como "Enviar comprovante" ou "Confirmar data". A regra, se importar, fica nas observações de uma tarefa que tem entrega, ou como nota.
 
 Tarefa é para a ação humana que a IA não faz, como ir, ligar, pagar ou decidir, ou para o que a pessoa quer deixar para depois. O que a IA faz agora, como pesquisar, ler, conferir ou registrar, ela faz e entrega o resultado, sem tarefa nem oferta de tarefa.
+
+Enviar material a uma curadoria, uma seleção, um edital ou uma feira é inscrição, mesmo por e-mail: siga antes `definir-inscricao`, do plugin `opportunities`, ou diga que ele falta. A tarefa só guarda o envio que ficou para depois, com o link da inscrição.
 
 A definição de concluído é um checklist objetivo e curto. Cada item é evidência verificável: o que existe, foi enviado ou foi registrado. Não é intenção. Cada item está feito ou não está. "Comprovante enviado", "data informada" e "vaga confirmada" são itens. Se o texto vier embolado, separe entrega e boa prática. A entrega vira item da definição de concluído. A boa prática vai para as observações. Numa troca, a definição de concluído tem o novo no lugar e o destino do antigo; sem esse destino dito, pergunte.
 
@@ -307,7 +309,6 @@ não criei. Perguntei em quais serviços, por que trocar, quem responde, quem é
 - Benefício dito na revisão: grave nas observações nessa resposta, com o que já está. Não descarte o fato que ela separou desta tarefa.
 - Começo só numa conversa que você não lê: siga o flowchart de Data fora do alcance.
 - Prazo vazio e título sem data: diga que está vazio. Não traga data de outra conversa.
-- Duas tarefas do mesmo trabalho: sugira mesclar. Não mescle. "Ir às gráficas" não permanece.
 - O prazo passou, a tarefa não está concluída e há responsável: avise pelo nome. Não marque concluído.
 
 ## Pegadinhas

@@ -3,7 +3,7 @@ name: inscrever-na-oportunidade
 description: Preenche o cadastro ou o formulário que a organização de uma oportunidade pede para a inscrição, com os dados da empresa, no formato de cada campo, e envia só com o sim da pessoa. Usada quando a inscrição ou o cadastro de uma oportunidade está para ser feito. NÃO serve para registrar a inscrição na fonte de dados, ler o regulamento, escrever à organização, salvo a resposta que confirma o envio, nem escrever o projeto que a inscrição pede.
 metadata:
   author: jimmyandrade
-  version: "0.11.1"
+  version: "0.12.0"
   related:
     - acompanhar-retornos-pendentes
     - analisar-regulamento-da-oportunidade
@@ -286,7 +286,7 @@ Li o catálogo de produtos e corrigi o campo com as famílias das peças ativas,
 - A resposta enviada saiu errada e o link de edição se perdeu: com o sim da pessoa, envie de novo, atualize a mesma inscrição com a hora e o comprovante novos, e diga que a primeira resposta continua com a organização.
 - O formulário pede pagamento: o pagamento não é desta habilidade. Pare e peça à pessoa.
 - O cadastro não tem o contato da empresa: pare e recomende o campo.
-- A inscrição é por e-mail e não por formulário: o texto da mensagem segue `redigir-com-tom-de-voz`, e o envio, a skill de e-mail.
+- A inscrição é por e-mail e não por formulário: o texto da mensagem segue `redigir-com-tom-de-voz`, e o envio, a skill de e-mail. O registro segue o Passo 6.
 - A pessoa já preencheu à mão: leia o rascunho e só registre.
 - O convite não veio por e-mail, como num link da bio: não há e-mail para responder, e a organização só é avisada se a pessoa pedir.
 
