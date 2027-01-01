@@ -200,6 +200,7 @@ flowchart LR
   publicar_catalogo_nos_canais --> publicar_produto_fisico_na_shopify
   publicar_produto_fisico --> anexar_arquivo_no_notion
   publicar_produto_fisico --> auditar_publicacao_do_produto
+  publicar_produto_fisico --> definir_composicao_textil
   publicar_produto_fisico --> enquadrar_foto_de_produto
   publicar_produto_fisico --> escrever_texto_de_produto
   publicar_produto_fisico --> evoluir_habilidade

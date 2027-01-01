@@ -1,11 +1,11 @@
 ---
 name: definir-composicao-textil
-description: Use essa habilidade sempre que alguém disser de que tecido é um produto ou uma parte dele, ou pedir a composição da etiqueta, para cadastrar, corrigir ou revisar a composição têxtil, com uma linha por parte e material, sem repetir material, mesmo sem dizer composição. NÃO use para cadastrar o tecido, acompanhar a produção nem mudar o status da etiqueta.
-allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page
+description: Use essa habilidade sempre que alguém disser de que tecido é um produto ou uma parte dele, ou se ele estica, ou pedir a composição da etiqueta, para cadastrar, corrigir ou revisar a composição têxtil, com uma linha por parte e material, sem repetir material, mesmo sem dizer composição. NÃO use para cadastrar o tecido, acompanhar a produção nem mudar o status da etiqueta.
+allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-data-sources notion:notion-create-pages notion:notion-update-page notion:notion-create-comment
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.9.0"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -33,6 +33,11 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Parte canônica": ""
 # `Partes de acabamento`: partes que saem da etiqueta quando o tecido delas já está na frente ou no verso. Um exemplo é a gola.
 "Partes de acabamento": []
+# `Campo da elasticidade` e `Campo da origem da elasticidade`: campos do cadastro de tecidos com o quanto o tecido estica e quem disse. Vazios, procure no banco com `procurar-fonte-de-dados` e, sem achar, proponha.
+"Campo da elasticidade": ""
+"Campo da origem da elasticidade": ""
+# `Campo da construção do tecido`: campo ou relação do cadastro de tecidos que diz se ele é malha ou tecido plano. Vazio, faça o mesmo.
+"Campo da construção do tecido": ""
 ```
 
 ## Instruções
@@ -69,6 +74,25 @@ O título da linha é a parte, o nome atual do produto e o nome curto do tecido,
 
 ### Passo 3
 
+Todo tecido ligado ao produto tem a construção, malha ou tecido plano, e a elasticidade gravadas, cada uma no seu campo do cadastro de tecidos.
+
+```mermaid
+flowchart LR
+  E{O tecido é?} -->|malha, ou tem elastano| P[Leia a ficha e, sem resposta, pergunte se estica e quanto]
+  E -->|tecido plano sem elastano| N[Grave que não estica, sem perguntar]
+  E -->|construção ou fibras desconhecidas| C[Procure nas fontes e pergunte o que faltar antes]
+```
+
+A origem diz se a pessoa informou, se a ficha traz ou se foi deduzida do tecido plano sem elastano. A resposta da pessoa vale mais que a dedução.
+
+Não esticar não prova que o tecido é plano: há malha sem elasticidade, e a construção decide o código fiscal. Quando a resposta contradisser o registro, como um tecido plano sem elastano que estica, grave a resposta, diga a divergência e pergunte se a construção ou as fibras estão certas.
+
+Cada gravação ganha um comentário datado na página do tecido, sem esperar pedido, com o valor anterior e quem informou.
+
+Sem campo para um desses dados, proponha o nome, o banco e as opções, e crie só com o sim da pessoa. Até lá, a resposta fica nesse comentário. Com tecido coringa, ele vai na página do produto.
+
+### Passo 4
+
 Monte a composição da etiqueta de um produto a partir das linhas dele:
 
 - [ ] Um item por tecido distinto, com a composição de fibras dele.
@@ -84,7 +108,7 @@ O nome da etiqueta de referência é interno e pode levar o nome comercial, que 
 
 `Partes de acabamento` vazias: pergunte quais partes saem e não presuma uma lista. Mostre a etiqueta montada e as linhas que ficaram de fora, com o motivo.
 
-### Passo 4
+### Passo 5
 
 Correção que a pessoa pede é gravada, não só comentada. O comentário guarda o histórico quando a pessoa pede, na página do produto, com o que mudou e por quê. Linha sem produto vinculado é apagada só com o sim da pessoa.
 
@@ -121,6 +145,13 @@ Se você listar uma composição por linha, a etiqueta repete o mesmo tecido no 
 1. Agrupe por tecido.
 2. Tire as partes de acabamento repetidas.
 
+### Elasticidade perguntada de tecido plano
+
+Se você perguntar se estica de cada produto da lista, a pessoa responde que não várias vezes sobre tecido plano sem elastano.
+
+1. Separe antes as malhas e os tecidos com elastano.
+2. Pergunte só desses e grave o resto como deduzido.
+
 ### Nome de banco ou de parte inventado
 
 Se você escolher um banco ou uma parte que o projeto não definiu, a linha cai no lugar errado e a fórmula do produto lê outra.
@@ -149,6 +180,10 @@ As linhas eram frente em 100% CV, frente em linho, cós e tornozeleira em linho.
 
 frente em um tecido de 100% CO, uma linha de recorte em uma malha e outra em outra malha. A etiqueta leva os três tecidos.
 
+### A jaqueta de tricoline estica?
+
+A tricoline é tecido plano e a composição dela é 100% algodão. Gravei que não estica, com a origem deduzida, e comentei na página do tecido. Não perguntei nada.
+
 ## Casos-limite
 
 - A pessoa não sabe as porcentagens de uma malha: registre o tecido com as fibras, sem inventar o percentual, e guarde no comentário de onde virá a inferência.
@@ -164,6 +199,7 @@ frente em um tecido de 100% CO, uma linha de recorte em uma malha e outra em out
 - A composição parece só um texto de etiqueta. Ela alimenta o prefixo da sugestão de SKU, e uma variante de produto sem composição fica sem SKU válido.
 - O banco pode exigir uma linha na `Parte canônica`. Uma frente toda em recortes leva um tecido na canônica e os outros nos recortes.
 - Elastano aparece como PUE nas linhas de fibra.
+- Um tecido coringa serve a muitos produtos e não guarda a elasticidade de um só. Quando um deles estica e os outros não, ele precisa de um tecido próprio, por `definir-tecido`.
 - Duas malhas parecidas do mesmo fornecedor podem ter os nomes trocados pela pessoa. A ficha técnica decide.
 
 ## Scripts disponíveis

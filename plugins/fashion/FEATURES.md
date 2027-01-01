@@ -215,7 +215,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Writes the composition as one row per fiber, named with the percentage and the fiber abbreviation, and reuses a row that exists
   - Fills an empty composition, leaves an equal one, corrects a different one when the fabric is the sheet article, and keeps one from another purchase with a comment and a task
   - Links the print to the fabric page, asks which print when the sheet does not say, and never writes the print on the product or the variant
-  - Charges the person for what a new fabric lacks: the composition, the technical data the sheet does not give, and a photo, from which it registers the print of a printed fabric; a fabric created before the project cutoff date is not charged
+  - Charges the person for what a new fabric lacks: the composition, the technical data the sheet does not give, the construction and the stretch by the rule of `definir-composicao-textil`, and a photo, from which it registers the print of a printed fabric; a fabric created before the project cutoff date is not charged
   - Updates the sheet section of a page instead of adding another, and puts the PDF in the sheet file field when the project defines it
   - Calls the database lookup skill when the fabric database, the composition database, the print database, or the photo field is empty in the project instructions, and asks the abbreviation of a missing fiber
 - **Test Criteria**:
@@ -283,6 +283,8 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Picks the closest option of the part field, says which one it used, and asks for approval before creating an option
   - Keeps one row in the canonical part per variant, asks which face of a double-sided product is the canonical one, and warns that the SKU prefix may change
   - Points each row to the real fabric registered by the fabric skill, and uses a generic fabric only when the person does not know it
+  - Records whether each fabric is knit or woven and how much it stretches, in separate fields: asks about stretch only for a knit or a fabric with elastane, and records a woven fabric without elastane as not stretching, without asking
+  - Comments each of those records on the fabric page, and proposes the field when the database has none, without creating it
   - Builds the label with one item per distinct fabric, counts the same article in different colors once, and leaves out finishing parts whose fabric is already in the front or the back
   - Lists after the fabrics the appliqués of the variant that the record marked for the label, showing the override text when the record has one and saying the project default applies when it does not, without writing any text; unmarked ones stay out
   - Treats a print as part of the fabric, never of the composition or the product: another print is another fabric; an appliqué belongs to the variant, optional and from 0 to N, and is not a fabric composition row
@@ -292,6 +294,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - [x] An empty database or canonical part parameter makes the skill ask and not choose
   - [x] A double-sided product has one canonical row and the other face in the back option
   - [x] The label counts a fabric once and leaves out repeated finishing parts
+  - [x] A woven fabric without elastane is recorded as not stretching, and the person is not asked
   - [x] A requested correction is written and an unlinked row is deleted only with approval
 
 ### acompanhar-producao-de-produto-fisico

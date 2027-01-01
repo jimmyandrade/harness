@@ -191,3 +191,30 @@ Funcionalidade: Composição têxtil
       Quando a habilidade registra o tecido
       Então ela registra as fibras sem inventar o percentual
       E guarda no comentário de onde virá a inferência
+
+  Regra: a elasticidade e a construção ficam gravadas em todo tecido
+
+    Exemplo: Tecido plano sem elastano
+      Dado que um tecido é plano e não tem elastano
+      Quando a habilidade registra a composição do produto
+      Então ela grava que ele não estica, com a origem deduzida
+      E não pergunta a elasticidade à pessoa
+
+    Exemplo: Malha ou tecido com elastano
+      Dado que um tecido é malha ou tem elastano
+      E que a ficha não diz se ele estica
+      Quando a habilidade registra a composição do produto
+      Então ela pergunta à pessoa se ele estica e quanto
+
+    Exemplo: Malha sem elasticidade
+      Dado que a pessoa diz que uma malha não estica
+      Quando a habilidade grava a resposta
+      Então a elasticidade diz que ela não estica
+      E a construção continua malha
+
+    Exemplo: Falta o campo da elasticidade
+      Dado que o cadastro de tecidos não tem campo para a elasticidade
+      Quando a pessoa diz quanto o tecido estica
+      Então a habilidade guarda a resposta num comentário datado
+      E propõe o nome, o banco e as opções do campo
+      Mas não cria o campo sem o sim da pessoa
