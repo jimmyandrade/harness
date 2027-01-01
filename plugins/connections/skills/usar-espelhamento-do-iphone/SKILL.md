@@ -3,7 +3,7 @@ name: usar-espelhamento-do-iphone
 description: Opera um aplicativo do iPhone pelo Espelhamento do iPhone no Mac, para achar um item, ler uma tela ou copiar um link que só o aplicativo tem. Usada quando o dado só existe no aplicativo do celular, mesmo sem dizer espelhamento. NÃO serve para testar um app no simulador, abrir um serviço que tem site ou API, nem digitar senha ou código.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - contornar-falha-de-ferramenta
 ---
