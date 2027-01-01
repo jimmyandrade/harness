@@ -54,6 +54,7 @@ flowchart LR
     recortar_fundo_de_imagem["recortar-fundo-de-imagem"]
   end
   subgraph retail["retail"]
+    auditar_publicacao_do_produto["auditar-publicacao-do-produto"]
     enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
     escrever_texto_de_produto["escrever-texto-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
@@ -78,6 +79,7 @@ flowchart LR
   cadastrar_croqui --> criar_croqui
   cadastrar_croqui --> procurar_fonte_de_dados
   cadastrar_foto_de_moda --> anexar_arquivo_no_notion
+  cadastrar_foto_de_moda --> auditar_publicacao_do_produto
   cadastrar_foto_de_moda --> cadastrar_look
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa

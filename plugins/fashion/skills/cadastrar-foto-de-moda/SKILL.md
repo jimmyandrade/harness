@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.16.1"
+  version: "0.16.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -17,6 +17,7 @@ metadata:
     - escrever-link
     - escrever-texto-alternativo-da-foto
     - cadastrar-look
+    - auditar-publicacao-do-produto
 ---
 
 # Cadastrar foto de moda
@@ -85,6 +86,10 @@ Numa migração de campos legados de peça ou look, trate cada arquivo como imag
 
 Preencha a peça quando há uma peça principal, e o look quando a imagem é uma combinação cadastrada. Uma foto pode ter os dois, só a peça ou só o look. Não force um nem outro. Foto de look sai no registro de foto de moda, e os campos de arquivo do cadastro do look não recebem foto nova.
 
+Cada peça e cada acessório que a pessoa usa na foto, como colar, brinco, bolsa ou sapato, e que o registro não identifica vira pergunta, com a foto anexada: é ou não um produto da marca? Não deixe o item só como detalhe do texto alternativo.
+
+Se for da marca, ligue o produto à foto. Sem cadastro, diga isso e siga o cadastro do produto. Confira depois, por `auditar-publicacao-do-produto`, do plugin `retail`, se ele está em todos os canais de venda, mesmo sendo de acervo ou sem estoque, e diga em quais falta. Sem o plugin, diga que ele falta e que a conferência dos canais ficou por fazer.
+
 A foto com mais de uma peça da marca, ou com pessoa usando, pede a busca do look: procure na lista de looks o que reúne as peças visíveis, pelos produtos de cada look e pelo nome do arquivo, e vincule-o. Sem look cadastrado para a combinação, diga isso e pergunte se cria, por `cadastrar-look`.
 
 Ao revisar ou aprovar um registro que já existia, confira o look como as outras propriedades: o look vazio entra na lista do que falta, pelo nome da propriedade, ou é preenchido na hora quando o look está cadastrado.
@@ -133,6 +138,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
 - [ ] Cada foto tem o texto alternativo por `escrever-texto-alternativo-da-foto`, gravado ou proposto.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
+- [ ] Cada peça ou acessório usado pela pessoa e sem registro virou pergunta, e o que é da marca está ligado à foto, com os canais de venda conferidos.
 - [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados, e a foto com mais de uma peça da marca teve o look procurado.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.
@@ -186,6 +192,7 @@ Abri as três. Criei dois registros: um da peça isolada com as duas originais e
 ## Casos-limite
 
 - A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte com a foto anexada.
+- A pessoa usa um acessório que o registro não identifica: pergunte se é da marca, com a foto anexada. Sendo da marca e sem cadastro, diga que o produto falta e que ele precisa estar em todos os canais de venda.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
 - A foto de pessoa modelo não tem autorização de uso de imagem por escrito no cadastro: não aprove nem publique, diga que falta e acione o agente de assessoria jurídica.
 - A foto mistura peça dobrada e aberta: dois registros.
@@ -199,6 +206,7 @@ Abri as três. Criei dois registros: um da peça isolada com as duas originais e
 - O registro que já aponta uma peça parece vinculado. A peça por baixo de um conjunto não diz o look: procure-o na lista de looks.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
+- O acessório que a pessoa usa parece ser dela. Ele pode ser um produto da marca sem cadastro, e um produto de acervo ou sem estoque também fica nos canais de venda.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
 - Duas versões da mesma foto em revisão, com o mesmo título, parecem um registro só no link. Ao pedir a aprovação, diga o que distingue cada uma, e quando o link que a pessoa manda não é o da versão em pauta, pergunte antes de gravar.
 - A leitura de uma página com `ntn api` parece terminar sozinha. Sem a entrada padrão fechada, ela trava, e o comando seguinte do mesmo bloco nunca roda.
