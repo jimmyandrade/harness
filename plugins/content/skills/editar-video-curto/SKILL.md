@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -161,6 +161,7 @@ A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitur
 - Formato da capa: 9:16, com o rosto, o texto e a marca dentro do 4:5 central, que o feed do Facebook mostra e que cabe no 3:4 da grade do perfil, e o mesmo tratamento de cor do vídeo. Confira antes o feed da marca, para o tom combinar.
 - Zonas na versão final: antes de exportar, tire um quadro de cada legenda e de cada texto do editor e confira a caixa inteira, com o fundo, contra as zonas do Passo 3. Vale também para um projeto antigo reaberto, que pode ser de antes da regra.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
+- Arquivos: o vídeo, a capa e as cenas sem texto sobem ao registro do post no turno em que ficam prontos, e nunca ficam só numa pasta do computador. O que vai ao ar fica na propriedade de mídias, e o resto, na de mídias de referência. Leia as duas de volta.
 - Publicação: é da pessoa. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
 
 ## Problemas comuns

@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.9.1"
+  version: "0.10.0"
   models:
     - carrossel-do-instagram
   related:
@@ -200,7 +200,8 @@ Registre o post na lista de posts com as propriedades desse modelo, mais o forma
 
 O corpo da página guarda só texto: o roteiro, o texto e a orientação visual de cada slide, as decisões criativas e o contexto. Ele não repete a legenda, e os callouts de instruções para a IA continuam lá.
 
-As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo.
+As imagens e os vídeos finais vão na propriedade de mídias do post, na ordem de publicação, e nunca no corpo nem só numa pasta do computador.
+Suba-os no turno em que ficam prontos, com as versões de apoio, e monte os slides como story do design system quando o projeto tem uma, como manda `criar-imagem-para-rede-social`.
 A cartela com todos os slides, as outras versões e as anotações sobre as fotos vão cada uma na sua propriedade, quando o mapeamento as tem, e não na de mídias.
 Mídia que já está no corpo vai para essa propriedade e sai do corpo depois de conferida lá.
 Se a lista não tem a propriedade de mídias ou a do texto alternativo, não grave esse dado em outro lugar: diga que ela falta e espere a pessoa.
