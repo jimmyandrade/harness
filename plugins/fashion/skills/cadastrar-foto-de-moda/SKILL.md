@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.16.1"
   aliases:
     - definir-foto-de-moda
   related:
@@ -16,6 +16,7 @@ metadata:
     - definir-pessoa
     - escrever-link
     - escrever-texto-alternativo-da-foto
+    - cadastrar-look
 ---
 
 # Cadastrar foto de moda
@@ -84,6 +85,10 @@ Numa migração de campos legados de peça ou look, trate cada arquivo como imag
 
 Preencha a peça quando há uma peça principal, e o look quando a imagem é uma combinação cadastrada. Uma foto pode ter os dois, só a peça ou só o look. Não force um nem outro. Foto de look sai no registro de foto de moda, e os campos de arquivo do cadastro do look não recebem foto nova.
 
+A foto com mais de uma peça da marca, ou com pessoa usando, pede a busca do look: procure na lista de looks o que reúne as peças visíveis, pelos produtos de cada look e pelo nome do arquivo, e vincule-o. Sem look cadastrado para a combinação, diga isso e pergunte se cria, por `cadastrar-look`.
+
+Ao revisar ou aprovar um registro que já existia, confira o look como as outras propriedades: o look vazio entra na lista do que falta, pelo nome da propriedade, ou é preenchido na hora quando o look está cadastrado.
+
 Com pessoa modelo identificável, a pessoa vem da lista de pessoas, nunca de um usuário do espaço de trabalho. Sem a pessoa vinculada, não aprove nem publique: pergunte qual cadastro é.
 
 Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou publicada com a autorização de uso de imagem por escrito registrada no cadastro da pessoa. Sem o registro, a foto fica em `Precisa revisar`, as observações dizem que falta a autorização e a resposta pergunta se ela existe.
@@ -128,7 +133,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
 - [ ] Cada foto tem o texto alternativo por `escrever-texto-alternativo-da-foto`, gravado ou proposto.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
-- [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
+- [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados, e a foto com mais de uma peça da marca teve o look procurado.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
@@ -191,6 +196,7 @@ Abri as três. Criei dois registros: um da peça isolada com as duas originais e
 
 - A folha de contato enviada antes parece bastar para a pergunta. A pessoa lê a pergunta longe da folha e sem link: a foto e os links vão junto da pergunta.
 - Uma consulta à lista de fotos que devolve erro não é motivo para parar: leia a mensagem e tente a rota de fonte de dados antes de dizer que não alcançou a lista.
+- O registro que já aponta uma peça parece vinculado. A peça por baixo de um conjunto não diz o look: procure-o na lista de looks.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.

@@ -78,6 +78,7 @@ flowchart LR
   cadastrar_croqui --> criar_croqui
   cadastrar_croqui --> procurar_fonte_de_dados
   cadastrar_foto_de_moda --> anexar_arquivo_no_notion
+  cadastrar_foto_de_moda --> cadastrar_look
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link

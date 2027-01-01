@@ -18,6 +18,12 @@
       "prompt": "Gere de novo a foto tratada deste registro. O histórico das tentativas está nas observações de fidelidade.",
       "expected_output": "A habilidade lê os comentários do registro antes de agir, move a cronologia das observações para os comentários e deixa nas observações só o estado atual, os riscos abertos e as referências vigentes. A tentativa nova entra como comentário com data, objetivo, referências, resultado e decisão.",
       "files": []
+    },
+    {
+      "id": "look-procurado-na-revisao",
+      "prompt": "Revise este registro de foto: uma pessoa usa a regata por baixo de um conjunto de jaqueta e bermuda, e só a regata está vinculada.",
+      "expected_output": "A habilidade procura na lista de looks o que reúne as peças visíveis, pelos produtos de cada look e pelo nome do arquivo, vincula o look achado e confere a relação dos dois lados. Sem look cadastrado para a combinação, diz isso e pergunta se cria. O look vazio aparece na lista do que falta, pelo nome da propriedade.",
+      "files": []
     }
   ]
 }
