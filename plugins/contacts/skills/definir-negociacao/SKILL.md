@@ -5,13 +5,14 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.20.0"
+  version: "0.21.0"
   related:
     - abordar-contato
     - acompanhar-retornos-pendentes
     - criar-ponto-de-contato
     - definir-agenda
     - definir-empresa
+    - definir-feedback-de-cliente
     - definir-pessoa
     - diagnosticar-funil
     - inscrever-na-oportunidade
@@ -78,7 +79,9 @@ Quando a pessoa só avisa que alguém entrou em contato por um canal, como uma D
 
 Grave cada troca como um comentário na discussão da página da negociação, ou da pessoa quando não há negócio, uma por data ou bloco de mensagens. Comece com `Data da mensagem:` e a data, ou `Data do registro:` quando for uma ação do negócio sem mensagem, e diga o canal e quem falou. Resuma os fatos: datas, horários, valores, decisões e pendências. Cite entre aspas só a frase cuja grafia importa, como um horário dito de outro jeito. Antes de gravar, leia os comentários e não repita a mensagem.
 
-Na conversa com uma pessoa cliente, o comentário leva o texto exato de cada mensagem recebida e enviada, em vez do resumo.
+Na conversa com uma pessoa cliente, o texto exato de cada mensagem recebida e enviada fica num lugar só: no registro da lista de feedbacks, por `definir-feedback-de-cliente`, ou, sem ele, no comentário.
+
+Com esse registro, o comentário nele não repete nem resume a conversa: só existe para decisão, pendência, correção ou fato de fora dela.
 
 Depois de gravar, ou quando outra sessão disser que gravou, leia o texto do comentário com a busca de comentários: a página só mostra quantas discussões existem. Diga que o registro está feito só depois de comparar o comentário com a troca (data, canal, quem falou, texto e pendência).
 
@@ -92,7 +95,7 @@ Chave Pix, documento e outro dado sensível ficam de fora. O perfil do tom segue
 
 Ao registrar ou retomar uma negociação comercial, diga em que etapa do funil ela está, por `diagnosticar-funil`.
 
-Registre o comentário datado em cada página relacionada, como a da pessoa, da empresa, da negociação, da oportunidade e do ponto de contato da edição, mesmo quando a mensagem não muda propriedade. Relação não identificada: preserve a evidência no destino seguro e diga a pendência. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz.
+Registre o comentário datado em cada página relacionada, como a da pessoa, da empresa, da negociação, da oportunidade e do ponto de contato da edição, mesmo quando a mensagem não muda propriedade. Com registro na lista de feedbacks, ele leva só uma linha com o que mudou e o link do registro. Relação não identificada: preserve a evidência no destino seguro e diga a pendência. Falha de permissão ou comentário pendente deixa o registro incompleto, e a resposta diz.
 
 Quando o e-mail da empresa diz que o status se acompanha num painel, a pendência segue `acompanhar-retornos-pendentes`, que registra também o painel.
 
@@ -278,8 +281,6 @@ Conferi se a pessoa abordada aceita mais de uma pessoa antes de somar Isadora Ri
 - Um comentário de propriedade fica escondido. Só o da página aparece no topo.
 - O mesmo fato pode ter horários diferentes no WhatsApp, no e-mail e no manual. O mais recente nem sempre é o certo.
 - A mensagem anterior parece valer como está hoje. O "hoje" dela era o do envio, e o canal pode não ser o de agora.
-- Sem MCP conectado do canal, parece que só a pessoa tem a mensagem. A conta dela está logada nos navegadores, e a leitura é sua.
-- A especificação dita na conversa parece já guardada porque o assistente a repete. Só o registro na negociação a guarda.
 - O histórico entregue parece contexto do rascunho. Ele pede o registro de tudo o que faz sentido e o perfil do tom, não só a última troca.
 - Perguntar "cadastro a pessoa?" depois do envio parece cuidado. O cadastro e os rótulos são parte do envio. A pessoa decide só o que nenhuma fonte diz.
 - A empresa abordada e a pessoa abordada são relações. Telefone e grafias vêm por rollup e não se gravam aqui.
