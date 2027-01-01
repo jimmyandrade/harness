@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.23.1](https://github.com/jimmyandrade/harness/compare/v2.23.0...v2.23.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **definir-composicao-textil:** keep the trade name out of the label text, not out of the reference name ([#2473](https://github.com/jimmyandrade/harness/issues/2473)) ([117be63](https://github.com/jimmyandrade/harness/commit/117be635a703fa7753a8b89abfe0194e754e5a29))
+
 ## [2.23.0](https://github.com/jimmyandrade/harness/compare/v2.22.0...v2.23.0) (2027-01-01)
 
 
