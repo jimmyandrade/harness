@@ -29,11 +29,13 @@ flowchart LR
     escrever_texto_de_produto["escrever-texto-de-produto"]
   end
   subgraph voice["voice"]
+    definir_grafia["definir-grafia"]
     escrever_link["escrever-link"]
   end
   escolher_ferramentas_de_imagem --> gerar_imagem_com_ia
   escolher_ferramentas_de_imagem --> procurar_fonte_de_dados
   escolher_ferramentas_de_imagem --> tratar_foto_de_moda
+  escrever_texto_alternativo_da_foto --> definir_grafia
   escrever_texto_alternativo_da_foto --> escrever_link
   escrever_texto_alternativo_da_foto --> escrever_texto_de_produto
   gerar_imagem_com_ia --> escolher_ferramentas_de_imagem

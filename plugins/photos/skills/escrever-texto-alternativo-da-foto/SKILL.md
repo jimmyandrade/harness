@@ -4,10 +4,11 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.1"
+  version: "0.1.2"
   related:
     - escrever-texto-de-produto
     - escrever-link
+    - definir-grafia
 ---
 
 # Escrever texto alternativo da foto
@@ -42,6 +43,8 @@ O termo de ofício vem depois das palavras comuns, como “a faixa da cintura (c
 
 Na imagem de um post, conte a ideia do post, não só a cena. Se a foto brinca com um ponto de vista, como o do objeto para onde a pessoa olha, o texto põe quem lê nesse lugar, e a piada continua fazendo sentido para quem não vê.
 
+O nome de uma marca que aparece na imagem, numa etiqueta ou numa estampa, é escrito com a grafia do cadastro, como `definir-grafia` manda, mesmo quando a imagem o mostra noutra caixa. O texto diz como ele aparece, como "em letras maiúsculas".
+
 Traga o texto escrito na arte. Num vídeo, diga que é vídeo, se tem som e o que se move.
 
 ### Passo 4
@@ -69,6 +72,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] A imagem foi aberta, ou a limitação foi dita.
 - [ ] Cada peça visível tem o nome, o material e a cor do registro, sem nome comercial.
 - [ ] Com pessoa, só entram as características autorizadas.
+- [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
 - [ ] Cada texto apareceu inteiro na resposta, com o link do registro, e nenhum foi gravado antes do sim.
 
@@ -121,6 +125,7 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 
 - O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
 - O rascunho local parece separar a peça do que aparece por dentro dela. Ele dá à peça a estampa do forro ou do acabamento que se vê pelo decote.
+- A marca numa etiqueta parece pedir a cópia do que se lê. Em maiúsculas na peça, ela segue na grafia do cadastro, e o texto diz que aparece em maiúsculas.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.

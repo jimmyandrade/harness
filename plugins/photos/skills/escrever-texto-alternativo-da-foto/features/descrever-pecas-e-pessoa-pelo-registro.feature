@@ -33,3 +33,10 @@ Funcionalidade: Descrever as peças e a pessoa modelo pelo registro
     Quando o agente propõe os textos
     Então cada texto aparece inteiro na resposta, com o link do registro
     E nenhum é gravado antes do sim
+
+  Cenário: Marca escrita em maiúsculas na etiqueta
+    Dado que a foto mostra uma etiqueta com o nome da marca todo em maiúsculas
+    E o cadastro escreve a marca com outra caixa
+    Quando o agente escreve o texto alternativo
+    Então o texto traz a marca com a grafia do cadastro
+    E diz que ela aparece em letras maiúsculas
