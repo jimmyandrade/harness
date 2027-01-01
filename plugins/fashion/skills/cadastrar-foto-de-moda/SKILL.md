@@ -4,7 +4,7 @@ description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, v
 compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.15.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -15,6 +15,7 @@ metadata:
     - cadastrar-midia-bruta
     - definir-pessoa
     - escrever-link
+    - escrever-texto-de-produto
 ---
 
 # Cadastrar foto de moda
@@ -97,7 +98,7 @@ Antes de dizer que a foto foi salva, confira as relações dos dois lados: a fot
 
 O título do registro é o nome do arquivo, sem extensão, em minúsculas, sem acento e com hífens, como `jaqueta-vestido-detalhe-close`. Normalize a sugestão de título antes de usá-la e corrija na hora um título em formato humano, sem esperar o pedido. Sem certeza, grave um nome provisório e `Precisa revisar`.
 
-O texto alternativo descreve só aquela imagem e os elementos visíveis nela.
+O texto alternativo descreve só aquela imagem e os elementos visíveis nela. É texto público: o material entra sem o nome comercial, como `escrever-texto-de-produto` manda.
 
 Cada peça visível é nomeada com o nome e o material do registro, inclusive a de outro produto da marca por baixo ou por cima, e o material nunca vem só da imagem: renda não vira crochê. Peça que o registro não identifica: pergunte antes de gravar, em vez de chutar.
 

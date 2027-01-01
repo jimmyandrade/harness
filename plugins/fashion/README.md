@@ -54,6 +54,7 @@ flowchart LR
   end
   subgraph retail["retail"]
     enquadrar_foto_de_produto["enquadrar-foto-de-produto"]
+    escrever_texto_de_produto["escrever-texto-de-produto"]
     gerar_tabela_de_medidas["gerar-tabela-de-medidas"]
     gerenciar_estoque["gerenciar-estoque"]
   end
@@ -79,6 +80,7 @@ flowchart LR
   cadastrar_foto_de_moda --> cadastrar_midia_bruta
   cadastrar_foto_de_moda --> definir_pessoa
   cadastrar_foto_de_moda --> escrever_link
+  cadastrar_foto_de_moda --> escrever_texto_de_produto
   cadastrar_foto_de_moda --> gerar_foto_de_moda
   cadastrar_foto_de_moda --> procurar_fotos_do_produto
   cadastrar_foto_de_moda --> tratar_foto_de_moda
