@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.22.0](https://github.com/jimmyandrade/harness/compare/v2.21.0...v2.22.0) (2027-01-01)
+
+
+### Features
+
+* build fashion photos from the album and identify each image ([#2454](https://github.com/jimmyandrade/harness/issues/2454)) ([642e5e7](https://github.com/jimmyandrade/harness/commit/642e5e7ab913d8eb6b58b93403659ac7d597005b))
+* **criar-imagem-para-rede-social:** keep every piece in the post record and in the design system ([#2461](https://github.com/jimmyandrade/harness/issues/2461)) ([16bd618](https://github.com/jimmyandrade/harness/commit/16bd6189d9eb1ee0fd68b4675b3c4eeae656881f))
+* **tratar-foto-de-moda:** level the horizon before judging the posture ([#2459](https://github.com/jimmyandrade/harness/issues/2459)) ([c44bb4a](https://github.com/jimmyandrade/harness/commit/c44bb4a854f9c7a6927dcb6bec332fa023e9fd53))
+
+
+### Bug Fixes
+
+* **gerar-imagem-com-ia:** deliver each version as a file, since tool links are private ([#2460](https://github.com/jimmyandrade/harness/issues/2460)) ([7f1a3b5](https://github.com/jimmyandrade/harness/commit/7f1a3b52cd9073725c22f16d8c4e537dc5b82094))
+* **retail:** send the portal photo from the address that accepts it ([#2458](https://github.com/jimmyandrade/harness/issues/2458)) ([77f0ad0](https://github.com/jimmyandrade/harness/commit/77f0ad0965d9d3306ad54c29c6326ea2f4bc50fe))
+
 ## [2.21.0](https://github.com/jimmyandrade/harness/compare/v2.20.0...v2.21.0) (2026-12-31)
 
 
