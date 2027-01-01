@@ -6,7 +6,7 @@ locale: en
 
 ## Status
 
-Accepted
+Superseded by ADR 0072, which runs every step on every change.
 
 ## Context
 
