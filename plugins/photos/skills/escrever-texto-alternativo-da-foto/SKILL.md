@@ -4,7 +4,7 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.0"
+  version: "0.1.1"
   related:
     - escrever-texto-de-produto
     - escrever-link
