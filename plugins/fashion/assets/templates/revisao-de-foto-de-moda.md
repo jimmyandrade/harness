@@ -2,7 +2,7 @@
 name: revisao-de-foto-de-moda
 description: Conferência de fidelidade de uma foto de moda gerada ou tratada e o que registrar depois da avaliação humana.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 ## Contexto
