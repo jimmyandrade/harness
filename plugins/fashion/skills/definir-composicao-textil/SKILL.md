@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.7.0"
+  version: "0.8.0"
   aliases:
     - definir-composicao-da-peca
   related:
@@ -14,6 +14,7 @@ metadata:
     - definir-tarefa
     - definir-estampa
     - definir-tecido
+    - escrever-texto-de-produto
     - identificar-duplicata
     - procurar-fonte-de-dados
 ---
@@ -77,6 +78,8 @@ Monte a composição da etiqueta de um produto a partir das linhas dele:
 
 Depois dos tecidos, liste as aplicações da variante que o cadastro marcou para a etiqueta. Com override no cadastro da aplicação, mostre o texto dele. Sem override, diga que vale o texto padrão do projeto, pré-gerado fora desta habilidade, e não o escreva. As não marcadas ficam fora.
 
+A etiqueta é texto público: a composição e o nome da etiqueta de referência entram sem o nome comercial do material, como `escrever-texto-de-produto`, do `retail`, manda. O nome comercial continua no cadastro do tecido, e a linha segue ligada a esse tecido.
+
 `Partes de acabamento` vazias: pergunte quais partes saem e não presuma uma lista. Mostre a etiqueta montada e as linhas que ficaram de fora, com o motivo.
 
 ### Passo 4
@@ -124,6 +127,14 @@ Se você escolher um banco ou uma parte que o projeto não definiu, a linha cai 
 2. Banco vazio: use `procurar-fonte-de-dados`.
 3. Parte vazia: pergunte uma vez.
 4. Não escolha.
+
+### Nome comercial no nome da etiqueta
+
+Se você copiar o nome do tecido para a etiqueta de referência, o nome comercial sai impresso e leva à fornecedora.
+
+1. Nomeie a etiqueta por parte e composição, como "frente em 100% CV".
+2. Não renomeie o tecido.
+3. Já existe outra etiqueta com o mesmo nome: confira o tecido dela antes de mover uma variante, e mostre as duas à pessoa.
 
 ## Exemplos de entrada e saída
 
