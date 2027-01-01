@@ -3,7 +3,7 @@ name: gerar-imagem-com-ia
 description: Gera ou edita qualquer imagem com um modelo de IA, como o Nano Banana no Google Flow, com referências, fundo transparente, custo aprovado e versões numeradas. Usada quando um pedido precisa de imagem nova, mesmo sem dizer IA. NÃO serve para escolher o combo nem para recortar foto pronta.
 metadata:
   author: jimmyandrade
-  version: "0.6.2"
+  version: "0.7.0"
   related:
     - escolher-ferramentas-de-imagem
     - recortar-fundo-de-imagem
@@ -68,12 +68,14 @@ Pare só quando todas as ferramentas falharem, e diga o que ficou sem imagem.
 
 Se você supor o comportamento da ferramenta, perde créditos e arquivos. Uma delas não aceita o formato 4:5, só 3:4 e 9:16, e pergunta o formato antes de gerar. Gera duas candidatas por padrão. O download sai na resolução original, e a ampliada custa mais. A lista de imagens troca de posição ao navegar.
 
-1. Pergunte o formato, ou escolha 3:4, e conte as duas candidatas na estimativa de custo.
+1. Pergunte o formato, ou escolha o que segue a proporção do objeto, deitado numa peça mais larga que alta, e conte as duas candidatas na estimativa de custo.
 2. Baixe uma imagem por vez e confira o arquivo baixado.
 3. Para anexar as referências no Google Flow, rode antes `gFlow.prepareUpload()` do script `google-flow`: o campo de arquivo só existe depois do clique no botão de upload, e sem isso o clique abre o seletor do sistema. Clique no botão e entregue os arquivos a `#claude-file-input`, sem reescrever esse trecho na hora.
 4. Suba os arquivos dentro do limite de tamanho da chamada, que a ferramenta de upload informa.
 
 Baixe uma imagem por vez e confira o arquivo baixado: o maior lado e, com fundo transparente, o canal alfa. Quadriculado desenhado ou fundo branco não são transparência.
+
+Texto pequeno, como etiqueta ou bordado, se julga no arquivo baixado, em 100%: a prévia da tela troca letras que o arquivo tem certas.
 
 Recorte o fundo no computador só numa imagem que já existia antes do pedido, ou quando a ferramenta não entregou transparência, e diga na resposta qual dos dois aconteceu.
 
