@@ -2,7 +2,7 @@
 name: registro-de-feedback
 description: Formato do registro de um feedback ou de uma interação de cliente, com o que vai em cada propriedade e o aviso que ocupa o corpo da página para ninguém escrever nele.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 ## Contexto
@@ -31,7 +31,7 @@ No corpo, só este aviso, num callout, com os nomes reais das propriedades:
 >
 > - **Não escreva no corpo desta página.** Cada dado tem uma propriedade própria.
 > - <uma linha por propriedade, com o que vai nela>
-> - Novidades da conversa, pendências e decisões vão em comentários datados.
+> - Pendências, decisões e correções vão em comentários datados, sem repetir o que já está nesta página.
 > - Falta uma propriedade para o dado? Sugira a propriedade nova, em vez de usar o corpo.
 
 ## Estilo

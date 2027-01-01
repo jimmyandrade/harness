@@ -3,7 +3,7 @@ name: atender-cliente
 description: Conduz a conversa com uma pessoa cliente, da etapa do funil ao fechamento e ao pós-venda, e decide o próximo passo. Usada quando a pessoa quer responder, retomar ou fechar uma venda direta, por mensagem ou num ponto físico, como uma feira. NÃO serve para venda entre empresas, registrar a venda nem analisar o atendimento depois.
 metadata:
   author: jimmyandrade
-  version: "0.17.0"
+  version: "0.18.0"
   related:
     - definir-cliente-da-loja
     - definir-feedback-de-cliente
@@ -137,7 +137,7 @@ Com mais de uma mensagem a enviar, mande uma por vez e leia a conversa e o que q
 
 Registre a conversa inteira na mesma execução, sem esperar o pedido: tudo o que a pessoa mandou e tudo o que saiu de nós, também as mensagens antigas que o cadastro ainda não tem. Cada mensagem vai com o texto exato, a data, a hora, o canal e quem falou. Quando a conversa não mostra a hora, o registro diz isso.
 
-A troca vai em comentário datado por `definir-negociacao`, e o que a pessoa comunicou, com a resposta enviada, por `definir-feedback-de-cliente`. O que saiu é lido na conversa depois do envio, e não copiado do rascunho. Rascunho não enviado não entra como mensagem enviada. A promessa feita e não cumprida e o que falta responder ficam como pendência. Releia os registros e dê o link de cada um na resposta.
+O que a pessoa comunicou, com a resposta enviada, vai para o registro por `definir-feedback-de-cliente`. O comentário datado, por `definir-negociacao`, leva só o que o registro não mostra, como uma decisão ou uma pendência. O que saiu é lido na conversa depois do envio, e não copiado do rascunho. Rascunho não enviado não entra como mensagem enviada. A promessa feita e não cumprida e o que falta responder ficam como pendência. Releia os registros e dê o link de cada um na resposta.
 
 O que a pessoa conta do próprio corpo ou do tamanho que usa é gravado na mesma execução, sem esperar o pedido, nos campos que o mapeamento de dados do projeto tem para isso: o tamanho, a data em que ela o informou e as palavras dela. Tamanho muda: um tamanho novo troca o valor e a data, e o anterior fica no comentário. Grave o mesmo no cliente da loja, por `definir-cliente-da-loja`, do plugin `retail`. Grave só o que ela disse, sem deduzir pela foto, pela compra nem pelo pronome.
 

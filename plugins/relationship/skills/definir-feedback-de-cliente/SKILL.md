@@ -5,7 +5,7 @@ allowed-tools: notion:notion-ai-search notion:notion-fetch notion:notion-query-d
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   aliases:
     - feedback
   models:
@@ -75,7 +75,11 @@ Grave o registro na lista de feedbacks antes de responder. Leia o modelo de saí
 
 O tipo de interação, o formato de conteúdo e o perfil que interagiu nunca ficam vazios quando a conversa os mostra. O produto citado entra na relação de produto, não só no texto. O canal vem do perfil que interagiu, e onde a lista o calcula não se preenche à mão.
 
-O corpo do registro só leva o aviso de preenchimento do modelo. Crie o item pelo modelo de página da lista, quando há um, para ele já nascer com o aviso. Dado sem propriedade própria vai num comentário datado, e a resposta sugere a propriedade que falta. O registro antigo com texto no corpo passa esse texto para as propriedades antes de o corpo ficar só com o aviso, sem perder nada.
+O corpo do registro só leva o aviso de preenchimento do modelo. Crie o item pelo modelo de página da lista, quando há um, para ele já nascer com o aviso. Dado sem propriedade própria vai num comentário datado, e a resposta sugere a propriedade que falta.
+
+O comentário do registro nunca repete nem resume o que já está nas propriedades ou no corpo, como a mensagem recebida, a resposta enviada e a hora do envio. Ele só existe para uma decisão, uma pendência, uma correção ou um fato de fora da conversa. Antes de gravar, leia o registro e tire do comentário o que já está lá; se não sobrar nada, não o grave.
+
+O registro antigo com texto no corpo passa esse texto para as propriedades antes de o corpo ficar só com o aviso, sem perder nada.
 
 Os nomes das propriedades vêm do mapeamento de dados do projeto.
 Faltou dado essencial para ligar o registro com segurança, como a pessoa, o canal ou o produto: faça a menor pergunta possível, ou grave só o que está seguro e escreva num comentário do registro o que precisa de confirmação.
@@ -92,7 +96,7 @@ Quando o que ela contou serve de pergunta para mais gente, siga `criar-ideia-de-
 
 Objeção é o que segura a pessoa de comprar ou de usar o produto, como o corte, o caimento ou o preço, mesmo dita como dúvida. Toda objeção recebe uma proposta, como outro jeito de usar, um ajuste ou outro produto, apoiada no que o cadastro, a composição ou a pessoa que opera a sessão confirmam.
 
-O registro da objeção é o item na lista de feedbacks, ligado à pessoa e ao produto, com a proposta feita: é o histórico de todas as objeções. A página da pessoa recebe o comentário datado da troca, e a do produto, um comentário com a objeção, o link do registro e o que mudou no texto.
+O registro da objeção é o item na lista de feedbacks, ligado à pessoa e ao produto, com a proposta feita: é o histórico de todas as objeções. A página da pessoa recebe um comentário datado de uma linha, com o que mudou e o link do registro, e a do produto, um comentário com a objeção, o link do registro e o que mudou no texto.
 
 Leve a mesma nota a cada canal de venda que tenha anotação interna, como a nota ou a linha do tempo do cliente e do pedido na loja e a anotação do contato no WhatsApp Business, mesmo quando a conversa foi por outro canal e há o contato da pessoa. Nunca vai como mensagem a ela nem em texto público. Diga na resposta em que canais a nota entrou e onde não há anotação.
 

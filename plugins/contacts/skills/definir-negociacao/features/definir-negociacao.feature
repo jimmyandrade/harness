@@ -54,6 +54,12 @@ Funcionalidade: Registrar a conversa com uma empresa ou pessoa
       Quando a habilidade vai gravar
       Então ela lê os comentários antes e não repete a mensagem
 
+    Exemplo: Conversa que já tem registro na lista de feedbacks
+      Dado que o registro de feedback já guarda o texto das mensagens
+      Quando a habilidade registra a troca na página da pessoa
+      Então o comentário leva uma linha com o que mudou e o link do registro
+      E não repete o texto das mensagens
+
     Exemplo: Correção de um fato gravado
       Dado que a pessoa corrige um fato já gravado
       Quando a habilidade registra a correção
