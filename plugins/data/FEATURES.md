@@ -47,6 +47,7 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
   - Delivers a new or fixed database formula whole, naming repeated values with `lets`, and says when it was not run
   - Shows the weekday next to each date that a formula displays, in the language of the project
   - Keeps the text that a formula writes, separators included, within the vocabulary of the project
+  - Puts the place that a formula title shows in parentheses, with the venue name, the city, and the state
 - **Test Criteria**:
   - [x] The skill is present at that path
 
