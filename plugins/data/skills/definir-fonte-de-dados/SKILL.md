@@ -3,7 +3,7 @@ name: definir-fonte-de-dados
 description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista, um campo ou uma fórmula entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.0"
   related:
     - descrever-habilidade-ou-schema
     - procurar-fonte-de-dados
@@ -66,6 +66,8 @@ Dê nome com `lets` a cada propriedade ou conta que a fórmula usa mais de uma v
 
 Leia antes a fórmula que está no banco e mantenha o que ela já faz além do que foi pedido. Fórmula que não rodou no banco é dita como não testada.
 
+A data que a fórmula mostra a uma pessoa, como a de um título, leva o dia da semana junto, no idioma do projeto, calculado na própria fórmula a partir da data. Quando a formatação da data não escreve o nome do dia nesse idioma, monte o nome pelo número do dia da semana.
+
 ## Problemas comuns
 
 ### Propriedade com nome genérico
@@ -110,6 +112,13 @@ Se você mandar só as linhas que mudaram, a pessoa precisa achá-las no editor 
 
 1. Mande a fórmula inteira num bloco de código.
 2. Nomeie com `lets` o que se repete.
+
+### Data no título sem o dia da semana
+
+Se a fórmula mostrar só o número da data, a pessoa precisa contar no calendário para reconhecer a linha.
+
+1. Ponha o dia da semana antes de cada data, calculado na fórmula.
+2. Sem data no registro, não deixe vírgula nem nome de dia sobrando.
 
 ## Exemplos de entrada e saída
 
