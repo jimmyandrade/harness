@@ -39,3 +39,13 @@ A habilidade acha um item num aplicativo do iPhone e leva o link dele, sem troca
 - Quando a skill vê a tela
 - Então ela para e avisa a pessoa
 - E não digita nada
+
+## Regra: O cadastro parte de uma imagem só da peça
+
+### Exemplo: A foto mostra uma jaqueta por cima da regata
+
+- Dado que a pessoa pediu para cadastrar a regata
+- E que a única foto mostra a regata debaixo de uma jaqueta
+- Quando a skill prepara o cadastro
+- Então ela pede ou propõe uma imagem só da regata
+- E confere que a tela cria um item, e não uma publicação

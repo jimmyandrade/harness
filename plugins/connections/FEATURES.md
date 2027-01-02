@@ -22,12 +22,13 @@ Skills of the `connections` plugin, to reach a service and sign in to it: the MC
 
 ### usar-espelhamento-do-iphone
 - **Stability**: experimental
-- **Description**: Find an item, read a screen, or copy a link in an iPhone app through iPhone Mirroring on the Mac, when no other means has the data
+- **Description**: Find or add an item, read a screen, or copy a link in an iPhone app through iPhone Mirroring on the Mac, when no other means has the data
 - **Properties**:
   - Lives at `plugins/connections/skills/usar-espelhamento-do-iphone/SKILL.md`
   - Starts in the background and asks for the full screen only when typing or scrolling has no effect
   - Reads the term the app searched before it accepts an empty result
   - Compares the open item with the record, and never saves the link of a similar item
+  - Adds a missing item only when asked, from an image that shows only that item, and checks that the screen creates an item and not a post
   - Stops when the person picks up the iPhone, and at a password, a code, or a login screen
 - **Test Criteria**:
   - [x] The skill is present at that path

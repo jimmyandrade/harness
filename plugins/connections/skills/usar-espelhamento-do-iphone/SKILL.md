@@ -1,9 +1,9 @@
 ---
 name: usar-espelhamento-do-iphone
-description: Opera um aplicativo do iPhone pelo Espelhamento do iPhone no Mac, para achar um item, ler uma tela ou copiar um link que só o aplicativo tem. Usada quando o dado só existe no aplicativo do celular, mesmo sem dizer espelhamento. NÃO serve para testar um app no simulador, abrir um serviço que tem site ou API, nem digitar senha ou código.
+description: Opera um aplicativo do iPhone pelo Espelhamento do iPhone no Mac, para achar ou cadastrar um item, ler uma tela ou copiar um link que só o aplicativo tem. Usada quando o dado só existe no aplicativo do celular, mesmo sem dizer espelhamento. NÃO serve para testar um app no simulador, abrir um serviço que tem site ou API, nem digitar senha ou código.
 metadata:
   author: jimmyandrade
-  version: "0.1.2"
+  version: "0.2.0"
   related:
     - contornar-falha-de-ferramenta
 ---
@@ -66,9 +66,17 @@ Só leia e navegue. Não toque em editar, publicar, seguir, curtir, comprar nem 
 
 Para levar o link, use o botão de compartilhar do próprio item e a opção de copiar. Leia a área de transferência e confira que o endereço é do serviço e mudou depois do toque: o valor antigo continua ali quando a cópia falha.
 
+Com o pedido de cadastrar um item que falta, confira antes de tocar no botão de criar se a tela cria um item guardado ou uma publicação: o mesmo botão pode abrir os dois, e a publicação aparece para outras pessoas.
+
+A câmera do iPhone não funciona pelo Mac: o cadastro parte de uma foto da galeria ou de um link. Envie uma imagem só com a peça. Numa foto com várias, o aplicativo pode reconhecer a mais visível e não deixar escolher outra.
+
+A imagem que está no Mac chega às fotos do iPhone pela mão da pessoa, como por AirDrop. Dê o nome e a pasta do arquivo, e peça isso antes de ocupar o espelhamento.
+
 ### Passo 5
 
 Pare e avise a pessoa quando aparecer senha, código, biometria ou tela de login, sem tocar em nada.
+
+Com o aviso que pede para desbloquear o iPhone, o espelhamento espera a pessoa liberar no próprio aparelho. Peça o desbloqueio e que ela siga as instruções da tela dele, e não toque em conectar.
 
 Com o aviso de que o iPhone está em uso, a pessoa pegou o aparelho: pare as ações, devolva a tela do Mac e toque em conectar uma vez só. O aplicativo espera o bloqueio do iPhone por pouco tempo e depois mostra que o tempo se esgotou: a partir daí, só um novo toque em conectar retoma. Diga à pessoa que ela precisa bloquear o iPhone e deixá-lo perto do Mac, adiante o que não depende dele e toque em conectar de novo só depois que ela avisar que bloqueou.
 
@@ -130,7 +138,8 @@ Parei, devolvi a tela e toquei em conectar uma vez. A espera expirou com o apare
 - O aplicativo está aberto na conta de outra pessoa ou da marca: diga qual é a conta e não troque sem o sim.
 - O item não tem botão de compartilhar: diga isso e não monte o endereço por dedução.
 - A pessoa nega o controle da tela inteira: siga só com cliques, e diga o que ficou sem buscar.
-- O item não existe no aplicativo: não o cadastre lá sem o pedido.
+- O item não existe no aplicativo: não o cadastre lá sem o pedido. Com o pedido, siga o Passo 4.
+- Não há foto só da peça: peça uma ou proponha gerar a imagem isolada, e diga que ela foi gerada.
 
 ## Pegadinhas
 
@@ -139,6 +148,7 @@ Parei, devolvi a tela e toquei em conectar uma vez. A espera expirou com o apare
 - A busca do aplicativo parece completa. Uma busca por "regata" pode trazer duas peças e a busca por "top" trazer outras regatas.
 - O aviso de iPhone em uso parece falha de conexão. É a pessoa com o aparelho na mão.
 - O aviso de que o espelhamento começa quando o iPhone for liberado parece valer a qualquer hora. A espera expira em poucos minutos.
+- "Bloqueie o iPhone" e "Desbloqueie o iPhone" parecem o mesmo aviso. O primeiro quer o aparelho fora de uso, e o segundo quer a liberação da pessoa nele.
 - O simulador de iOS parece servir. Ele não tem os aplicativos nem a conta da pessoa.
 
 ## Scripts disponíveis
