@@ -75,6 +75,7 @@ flowchart LR
   end
   subgraph relationship["relationship"]
     criar_formulario_de_pesquisa["criar-formulario-de-pesquisa"]
+    definir_feedback_de_cliente["definir-feedback-de-cliente"]
   end
   subgraph retail["retail"]
     publicar_catalogo_nos_canais["publicar-catalogo-nos-canais"]
@@ -200,13 +201,19 @@ flowchart LR
   registrar_enquete --> coletar_interacoes_do_instagram
   registrar_enquete --> criar_enquete
   registrar_enquete --> definir_fonte_de_dados
+  responder_comentario --> analisar_perfil_social
+  responder_comentario --> coletar_interacoes_do_instagram
   responder_comentario --> comentar_em_post
   responder_comentario --> contornar_falha_de_ferramenta
+  responder_comentario --> definir_feedback_de_cliente
+  responder_comentario --> definir_medicao_de_metrica
+  responder_comentario --> definir_perfil_social
   responder_comentario --> definir_pessoa
   responder_comentario --> definir_vocabulario
   responder_comentario --> escrever_legenda_do_post
   responder_comentario --> evoluir_habilidade
   responder_comentario --> perfilar_tom_de_voz
+  responder_comentario --> procurar_fonte_de_dados
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz
   responder_comentario --> redigir_mensagem_para_uma_pessoa

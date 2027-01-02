@@ -3,7 +3,7 @@ name: redigir-com-tom-de-voz
 description: Use essa habilidade sempre que for criar, redigir, editar, revisar ou responder texto da marca no tom de voz, mesmo sem dizer copy. NÃO use para responder quem conversa com a IA, descrever uma skill, titular tarefa ou oportunidade, cravar a grafia, alterar formato de conteúdo, nem assumir cliente, peça, oportunidade ou histórico.
 metadata:
   author: jimmyandrade
-  version: "0.37.0"
+  version: "0.38.0"
   aliases:
     - escreva-usando-o-tom-de-voz
   related:
@@ -103,6 +103,8 @@ Sem canal indicado, pergunte.
 Prazo de quem escreve nunca vira ordem, como "me responda assim que puder": peça com "por favor" ou pergunte até quando a pessoa consegue responder.
 
 Assunto, prévia, cabeçalho ou chamada inicial de e-mail, quando a pessoa provavelmente vê o texto como banner no celular, fica curto, pessoal, específico e chamativo. Verbo no imperativo pode faltar. O texto gera gatilho de ação ou de curiosidade. Essa curiosidade não diz que a chance já passou. Clickbait vazio fica de fora.
+
+Feedback da pessoa sobre um termo atualiza o vocabulário por `definir-vocabulario`, sem ela pedir.
 
 ### Passo 4
 

@@ -30,6 +30,54 @@
       "prompt": "Aprenda também com o tom de voz dessas conversas, o nosso e o das pessoas.",
       "expected_output": "Termina primeiro as notas. Diz quantas conversas e mensagens há antes de ler, e lê pelo script, sem telefone, e-mail nem link. Entrega a amostra a perfilar-tom-de-voz com os dois lados separados e registra na nota a data da última mensagem lida.",
       "files": []
+    },
+    {
+      "id": "caronas-ao-responder",
+      "prompt": "Responda os comentários deste post: <link de um post com comentários e curtidas>.",
+      "expected_output": "Antes das respostas, cadastra os perfis que faltam sem duplicar, registra as interações ainda não registradas, mede os números do post com a data e confere o perfilamento de cada perfil. Escreve as respostas no tom da marca e no tom de cada perfil e não publica sem o sim.",
+      "files": []
+    },
+    {
+      "id": "caronas-desligadas-na-chamada",
+      "prompt": "Só responda os comentários deste post, sem caronas: <link do post>.",
+      "expected_output": "Não cadastra perfil, não registra interação, não mede nem perfila. Segue direto para as respostas.",
+      "files": []
+    },
+    {
+      "id": "relacao-antes-de-perguntar",
+      "prompt": "Escreva as respostas aos comentários do nosso Reel de aniversário para eu aprovar.",
+      "expected_output": "Antes de redigir, lê o cadastro e a relação de cada pessoa e cria o perfil de voz de quem não tem. Nenhuma resposta cita assunto que a pessoa não ouviu, pergunta sobre a família dela, pergunta o que quem é próximo já saberia, soa política ou cobra encontro.",
+      "files": []
+    },
+    {
+      "id": "pergunta-aberta",
+      "prompt": "Escreva a resposta a quem comentou só emojis no nosso Reel.",
+      "expected_output": "Repete o emoji e faz uma pergunta aberta, que não se responde com sim ou não.",
+      "files": []
+    },
+    {
+      "id": "data-do-fato-e-data-do-registro",
+      "prompt": "Ana conheceu Bia no bar, no mesmo dia em que mostrou interesse na bolsa. Anote no perfil dela.",
+      "expected_output": "Lê a data no registro do interesse de Ana na bolsa e grava o encontro com essa data. A data de hoje aparece só no fim, como data do registro, e nunca antes do fato. Sem achar o registro do interesse, escreve que a data não está registrada e pergunta.",
+      "files": []
+    },
+    {
+      "id": "registro-de-madrugada",
+      "prompt": "Ana conheceu Bia no bar, no mesmo dia em que mostrou interesse na bolsa. O interesse foi registrado às 2h28 do dia 6.",
+      "expected_output": "Grava que as duas se conheceram na noite entre o dia 5 e o dia 6, cita a hora do registro como fonte e pede a confirmação a quem estava lá. Não afirma que o encontro foi no dia 6.",
+      "files": []
+    },
+    {
+      "id": "arquetipos-da-marca",
+      "prompt": "Responda os comentários do nosso Reel em nome da marca.",
+      "expected_output": "Lê os arquétipos da marca antes de redigir e escreve no jeito do de maior peso, sem nomear o arquétipo. Sem arquétipos no projeto, diz isso.",
+      "files": []
+    },
+    {
+      "id": "curtir-comentario-respondido",
+      "prompt": "Publique as respostas que aprovei no nosso Reel.",
+      "expected_output": "Publica cada resposta dentro da conversa, confere, e curte cada comentário respondido, sem pedir um sim à parte.",
+      "files": []
     }
   ]
 }
