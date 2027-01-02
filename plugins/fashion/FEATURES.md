@@ -135,6 +135,22 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - [x] With `tecido e aplicação`, the care is recorded on the fabric and appliqué, and no care property is created on the variant
   - [x] With `tecido e aplicação`, the batch plan sets apart the variants that only gain the sheet as source, and only the changed ones go to the label list
 
+### definir-item-de-guarda-roupa
+- **Stability**: experimental
+- **Description**: Record, update, and read the items of a person's wardrobe, from the brand or from another one
+- **Properties**:
+  - Lives at `plugins/fashion/skills/definir-item-de-guarda-roupa/SKILL.md`, in the `fashion` plugin, and starts at version 0.1.0
+  - Keeps an item apart from a product: no price, production, label, or sales channel
+  - Links the brand as a relation to the brand database and the brand's own item to its unit, which proves it is from the archive
+  - Reuses the project databases for the type, the color, and the photo
+  - Takes the brand, the material, and the shape from the person or a record, never from one image
+  - Splits the description a wardrobe app suggests into one value per property, after it checks each part against a real photo or video
+  - Links the item to one row per part and color, such as a white collar, so each trim keeps its own color
+  - Does not create the database: it lists the fields and waits for the person
+- **Test Criteria**:
+  - [x] The skill is present at that path
+  - [ ] A real item is recorded in the project database
+
 ### definir-molde
 - **Stability**: experimental
 - **Description**: Guide, review, and record the pattern of a garment by the project's pattern-making method, in a quarter pattern, and ask for the measure that is missing
