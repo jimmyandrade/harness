@@ -387,6 +387,12 @@ test("a text or a comment in Notion escapes the dollar sign and is read again af
   }
 })
 
+test("an answer that depends on the computer staying on checks the power source and warns about the battery", () => {
+  const style = readFileSync(join(ROOT, "output-styles/responder-a-pessoa.md"), "utf8")
+  const rule = style.split(/^## /m).find((section) => section.startsWith("Computador ligado\n")) ?? ""
+  for (const checked of [/pmset -g batt/, /bateria/, /percentual/, /tomada/]) assert.match(rule, checked)
+})
+
 test("amounts of money sit in finance, links under suspicion and browser text in messages, and learning resources in opportunities (#884)", () => {
   const moved: Record<string, string[]> = {
     finance: ["escrever-valor-monetario"],

@@ -3,8 +3,9 @@ name: contornar-falha-de-ferramenta
 description: Use essa habilidade sempre que uma ferramenta, um MCP conectado ou uma chamada falhar, faltar na sessão ou a tarefa depender do navegador, para tentar os outros meios antes de pedir à pessoa, mesmo sem dizer falha. NÃO use para entrar num site com senha, contornar uma negativa de permissão nem procurar um objeto que a busca não achou.
 metadata:
   author: jimmyandrade
-  version: "0.6.1"
+  version: "0.7.0"
   related:
+    - usar-espelhamento-do-iphone
     - usar-gerenciador-de-senhas
 ---
 
@@ -150,6 +151,7 @@ Abri na conversa o cartão da conexão que falhou, disse que faltava só o login
 - O MCP a conectar: peça à pessoa que o ligue, e só desça para o próximo meio se ela recusar ou não responder.
 - O meio novo vai enviar, publicar ou apagar: peça o sim, mesmo que o meio anterior já tivesse o sim.
 - O serviço já recebeu a proposta de uma abstração: não proponha de novo.
+- O dado só existe no aplicativo do celular, sem site nem API: depois dos outros meios, siga `usar-espelhamento-do-iphone`.
 
 ## Pegadinhas
 

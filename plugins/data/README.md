@@ -59,11 +59,13 @@ flowchart LR
     investigar_problema["investigar-problema"]
   end
   subgraph voice["voice"]
+    consultar_vocabulario["consultar-vocabulario"]
     definir_grafia["definir-grafia"]
   end
   anexar_arquivo --> anexar_arquivo_no_notion
   anexar_arquivo --> anexar_arquivo_no_whatsapp
   anexar_arquivo_no_notion --> anexar_arquivo
+  definir_fonte_de_dados --> consultar_vocabulario
   definir_fonte_de_dados --> descrever_habilidade_ou_schema
   definir_fonte_de_dados --> procurar_fonte_de_dados
   identificar_duplicata --> definir_data_significativa
