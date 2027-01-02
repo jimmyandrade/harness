@@ -92,9 +92,10 @@
    * @param {string[]} urls
    * @param {string} receiver such as http://127.0.0.1:8765
    * @param {string} prefix the start of each file name
+   * @param {string[]} [names] the original name of each photo, in the same order, as readDetails gives
    * @returns {Promise<Sent[]>}
    */
-  async function sendAll(urls, receiver, prefix) {
+  async function sendAll(urls, receiver, prefix, names = []) {
     /** @type {Sent[]} */
     const sent = [];
     for (const [position, url] of urls.entries()) {
@@ -109,7 +110,9 @@
         const blob = await photo.blob();
         // The extension follows the real type: a PNG named .jpg broke a later step once.
         const extension = await extensionOf(blob);
-        const name = `${prefix}-${number}.${extension}`;
+        // The album may hand a JPEG of a HEIC original: the stem is the original one, the extension is the real one.
+        const stem = (names[position] ?? "").replace(/\.[A-Za-z0-9]{3,4}$/, "");
+        const name = stem ? `${stem}.${extension}` : `${prefix}-${number}.${extension}`;
         const posted = await fetch(`${receiver}/${name}`, { method: "POST", body: blob });
         sent.push({ index, name, status: photo.status, size: blob.size, ok: posted.ok });
       } catch (error) {

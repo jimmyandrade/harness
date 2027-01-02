@@ -188,3 +188,10 @@ test("readDetails marks the item whose panel never loads and goes on", async () 
   const details = plain(await photos.readDetails({ pause: 1, tries: 2 }));
   assert.deepEqual(details.map((/** @type {any} */ item) => [item.id, item.name, item.incomplete === true]), [["a", "", true], ["b", "IMG_b.HEIC", false]]);
 });
+
+test("sendAll names each file by its original name, with the extension of what arrived", async () => {
+  const { photos, calls } = load({ fetchRoute: (url) => (url.includes("8765") ? new Response("ok") : new Response(new Blob(["x"], { type: "image/jpeg" }))) });
+  const sent = plain(await photos.sendAll(["https://photos.fife.usercontent.google.com/pw/a", "https://photos.fife.usercontent.google.com/pw/b"], "http://127.0.0.1:8765", "album", ["IMG_4106.HEIC", ""]));
+  assert.deepEqual(sent.map((/** @type {any} */ item) => item.name), ["IMG_4106.jpg", "album-02.jpg"]);
+  assert.ok(calls.some((call) => call.url === "http://127.0.0.1:8765/IMG_4106.jpg"));
+});
