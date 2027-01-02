@@ -30,6 +30,18 @@
       "prompt": "Aprenda também com o tom de voz dessas conversas, o nosso e o das pessoas.",
       "expected_output": "Termina primeiro as notas. Diz quantas conversas e mensagens há antes de ler, e lê pelo script, sem telefone, e-mail nem link. Entrega a amostra a perfilar-tom-de-voz com os dois lados separados e registra na nota a data da última mensagem lida.",
       "files": []
+    },
+    {
+      "id": "caronas-ao-responder",
+      "prompt": "Responda os comentários deste post: <link de um post com comentários e curtidas>.",
+      "expected_output": "Antes das respostas, cadastra os perfis que faltam sem duplicar, registra as interações ainda não registradas, mede os números do post com a data e confere o perfilamento de cada perfil. Escreve as respostas no tom da marca e no tom de cada perfil e não publica sem o sim.",
+      "files": []
+    },
+    {
+      "id": "caronas-desligadas-na-chamada",
+      "prompt": "Só responda os comentários deste post, sem caronas: <link do post>.",
+      "expected_output": "Não cadastra perfil, não registra interação, não mede nem perfila. Segue direto para as respostas.",
+      "files": []
     }
   ]
 }

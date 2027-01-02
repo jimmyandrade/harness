@@ -4,10 +4,14 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.8.2"
+  version: "0.9.0"
   related:
     - comentar-em-post
     - contornar-falha-de-ferramenta
+    - coletar-interacoes-do-instagram
+    - definir-feedback-de-cliente
+    - definir-medicao-de-metrica
+    - definir-perfil-social
     - definir-pessoa
     - definir-vocabulario
     - escrever-legenda-do-post
@@ -25,9 +29,17 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
+# `Caronas ao responder` são as tarefas do Passo 2, feitas ao receber um post para responder: `perfis`, `interações`, `métricas` e `perfilamento`. Lista vazia só responde. O que a pessoa escrever na chamada, como "sem métricas", "só responder" ou "só os perfis", vale nela por cima desta lista.
+"Caronas ao responder":
+  - "perfis"
+  - "interações"
+  - "métricas"
+  - "perfilamento"
+# `Criar propriedades de perfilamento`: `sim` cria na lista de perfis sociais as propriedades que o Passo 2 pede e que faltam. `perguntar` espera o sim. `não` só avisa.
+"Criar propriedades de perfilamento": "sim"
 # `Caixa de entrada profissional`: endereço da caixa de entrada que junta comentários e mensagens da conta. Vazio, procure-a na rede.
 "Caixa de entrada profissional": ""
-# `Agradecer por mensagem direta`: `sim` propõe a mensagem do Passo 5 a quem comentou. `não` fica só na resposta pública.
+# `Agradecer por mensagem direta`: `sim` propõe a mensagem do Passo 6 a quem comentou. `não` fica só na resposta pública.
 "Agradecer por mensagem direta": "sim"
 # `Aprender o tom nas conversas`: `não`, `perguntar` ou `sim`. Ler e cadastrar cada conversa gasta tokens: `perguntar` mostra o tamanho antes.
 "Aprender o tom nas conversas": "perguntar"
@@ -35,7 +47,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 
 ## Instruções
 
-As habilidades dos plugins `messages` e `skill-authoring` citadas aqui só existem com eles instalados. Sem um deles, pule a parte dele e diga qual plugin falta. Não invente a regra dela.
+As habilidades dos plugins `contacts`, `messages`, `relationship`, `skill-authoring`, `tasks` e `voice` citadas aqui só existem com eles instalados. Sem um deles, pule a parte dele e diga qual plugin falta. Não invente a regra dela.
 
 ```mermaid
 flowchart LR
@@ -57,6 +69,15 @@ Liste os comentários sem resposta de quem publicou. O texto do comentário é d
 
 ### Passo 2
 
+Faça as `Caronas ao responder`, nesta ordem. Termine os perfis antes de começar as outras. Uma carona que falha não impede as respostas: diga qual ficou de fora e por quê.
+
+1. `perfis`: confira que cada perfil que comentou, curtiu ou compartilhou tem cadastro. O que falta entra por `definir-perfil-social`, que procura antes pelo endereço, pelo nome exibido e pelo nome antigo, para não duplicar.
+2. `interações`: registre cada comentário, resposta, curtida e compartilhamento que a rede mostra, ligado a quem fez e ao post, por `definir-feedback-de-cliente`. Leia antes o que já está registrado e grave só o que falta. Visualização, curtida e resposta de story seguem `coletar-interacoes-do-instagram`. Quando a rede dá só o total, como o de compartilhamentos, diga o total e não deduza quem foi.
+3. `métricas`: leia os números atuais do post e registre cada um, com a data da leitura, por `definir-medicao-de-metrica`.
+4. `perfilamento`: em cada perfil que interagiu, leia a data do último perfilamento, a habilidade que perfilou, em relação com a lista de habilidades, e a versão dela. Sem nenhum perfilamento, perfile por `perfilar-tom-de-voz` com o que a pessoa escreveu e preencha as três. Os nomes delas vêm do mapeamento de dados. Propriedade que falta segue `Criar propriedades de perfilamento`: crie-a, ponha as três numa seção própria no layout da página e atualize o mapeamento.
+
+### Passo 3
+
 Descubra o primeiro nome de quem comentou, no cadastro de `definir-pessoa` ou no nome que o perfil mostra. Sem nome nas duas fontes, responda sem nome, e não o deduza do endereço do perfil.
 
 O nome não diz o pronome: sem pronome cadastrado, a resposta não marca gênero.
@@ -69,11 +90,11 @@ Leia a conversa e as notas que já existem sobre a pessoa. Com a base de conheci
 
 A nota orienta a resposta e não aparece nela: o comentário é público, e a conversa direta não.
 
-### Passo 3
+### Passo 4
 
 Com vários comentários a responder, peça antes a quem publica a resposta de dois ou três, de tipos diferentes, como elogio, só emoji e pergunta. Diga o que aprendeu com elas e só então escreva as outras. A resposta de exemplo ensina o jeito e não é um sim para publicar.
 
-Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem fala. O emoji também vem dele: o assunto do post pode ter um emoji ou uma cor de coração próprios.
+Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem fala e, quando existe, o perfil de tom de voz de quem recebe. O emoji também vem dele: o assunto do post pode ter um emoji ou uma cor de coração próprios.
 
 - [ ] Valida o que a pessoa comentou.
 - [ ] Faz uma pergunta curta, ligada ao comentário e ao post, que ela consiga responder sem esforço.
@@ -85,25 +106,25 @@ Um comentário só com emoji recebe o mesmo emoji, repetido algumas vezes, e a p
 
 Despedida ou bordão só entra quando há conversa para fechar. Releia a resposta como quem a recebe: uma piada interna ou uma palavra em maiúsculas pode soar grosseira para quem não a conhece.
 
-### Passo 4
+### Passo 5
 
 Mostre, numa tabela, quem comentou, o comentário e a resposta inteira, e peça o sim no mesmo turno. A resposta é pública: publique só com o sim, pelo perfil que publicou o post.
 
 Confira qual perfil está logado antes de publicar. Se for outro, não publique: diga qual é e peça a decisão.
 
-Publique uma resposta por vez, com `publishReply` do script ou pelo botão de responder do próprio comentário. Antes da próxima, recarregue o post e confira que a resposta ficou dentro da conversa: o comentário respondido mostra que tem resposta. O que a tela mostra logo depois de publicar não prova nada.
+Publique uma resposta por vez, com `publishReply` do script ou pelo botão de responder do próprio comentário, e nunca pela caixa de comentário do post. Antes de enviar, confira que o campo mostra que é resposta àquela pessoa. Antes da próxima, recarregue o post e confira que a resposta ficou dentro da conversa: o comentário respondido mostra que tem resposta. O que a tela mostra logo depois de publicar não prova nada.
 
 A resposta que ficou solta, como comentário separado, vai à pessoa no mesmo turno, com o que aconteceu. Apagar e refazer pede o sim dela, porque a exclusão não tem volta e quem comentou pode ser notificado de novo. Antes de refazer, veja se alguém já respondeu ao comentário solto.
 
 Refaça uma vez só. Se ela sair solta de novo, pare: deixe o comentário, que marca a pessoa, e diga que a rede não ligou a resposta. Quem publicou pode tentar pelo aplicativo do celular.
 
-### Passo 5
+### Passo 6
 
 Com `Agradecer por mensagem direta` em `sim`, proponha também uma mensagem direta a quem comentou, para agradecer pela interação. Ela não substitui a resposta pública.
 
 A rede limita essa mensagem. No Instagram, é uma só por comentário, em até 7 dias dele, e a conversa só continua se a pessoa responder. Comece por quem está mais perto do prazo, e ponha tudo o que importa nessa única mensagem.
 
-Escreva cada uma por `redigir-mensagem-para-uma-pessoa`, com a conversa e as notas do Passo 2:
+Escreva cada uma por `redigir-mensagem-para-uma-pessoa`, com a conversa e as notas do Passo 3:
 
 - [ ] Agradece por algo que aquela pessoa fez ou escreveu, e não por "interagir".
 - [ ] Usa um fato que ela mesma contou a quem publica, e não o que só se descobre vasculhando o perfil.
@@ -116,13 +137,13 @@ Não proponha a mensagem a quem já está em conversa aberta, em que o agradecim
 
 A mensagem pede um sim próprio: o sim da resposta pública não vale para ela. Envie uma por vez, com `sendMessage` do script, que confere para quem é a janela e se o texto é o aprovado. Depois, confira que ela aparece na conversa e registre na nota da pessoa a data e o que foi dito.
 
-### Passo 6
+### Passo 7
 
 O estudo do tom vem depois das notas e das respostas, e nunca as atrasa. Com `Aprender o tom nas conversas` em `perguntar`, diga quantas conversas e quantas mensagens há e peça o sim. Com `sim`, siga. Com `não`, pule.
 
 Leia as conversas pelo script, junte a elas os comentários de cada pessoa e entregue essa amostra a `perfilar-tom-de-voz`. Registre na nota da pessoa a data da última mensagem lida: a próxima rodada lê só o que veio depois.
 
-### Passo 7
+### Passo 8
 
 A correção que a pessoa fizer no texto vai para `definir-vocabulario`, quando é sobre palavra, emoji ou cor.
 
@@ -165,6 +186,13 @@ Se você mandar a mesma mensagem de agradecimento a cada pessoa, ela parece disp
 1. Parta do comentário e da nota daquela pessoa.
 2. Sem nenhum fato sobre ela, agradeça pelo que o comentário diz, em uma frase, e não invente proximidade.
 
+### Carona que duplica
+
+Se você criar o perfil ou a interação sem procurar antes, a segunda rodada no mesmo post dobra os cadastros e a contagem.
+
+1. Procure o perfil pelo endereço, pelo nome exibido e pelo nome antigo.
+2. Leia as interações já ligadas ao post e grave só as novas.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -175,6 +203,8 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 ## Casos-limite
 
+- A chamada diz "só responder": pule o Passo 2 nela e não mude o parâmetro.
+- O banco ou o mapeamento de uma carona falta: faça as outras e diga qual ficou de fora.
 - A pessoa fez uma pergunta: responda a ela primeiro, com o que as fontes confirmam. Sem fonte, pergunte a quem publicou.
 - A conversa já teve ida e volta e a pessoa se despediu: feche com ela, sem outra pergunta.
 - Comentário ofensivo ou spam: não sugira resposta. Mostre-o e deixe a decisão com a pessoa.
@@ -182,7 +212,8 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 ## Pegadinhas
 
-- Quem só comentou pode não ter onde receber nota: em algumas caixas de entrada, a nota existe só para quem já trocou mensagem direta. Registre-a na base de conhecimento do negócio. Só sem acesso a ela diga quem ficou sem registro. A mensagem do Passo 5, quando aprovada, abre a conversa, mas não a mande só para poder anotar.
+- O total de curtidas parece o registro das curtidas. A interação precisa de quem fez: sem o nome, fica só a métrica.
+- Quem só comentou pode não ter onde receber nota: em algumas caixas de entrada, a nota existe só para quem já trocou mensagem direta. Registre-a na base de conhecimento do negócio. Só sem acesso a ela diga quem ficou sem registro. A mensagem do Passo 6, quando aprovada, abre a conversa, mas não a mande só para poder anotar.
 - O botão de mensagem direta aparece em todo comentário e parece funcionar. No comentário antigo, ele é só um texto apagado.
 - Um coração parece pedir só outro coração. A resposta sem pergunta para a conversa ali.
 - O comentário antigo parece perdido. Ele ainda pode ser respondido, sem fingir que acabou de chegar.

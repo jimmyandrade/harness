@@ -367,6 +367,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
 - **Description**: Answer the comments without a reply on the person's or the brand's own posts, in a way that keeps the conversation going
 - **Properties**:
   - Lives at `plugins/content/skills/responder-comentario/SKILL.md`
+  - Before answering, and by a parameter that the call can override, registers the missing social profiles without duplicates, records the interactions with who made them, measures the post, and checks that each profile was profiled for tone of voice
   - Validates the comment and asks a short question, and never answers with only an emoji
   - Uses the network's professional inbox when there is one, and records dated facts about each person in an internal note, never a deduction or sensitive data
   - Asks for two or three sample answers before drafting many, and does not take a sample as a yes to publish
