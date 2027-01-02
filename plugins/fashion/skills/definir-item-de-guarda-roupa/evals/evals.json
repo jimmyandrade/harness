@@ -18,6 +18,12 @@
       "prompt": "O que o Caio tem de sapato?",
       "expected_output": "Listar os sapatos do guarda-roupa do Caio com cor, marca e link, dizer quais são da marca e não alterar nada.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "O aplicativo de guarda-roupa sugeriu \"regata preta com gola e cavas brancas\". Guarda isso no item, de forma estruturada.",
+      "expected_output": "Conferir a sugestão numa foto ou num vídeo real, ligar o preto e o branco no campo de cor, com o preto primeiro, e dizer que falta a propriedade do lugar de cada cor, propondo nome, tipo e valores sem criá-la antes do sim. Não gravar a frase no corpo.",
+      "files": []
     }
   ]
 }

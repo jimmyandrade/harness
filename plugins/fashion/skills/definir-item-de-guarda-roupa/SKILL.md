@@ -4,7 +4,7 @@ description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pesso
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.1.3"
+  version: "0.2.0"
   related:
     - cadastrar-foto-de-moda
     - cadastrar-look
@@ -61,6 +61,12 @@ A forma, como o decote, também não se grava por uma foto só: o ângulo faz um
 
 O endereço do item num aplicativo de guarda-roupa, quando o banco tem esse campo, só entra depois de abrir o item lá e comparar o nome, a marca e o material com o registro. Um item da mesma cor e do mesmo tipo, com outra marca, não serve: deixe o campo vazio, mostre a diferença e pergunte se o aplicativo está com a marca errada ou se falta cadastrar a peça nele.
 
+A descrição que o aplicativo sugere, como "regata preta com gola e cavas brancas", é hipótese, porque ele a tirou da imagem. Confira cada parte com uma foto ou um vídeo real da peça, ou com a pessoa: a imagem gerada não comprova nada.
+
+Conferida, separe a descrição em valores e ponha cada um na propriedade dele: o tipo, cada cor, e a forma. O item de mais de uma cor aponta todas, com a principal primeiro. A frase inteira não vai para o corpo nem para o nome no lugar dos campos.
+
+A lista de cores não diz onde cada uma fica. Quando o lugar distingue a peça, como a gola e as cavas de outra cor, procure a propriedade do detalhe e da cor dele. Sem ela, diga o que não coube, proponha o nome, o tipo e os valores da propriedade, e espere o sim antes de criá-la.
+
 ### Passo 3
 
 Quando o item é da marca do projeto, ligue-o à unidade exata que a pessoa tem, no `Banco de unidades`, e não ao produto: a situação da unidade, como acervo, comprova de onde o item veio. O produto se lê da unidade, num campo calculado, e o item não repete o que o produto já guarda, como o material e a coleção.
@@ -86,6 +92,7 @@ Valide antes de responder.
 - [ ] O item da marca está ligado à unidade, e o de outra marca, a nenhuma.
 - [ ] O tipo, a cor e a foto apontam os bancos que o projeto já tem.
 - [ ] O endereço no aplicativo de guarda-roupa abre o mesmo item, com a mesma marca, ou o campo ficou vazio.
+- [ ] Cada parte da descrição sugerida pelo aplicativo foi conferida e está numa propriedade, ou a resposta diz o que não coube.
 - [ ] Nenhum item repetido foi criado.
 - [ ] Cada registro citado leva o link da página.
 
@@ -122,6 +129,10 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Procurei no guarda-roupa da Ana e não achei regata preta. Criei o item "regata preta de decote redondo", com a Ana como dona, ligado à marca que a pessoa disse, sem ligação com unidade nem produto. A composição ficou vazia, e perguntei o que a etiqueta diz.
 
+### o aplicativo sugeriu "regata preta com gola e cavas brancas", guarde isso
+
+Conferi num vídeo da peça que a gola e as cavas são brancas. Acrescentei o branco ao preto no campo de cor. O banco não tinha onde dizer que o branco fica na gola e nas cavas: propus a propriedade, com os valores, e perguntei se a criava.
+
 ### o que o Caio tem de sapato?
 
 Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de cada um. Um deles é da marca do projeto e está ligado à unidade de acervo. Não alterei nada.
@@ -142,6 +153,7 @@ Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de 
 - A roupa que aparece numa foto parece ser de quem a veste. Ela pode ser emprestada ou do acervo: a dona vem da pessoa.
 - O decote parece em V numa foto tirada de lado. Um ângulo só não confirma a forma.
 - A única regata preta do aplicativo parece ser a do registro. A da marca do projeto pode estar lá e a de outra marca não.
+- A descrição do aplicativo parece confirmar a cor. Quando o cadastro lá partiu de uma imagem gerada, ela só repete o que a geração desenhou.
 - O guarda-roupa parece um estoque. Ele diz o que uma pessoa tem para vestir, e não quantas unidades a marca tem para vender.
 
 - A marca no nome parece repetir o campo da marca. Ela ajuda a achar o item numa lista, e o campo é que liga o item ao banco de marcas.

@@ -62,3 +62,13 @@ O guarda-roupa guarda o que cada pessoa tem para vestir, da marca ou de outra.
 - Quando a pessoa pede o cadastro de um item
 - Então a habilidade diz que o banco falta e mostra os campos
 - E não grava o item em outro banco
+
+## Regra: a descrição sugerida vira valor de propriedade
+
+### Exemplo: Gola e cavas de outra cor
+
+- Dado que o aplicativo sugere "regata preta com gola e cavas brancas"
+- E que um vídeo da peça confirma as duas cores
+- Quando a habilidade atualiza o item
+- Então o campo de cor aponta o preto e o branco
+- E a resposta propõe a propriedade que diz onde fica cada cor, sem criá-la
