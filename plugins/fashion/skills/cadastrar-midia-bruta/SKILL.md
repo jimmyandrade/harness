@@ -1,10 +1,10 @@
 ---
 name: cadastrar-midia-bruta
-description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo original, o nome original, a origem, o tipo, o ângulo e o texto alternativo. Usada quando fotos de um álbum, da câmera ou da conversa entram no cadastro de um produto. NÃO serve para conferir o álbum, registrar a foto de moda, tratar nem publicar a imagem.
-compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
+description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo original, o nome original, a origem, o contexto, o tipo, o ângulo e o texto alternativo, sem repetir a que já está cadastrada. Usada quando fotos de um álbum, da câmera ou da conversa entram no cadastro de um produto. NÃO serve para conferir o álbum, registrar a foto de moda, tratar nem publicar a imagem.
+compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc, e a comparação das imagens, de Python e do `sips` do macOS. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.3.2"
+  version: "0.4.0"
   related:
     - procurar-fotos-do-produto
     - cadastrar-foto-de-moda
@@ -17,7 +17,11 @@ metadata:
 
 ## Parâmetros de configuração
 
-Esta habilidade não tem parâmetros.
+Leia cada valor nos parâmetros das instruções do projeto: primeiro na entrada desta habilidade, depois na `Global`. Sem valor, use o padrão abaixo.
+```yaml
+# `Cache das mídias brutas` é o arquivo local, fora do repositório, com a impressão digital de cada mídia bruta já cadastrada.
+"Cache das mídias brutas": "~/.cache/harness/raw-media-fingerprints.json"
+```
 
 ## Instruções
 
@@ -35,13 +39,23 @@ A conferência do álbum e o sim para baixar seguem `procurar-fotos-do-produto`.
 
 ### Passo 2
 
-Antes de criar um registro, leia as mídias brutas ligadas ao produto.
+Antes de criar um registro, procure cada imagem na lista inteira de mídias brutas, e não só nas ligadas ao produto: a mesma foto pode estar no cadastro de outro produto, com outro nome.
 
-A mídia que guarda a mesma imagem em tamanho menor é cópia reduzida: troque o arquivo e o título no mesmo registro, atualize o tamanho, mantenha o tipo, o ângulo e o texto alternativo, e diga nas observações o nome que o registro tinha. Não crie um segundo registro da mesma imagem.
+A procura roda no computador, pelo script de comparação de `Scripts disponíveis`, sem mandar imagem ao modelo. Atualize antes o `Cache das mídias brutas`: o script diz quais registros são novos ou foram editados, e só o arquivo desses é baixado.
+
+O script devolve candidatas, do cadastro e do próprio lote. A candidata com outra data e hora de captura é outra foto, como os quadros de uma sequência. A mesma imagem, em qualquer tamanho, é a mesma mídia.
+
+A mídia que já está cadastrada não ganha um segundo registro. Enriqueça o registro dela com o que o arquivo novo traz, como o produto, a origem, a data, o aparelho e o contexto, sem apagar o que ele já tinha.
+
+O registro que guarda a mesma imagem em tamanho menor guarda uma cópia reduzida: troque o arquivo e o título nele, atualize o tamanho, mantenha o tipo, o ângulo e o texto alternativo, e diga nas observações o nome que o registro tinha.
+
+Dois arquivos do lote com a mesma imagem viram um registro só, e as observações dizem o nome do outro arquivo.
 
 ### Passo 3
 
-O título do registro e o arquivo enviado levam o nome original, como veio da câmera ou do álbum. O nome amigável é do registro da foto de moda. Arquivo que chegou sem o nome original: leia-o na origem, como o álbum, antes de gravar.
+O título do registro e o arquivo enviado levam o nome original, como veio da câmera ou do álbum. O nome amigável é do registro da foto de moda. Arquivo que chegou sem o nome original: leia-o na origem, como o álbum, antes de gravar. No álbum do Google Fotos, o nome original e o lugar ficam no painel de informações de cada foto, lido pelo script de `procurar-fotos-do-produto`.
+
+Quando a origem entrega outro formato, como um JPEG de um original HEIC, o título leva o nome original, o arquivo leva a extensão real, e as observações dizem a troca.
 
 Grave a origem de cada arquivo, como o link da foto no álbum, quando a lista tem esse campo.
 
@@ -57,6 +71,10 @@ A autoria vem da pessoa, e o registro dela, da lista de pessoas, por `definir-pe
 
 Na mesma execução do cadastro, preencha o tipo e o ângulo de cada mídia, pela leitura visual do arquivo, e escreva o texto alternativo. A classificação segue `cadastrar-foto-de-moda`, e o texto alternativo, `escrever-texto-alternativo-da-foto`.
 
+Grave em cada mídia, nas observações e nos campos que a lista tem, todo o contexto que ela traz, para quem a ler depois saber como, quando, onde, por que e por quem a peça foi usada. Entram a ocasião, o lugar, quem aparece e o que veste, o que se lê na imagem, como um letreiro, e o que a pessoa contou, com a data em que contou.
+
+O que é deduzido vai marcado como deduzido, com a origem. Quem aparece só entra pelo nome quando a pessoa disse quem é.
+
 Grave o tipo e o ângulo com o cadastro. Mostre os textos alternativos inteiros, com o link de cada registro, e grave-os depois de um sim só. Só o que não tem fonte, como uma peça sem registro, volta como pergunta, com a foto anexada.
 
 ### Passo 6
@@ -71,7 +89,9 @@ Valide antes de responder. Corrija e repita até passar.
 
 - [ ] Cada registro guarda o arquivo original, ou as observações dizem que é cópia reduzida.
 - [ ] O título e o arquivo levam o nome original.
-- [ ] Nenhuma imagem ficou em dois registros.
+- [ ] Cada imagem foi procurada na lista inteira, e nenhuma ficou em dois registros.
+- [ ] A mídia que já existia foi enriquecida, sem perder o que tinha.
+- [ ] As observações dizem a ocasião, o lugar, quem aparece e quem contou o quê, com o deduzido marcado.
 - [ ] Tipo, ângulo e texto alternativo estão preenchidos, e o texto só foi gravado depois do sim.
 - [ ] A autoria veio da pessoa, e não do aparelho.
 - [ ] Cada mídia está ligada ao produto dos dois lados, e nenhuma está no campo da tratada.
@@ -86,6 +106,22 @@ Se você cadastrar a imagem que chegou pela conversa, o registro guarda uma cóp
 1. Peça o álbum ou o arquivo original.
 2. Cadastre o original, com o nome original.
 3. Sem ele, diga nas observações que o arquivo é cópia reduzida.
+
+### Mídia bruta repetida
+
+Se você procurar a imagem só nas mídias do produto, ou só pelo nome, a foto que já está no cadastro de outro produto ganha um segundo registro.
+
+1. Atualize o `Cache das mídias brutas` e compare cada arquivo com a lista inteira, pelo script.
+2. Confira a data e a hora de captura de cada candidata: hora diferente é outra foto.
+3. Enriqueça o registro que já existe, em vez de criar outro.
+
+### Mídia bruta sem contexto
+
+Se você gravar só o arquivo, o tipo e o ângulo, quem ler a mídia depois não sabe em que ocasião, onde nem por quem a peça foi usada.
+
+1. Leia o lugar e a data na origem e o que se lê na imagem.
+2. Grave o que a pessoa contou, com a data em que contou.
+3. Marque o que é deduzido, com a origem.
 
 ### Mídia bruta com nome amigável
 
@@ -110,10 +146,16 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 As duas imagens chegaram pela conversa, com 1500 × 2000 px e sem o nome da câmera. Pedi o álbum, li nele os nomes `20260102_101500.jpg` e `20260102_101512.jpg`, pedi o sim para baixar os originais e cadastrei esses, com tipo e ângulo. Mostrei os dois textos alternativos inteiros e gravei depois do sim.
 
+### cadastre as fotos do álbum do colar, sem repetir as que já existem
+
+O script comparou os 40 arquivos com a lista inteira e achou um, já cadastrado no produto da jaqueta, em cópia de 1500 × 2000 px. Troquei o arquivo desse registro pelo original, liguei o colar a ele e criei os outros 39, cada um com a ocasião, o lugar lido no álbum e o que a pessoa contou.
+
 ## Casos-limite
 
 - A pessoa não tem o original: cadastre a cópia e diga nas observações que é reduzida.
 - O registro já existe com a cópia reduzida: troque o arquivo e o título nele, sem criar outro.
+- A imagem já está cadastrada em outro produto: ligue o produto novo ao mesmo registro e some o contexto novo ao que ele tinha.
+- Sem macOS para o script de comparação: compare pelo nome original, pela data e hora de captura e pelo tamanho, e diga que a comparação por imagem não rodou.
 - A lista não tem campo para a origem, o aparelho ou a autoria: não crie o campo, e diga à pessoa o que ficou sem lugar.
 - Sem MCP conectado nem navegador para o álbum: peça o link ou os arquivos, em vez de tentar acessar o serviço.
 
@@ -123,12 +165,16 @@ As duas imagens chegaram pela conversa, com 1500 × 2000 px e sem o nome da câm
 - O nome da câmera parece pior que um nome amigável. É por ele que a conferência do álbum acha a foto.
 - O celular de uma pessoa parece dizer quem fotografou. Outra pessoa pode ter feito as fotos com ele.
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam. Leia a miniatura já na orientação certa.
+- Os quadros de uma sequência parecem a mesma foto, e o script os devolve como candidatas. A hora de captura diferente diz que são outras.
+- O nome diferente parece outra foto. A cópia que veio pela conversa e o original do álbum têm nomes diferentes e a mesma imagem.
 - A leitura local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 
 ## Scripts disponíveis
 
-- `read_photo.py` e `notion_upload.py` ficam em `<pasta do plugin fashion>/scripts/`, nas pastas `read-photo` e `notion-upload`. `cadastrar-foto-de-moda` também os usa.
+- `read_photo.py`, `notion_upload.py` e `find_duplicate_media.py` ficam em `<pasta do plugin fashion>/scripts/`, nas pastas `read-photo`, `notion-upload` e `find-duplicate-media`. `cadastrar-foto-de-moda` também usa os dois primeiros.
 
 1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I "<pasta do plugin fashion>/scripts/read-photo/read_photo.py" "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`.
 2. Para enviar um arquivo: `python3 -I "<pasta do plugin fashion>/scripts/notion-upload/notion_upload.py" upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
-3. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.
+3. Para saber o que mudou no cadastro, num macOS: `python3 -I "<pasta do plugin fashion>/scripts/find-duplicate-media/find_duplicate_media.py" stale "<Cache das mídias brutas>" "<lista.json>"`, com a lista `[{"id", "edited"}]` lida da fonte de dados. Baixe o arquivo de cada id devolvido e grave-o com `add "<Cache das mídias brutas>" <id> <edited> "<nome>" "<arquivo>"`.
+4. Para achar as repetidas: o mesmo script com `match "<Cache das mídias brutas>" "<arquivo>"...`, que devolve, por arquivo, os registros e os outros arquivos do lote com a mesma imagem.
+5. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.

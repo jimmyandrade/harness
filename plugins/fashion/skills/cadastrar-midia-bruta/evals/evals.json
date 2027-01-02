@@ -30,6 +30,18 @@
       "prompt": "Essas fotos foram feitas com o celular da Ana.",
       "expected_output": "A habilidade grava o aparelho lido nos dados do arquivo e pergunta quem fez as fotos. Não preenche a autoria com a dona do aparelho sem a pessoa dizer.",
       "files": []
+    },
+    {
+      "id": "midia-ja-cadastrada-em-outro-produto",
+      "prompt": "Cadastre as fotos deste álbum do colar como mídia bruta, com cuidado para não repetir as que já existem: <link do álbum>",
+      "expected_output": "A habilidade atualiza o cache local das impressões digitais e compara cada arquivo com a lista inteira de mídias brutas, no computador, pelo script, sem mandar imagem ao modelo. A foto que já está cadastrada, mesmo em outro produto e com outro nome, não ganha um segundo registro: o registro dela recebe o produto novo, a origem e o contexto, sem perder o que tinha. Quadros de uma sequência, com horas de captura diferentes, são cadastrados como fotos diferentes.",
+      "files": []
+    },
+    {
+      "id": "midia-bruta-com-o-contexto",
+      "prompt": "Essas fotos são do segundo dia da feira, quando a Ana usou o colar com o conjunto azul.",
+      "expected_output": "A habilidade grava em cada mídia a ocasião, o lugar lido na origem, quem aparece e o que veste, o que se lê na imagem e o que a pessoa contou, com a data em que contou. O que é deduzido vai marcado como deduzido, com a origem, e quem aparece só entra pelo nome quando a pessoa disse quem é.",
+      "files": []
     }
   ]
 }
