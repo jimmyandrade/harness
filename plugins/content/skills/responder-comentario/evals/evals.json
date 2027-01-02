@@ -72,6 +72,12 @@
       "prompt": "Responda os comentários do nosso Reel em nome da marca.",
       "expected_output": "Lê os arquétipos da marca antes de redigir e escreve no jeito do de maior peso, sem nomear o arquétipo. Sem arquétipos no projeto, diz isso.",
       "files": []
+    },
+    {
+      "id": "curtir-comentario-respondido",
+      "prompt": "Publique as respostas que aprovei no nosso Reel.",
+      "expected_output": "Publica cada resposta dentro da conversa, confere, e curte cada comentário respondido, sem pedir um sim à parte.",
+      "files": []
     }
   ]
 }

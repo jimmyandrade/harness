@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.14.1"
+  version: "0.15.0"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -140,6 +140,8 @@ A resposta que ficou solta, como comentário separado, vai à pessoa no mesmo tu
 
 Refaça uma vez só. Se ela sair solta de novo, pare: deixe o comentário, que marca a pessoa, e diga que a rede não ligou a resposta. Quem publicou pode tentar pelo aplicativo do celular.
 
+Como boa prática, curta cada comentário que já tem a nossa resposta, inclusive o respondido em outra rodada, sem pedir um sim à parte. Curta pelo perfil que publicou o post e confira que a curtida ficou. O comentário ofensivo ou spam não é curtido.
+
 ### Passo 6
 
 Com `Agradecer por mensagem direta` em `sim`, proponha também uma mensagem direta a quem comentou, para agradecer pela interação. Ela não substitui a resposta pública.
@@ -241,6 +243,7 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 
 ## Casos-limite
 
+- O comentário já respondido ainda não tem a nossa curtida: curta. O que ainda não tem resposta espera por ela.
 - A chamada diz "só responder": pule o Passo 2 nela e não mude o parâmetro.
 - O banco ou o mapeamento de uma carona falta: faça as outras e diga qual ficou de fora.
 - A pessoa fez uma pergunta: responda a ela primeiro, com o que as fontes confirmam. Sem fonte, pergunte a quem publicou.
