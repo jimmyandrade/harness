@@ -4,7 +4,7 @@ description: Escreve, confere e grava o texto alternativo de uma foto, de um sli
 compatibility: O rascunho local precisa de Python e de um macOS 27 ou superior com swiftc.
 metadata:
   author: jimmyandrade
-  version: "0.1.7"
+  version: "0.1.8"
   related:
     - escrever-texto-de-produto
     - escrever-link
@@ -52,6 +52,8 @@ Na imagem de um post, conte a ideia do post, não só a cena. Se a foto brinca c
 
 O nome de uma marca que aparece na imagem, numa etiqueta ou numa estampa, é escrito com a grafia do cadastro, como `definir-grafia` manda, mesmo quando a imagem o mostra noutra caixa. O texto diz como ele aparece, como "em letras maiúsculas".
 
+Um lugar, um monumento, um objeto ou uma pessoa que a imagem mostra desenhado, pintado, esculpido ou estampado é dito como representação, com o suporte dela, como "um mural com uma representação artística do obelisco da praça". O nome sozinho faz quem ouve entender que a coisa em si está na cena.
+
 Traga o texto escrito na arte. Num vídeo, diga que é vídeo, se tem som e o que se move.
 
 ### Passo 4
@@ -86,6 +88,7 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] Cada peça visível tem o nome, o material e a cor do registro, sem nome comercial.
 - [ ] Com pessoa, só entram as características autorizadas, e o item de outra marca vai sem o nome da marca.
 - [ ] O nome de marca visível na imagem está na grafia do cadastro, com o jeito como aparece.
+- [ ] O que aparece desenhado, pintado, esculpido ou estampado está dito como representação, e não como a coisa em si.
 - [ ] O lado da peça é um substantivo, e a posição da câmera vem à parte.
 - [ ] Na imagem de um post, o texto faz sentido lido sem a imagem.
 - [ ] Cada problema apontado numa imagem foi numa cartela com a imagem, o status dela, o texto de hoje e a sugestão.
@@ -143,6 +146,7 @@ O registro não tinha o tecido do acabamento interno. Escrevi os textos com "aca
 - O rascunho local parece separar a peça do que aparece por dentro dela. Ele dá à peça a estampa do forro ou do acabamento que se vê pelo decote.
 - "De frente" parece dizer o lado da peça. Ao lado de "de cima", quem ouve entende a posição da câmera duas vezes.
 - A marca numa etiqueta parece pedir a cópia do que se lê. Em maiúsculas na peça, ela segue na grafia do cadastro, e o texto diz que aparece em maiúsculas.
+- O nome de um monumento num mural parece descrever o mural. Sem "representação de", quem ouve entende que o monumento está atrás da pessoa.
 - O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - O rascunho local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
 - O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
