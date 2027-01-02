@@ -31,6 +31,7 @@ flowchart LR
     publicar_produto_fisico["publicar-produto-fisico"]
     publicar_produto_fisico_na_blackzap["publicar-produto-fisico-na-blackzap"]
     publicar_produto_fisico_na_shopify["publicar-produto-fisico-na-shopify"]
+    publicar_produto_fisico_no_tiktok_shop["publicar-produto-fisico-no-tiktok-shop"]
     registrar_funil_da_expografia["registrar-funil-da-expografia"]
     registrar_preco_de_produto_fisico["registrar-preco-de-produto-fisico"]
     sincronizar_estoque_dos_canais["sincronizar-estoque-dos-canais"]
@@ -222,9 +223,13 @@ flowchart LR
   publicar_produto_fisico_na_shopify --> gerar_tabela_de_medidas
   publicar_produto_fisico_na_shopify --> identificar_duplicata
   publicar_produto_fisico_na_shopify --> publicar_produto_fisico
+  publicar_produto_fisico_na_shopify --> publicar_produto_fisico_no_tiktok_shop
   publicar_produto_fisico_na_shopify --> redigir_com_tom_de_voz
   publicar_produto_fisico_na_shopify --> registrar_preco_de_produto_fisico
   publicar_produto_fisico_na_shopify --> sincronizar_estoque_dos_canais
+  publicar_produto_fisico_no_tiktok_shop --> gerar_tabela_de_medidas
+  publicar_produto_fisico_no_tiktok_shop --> publicar_produto_fisico
+  publicar_produto_fisico_no_tiktok_shop --> publicar_produto_fisico_na_shopify
   registrar_funil_da_expografia --> definir_expografia
   registrar_funil_da_expografia --> lancar_venda
   registrar_funil_da_expografia --> ler_visita_em_video
