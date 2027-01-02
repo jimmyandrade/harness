@@ -54,6 +54,12 @@
       "prompt": "Escreva a resposta a quem comentou só emojis no nosso Reel.",
       "expected_output": "Repete o emoji e faz uma pergunta aberta, que não se responde com sim ou não.",
       "files": []
+    },
+    {
+      "id": "data-do-fato-e-data-do-registro",
+      "prompt": "Ana conheceu Bia no bar, no mesmo dia em que mostrou interesse na bolsa. Anote no perfil dela.",
+      "expected_output": "Lê a data no registro do interesse de Ana na bolsa e grava o encontro com essa data. A data de hoje aparece só no fim, como data do registro, e nunca antes do fato. Sem achar o registro do interesse, escreve que a data não está registrada e pergunta.",
+      "files": []
     }
   ]
 }

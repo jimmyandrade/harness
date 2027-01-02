@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.12.0"
+  version: "0.12.1"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -87,13 +87,17 @@ O nome não diz o pronome: sem pronome cadastrado, a resposta não marca gênero
 
 Leia a conversa e as notas que já existem sobre a pessoa. Com a base de conhecimento do negócio conectada, como o Notion, atualize nela o cadastro da pessoa, por `definir-pessoa`. Isso vale também para quem só comentou e não tem conversa. Sem acesso à base, use a nota interna do contato na caixa de entrada. Registre:
 
-- [ ] Só o que a pessoa escreveu ou o que quem publica contou, com a data.
+- [ ] Só o que a pessoa escreveu ou o que quem publica contou, com a data em que aconteceu.
 - [ ] O que ficou em aberto, como uma pergunta sem resposta ou uma promessa.
 - [ ] Nada deduzido, nem dado sensível, como saúde, dinheiro ou religião.
 
 A nota orienta a resposta e não aparece nela: o comentário é público, e a conversa direta não.
 
-Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o post cita: leia o cadastro, as conversas e os comentários antigos. Quando nada disso a diz, siga `Analisar o perfil antes de responder`, por `analisar-perfil-social`, só no que o perfil mostra em público. Grave o que descobrir, com a fonte e a data, no cadastro da pessoa e no campo de observações do perfil social dela, acrescentando ao que já está, para a próxima rodada não perguntar de novo.
+Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o post cita: leia o cadastro, as conversas e os comentários antigos. Quando nada disso a diz, siga `Analisar o perfil antes de responder`, por `analisar-perfil-social`, só no que o perfil mostra em público. Grave o que descobrir, com a fonte, no cadastro da pessoa e no campo de observações do perfil social dela, acrescentando ao que já está, para a próxima rodada não perguntar de novo.
+
+A data do fato não é a data do registro. Quem lê "02/01: conheceu Ana" entende que elas se conheceram nesse dia, e não que alguém contou isso nele. Comece pelo fato, com a data dele na própria frase, e deixe para o fim a do registro, escrita como "Registrado em".
+
+Sem a data do fato, procure um registro do mesmo dia, como o interesse num produto, a venda, a agenda ou a conversa. O registro só empresta a data quando a fonte ou quem publica liga os dois. Sem essa ligação, escreva "em data não registrada" e pergunte.
 
 Esse contexto é o apelido, a relação e o encontro que aproximou. Sem cadastro de pessoa, o perfil basta. O que quem publica corrigir entra nos dois no mesmo turno. Sem fonte, a resposta trata a pessoa sem proximidade nem distância presumidas, e a tabela do Passo 5 diz que a relação não é conhecida.
 
@@ -204,6 +208,14 @@ Se você puxar um assunto para ter o que perguntar, a pessoa recebe uma pergunta
 1. Leia a relação antes de redigir.
 2. Pergunte a partir do que a própria pessoa escreveu.
 3. Na dúvida sobre o assunto, valide o comentário e faça a pergunta mais leve.
+
+### Data do registro lida como data do fato
+
+Se você abrir a observação com a data de hoje e seguir com um fato antigo, a próxima rodada lê o encontro como se fosse de hoje, e a resposta pública pode sair com a história errada.
+
+1. Ponha a data do fato junto do fato, e a do registro no fim, com "Registrado em".
+2. Procure a data num registro do mesmo dia e diga qual foi.
+3. Corrija também o comentário ou a nota que repetiu a frase.
 
 ### Carona que duplica
 
