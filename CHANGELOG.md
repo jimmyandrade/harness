@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.25.0](https://github.com/jimmyandrade/harness/compare/v2.24.0...v2.25.0) (2027-01-02)
+
+
+### Features
+
+* **definir-fonte-de-dados:** deliver the whole Notion formula using lets ([#2487](https://github.com/jimmyandrade/harness/issues/2487)) ([0cbe828](https://github.com/jimmyandrade/harness/commit/0cbe82858ce39e471f62c82234b99cba9e05d1bb))
+* **definir-fonte-de-dados:** show weekdays and follow the vocabulary in formulas ([#2489](https://github.com/jimmyandrade/harness/issues/2489)) ([57e80cf](https://github.com/jimmyandrade/harness/commit/57e80cf009bb71cf7242341d70d92cedf8f90def))
+* **definir-item-de-guarda-roupa:** keep what each person has to wear, from the brand or not ([#2476](https://github.com/jimmyandrade/harness/issues/2476)) ([f206e65](https://github.com/jimmyandrade/harness/commit/f206e655da05454958eb9ad0a9f3091dff536377))
+* **escrever-texto-alternativo-da-foto:** split the alt text out of the photo skills ([#2475](https://github.com/jimmyandrade/harness/issues/2475)) ([325b786](https://github.com/jimmyandrade/harness/commit/325b7862179e27be157c3bab246e28fc1102e9a4))
+* **responder-comentario:** take care of profiles, interactions, and metrics while answering comments ([#2486](https://github.com/jimmyandrade/harness/issues/2486)) ([ff25947](https://github.com/jimmyandrade/harness/commit/ff2594784b2b185bbdc735ee0e1bd36c311a0cf8))
+* **usar-espelhamento-do-iphone:** reach data that only an iPhone app has ([#2478](https://github.com/jimmyandrade/harness/issues/2478)) ([ec80272](https://github.com/jimmyandrade/harness/commit/ec80272cd218685eb1d7cc8f8ae469986ed5c3c6))
+
 ## [2.24.0](https://github.com/jimmyandrade/harness/compare/v2.23.1...v2.24.0) (2027-01-02)
 
 
