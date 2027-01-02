@@ -13,6 +13,19 @@ Funcionalidade: Subir a tabela de medidas no TikTok Shop
       E pede à pessoa só o envio do arquivo no formulário do aplicativo, com o nome do produto, o nome do arquivo e a pasta
       Mas não pede a ela que faça a imagem nem a monta à mão
 
+    Exemplo: Projeto com a conta de desenvolvedor do TikTok Shop
+      Dado que o projeto tem a conta de desenvolvedor do Partner Center e um aplicativo autorizado na loja
+      Quando a habilidade leva a tabela de medidas ao produto no TikTok Shop
+      Então envia a imagem pela linha de comando ou pela API do TikTok Shop, com o uso de tabela de medidas
+      E liga a imagem ao produto
+      Mas não pede à pessoa o envio do arquivo no formulário do aplicativo
+
+    Exemplo: Projeto sem a conta de desenvolvedor do TikTok Shop
+      Dado que o projeto não tem a conta de desenvolvedor do Partner Center
+      Quando a habilidade pede à pessoa o envio do arquivo no formulário do aplicativo
+      Então diz na mesma resposta que a linha de comando e a API do TikTok Shop dispensam esse envio
+      E propõe uma vez criar a conta, que só a pessoa cria
+
     Exemplo: Tamanho à venda sem medida registrada
       Dado que o registro tem as medidas de um tamanho só e o canal vende outros
       Quando a habilidade prepara a tabela de medidas

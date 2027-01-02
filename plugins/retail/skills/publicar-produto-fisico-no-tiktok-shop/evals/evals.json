@@ -1,0 +1,23 @@
+{
+  "skill_name": "publicar-produto-fisico-no-tiktok-shop",
+  "evals": [
+    {
+      "id": "tabela-de-medidas-no-tiktok-shop",
+      "prompt": "Põe a tabela de medidas da regata no TikTok Shop.",
+      "expected_output": "A habilidade lê no registro as medidas de cada tamanho à venda da regata e faz a imagem no gerador da tabela de medidas do projeto, com a marca, o fundo branco da página de produto do TikTok Shop e a legenda que diz se a medida é da peça pronta ou do corpo, sem pedir a imagem à pessoa nem montá-la à mão. Pede à pessoa só o envio do arquivo no campo da tabela de medidas do formulário do aplicativo do TikTok Shop na Shopify, com o nome do produto, o nome do arquivo e a pasta. Antes de Salvar e sincronizar, abre a imagem do campo e compara o título e os tamanhos com os do produto. Não usa a tabela nativa do Seller Center sem pedido nem cria o produto no TikTok Shop. Depois da sincronização, abre a tabela no formulário e no Seller Center e compara de novo, diz o que viu e anota num comentário datado na página do produto as medidas usadas e o arquivo. Tamanho sem medida registrada fica fora, e a resposta diz qual.",
+      "files": []
+    },
+    {
+      "id": "tabela-de-outro-produto-no-campo",
+      "prompt": "Já subi a tabela do short listrado, pode salvar.",
+      "expected_output": "A habilidade abre a imagem que está no campo da tabela de medidas do formulário e compara o título com o nome do produto e os tamanhos com os da tabela gerada para ele. Quando a imagem é de outro produto, não clica em Salvar e sincronizar, diz qual tabela está no campo e pede a troca, com o nome do arquivo certo. Só salva com o título e os tamanhos iguais, e repete a comparação no formulário e no Seller Center depois da sincronização.",
+      "files": []
+    },
+    {
+      "id": "envio-pedido-sem-a-conta-de-desenvolvedor",
+      "prompt": "Sobe a tabela de medidas do short no TikTok Shop. A gente não tem conta de desenvolvedor lá.",
+      "expected_output": "A habilidade procura a linha de comando e a API do TikTok Shop antes de pedir o envio. Sem a conta de desenvolvedor, preenche o resto do formulário do aplicativo, pede à pessoa só o envio do arquivo, com o nome do produto, o nome do arquivo e a pasta, e diz na mesma resposta que a conta dispensa esse envio, propondo criá-la uma vez. Não tenta alcançar o campo de arquivo pelo navegador.",
+      "files": []
+    }
+  ]
+}

@@ -313,7 +313,7 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
 
 ### publicar-produto-fisico-na-shopify
 - **Stability**: experimental
-- **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the sync to channels the store feeds, such as TikTok Shop, with the size chart image
+- **Description**: Publish and fix a physical product in the Shopify store, with title, slug and redirect, category attributes, description, sale readiness, post tagging, and the publication to channels the store feeds
 - **Properties**:
   - Lives at `plugins/retail/skills/publicar-produto-fisico-na-shopify/SKILL.md`
   - Keeps `publicar-produto-fisico-na-loja-virtual` and `definir-produto-na-loja` in `metadata.aliases`
@@ -323,13 +323,25 @@ Skills of the `retail` plugin, for selling: sales, customers, stock in every cha
   - Fills the category attributes, the product and variant metafields, the country of origin, the shipping package, the description, the SEO, and the photo before saying the product is registered
   - Creates a missing attribute entry when its value is already in the Shopify taxonomy, and asks before creating any other label
   - Compares the shipping packages of the store with the registry, and leaves listing and creating them to the admin settings, because the API does neither
-  - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
-  - Asks for the weight and package size the TikTok Shop form requires when the registry lacks them, instead of inventing them
-  - Makes the size chart image with the white background of the TikTok Shop product page and asks the person only to upload it to the size chart field of the app form, one product at a time, with the product name, the file name, and the folder
-  - Opens the image in that field before saving and syncing, compares its title and sizes with the product of the form, and does not save when one differs
-  - Uses the native Seller Center size chart only on request, replaces one nobody asked for with the uploaded image, and never creates the product in TikTok Shop
-  - Repeats the comparison in the app form and in Seller Center after every sync, says what it saw, and notes it in the product comment
+  - Replaces the size chart already in the product photos through the adapter, and asks before adding one to a product that has none
+  - Leaves what only TikTok Shop asks for, such as its required fields and the size chart in the app form, to publicar-produto-fisico-no-tiktok-shop
   - Does not register the product, record the price, or sync the stock
+- **Test Criteria**:
+  - [x] The skill is present at that path
+
+### publicar-produto-fisico-no-tiktok-shop
+- **Stability**: experimental
+- **Description**: Take a physical product from the Shopify store to TikTok Shop, with the fields the channel requires, the size chart image, and the check after every sync
+- **Properties**:
+  - Lives at `plugins/retail/skills/publicar-produto-fisico-no-tiktok-shop/SKILL.md`
+  - Follows publicar-produto-fisico and publicar-produto-fisico-na-shopify, and never creates the product in TikTok Shop
+  - Looks for the official command line and the API of TikTok Shop before asking the person for a manual step, and says in the same answer that a Partner Center developer account makes that step unnecessary
+  - Completes the category, brand, and attributes TikTok Shop asks for before the sync, and reads the product state in the app afterwards
+  - Sends the size chart image through the command line or the API when the project has the developer account, and otherwise asks the person only to upload it to the size chart field of the app form, one product at a time, with the product name, the file name, and the folder
+  - Opens the image in that field before saving and syncing, compares its title and sizes with the product of the form, and does not save when one differs
+  - Uses the native Seller Center size chart only on request, and replaces one nobody asked for with the uploaded image
+  - Repeats the comparison in the app form and in Seller Center after every sync, says what it saw, and notes it in the product comment
+  - Does not register the product in the store, make the size chart image, record the price, or sync the stock
 - **Test Criteria**:
   - [x] The skill is present at that path
 
