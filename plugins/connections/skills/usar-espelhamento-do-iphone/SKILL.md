@@ -3,7 +3,7 @@ name: usar-espelhamento-do-iphone
 description: Opera um aplicativo do iPhone pelo Espelhamento do iPhone no Mac, para achar ou cadastrar um item, ler uma tela ou copiar um link que só o aplicativo tem. Usada quando o dado só existe no aplicativo do celular, mesmo sem dizer espelhamento. NÃO serve para testar um app no simulador, abrir um serviço que tem site ou API, nem digitar senha ou código.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.2.1"
   related:
     - contornar-falha-de-ferramenta
 ---
@@ -72,11 +72,15 @@ A câmera do iPhone não funciona pelo Mac: o cadastro parte de uma foto da gale
 
 A imagem que está no Mac chega às fotos do iPhone pela mão da pessoa, como por AirDrop. Dê o nome e a pasta do arquivo, e peça isso antes de ocupar o espelhamento.
 
+O link copiado pode ter página pública. Abra-o no navegador do Mac e confira ali o nome, a marca e a imagem, sem ocupar o iPhone: o título e a imagem de prévia costumam trazer esses dados, mesmo quando a página só convida a abrir o aplicativo.
+
 ### Passo 5
 
 Pare e avise a pessoa quando aparecer senha, código, biometria ou tela de login, sem tocar em nada.
 
 Com o aviso que pede para desbloquear o iPhone, o espelhamento espera a pessoa liberar no próprio aparelho. Peça o desbloqueio e que ela siga as instruções da tela dele, e não toque em conectar.
+
+Quando o espelhamento não volta depois que a pessoa tentou, ofereça que ela mesma faça o passo no celular e mande o link. Confira o link como o Passo 4 manda e siga daí.
 
 Com o aviso de que o iPhone está em uso, a pessoa pegou o aparelho: pare as ações, devolva a tela do Mac e toque em conectar uma vez só. O aplicativo espera o bloqueio do iPhone por pouco tempo e depois mostra que o tempo se esgotou: a partir daí, só um novo toque em conectar retoma. Diga à pessoa que ela precisa bloquear o iPhone e deixá-lo perto do Mac, adiante o que não depende dele e toque em conectar de novo só depois que ela avisar que bloqueou.
 
@@ -85,7 +89,7 @@ Com o aviso de que o iPhone está em uso, a pessoa pegou o aparelho: pare as aç
 Antes de responder, confira.
 
 - [ ] O item aberto bate com o registro no nome, na marca e na foto.
-- [ ] O link veio da área de transferência, e não foi digitado a partir da imagem.
+- [ ] O link veio da área de transferência ou da pessoa, e não foi digitado a partir da imagem.
 - [ ] O registro foi lido de volta depois de gravado.
 - [ ] A tela do Mac foi devolvida.
 
@@ -149,6 +153,7 @@ Parei, devolvi a tela e toquei em conectar uma vez. A espera expirou com o apare
 - O aviso de iPhone em uso parece falha de conexão. É a pessoa com o aparelho na mão.
 - O aviso de que o espelhamento começa quando o iPhone for liberado parece valer a qualquer hora. A espera expira em poucos minutos.
 - "Bloqueie o iPhone" e "Desbloqueie o iPhone" parecem o mesmo aviso. O primeiro quer o aparelho fora de uso, e o segundo quer a liberação da pessoa nele.
+- A página do link que só diz "abra no aplicativo" parece vazia. O título e a imagem de prévia dela podem trazer o nome e a marca.
 - O simulador de iOS parece servir. Ele não tem os aplicativos nem a conta da pessoa.
 
 ## Scripts disponíveis
