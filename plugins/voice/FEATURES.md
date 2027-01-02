@@ -99,6 +99,7 @@ Skills of the `voice` plugin, for how a brand or a person writes: the vocabulary
   - Leaves writing brand text to redigir-com-tom-de-voz, and does not invent a term
   - Stores a labeled before-and-after pair as two terms in one batch: the before phrase is forbidden and points at the after phrase, which is allowed
   - Shows every field it wrote itself, such as the description, the substitution, and the alternatives, exactly as it will be stored, in a code block, before it asks for the person's yes
+  - Records every feedback about a term in the glossary without being asked, possibly in one batch, and never lets the session be archived with a term pending
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing or approving brand text, classifying a phrase, and inventing a term
@@ -184,6 +185,7 @@ Skills of the `voice` plugin, for how a brand or a person writes: the vocabulary
   - Treats an emoji as a glossary term. Without a row, the copy waits
   - Replaces a cliché with the image, scene, action, effect, or situation in its description, and leaves rejected phrases out
   - Sends term registration to definir-vocabulario
+  - Sends every feedback about a term to definir-vocabulario without being asked
   - Writes an external event title when the person asks, keeps the canonical name they already gave, and does not write the calendar event or lock the spelling
 - **Test Criteria**:
   - [x] The skill is present at that path

@@ -18,6 +18,12 @@
       "prompt": "Não usamos mais \"Colete Asa Longa\". Agora é \"Colete Asa\".",
       "expected_output": "A habilidade não grava o par no vocabulário. Põe o nome antigo nas grafias alternativas do registro do produto, deixa o novo como título e registra a troca num comentário datado do registro. Sem a propriedade de grafias alternativas, diz a limitação e recomenda o campo, sem criar a propriedade.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Essa expressão ficou estranha, parece cobrança.",
+      "expected_output": "Corrige o texto e grava a expressão no vocabulário por definir-vocabulario, sem perguntar se a pessoa quer, agora ou num lote antes de a sessão ser arquivada.",
+      "files": []
     }
   ]
 }

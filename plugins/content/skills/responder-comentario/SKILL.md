@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.11.0"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -102,7 +102,7 @@ Com vários comentários a responder, peça antes a quem publica a resposta de d
 Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem fala e, quando existe, o perfil de tom de voz de quem recebe. O emoji também vem dele: o assunto do post pode ter um emoji ou uma cor de coração próprios.
 
 - [ ] Valida o que a pessoa comentou.
-- [ ] Faz uma pergunta curta, ligada ao comentário e ao post, que ela consiga responder sem esforço.
+- [ ] Faz uma pergunta curta e aberta, ligada ao comentário e ao post, que ela consiga responder sem esforço. Pergunta que se responde com sim ou não, como "gostou do vídeo?" ou "curtiu a homenagem?", encerra a conversa: pergunte o quê, qual, como ou quando.
 - [ ] Chama a pessoa pelo primeiro nome.
 - [ ] Fala em primeira pessoa.
 - [ ] Não afirma o que o comentário e o perfil não dizem.
@@ -154,7 +154,7 @@ Leia as conversas pelo script, junte a elas os comentários de cada pessoa e ent
 
 ### Passo 8
 
-A correção que a pessoa fizer no texto vai para `definir-vocabulario`, quando é sobre palavra, emoji ou cor.
+Todo feedback sobre palavra, expressão, frase, emoji ou cor vai para `definir-vocabulario`, sem a pessoa pedir, no prazo que `redigir-com-tom-de-voz` manda.
 
 ## Problemas comuns
 
@@ -163,7 +163,7 @@ A correção que a pessoa fizer no texto vai para `definir-vocabulario`, quando 
 Se você responder só com um emoji, uma despedida ou uma piada, a pessoa não tem o que dizer depois, e a conversa que aproximaria os dois acaba ali.
 
 1. Valide o que ela comentou.
-2. Faça uma pergunta curta, que ela consiga responder sem esforço.
+2. Faça uma pergunta curta e aberta, que não se responda com sim ou não.
 
 ### Resposta solta fora da conversa
 

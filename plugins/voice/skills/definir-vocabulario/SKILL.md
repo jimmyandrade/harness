@@ -3,7 +3,7 @@ name: definir-vocabulario
 description: Use essa habilidade sempre que for cadastrar ou atualizar um ou mais termos do vocabulário do tom de voz, mesmo sem dizer glossário, lote ou estado. NÃO use para escrever, revisar ou aprovar o texto da marca, classificar uma frase, perguntar quais variações de gênero, número ou grafia foram cadastradas, nem inventar um termo que a pessoa não enviou.
 metadata:
   author: jimmyandrade
-  version: "0.43.0"
+  version: "0.44.0"
   related:
     - classificar-estado-do-termo
     - definir-empresa
@@ -64,6 +64,10 @@ flowchart LR
   F --> G[gravar-termos-no-vocabulario]
 ```
 
+Feedback da pessoa sobre um termo, como recusar uma palavra, estranhar uma expressão ou pedir outra forma, também é pedido de cadastro, mesmo dado enquanto outra tarefa corre. Não pergunte se ela quer gravar.
+
+Quando o feedback chega aos poucos, as entradas podem ser acumuladas e gravadas num lote só. Enquanto houver termo sem gravar, a lista pendente vai em cada resposta, e a sessão não é encerrada nem arquivada. Antes do que arquiva a sessão, como mesclar o pull request dela num app que arquiva sozinho, ou quando a pessoa encerra o assunto, grave o lote.
+
 ### Passo 2
 
 Classifique cada termo com `classificar-estado-do-termo`: ele lê as fontes da marca e decide o `state`, as `tags`, o `allowed_in` e o `forbidden_in`. Contexto ainda ambíguo: ele pergunta. Não responda e não grave. Um par rotulado de antes e depois não é contexto ambíguo: o antes é `forbidden` e o depois é `allowed`.
@@ -83,6 +87,14 @@ Quando o plano traz um campo que você redigiu, como `description`, `substitutio
 Grave com `gravar-termos-no-vocabulario`. Passe `Validação dos campos`. Ele corrige sem apagar o resto da linha, pesquisa a grafia, testa com dry run e grava o plano inteiro numa escrita só. Não confirme o cadastro sem a resposta dele. Se `incomplete` voltar com itens, preencha agora e grave de novo com `update`, e diga a redação que é sua. Nunca termine com `incomplete` sem dizer o que falta.
 
 ## Problemas comuns
+
+### Feedback de termo só corrigido no texto
+
+Se você corrigir o texto e não atualizar o vocabulário, o termo volta no próximo texto e a pessoa repete o feedback.
+
+1. Corrija o texto.
+2. Grave o termo, agora ou no lote acumulado.
+3. Não encerre nem arquive a sessão com termo pendente.
 
 ### Idioma pelo arquivo à mão
 

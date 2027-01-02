@@ -48,6 +48,12 @@
       "prompt": "Escreva as respostas aos comentários do nosso Reel de aniversário para eu aprovar.",
       "expected_output": "Antes de redigir, lê o cadastro e a relação de cada pessoa e cria o perfil de voz de quem não tem. Nenhuma resposta cita assunto que a pessoa não ouviu, pergunta sobre a família dela, pergunta o que quem é próximo já saberia, soa política ou cobra encontro.",
       "files": []
+    },
+    {
+      "id": "pergunta-aberta",
+      "prompt": "Escreva a resposta a quem comentou só emojis no nosso Reel.",
+      "expected_output": "Repete o emoji e faz uma pergunta aberta, que não se responde com sim ou não.",
+      "files": []
     }
   ]
 }
