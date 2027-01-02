@@ -12,11 +12,14 @@ Solid arrows come from `metadata.related`. Dotted arrows are skills cited in the
 flowchart LR
   subgraph connections["connections"]
     contornar_falha_de_ferramenta["contornar-falha-de-ferramenta"]
+    usar_espelhamento_do_iphone["usar-espelhamento-do-iphone"]
     usar_gerenciador_de_senhas["usar-gerenciador-de-senhas"]
   end
   subgraph skill-authoring["skill-authoring"]
     configurar_harness_de_negocio["configurar-harness-de-negocio"]
   end
+  contornar_falha_de_ferramenta --> usar_espelhamento_do_iphone
   contornar_falha_de_ferramenta --> usar_gerenciador_de_senhas
+  usar_espelhamento_do_iphone --> contornar_falha_de_ferramenta
   usar_gerenciador_de_senhas --> configurar_harness_de_negocio
 ```
