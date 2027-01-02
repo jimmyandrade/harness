@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.11.0"
+  version: "0.12.0"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -93,7 +93,9 @@ Leia a conversa e as notas que já existem sobre a pessoa. Com a base de conheci
 
 A nota orienta a resposta e não aparece nela: o comentário é público, e a conversa direta não.
 
-Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o post cita: leia o cadastro, as conversas e os comentários antigos. Quando nada disso a diz, siga `Analisar o perfil antes de responder`, por `analisar-perfil-social`, só no que o perfil mostra em público. Grave no cadastro o que descobrir, com a fonte e a data, para a próxima rodada não perguntar de novo. O que quem publica corrigir sobre a relação entra no cadastro no mesmo turno. Sem fonte, a resposta trata a pessoa sem proximidade nem distância presumidas, e a tabela do Passo 5 diz que a relação não é conhecida.
+Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o post cita: leia o cadastro, as conversas e os comentários antigos. Quando nada disso a diz, siga `Analisar o perfil antes de responder`, por `analisar-perfil-social`, só no que o perfil mostra em público. Grave o que descobrir, com a fonte e a data, no cadastro da pessoa e no campo de observações do perfil social dela, acrescentando ao que já está, para a próxima rodada não perguntar de novo.
+
+Esse contexto é o apelido, a relação e o encontro que aproximou. Sem cadastro de pessoa, o perfil basta. O que quem publica corrigir entra nos dois no mesmo turno. Sem fonte, a resposta trata a pessoa sem proximidade nem distância presumidas, e a tabela do Passo 5 diz que a relação não é conhecida.
 
 ### Passo 4
 
