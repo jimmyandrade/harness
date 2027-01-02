@@ -26,7 +26,7 @@ A business harness calls the checker by its path. A new path is a breaking chang
 | `sync-notion-pages` and `comment-report.py`, which only an action runs, and the tests of the scripts of the CI | `.github/scripts/` |
 | The schemas of a skill page and of a model page | `schemas/` |
 | The example mappings of the Notion sync | `examples/notion-mappings/` |
-| `read-photo` and `notion-upload` | `plugins/fashion/scripts/` |
+| `read-photo`, `notion-upload`, and `find-duplicate-media` | `plugins/fashion/scripts/` |
 | The adapters of the sales channels, their port, and their contract test | `plugins/retail/scripts/sales-channels/` |
 
 - The checker stays the entry point: it runs the graph and the checks of `scripts/`, on commit and in CI.

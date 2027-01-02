@@ -670,7 +670,7 @@ test("the core keeps no .agents folder, and each of its scripts sits with what r
     "test-temp-folder",
   ])
   assert.deepEqual(inside("plugins/skill-authoring/scripts"), ["check-skill", "skill-graph"])
-  assert.deepEqual(inside("plugins/fashion/scripts"), ["notion-upload", "read-photo"])
+  assert.deepEqual(inside("plugins/fashion/scripts"), ["find-duplicate-media", "notion-upload", "read-photo"])
   assert.deepEqual(inside("plugins/retail/scripts"), ["sales-channels"])
   assert.deepEqual(inside(".github/scripts"), ["sync-notion-pages"])
   assert.ok(existsSync(join(ROOT, ".github/scripts/comment-report.py")), "only the check-skill action runs it")

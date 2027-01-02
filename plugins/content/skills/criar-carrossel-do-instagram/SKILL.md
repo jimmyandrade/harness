@@ -3,7 +3,7 @@ name: criar-carrossel-do-instagram
 description: Use essa habilidade sempre que for criar, revisar ou cadastrar um carrossel ou um post de imagem única no Instagram, inclusive os slides, a legenda, os créditos e as collabs, mesmo sem dizer carrossel. NÃO use para Reel, Story, cadastrar só a ideia, planejar o calendário, nem publicar o post.
 metadata:
   author: jimmyandrade
-  version: "0.10.0"
+  version: "0.10.1"
   models:
     - carrossel-do-instagram
   related:
@@ -13,6 +13,7 @@ metadata:
     - planejar-calendario-de-conteudo
     - criar-imagem-para-rede-social
     - publicar-post-no-instagram
+    - escrever-texto-alternativo-da-foto
 ---
 
 # Criar carrossel do Instagram
@@ -176,13 +177,7 @@ Peça e coleção aparecem como prontas, sem afirmar o que a fonte não confirma
 
 ### Passo 8
 
-Escreva o texto alternativo de cada slide, sem exceção, inclusive o dos vídeos e o da imagem única.
-
-- Conte a ideia do post, não só a cena. Se a foto brinca com um ponto de vista, como o do objeto para onde a pessoa olha, o texto põe quem lê nesse lugar, e a piada continua fazendo sentido para quem não vê.
-- Traga o texto escrito na arte. Num vídeo, diga que é vídeo, se tem som e o que se move.
-- Cite o produto pelo nome cadastrado, com a cor do cadastro: a luz da foto engana.
-
-Mostre todos os textos na conversa, em texto corrido, um por slide, sem negrito nem link, para a pessoa poder ouvi-los. Só vale o texto que ela aprovou, e o que mudar volta a ela.
+Todo slide tem texto alternativo, sem exceção, inclusive o dos vídeos e o da imagem única. Escreva, mostre e aprove cada um por `escrever-texto-alternativo-da-foto`, do plugin `photos`. Sem o plugin, diga que ele falta e não invente a regra dele.
 
 ### Passo 9
 
@@ -230,13 +225,6 @@ Se você usar a proporção ou a resolução de memória, o post sai fora do for
 
 1. Leia o registro do formato.
 2. Use o parâmetro só como substituição, e diga que usou.
-
-### Texto alternativo que só descreve
-
-Se você escrever só "pessoa de casaco laranja olha para a câmera", quem usa leitor de tela perde a piada do slide.
-
-1. Escreva o que a cena quer dizer dentro da ideia do post.
-2. Leia o texto sem a imagem: a brincadeira precisa fazer sentido sozinha.
 
 ### Texto na área inferior
 

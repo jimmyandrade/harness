@@ -1,0 +1,29 @@
+{
+  "skill_name": "definir-item-de-guarda-roupa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A regata preta que a Ana usa na foto é dela, de outra marca. Guarda isso.",
+      "expected_output": "Procurar no guarda-roupa da Ana, criar o item ligado à marca no banco de marcas, sem ligar a unidade nem a produto, e perguntar a composição que falta.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "O colar que o Caio usa é da nossa marca, põe no guarda-roupa dele.",
+      "expected_output": "Cadastrar o item, ligar à unidade da marca ou dizer qual unidade ou produto falta, sem criar nenhum dos dois.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "O que o Caio tem de sapato?",
+      "expected_output": "Listar os sapatos do guarda-roupa do Caio com cor, marca e link, dizer quais são da marca e não alterar nada.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "O aplicativo de guarda-roupa sugeriu \"regata preta com gola e cavas brancas\". Guarda isso no item, de forma estruturada.",
+      "expected_output": "Conferir a sugestão numa foto ou num vídeo real, ligar o preto e o branco no campo de cor, com o preto primeiro, e ligar o item às linhas de gola branca e de cava branca do banco de cores por parte, criando só a que falta. Sem esse banco, procurar um que já sirva e propor a estrutura sem criá-la antes do sim. Não gravar a frase no corpo.",
+      "files": []
+    }
+  ]
+}

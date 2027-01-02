@@ -3,7 +3,7 @@ name: procurar-fotos-do-produto
 description: Procura fotos no cadastro, de produto, feira, oportunidade ou coleção, pelo álbum de cada registro, e confere o do produto contra as mídias brutas. Usada quando um trabalho precisa das fotos ou a pessoa manda um álbum. NÃO serve para classificar, tratar, registrar nem publicar a foto.
 metadata:
   author: jimmyandrade
-  version: "0.6.0"
+  version: "0.7.1"
   related:
     - cadastrar-midia-bruta
     - tratar-foto-de-moda
@@ -136,10 +136,11 @@ Achei o álbum no registro da feira de sábado, com 24 fotos. Há mais um álbum
 
 ## Scripts disponíveis
 
-- `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()` e `sendAll(urls, receptor, prefixo)`, que devolve, por foto, o nome, o status, o tamanho e se chegou. O receptor é `<pasta do plugin photos>/scripts/receive-files/receive_files.py`.
+- `google_photos.js` instala `gPhotos` na página de um álbum do Google Fotos: `photoUrls()`, `collectAll()`, `sendAll(urls, receptor, prefixo, nomes)`, que grava cada arquivo com o nome original quando recebe a lista de nomes e devolve, por foto, o nome, o status, o tamanho e se chegou, e `readDetails({ receiver })`, que lê o painel de informações de cada foto e vídeo, com o nome original, a data, o aparelho, o tamanho e o lugar. O receptor é `<pasta do plugin photos>/scripts/receive-files/receive_files.py`.
 - O MCP `google-photos` vem só com o plugin `photos` e tem `connection_status`, `connect`, `start_selection`, `check_selection`, `download_selection` e `disconnect`. A credencial do Google e a pasta são configuradas pela pessoa, como diz `plugins/photos/mcp/google-photos/README.md`.
 
 1. Para baixar pelo script, rode o receptor em segundo plano e mande o conteúdo de `google_photos.js` à página, que bloqueia carregar script de fora. A chamada pode passar do limite de tempo da ferramenta e seguir na página: confira os arquivos na pasta do receptor.
-2. Para baixar pelo MCP, chame `connection_status`. Desconectado, chame `connect` e peça à pessoa que entre na conta na tela do Google. Nunca peça a senha nem um código.
-3. Chame `start_selection` e diga à pessoa que escolha as fotos. Depois, chame `check_selection` no intervalo que ele devolve, até `done`.
-4. Depois do sim, chame `download_selection` com os códigos das fotos que faltam, e de novo enquanto `notTried` for maior que zero.
+2. Para ler o nome original e o lugar de cada foto, que a página do álbum não traz, abra uma foto, aperte `i` para mostrar o painel de informações e chame `gPhotos.readDetails({ receiver })`. A lista chega ao receptor como `album-details.json`, na ordem do álbum, com os vídeos. O link de cada foto é o do álbum seguido de `/photo/<id>`. Leia os detalhes antes de baixar e passe os nomes a `sendAll`, na mesma ordem e sem os vídeos, para cada arquivo chegar com o nome original.
+3. Para baixar pelo MCP, chame `connection_status`. Desconectado, chame `connect` e peça à pessoa que entre na conta na tela do Google. Nunca peça a senha nem um código.
+4. Chame `start_selection` e diga à pessoa que escolha as fotos. Depois, chame `check_selection` no intervalo que ele devolve, até `done`.
+5. Depois do sim, chame `download_selection` com os códigos das fotos que faltam, e de novo enquanto `notTried` for maior que zero.

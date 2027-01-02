@@ -52,6 +52,17 @@ def cells(
     return [*zip(heads, photos), *zip(heads, faces)], len(photos)
 
 
+def sheets(output: Path, count: int, per_sheet: int) -> list[tuple[Path, int, int]]:
+    """Return (path, first, end) for each JPEG: the one output, or numbered ones of `per_sheet` photos."""
+    if per_sheet <= 0 or count <= per_sheet:
+        return [(output, 0, count)]
+    starts = range(0, count, per_sheet)
+    return [
+        (output.with_name(f"{output.stem}-{number}{output.suffix}"), first, min(first + per_sheet, count))
+        for number, first in enumerate(starts, start=1)
+    ]
+
+
 def binary() -> Path:
     digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()[:16]
     program = Path(tempfile.gettempdir()) / "contact-sheet" / digest / "sheet"
@@ -75,6 +86,7 @@ def main() -> int:
     parser.add_argument("--side", type=int, default=1600, help="longest side of the JPEG")
     parser.add_argument("--ids", nargs="+", default=[], help="one identifier for each photo, in place of the number")
     parser.add_argument("--start", type=int, default=1, help="first number, to continue another sheet")
+    parser.add_argument("--per-sheet", type=int, default=0, help="most photos in one JPEG; more photos go to numbered JPEGs")
     # Every sheet has identifiers now. The flag stays accepted for the callers that still pass it.
     parser.add_argument("--number", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--original", help="the source photo, drawn first and named Original")
@@ -83,25 +95,32 @@ def main() -> int:
     if not args.photos:
         parser.print_usage(sys.stderr)
         return 2
+    # A list that the shell did not split arrives as one path, and a sheet of empty cells looks like a result.
+    missing = [str(photo) for photo in [*args.photos, *args.faces, *([args.original] if args.original else [])] if not Path(photo).is_file()]
+    if missing:
+        parser.error(f"no such photo: {', '.join(missing)}")
+    if args.per_sheet and (args.original or args.faces):
+        parser.error("--per-sheet does not go with --original or --faces")
     try:
         heads = identifiers(len(args.photos), args.ids, args.start)
-        sheet, forced = cells([str(photo) for photo in args.photos], heads, args.original, args.faces)
+        cells([str(photo) for photo in args.photos], heads, args.original, args.faces)
     except ValueError as error:
         parser.error(str(error))
     if platform.system() != "Darwin" or shutil.which("swiftc") is None:
         print(SHEET_UNAVAILABLE, file=sys.stderr)
         return 3
-    columns = forced or grid(len(sheet), args.columns)[0]
-    done = subprocess.run(
-        [str(binary()), str(args.output), str(columns), str(args.side), *(value for cell in sheet for value in cell)],
-        capture_output=True, text=True, stdin=subprocess.DEVNULL,
-    )
-    if done.returncode != 0:
-        print(SHEET_UNAVAILABLE, file=sys.stderr)
-        return 3
-    print(args.output)
+    for output, first, end in sheets(args.output, len(args.photos), args.per_sheet):
+        sheet, forced = cells([str(photo) for photo in args.photos[first:end]], heads[first:end], args.original, args.faces)
+        columns = forced or grid(len(sheet), args.columns)[0]
+        done = subprocess.run(
+            [str(binary()), str(output), str(columns), str(args.side), *(value for cell in sheet for value in cell)],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL,
+        )
+        if done.returncode != 0:
+            print(SHEET_UNAVAILABLE, file=sys.stderr)
+            return 3
+        print(output)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
