@@ -1,9 +1,9 @@
 ---
 name: diagnosticar-visibilidade-em-ia
-description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
+description: Use essa habilidade sempre que for diagnosticar o que falta para a marca aparecer, ser citada e recomendada em buscas e em respostas de IA numa sazonalidade, como Black Friday ou Natal, e se o nome de um produto colide na busca, inclusive ao sugerir um nome, mesmo sem dizer GEO ou SEO. NÃO use para medir os números, alterar a loja, decidir mídia paga nem fixar a meta.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - medir-visibilidade-em-ia
     - procurar-data-significativa
@@ -54,6 +54,8 @@ Superfície que você não conseguiu ler fica como não lida. Não vale como em 
 ### Passo 3
 
 Confira o nome de cada produto e de cada coleção que a janela vai promover. Busque o nome sozinho e junto do nome da marca, no país e no idioma do público, lidos nas instruções do projeto, com o filtro de conteúdo adulto da busca, como o SafeSearch, ligado e desligado. Sem o país e o idioma, pergunte.
+
+A conferência também roda toda vez que você propõe ou sugere um nome de produto ou de coleção, fora de uma janela, antes de mostrar as sugestões. Não pergunte se a pessoa quer a conferência nem avise que ela falta: faça. Cada nome sugerido chega com o veredito dele e as buscas feitas, e o que colide sai da lista.
 
 Leia só o título, o endereço e o trecho de cada resultado, por categoria: conteúdo adulto, personagem ou obra, outra marca, outro sentido da palavra, e o produto ou a marca. Não abra página de conteúdo adulto.
 
@@ -158,6 +160,7 @@ busquei o nome sozinho e junto da marca, no país e no idioma do público, com o
 
 ## Pegadinhas
 
+- Sugerir um nome parece só criação. O nome sugerido sem a conferência é escolhido pela pessoa antes de alguém ver se ele colide.
 - O checklist do canal de IA mede configuração. Item publicado não prova que a IA lê nem recomenda.
 - Superfície não lida não está em ordem.
 - Uma consulta manual a uma IA é uma amostra de uma: não prova que a marca aparece.
