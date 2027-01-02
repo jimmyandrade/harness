@@ -3,7 +3,7 @@ name: definir-fonte-de-dados
 description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista, um campo ou uma fórmula entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.8.1"
+  version: "0.9.0"
   related:
     - descrever-habilidade-ou-schema
     - procurar-fonte-de-dados
@@ -70,6 +70,8 @@ Leia antes a fórmula que está no banco e mantenha o que ela já faz além do q
 A data que a fórmula mostra a uma pessoa, como a de um título, leva o dia da semana junto, no idioma do projeto, calculado na própria fórmula a partir da data. Quando a formatação da data não escreve o nome do dia nesse idioma, monte o nome pelo número do dia da semana.
 
 O texto fixo que a fórmula escreve, separadores inclusive, segue o vocabulário do projeto, consultado por `consultar-vocabulario`, do plugin `voice`. O que o vocabulário proíbe também é trocado, na própria fórmula, no valor que vem de uma propriedade. Sem esse plugin, mostre o texto fixo e pergunte se a pessoa quer mudar algum.
+
+O lugar que o título montado pela fórmula mostra vai entre parênteses, com o nome do local e a cidade com a UF, como `(Nome do local, São Paulo - SP)`. Sem o nome do local, ficam a cidade e a UF, e sem lugar nenhum não sobra parêntese.
 
 ## Problemas comuns
 
