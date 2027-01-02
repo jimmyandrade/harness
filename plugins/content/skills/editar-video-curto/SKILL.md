@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.16.0"
+  version: "0.17.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -18,14 +18,14 @@ metadata:
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
 # `Quadro da prévia de vídeo` é o tamanho do vídeo em pixels, `width` e `height`, e os quadros por segundo, `fps`.
-# Chave que o projeto não define fica com o valor abaixo.
+# Em todo mapa, chave sem valor no projeto usa o daqui.
 "Quadro da prévia de vídeo":
   width: 1080
   height: 1920
   fps: 30
 # `Estilo da prévia de vídeo` é o visual do texto e da moldura na prévia: `font` (nome da fonte instalada, vazio é a do sistema em negrito),
 # `size`, `fill`, `stroke` e `frameColor` (cores em #RRGGBB), `strokeWidth` (porcentagem do tamanho), `frameWidth` e, opcional, `maxWidth`.
-# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`. Chave que o projeto não define fica com o valor abaixo.
+# Sem `maxWidth`, a largura é a distância entre `left` e `right` das `Zonas do Reel`.
 "Estilo da prévia de vídeo":
   font: ""
   size: 76
@@ -35,7 +35,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   frameColor: "#FFFFFF"
   frameWidth: 16
 # `Estilo da legenda de fala` é o visual do closed caption, o texto do que é dito. `box` é a cor da caixa translúcida atrás dele.
-# Fica diferente do `Estilo da prévia de vídeo`, que é o do lettering. `size` é o menor ainda legível no celular, um piso de blogs de ferramentas, sem número oficial do Instagram. Chave que o projeto não define fica com o valor abaixo.
+# Fica diferente do `Estilo da prévia de vídeo`, que é o do lettering. `size` é o menor ainda legível no celular, um piso de blogs de ferramentas, sem número oficial do Instagram.
 "Estilo da legenda de fala":
   font: ""
   size: 48
@@ -48,7 +48,7 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 # `textCentre` é a faixa do centro do texto principal quando o rosto deixa o meio livre e `textY` a altura padrão dele.
 # `imageBoxes` lista as caixas de imagem, a superior e a inferior. `eyesY` é a linha dos olhos.
 # `minFontShare` não é pixel: é a fração do tamanho da fonte abaixo da qual a linha reduzida fica pequena demais.
-# Chave que o projeto não define fica com o valor abaixo. Os valores foram medidos a olho em Reels publicados, então são aproximados. `top` vem do Facebook, onde o feed mostra só o 4:5 central do mesmo Reel, de 285 a 1635.
+# Os valores foram medidos a olho em Reels publicados, então são aproximados. `top` vem do Facebook, onde o feed mostra só o 4:5 central do mesmo Reel, de 285 a 1635.
 "Zonas do Reel":
   top: 285
   bottom: 1590
@@ -115,8 +115,6 @@ Em cada corte, confira quadro a quadro onde o rosto está, do começo ao fim do 
 
 O texto na tela não cobre o rosto nem encosta na cabeça: ele vai em cima ou embaixo, dentro da zona segura. A altura é de cada corte, não do vídeo inteiro.
 
-Duas frases podem virar dois blocos, no alto e embaixo, com o rosto livre entre eles.
-
 A legenda de fala e o lettering não se sobrepõem nem têm a mesma cara. A legenda fica no menor tamanho ainda legível no celular. O lettering usa a mesma família, com mais peso, maior, sem a caixa preta e com sombra. Cada linha do roteiro é uma linha no quadro.
 
 A fonte do lettering e da legenda é uma só família, a do design system da marca, nos dois parâmetros de estilo. A fonte do logotipo não escreve texto.
@@ -175,7 +173,8 @@ A legenda de fala é curta e nunca entra com fade nem outra animação, que atra
 - Zonas na versão final: antes de exportar, tire um quadro de cada legenda e de cada texto do editor e confira a caixa inteira, com o fundo, contra as zonas do Passo 3. Vale também para um projeto antigo reaberto, que pode ser de antes da regra.
 - Aprovação: diga que a pessoa precisa ouvir a trilha antes de aprovar.
 - Arquivos: o vídeo, a capa e as cenas sem texto sobem ao registro do post no turno em que ficam prontos, e nunca ficam só numa pasta do computador. O que vai ao ar fica na propriedade de mídias, e o resto, na de mídias de referência. Leia as duas de volta.
-- Publicação: é da pessoa. Vídeo publicado não se troca: confira versão e resolução antes de entregar. Para associar o produto que aparece no vídeo, entregue o vídeo e a capa para ela publicar pelo celular, onde essa opção pode ser a única.
+- Produtos: antes de entregar, liste por nome os do vídeo, conferidos no catálogo do projeto, e confirme o incerto, para marcá-los no Instagram e no TikTok. A lista vai ao registro do post e aos canais de venda.
+- Publicação: é da pessoa, ou com o sim dela. Entregue o vídeo e a capa, com versão e resolução conferidas, porque vídeo publicado não se troca. O TikTok Studio também envia pela web. A marcação de produto pode só existir no celular ou antes de publicar: confira antes de escolher o caminho.
 
 ## Problemas comuns
 
