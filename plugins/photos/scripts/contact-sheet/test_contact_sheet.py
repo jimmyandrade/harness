@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from contact_sheet import cells, grid, identifiers  # noqa: E402
+from contact_sheet import cells, grid, identifiers, sheets  # noqa: E402
 
 SCRIPT = HERE / "contact_sheet.py"
 
@@ -80,7 +80,36 @@ class CellsTest(unittest.TestCase):
             cells(["a", "b"], ["1", "2"], None, ["fa"])
 
 
+class SheetsTest(unittest.TestCase):
+    def test_without_a_limit_every_photo_goes_in_the_one_output(self) -> None:
+        self.assertEqual(sheets(Path("out/sheet.jpg"), 5, 0), [(Path("out/sheet.jpg"), 0, 5)])
+
+    def test_a_limit_splits_the_photos_into_numbered_sheets(self) -> None:
+        expected = [(Path("out/sheet-1.jpg"), 0, 2), (Path("out/sheet-2.jpg"), 2, 4), (Path("out/sheet-3.jpg"), 4, 5)]
+        self.assertEqual(sheets(Path("out/sheet.jpg"), 5, 2), expected)
+
+
 class CommandLineTest(unittest.TestCase):
+    def test_a_photo_that_does_not_exist_stops_before_drawing(self) -> None:
+        done = subprocess.run([sys.executable, str(SCRIPT), "out.jpg", "a.jpg b.jpg"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("a.jpg b.jpg", done.stderr)
+
+    @unittest.skipUnless(platform.system() == "Darwin" and shutil.which("swiftc"), "needs macOS with swiftc")
+    def test_per_sheet_writes_several_jpegs_and_keeps_counting(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        photos = []
+        for index in range(3):
+            photo = folder / f"photo-{index}.png"
+            png(photo, 300, 400)
+            photos.append(str(photo))
+        done = subprocess.run(
+            [sys.executable, str(SCRIPT), str(folder / "sheet.jpg"), *photos, "--per-sheet", "2"], capture_output=True, text=True
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.split(), [str(folder / "sheet-1.jpg"), str(folder / "sheet-2.jpg")])
+        self.assertEqual((folder / "sheet-2.jpg").read_bytes()[:2], b"\xff\xd8")
+
     def test_without_photos_it_stops_with_usage(self) -> None:
         done = subprocess.run([sys.executable, str(SCRIPT), "out.jpg"], capture_output=True, text=True)
         self.assertEqual(done.returncode, 2)
