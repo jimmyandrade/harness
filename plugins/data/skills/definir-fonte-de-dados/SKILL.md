@@ -1,9 +1,9 @@
 ---
 name: definir-fonte-de-dados
-description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista ou um campo entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
+description: Descreve uma fonte de dados do negócio com JSON Schema e o mapeamento do Notion, marca o campo legado e cria o banco novo no lugar certo. Usada quando um banco, uma lista, um campo ou uma fórmula entra, muda ou sai do projeto, mesmo sem dizer schema. NÃO serve para procurar um banco que já existe, ler ou gravar registros, nem escrever o nome ou a descrição do schema.
 metadata:
   author: jimmyandrade
-  version: "0.5.0"
+  version: "0.6.0"
   related:
     - descrever-habilidade-ou-schema
     - procurar-fonte-de-dados
@@ -58,6 +58,14 @@ O nome de uma propriedade nova diz de que valor se trata, sem depender da descri
 
 Mostre os nomes propostos à pessoa antes de criar. Renomear mantém os valores, e o mapeamento muda junto.
 
+### Passo 6
+
+A fórmula de um banco, nova ou corrigida, vai inteira na resposta, num bloco de código pronto para colar no lugar da atual, e nunca só o trecho que mudou.
+
+Dê nome com `lets` a cada propriedade ou conta que a fórmula usa mais de uma vez, e escreva o corpo com esses nomes.
+
+Leia antes a fórmula que está no banco e mantenha o que ela já faz além do que foi pedido. Fórmula que não rodou no banco é dita como não testada.
+
 ## Problemas comuns
 
 ### Propriedade com nome genérico
@@ -96,6 +104,13 @@ Se você apagar o campo legado porque a migração está em `done`, um dado que 
 1. Diga que a migração terminou.
 2. Espere o sim antes de apagar.
 
+### Trecho da fórmula no lugar dela inteira
+
+Se você mandar só as linhas que mudaram, a pessoa precisa achá-las no editor e juntar as partes, e um parêntese fica sobrando.
+
+1. Mande a fórmula inteira num bloco de código.
+2. Nomeie com `lets` o que se repete.
+
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -107,6 +122,10 @@ Marquei o campo de texto como `deprecated`, com a chave `legacy_cidade` no mapea
 ### crie um banco de fornecedores
 
 Criei o banco `[Fornecedores](<link do banco>)` direto no espaço de equipe, com o schema no harness do negócio e o mapeamento ligando cada nome lógico à propriedade do Notion.
+
+### a fórmula do título repete a data quando o evento é de um dia só
+
+Li a fórmula do banco e mandei a fórmula inteira corrigida, com o início e o fim nomeados no `lets`. Disse que ela não foi testada.
 
 ## Casos-limite
 
