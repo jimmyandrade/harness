@@ -210,6 +210,7 @@ flowchart LR
   responder_comentario --> escrever_legenda_do_post
   responder_comentario --> evoluir_habilidade
   responder_comentario --> perfilar_tom_de_voz
+  responder_comentario --> procurar_fonte_de_dados
   responder_comentario --> procurar_resposta_pronta
   responder_comentario --> redigir_com_tom_de_voz
   responder_comentario --> redigir_mensagem_para_uma_pessoa

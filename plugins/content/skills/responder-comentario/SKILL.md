@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.13.0"
+  version: "0.14.0"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -18,6 +18,7 @@ metadata:
     - escrever-legenda-do-post
     - evoluir-habilidade
     - perfilar-tom-de-voz
+    - procurar-fonte-de-dados
     - procurar-resposta-pronta
     - redigir-com-tom-de-voz
     - redigir-mensagem-para-uma-pessoa
@@ -30,6 +31,8 @@ metadata:
 
 Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode não carregar: primeiro na entrada desta habilidade, depois na `Global` ou no primeiro nível. Sem valor, use o padrão abaixo; sem padrão, procure antes de perguntar.
 ```yaml
+# `Arquétipos da marca` é `Global`: o mesmo nome e um valor só, para todas as habilidades. O valor é o nome do banco de arquétipos do projeto, com o nome, a descrição e o peso de cada um na voz. Sem banco, o valor é a própria lista. Vazio ou banco não encontrado: ache o banco com `procurar-fonte-de-dados`.
+"Arquétipos da marca": ""
 # `Caronas ao responder` são as tarefas do Passo 2, feitas ao receber um post para responder: `perfis`, `interações`, `métricas` e `perfilamento`. Lista vazia só responde. O que a pessoa escrever na chamada, como "sem métricas", "só responder" ou "só os perfis", vale nela por cima desta lista.
 "Caronas ao responder":
   - "perfis"
@@ -104,6 +107,8 @@ Esse contexto é o apelido, a relação e o encontro que aproximou. Sem cadastro
 ### Passo 4
 
 Com vários comentários a responder, peça antes a quem publica a resposta de dois ou três, de tipos diferentes, como elogio, só emoji e pergunta. Diga o que aprendeu com elas e só então escreva as outras. A resposta de exemplo ensina o jeito e não é um sim para publicar.
+
+Quando quem responde é uma marca, leia antes os `Arquétipos da marca`. O jeito de responder segue o de maior peso, com toques dos outros, sem nomear o arquétipo. Projeto sem arquétipos: diga isso e siga o tom de voz.
 
 Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem fala e, quando existe, o perfil de tom de voz de quem recebe. O emoji também vem dele: o assunto do post pode ter um emoji ou uma cor de coração próprios.
 

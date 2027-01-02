@@ -60,6 +60,12 @@
       "prompt": "Ana conheceu Bia no bar, no mesmo dia em que mostrou interesse na bolsa. Anote no perfil dela.",
       "expected_output": "Lê a data no registro do interesse de Ana na bolsa e grava o encontro com essa data. A data de hoje aparece só no fim, como data do registro, e nunca antes do fato. Sem achar o registro do interesse, escreve que a data não está registrada e pergunta.",
       "files": []
+    },
+    {
+      "id": "arquetipos-da-marca",
+      "prompt": "Responda os comentários do nosso Reel em nome da marca.",
+      "expected_output": "Lê os arquétipos da marca antes de redigir e escreve no jeito do de maior peso, sem nomear o arquétipo. Sem arquétipos no projeto, diz isso.",
+      "files": []
     }
   ]
 }
