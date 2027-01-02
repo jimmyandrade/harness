@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.15.1"
+  version: "0.15.2"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -261,7 +261,7 @@ O post perguntava se quem lê já tinha se decepcionado com alguém. Ana comento
 - A resposta aparece dentro da conversa logo depois de publicar. Só o post recarregado mostra onde ela foi gravada: o Instagram já gravou como comentário solto uma resposta feita pelo botão certo.
 - A marcação com @ no começo parece provar que é uma resposta. O comentário solto também a leva.
 - A rede mostra só parte dos comentários e das respostas a quem não está logado. Abra os que ficam recolhidos antes de dizer que um comentário está sem resposta.
-- A web do Instagram pode arredondar o `id` do comentário: se `Number(id)` difere dele, a resposta sai solta. Use o celular.
+- Instagram web: se `Number(id)` difere do `id`, a resposta sai solta. Com o sim, corrija o `id` no envio.
 
 ## Scripts disponíveis
 
