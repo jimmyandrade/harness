@@ -370,7 +370,7 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Before answering, and by a parameter that the call can override, registers the missing social profiles without duplicates, records the interactions with who made them, measures the post, and checks that each profile was profiled for tone of voice
   - Before drafting, learns each person's relationship with the poster, reading the public profile only as an exception, and saves it in the record and in the notes of the social profile
   - Never raises a topic the person did not see or hear, asks about an unknown family, asks what a close person would already know, or sounds like a campaign or a demand
-  - Validates the comment and asks a short open question, never a yes-or-no one, and never answers with only an emoji
+  - Validates the comment and asks a short open question, never a yes-or-no one, which may be about the brand or the people behind it, and never answers with only an emoji
   - Uses the network's professional inbox when there is one, and records dated facts about each person in an internal note, never a deduction or sensitive data
   - Asks for two or three sample answers before drafting many, and does not take a sample as a yes to publish
   - Shows every answer in full and publishes only after a yes, from the profile that published the post

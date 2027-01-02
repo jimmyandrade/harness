@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.12.1"
+  version: "0.13.0"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -108,7 +108,7 @@ Com vários comentários a responder, peça antes a quem publica a resposta de d
 Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem fala e, quando existe, o perfil de tom de voz de quem recebe. O emoji também vem dele: o assunto do post pode ter um emoji ou uma cor de coração próprios.
 
 - [ ] Valida o que a pessoa comentou.
-- [ ] Faz uma pergunta curta e aberta, ligada ao comentário e ao post, que ela consiga responder sem esforço. Pergunta que se responde com sim ou não, como "gostou do vídeo?" ou "curtiu a homenagem?", encerra a conversa: pergunte o quê, qual, como ou quando.
+- [ ] Faz uma pergunta curta e aberta, ligada ao comentário e ao post, que ela consiga responder sem esforço. Pergunta que se responde com sim ou não, como "gostou do vídeo?" ou "curtiu a homenagem?", encerra a conversa: pergunte o quê, qual, como ou quando. A pergunta também pode puxar a marca ou a história das pessoas por trás dela, sem ficar presa ao post.
 - [ ] Chama a pessoa pelo primeiro nome.
 - [ ] Fala em primeira pessoa.
 - [ ] Não afirma o que o comentário e o perfil não dizem.
