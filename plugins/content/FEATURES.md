@@ -200,6 +200,9 @@ Skills of the `content` plugin, for brand content: copywriting, post captions, c
   - Fixes a coloured light on an adult's face on the cover or photo with an AI image edit that changes only the light colour and keeps the identity, says there is no validated method for video, and keeps a subtle background vignette
   - Warms the present-day parts, leaves a part with a past-time effect as it is, and keeps a flash between scenes short
   - Proposes one track per part of the story from the royalty-free library of the editor, under the lines, and asks the person to listen before approving
+  - Cuts breaths, pauses, stray sounds and repeats without losing a word, reframes each jump cut, keeps support scenes short and keeps the reaction of whoever is beside the speaker
+  - In a tribute video, keeps the honoured person as the star, without a hand on the face, motion blur or a frozen last frame, and never alters a person's name in lettering
+  - Logs every cut used in a spreadsheet and realigns captions and music when a section changes length
 - **Test Criteria**:
   - [x] The skill is present at that path
   - [x] The description refuses writing the script or the caption, publishing, and generating video with AI
