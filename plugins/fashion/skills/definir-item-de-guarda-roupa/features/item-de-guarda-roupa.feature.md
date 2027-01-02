@@ -71,4 +71,18 @@ O guarda-roupa guarda o que cada pessoa tem para vestir, da marca ou de outra.
 - E que um vídeo da peça confirma as duas cores
 - Quando a habilidade atualiza o item
 - Então o campo de cor aponta o preto e o branco
-- E a resposta propõe a propriedade que diz onde fica cada cor, sem criá-la
+- E o item fica ligado às linhas "gola branca" e "cava branca" do banco de cores por parte
+
+### Exemplo: Acabamentos de cores diferentes
+
+- Dado que a peça tem a gola branca e as cavas vermelhas
+- Quando a habilidade cadastra o item
+- Então ele fica ligado a "gola branca" e a "cava vermelha"
+- E cada parte mantém a própria cor
+
+### Exemplo: Projeto sem o banco de cores por parte
+
+- Dado que o projeto não tem onde guardar a cor de cada parte
+- Quando a habilidade encontra uma gola de outra cor
+- Então ela procura um banco que já sirva
+- E propõe a estrutura e espera o sim antes de criá-la

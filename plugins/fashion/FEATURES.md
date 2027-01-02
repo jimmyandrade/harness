@@ -145,6 +145,7 @@ Skills of the `fashion` plugin, for the fashion area, such as fabrics, prints, t
   - Reuses the project databases for the type, the color, and the photo
   - Takes the brand, the material, and the shape from the person or a record, never from one image
   - Splits the description a wardrobe app suggests into one value per property, after it checks each part against a real photo or video
+  - Links the item to one row per part and color, such as a white collar, so each trim keeps its own color
   - Does not create the database: it lists the fields and waits for the person
 - **Test Criteria**:
   - [x] The skill is present at that path

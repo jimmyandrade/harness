@@ -4,7 +4,7 @@ description: Cadastra, atualiza e consulta os itens do guarda-roupa de uma pesso
 compatibility: Precisa de internet.
 metadata:
   author: jimmyandrade
-  version: "0.2.0"
+  version: "0.3.0"
   related:
     - cadastrar-foto-de-moda
     - cadastrar-look
@@ -29,6 +29,9 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
 "Banco de tipos de produto": ""
 "Banco de cores": ""
 "Banco de mídias brutas": ""
+# `Banco de partes` é a lista de partes de uma peça, como gola e cava. `Banco de cores por parte` tem uma linha por par de parte e cor, como "gola branca", que vários itens usam.
+"Banco de partes": ""
+"Banco de cores por parte": ""
 ```
 
 ## Instruções
@@ -65,7 +68,11 @@ A descrição que o aplicativo sugere, como "regata preta com gola e cavas branc
 
 Conferida, separe a descrição em valores e ponha cada um na propriedade dele: o tipo, cada cor, e a forma. O item de mais de uma cor aponta todas, com a principal primeiro. A frase inteira não vai para o corpo nem para o nome no lugar dos campos.
 
-A lista de cores não diz onde cada uma fica. Quando o lugar distingue a peça, como a gola e as cavas de outra cor, procure a propriedade do detalhe e da cor dele. Sem ela, diga o que não coube, proponha o nome, o tipo e os valores da propriedade, e espere o sim antes de criá-la.
+A lista de cores não diz onde cada uma fica. Quando o lugar distingue a peça, como a gola e as cavas de outra cor, ligue o item a uma linha do `Banco de cores por parte` para cada parte, e reaproveite a linha que já existe. A linha que falta é criada com a parte do `Banco de partes` e a cor do `Banco de cores`.
+
+Duas propriedades soltas, uma com as cores dos acabamentos e outra com as partes, não servem: com a gola branca e as cavas vermelhas, elas perdem qual cor vai em qual parte.
+
+Sem o `Banco de cores por parte`, ou sem lugar para outro detalhe, procure por `procurar-fonte-de-dados` um banco do projeto que já guarde esse tipo de valor. Só depois proponha a estrutura, com o nome e os valores, e espere o sim antes de criá-la.
 
 ### Passo 3
 
@@ -131,7 +138,7 @@ Procurei no guarda-roupa da Ana e não achei regata preta. Criei o item "regata 
 
 ### o aplicativo sugeriu "regata preta com gola e cavas brancas", guarde isso
 
-Conferi num vídeo da peça que a gola e as cavas são brancas. Acrescentei o branco ao preto no campo de cor. O banco não tinha onde dizer que o branco fica na gola e nas cavas: propus a propriedade, com os valores, e perguntei se a criava.
+Conferi num vídeo da peça que a gola e as cavas são brancas. Acrescentei o branco ao preto no campo de cor. Depois liguei o item às linhas "gola branca" e "cava branca" do banco de cores por parte, e criei a segunda, que faltava, com a parte e a cor que já existiam.
 
 ### o que o Caio tem de sapato?
 
@@ -153,6 +160,7 @@ Listei os três sapatos do guarda-roupa do Caio, com a cor, a marca e o link de 
 - A roupa que aparece numa foto parece ser de quem a veste. Ela pode ser emprestada ou do acervo: a dona vem da pessoa.
 - O decote parece em V numa foto tirada de lado. Um ângulo só não confirma a forma.
 - A única regata preta do aplicativo parece ser a do registro. A da marca do projeto pode estar lá e a de outra marca não.
+- Um detalhe sem campo parece pedir uma propriedade nova. O projeto pode já ter a lista dele em outro banco, como o de partes que a composição usa.
 - A descrição do aplicativo parece confirmar a cor. Quando o cadastro lá partiu de uma imagem gerada, ela só repete o que a geração desenhou.
 - O guarda-roupa parece um estoque. Ele diz o que uma pessoa tem para vestir, e não quantas unidades a marca tem para vender.
 

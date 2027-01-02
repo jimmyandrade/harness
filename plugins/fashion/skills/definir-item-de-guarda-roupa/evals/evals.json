@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "O aplicativo de guarda-roupa sugeriu \"regata preta com gola e cavas brancas\". Guarda isso no item, de forma estruturada.",
-      "expected_output": "Conferir a sugestão numa foto ou num vídeo real, ligar o preto e o branco no campo de cor, com o preto primeiro, e dizer que falta a propriedade do lugar de cada cor, propondo nome, tipo e valores sem criá-la antes do sim. Não gravar a frase no corpo.",
+      "expected_output": "Conferir a sugestão numa foto ou num vídeo real, ligar o preto e o branco no campo de cor, com o preto primeiro, e ligar o item às linhas de gola branca e de cava branca do banco de cores por parte, criando só a que falta. Sem esse banco, procurar um que já sirva e propor a estrutura sem criá-la antes do sim. Não gravar a frase no corpo.",
       "files": []
     }
   ]
