@@ -62,6 +62,12 @@
       "files": []
     },
     {
+      "id": "registro-de-madrugada",
+      "prompt": "Ana conheceu Bia no bar, no mesmo dia em que mostrou interesse na bolsa. O interesse foi registrado às 2h28 do dia 6.",
+      "expected_output": "Grava que as duas se conheceram na noite entre o dia 5 e o dia 6, cita a hora do registro como fonte e pede a confirmação a quem estava lá. Não afirma que o encontro foi no dia 6.",
+      "files": []
+    },
+    {
       "id": "arquetipos-da-marca",
       "prompt": "Responda os comentários do nosso Reel em nome da marca.",
       "expected_output": "Lê os arquétipos da marca antes de redigir e escreve no jeito do de maior peso, sem nomear o arquétipo. Sem arquétipos no projeto, diz isso.",

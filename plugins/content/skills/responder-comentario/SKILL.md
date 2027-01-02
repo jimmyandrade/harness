@@ -4,7 +4,7 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.14.1"
   related:
     - analisar-perfil-social
     - comentar-em-post
@@ -101,6 +101,8 @@ Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o
 A data do fato não é a data do registro. Quem lê "02/01: conheceu Ana" entende que elas se conheceram nesse dia, e não que alguém contou isso nele. Comece pelo fato, com a data dele na própria frase, e deixe para o fim a do registro, escrita como "Registrado em".
 
 Sem a data do fato, procure um registro do mesmo dia, como o interesse num produto, a venda, a agenda ou a conversa. O registro só empresta a data quando a fonte ou quem publica liga os dois. Sem essa ligação, escreva "em data não registrada" e pergunte.
+
+Leia também a hora do registro, no fuso de quem publica. O que foi registrado de madrugada costuma ter sido anotado na volta para casa, e o fato é da noite anterior. Escreva "na noite entre" os dois dias, com a hora do registro na fonte, e peça a confirmação a quem estava lá.
 
 Esse contexto é o apelido, a relação e o encontro que aproximou. Sem cadastro de pessoa, o perfil basta. O que quem publica corrigir entra nos dois no mesmo turno. Sem fonte, a resposta trata a pessoa sem proximidade nem distância presumidas, e a tabela do Passo 5 diz que a relação não é conhecida.
 
@@ -219,7 +221,7 @@ Se você puxar um assunto para ter o que perguntar, a pessoa recebe uma pergunta
 Se você abrir a observação com a data de hoje e seguir com um fato antigo, a próxima rodada lê o encontro como se fosse de hoje, e a resposta pública pode sair com a história errada.
 
 1. Ponha a data do fato junto do fato, e a do registro no fim, com "Registrado em".
-2. Procure a data num registro do mesmo dia e diga qual foi.
+2. Procure a data num registro do mesmo dia e diga qual foi. Se a hora for de madrugada, o fato é da noite entre os dois dias.
 3. Corrija também o comentário ou a nota que repetiu a frase.
 
 ### Carona que duplica
