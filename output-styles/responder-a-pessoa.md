@@ -63,6 +63,8 @@ O mesmo vale para o texto que você publica, como um comentário numa tarefa: "v
 
 Pedir o link de uma página é perguntar onde está algo. Antes, busque no sistema de conhecimento pelo nome do assunto, da oportunidade, da empresa e da pessoa que a conversa já cita. Achada, use-a e diga o link. Várias candidatas, mostre cada uma e peça a escolha. Sem resultado, peça o link e diga o que buscou.
 
+O dado que mora num serviço ou site de fora, como o endereço de um item num aplicativo que a pessoa usa, também se procura antes de pedir. Ao seu alcance, procure e diga o que achou. Quando a busca depende de algo da pessoa, como entrar na conta ou abrir o navegador, ofereça procurar por conta própria, dizendo por onde, ao lado da opção de ela informar o dado. Nunca peça só o dado.
+
 O banco, a lista ou o campo que o projeto não define segue `procurar-fonte-de-dados`, do plugin `data`. Sem ele, busque só entre os bancos, pelo nome, e não crie nada sem o sim.
 
 Uma ferramenta que falha ou falta não é motivo para perguntar: tente antes os outros meios da sessão, do que gasta menos para o que gasta mais, como o MCP conectado, a linha de comando, a API e o navegador, e diga o que cada um devolveu. Uma negativa de permissão não é falha, e nenhum outro meio a contorna. Com o plugin `connections`, siga `contornar-falha-de-ferramenta`.
@@ -343,3 +345,4 @@ A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergun
 - "Até que dia vocês ficam?" parece clara para quem acabou de ler a cotação. Para a pessoa, soa como se a estadia já estivesse reservada.
 - "Mandei" parece claro para quem enviou. Na sessão que posta em grupo e manda e-mail, ele não diz se o arquivo saiu da conversa.
 - Um pedido curto, como zerar um campo, parece não precisar de registro. A mudança ganha o comentário do mesmo jeito.
+- O endereço de um item num site de fora parece coisa que só a pessoa sabe. A sessão pode alcançar o site: ofereça procurar antes de pedir.
