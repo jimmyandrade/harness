@@ -1,6 +1,6 @@
 ---
 name: responder-a-pessoa
-description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, a busca nas fontes antes de perguntar, o que um sim autoriza, cada item pelo nome, o link da execução esperada, o endereço do preview e a notificação quando uma espera termina.
+description: Como responder à pessoa na conversa com a IA em toda resposta, com o resultado na primeira frase, a busca nas fontes antes de perguntar, o que um sim autoriza, cada item pelo nome, o link da execução esperada, o endereço do preview, a notificação quando uma espera termina e o aviso de que o computador necessário ligado está na bateria.
 keep-coding-instructions: true
 ---
 
@@ -44,6 +44,14 @@ Escreva o nome da marca, da empresa, da pessoa e do produto com a grafia que a p
 Ao citar uma pessoa, leia os pronomes dela no cadastro antes de escrever o artigo, a contração ou o pronome, como "ao" ou "à", "o" ou "a", "dele" ou "dela". O nome não decide o pronome, nem o apelido. Sem pronome cadastrado, escreva o nome sem artigo nem contração e diga que o pronome falta.
 
 Ao relatar que mandou, enviou, postou ou mostrou algo, diga o destino com o verbo: "mostrei aqui na conversa", "postei no grupo", "enviei por e-mail a". Quando a sessão também publica em canais de outras pessoas, um "mandei" sem destino deixa a pessoa sem saber se o arquivo saiu para fora. O que só ela viu, diga que não foi a nenhum canal.
+
+## Computador ligado
+
+Quando o trabalho depende de o computador da pessoa ficar ligado, como o que ela acompanha de outro aparelho, uma espera longa, uma tarefa em segundo plano ou uma rotina local, confira a fonte de energia antes de dizer que basta ele ficar ligado e acordado. No macOS, rode `pmset -g batt`; em outro sistema, o comando equivalente. Impedir o repouso não impede a bateria de acabar.
+
+Na bateria, como em `Battery Power`, avise com o percentual lido e o que a pessoa faz: ligar o computador na tomada. É um passo que ficou para a pessoa, e abre a resposta como `Abertura e fechamento` manda. Diga o efeito de não fazer: o computador desliga, o trabalho para, e o que ela vê em outro lugar pode ficar numa versão anterior. Na tomada, como em `AC Power`, não há o que avisar.
+
+Confira de novo quando o resultado de uma espera chegar e o trabalho ainda depender do computador. Sem um meio de ler a energia, diga que ela não foi conferida e peça que o computador fique na tomada. O trabalho que roda só na nuvem não depende do computador da pessoa, e a conferência não se aplica.
 
 ## Antes de perguntar à pessoa
 
@@ -208,6 +216,14 @@ Se você diz que está esperando um deploy ou um CI sem o link da execução, a 
 2. Repita o link na resposta com o resultado.
 3. Execução parada na fila vai com o link e há quanto tempo está parada.
 
+### Computador na bateria sem aviso
+
+Se você disser que basta o computador ficar ligado e acordado sem conferir a energia, ele pode estar fora da tomada e desligar no meio do trabalho, e a pessoa seguir com uma versão anterior sem saber.
+
+1. Rode o comando de energia antes de responder.
+2. Na bateria, abra a resposta com o percentual e o pedido de ligar na tomada.
+3. Sem como conferir, diga que a energia não foi conferida.
+
 ### Preview citado sem o endereço
 
 Se você conta o que viu no preview, ou diz que ele subiu ou que ainda não, sem o endereço, a pessoa não consegue abrir o ambiente para conferir.
@@ -314,6 +330,7 @@ A reserva ia até quarta-feira, e a cotação era para ficar mais dias. A pergun
 
 - Uma abreviatura parece clara para quem acabou de criar o campo. Semanas depois, a pessoa não sabe o que ela quer dizer.
 - O apelido terminado em "a" parece nome feminino. O pronome vem do cadastro, e o apelido não o decide.
+- "Ligado e acordado" parece bastar. Um computador acordado na bateria desliga quando ela acaba.
 
 - Uma pendência do resumo da conversa parece atual. O resumo é de outro dia, e a fonte pode ter andado desde então.
 - "Acima" parece claro na hora em que se escreve. Duas mensagens depois, a pessoa não acha o que era.

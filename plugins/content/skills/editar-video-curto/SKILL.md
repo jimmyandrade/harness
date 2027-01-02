@@ -4,7 +4,7 @@ description: Monta a prévia e edita um vídeo curto a partir das gravações, c
 compatibility: A prévia precisa de `python3`, `ffmpeg` e, para texto na tela, do `swiftc` no macOS.
 metadata:
   author: jimmyandrade
-  version: "0.14.0"
+  version: "0.15.0"
   related:
     - definir-roteiro-de-video
     - definir-reel-do-instagram
@@ -135,6 +135,8 @@ O vídeo que sai em mais de uma rede usa as `Zonas de várias redes`. Pergunte e
 
 A prévia mostra o ritmo antes da versão final, no `Quadro da prévia de vídeo`.
 
+Toda exportação ou cópia, seja a prévia, a cópia para ver no celular ou a versão final, sai na resolução completa do `Quadro da prévia de vídeo`, nunca menor. Antes de enviar ou publicar, confira a largura e a altura do arquivo. Acima do limite de envio, reduza a taxa de bits, nunca a resolução.
+
 Monte a lista de cortes a partir das cenas do roteiro: a gravação, o início e a duração de cada corte, o lettering em `text` e a legenda de fala em `caption`, com a altura de cada um, a faixa do rosto em `face`, e cada imagem com posição, altura e rotação. Texto em blocos vai em `text` como lista, cada um com a sua altura.
 O quadro, o estilo e as zonas vêm de `Quadro da prévia de vídeo`, `Estilo da prévia de vídeo` e das zonas do Passo 3, escritos inteiros em `frame`, `style` e `zones`, com o `Estilo da legenda de fala` em `captionStyle`, e a capa da prévia vai em `cover`. Monte o vídeo pelo script, sem reescrever os comandos a cada vez.
 O texto de cada corte leva as quebras do roteiro. O script não quebra linha: reduz a fonte até a maior linha caber na largura máxima, e avisa quando ela fica pequena demais, o que pede mais uma quebra pelo sentido.
@@ -149,6 +151,7 @@ O texto em PNG é só da prévia. No editor, o lettering e a legenda são elemen
 
 A legenda de fala nunca entra com fade nem outra animação, que atrasa a leitura. Um preset de texto pode trazer animação e mudar o tamanho: confira os dois depois de aplicá-lo.
 
+- Resolução: o editor pode exportar menor que o quadro sem avisar. Antes de cada exportação, ajuste a resolução de exportação para a do `Quadro da prévia de vídeo`.
 - Cor: reduza as áreas claras e ponha um pouco de calor onde o trecho é o presente. O trecho que já tem efeito de passado, como VHS, fica como está.
 - Luz colorida no rosto, como a de um LED roxo ou azul do local: corrija sem esperar o pedido. Na capa e em foto, ajuste manual de cor ou máscara deixa manchas: use a edição de imagem por IA, na ferramenta que `escolher-ferramentas-de-imagem` indicar, pedindo para mudar só a cor da luz na pele e preservar o rosto e a identidade. Só em foto de adulto. A pessoa compara com a original e escolhe.
 - Luz colorida no rosto em vídeo: nenhum método foi validado. Diga isso e mostre o trecho antes de mexer.
@@ -172,6 +175,14 @@ Se você escrever os comandos de corte, texto e sobreposição a cada pedido, a 
 
 1. Escreva só a lista de cortes e rode o script.
 2. Quando o script não cobrir o caso, evolua o script no repositório de origem.
+
+### Vídeo em resolução menor
+
+Se você exportar ou copiar o vídeo com a configuração que o editor já trazia, ou encolher o quadro para o arquivo caber no envio, o vídeo sai menor sem aviso, e essa cópia pode ser a publicada.
+
+1. Ajuste a resolução de exportação e exporte de novo.
+2. Confira a largura e a altura do arquivo antes de enviar.
+3. Arquivo grande demais: reduza a taxa de bits.
 
 ### Texto sobre o rosto
 
@@ -220,6 +231,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 ## Pegadinhas
 
 - A despedida junto da última frase parece economizar tempo. Ela disputa a atenção com a fala, e entra só depois da tela preta.
+- No app Edits, a exportação pode sair em 720 × 1280 por padrão. Ajuste em `setExportSettings`: `resolutionType` `HD`, com o lado menor em 1080, `aspectRatio`, `quality` `High`, `dynamicRange` `SDR` e `frameRate`. A primeira chamada exige os cinco. O `HD` do menu do app é o de 720, que na ferramenta é `720p`.
 - No app Edits, filtro e correção de cor não se aplicam a uma foto. Converta a foto num clipe curto em 1080 × 1920 e exporte um quadro.
 - O ajuste manual, por matiz, temperatura, canal ou máscara, parece tirar a luz colorida do rosto. Ele deixa manchas e dentes esverdeados, e o ajuste global ainda muda a roupa e o fundo.
 - Levar a pele a um matiz só parece limpar a luz colorida. O rosto perde a vida, e um filtro forte por cima deixa os dentes e o canto da boca esverdeados.
@@ -237,6 +249,7 @@ As gravações em HDR foram convertidas, a prévia saiu com o texto acima do ros
 ## Scripts disponíveis
 
 - `python3 scripts/render_video_preview.py <lista de cortes>.json <prévia>.mp4 --cover <capa>.jpg --check <pasta>` monta a prévia, com `--cover` a capa e com `--check` os quadros de conferência das zonas. O formato da lista de cortes está no `--help`.
+- `ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 <vídeo>` mostra a largura e a altura do arquivo.
 - `scripts/draw_text.swift` desenha o texto da prévia em PNG, chamado pelo script acima.
 - `avconvert -p Preset1920x1080 -s <original> -o <sdr>.mp4` converte o original HDR em SDR, no macOS.
 

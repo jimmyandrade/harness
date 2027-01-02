@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.24.0](https://github.com/jimmyandrade/harness/compare/v2.23.1...v2.24.0) (2027-01-02)
+
+
+### Features
+
+* **editar-video-curto:** export every video copy at the full frame resolution ([#2484](https://github.com/jimmyandrade/harness/issues/2484)) ([4f8f422](https://github.com/jimmyandrade/harness/commit/4f8f422d6078cefb241bb1bd793e5024436ad9e5))
+
+
+### Bug Fixes
+
+* **responder-a-pessoa:** check the power source before relying on the computer staying on ([#2482](https://github.com/jimmyandrade/harness/issues/2482)) ([f7118c0](https://github.com/jimmyandrade/harness/commit/f7118c085064d853fd112d53408f0540a1b63163))
+
 ## [2.23.1](https://github.com/jimmyandrade/harness/compare/v2.23.0...v2.23.1) (2027-01-01)
 
 
