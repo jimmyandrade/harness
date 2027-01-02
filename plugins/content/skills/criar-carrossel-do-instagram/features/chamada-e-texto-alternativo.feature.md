@@ -17,13 +17,6 @@
 
 ## Regra: todo slide tem texto alternativo aprovado
 
-### Exemplo: Foto com ponto de vista
-
-- Dado que a foto mostra a pessoa encarando o objeto da piada
-- Quando a habilidade escreve o texto alternativo
-- Então o texto põe quem lê no lugar do objeto
-- E cita o produto com o nome e a cor do cadastro
-
 ### Exemplo: Aprovação
 
 - Dado que os textos alternativos estão escritos

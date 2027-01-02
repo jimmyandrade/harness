@@ -67,6 +67,7 @@ flowchart LR
   end
   subgraph photos["photos"]
     escolher_ferramentas_de_imagem["escolher-ferramentas-de-imagem"]
+    escrever_texto_alternativo_da_foto["escrever-texto-alternativo-da-foto"]
     gerar_imagem_com_ia["gerar-imagem-com-ia"]
   end
   subgraph places["places"]
@@ -121,6 +122,7 @@ flowchart LR
   criar_carrossel_do_instagram --> criar_ideia_de_conteudo
   criar_carrossel_do_instagram --> criar_imagem_para_rede_social
   criar_carrossel_do_instagram --> escrever_legenda_do_post
+  criar_carrossel_do_instagram --> escrever_texto_alternativo_da_foto
   criar_carrossel_do_instagram --> planejar_calendario_de_conteudo
   criar_carrossel_do_instagram --> procurar_fonte_de_dados
   criar_carrossel_do_instagram --> publicar_post_no_instagram
@@ -192,6 +194,7 @@ flowchart LR
   publicar_post_no_instagram --> criar_carrossel_do_instagram
   publicar_post_no_instagram --> criar_imagem_para_rede_social
   publicar_post_no_instagram --> escrever_legenda_do_post
+  publicar_post_no_instagram --> escrever_texto_alternativo_da_foto
   publicar_post_no_instagram --> planejar_calendario_de_conteudo
   publicar_post_no_instagram --> usar_gerenciador_de_senhas
   registrar_enquete --> coletar_interacoes_do_instagram

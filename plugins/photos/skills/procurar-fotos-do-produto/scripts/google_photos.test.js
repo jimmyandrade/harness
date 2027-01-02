@@ -125,3 +125,73 @@ test("sendAll reports a refused photo and goes on", async () => {
 
   assert.deepEqual(plain(sent.map((/** @type {{ok: boolean, status: number}} */ s) => [s.ok, s.status])), [[false, 403], [true, 200]]);
 });
+
+const PANEL = (/** @type {string} */ name, /** @type {string} */ place) =>
+  `Salvar\nInformações\nDetalhes\n24 de dez. de 2025\nqua., 23:42\nGMT-03:00\nApple iPhone 14\n${name}\n12,2 MP\n3024 × 4032\nCompartilhada por Ana Souza\n${place}\nDados cartográficos ©2027 Google\nTermos\nfavorite`;
+
+/**
+ * A fake photo page with the information panel open: the next and previous buttons move along the ids.
+ * @param {{id: string, text: string}[]} items
+ * @param {number} start
+ */
+function loadViewer(items, start = 0) {
+  let position = start;
+  /** @type {{url: string, body: string}[]} */
+  const posted = [];
+  const location = { get pathname() { return `/share/AF1QipAlbum/photo/${items[position].id}`; } };
+  const button = (/** @type {string} */ label, /** @type {number} */ step) => ({
+    getAttribute: () => label,
+    checkVisibility: () => position + step >= 0 && position + step < items.length,
+    click: () => { position += step; },
+  });
+  const buttons = [button("Ver foto anterior", -1), button("Ver próxima foto", 1)];
+  const document = { querySelectorAll: () => buttons, body: { get innerText() { return items[position].text; } } };
+  const window = {
+    document,
+    location,
+    getComputedStyle: () => ({ backgroundImage: "none" }),
+    fetch: async (/** @type {string} */ url, /** @type {RequestInit} */ init) => {
+      posted.push({ url, body: await new Response(/** @type {any} */ (init.body)).text() });
+      return new Response("ok");
+    },
+  };
+  vm.runInNewContext(source, { window, document, Blob, Response, Set, Array, String, Uint8Array, Promise, setTimeout, JSON, Date });
+  return { photos: /** @type {any} */ (window).gPhotos, posted };
+}
+
+test("parseDetails reads the original name and the size from the information panel", () => {
+  const { photos } = loadViewer([{ id: "a", text: PANEL("IMG_4106.HEIC", "Ouro Preto - MG") }]);
+  const details = plain(photos.parseDetails(PANEL("IMG_4106.HEIC", "Ouro Preto - MG")));
+  assert.equal(details.name, "IMG_4106.HEIC");
+  assert.equal(details.size, "3024 × 4032");
+  assert.deepEqual(details.lines.slice(0, 2), ["24 de dez. de 2025", "qua., 23:42"]);
+  assert.equal(details.lines.at(-1), "Ouro Preto - MG");
+});
+
+test("parseDetails returns no name while the panel has not loaded", () => {
+  const { photos } = loadViewer([{ id: "a", text: "Salvar\nInformações" }]);
+  assert.equal(photos.parseDetails("Salvar\nInformações").name, "");
+});
+
+test("readDetails goes back to the first item, reads each one once and posts the list", async () => {
+  const items = ["a", "b", "c"].map((id) => ({ id, text: PANEL(`IMG_${id}.HEIC`, "Ouro Preto - MG") }));
+  const { photos, posted } = loadViewer(items, 1);
+  const details = plain(await photos.readDetails({ pause: 1, receiver: "http://127.0.0.1:8765" }));
+  assert.deepEqual(details.map((/** @type {any} */ item) => [item.id, item.name]), [["a", "IMG_a.HEIC"], ["b", "IMG_b.HEIC"], ["c", "IMG_c.HEIC"]]);
+  assert.equal(posted[0].url, "http://127.0.0.1:8765/album-details.json");
+  assert.equal(JSON.parse(posted[0].body).length, 3);
+});
+
+test("readDetails marks the item whose panel never loads and goes on", async () => {
+  const items = [{ id: "a", text: "Salvar" }, { id: "b", text: PANEL("IMG_b.HEIC", "") }];
+  const { photos } = loadViewer(items);
+  const details = plain(await photos.readDetails({ pause: 1, tries: 2 }));
+  assert.deepEqual(details.map((/** @type {any} */ item) => [item.id, item.name, item.incomplete === true]), [["a", "", true], ["b", "IMG_b.HEIC", false]]);
+});
+
+test("sendAll names each file by its original name, with the extension of what arrived", async () => {
+  const { photos, calls } = load({ fetchRoute: (url) => (url.includes("8765") ? new Response("ok") : new Response(new Blob(["x"], { type: "image/jpeg" }))) });
+  const sent = plain(await photos.sendAll(["https://photos.fife.usercontent.google.com/pw/a", "https://photos.fife.usercontent.google.com/pw/b"], "http://127.0.0.1:8765", "album", ["IMG_4106.HEIC", ""]));
+  assert.deepEqual(sent.map((/** @type {any} */ item) => item.name), ["IMG_4106.jpg", "album-02.jpg"]);
+  assert.ok(calls.some((call) => call.url === "http://127.0.0.1:8765/IMG_4106.jpg"));
+});

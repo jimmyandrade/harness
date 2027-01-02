@@ -2,7 +2,7 @@
 name: revisao-de-foto-de-moda
 description: Conferência de fidelidade de uma foto de moda gerada ou tratada e o que registrar depois da avaliação humana.
 metadata:
-  version: "0.2.0"
+  version: "0.2.2"
 ---
 
 ## Contexto
@@ -33,7 +33,7 @@ Corrigir um erro não pode apagar outro detalhe: escreva o novo pedido de geraç
 
 O registro da foto, o status e o histórico seguem `cadastrar-foto-de-moda`. Uma foto gerada entra na lista das fotos tratadas com status `Precisa revisar`, o tipo e o ângulo, a peça, a ligação às duas mídias brutas usadas como referência, a combinação de modelo e stack que a gerou, uma só por foto, e as observações de fidelidade, que listam o que comparar. Proponha o texto alternativo e só o grave com o sim da pessoa.
 
-O texto nomeia cada peça visível com o nome e o material do registro e, com pessoa modelo, descreve as características autorizadas, como `cadastrar-foto-de-moda` manda. Peça ou característica sem fonte vira pergunta.
+O texto nomeia cada peça visível com o nome e o material do registro e, com pessoa modelo, descreve as características autorizadas, como `escrever-texto-alternativo-da-foto`, do plugin `photos`, manda. Peça ou característica sem fonte vira pergunta.
 
 Na foto aprovada, registre quantas rodadas de feedback ela precisou até a aprovação, em `Feedbacks até a aprovação`, contando cada pedido de ajuste depois da primeira geração, e zero se a primeira foi a aprovada. O número entra nas estatísticas de qual modelo acerta com menos feedback.
 

@@ -1,10 +1,10 @@
 ---
 name: cadastrar-foto-de-moda
-description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, vínculos, nome do arquivo, texto alternativo, status e histórico. Usada quando uma foto de peça ou look chega, é migrada, revisada ou aprovada, mesmo sem dizer registro. NÃO serve para tratar ou recriar a imagem nem para publicar a foto.
-compatibility: A leitura local da foto e o rascunho do texto alternativo precisam de Python e de um macOS com swiftc, o rascunho a partir do macOS 27. O envio ao Notion precisa da linha de comando `ntn`.
+description: Registra e classifica cada foto de moda, com tipo, ângulo, cena, vínculos, nome do arquivo, status e histórico. Usada quando uma foto de peça ou look chega, é migrada, revisada ou aprovada, mesmo sem dizer registro. NÃO serve para tratar ou recriar a imagem, escrever o texto alternativo nem publicar a foto.
+compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.15.3"
+  version: "0.16.2"
   aliases:
     - definir-foto-de-moda
   related:
@@ -15,7 +15,9 @@ metadata:
     - cadastrar-midia-bruta
     - definir-pessoa
     - escrever-link
-    - escrever-texto-de-produto
+    - escrever-texto-alternativo-da-foto
+    - cadastrar-look
+    - auditar-publicacao-do-produto
 ---
 
 # Cadastrar foto de moda
@@ -84,6 +86,14 @@ Numa migração de campos legados de peça ou look, trate cada arquivo como imag
 
 Preencha a peça quando há uma peça principal, e o look quando a imagem é uma combinação cadastrada. Uma foto pode ter os dois, só a peça ou só o look. Não force um nem outro. Foto de look sai no registro de foto de moda, e os campos de arquivo do cadastro do look não recebem foto nova.
 
+Cada peça e cada acessório que a pessoa usa na foto, como colar, brinco, bolsa ou sapato, e que o registro não identifica vira pergunta, com a foto anexada: é ou não um produto da marca? Não deixe o item só como detalhe do texto alternativo.
+
+Se for da marca, ligue o produto à foto. Sem cadastro, diga isso e siga o cadastro do produto. Confira depois, por `auditar-publicacao-do-produto`, do plugin `retail`, se ele está em todos os canais de venda, mesmo sendo de acervo ou sem estoque, e diga em quais falta. Sem o plugin, diga que ele falta e que a conferência dos canais ficou por fazer.
+
+A foto com mais de uma peça da marca, ou com pessoa usando, pede a busca do look: procure na lista de looks o que reúne as peças visíveis, pelos produtos de cada look e pelo nome do arquivo, e vincule-o. Sem look cadastrado para a combinação, diga isso e pergunte se cria, por `cadastrar-look`.
+
+Ao revisar ou aprovar um registro que já existia, confira o look como as outras propriedades: o look vazio entra na lista do que falta, pelo nome da propriedade, ou é preenchido na hora quando o look está cadastrado.
+
 Com pessoa modelo identificável, a pessoa vem da lista de pessoas, nunca de um usuário do espaço de trabalho. Sem a pessoa vinculada, não aprove nem publique: pergunte qual cadastro é.
 
 Foto com pessoa modelo, original ou gerada a partir dela, só é aprovada ou publicada com a autorização de uso de imagem por escrito registrada no cadastro da pessoa. Sem o registro, a foto fica em `Precisa revisar`, as observações dizem que falta a autorização e a resposta pergunta se ela existe.
@@ -98,23 +108,11 @@ Antes de dizer que a foto foi salva, confira as relações dos dois lados: a fot
 
 O título do registro é o nome do arquivo, sem extensão, em minúsculas, sem acento e com hífens, como `jaqueta-vestido-detalhe-close`. Normalize a sugestão de título antes de usá-la e corrija na hora um título em formato humano, sem esperar o pedido. Sem certeza, grave um nome provisório e `Precisa revisar`.
 
-O texto alternativo descreve só aquela imagem e os elementos visíveis nela. É texto público: o material entra sem o nome comercial, como `escrever-texto-de-produto`, do `retail`, manda.
+O texto alternativo de cada foto segue `escrever-texto-alternativo-da-foto`, que o escreve, mostra inteiro e grava depois do sim. Uma foto sem ele recebe uma proposta, sem esperar o pedido.
 
-Cada peça visível é nomeada com o nome e o material do registro, inclusive a de outro produto da marca por baixo ou por cima, e o material nunca vem só da imagem: renda não vira crochê. Peça que o registro não identifica: pergunte antes de gravar, em vez de chutar.
-
-Com pessoa modelo, o texto e as observações de fidelidade descrevem as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou, como cabelo, barba, acessórios e marcas visíveis. Sem fonte, pergunte, e não invente.
+Com pessoa modelo, as observações de fidelidade descrevem as características do rosto e do corpo que o cadastro da pessoa ou as referências mostram e que ela autorizou. Sem fonte, pergunte, e não invente.
 
 Quando a peça é renomeada, revise o nome do arquivo, o texto alternativo e as observações de todas as fotos dela, sem mexer nos arquivos. Antes de aprovar, o título não tem extensão, maiúscula, acento, espaço nem pontuação decorativa.
-
-Uma foto sem texto alternativo recebe uma proposta, sem esperar o pedido. Numa sessão local num macOS 27 ou superior, gere o rascunho com o script de rascunho local, que usa a leitura do Vision e o modelo do Foundation Models com a imagem anexada, e dê como contexto a peça com o material do registro, o tipo, o ângulo e, com pessoa, as características dela. Fora disso, ou quando o script diz que o rascunho local não está disponível, escreva a proposta a partir da imagem aberta e diga isso.
-
-O rascunho local é ponto de partida: confira cada afirmação dele contra a imagem aberta e contra o registro, e corrija antes de mostrar, em especial o material das peças e as características da pessoa.
-
-Mostre cada texto alternativo inteiro no corpo da resposta, com o link do registro, antes de pedir o sim. Link, arquivo, resumo ou quadro não deixam a pessoa ler o que vai confirmar.
-
-Grave só o texto mostrado, depois do sim. Num lote de álbum, mostre todos na mesma resposta e peça um sim só.
-
-No texto alternativo, o termo de ofício vem depois das palavras comuns, como “a faixa da cintura (cós)”.
 
 ### Passo 8
 
@@ -138,10 +136,10 @@ Valide antes de responder. Corrija e repita até passar.
 
 - [ ] Cada imagem foi aberta e analisada, ou a limitação foi dita.
 - [ ] Tipo, ângulo, nome do arquivo e texto alternativo descrevem a mesma imagem.
-- [ ] O texto alternativo traz o nome e o material do registro de cada peça visível e, com pessoa, as características autorizadas.
-- [ ] Cada foto sem texto alternativo tem uma proposta conferida contra a imagem e mostrada inteira na resposta, não gravada antes do sim.
+- [ ] Cada foto tem o texto alternativo por `escrever-texto-alternativo-da-foto`, gravado ou proposto.
 - [ ] Cada registro tem uma cena e uma finalidade, e nenhuma imagem útil foi apagada.
-- [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados.
+- [ ] Cada peça ou acessório usado pela pessoa e sem registro virou pergunta, e o que é da marca está ligado à foto, com os canais de venda conferidos.
+- [ ] Os vínculos da peça, do look e da pessoa modelo existem dos dois lados, e a foto com mais de uma peça da marca teve o look procurado.
 - [ ] A tratada não repete as originais, e o status vale o estágio real.
 - [ ] A foto principal aprovada está no ícone e na capa do produto, das variantes e das unidades.
 - [ ] O histórico está nos comentários, e cada edição ou ampliação da ferramenta consta nele, sem registro novo de cena.
@@ -183,21 +181,6 @@ Se você escrever a cronologia nas observações, o estado atual se perde no di�
 1. Mova a cronologia para os comentários.
 2. Deixe nas observações só o estado atual.
 
-### Rascunho local gravado sem conferir
-
-Se você gravar o texto que o modelo local devolveu, a foto fica com manga, cor ou material que a imagem não mostra.
-
-1. Abra a imagem e confira cada afirmação do rascunho.
-2. Corrija o que a imagem contradiz, troque "peça" pelo nome da peça e o material que o modelo deduziu pelo do registro.
-3. Mostre a proposta inteira na resposta e grave só com o sim da pessoa.
-
-### Material ou característica chutados
-
-Se você nomear a peça pela imagem ou descrever a pessoa sem fonte, uma renda vira crochê e o cabelo sai inventado.
-
-1. Leia nome e material no registro e as características no cadastro da pessoa.
-2. Sem fonte, pergunte antes de gravar.
-
 ## Exemplos de entrada e saída
 
 Estes exemplos ilustram fatos. Eles podem não estar no data source.
@@ -206,18 +189,13 @@ Estes exemplos ilustram fatos. Eles podem não estar no data source.
 
 Abri as três. Criei dois registros: um da peça isolada com as duas originais e outro com pessoa usando, vinculado à pessoa do cadastro. Os nomes saíram como `jaqueta-frente` e `jaqueta-pessoa-usando-interno`, a tratada ficou vazia e o status ficou `Precisa gerar`.
 
-### proponha o texto alternativo das fotos que ficaram sem
-
-Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia "manga curta", e a imagem mostrava só o boné e a camiseta: corrigi. Mostrei cada texto inteiro na resposta, com o link do registro, e não gravei nenhum antes do sim.
-
 ## Casos-limite
 
 - A foto mostra uma pessoa e a pessoa não está no cadastro: não crie nem vincule em silêncio, pergunte com a foto anexada.
+- A pessoa usa um acessório que o registro não identifica: pergunte se é da marca, com a foto anexada. Sendo da marca e sem cadastro, diga que o produto falta e que ele precisa estar em todos os canais de venda.
 - O arquivo não abre: diga, não confirme o ângulo e deixe `Precisa revisar`.
-- A sessão não é local, o macOS é anterior ao 27, ou o modelo local não está disponível ou recusa a imagem: não rode nem conserte o script, escreva a proposta a partir da imagem aberta e diga que não houve rascunho local.
 - A foto de pessoa modelo não tem autorização de uso de imagem por escrito no cadastro: não aprove nem publique, diga que falta e acione o agente de assessoria jurídica.
 - A foto mistura peça dobrada e aberta: dois registros.
-- Falta no registro uma peça visível ou o material dela, ou no cadastro uma característica da pessoa: pergunte antes de gravar, também num lote de álbum.
 - A pessoa quer separar por ângulo dentro da mesma cena: separe, porque ela pediu.
 - Existe campo de arquivo no look com foto antiga: avise que a fonte é o registro de foto, migre e pergunte antes de limpar.
 
@@ -225,30 +203,25 @@ Gerei um rascunho de cada foto no próprio computador. O rascunho do boné dizia
 
 - A folha de contato enviada antes parece bastar para a pergunta. A pessoa lê a pergunta longe da folha e sem link: a foto e os links vão junto da pergunta.
 - Uma consulta à lista de fotos que devolve erro não é motivo para parar: leia a mensagem e tente a rota de fonte de dados antes de dizer que não alcançou a lista.
+- O registro que já aponta uma peça parece vinculado. A peça por baixo de um conjunto não diz o look: procure-o na lista de looks.
 - A relação espelhada nem sempre se atualiza sozinha. Confira a peça e o look, e atualize à mão quando faltar.
 - Um registro com a mesma pessoa e cenas diferentes parece uma coisa só. Cena e finalidade decidem, não a pessoa.
+- O acessório que a pessoa usa parece ser dela. Ele pode ser um produto da marca sem cadastro, e um produto de acervo ou sem estoque também fica nos canais de venda.
 - A sugestão de título é leitura humana. Ela tem maiúscula, acento e travessão, e não serve de nome de arquivo sem normalizar.
 - Duas versões da mesma foto em revisão, com o mesmo título, parecem um registro só no link. Ao pedir a aprovação, diga o que distingue cada uma, e quando o link que a pessoa manda não é o da versão em pauta, pergunte antes de gravar.
 - A leitura de uma página com `ntn api` parece terminar sozinha. Sem a entrada padrão fechada, ela trava, e o comando seguinte do mesmo bloco nunca roda.
 
 - Uma foto girada parece deitada, e a largura e a altura do arquivo enganam: a orientação EXIF de 5 a 8 troca os lados. Leia a miniatura já na orientação certa.
 
-- O rascunho do modelo local parece descrever a foto. Ele chama a peça de "peça", inventa manga, deduz material e troca o enquadramento, e só a imagem aberta e o registro decidem.
-- O material parece legível na imagem. Renda e crochê se confundem: o registro decide.
 - A leitura local falha em silêncio num sandbox e devolve rótulos vazios: rode o script fora dele.
-- O filtro do modelo local às vezes recusa uma foto de roupa comum: siga pela imagem aberta.
 
 ## Scripts disponíveis
 
 - `read_photo.py` imprime em JSON a orientação e a data EXIF, o tamanho como a pessoa vê, os rótulos do Vision, as pessoas, o texto e a área de atenção de uma foto, e grava a miniatura na orientação certa. Um pedido do Vision que falha, como a leitura de texto num original grande, sai em `failed`, e o resto da leitura vale. Só roda num macOS com `swiftc`.
 - `read_photo.swift` é compilado por `read_photo.py`. Não rode este arquivo direto.
 - `notion_upload.py` envia um arquivo ao Notion e cria uma página pela linha de comando `ntn`, com a entrada fechada. Não conhece lista nem propriedade: o corpo da página vem do mapeamento do projeto.
-- `draft_alt_text.py` imprime em JSON os rótulos do Vision, o número de pessoas e o rascunho do texto alternativo de uma foto. Só roda numa sessão local num macOS 27 ou superior, com `swiftc`.
-- `draft_alt_text.swift` é compilado por `draft_alt_text.py`. Não rode este arquivo direto.
 
 1. Para ler uma foto, num macOS, fora do sandbox: `python3 -I "<pasta do plugin fashion>/scripts/read-photo/read_photo.py" "<imagem>" --thumbnail "<miniatura.jpg>" --side 512`. A primeira execução compila e guarda o binário.
 2. Para enviar um arquivo: `python3 -I "<pasta do plugin fashion>/scripts/notion-upload/notion_upload.py" upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
-3. Para o rascunho do texto alternativo, numa sessão local num macOS 27 ou superior, com o repositório: `python3 -I scripts/draft_alt_text.py "<imagem>" "<peça, tipo e ângulo do registro>"`, fora do sandbox.
-4. A primeira execução compila com `swiftc` e guarda o binário. Não usa rede. As seguintes usam o cache.
-5. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.
-6. Quando um script responde `local draft unavailable` ou `photo reader unavailable`, e em qualquer ambiente sem terminal, não há rascunho local: o passo segue pela imagem aberta.
+3. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.
+4. Quando o script responde `photo reader unavailable`, e em qualquer ambiente sem terminal, não há leitura local: o passo segue pela imagem aberta.

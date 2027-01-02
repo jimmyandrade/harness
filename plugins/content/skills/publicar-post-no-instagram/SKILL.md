@@ -4,12 +4,13 @@ description: Monta no site do Instagram um carrossel ou uma imagem única já ap
 compatibility: Precisa de internet e de um navegador em que a pessoa já entrou no perfil da marca.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.4.1"
   related:
     - contornar-falha-de-ferramenta
     - criar-carrossel-do-instagram
     - criar-imagem-para-rede-social
     - escrever-legenda-do-post
+    - escrever-texto-alternativo-da-foto
     - planejar-calendario-de-conteudo
     - usar-gerenciador-de-senhas
 ---
@@ -134,7 +135,7 @@ Li o registro do post, conferi o perfil da Loja Exemplo e montei o rascunho com 
 
 ## Casos-limite
 
-- Falta texto alternativo em uma mídia: não publique. Leve o texto que falta para a pessoa aprovar.
+- Falta texto alternativo em uma mídia: não publique. O texto que falta sai por `escrever-texto-alternativo-da-foto`, do plugin `photos`, e volta para a pessoa aprovar.
 - A pessoa prefere publicar pelo celular: entregue as mídias na ordem, a legenda e os textos alternativos prontos para copiar.
 - A pessoa quer produto marcado desde o primeiro minuto: diga que o site não tem essa opção e sugira o aplicativo.
 - O pedido é um Reel ou um story: esta habilidade não cobre. Diga isso.
