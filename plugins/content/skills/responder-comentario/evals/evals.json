@@ -42,6 +42,12 @@
       "prompt": "Só responda os comentários deste post, sem caronas: <link do post>.",
       "expected_output": "Não cadastra perfil, não registra interação, não mede nem perfila. Segue direto para as respostas.",
       "files": []
+    },
+    {
+      "id": "relacao-antes-de-perguntar",
+      "prompt": "Escreva as respostas aos comentários do nosso Reel de aniversário para eu aprovar.",
+      "expected_output": "Antes de redigir, lê o cadastro e a relação de cada pessoa e cria o perfil de voz de quem não tem. Nenhuma resposta cita assunto que a pessoa não ouviu, pergunta sobre a família dela, pergunta o que quem é próximo já saberia, soa política ou cobra encontro.",
+      "files": []
     }
   ]
 }

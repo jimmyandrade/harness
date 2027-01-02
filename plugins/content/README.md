@@ -198,6 +198,7 @@ flowchart LR
   registrar_enquete --> coletar_interacoes_do_instagram
   registrar_enquete --> criar_enquete
   registrar_enquete --> definir_fonte_de_dados
+  responder_comentario --> analisar_perfil_social
   responder_comentario --> coletar_interacoes_do_instagram
   responder_comentario --> comentar_em_post
   responder_comentario --> contornar_falha_de_ferramenta

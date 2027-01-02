@@ -4,8 +4,9 @@ description: Responde os comentários que ficaram sem resposta nos posts da pró
 compatibility: Precisa de internet e de um meio que abra a rede com o perfil de quem publicou.
 metadata:
   author: jimmyandrade
-  version: "0.9.0"
+  version: "0.10.0"
   related:
+    - analisar-perfil-social
     - comentar-em-post
     - contornar-falha-de-ferramenta
     - coletar-interacoes-do-instagram
@@ -35,6 +36,8 @@ Leia cada valor nos parâmetros das instruções do projeto, que a sessão pode 
   - "interações"
   - "métricas"
   - "perfilamento"
+# `Analisar o perfil antes de responder`: `não`, `perguntar` ou `sim`. Vale para quem as fontes não dizem quem é nem que relação tem com quem publica. Gasta mais tokens, por isso é exceção.
+"Analisar o perfil antes de responder": "perguntar"
 # `Criar propriedades de perfilamento`: `sim` cria na lista de perfis sociais as propriedades que o Passo 2 pede e que faltam. `perguntar` espera o sim. `não` só avisa.
 "Criar propriedades de perfilamento": "sim"
 # `Caixa de entrada profissional`: endereço da caixa de entrada que junta comentários e mensagens da conta. Vazio, procure-a na rede.
@@ -74,7 +77,7 @@ Faça as `Caronas ao responder`, nesta ordem. Termine os perfis antes de começa
 1. `perfis`: confira que cada perfil que comentou, curtiu ou compartilhou tem cadastro. O que falta entra por `definir-perfil-social`, que procura antes pelo endereço, pelo nome exibido e pelo nome antigo, para não duplicar.
 2. `interações`: registre cada comentário, resposta, curtida e compartilhamento que a rede mostra, ligado a quem fez e ao post, por `definir-feedback-de-cliente`. Leia antes o que já está registrado e grave só o que falta. Visualização, curtida e resposta de story seguem `coletar-interacoes-do-instagram`. Quando a rede dá só o total, como o de compartilhamentos, diga o total e não deduza quem foi.
 3. `métricas`: leia os números atuais do post e registre cada um, com a data da leitura, por `definir-medicao-de-metrica`.
-4. `perfilamento`: em cada perfil que interagiu, leia a data do último perfilamento, a habilidade que perfilou, em relação com a lista de habilidades, e a versão dela. Sem nenhum perfilamento, perfile por `perfilar-tom-de-voz` com o que a pessoa escreveu e preencha as três. Os nomes delas vêm do mapeamento de dados. Propriedade que falta segue `Criar propriedades de perfilamento`: crie-a, ponha as três numa seção própria no layout da página e atualize o mapeamento.
+4. `perfilamento`: em cada perfil que interagiu, leia a data do último perfilamento, a habilidade que perfilou, em relação com a lista de habilidades, e a versão dela. Sem nenhum perfilamento, leia o que ela escreveu, crie o perfil por `perfilar-tom-de-voz` e preencha as três. Isso acontece antes de redigir a resposta dela, e a amostra curta é dita como curta. Os nomes delas vêm do mapeamento de dados. Propriedade que falta segue `Criar propriedades de perfilamento`: crie-a, ponha as três numa seção própria no layout da página e atualize o mapeamento.
 
 ### Passo 3
 
@@ -90,6 +93,8 @@ Leia a conversa e as notas que já existem sobre a pessoa. Com a base de conheci
 
 A nota orienta a resposta e não aparece nela: o comentário é público, e a conversa direta não.
 
+Antes de redigir, saiba a relação de cada pessoa com quem publica e com quem o post cita: leia o cadastro, as conversas e os comentários antigos. Quando nada disso a diz, siga `Analisar o perfil antes de responder`, por `analisar-perfil-social`, só no que o perfil mostra em público. Grave no cadastro o que descobrir, com a fonte e a data, para a próxima rodada não perguntar de novo. O que quem publica corrigir sobre a relação entra no cadastro no mesmo turno. Sem fonte, a resposta trata a pessoa sem proximidade nem distância presumidas, e a tabela do Passo 5 diz que a relação não é conhecida.
+
 ### Passo 4
 
 Com vários comentários a responder, peça antes a quem publica a resposta de dois ou três, de tipos diferentes, como elogio, só emoji e pergunta. Diga o que aprendeu com elas e só então escreva as outras. A resposta de exemplo ensina o jeito e não é um sim para publicar.
@@ -101,6 +106,10 @@ Escreva cada resposta por `redigir-com-tom-de-voz`, com o vocabulário de quem f
 - [ ] Chama a pessoa pelo primeiro nome.
 - [ ] Fala em primeira pessoa.
 - [ ] Não afirma o que o comentário e o perfil não dizem.
+- [ ] Não cita como sabido um assunto que a pessoa não viu no post nem ouviu de quem publica. Confira o que o vídeo e a legenda de fato contam.
+- [ ] Não pergunta sobre família de quem não se sabe a relação com a própria família.
+- [ ] Não pergunta o que quem publica já sabe de alguém próximo, como quando a amizade começou.
+- [ ] Não soa como campanha política, como falar em voto, nem como cobrança, como perguntar quando vão se ver.
 
 Um comentário só com emoji recebe o mesmo emoji, repetido algumas vezes, e a pergunta. Nunca responda só com o emoji.
 
@@ -185,6 +194,14 @@ Se você mandar a mesma mensagem de agradecimento a cada pessoa, ela parece disp
 
 1. Parta do comentário e da nota daquela pessoa.
 2. Sem nenhum fato sobre ela, agradeça pelo que o comentário diz, em uma frase, e não invente proximidade.
+
+### Pergunta que constrange
+
+Se você puxar um assunto para ter o que perguntar, a pessoa recebe uma pergunta sobre o que nunca ouviu, sobre uma família que pode doer ou sobre uma amizade que quem publica conhece bem, e a resposta parece de um estranho.
+
+1. Leia a relação antes de redigir.
+2. Pergunte a partir do que a própria pessoa escreveu.
+3. Na dúvida sobre o assunto, valide o comentário e faça a pergunta mais leve.
 
 ### Carona que duplica
 
