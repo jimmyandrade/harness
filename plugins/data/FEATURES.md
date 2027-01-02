@@ -44,6 +44,7 @@ Skills of the `data` plugin, for data: duplicates, merging records, facts at the
   - Gives a new property a name that says which value it holds, such as the date that the answer was sent and not only the date, with one meaning per property
   - Creates a new Notion database straight in the teamspace, or private for the person to move when the tool only creates it inside a page
   - Sends the link of the created database, also in the request to move it and in every answer that cites it
+  - Delivers a new or fixed database formula whole, naming repeated values with `lets`, and says when it was not run
 - **Test Criteria**:
   - [x] The skill is present at that path
 
