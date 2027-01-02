@@ -7,9 +7,12 @@ copy, differ in a few bits; two photos differ in many. A local cache keeps the f
 record with the time it was last edited, so the next run downloads only what changed.
 
 `stale <cache.json> <listing.json>` reads a listing `[{"id", "edited"}]` and prints the ids to download
-again and the ids that are gone. `add <cache.json> <id> <edited> <name> <file>` stores one record.
-`match <cache.json> <file>...` prints, for each file, the records and the other files of the batch
-within the distance, nearest first. The script knows no data source and no property name.
+again and the ids that are gone. `add <cache.json> <id> <edited> <name> <file>` stores one record from
+its file, and `put <cache.json> <id> <edited> <name> <fingerprint>` stores it from a fingerprint the
+record already keeps, with no download. `fingerprint <file>...` prints the fingerprint of each file, to
+save in the record. `match <cache.json> <file>...` prints, for each file, its fingerprint and the
+records and the other files of the batch within the distance, nearest first. The script knows no data
+source and no property name.
 """
 
 from __future__ import annotations
@@ -24,6 +27,8 @@ from pathlib import Path
 USAGE = (
     "usage: find_duplicate_media.py stale <cache.json> <listing.json>"
     " | add <cache.json> <id> <edited> <name> <file>"
+    " | put <cache.json> <id> <edited> <name> <fingerprint>"
+    " | fingerprint <file>..."
     " | match <cache.json> [--max-distance N] <file>..."
 )
 SIDE = 16
@@ -103,22 +108,35 @@ def match(cache: dict[str, dict[str, str]], files: list[Path], limit: int) -> li
             if other != path and near <= limit:
                 batch.append({"file": str(other), "distance": near})
         by_distance = lambda item: item["distance"]  # noqa: E731
-        found.append({"file": str(path), "records": sorted(records, key=by_distance), "batch": sorted(batch, key=by_distance)})
+        found.append({"file": str(path), "fingerprint": prints[0], "records": sorted(records, key=by_distance), "batch": sorted(batch, key=by_distance)})
     return found
+
+
+def store(path: Path, key: str, edited: str, name: str, fingerprint: str) -> None:
+    cache = read_cache(path)
+    cache[key] = {"edited": edited, "name": name, "fingerprint": fingerprint}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
 
 
 def main(argv: list[str]) -> int:
     arguments = argv[1:]
+    if len(arguments) >= 2 and arguments[0] == "fingerprint":
+        print(json.dumps({name: fingerprint_of(grid_of(Path(name))) for name in arguments[1:]}, ensure_ascii=False, indent=1))
+        return 0
+    if len(arguments) == 6 and arguments[0] == "put":
+        value = arguments[5].lower()
+        if len(value) != SIDE * SIDE // 4 or any(digit not in "0123456789abcdef" for digit in value):
+            print(f"not a fingerprint: {arguments[5]}", file=sys.stderr)
+            return 2
+        store(Path(arguments[1]), arguments[2], arguments[3], arguments[4], value)
+        return 0
     if len(arguments) == 3 and arguments[0] == "stale":
         listing = json.loads(Path(arguments[2]).read_text())
         print(json.dumps(stale_ids(read_cache(Path(arguments[1])), listing)))
         return 0
     if len(arguments) == 6 and arguments[0] == "add":
-        path = Path(arguments[1])
-        cache = read_cache(path)
-        cache[arguments[2]] = {"edited": arguments[3], "name": arguments[4], "fingerprint": fingerprint_of(grid_of(Path(arguments[5])))}
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+        store(Path(arguments[1]), arguments[2], arguments[3], arguments[4], fingerprint_of(grid_of(Path(arguments[5]))))
         return 0
     if len(arguments) >= 3 and arguments[0] == "match":
         limit = MAX_DISTANCE

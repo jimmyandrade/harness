@@ -4,7 +4,7 @@ description: Cadastra cada foto como foi captada, a mídia bruta, com o arquivo 
 compatibility: A leitura local da foto precisa de Python e de um macOS com swiftc, e a comparação das imagens, de Python e do `sips` do macOS. O envio ao Notion precisa da linha de comando `ntn`.
 metadata:
   author: jimmyandrade
-  version: "0.4.0"
+  version: "0.5.0"
   related:
     - procurar-fotos-do-produto
     - cadastrar-foto-de-moda
@@ -43,6 +43,8 @@ Antes de criar um registro, procure cada imagem na lista inteira de mídias brut
 
 A procura roda no computador, pelo script de comparação de `Scripts disponíveis`, sem mandar imagem ao modelo. Atualize antes o `Cache das mídias brutas`: o script diz quais registros são novos ou foram editados, e só o arquivo desses é baixado.
 
+Quando a lista tem um campo para a impressão digital da imagem, grave nele a de cada mídia que cadastrar ou trocar, e monte o cache a partir dele, sem baixar o arquivo. Sem o campo, diga que ele falta e proponha criá-lo, sem criar por conta própria.
+
 O script devolve candidatas, do cadastro e do próprio lote. A candidata com outra data e hora de captura é outra foto, como os quadros de uma sequência. A mesma imagem, em qualquer tamanho, é a mesma mídia.
 
 A mídia que já está cadastrada não ganha um segundo registro. Enriqueça o registro dela com o que o arquivo novo traz, como o produto, a origem, a data, o aparelho e o contexto, sem apagar o que ele já tinha.
@@ -65,7 +67,11 @@ Leia cada arquivo com a leitura por script, que devolve a orientação, a data, 
 
 Grave a data da captura, o tamanho e o aparelho que os dados do arquivo trazem, nos campos que a lista tem.
 
+Grave também o que a leitura local achou, nos campos que a lista tem, como a quantidade de pessoas e o texto lido na imagem: é por eles que uma busca futura acha a foto sem abrir o arquivo.
+
 A autoria vem da pessoa, e o registro dela, da lista de pessoas, por `definir-pessoa`. O dono do aparelho não é quem fotografou: sem a pessoa dizer, grave o aparelho e pergunte quem fez as fotos.
+
+A pergunta sobre a autoria, ou sobre quem aparece, vai com a cartela numerada das fotos, gerada no computador pelo script de cartela de `Scripts disponíveis` e enviada pela ferramenta de envio de arquivo da sessão. A descrição em texto não deixa a pessoa reconhecer a foto.
 
 ### Passo 5
 
@@ -93,7 +99,8 @@ Valide antes de responder. Corrija e repita até passar.
 - [ ] A mídia que já existia foi enriquecida, sem perder o que tinha.
 - [ ] As observações dizem a ocasião, o lugar, quem aparece e quem contou o quê, com o deduzido marcado.
 - [ ] Tipo, ângulo e texto alternativo estão preenchidos, e o texto só foi gravado depois do sim.
-- [ ] A autoria veio da pessoa, e não do aparelho.
+- [ ] A autoria veio da pessoa, e não do aparelho, e a pergunta sobre ela foi com a cartela.
+- [ ] A leitura local e, quando a lista tem o campo, a impressão digital foram gravadas.
 - [ ] Cada mídia está ligada ao produto dos dois lados, e nenhuma está no campo da tratada.
 - [ ] Cada registro citado leva o link da página, como `escrever-link` manda.
 
@@ -122,6 +129,13 @@ Se você gravar só o arquivo, o tipo e o ângulo, quem ler a mídia depois não
 1. Leia o lugar e a data na origem e o que se lê na imagem.
 2. Grave o que a pessoa contou, com a data em que contou.
 3. Marque o que é deduzido, com a origem.
+
+### Pergunta sobre as fotos sem a cartela
+
+Se você perguntar quem fez as fotos, ou quem aparece nelas, só com a descrição de cada cena, a pessoa não sabe de que foto se trata.
+
+1. Gere a cartela numerada pelo script, no computador.
+2. Envie a cartela e pergunte pelos números dela.
 
 ### Mídia bruta com nome amigável
 
@@ -177,4 +191,6 @@ O script comparou os 40 arquivos com a lista inteira e achou um, já cadastrado 
 2. Para enviar um arquivo: `python3 -I "<pasta do plugin fashion>/scripts/notion-upload/notion_upload.py" upload "<arquivo>"`, que devolve o id do envio. Para criar a página: o mesmo script com `create-page "<corpo.json>"`. Sem `ntn`, use o MCP conectado da fonte de dados.
 3. Para saber o que mudou no cadastro, num macOS: `python3 -I "<pasta do plugin fashion>/scripts/find-duplicate-media/find_duplicate_media.py" stale "<Cache das mídias brutas>" "<lista.json>"`, com a lista `[{"id", "edited"}]` lida da fonte de dados. Baixe o arquivo de cada id devolvido e grave-o com `add "<Cache das mídias brutas>" <id> <edited> "<nome>" "<arquivo>"`.
 4. Para achar as repetidas: o mesmo script com `match "<Cache das mídias brutas>" "<arquivo>"...`, que devolve, por arquivo, os registros e os outros arquivos do lote com a mesma imagem.
-5. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.
+5. Para a impressão digital de um arquivo, a gravar no registro: o mesmo script com `fingerprint "<arquivo>"...`. O registro que já a guarda entra no cache por `put "<Cache das mídias brutas>" <id> <edited> "<nome>" <impressão digital>`, sem baixar o arquivo.
+6. Para a cartela numerada: `python3 "<pasta do plugin photos>/scripts/contact-sheet/contact_sheet.py" "<cartela.jpg>" <fotos> --columns 4 --per-sheet 12`, que grava `cartela-1.jpg`, `cartela-2.jpg` e assim por diante, com o nome do arquivo embaixo de cada foto.
+7. Para baixar o álbum, siga `procurar-fotos-do-produto`, que tem o MCP e o script do Google Fotos.

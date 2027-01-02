@@ -110,6 +110,21 @@ class CommandLineTest(unittest.TestCase):
         self.assertEqual(by_file["other.bmp"]["records"], [])
         self.assertEqual(by_file["other.bmp"]["batch"], [])
 
+    def test_fingerprint_prints_what_put_stores_without_the_file(self) -> None:
+        stored = self.write("stored.bmp", gradient())
+        printed = self.run_script("fingerprint", str(stored))
+        self.assertEqual(printed.returncode, 0, printed.stderr)
+        value = json.loads(printed.stdout)[str(stored)]
+        self.assertEqual(len(value), SIDE * SIDE // 4)
+        put = self.run_script("put", str(self.cache), "page-1", "1", "IMG_0001.heic", value)
+        self.assertEqual(put.returncode, 0, put.stderr)
+        matched = json.loads(self.run_script("match", str(self.cache), str(self.write("copy.bmp", gradient(noise=1)))).stdout)
+        self.assertEqual(matched[0]["records"][0]["id"], "page-1")
+        self.assertEqual(matched[0]["fingerprint"], json.loads(self.run_script("fingerprint", matched[0]["file"]).stdout)[matched[0]["file"]])
+
+    def test_put_refuses_a_value_that_is_not_a_fingerprint(self) -> None:
+        self.assertEqual(self.run_script("put", str(self.cache), "page-1", "1", "IMG_0001.heic", "xyz").returncode, 2)
+
     def test_stale_reads_the_listing_and_tells_what_to_download(self) -> None:
         stored = self.write("stored.bmp", gradient())
         self.run_script("add", str(self.cache), "page-1", "1", "IMG_0001.heic", str(stored))
